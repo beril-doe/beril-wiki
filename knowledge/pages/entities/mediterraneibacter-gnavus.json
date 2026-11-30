@@ -1,0 +1,136 @@
+{
+ "sections": {
+  "ecology-and-bile-acids": {
+   "claims": {
+    "discoveries:n50": "edit",
+    "ibd_phage_targeting:n1065": "edit",
+    "ibd_phage_targeting:n1230": "edit",
+    "ibd_phage_targeting:n1306": "edit",
+    "ibd_phage_targeting:n185": "edit",
+    "ibd_phage_targeting:n232": "edit",
+    "ibd_phage_targeting:n233": "edit",
+    "ibd_phage_targeting:n266": "edit",
+    "ibd_phage_targeting:n807": "edit",
+    "ibd_phage_targeting:n816": "edit",
+    "ibd_phage_targeting:n823": "edit",
+    "ibd_phage_targeting:n983": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "evidence-for-cd-association": {
+   "claims": {
+    "discoveries:n100": "edit",
+    "ibd_phage_targeting:n1175": "edit",
+    "ibd_phage_targeting:n454": "edit",
+    "ibd_phage_targeting:n493": "edit",
+    "ibd_phage_targeting:n518": "edit",
+    "ibd_phage_targeting:n540": "edit",
+    "ibd_phage_targeting:n550": "edit",
+    "ibd_phage_targeting:n599": "edit",
+    "ibd_phage_targeting:n705": "edit",
+    "ibd_phage_targeting:n725": "edit",
+    "ibd_phage_targeting:n75": "edit",
+    "ibd_phage_targeting:n85": "edit",
+    "ibd_phage_targeting:n864": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "key-facts": {
+   "claims": {
+    "ibd_phage_targeting:n1434": "edit",
+    "ibd_phage_targeting:n1472": "edit",
+    "ibd_phage_targeting:n1514": "edit",
+    "ibd_phage_targeting:n232": "edit",
+    "ibd_phage_targeting:n234": "edit",
+    "ibd_phage_targeting:n369": "edit",
+    "ibd_phage_targeting:n626": "edit",
+    "ibd_phage_targeting:n634": "edit",
+    "ibd_phage_targeting:n852": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "ibd_phage_targeting:n13": "edit",
+    "ibd_phage_targeting:n254": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "phage-availability": {
+   "claims": {
+    "ibd_phage_targeting:n1243": "edit",
+    "ibd_phage_targeting:n13": "edit",
+    "ibd_phage_targeting:n1975": "edit",
+    "ibd_phage_targeting:n24": "edit",
+    "ibd_phage_targeting:n254": "edit",
+    "ibd_phage_targeting:n272": "edit",
+    "ibd_phage_targeting:n280": "edit",
+    "ibd_phage_targeting:n283": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "slots-into": {
+   "claims": {
+    "ibd_phage_targeting:n1434": "edit",
+    "ibd_phage_targeting:n254": "edit",
+    "ibd_phage_targeting:n369": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "uc-davis-cohort-and-monitoring": {
+   "claims": {
+    "ibd_phage_targeting:n1384": "edit",
+    "ibd_phage_targeting:n1389": "edit",
+    "ibd_phage_targeting:n1411": "edit",
+    "ibd_phage_targeting:n1598": "edit",
+    "ibd_phage_targeting:n1604": "edit",
+    "ibd_phage_targeting:n1790": "edit",
+    "ibd_phage_targeting:n1883": "edit",
+    "ibd_phage_targeting:n1962": "edit",
+    "ibd_phage_targeting:n290": "edit",
+    "ibd_phage_targeting:n306": "edit",
+    "ibd_phage_targeting:n31": "edit",
+    "ibd_phage_targeting:n320": "edit",
+    "ibd_phage_targeting:n333": "edit",
+    "ibd_phage_targeting:n339": "edit",
+    "ibd_phage_targeting:n377": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

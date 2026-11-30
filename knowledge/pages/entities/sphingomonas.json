@@ -1,0 +1,54 @@
+{
+ "sections": {
+  "key-facts": {
+   "claims": {
+    "enigma_carbon_census_1:n108": "edit",
+    "lab_field_ecology:n1": "edit",
+    "lab_field_ecology:n11": "edit",
+    "lab_field_ecology:n40": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "lab_field_ecology:n1": "edit",
+    "lab_field_ecology:n11": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lignin-enrichment": {
+   "claims": {
+    "lignin_community_enrichment:n42": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "plant-association": {
+   "claims": {
+    "plant_microbiome_ecotypes:n369": "edit",
+    "plant_microbiome_ecotypes:n431": "edit",
+    "plant_microbiome_ecotypes:n463": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

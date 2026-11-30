@@ -247,11 +247,24 @@ def all_paragraphs(body: str) -> list[str]:
     it. Numeric and citation checks keep using paragraphs(), which excludes those
     sections because a proposal has nothing to cite."""
     body = re.sub(r"^---\n.*?\n---\n", "", body, flags=re.S)
-    return [
-        p.strip()
-        for p in re.split(r"\n\s*\n", body)
-        if p.strip() and not p.lstrip().startswith("#")
-    ]
+    return _blocks(body)
+
+
+HEADING_LINE = re.compile(r"^\s*#{1,6}\s")
+
+
+def _blocks(body: str) -> list[str]:
+    """Paragraphs without their heading lines. Prose that follows a heading with no
+    blank line between them is a paragraph like any other: skipping the whole block
+    let a number or an uncited statement under a ``###`` line pass every check."""
+    out = []
+    for block in re.split(r"\n\s*\n", body):
+        prose = "\n".join(
+            line for line in block.splitlines() if not HEADING_LINE.match(line)
+        ).strip()
+        if prose:
+            out.append(prose)
+    return out
 
 
 def paragraphs(body: str) -> list[str]:
@@ -270,11 +283,7 @@ def paragraphs(body: str) -> list[str]:
         body,
         flags=re.M | re.S,
     )
-    return [
-        p.strip()
-        for p in re.split(r"\n\s*\n", body)
-        if p.strip() and not p.lstrip().startswith("#")
-    ]
+    return _blocks(body)
 
 
 def cited_ids(par: str) -> list[str]:
@@ -315,6 +324,16 @@ def duplicate_concepts(kb: pathlib.Path) -> list[str]:
     Pairs in NOT_DUPLICATES have been reviewed and dismissed.
     """
     stops = {"the", "of", "in", "and", "for", "to", "a", "vs", "with"}
+    # Pairs a model compared and a reviewer of the other vendor let stand as distinct.
+    told = kb / "knowledge" / "merges.json"
+    apart = (
+        {
+            frozenset(page.split("/", 1)[1] for page in pair["pages"])
+            for pair in json.loads(told.read_text(encoding="utf-8"))["distinct"]
+        }
+        if told.exists()
+        else set()
+    )
     cinfo = []
     for page in (kb / "wiki" / "concepts").glob("*.md"):
         text = page.read_text(encoding="utf-8", errors="replace")
@@ -324,7 +343,7 @@ def duplicate_concepts(kb: pathlib.Path) -> list[str]:
     out = []
     for i, (a, sa, ta) in enumerate(cinfo):
         for b, sb, tb in cinfo[i + 1 :]:
-            if frozenset({a, b}) in NOT_DUPLICATES:
+            if frozenset({a, b}) in NOT_DUPLICATES or frozenset({a, b}) in apart:
                 continue
             if sa and sb and len(sa & sb) / max(1, len(sa | sb)) >= 0.5 and len(ta & tb) >= 2:
                 out.append(

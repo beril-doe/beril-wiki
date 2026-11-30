@@ -1,0 +1,136 @@
+{
+ "sections": {
+  "a-null-result-that-was-a-linkage-failure": {
+   "claims": {
+    "plant_microbiome_ecotypes:n153": "edit",
+    "plant_microbiome_ecotypes:n156": "edit",
+    "plant_microbiome_ecotypes:n185": "edit",
+    "plant_microbiome_ecotypes:n187": "edit",
+    "plant_microbiome_ecotypes:n338": "edit",
+    "plant_microbiome_ecotypes:n561": "edit",
+    "plant_microbiome_ecotypes:n692": "edit",
+    "plant_microbiome_ecotypes:n694": "edit",
+    "plant_microbiome_ecotypes:n695": "edit",
+    "plant_microbiome_ecotypes:n698": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "host-specialization": {
+   "claims": {
+    "plant_microbiome_ecotypes:n146": "edit",
+    "plant_microbiome_ecotypes:n148": "edit",
+    "plant_microbiome_ecotypes:n152": "edit",
+    "plant_microbiome_ecotypes:n203": "edit",
+    "plant_microbiome_ecotypes:n204": "edit",
+    "plant_microbiome_ecotypes:n349": "edit",
+    "plant_microbiome_ecotypes:n424": "edit",
+    "plant_microbiome_ecotypes:n425": "edit",
+    "plant_microbiome_ecotypes:n435": "edit",
+    "plant_microbiome_ecotypes:n868": "edit",
+    "plant_microbiome_ecotypes:n95": "edit",
+    "plant_microbiome_ecotypes:n96": "edit",
+    "plant_microbiome_ecotypes:n98": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "interpretation": {
+   "claims": {
+    "ecotype_functional_differentiation:n81": "edit",
+    "plant_microbiome_ecotypes:n159": "edit",
+    "plant_microbiome_ecotypes:n161": "edit",
+    "plant_microbiome_ecotypes:n497": "edit",
+    "plant_microbiome_ecotypes:n499": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "plant_microbiome_ecotypes:n200": "edit",
+    "plant_microbiome_ecotypes:n209": "edit",
+    "plant_microbiome_ecotypes:n564": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "limited-tree-coverage": {
+   "claims": {
+    "plant_microbiome_ecotypes:n135": "edit",
+    "plant_microbiome_ecotypes:n136": "edit",
+    "plant_microbiome_ecotypes:n163": "edit",
+    "plant_microbiome_ecotypes:n190": "edit",
+    "plant_microbiome_ecotypes:n191": "edit",
+    "plant_microbiome_ecotypes:n211": "edit",
+    "plant_microbiome_ecotypes:n564": "edit",
+    "plant_microbiome_ecotypes:n569": "edit",
+    "plant_microbiome_ecotypes:n574": "edit",
+    "plant_microbiome_ecotypes:n843": "edit",
+    "plant_microbiome_ecotypes:n846": "edit",
+    "plant_microbiome_ecotypes:n848": "edit",
+    "plant_microbiome_ecotypes:n849": "edit",
+    "plant_microbiome_ecotypes:n851": "edit",
+    "plant_microbiome_ecotypes:n853": "edit",
+    "plant_microbiome_ecotypes:n854": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "species-with-segregation": {
+   "claims": {
+    "plant_microbiome_ecotypes:n138": "edit",
+    "plant_microbiome_ecotypes:n140": "edit",
+    "plant_microbiome_ecotypes:n141": "edit",
+    "plant_microbiome_ecotypes:n143": "edit",
+    "plant_microbiome_ecotypes:n145": "edit",
+    "plant_microbiome_ecotypes:n194": "edit",
+    "plant_microbiome_ecotypes:n196": "edit",
+    "plant_microbiome_ecotypes:n197": "edit",
+    "plant_microbiome_ecotypes:n209": "edit",
+    "plant_microbiome_ecotypes:n562": "edit",
+    "plant_microbiome_ecotypes:n700": "edit",
+    "plant_microbiome_ecotypes:n842": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "tensions": {
+   "claims": {
+    "gc_ecotype_ecology:n0": "edit",
+    "plant_microbiome_ecotypes:n200": "edit",
+    "plant_microbiome_ecotypes:n496": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

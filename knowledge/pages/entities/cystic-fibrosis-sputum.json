@@ -1,0 +1,75 @@
+{
+ "sections": {
+  "caveats": {
+   "claims": {
+    "cf_formulation_design:n377": "edit",
+    "cf_formulation_design:n422": "edit",
+    "cf_formulation_design:n423": "edit",
+    "cf_formulation_design:n424": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "key-facts": {
+   "claims": {
+    "cf_formulation_design:n17": "edit",
+    "cf_formulation_design:n329": "edit",
+    "pseudomonas_carbon_ecology:n81": "edit",
+    "pseudomonas_carbon_ecology:n82": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "cf_formulation_design:n210": "edit",
+    "cf_formulation_design:n329": "edit",
+    "pseudomonas_carbon_ecology:n12": "edit",
+    "pseudomonas_carbon_ecology:n77": "edit",
+    "pseudomonas_carbon_ecology:n81": "edit",
+    "pseudomonas_carbon_ecology:n82": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "role-in-explaining-retained-amino-acid-catabolism": {
+   "claims": {
+    "cf_formulation_design:n210": "edit",
+    "pseudomonas_carbon_ecology:n12": "edit",
+    "pseudomonas_carbon_ecology:n77": "edit",
+    "pseudomonas_carbon_ecology:n81": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "use-in-formulation-design": {
+   "claims": {
+    "cf_formulation_design:n17": "edit",
+    "cf_formulation_design:n330": "edit",
+    "cf_formulation_design:n55": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

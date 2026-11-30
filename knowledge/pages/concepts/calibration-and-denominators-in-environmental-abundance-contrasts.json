@@ -1,0 +1,89 @@
+{
+ "sections": {
+  "denominators-and-label-coverage": {
+   "claims": {
+    "enigma_carbon_census_1:n159": "edit",
+    "enigma_carbon_census_1:n160": "edit",
+    "enigma_carbon_census_1:n161": "edit",
+    "enigma_carbon_census_1:n82": "edit",
+    "enigma_carbon_census_1:n84": "edit",
+    "gene_function_ecological_agora:n1297": "edit",
+    "harvard_forest_warming:n107": "edit",
+    "ibd_phage_targeting:n590": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "enigma_carbon_census_1:n157": "edit",
+    "enigma_carbon_census_1:n159": "edit",
+    "enigma_carbon_census_1:n201": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "non-independent-samples-and-rank-tests": {
+   "claims": {
+    "enigma_carbon_census_1:n201": "edit",
+    "enigma_carbon_census_1:n202": "edit",
+    "enigma_carbon_census_1:n203": "edit",
+    "enigma_carbon_census_1:n204": "edit",
+    "enigma_carbon_census_1:n279": "edit",
+    "enigma_carbon_census_1:n90": "edit",
+    "enigma_carbon_census_1:n91": "edit",
+    "enigma_carbon_census_1:n92": "edit",
+    "enigma_carbon_census_1:n93": "edit",
+    "enigma_carbon_census_1:n94": "edit",
+    "enigma_carbon_census_1:n95": "edit",
+    "enigma_carbon_census_1:n96": "edit",
+    "enigma_carbon_census_1:n99": "edit",
+    "enigma_contamination_functional_potential:n4": "edit",
+    "functional_dark_matter:n614": "edit",
+    "gc_ecotype_ecology:n49": "edit",
+    "gene_function_ecological_agora:n561": "edit",
+    "ibd_phage_targeting:n50": "edit",
+    "plant_microbiome_ecotypes:n170": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "rollup-from-species-to-genus": {
+   "claims": {
+    "enigma_carbon_census_1:n156": "edit",
+    "enigma_carbon_census_1:n157": "edit",
+    "enigma_carbon_census_1:n158": "edit",
+    "enigma_contamination_functional_potential:n81": "edit",
+    "enigma_sso_asv_ecology:n148": "edit",
+    "enigma_sso_asv_ecology:n151": "edit",
+    "functional_dark_matter:n640": "edit",
+    "microbeatlas_metal_ecology:n282": "edit",
+    "nmdc_community_metabolic_ecology:n23": "edit",
+    "pitfalls:n141": "edit",
+    "pitfalls:n142": "edit",
+    "pitfalls:n143": "edit",
+    "pitfalls:n144": "edit",
+    "pitfalls:n145": "edit",
+    "pitfalls:n146": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

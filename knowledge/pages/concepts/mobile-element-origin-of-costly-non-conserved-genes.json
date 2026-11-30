@@ -1,0 +1,118 @@
+{
+ "sections": {
+  "annotation-evidence": {
+   "claims": {
+    "costly_dispensable_genes:n1": "edit",
+    "costly_dispensable_genes:n18": "edit",
+    "costly_dispensable_genes:n2": "edit",
+    "costly_dispensable_genes:n3": "edit",
+    "costly_dispensable_genes:n4": "edit",
+    "costly_dispensable_genes:n45": "edit",
+    "costly_dispensable_genes:n7": "edit",
+    "costly_dispensable_genes:n8": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "gene-length": {
+   "claims": {
+    "costly_dispensable_genes:n14": "edit",
+    "costly_dispensable_genes:n29": "edit",
+    "field_vs_lab_fitness:n100": "edit",
+    "field_vs_lab_fitness:n41": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "conservation_fitness_synthesis:n29": "edit",
+    "costly_dispensable_genes:n0": "edit",
+    "costly_dispensable_genes:n27": "edit",
+    "costly_dispensable_genes:n43": "edit",
+    "costly_dispensable_genes:n66": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "not-inert-and-a-contrast-with-core-genes": {
+   "claims": {
+    "core_gene_tradeoffs:n14": "edit",
+    "costly_dispensable_genes:n25": "edit",
+    "costly_dispensable_genes:n26": "edit",
+    "fitness_effects_conservation:n30": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "ortholog-breadth-and-taxonomic-distribution": {
+   "claims": {
+    "costly_dispensable_genes:n10": "edit",
+    "costly_dispensable_genes:n11": "edit",
+    "costly_dispensable_genes:n12": "edit",
+    "costly_dispensable_genes:n13": "edit",
+    "costly_dispensable_genes:n28": "edit",
+    "costly_dispensable_genes:n47": "edit",
+    "costly_dispensable_genes:n49": "edit",
+    "costly_dispensable_genes:n9": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "related-evidence-from-novel-and-dark-genes": {
+   "claims": {
+    "cog_analysis:n15": "edit",
+    "cog_analysis:n21": "edit",
+    "truly_dark_genes:n11": "edit",
+    "truly_dark_genes:n61": "edit",
+    "truly_dark_genes:n70": "edit",
+    "truly_dark_genes:n80": "edit",
+    "truly_dark_genes:n91": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "the-central-finding": {
+   "claims": {
+    "conservation_fitness_synthesis:n14": "edit",
+    "conservation_fitness_synthesis:n29": "edit",
+    "costly_dispensable_genes:n0": "edit",
+    "costly_dispensable_genes:n27": "edit",
+    "costly_dispensable_genes:n43": "edit",
+    "costly_dispensable_genes:n44": "edit",
+    "costly_dispensable_genes:n6": "edit",
+    "costly_dispensable_genes:n66": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

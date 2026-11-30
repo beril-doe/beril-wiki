@@ -1,0 +1,72 @@
+{
+ "sections": {
+  "key-facts": {
+   "claims": {
+    "cf_formulation_design:n119": "edit",
+    "cf_formulation_design:n137": "edit",
+    "cf_formulation_design:n339": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "cf_formulation_design:n137": "edit",
+    "cf_formulation_design:n138": "edit",
+    "ibd_phage_targeting:n1481": "edit",
+    "ibd_phage_targeting:n519": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "role-in-cf-formulation-design": {
+   "claims": {
+    "cf_formulation_design:n137": "edit",
+    "cf_formulation_design:n138": "edit",
+    "cf_formulation_design:n154": "edit",
+    "cf_formulation_design:n168": "edit",
+    "cf_formulation_design:n169": "edit",
+    "cf_formulation_design:n191": "edit",
+    "cf_formulation_design:n196": "edit",
+    "cf_formulation_design:n293": "edit",
+    "cf_formulation_design:n408": "edit",
+    "cf_formulation_design:n413": "edit",
+    "cf_formulation_design:n70": "edit",
+    "cf_formulation_design:n73": "edit",
+    "discoveries:n702": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "role-in-ibd-phage-targeting": {
+   "claims": {
+    "ibd_phage_targeting:n1479": "edit",
+    "ibd_phage_targeting:n1481": "edit",
+    "ibd_phage_targeting:n1482": "edit",
+    "ibd_phage_targeting:n519": "edit",
+    "ibd_phage_targeting:n529": "edit",
+    "ibd_phage_targeting:n530": "edit",
+    "ibd_phage_targeting:n544": "edit",
+    "ibd_phage_targeting:n628": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

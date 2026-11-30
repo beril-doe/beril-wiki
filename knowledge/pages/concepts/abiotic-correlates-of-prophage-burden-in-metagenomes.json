@@ -1,0 +1,83 @@
+{
+ "sections": {
+  "agreement-with-pangenome-enrichment": {
+   "claims": {
+    "prophage_ecology:n100": "edit",
+    "prophage_ecology:n48": "edit",
+    "prophage_ecology:n49": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "inference-caveats": {
+   "claims": {
+    "functional_dark_matter:n107": "edit",
+    "harvard_forest_warming:n107": "edit",
+    "phage_defense_arsenal:n131": "edit",
+    "phage_defense_arsenal:n173": "edit",
+    "prophage_ecology:n134": "edit",
+    "prophage_ecology:n135": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "prophage_ecology:n135": "edit",
+    "prophage_ecology:n40": "edit",
+    "prophage_ecology:n99": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "prophage-burden-and-abiotic-variables-in-nmdc": {
+   "claims": {
+    "prophage_ecology:n180": "edit",
+    "prophage_ecology:n181": "edit",
+    "prophage_ecology:n40": "edit",
+    "prophage_ecology:n41": "edit",
+    "prophage_ecology:n42": "edit",
+    "prophage_ecology:n43": "edit",
+    "prophage_ecology:n44": "edit",
+    "prophage_ecology:n45": "edit",
+    "prophage_ecology:n77": "edit",
+    "prophage_ecology:n78": "edit",
+    "prophage_ecology:n79": "edit",
+    "prophage_ecology:n99": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "results-from-other-nmdc-analyses": {
+   "claims": {
+    "functional_dark_matter:n103": "edit",
+    "phb_granule_ecology:n179": "edit",
+    "phb_granule_ecology:n86": "edit",
+    "phb_granule_ecology:n89": "edit",
+    "phb_granule_ecology:n93": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

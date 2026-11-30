@@ -1,0 +1,76 @@
+{
+ "sections": {
+  "dual-mechanism-inhibition": {
+   "claims": {
+    "cf_formulation_design:n139": "edit",
+    "cf_formulation_design:n140": "edit",
+    "cf_formulation_design:n171": "edit",
+    "cf_formulation_design:n306": "edit",
+    "cf_formulation_design:n332": "edit",
+    "cf_formulation_design:n333": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "key-facts": {
+   "claims": {
+    "cf_formulation_design:n120": "edit",
+    "cf_formulation_design:n156": "edit",
+    "cf_formulation_design:n190": "edit",
+    "cf_formulation_design:n32": "edit",
+    "cf_formulation_design:n95": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "cf_formulation_design:n126": "edit",
+    "cf_formulation_design:n139": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lung-association": {
+   "claims": {
+    "cf_formulation_design:n126": "edit",
+    "cf_formulation_design:n164": "edit",
+    "cf_formulation_design:n166": "edit",
+    "cf_formulation_design:n305": "edit",
+    "discoveries:n708": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "role-in-formulations": {
+   "claims": {
+    "cf_formulation_design:n132": "edit",
+    "cf_formulation_design:n302": "edit",
+    "cf_formulation_design:n304": "edit",
+    "discoveries:n710": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

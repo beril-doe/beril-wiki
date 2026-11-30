@@ -1,0 +1,96 @@
+{
+ "sections": {
+  "composition-shift-between-l-and-lc": {
+   "claims": {
+    "lignin_community_enrichment:n100": "edit",
+    "lignin_community_enrichment:n102": "edit",
+    "lignin_community_enrichment:n104": "edit",
+    "lignin_community_enrichment:n120": "edit",
+    "lignin_community_enrichment:n121": "edit",
+    "lignin_community_enrichment:n125": "edit",
+    "lignin_community_enrichment:n7": "edit",
+    "lignin_community_enrichment:n8": "edit",
+    "lignin_community_enrichment:n9": "edit",
+    "lignin_community_enrichment:n98": "edit",
+    "lignin_community_enrichment:n99": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "diversity-and-evenness": {
+   "claims": {
+    "lignin_community_enrichment:n10": "edit",
+    "lignin_community_enrichment:n11": "edit",
+    "lignin_community_enrichment:n145": "edit",
+    "lignin_community_enrichment:n69": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "interpretation-relaxed-selection": {
+   "claims": {
+    "lignin_community_enrichment:n12": "edit",
+    "lignin_community_enrichment:n143": "edit",
+    "lignin_community_enrichment:n144": "edit",
+    "lignin_community_enrichment:n167": "edit",
+    "lignin_community_enrichment:n35": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "lignin_community_enrichment:n10": "edit",
+    "lignin_community_enrichment:n11": "edit",
+    "lignin_community_enrichment:n143": "edit",
+    "lignin_community_enrichment:n144": "edit",
+    "lignin_community_enrichment:n145": "edit",
+    "lignin_community_enrichment:n7": "edit",
+    "lignin_community_enrichment:n9": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "persistence-in-round-2": {
+   "claims": {
+    "lignin_community_enrichment:n15": "edit",
+    "lignin_community_enrichment:n172": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "related-ideas-from-other-reports": {
+   "claims": {
+    "microbeatlas_metal_ecology:n457": "edit",
+    "microbeatlas_metal_ecology:n464": "edit",
+    "pgp_pangenome_ecology:n52": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

@@ -1,30 +1,34 @@
 ---
 type: "Dataset"
-description: "UniRef protein clusters at three redundancy levels (UniRef100, UniRef90, UniRef50) as held in the KBase Data Lakehouse, with snapshot counts, dataset variants and query caveats."
-sources: ["summaries/berdl_data_atlas__REPORT.md", "summaries/pitfalls.md"]
+description: "UniProt reference clusters at 100%, 90% and 50% identity (2026-01 snapshot) held in refdata."
+sources: ["summaries/berdl_data_atlas__REPORT.md", "summaries/discoveries.md", "summaries/gene_function_ecological_agora__REPORT.md"]
+aliases: ["UniRef100", "UniRef50", "UniRef50 clusters", "UniRef90", "refdata_uniref"]
 ---
 # UniRef
 
-**UniRef** is a set of protein clusters at three redundancy levels: UniRef100, UniRef90 and UniRef50. In the KBase Data Lakehouse it appears in two groups. One is the `refdata_uniref*` reference-data collections. The other is the `kbase_uniref*` datasets [src: berdl_data_atlas, pitfalls].
+UniRef covers the UniRef100, UniRef90 and UniRef50 protein clusters, also called refdata_uniref, in a 2026-01 snapshot in the KBase Data Lakehouse. The cluster counts come from the platform inventory in [[summaries/berdl_data_atlas__REPORT]]. [src: berdl_data_atlas] Reports use UniRef50 as a bridge for annotation ([[summaries/discoveries]]) [src: discoveries] and as a substrate for gene-family analysis ([[summaries/gene_function_ecological_agora__REPORT]]). [src: gene_function_ecological_agora]
 
-## Collections in the KBase Data Lakehouse
+## Key facts
 
-The reference-data collections `refdata_uniref50_2026_01`, `refdata_uniref90_2026_01` and `refdata_uniref100_2026_01` each contain a `cluster` table. They hold UniRef protein clusters at the three redundancy levels, taken from a 2026-01 snapshot [src: berdl_data_atlas].
+- The tables refdata_uniref50_2026_01, refdata_uniref90_2026_01 and refdata_uniref100_2026_01 supply UniRef protein clusters at 3 redundancy levels in a 2026-01 snapshot. [src: berdl_data_atlas]
+- The inventory lists 475,217,233 UniRef100 clusters (2026-01). [src: berdl_data_atlas]
+- It lists 188,848,220 UniRef90 clusters (2026-01). [src: berdl_data_atlas]
+- It lists 60,315,044 UniRef50 clusters (2026-01). [src: berdl_data_atlas]
+- The report summarises these as 475M UniRef100 + 189M UniRef90 + 60M UniRef50 protein clusters. [src: berdl_data_atlas]
+- For reference proteins and families, the report recommends refdata_uniref{50,90,100} plus refdata_uniprot, cross-referenced via protein_id or pfam_id. [src: berdl_data_atlas]
+- In [[entities/kbase-ke-pangenome]], the bakta_db_xrefs table gives UniRef50 / UniRef90 / UniRef100 mapping per gene_cluster, using the db = 'UniRef' rows with the tier embedded in the accession. [src: gene_function_ecological_agora]
+- The kbase_uniref50 and kbase_uniref90 collections supply small UniRef cluster reference tables. [src: gene_function_ecological_agora]
 
-The platform's protein and structure inventory lists 215,130,942 [[entities/uniprot]] proteins. It lists 475,217,233 UniRef100, 188,848,220 UniRef90 and 60,315,044 UniRef50 clusters as of 2026-01. It also lists 241,070,489 AlphaFold predicted structures ([[entities/kescience-alphafold]]) and ~253K experimental PDB structures ([[entities/protein-data-bank]]). These are inventory counts reported directly by the source [src: berdl_data_atlas].
+## UniRef50 as an annotation bridge
 
-A separate group of datasets is named `kbase_uniref50`, `kbase_uniref90` and `kbase_uniref100`. These are partial or sample datasets, not the full UniRef releases, which would be hundreds of millions of clusters. A cluster lookup against them should not assume completeness [src: pitfalls].
+In the bakta_reannotation comparison, [[entities/bakta]] uniquely provides UniRef50 links, with 79.2% coverage. The bridge reaches RefSeq for 71% of matched IDs (identifiers), OrthoDB for 46%, STRING for 40% and [[entities/kegg|KEGG]] for 36%. GO (Gene Ontology), EC (Enzyme Commission), InterPro and Pfam are missing from the bridge. Importing full UniProt would unlock them. [src: discoveries] See [[concepts/annotation-source-disagreement-and-coverage]].
 
-## Query Caveats
+## UniRef50 as a substrate for family-level signal
 
-To join UniRef100 to UniProt, you must strip the `UniRef100_` prefix, for example `REPLACE(uniref100, 'UniRef100_', '') = uniprot_accession`. This is a per-row string operation, so for large joins it may help to materialize a mapping table first [src: pitfalls].
+The gene_function_ecological_agora report interprets its pilot as supporting UniRef50 for an existence test but as too narrow for Alm 2006-type family-level signals. The Phase 1A NB04 M3 revision had pre-registered that UniRef50 captures sequence-cluster-specific variants and is too narrow for family-level HGT (horizontal gene transfer) or paralog signal. [src: gene_function_ecological_agora]
 
-## Tensions
+A later analysis in the same report softened this. It retracts the strict claim that UniRef50 cannot detect HGT, because UniRef50 produces small but real HGT signal. It also reformulates the substrate-hierarchy claim. The new claim is that the report used the wrong metric on the right substrate, not that UniRef50 is too narrow. [src: gene_function_ecological_agora] See [[concepts/horizontal-gene-transfer-inference-metrics-and-control-class-calibration]].
 
-The two sources describe UniRef coverage differently. The data atlas reports full-scale 2026-01 cluster counts and names the `refdata_uniref*` collections [src: berdl_data_atlas]. The pitfalls digest warns that the `kbase_uniref*` datasets are partial samples, not full releases [src: pitfalls]. The two sources name different table groups, so both statements may hold for their own tables. Neither source says how the `refdata_*` and `kbase_*` collections relate. Before assuming a query is complete, check which collection it uses [src: berdl_data_atlas, pitfalls].
+### KO projection
 
-## Related
-
-- [[data/kbase-uniref]] is the data page for the `kbase_uniref*` datasets [src: pitfalls].
-- [[summaries/berdl_data_atlas__REPORT]] is the source of the inventory counts and the snapshot date [src: berdl_data_atlas].
-- [[summaries/pitfalls]] is the source of the join and completeness caveats [src: pitfalls].
+The KO (KEGG ortholog) substrate has 28,008,764 species–KO presence rows. Paralog count is the number of distinct UniRef90s per species–KO pair. The KO projection assigns a dominant KO to 3,592,556 UniRef50s. The median dominant-fraction is 1.0 and q25 is 0.97, which the report calls a clean projection. [src: gene_function_ecological_agora] See [[concepts/paralog-expansion-and-gene-copy-number-constraint]].

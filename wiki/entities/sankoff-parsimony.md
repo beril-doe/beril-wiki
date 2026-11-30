@@ -1,72 +1,80 @@
 ---
 type: "Method"
-description: "Parsimony method used to infer ancestral states and rank-attributed gains"
-sources: ["summaries/gene_function_ecological_agora__REPORT.md"]
+description: "A tree-based parsimony algorithm used to count gain events of a gene family on the GTDB species tree as a tractable HGT proxy."
+sources: ["summaries/discoveries.md", "summaries/gene_function_ecological_agora__REPORT.md"]
+aliases: ["Sankoff parsimony M16"]
 ---
 # Sankoff parsimony
 
-## What it is
+This page covers Sankoff parsimony, a tree-based parsimony algorithm used to count gain events of a gene family on the GTDB species tree as a tractable HGT (horizontal gene transfer) proxy. In the gene_function_ecological_agora project it became the primary atlas metric. [src: gene_function_ecological_agora] The evidence comes from one project. Its own report lists methodological limits, which are stated below.
 
-**Canonical name:** Sankoff parsimony.  
-**Known aliases:** Sankoff algorithm; Sankoff dynamic programming.  
-**Stable external identifier:** None documented in the source. [src: gene_function_ecological_agora]
+## Key facts
 
-Sankoff parsimony is a phylogenetic method used in the Gene Function Ecological Agora project to infer character-state changes across a species tree and assign inferred gain events to recipient-rank depths. [src: gene_function_ecological_agora]
+- M16 makes Sankoff parsimony on the GTDB-r214 tree topology the primary atlas metric for Phase 2, and parent-rank dispersion drops to diagnostic only. [src: gene_function_ecological_agora]
+- M15 had earlier promoted Sankoff parsimony, a lightweight tree-aware metric, to mandatory. [src: gene_function_ecological_agora]
+- The NB08c diagnostic found the parent-rank dispersion permutation null to be the wrong metric. Sankoff parsimony with recipient-rank gain attribution replaced it. [src: gene_function_ecological_agora]
+- M22 recent-rank gains are between-species KO (KEGG ortholog) presence/absence transitions inferred by Sankoff parsimony across GTDB species representatives. A recent gain is a KO present in one species and absent in its sister species. [src: gene_function_ecological_agora]
+- The report distinguishes Sankoff M16, which is methodology, from the d=0.665+ KO-level signal, which it calls the biological signal. [src: gene_function_ecological_agora]
 
-## Use in Gene Function Ecological Agora
+See [[concepts/horizontal-gene-transfer-inference-metrics-and-control-class-calibration]], [[summaries/gene_function_ecological_agora__REPORT]] and [[summaries/discoveries]] for context.
 
-The project used Sankoff parsimony with M22 recipient-rank attribution instead of the earlier parent-rank dispersion metric. [src: gene_function_ecological_agora]
+## Scale and tractability
 
-The analysis assigned 17,073,194 Sankoff gain events to recipient-rank depth bins. [src: gene_function_ecological_agora]
+The report argues that Sankoff parsimony is tractable at full GTDB scale, with 17M gain events on an 18,989-leaf tree, where exact DTL (duplication transfer loss) methods are not. This follows Mirkin et al. 2003 and Csurös 2010, who used parsimony as an HGT proxy where full DTL reconciliation (AleRax, ALE, Notung) is computationally infeasible. [src: gene_function_ecological_agora]
 
-These rank-attributed gains were used to compare recent-to-ancient acquisition signatures among function classes, including CRISPR-Cas, TCS histidine kinases, β-lactamases, and clean tRNA-synthetase controls. [src: gene_function_ecological_agora]
+NB09b scored Sankoff parsimony for all 748 panel KOs on the GTDB-r214 tree, pruned to 18,989 P1B leaves, in 11 seconds. NB10 identified 17,073,194 gain events with M16 on the GTDB-r214 tree. The NB10 atlas tree had 18,988 internal nodes. [src: gene_function_ecological_agora]
 
-CRISPR-Cas gains were 58.7% recent and 2.4% ancient, producing a 24.5× recent-to-ancient ratio. [src: gene_function_ecological_agora]
+## Acquisition-depth attribution (M22)
 
-TCS histidine-kinase gains were 45.1% recent and 4.4% ancient, producing a 10.3× ratio. [src: gene_function_ecological_agora]
+M22 attributes the 17M Sankoff gain events on the GTDB-r214 tree to recipient ranks and to five acquisition-depth bins: recent, older_recent, mid, older and ancient. [src: discoveries, gene_function_ecological_agora] It gives a tree-aware acquisition-depth signal at full GTDB scale. The P4-D4 analysis used 7.95M recent-rank gain events, those with depth_bin = 'recent' and a non-null recipient_genus. [src: gene_function_ecological_agora]
 
-β-lactamase gains were 44.2% recent and 4.9% ancient, producing a 9.0× ratio. [src: gene_function_ecological_agora]
+Atlas effect-size signatures use KO-level Sankoff scoring against per-rank null models. NB09b estimated pairwise Cohen's d confidence intervals (CIs) with M19 cluster bootstrapping, using B = 200 and KO-level resampling within class. [src: gene_function_ecological_agora]
 
-Clean tRNA-synthetase controls were 24.7% recent and 10.7% ancient, producing a 2.3× ratio. [src: gene_function_ecological_agora]
+Output files:
 
-For Mycobacteriaceae mycolic-acid gains, 53,916 events comprised 79.87% recent, 16.72% older-recent, 3.41% mid, 0.00% older, and 0.00% ancient events. [src: gene_function_ecological_agora]
+- data/p2_ko_sankoff.parquet (245 KB) holds a per-KO Sankoff score, n_present_leaves and control_class_m21. [src: gene_function_ecological_agora]
+- data/p2_ko_sankoff_gains.parquet (33 MB) holds per-gain-event records that feed M22. [src: gene_function_ecological_agora]
+- data/p2_m22_gains_attributed.parquet holds 17M gain events with recipient-rank attribution. [src: gene_function_ecological_agora]
 
-Across all mycolic-acid gains, the corresponding proportions were 48.79% recent, 31.81% older-recent, 9.60% mid, 6.12% older, and 3.68% ancient. [src: gene_function_ecological_agora]
+## Diagnostic results by control class (NB08c)
 
-Cyanobacteria PSII gains contained 2.05% ancient events, compared with 14.90% atlas-wide, consistent with a class-level donor-origin signature but not establishing donor identity. [src: gene_function_ecological_agora]
+NB08c ran Sankoff parsimony on the GTDB-r214 tree. It tested whether the order-rank anomaly was a metric artifact (parent-rank dispersion) or a methodology failure. A tree-aware Sankoff metric recovered the expected direction, with positive HGT above negative housekeeping at p = 2.1×10⁻⁵. The effect at UniRef50 is small, with Cohen's d = 0.146. [src: gene_function_ecological_agora]
 
-## Diagnostics and interpretation
+Median Sankoff/n_present by control class:
 
-The project paired Sankoff-derived gain depths with D2 annotation-density residualization and the leaf_consistency metric to diagnose bias and within-clade structure. [src: gene_function_ecological_agora]
+| Class | Median | Report's note |
+|---|---|---|
+| none (random atlas baseline) | 24.5 | top; random sparse-presence UniRefs require many gains [src: gene_function_ecological_agora] |
+| pos_tcs_hk | 19.75 | above housekeeping [src: gene_function_ecological_agora] |
+| pos_betalac | 19.0 | above housekeeping [src: gene_function_ecological_agora] |
+| hyp_cazyme | 19.0 | above housekeeping [src: gene_function_ecological_agora] |
+| neg_rnap_core | 17.5 | inversion: RNAP (RNA polymerase) ranks above CRISPR-Cas (small) [src: gene_function_ecological_agora] |
+| pos_crispr_cas | 17.0 | [src: gene_function_ecological_agora] |
+| neg_trna_synth | 14.0 | [src: gene_function_ecological_agora] |
+| neg_ribosomal | 12.8 | correctly lowest housekeeping class [src: gene_function_ecological_agora] |
+| pos_amr | 12.0 | anomalously low, attributed to Pseudomonadota detection bias [src: gene_function_ecological_agora] |
+| natural_expansion | 4.5 | correctly lowest, from broad conservation by selection [src: gene_function_ecological_agora] |
 
-Leaf_consistency was defined as the fraction of species in a recipient clade carrying a KO, and its mean value was 0.34 for recent gains and 0.20 for ancient gains. [src: gene_function_ecological_agora]
+See also [[entities/crispr-cas]] and [[entities/enzymatic-inactivation-of-antibiotics]].
 
-Hypothesis-specific leaf_consistency values were 0.88 for Cyanobacteriia × PSII, 0.41 for Bacteroidota × PUL, and 0.15 for Mycobacteriaceae × mycolic acid, against an atlas reference of 0.20. [src: gene_function_ecological_agora]
+## Relation to other methods
 
-The low Mycobacteriaceae value indicated that the family-level mycolic result was a mixture of within-family sub-clades rather than a uniform family property. [src: gene_function_ecological_agora]
+- The report cites Bansal's DTL reconciliation work as the principled methodology, with Sankoff parsimony as the lightweight tractable alternative at GTDB scale. [src: gene_function_ecological_agora] It names Bansal 2012 as the algorithmic predecessor of AleRax, which it reserved for sub-sample reconciliation. [src: gene_function_ecological_agora]
+- It positions Lawrence & Ochman 1998 as the historical composition-based HGT-detection method, with Sankoff M16 as its tree-aware successor. [src: gene_function_ecological_agora]
+- López Sánchez et al. 2026 (DOI 10.1177/15578666261426009, PMID 41955011, PubMed identifier) presents a directly parallel Sankoff-Rousseau algorithm for HGT inference using KEGG functions. [src: gene_function_ecological_agora] The report calls M22 conceptually similar and proposes benchmarking the two on a shared substrate. [src: gene_function_ecological_agora]
 
-A follow-up sub-clade analysis found producer d = +0.394 for the mycolic-positive sub-clade comprising 10 of 13 genera, compared with family-rank d = +0.309 and mycolic-low sub-clade d = +0.211. [src: gene_function_ecological_agora]
+## Caveats
 
-## Findings and limitations
+- The Sankoff approximation has no principled benchmark against modern DTL reconciliation methods. [src: gene_function_ecological_agora]
+- It lacks gene-tree rooting-uncertainty quantification. [src: gene_function_ecological_agora]
+- The report acknowledges that the methodology is a generation behind the state of the art. [src: gene_function_ecological_agora]
+- Williams et al. qualify the claim that DTL does not scale to GTDB. Principled DTL methods are scaling, but not yet to the full 18,989-leaf tree. [src: gene_function_ecological_agora]
+- The UniRef50 effect is small, with Cohen's d = 0.146. [src: gene_function_ecological_agora]
+- The pos_amr class scores anomalously low, and the report attributes this to Pseudomonadota detection bias. [src: gene_function_ecological_agora]
+- The neg_rnap_core class ranks above CRISPR-Cas, an inversion of the expected order. [src: gene_function_ecological_agora]
 
-Sankoff diagnostics recovered a small relative horizontal-gene-transfer signal for Bacteroidota × PUL CAZymes, with Cohen’s d = 0.15, after the original absolute-zero Innovator-Exchange criterion was falsified at UniRef50 resolution. [src: gene_function_ecological_agora]
+## Open Directions
 
-The Alm 2006 quantitative correlation was not reproduced across 18,989 species representatives because the analysis used a different substrate, a different gain-event definition, and a different definition of “recent.” [src: gene_function_ecological_agora]
-
-The project reported four Pearson r values of 0.288, 0.157, 0.100, and 0.105, and four Spearman r values of 0.333, 0.222, 0.152, and 0.106 for the Alm 2006 reproduction framings. [src: gene_function_ecological_agora]
-
-The qualitative TCS-HK architectural result remained supported by consumer-side KO-to-architecture concordance of r = 0.673, while producer concordance was exploratory at r = 0.093. [src: gene_function_ecological_agora]
-
-Sankoff results were not comprehensively cross-validated against DTLOR or other modern reconciliation methods, and bootstrap confidence intervals for individual M22 events were deferred. [src: gene_function_ecological_agora]
-
-Deep-rank donor identities were not resolved because per-CDS sequence data were unavailable in queryable KBase Data Lakehouse schemas. [src: gene_function_ecological_agora]
-
-M26 tree-based donor inference remained exploratory and algebraically counted potential family-mate donors, which biased classifications toward Open-Innovator assignments. [src: gene_function_ecological_agora]
-
-## Related pages
-
-- [[summaries/gene_function_ecological_agora__REPORT]] — source-project summary. [src: gene_function_ecological_agora]
-- [[concepts/gene-function-acquisition-depth]] — cross-project synthesis of acquisition-depth signatures and rank-attributed gains.
-- [[concepts/pangenome-integration]] — integration of KO presence, pangenome openness, GTDB phylogeny, and genome-context measurements.
-- [[entities/gtdb]] — taxonomic reference framework used for the 18,989-species atlas.
-- [[entities/tnseq]] — another method represented in the wider BERIL corpus for gene-function and fitness analysis.
+- Benchmark M22 outputs against López Sánchez 2026 on a shared substrate, as the report proposes. This would test whether the two Sankoff variants agree.
+- Run AleRax reconciliation on a sub-sample of KOs and compare gain counts with Sankoff results. This would close the missing DTL benchmark.
+- Quantify gene-tree rooting uncertainty on a subset of KOs. This would test the sensitivity of the gain counts.

@@ -1,0 +1,91 @@
+{
+ "sections": {
+  "counter-ion-effects": {
+   "claims": {
+    "counter_ion_effects:n156": "edit",
+    "counter_ion_effects:n18": "edit",
+    "counter_ion_effects:n58": "edit",
+    "counter_ion_effects:n79": "edit",
+    "counter_ion_effects:n95": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "cross-resistance": {
+   "claims": {
+    "metal_cross_resistance:n12": "edit",
+    "metal_cross_resistance:n13": "edit",
+    "metal_cross_resistance:n58": "edit",
+    "metal_cross_resistance:n59": "edit",
+    "metal_cross_resistance:n6": "edit",
+    "metal_cross_resistance:n64": "edit",
+    "metal_cross_resistance:n66": "edit",
+    "metal_cross_resistance:n71": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "environmental-niche-breadth": {
+   "claims": {
+    "comprehensive_metal_ecology:n557": "edit",
+    "comprehensive_metal_ecology:n563": "edit",
+    "comprehensive_metal_ecology:n570": "edit",
+    "comprehensive_metal_ecology:n577": "edit",
+    "comprehensive_metal_ecology:n588": "edit",
+    "comprehensive_metal_ecology:n593": "edit",
+    "comprehensive_metal_ecology:n693": "edit",
+    "comprehensive_metal_ecology:n79": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "key-facts": {
+   "claims": {
+    "metal_fitness_atlas:n24": "edit",
+    "metal_fitness_atlas:n31": "edit",
+    "metal_fitness_atlas:n82": "edit",
+    "metal_specificity:n75": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "comprehensive_metal_ecology:n557": "edit",
+    "comprehensive_metal_ecology:n570": "edit",
+    "comprehensive_metal_ecology:n577": "edit",
+    "comprehensive_metal_ecology:n79": "edit",
+    "counter_ion_effects:n156": "edit",
+    "counter_ion_effects:n95": "edit",
+    "metal_cross_resistance:n12": "edit",
+    "metal_cross_resistance:n58": "edit",
+    "metal_cross_resistance:n59": "edit",
+    "metal_cross_resistance:n6": "edit",
+    "metal_cross_resistance:n66": "edit",
+    "metal_fitness_atlas:n82": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

@@ -1,71 +1,53 @@
 ---
 type: "Organism"
-description: "Cystic-fibrosis pathogen and intensively studied Pseudomonas model."
-sources: ["summaries/cf_formulation_design__REPORT.md", "summaries/essential_metabolome__REPORT.md", "summaries/lignin_community_enrichment__REPORT.md", "summaries/paperblast_explorer__REPORT.md", "summaries/pseudomonas_carbon_ecology__REPORT.md"]
+description: "Opportunistic pathogen in which efflux-pump costs from PMF drain are compensated by metabolic rewiring."
+sources: ["summaries/amr_cofitness_networks__REPORT.md", "summaries/amr_fitness_cost__REPORT.md", "summaries/cf_formulation_design__REPORT.md", "summaries/essential_metabolome__REPORT.md", "summaries/pseudomonas_carbon_ecology__REPORT.md"]
+aliases: ["P. aeruginosa", "PA", "PS"]
 ---
 # Pseudomonas aeruginosa
 
-## What this entity is
+Pseudomonas aeruginosa (also written P. aeruginosa, PA, PS) is an opportunistic pathogen. Efflux-pump costs in it arise from proton motive force (PMF) drain and are rapidly compensated through metabolic rewiring, as the report cites Olivares Pacheco & Alvarez (2017). [src: amr_fitness_cost] Evidence comes from five project reports: [[summaries/amr_fitness_cost__REPORT]], [[summaries/cf_formulation_design__REPORT]], [[summaries/pseudomonas_carbon_ecology__REPORT]], [[summaries/amr_cofitness_networks__REPORT]] and [[summaries/essential_metabolome__REPORT]].
 
-**Pseudomonas aeruginosa** is the canonical organism name for the cystic-fibrosis airway pathogen targeted by protective commensal formulations designed to achieve competitive exclusion. [src: cf_formulation_design]
+## Key facts
 
-Known aliases include **PA** and **P. aeruginosa**. [src: cf_formulation_design]
+- Chronic infection with the species is the primary driver of lung function decline in cystic fibrosis (CF). [src: cf_formulation_design]
+- It chronically colonizes the airways of most CF patients by early adulthood. [src: cf_formulation_design]
+- Efflux-pump costs are metabolic and rapidly compensated through metabolic rewiring. [src: amr_fitness_cost] See [[entities/efflux-pumps]] and [[concepts/fitness-cost-of-antimicrobial-resistance-genes]].
+- GapMind analysis found 18/18 amino acid pathways complete (100%) in Pseudomonas aeruginosa (PS). [src: essential_metabolome] PS, genome GCF_000006765.1, has 745 GapMind predictions and is present in the collection. [src: essential_metabolome]
+- The P. aeruginosa genome is 6.58 Mb with 6,177 CDS, 2.5–3× larger than the commensal species in the formulation (2.1–2.7 Mb, 2,200–3,000 CDS). [src: cf_formulation_design]
 
-A stable external identifier was not provided in the source report. [src: cf_formulation_design]
+## Metabolic adaptation to the lung
 
-## Key facts from the formulation-design study
+Established airway P. aeruginosa switches to amino acid catabolism as its primary carbon source, forms biofilms and becomes increasingly antibiotic-resistant. [src: cf_formulation_design] Genomes agree with this: sugar pathways are lost while amino acid pathways stay intact. [src: cf_formulation_design, pseudomonas_carbon_ecology] See [[concepts/pathogen-metabolic-adaptation-in-the-lung-and-stability-of-competition-targets]] and [[concepts/host-adaptation-pathway-loss-in-pseudomonas-carbon-catabolism]].
 
-- The study targeted *P. aeruginosa* using planktonic inhibition assays, carbon-utilization profiling, growth kinetics, patient metagenomics and metatranscriptomics, pairwise interaction data, and pangenome analysis. [src: cf_formulation_design]
-- The experiments primarily used the PA14 strain under synthetic cystic-fibrosis sputum conditions. [src: cf_formulation_design]
-- PA14 preferentially used amino acids, with endpoint optical-density values of 0.60 for proline, 0.56 for histidine, 0.46 for ornithine, 0.40 for glutamate, 0.36 for aspartate, 0.36 for isoleucine, and 0.35 for arginine. [src: cf_formulation_design]
-- Glucose supported an endpoint optical density of 0.22, while threonine, methionine, cysteine, serine, and glycine each supported essentially no growth at less than 0.07. [src: cf_formulation_design]
-- Across 1,796 lung or respiratory *P. aeruginosa* genomes, amino-acid catabolic pathways were 97.4% conserved, and proline utilization was complete in 97% of lung isolates. [src: cf_formulation_design]
-- Lung *P. aeruginosa* showed pathway losses for sorbitol (-0.165), mannitol (-0.204), and gluconate (-0.185), consistent with metabolic streamlining toward amino-acid dependence. [src: cf_formulation_design]
-- The amino-acid target set was invariant across virulence backgrounds: GapMind score differences between ExoU+ and ExoS+ isolates were less than 0.03, with zero FDR-significant pathways. [src: cf_formulation_design]
-- Among 291 cystic-fibrosis genomes, 94% were ExoS+ and 5% were ExoU+. [src: cf_formulation_design]
-- Among 643 annotated PROTECT genomes, 304 (47%) were PAO1-like, 48 (7%) were PA14-like, and 291 (45%) were intermediate; among classifiable isolates, 86% were PAO1-like. [src: cf_formulation_design]
-- The PROTECT isolates were distributed across broader lung-*P. aeruginosa* diversity in a Pfam-based tree of 165 genomes rather than clustering in one lineage. [src: cf_formulation_design]
-- The study identified metabolic competition as a real but incomplete mechanism for inhibiting PA14: metabolic overlap with PA14 predicted planktonic inhibition across 142 isolates with correlation r = 0.384 and p = 2.3×10⁻⁶, while approximately 73% of inhibition variance remained unexplained by metabolism alone. [src: cf_formulation_design]
-- Adding genus-level taxonomy increased the metabolic model from R² = 0.274 to R² = 0.360, while five-fold cross-validation yielded CV R² = 0.145 ± 0.142. [src: cf_formulation_design]
-- PA14 outgrew the average commensal on every one of the 22 tested substrates, and no tested amino acid or simple sugar provided a clear commensal growth advantage; the most selective substrates had commensal-to-PA14 ratios of only 0.77–0.96. [src: cf_formulation_design]
-- Genomic comparisons identified myoinositol, xylitol, xylose, arabinose, fucose, and rhamnose as pathways complete in at least one core commensal species but absent or nearly absent in PA14; PA pathway completeness was 0% for myoinositol, xylitol, xylose, and arabinose, and 1% for fucose and rhamnose. [src: cf_formulation_design]
-- The source report proposed testing PAO1 and 3–5 mucoid clinical *P. aeruginosa* isolates because PA14-based inhibition measurements had not been validated against PAO1 or ExoS+ clinical strains. [src: cf_formulation_design]
-- The report notes that the inhibition assays were planktonic, whereas *P. aeruginosa* in cystic-fibrosis lungs primarily occupies structured biofilms. [src: cf_formulation_design]
+- Lung genomes lose sorbitol, mannitol and gluconate utilization, while amino acid catabolism stays invariant. [src: cf_formulation_design]
+- Across 1,796 lung genomes, amino acid catabolic pathways are 97.4% conserved (mean completeness). [src: cf_formulation_design]
+- The P. aeruginosa group shows near-complete loss of xylose, arabinose and myo-inositol catabolism (0% vs. 59-74% in the Pseudomonas fluorescens group). [src: pseudomonas_carbon_ecology]
+- The same group has dramatic reductions in ribose, galacturonate, mannitol and sorbitol pathways. [src: pseudomonas_carbon_ecology]
+- Arginine, histidine, serine and glutamate pathways remain >99.5% complete despite the loss of plant sugars. [src: pseudomonas_carbon_ecology]
+- The report finds the sugar losses conserved at the species level, not strain-specific. This contrasts with the mosaic genome with strain-specific regions of plasticity described by Mathee et al. (2008). [src: pseudomonas_carbon_ecology]
+- Literature cited in support: La Rosa et al. (2018) found convergent loss of carbon catabolism with retained amino acid utilization in CF lungs. [src: pseudomonas_carbon_ecology] Palmer et al. (2007) showed CF sputum is dominated by amino acids, especially aromatic ones. [src: pseudomonas_carbon_ecology] Flynn et al. (2016) showed reliance on amino acids and short-chain fatty acids from anaerobic mucin-fermenting bacteria. [src: pseudomonas_carbon_ecology] Rossi et al. (2021) documented progressive loss of metabolic versatility in chronic infection. [src: pseudomonas_carbon_ecology]
+- Patient metatranscriptomics showed PA downregulating 170 of 207 measured pathways during acute exacerbation. [src: cf_formulation_design]
 
-## Cross-study metabolic, ecological, and literature evidence
+## Virulence genotypes (T3SS effectors)
 
-A separate seven-organism GapMind pilot found that *P. aeruginosa* strain PS had 18/18 amino-acid biosynthesis pathways complete (100%), with 745 GapMind predictions. This **supports** the broader evidence for substantial amino-acid metabolic capacity, while **refining** it by distinguishing biosynthetic completeness from the lung-isolate study’s amino-acid catabolic conservation. [src: essential_metabolome]
+The pangenome analysis covered 6,760 genomes, 5,199 with metadata, of which 1,796 were from lung/respiratory or CF sources. Effector typing of the type III secretion system (T3SS) covered 6,760 genomes, with environmental metadata for 4,769. ExoS carriage falls and ExoU carriage rises from CF patients to other sources. [src: cf_formulation_design]
 
-The result is computational and limited to a seven-organism pilot, so it does not establish that these pathways are essential for viability or that all *P. aeruginosa* strains share the result. [src: essential_metabolome]
+| Source | ExoS+ | ExoU+ | Both | Genomes |
+|---|---|---|---|---|
+| CF patient | 94% | 5% | 0% | 291 [src: cf_formulation_design] |
+| Lung/respiratory | 82% | 16% | 1% | 1,505 [src: cf_formulation_design] |
+| Other clinical | 63% | 33% | 3% | 1,731 [src: cf_formulation_design] |
+| Environmental | 62% | 35% | 1% | 370 [src: cf_formulation_design] |
 
-A larger GapMind analysis of 12,732 genomes across 433 *Pseudomonas* species clades **supports** the formulation study’s evidence for carbon-use streamlining: the *P. aeruginosa* group had substantially less complete xylose, arabinose, myo-inositol, mannitol, and sorbitol pathways than the *P. fluorescens/putida* group, while amino-acid and core organic-acid pathways remained near-universal. [src: pseudomonas_carbon_ecology] The same analysis **refines** the host-associated interpretation by showing that the dominant carbon-profile separation is between *Pseudomonas* s.s. and *Pseudomonas_E*, rather than a clean lifestyle separation within *Pseudomonas_E*. [src: pseudomonas_carbon_ecology] Carbon profiles nevertheless retained a modest ecological signal among free-living and plant-associated species: a 999-permutation test gave p = 0.006, but a four-class Random Forest reached balanced accuracy of 0.408 +/- 0.169 versus a 0.250 chance baseline. [src: pseudomonas_carbon_ecology]
+The report detected hypervirulent exoS+/exoU+ co-expressing strains (described by Song et al. 2023) in 1.5% of genomes, concentrated in non-CF clinical settings. [src: cf_formulation_design]
 
-The lignin-enrichment experiment **supports** the condition-specific-fitness evidence: *Pseudomonas* increased from less than 0.1% in the base community to 39.3% after one lignin-enrichment round and reached 23–53% across enriched conditions, but fell from 39.3% to 23.0% when labile carbon was added. [src: lignin_community_enrichment] This community-level response **refines** the metabolic-competition claims by showing that *Pseudomonas* enrichment depends on the carbon regime; the study inferred lignin association from taxonomy rather than directly measuring pathway genes. [src: lignin_community_enrichment]
+## PROTECT isolates
 
-PaperBLAST lists *P. aeruginosa* PAO1 as the third-leading bacterium by literature coverage, with **5,928** papers. This **supports** its status as a model organism and **refines** the formulation study’s recommendation to test PAO1 by showing that PAO1 is prominent in the literature, while not establishing that it represents cystic-fibrosis clinical diversity. [src: paperblast_explorer]
+The PROTECT collection includes 655 P. aeruginosa isolates. Among 651 PROTECT genomes, 47% carry exoS and 7% carry exoU. 45% are unannotated for T3SS effectors, an annotation coverage gap for GenomeDepot gene names. Genome sizes range from 6.1–7.4 Mb (24% gene content variation). The report suggests the extra genes are likely accessory functions that affect virulence and persistence, not amino acid growth rate. [src: cf_formulation_design] See [[entities/protect-genome-depot]].
 
-## Related pages
+## Caveats
 
-This organism is the target of the protective-community strategy described in [[summaries/cf_formulation_design__REPORT]]. [src: cf_formulation_design]
-
-The seven-organism pathway analysis is summarized in [[summaries/essential_metabolome__REPORT]]. [src: essential_metabolome]
-
-The comparative *Pseudomonas* carbon-ecology analysis is summarized in [[summaries/pseudomonas_carbon_ecology__REPORT]]. [src: pseudomonas_carbon_ecology]
-
-The lignin-community experiment is summarized in [[summaries/lignin_community_enrichment__REPORT]]. [src: lignin_community_enrichment]
-
-The PaperBLAST literature-coverage analysis is summarized in [[summaries/paperblast_explorer__REPORT]]. [src: paperblast_explorer]
-
-The findings relate to [[concepts/condition-specific-fitness]] through substrate-specific growth, inhibition, lung adaptation, and carbon-regime-dependent community enrichment. [src: cf_formulation_design, lignin_community_enrichment]
-
-They relate to [[concepts/ecotype-environment-gene-content]] through subgenus-associated carbon pathway profiles and the limited environment signal among free-living species. [src: pseudomonas_carbon_ecology]
-
-They relate to [[concepts/environment-embedding-geography]] through PCA, permutation testing, and classification of isolation environments from carbon-pathway profiles. [src: pseudomonas_carbon_ecology]
-
-They relate to [[concepts/multi-omics-integration]] through combined inhibition, utilization, kinetics, metagenomics, metatranscriptomics, pangenome evidence, and paired bacterial 16S and fungal ITS community profiling. [src: cf_formulation_design, lignin_community_enrichment]
-
-They relate to [[concepts/pangenome-integration]] through comparisons of 1,796 lung or respiratory genomes and commensal pangenomes, and the 12,732-genome *Pseudomonas* carbon-pathway matrix; the lignin study proposes mapping enriched *Pseudomonas* and other genera to gene annotations in [[entities/kbase-ke-pangenome|kbase_ke_pangenome]]. [src: cf_formulation_design, pseudomonas_carbon_ecology, lignin_community_enrichment]
-
-They relate to [[concepts/metabolic-model-gapfilling]] through GapMind comparisons of pathway completeness between PA14 and candidate commensals, the PS pilot result, and standardized carbon-pathway predictions. [src: cf_formulation_design, essential_metabolome, pseudomonas_carbon_ecology]
-
-They relate to [[concepts/gene-function-acquisition-depth]] because PaperBLAST quantifies the concentration of functional literature on organisms and protein families, including the prominent but potentially nonrepresentative coverage of PAO1. [src: paperblast_explorer]
+- P. aeruginosa makes up 53% of all genomes (6,760/12,732) in the carbon-ecology dataset because of clinical importance. Many environmental species have <10 sequenced genomes, which affects the power of species-level comparisons. [src: pseudomonas_carbon_ecology] See [[concepts/clinical-and-human-associated-sampling-bias-in-genome-collections]].
+- The 28 Fitness Browser organisms are lab-adapted, phylogenetically biased toward many Pseudomonas, and ecologically limited. [src: amr_cofitness_networks]
+- In cofitness networks, a Pseudomonas efflux pump shares more cofitness partners with a beta-lactamase in the same Pseudomonas than with an efflux pump in Shewanella. [src: amr_cofitness_networks]

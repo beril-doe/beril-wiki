@@ -1,0 +1,102 @@
+{
+ "sections": {
+  "detection-and-size": {
+   "claims": {
+    "amr_strain_variation:n11": "edit",
+    "amr_strain_variation:n12": "edit",
+    "amr_strain_variation:n13": "edit",
+    "amr_strain_variation:n66": "edit",
+    "discoveries:n244": "edit",
+    "discoveries:n246": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "larger-co-regulated-programs": {
+   "claims": {
+    "amr_cofitness_networks:n3": "edit",
+    "amr_cofitness_networks:n71": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "amr_strain_variation:n11": "edit",
+    "amr_strain_variation:n86": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "mechanism-composition": {
+   "claims": {
+    "amr_strain_variation:n14": "edit",
+    "amr_strain_variation:n15": "edit",
+    "amr_strain_variation:n16": "edit",
+    "amr_strain_variation:n57": "edit",
+    "amr_strain_variation:n58": "edit",
+    "amr_strain_variation:n59": "edit",
+    "amr_strain_variation:n60": "edit",
+    "amr_strain_variation:n61": "edit",
+    "amr_strain_variation:n62": "edit",
+    "amr_strain_variation:n63": "edit",
+    "amr_strain_variation:n67": "edit",
+    "discoveries:n245": "edit",
+    "discoveries:n247": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "mobile-element-interpretation": {
+   "claims": {
+    "amr_environmental_resistome:n44": "edit",
+    "amr_pangenome_atlas:n48": "edit",
+    "amr_pangenome_atlas:n80": "edit",
+    "amr_pangenome_atlas:n91": "edit",
+    "amr_strain_variation:n73": "edit",
+    "amr_strain_variation:n74": "edit",
+    "pgp_pangenome_ecology:n75": "edit",
+    "prophage_amr_comobilization:n51": "edit",
+    "prophage_ecology:n89": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "tensions-and-limits": {
+   "claims": {
+    "amr_environmental_resistome:n122": "edit",
+    "amr_strain_variation:n116": "edit",
+    "amr_strain_variation:n117": "edit",
+    "amr_strain_variation:n67": "edit",
+    "amr_strain_variation:n86": "edit",
+    "pgp_pangenome_ecology:n131": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

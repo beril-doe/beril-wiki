@@ -1,227 +1,884 @@
 ---
 type: "Summary"
-description: "Summary of the plant_microbiome_ecotypes project, which tests compartment effects, beneficial-versus-pathogenic genome architecture, HGT, complementarity, plant-enriched gene families, dual-nature classification and within-species subclade structure across 293,059 GTDB genomes, including its Phase 2b adversarial-review corrections."
+description: "Summary of the project Plant Microbiome Ecotypes — Compartment-Specific Functional Guilds and Their Genetic Architecture."
 doc_type: "short"
 full_text: "sources/plant_microbiome_ecotypes__REPORT.md"
 ---
 # Plant Microbiome Ecotypes — Compartment-Specific Functional Guilds and Their Genetic Architecture
 
-## Overview
-
-This report analyzes plant association across 293,059 GTDB r214 genomes, identifying 1,136 plant-associated species and 7,995 plant-associated genomes across root, rhizosphere, phyllosphere, endophyte, and other plant contexts. It combines pangenome gene-cluster architecture, marker-gene surveys, eggNOG enrichment, GapMind pathway predictions, NMDC community data, MGnify metagenomes, and within-species phylogenetic analyses to test compartment effects, beneficial-versus-pathogenic genomic architecture, horizontal gene transfer, functional complementarity, plant-enriched gene families, dual-nature classifications, and host-specific ecotypes. Phase 2b adversarial review substantially revised several conclusions: compartment effects and complementarity effects are small, categorical cohort labels are not species-level discriminators, most marker associations are genus-scale, and phylogenetic-tree coverage limits subclade inference. Three adversarial-review issues were fixable and were resolved in notebooks NB13–NB15: the tautological genus-level validation (C3), the original zero-hit Pfam query (a documented limitation), and the NB12 subclade genome-ID mismatch (I6). Four statistical controls that RESEARCH_PLAN.md had specified but Phase 1 had not executed were also completed: C1, C4, I1 and within-genus label shuffling. [src: plant_microbiome_ecotypes]
+This report asks how plant compartments shape the functional gene content of plant-associated bacteria, how beneficial and pathogenic genes sit in the pangenome, and how well marker-based cohorts hold up under adversarial review. Its main answer is that most effects are smaller or narrower than the first-phase results suggested. Plant compartments shift functional profiles by about 6% of variance. Most plant-associated species carry both beneficial and pathogenic markers. Only a few markers and two species-level host associations survive the strictest tests. The genome census behind the study covered 293,059 GTDB r214 genomes. [src: plant_microbiome_ecotypes]
 
 ## Key Findings
 
-### Compartment effects are statistically significant but small
+### Phase 1 headline magnitudes were inflated and the report replaced them
 
-Using the refined 17-marker panel and Jaccard distances across 607 root, rhizosphere, and phyllosphere species, PERMANOVA gave pseudo-F = 23.2, p = 0.001, and R² = 0.071 with 999 permutations. PERMDISP detected dispersion heterogeneity with F = 15.6 and p = 0.001: root species were tightest around their centroid (mean distance 0.452), phyllosphere species were intermediate (0.503), and rhizosphere species were most variable (0.528). Distance-based redundancy analysis (db-RDA), which isolates centroid or location shifts, gave location-only R² = 0.060, p = 0.001; this represents 0.060 / 0.071 = 84% of the total PERMANOVA R², with 16% attributable to dispersion. Thus, compartments have real but weak functional separation of approximately 6% of variance. Because PERMDISP was significant, the adversarial-review issue table records this dispersion issue (C2) as documented, with the PERMANOVA R² treated as an upper bound. The analysis was run on all 607 plant-compartment species using the refined 17-marker v2 panel. The report also gives the db-RDA location-only value more precisely as R² = 0.0595 (permutation p = 0.001), representing 84% of the total PERMANOVA R². Its final verdict on the compartment hypothesis (H1) is that it is weakly supported: compartments impose statistically significant but small (~6% of variance) location shifts on plant-associated functional profiles, alongside significant dispersion heterogeneity, with root tightest and rhizosphere most variable. [src: plant_microbiome_ecotypes]
+Several early effect sizes did not survive review. The compartment PERMANOVA R² of 0.527 fell to a refined location-only R² of 0.060 (permutation p = 0.001, 999 permutations, 607 plant-compartment species). The combined location-plus-dispersion R² is 0.071, and about 84% of that effect is genuine centroid shift. H1 is judged weakly supported, and the per-function enrichments are not contradicted. The genus-pair complementarity effect, Cohen's d = −7.54, became |d| ≈ 0.4 in the corrected analysis. Most of that change came from the formula, and the redundancy direction is unchanged. The corrected genus pairs remain slightly less complementary than random pairs (permutation p < 0.001). In the same pattern, the circular 92.7% genus-level validation was replaced by an 18-species curated panel. [src: plant_microbiome_ecotypes]
 
-The earlier Phase 1 PERMANOVA on a 25-marker panel reported R² = 0.527 and pseudo-F = 235.1, p = 0.001, but excluding the three genome-rich species per compartment reduced R² to 0.072, an 86% loss. The report attributes most of the original headline effect to taxonomic sampling and dominant rhizobial or Pseudomonas clades rather than a community-wide signal. Per-marker patterns remained directional: in the original framework, root species showed ACC deaminase enrichment with OR = 69.3, T3SS enrichment with OR = 65.6, nitrogen-fixation enrichment with OR = 14.5, and quorum-sensing enrichment with OR = 24.1; Fisher's exact tests found 69 of 96 marker-by-compartment combinations significant at q<0.05. The report states that these per-function enrichments are not contradicted by the Phase 2b decomposition; only the headline magnitude of the multivariate R² was inflated. The report's discussion quotes the original result in rounded form as R²=0.53 and root ACC deaminase OR=69, and notes T3SS enrichment in phyllosphere species (OR=10.7) as well as root species (OR=65.6). It links that result to plant compartments acting as ecological filters (Trivedi et al. 2020). A separate PERMDISP test (NB08) found significant dispersion heterogeneity between cohorts (H=33.12, p=3.0e-7). The R²=0.53 may therefore partly reflect variance differences and should be interpreted as an upper bound. The compartment effect is still supported by the 69/96 significant Fisher tests. The limitations section names two of the three RESEARCH_PLAN.md safeguards as executed in NB14. The first was the top-3-species exclusion, which reduced R² from 0.527 to 0.072 (still significant, p = 0.001). The second was within-genus label shuffling, in which only 3/15 markers (nitrogen fixation, ACC deaminase, T3SS) survived. In this passage the report describes the 1,136 plant-associated species as classified across four compartments, listing root 292, rhizosphere 160, phyllosphere 157, and endophyte 29. Those four counts do not by themselves account for all 1,136 species. The genome census below also lists a plant-other category. [src: plant_microbiome_ecotypes]
+### Beneficial genes are mostly core, pathogenic genes sit nearer baseline, and HGT evidence is mixed
 
-The genome census classified 292 species and 2,446 genomes as root-associated, 160 species and 941 genomes as rhizosphere-associated, 157 species and 1,334 genomes as phyllosphere-associated, 29 species and 291 genomes as endophytes, and 498 species and 2,983 genomes as plant-other; the total was 1,136 plant-associated species and 7,995 genomes, compared with 25,375 known non-plant species and 285,064 genomes. Root communities were dominated by rhizobia (Rhizobium 47, Mesorhizobium 45, Bradyrhizobium 41 species), whereas the phyllosphere was dominated by Sphingomonas (16), Methylobacterium (13) and Pseudomonas_E (13); Pseudomonas_E was the only genus with significant representation across all compartments. The report's discussion says the phyllosphere dominance of Sphingomonas and Methylobacterium matches Knief et al. (2012), who identified methylotrophy as the defining phyllosphere function. It describes the root-dominant genera (Rhizobium, Mesorhizobium, Bradyrhizobium) as well-characterized nitrogen fixers and takes this as validating the compartment classification pipeline. [src: plant_microbiome_ecotypes]
+Beneficial gene clusters were 64.6% core, against 45.2% for pathogenic clusters (p=3.4e-125) and a genome-wide baseline of 46.8%. T4SS, coronatine toxin and effector clusters were strongly singleton-enriched. The report explains this with positive selection and host-pathogen arms races, which are suggestions only. Loper et al. found Pseudomonas biocontrol traits largely accessory, which contrasts with this result. The report suggests taxonomic scope as the reason. The HGT (horizontal gene transfer) proxies point both ways. Transposase co-occurrence is strong (OR=15.95). Markers have a singleton enrichment ratio of only 0.78. MGnify genera that are plant-associated carry more mobile elements (median 3.7 vs 2.8 per genome). The report labels H4 partial and says proxies limit what it can conclude. Cross-species context variation did not differ significantly between pathogenic and beneficial markers (Kruskal-Wallis p=0.122). [src: plant_microbiome_ecotypes]
 
-A random forest classifier using 25 binary markers predicted compartment (root/rhizosphere/phyllosphere) with 64.4% accuracy. That is above the 33% random baseline but far from deterministic. The report reads it as consistent with compartment being one of multiple factors shaping marker profiles. Cohort prediction reached 99.9% accuracy, which the report calls trivial because cohorts are defined by marker presence. [src: plant_microbiome_ecotypes]
+### Plant-enriched gene families: most signal is taxonomic, a small core is not
 
-### Beneficial functions are more core-encoded than pathogenic functions
+Of 5,671 ortholog groups tested, 5,341 were significantly associated with plant status. The report reads that near-saturation as taxonomic divergence, not plant-specific enrichment. After phylum-level control, 50 OGs remained significant. Of these, 48 remained after adding genome size. Family-level control was intractable, and genus-level effects were not run. All 50 OGs are annotated and none is hypothetical. The report reads their themes as rhizosphere metabolic competitiveness, but it has no mechanism-level proposals. [src: plant_microbiome_ecotypes]
 
-Beneficial plant-growth-promotion (PGP) gene clusters had a 64.6% core fraction, compared with 45.2% for pathogenic clusters and 46.8% for the genome-wide baseline. The per-species Mann–Whitney U comparison gave U = 83,567,419 and p = 3.38e-125, with a bootstrap 95% confidence interval of [0.089, 0.106] for the beneficial-minus-pathogenic difference. This complementary per-species comparison included only species having ≥3 markers of each type, and the report's discussion quotes the same result as p=3.4e-125. In the cluster-level table, beneficial-marker clusters were 64.6% core and 20.7% singleton (N = 60,590 clusters), colonization-marker clusters were 66.6% core and 20.8% singleton (N = 153,092), pathogenic-marker clusters were 45.2% core and 31.0% singleton (N = 374,416), and the genome-wide baseline was 46.8% core and 35.3% singleton. The 46.8% baseline is computed at the gene-cluster level across all species in the pangenome, as the fraction of all gene clusters classified as core by their respective species pangenomes, not as a species-level average; all chi-square tests against this baseline were significant (p≈0). Biofilm genes had an 83.3% core fraction, IAA biosynthesis 78.1%, nitrogen fixation 72.3%, and phosphate solubilization 70.9%; T4SS was 48.5% singleton, coronatine toxin 45.2% singleton, and effectors 39.8% singleton. [src: plant_microbiome_ecotypes]
+### Dual-nature is common, but the label does not discriminate
 
-This architecture supports a model in which beneficial functions are more stably inherited after acquisition, while pathogenic functions remain more accessory and dynamic. The report notes a taxonomic-scope tension with a study of ten Pseudomonas strains that found biocontrol traits to be largely accessory. That study is Loper et al. (2012); the report proposes, rather than demonstrates, that the discrepancy reflects taxonomic scope, because its analysis spans 25,660 species whereas Loper et al. studied 10 strains within a single species group. [src: plant_microbiome_ecotypes]
+Most plant-associated species carry both beneficial (PGP) and pathogenic markers, and the refined 17-marker panel gave 78.7% dual-nature. The report reads this as biologically real. The rate depends on method. Across all species, not only plant-associated ones, the rate was 60.3% under NB02 (15,474/25,660 species) and 25.2% under NB07. The report says the NB02 rate overestimates genuine duality and that the NB07 rate depends on arbitrary weights. The rate also depends on genome size. Plant species in the bottom genome-size quartile are 54% dual-nature, against 87% in the top three quartiles. At species level, all 14 beneficial and pathogenic ground-truth species were labeled dual-nature, so the categorical label cannot separate them. Only the continuous pathogenicity ratio separates them weakly (medians 0.50 vs 0.60, Mann-Whitney p = 0.027, N = 7 vs 7). The report calls this a small effect at a small sample size. [src: plant_microbiome_ecotypes]
 
-### HGT signals are mixed and scale-dependent
+### Few markers and few species-level signals survive strict phylogenetic controls
 
-The HGT co-occurrence proxy comprised 986,464 transposase/integrase singleton clusters (722,674 transposase and 263,790 integrase). Among 1,136 plant-associated species, species carrying singleton marker clusters were 16 times more likely to carry transposase or integrase singletons, with Fisher OR = 15.95 and p = 8.8e-20. However, marker singletons had an overall enrichment ratio of 0.78 relative to the genomic average, indicating lower rather than higher mobility overall, with Wilcoxon p < 1e-300. Context variation was higher for pathogenic markers than beneficial markers, 0.534 versus 0.450, but the difference was not significant by Kruskal–Wallis testing, p = 0.122. The report reads this mixed signal as suggesting that individual horizontal gene transfer (HGT) events are common while plant-interaction markers as a class are under stronger purifying selection than the genomic average, likely because they are functionally important once acquired. That explanation is an interpretation of indirect proxy evidence, not a direct demonstration of selection. [src: plant_microbiome_ecotypes]
+Standard genus fixed-effects logistic regression did not converge. A genus-cluster-robust GLM without L1 shrinkage then found 8 of 14 markers significant at q<0.05, and it agreed with the L1 model on 13 of 14. Within-genus shuffling kept only 3 of 15 markers: nitrogen fixation, ACC deaminase and T3SS. T3SS is marginal, because 200 permutations under-resolve the p-value and no multiple-testing correction was applied. MGnify independently supports T3SS enrichment in rhizosphere biomes. Within species, 5 of 17 testable species (29%) show subclade segregation (H7, weak support). Two of 9 species show robust host specialization: Xanthomonas campestris on Brassica and Xanthomonas vasicola on Zea mays. An earlier null for H7 came from a genome-ID mismatch. [src: plant_microbiome_ecotypes]
 
-A per-marker transposase co-occurrence analysis found the strongest HGT-proxy signal among PGP markers: DAPG biocontrol (OR=8.75), ACC deaminase (OR=6.43) and nitrogen fixation (OR=3.76). Among pathogenic markers, T4SS (OR=3.23), T6SS (OR=2.66) and effectors (OR=2.67) also showed significant enrichment. Contig co-location analysis found 498,677 marker-transposase pairs on shared contigs across 18,569 species. T4SS had the most co-located pairs (84,411) and the closest median distance (238 genes). Fifteen marker-transposase pairs were at gene-number distance 1 (immediately adjacent). They spanned effectors, T6SS, T3SS, quorum sensing, cellulase and T4SS, in species including Rhizobium ecuadorense, Phytobacter ursingii and Burkholderia puraquae. Like the other proxies, co-location is indirect evidence of mobility, not an observed transfer. [src: plant_microbiome_ecotypes]
+### Annotation and data gaps
 
-The MGnify genus-level analysis found a higher mobilome burden in plant-associated genera than in non-plant genera, with median 3.7 versus 2.8 mobile elements per genome and Mann–Whitney p = 1.49×10⁻⁵. The report explicitly contrasts this with genome-level studies reporting fewer mobile elements in plant microbiota genomes and interprets the discrepancy as potentially arising from genus-versus-genome scale: accessory elements may be diverse across plant-associated genera while individual adapted strains stabilize useful functions into the core genome. The report cites Levy et al. 2018 and Bograd et al. 2025 as the genome-level studies, and Rajabal et al. 2024 for frequent HGT in rhizosphere/soil genera. It suggests that the contrast may reflect the difference between rhizosphere/soil genera, where HGT is frequent, and endosphere-focused genome-level comparisons; this explanation is proposed rather than tested. The cross-validation drew on the MGnify genome catalogue, comprising 20,473 species across 4 biomes. The taxonomy bridge linked these MGnify species to 1,185 pangenome genera, with 9,603 MGnify species in matched genera. Biome composition was soil 19,472 species (4,229 genera), tomato rhizosphere 579 species (309 genera), maize rhizosphere 336 species (212 genera) and barley rhizosphere 86 species (52 genera). The mobilome analysis covered the soil biome only, with 563 pangenome genera having data. ISEScan, ICEfinder and geNomad detected 17,323 mobilome entries there, including IS elements (IS110, IS701, IS1634, IS256, IS3), plasmids, prophages, terminal inverted repeats and viral sequences. The report separately states that HGT was assessed without GeNomad mobile-element annotations, which concerns the transposase/integrase proxy analysis; it does not reconcile that caveat with this MGnify geNomad usage. [src: plant_microbiome_ecotypes]
+Of 22 marker Pfams audited, 12 are absent from `bakta_pfam_domains` despite abundance in InterProScan. The report gives a reduced Pfam profile set in bakta as the likely cause. The original zero-hit query had a separate cause, which was versioned Pfam IDs. The report closed its five adversarial-review issues on 2026-04-25. [src: plant_microbiome_ecotypes]
 
-### Co-occurring genera show weak redundancy rather than complementarity
+## Compartment effects on functional profiles of plant-associated bacteria
 
-All 69 genera observed in 348 soil/rhizosphere samples had GapMind data across 80 pathways; the 1,048 co-occurring pairs had mean complementarity of 10.72, below the permutation null (1,000 iterations preserving richness) of 12.74±0.27. The corrected complementarity analysis found that co-occurring plant-associated genus pairs in NMDC soil communities were slightly less complementary than random pairs, with Cohen’s d ≈ −0.4 and permutation p < 0.001. Recomputing the original max-aggregated analysis with the correct raw pair-level standard deviation gave d ≈ −0.43, while prevalence-weighted aggregation gave d = −0.39. The report's discussion still cites the original d = −7.54 as indicating strong redundancy, consistent with Louca et al. (2018), who argued that functional redundancy is an emergent property of microbial systems; that magnitude was later revised. The original NB06 value of d = −7.54 was caused mainly by dividing by the standard deviation of permutation means rather than the raw pair-level standard deviation: approximately 90% of the apparent 20-fold reduction came from the formula correction and approximately 10% from the aggregation change. The report states that the prevalence-weighted re-test (NB14) and the Cohen's d formula correction reduced the original implausible |d|=7.54 to |d|≈0.4. It adds that the direction, redundancy, is robust at this resolution, meaning the 80-pathway GapMind pathway level used in the analysis. The adversarial-review issue table records the max-aggregation issue (I1) as only a partial fix: prevalence-weighted aggregation with a consistent Cohen's d formula gave an approximately 10% reduction in effect size, with the direction unchanged, while most of the shift from −7.54 to −0.39 came from the formula change rather than the aggregation change. [src: plant_microbiome_ecotypes]
+Plant compartments shift the functional profiles of plant-associated bacteria by a small but real amount. The refined analysis puts the location-only effect at about 6% of variance. The report judges hypothesis H1 weakly supported. The original PERMANOVA R² of 0.527 was largely an artifact of a few genome-rich species, and the report replaced it with the refined estimate. The per-function enrichments stand. [src: plant_microbiome_ecotypes]
 
-BacDive metabolite-utilization data agreed with GapMind predictions at 83.1% consistency, supporting the reliability of the pathway completeness scores, although the GapMind core-level completeness score was 0% across compartments and may be too stringent for broad taxonomic comparisons. The initial Phase 1 C-score analysis for PGP–pathogen exclusion was not feasible: only 0 PGP-dominant and 2 pathogen-dominant genera were represented in the NMDC co-occurrence data, with the remaining 67 dual-nature. The refined C-score test remained structurally underpowered: among 69 NMDC co-occurring genera, there were 0 PGP-dominant, 3 pathogen-dominant, and 66 dual-or-mixed genera. The report states that the dual-nature class swamps the others whether the Phase 1 25-marker or the Phase 2 17-marker panel is used, so the underpowering is structural in this dataset rather than a marker-panel artifact. This formal re-test on the Phase 2 refined cohorts showed the same pattern as Phase 1, so the design target of ≥5 PGP-only genera in NMDC for C-score analysis (verification #12) was not met; the report presents this failure as a result and states that it does not change the complementarity hypothesis (H3) verdict. [src: plant_microbiome_ecotypes]
+### Earlier headline result and its replacement
 
-### Plant-enriched gene families retain signal after phylum and genome-size controls
+An earlier result held that the compartment-specific enrichment (R²=0.53) fit plant compartments acting as ecological filters. The report replaced it. The original NB04 PERMANOVA on the Phase 1 25-marker panel gave R² = 0.527 (pseudo-F = 235.1, p = 0.001). NB14 then excluded the top-3 genome-rich species per compartment. R² fell to 0.072, an 86% loss, and stayed significant at p = 0.001. The report calls the original value an inflated-magnitude artifact of the Phase 1 panel and of the few genome-rich species that dominated the distance matrix. The dominant clades were rhizobial and Pseudomonas. [src: plant_microbiome_ecotypes]
 
-Server-side aggregation of 93M eggNOG annotations produced OG-level prevalence for 5,671 eggNOG ortholog groups (OGs) passing the 5% prevalence filter. Of these, 5,341, or 94.2%, were significant in raw plant-versus-non-plant Fisher's exact tests with Benjamini–Hochberg false-discovery-rate (BH-FDR) correction, and 3,840 had OR > 2. The report treats this near-saturation as evidence of broad taxonomic compositional differences rather than plant-specific enrichment; it states that the test is effectively detecting taxonomic divergence and that the meaningful signal comes from the phylum-controlled subset. Top raw enriched OGs included COG3569 (OR=8.92), COG1764 (OR=9.29), COG5343 (OR=7.74), COG0654 (OR=12.66), and COG1845 (OR=14.47). After phylum-level control, 50 enriched gene families retained significance; COG3569, a COG (Clusters of Orthologous Groups) family, had Fisher OR = 8.92 and phylogenetically controlled OR = 6.01, with q = 7.7e-242, and occurred in 54% of plant-associated species versus 12% of non-plant species. The report describes these 50 as novel OGs, all with p<0.05 and OR>1. The paired adversarial review flagged the "novel OGs" wording as overstated (issue I2), and the report reframes these groups as "enriched gene families". It interprets the attenuation from Fisher OR to phylogenetically controlled OR for COG3569, 8.92 to 6.01, as partial phylogenetic confounding, because plant-associated species cluster taxonomically. In the report's reading, a substantial ecological signal persists after correction. However, although all 50 top OGs survived phylum-level logistic regression with 28 large phyla as fixed effects, all of those models showed convergence warnings (likely due to quasi-separation when some phyla are entirely plant-associated or entirely non-plant), so the report states that their p-values and odds ratios, including the controlled OR of 6.01, should be treated as approximate. [src: plant_microbiome_ecotypes]
+The refined analysis covered all 607 root, rhizosphere and phyllosphere species. It used the refined 17-marker v2 panel and Jaccard distance. PERMANOVA gave pseudo-F = 23.2, p = 0.001 (999 permutations) and R² = 0.071. This matches NB14's exclude-top-3 result of 0.072. The report attributes the drop from 0.527 to the marker panel and genome-count distribution, not to sample size. [src: plant_microbiome_ecotypes]
 
-All 50 enriched gene families were annotated using eggNOG descriptions, InterProScan domain hits across 18 databases, GO terms and MetaCyc pathways. Of these, 50/50 had eggNOG descriptions and InterProScan domains, 48/50 had GO terms (699 unique), and 39/50 had MetaCyc pathways. The 1,206,652 gene clusters carrying these OGs span 14,329–16,166 species per OG. Their dominant themes were unknown-function COG category S, 19/50 or 38%; electron transport and energy metabolism, 7/50 or 14%; inorganic ion transport, 6/50 or 12%; carbohydrate metabolism, 4/50 or 8%; and secondary metabolite biosynthesis, 3/50 or 6%. The report highlights cytochrome c oxidase subunits, NADH dehydrogenase, ubiquinol–cytochrome c reductase, and IscA iron-sulfur cluster biosynthesis as candidate contributors to rhizosphere or microaerobic competitiveness. The report states that Phase 2 annotation (NB09) found all 50 OGs to be well-characterized proteins, none hypothetical, and that every OG has a characterized function. Even so, the 19/50 unknown-function groups have characterized domains but no clear plant-interaction mechanism, and the report presents them as candidates for experimental characterization. More broadly, the report frames the 50 enriched OGs as candidates for previously unrecognized plant-interaction functions rather than demonstrated mechanisms. It suggests that the dominant themes (electron transport, iron-sulfur biosynthesis, ion transport) point to enhanced metabolic competitiveness in the rhizosphere rather than plant-specific signaling, and it highlights the enrichment of the high-affinity cytochrome oxidases COG1845 and COG0843 in this context; the competitiveness reading is an interpretation, not a test. It describes the inorganic ion transport theme as consistent with the nutrient-acquisition demands of rhizosphere colonization. [src: plant_microbiome_ecotypes]
+### Location versus dispersion
 
-Electron transport and energy metabolism accounted for 7/50 (14%) of the plant-enriched OGs. Named hits include cytochrome c oxidase subunit COG1845/ctaE, with OR=14.5 and presence in 93.2% of plant versus 48.7% of non-plant species. They also include COG0843/ctaD, with OR=13.7, NADH dehydrogenase COG0649, and ubiquinol-cytochrome c reductase COG0723. The report links the enrichment of high-affinity terminal oxidases to Preisig et al. (1996), who showed that cbb3-type cytochrome oxidases enable respiration in microaerobic root nodule environments. COG0316/iscA, an iron-sulfur cluster biosynthesis group, occurred in 94.3% of plant-associated species. The report's future-directions text states that the enrichment of high-affinity cytochrome oxidases (COG1845, COG0843) in plant-associated species suggests microaerobic adaptation as a key niche axis. The microaerobic-adaptation mechanism remains a hypothesis: the report states that experimental measurement of oxygen tolerance ranges in plant-associated versus non-plant strains would test it. All 50 OGs had core gene fractions of 60.1–83.1% against a 46.8% baseline, which the report reads as reinforcing stable core inheritance of plant-enriched functions. Cross-reference with MGnify rhizosphere KEGG modules found 8 modules from novel OGs present in rhizosphere species. [src: plant_microbiome_ecotypes]
+Most of the residual effect is a true shift in centroid location. db-RDA on PCoA scores gave location-only R² = 0.060 (permutation p = 0.001, 999 permutations). A further claim gives the value as 0.0595. The location fraction was 0.060 / 0.071 = 84%. The report concludes that the 0.071 effect is real and not mainly a dispersion artifact. About 84% is genuine location shift and 16% is dispersion heterogeneity. [src: plant_microbiome_ecotypes]
 
-An earlier Phase 2b draft used a prevalence-based Bernoulli simulation for the per-OG test, which the paired adversarial review flagged as circular by construction; it was replaced with the real per-species OG matrix from NB03 and re-run. In the re-run, a real per-species logistic regression regressed each gene family's presence vector on plant status, log₁₀ genome size, and top-10 phylum dummies across 22,384 species with complete covariates (1,134 plant-associated, 21,250 non-plant), and converged for 48/50 gene families. All 48 retained positive plant-association coefficients with absolute coefficient > 0.2 and Benjamini–Hochberg false-discovery-rate (BH-FDR) q < 0.05; controlled odds ratios for the top ten ranged from 4.4 (COG5516) to 6.6 (COG1845, cytochrome oxidase ctaE), and q-values were as small as 10⁻⁹⁶ (COG3569). The report summarizes this as 48 of 50 OGs (96%) retaining a large, significant positive plant-association coefficient after phylum and log₁₀(genome size) control. The genome-size coefficient was strongly positive, with a median of 3.4 on the log₁₀ scale, so plant-associated species do have larger genomes. That genome-size effect was absorbed by the log₁₀(genome size) term and did not explain away the plant-association effect: both coefficients were simultaneously large and positive. The two non-convergent cases, COG2351 and COG5343, had strong raw prevalence gaps, with prevalence 3× higher in plant than in non-plant species (62% vs 23% and 64% vs 21% respectively), and singular design matrices; the report proposes perfect separation by a phylum dummy as the likely cause, which is an explanation rather than an established one. The report therefore interprets them as numerical failures rather than biological rejections. Controlled effects for these two OGs were not estimated. The adversarial-review issue table records C4 (genome-size confound) as fixed by this real per-species test and pairs it with a quartile analysis: the dual-nature rate was 54% in the bottom genome-size quartile versus 87% in the upper quartiles (the table writes "top"; the Caveats below describe this group as the top three quartiles), which the table treats as confirming an observational genome-size gradient. [src: plant_microbiome_ecotypes]
+PERMDISP confirmed dispersion heterogeneity among compartments (F = 15.6, p = 0.001). [src: plant_microbiome_ecotypes] Mean centroid distances were:
 
-### Refined markers confirm widespread dual-nature genomes but not a useful categorical classifier
+| Compartment | Mean centroid distance |
+|---|---|
+| Root (tightest) | 0.452 [src: plant_microbiome_ecotypes] |
+| Phyllosphere (intermediate) | 0.503 [src: plant_microbiome_ecotypes] |
+| Rhizosphere (most variable) | 0.528 [src: plant_microbiome_ecotypes] |
 
-The Phase 1 marker survey searched a curated set of 91 marker genes, described as 39 PGP, 44 pathogenic and 9 colonization markers (category counts that do not add up to the stated total), across bakta annotations, Pfam domains, KEGG KOs and product descriptions, yielding 588,098 marker gene clusters across 25,660 species. No Pfam domain hits were found, which the report attributes to the query format in bakta_pfam_domains rather than to the separate domain-coverage gap, so classification relied on gene name, KEGG KO and product keyword matches. The most prevalent functional categories were T6SS products (80,324 clusters), chemotaxis (69,986), quorum sensing (57,201), T3SS products (52,247) and T4SS (48,145); among PGP functions, phosphate solubilization (23,876), phenazine (12,727), biofilm (7,512) and nitrogen fixation (6,139) were the most common. The initial 91-marker panel included ubiquitous bacterial functions that classified even Escherichia and Salmonella as 100% dual-nature: flagella, chemotaxis, T6SS, biofilm, quorum sensing, and T2SS. It was reduced to 17 plant-specific markers, 9 PGP and 8 pathogenic, by removing 6 ubiquitous categories that had only 1.2–2.4× enrichment in plant vs non-plant species, and KEGG module gating required at least three genes for T3SS, at least two genes for nitrogen fixation, and three genes for T4SS. Under the T3SS (M00332) gate, T3SS-positive species decreased from 10,300 to 1,661. The report labels this change as −8,855 false positives and an 86% reduction, but those stated figures do not agree with the stated before-and-after counts, so the exact size of the change should be treated as unresolved. Under the nitrogen fixation (M00175) gate, nitrogen-fixation positives decreased by 346, or 14%. The T4SS (M00333) gate had minimal impact because most hits were already multi-gene. Across all 25,660 species, the refined cohorts were dual-nature 12,463 (48.6%), pathogenic 6,272 (24.4%), beneficial 3,394 (13.2%) and neutral 3,531 (13.8%). Despite stricter marker definitions, 878 of 1,115 plant-associated species, or 78.7%, were dual-nature, with 108 pathogenic, or 9.7%; 94 beneficial, or 8.4%; and 35 neutral, or 3.1%. The report describes this as an increase from 60.3% and attributes it to retained markers that genuinely co-occur in plant-associated genomes: phosphate solubilization at 57.9% prevalence, CWDE (cell-wall-degrading enzyme) cellulase at 63%, phenazine at 63%, and T4SS at 45.8%. On that basis it concludes that the high dual-nature rate is biologically real. However, the 60.3% comparator is the NB02 rate of 15,474/25,660 species overall, not a rate among the same plant-associated population. Because the two populations differ, the comparison does not establish a within-population increase caused by marker refinement. [src: plant_microbiome_ecotypes]
+The report states that root, rhizosphere and phyllosphere are functionally distinct in centroid terms, with a small effect of ~6% of variance. Because PERMDISP was significant, it treats PERMANOVA R² as an upper bound. An earlier NB08 PERMDISP test also found significant between-cohort dispersion heterogeneity (H=33.12, p=3.0e-7). That meant the R²=0.53 might partly reflect variance differences. [src: plant_microbiome_ecotypes]
 
-The broader NB02 binary-presence scheme classified 15,474 of 25,660 species, or 60.3%, as dual-nature because they carried at least one PGP and one pathogenic marker. The more assumption-laden NB07 composite scoring scheme classified 38.0% as neutral, 29.5% as pathogenic, 25.2% as dual-nature, and 7.3% as beneficial. The difference reflects the distinction between carrying both marker types and scoring highly on both genomic and metabolic axes. The report calls this a 35 percentage point difference between schemes. NB07 weighted 40% PGP markers, 20% core fraction, 15% complementarity, 10% metabolic breadth, and a 15% pathogen penalty, with adaptive thresholds set at the median of non-zero scores. The report describes NB02 as more inclusive and NB07 as more discriminating but also more assumption-laden. The NB07 passage does not state its denominator. Elsewhere the report states that 65–85% of plant-associated species per compartment carry both PGP and pathogenic marker genes. The report's 30 genus dossiers showed that plant-associated genera nearly universally carry both PGP and pathogenic markers. In the dossier table, PGP ratio = sum(n_pgp) / sum(n_pgp + n_pathogen) across plant-associated species in the genus. Values < 0.5 indicate a genus that is more pathogen-marker-rich than PGP-marker-rich (e.g., Xanthomonas at 0.28, Chryseobacterium at 0.23). Cluster-robust markers are those that survive the cluster-robust GLM at q < 0.05 BH-FDR (NB14, item 18). MGnify BGC counts come from the soil biome only, and "—" means the genus is not in MGnify soil. The full 30-genus dossier, with all 23 columns, is in data/genus_dossiers_v2.csv. Dossier rows include Chryseobacterium (11 plant-associated species, dual-nature cohort, PGP ratio 0.23, markers cellulase, pectinase, effector and phenazine, and 8 MGnify soil-biome BGCs), Frankia (10 plant-associated species, dual-nature, PGP ratio 0.60, markers cellulase, pectinase, N-fix, phenazine and phosphate-sol), Agrobacterium (10 plant-associated species, dual-nature, PGP ratio 0.32, markers cellulase, pectinase, effector, phenazine and phosphate-sol, with A. pusense listed in its row) and Xanthomonas (12 plant-associated species, dual-nature, PGP ratio 0.28, markers cellulase, pectinase, effector, phenazine, phosphate-sol and T3SS, with H7-significant X. campestris and X. vasicola and the corresponding X. campestris × Brassica and X. vasicola × Zea mays H6 host associations). The report's discussion also calls the finding that 60–85% of plant-associated bacteria carry both PGP and pathogenic markers perhaps its most striking; that range differs from the 65–85% per-compartment statement, and marker carriage alone does not establish phenotypic duality. It names three key dual-nature genera. [src: plant_microbiome_ecotypes]
+### Per-function enrichments
 
-- Pseudomonas_E, 358 species, with PGP markers HCN, phenazine, and phosphate solubilization and pathogenic markers T2SS, T3SS, T6SS, and effectors.
-- Bradyrhizobium, 73 species, with nitrogen fixation and ACC deaminase alongside T3SS, T4SS, and CWDE.
-- Streptomyces, 261 species, with phenazine and phosphate solubilization alongside CWDE and T3SS. [src: plant_microbiome_ecotypes]
+The report describes 1,136 plant-associated species. They span the four named compartments plus Plant_other. The named compartments hold root 292, rhizosphere 160, phyllosphere 157 and endophyte 29. [src: plant_microbiome_ecotypes] In NB04, Fisher's exact tests found 69 of 96 marker × compartment combinations significant (q<0.05). [src: plant_microbiome_ecotypes] In that original framework, root species showed these enrichments:
 
-A curated validation panel of 18 model organisms with experimentally confirmed phenotypes (7 beneficial, 7 pathogenic, 4 neutral) was used, and all 18 were found in the refined cohort data. The report's primary finding was that categorical cohort assignment is uninformative at the species level: all 14 known beneficial or pathogenic species were assigned to the dual-nature class, while all four neutral controls were misclassified: Escherichia coli K-12 and Mycobacterium tuberculosis as dual-nature, Deinococcus radiodurans as beneficial, and Thermus thermophilus as pathogenic. The continuous pathogenicity ratio, n_pathogen / (n_pgp + n_pathogen), was lower in known beneficial species than in known pathogens, with medians of 0.50 and 0.60, respectively; Mann–Whitney U = 9 and p = 0.027 for N = 7 versus 7. The report therefore treats categorical cohorts as a coarse screen and the continuous pathogen ratio as the discriminating signal. The adversarial-review issue table nonetheless records this C3 fix (circular genus-level validation) as partial: the continuous pathogen-ratio Mann–Whitney test (p=0.027, N=7+7) replaces the tautological relaxed-accuracy figure, while categorical cohort assignment remains uninformative at species level. The seven known beneficial species were P. simiae WCS417, P. protegens CHA0, B. velezensis FZB42, A. brasilense Sp245, R. leguminosarum, P. phytofirmans PsJN, and S. meliloti. The seven known pathogens were P. syringae, R. solanacearum, X. campestris, A. tumefaciens, E. amylovora, P. carotovorum, and C. michiganensis. The report calls the continuous-ratio difference a small effect at small sample size. It also states that the earlier Phase 1 figure of 92.7% genus-level agreement was tautological, because cohorts are defined from marker presence. An earlier Phase 2b draft reported a "77.8% relaxed accuracy" figure, which counted dual-nature as correct for both beneficial and pathogenic ground truth. The paired adversarial review noted that this rule cannot fail for any species assigned to dual-nature. The figure is therefore arithmetically 14/18 but methodologically tautological, contains no discriminative information, and is withdrawn. The report does not treat the neutral-control misclassifications as failures of the panel to detect plant adaptation. It attributes them to the generality of the marker set: flagella, secretion, chemotaxis and biofilm functions overlap with "beneficial" or "pathogenic" markers in all bacteria. The report proposes a stronger follow-up validation that would add near-pure beneficial organisms (Methylobacterium extorquens) and near-pure pathogens (Xylella fastidiosa) with known minimal PGP or pathogenicity machinery. [src: plant_microbiome_ecotypes]
+- ACC deaminase, OR (odds ratio) = 69.3. [src: plant_microbiome_ecotypes] The report links this to ethylene modulation in root colonization. [src: plant_microbiome_ecotypes]
+- T3SS (type III secretion system), OR = 65.6. [src: plant_microbiome_ecotypes]
+- Nitrogen fixation, OR = 14.5. [src: plant_microbiome_ecotypes]
+- Quorum sensing, OR = 24.1. [src: plant_microbiome_ecotypes]
 
-The marker association results were also scale-dependent. The report states that NB10's statsmodels logit with genus fixed effects failed to converge, in its wording for 0/14 markers (a wording the report's own data table contradicts; see Caveats), and attributes this to plant association being heavily confounded with genus-level taxonomy. Phase 2b ran three increasingly strict tests of the plant-association signal after phylogenetic control. First came an L1-regularized logit (scikit-learn, saga, C=1.0) with top-20 genus dummies plus log₁₀(genome_size) and a 100-replicate bootstrap. It found 9/14 markers with bootstrap 95% CIs excluding zero. The report cautions that L1 bootstrap CIs are biased near zero (Chatterjee & Lahiri 2011) and that n_bootstrap=100 is small. The paired adversarial review flagged this L1-bootstrap version as suggestive rather than confirmatory. [src: plant_microbiome_ecotypes]
+Phyllosphere species were enriched in T3SS with OR=10.7. The report says T3SS serves both pathogenic injection and beneficial symbiotic signaling, such as rhizobial Nod factor delivery. It states that the revised decomposition does not contradict these per-function enrichments. Only the headline magnitude of the multivariate R² was inflated. The compartment effect remains supported by the 69/96 Fisher result. The same NB14 run found that only 3/15 markers survived the strict within-genus label-shuffling null. These were nitrogen fixation, ACC deaminase and T3SS. [src: plant_microbiome_ecotypes]
 
-Second, item 18 of the open-issues list closed C1 with a cluster-robust generalized linear model (GLM). This was an unpenalized statsmodels binomial GLM with top-10 phylum fixed-effect dummies plus log₁₀(genome_size) and cluster-robust covariance with 7,555 genus clusters across 24,554 species. It gives proper Wald p-values and 95% Wald CIs with no L1 shrinkage. The report calls it the pragmatic frequentist analogue of a phylogenetic generalized linear mixed model (PGLMM) at species scale. It found 8/14 markers significant at BH-FDR q < 0.05 with absolute coefficient > 0.2, including ACC deaminase OR = 8.01, T3SS OR = 2.71, nitrogen fixation OR = 2.71, phenazine OR = 2.12, CWDE cellulase OR = 1.87, phosphate solubilization OR = 1.68, CWDE pectinase OR = 1.59, and effector OR = 1.35. 13 of 14 markers agreed with the L1 verdict. The one disagreement was iaa_biosynthesis, with a significant L1 coef = 0.61 but a cluster-robust coef = −0.09, p = 0.82, not significant. The report reads this as the kind of L1-shrinkage-near-zero artifact the adversarial review had flagged. The report presents the 8/14 result as stricter than the suggestive 9/14 L1-bootstrap result. It regards a full PGLMM with GTDB-tree-derived random-effect covariance as theoretically stronger, but intractable because the 25K x 25K dense covariance matrix is too large. The genus-level cluster-robust GLM is therefore the practical analogue. [src: plant_microbiome_ecotypes]
+### Literature consistency and prediction
 
-- Cluster-robust GLM results for all 14 markers (coefficient; OR; 95% CI; BH-FDR q):
-- Robust significant: acc_deaminase 2.08; 8.01; [4.19, 15.32]; 2.1×10⁻⁹.
-- Robust significant: t3ss 1.00; 2.71; [1.94, 3.80]; 2.6×10⁻⁸.
-- Robust significant: nitrogen_fixation 1.00; 2.71; [1.54, 4.78]; 1.3×10⁻³.
-- Robust significant: phenazine 0.75; 2.12; [1.69, 2.64]; 5.9×10⁻¹⁰.
-- Robust significant: cwde_cellulase 0.63; 1.87; [1.46, 2.40]; 2.5×10⁻⁶.
-- Robust significant: phosphate_solubilization 0.52; 1.68; [1.20, 2.35]; 4.8×10⁻³.
-- Robust significant: cwde_pectinase 0.46; 1.59; [1.25, 2.01]; 3.4×10⁻⁴.
-- Robust significant: effector 0.30; 1.35; [1.09, 1.67]; 1.2×10⁻².
-- Not significant: dapg_biocontrol −0.02; 0.98; [0.41, 2.33]; 0.96.
-- Not significant: t4ss −0.02; 0.98; [0.72, 1.34]; 0.96.
-- Not significant: hydrogen_cyanide −0.04; 0.96; [0.52, 1.76]; 0.96.
-- Not significant, labelled an L1 false positive: iaa_biosynthesis −0.09; 0.91; [0.40, 2.06]; 0.96.
-- Not significant: siderophore −0.33; 0.72; [0.44, 1.17]; 0.26.
-- Not significant: acetoin_butanediol −0.38; 0.69; [0.46, 1.03]; 0.11. [src: plant_microbiome_ecotypes]
+Sphingomonas and Methylobacterium dominated the phyllosphere. The report says this matches Knief et al. (2012), who identified methylotrophy as the defining phyllosphere function. Rhizobium, Mesorhizobium and Bradyrhizobium were root-dominant genera and well-characterized nitrogen fixers. The report says this validates its compartment classification pipeline. It says its H1 signatures align with Trivedi et al. (2020) and Knief et al. (2012) and extend them to a genome-scale analysis of 1,136 species. Thirty plant-associated genera were profiled in detail. A Random Forest using 25 binary markers predicted compartment (root, rhizosphere, phyllosphere) with 64.4% accuracy. This is above the 33% random baseline but far from deterministic, which the report reads as compartment being one of several factors shaping marker profiles. [src: plant_microbiome_ecotypes]
 
-Third, within-genus label shuffling retained only 3 of 15 testable markers: nitrogen fixation (perm p < 0.001), ACC deaminase (perm p < 0.001) and T3SS (perm p = 0.005). The other 12 markers failed the test: phenazine, IAA biosynthesis, CWDE cellulase, CWDE pectinase, effector, DAPG biocontrol, hydrogen cyanide, siderophore, acetoin/butanediol, phosphate solubilization, T4SS and phytotoxin. The report identifies three markers carried by specific plant-associated species within genera where non-plant species do not reliably have them: the nif nitrogen-fixation operon, the ACC deaminase enzyme, and the hrp/hrc T3SS structural cluster. They are the only such markers. The test used n = 200 permutations, which is under-resolved for p ≤ 0.005, so T3SS is marginal; no multiple-testing correction was applied across the 15 markers, and Bonferroni α = 0.0033 would demote T3SS while nitrogen fixation and ACC deaminase remain significant. The report's combined three-tier verdict is 3 markers species-level robust under any test: nitrogen fixation, ACC deaminase and T3SS, which have large coefficients, proper Wald CIs not crossing zero, and survive within-genus permutation. Five markers are cassette-level: phenazine, CWDE cellulase, CWDE pectinase, phosphate solubilization and effector are robust under the cluster-robust GLM but fail the within-genus shuffle, meaning that when a genus is plant-associated the cassette tends to be acquired but is not species-specific within the genus; the report calls this genus-acquired plant adaptation still ecologically meaningful but not a species-level distinguisher. A further 6 markers were not significant in any test: DAPG biocontrol, T4SS, hydrogen cyanide, IAA biosynthesis, siderophore and acetoin/butanediol, which had been suggested by L1-bootstrap (IAA) or were known weak signals. The cluster-robust GLM is reported over 14 markers, whereas the within-genus shuffle is reported as 3/15. The report concludes that the headline dual-nature rate (78.7%) should be read as a genus-level genomic background associated with plant-associated lineages. The same applies to the compartment-specific marker enrichments. Neither is species-level functional evidence of plant adaptation. The adversarial-review issue table records C1 (phylogenetic confounding) as fixed under this three-tier scheme: 8/14 markers survive the genus-clustered GLM at q<0.05 with proper Wald CIs, with iaa_biosynthesis as the one L1 false positive, and combined with the within-genus shuffle (3/15) the verdict is 3 species-level, 5 cassette-level and 6 not robust markers. [src: plant_microbiome_ecotypes]
+### Limits
 
-The report's mechanism-hypothesis table assigns High confidence to four mechanisms: nitrogen fixation (nifHDK) and siderophore iron acquisition as beneficial, and T3SS effector injection and cell wall degradation (CWDE) as pathogenic. It assigns Medium confidence to four more: ACC deaminase stress relief and biocontrol antimicrobials (DAPG/phenazine) as beneficial, and context-dependent T6SS and PGP + secretion system co-occurrence as dual-nature. These ratings concern proposed mechanisms, not tested ones, and they address a different question from the statistical plant-association tests above. [src: plant_microbiome_ecotypes]
+- The planned genus-level logistic-regression phylogenetic control was not completed because of a code error (undefined `logit` import). The H1 enrichments are therefore not phylogenetically controlled beyond the PERMANOVA test. [src: plant_microbiome_ecotypes] The report documents this issue and uses PERMANOVA rather than logit as the primary compartment-profiling test. [src: plant_microbiome_ecotypes]
+- GapMind pathway completeness was 0% at the core level across all compartments. The report suggests the core-level threshold is too stringent for this broad taxonomic comparison. [src: plant_microbiome_ecotypes]
 
-A Phase 1 sensitivity analysis reclassified T3SS, T6SS and T2SS from "pathogenic" to "colonization" markers. This changed 16.4% of dual-nature species to PGP-only, but plant-associated species remained 86.0% dual-nature. The report takes this as showing that the dual-nature finding is not driven solely by secretion-system annotations. In dual-nature species, the most prevalent pathogenic markers were T6SS products (64%), T2SS (55%), T3SS products (50%) and chemotaxis (52%). The most prevalent PGP markers were quorum sensing (49%), phenazine (34%) and flagella (40%). The report notes that chemotaxis and flagella, which are general motility functions, contribute substantially to the dual-nature classification. These analyses used the Phase 1 panel, and several of its ubiquitous categories were later removed. [src: plant_microbiome_ecotypes]
+## Core versus accessory architecture of beneficial and pathogenic genes
 
-A PGP-versus-pathogen composite-score scatter placed B. subtilis, R. leguminosarum, B. japonicum and S. meliloti in the expected quadrants. After marker refinement, positive controls were Rhizobium 97% beneficial+dual, Bradyrhizobium 100%, Azospirillum 100% and Mesorhizobium 99%. Negative controls improved: Escherichia was PGP-only 25% (down from ubiquitous dual-nature in Phase 1), Salmonella 0% PGP-only, Staphylococcus 18% and Mycobacterium 6%. The positive-control rates count dual-nature as consistent with a beneficial control, a rule similar to that of the withdrawn relaxed-accuracy figure. They also contrast with the species-level panel above, in which all four neutral controls were misclassified. [src: plant_microbiome_ecotypes]
+Beneficial plant-growth-promoting (PGP) gene clusters are mostly core-genome, while pathogenic gene clusters sit near the genome-wide baseline for core fraction. Several specific functions, including T4SS, coronatine toxin and effectors, are strongly accessory or singleton-enriched. The report treats this as support for its hypothesis H2. The statistics are direct measurements across pangenome species, but the report offers the selection and arms-race explanations as suggestions, and one earlier study disagrees. [src: plant_microbiome_ecotypes]
 
-### Host and subclade structure is concentrated in a minority of species
+### Core fractions by cohort
 
-Host extraction parsed 11,852 genomes with identifiable plant hosts from NCBI isolation_source and identified 1,307 species across 19 testable hosts with at least 10 species each. The most represented hosts were rice with 286 species, Arabidopsis thaliana with 184, wheat with 122, and maize with 98. The remaining testable hosts were soybean (84), potato (58), tomato (57), sugarcane (47), lettuce (34), banana (30), pepper (25), cotton (24), grape (22), strawberry (18), peanut (17), citrus (14), tea (13), tobacco (12) and apple (10). MGnify detected 17 genera across all three crop rhizospheres, including Pseudomonas_E, Streptomyces, Variovorax, Telluria and Acidovorax. The report calls these 17 genera a candidate core rhizosphere microbiome that could inform crop-agnostic biocontrol strategies; it is a candidate, not a validated consortium. Another 117 genera were unique to tomato, 54 to maize, and 5 to barley. The report proposes these host-specific genera as candidates for crop-specific biocontrol formulations; such formulations have not been validated. In MGnify, T3SS prevalence was roughly 2× higher in rhizosphere biomes than in bulk soil (12.3%): tomato 24.0%, maize 21.6% and barley 22.3%. The report treats this as independently confirming T3SS as a marker of plant association. In the KEGG module comparison, M00332 (T3SS) was enriched in all 3 rhizosphere biomes (22–24%) over soil (12.3%). Modules M00238, M00769, M00136, M00615 and M00438 were 2–3× enriched in rhizosphere. Its discussion summarizes the MGnify result as a 2× T3SS enrichment in rhizosphere versus soil, consistent with Gonzalez-Vallina et al. (2024) and Tampakaki (2022), who found T3SS widespread in both beneficial and pathogenic plant bacteria. In the soil biome, 17,608 BGCs from 579 pangenome genera with data were classified into MiBIG categories: Polyketide (23.1%), NRP (13.9%), Saccharide (13.2%), RiPP (12.6%) and Terpene (12.7%). Average BGC-to-MiBIG similarity scores ranged from 0.38–0.89. MGnify BGC profiles showed 84 plant-associated genera producing NRP/siderophore BGCs. The top producers were Mycobacterium at 406, Pseudomonas_E at 125 and Streptomyces at 113. The report reads this as consistent with the known importance of siderophore-mediated iron acquisition in plant colonization. Only 11.7% Jaccard overlap existed between 487 pangenome-derived plant genera and 438 MGnify rhizosphere genera, reflecting different isolation-metadata and metagenomic-detection processes. [src: plant_microbiome_ecotypes]
+Beneficial clusters had a 64.6% core fraction. That exceeds both the genome-wide baseline of 46.8% and the pathogenic clusters' 45.2%. The baseline is the fraction of all gene clusters across all pangenome species that their own species pangenomes classify as core. The report's table gives each cohort's core and singleton percentages. Pathogenic clusters had a lower singleton percentage (31.0) than the baseline (35.3), so the cohort-level table does not show singleton enrichment for pathogenic clusters overall. [src: plant_microbiome_ecotypes]
 
-Among 65 plant-associated species with at least 20 genomes, only 18, or 28%, had any phylogenetic-tree distance data in kbase_ke_pangenome.phylogenetic_tree_distance_pairs. The report documents this database-coverage limitation in docs/pitfalls.md. The Phase 2b 65-species scan therefore closed the genome-ID linkage and then ran the available 18 species; 47 lacked coverage, including Bradyrhizobium japonicum, Bradyrhizobium diazoefficiens, Mesorhizobium ciceri, Sinorhizobium medicae, Burkholderia glumae, Methylobacterium extorquens, Streptomyces scabiei, Xylella taiwanensis, and Clavibacter michiganensis. Seventeen species met the testability criteria after the genome-ID fix: at least 3 plant genomes, at least 3 non-plant genomes and at least 2 subclades. Of these, 5, or 29%, passed Bonferroni-corrected Fisher tests at α = 0.05/17 = 0.0029: Xanthomonas vasicola, p = 1.6×10⁻⁴; Mesorhizobium sp002294985, p = 1.1×10⁻⁴; Agrobacterium pusense, p = 4.5×10⁻⁴; Pseudomonas_E avellanae, p = 7.3×10⁻⁴; and Xanthomonas campestris, p = 1.0×10⁻³. The report's issue list summarizes this as 5/17 testable species passing Bonferroni-Fisher (3 also Cochran-valid), while 47/65 candidate species lack phylo tree coverage. The per-species table reports genome totals, plant-genome counts, best-subclade plant share and BH-FDR q-values, listed below. [src: plant_microbiome_ecotypes]
+| Cohort | Core % | Singleton % | Clusters |
+|---|---|---|---|
+| Beneficial | 64.6 | 20.7 | 60,590 [src: plant_microbiome_ecotypes] |
+| Colonization | 66.6 | 20.8 | 153,092 [src: plant_microbiome_ecotypes] |
+| Pathogenic | 45.2 | 31.0 | 374,416 [src: plant_microbiome_ecotypes] |
+| Genome-wide baseline | 46.8 | 35.3 | not given [src: plant_microbiome_ecotypes] |
 
-- Xanthomonas vasicola: N = 101, 30 plant, best subclade 71% plant, q = 0.0013.
-- Mesorhizobium sp002294985: N = 84, 78 plant, best subclade 97% plant, q = 0.0013; small-cell, Fisher only.
-- Agrobacterium pusense: N = 80, 13 plant, best subclade 100% plant, q = 0.0026; small-cell, Fisher only.
-- Pseudomonas_E avellanae: N = 319, 68 plant, best subclade 31% plant, q = 0.0031.
-- Xanthomonas campestris: N = 128, 42 plant, best subclade 42% plant, q = 0.0034. [src: plant_microbiome_ecotypes]
+All chi-square tests of the cohorts against this baseline were significant (p≈0). [src: plant_microbiome_ecotypes]
 
-Three of those five species—Xanthomonas vasicola, Pseudomonas_E avellanae, and Xanthomonas campestris—also satisfied Cochran’s rule for chi-square validity and are the most robust. The other two passed only via Fisher’s exact test, which is exact and not subject to the small-cell constraint. A host-by-subclade analysis was layered on the same scan. It was restricted to the 9 species with sufficient plant-host annotation: at least 5 host-annotated genomes, at least 2 hosts and at least 2 subclades. It found two species passing both within-species and across-species Bonferroni corrections: Xanthomonas campestris segregated toward Brassica hosts, with 46/47 genomes in subclade 2 on Brassica and p = 2.7×10⁻¹² raw, 3.3×10⁻¹¹ after correction; Xanthomonas vasicola segregated toward Zea mays, with 47/52 genomes in subclade 0 and p = 1.4×10⁻¹¹ raw, 1.7×10⁻¹⁰ after correction. Ralstonia solanacearum passed BH-FDR but not across-species Bonferroni, with p = 5.9×10⁻³ within species and BH q = 1.8×10⁻². The report labels the X. campestris × Brassica and X. vasicola × maize patterns canonical pathovar-host segregations confirmed at the genomic level. X. campestris pv. campestris is the textbook Brassica pathogen, and X. vasicola pv. vasculorum is a known maize/sugarcane pathogen. It pairs them with the NB11 host-specificity matrix, which identified 117 tomato-specific, 54 maize-specific, and 5 barley-specific genera. [src: plant_microbiome_ecotypes]
+### Species-level test
 
-The original within-species subclade analysis (NB12) selected five species with ≥175 genomes and high plant-associated fractions and grouped their genomes by phylogenetic distance-based agglomerative clustering: X. euvesicatoria, 332 genomes, 169 (51%) plant-associated, 3 subclades; P. avellanae, 319 genomes, 68 (21%) plant-associated, 3 subclades; S. meliloti, 241 genomes, 191 (79%) plant-associated, 2 subclades; P. amygdali, 239 genomes, 32 (13%) plant-associated, 3 subclades; and R. laguerreae, 175 genomes, 139 (79%) plant-associated, 2 subclades. Pairwise phylogenetic distances from phylogenetic_tree_distance_pairs (22.6M rows) were used to build distance matrices for MDS visualization and clustering. In the Phase 2 pass all 5 species showed 0 testable subclade × plant-association enrichments, because a genome-ID mismatch (bare NCBI accessions versus GTDB-prefixed IDs) dropped the plant-associated subset to zero. That is a data-plumbing null, not biological evidence against segregation. [src: plant_microbiome_ecotypes]
+The report added a per-species Mann-Whitney U test. It compared beneficial and pathogenic core fractions within each species that had at least 3 markers of each type. The test gave U=83,567,419 (p=3.38e-125). The bootstrap 95% confidence interval (CI) for the beneficial-pathogenic difference was [0.089, 0.106]. The report summarises this as beneficial exceeding pathogenic across the full bacterial tree of life, with bootstrap CIs. [src: plant_microbiome_ecotypes]
 
-The original NB12 result for H7 was null: 5 species were tested and 0/5 were significant. The report attributes it to a genome-ID mismatch: phylogenetic tables used bare NCBI accessions, while environmental metadata used GTDB-prefixed identifiers. Adding GB_ to GCA_ accessions and RS_ to GCF_ accessions recovered 1,306/1,306 genomes and 599 plant-associated genomes that NB12 had silently dropped; after the faulty merge, the is_plant_associated column had been entirely NaN. With the fix, the original 5-species set showed 1/5 significant under all metrics. The full 18-species scan raised this to 5/17 by including the broader candidate pool. The issue list records the plumbing as resolved in NB13 (100% overlap) and the downstream H7 as extended in item 19. In that extension, the H6 host × subclade analysis found 2/9 species with robust pathovar-host segregation. P. amygdali had a borderline chi-square p = 0.031 in the 5-species subset. It did not survive Bonferroni in the larger scan and remained invalid under Cochran's rule. The report adds that this earlier chi-square-only flag also fails the Fisher 2×2 collapse, and it points to the corrected Phase 2b verdict as canonical. Twelve testable species showed no such clustering. The final interpretation is weak support for within-species plant-association segregation in 5/17 testable species, with strongest evidence in Xanthomonas and Pseudomonas, but the true effect across all 65 candidates cannot be estimated until KBase Data Lakehouse phylogenetic-tree coverage improves. The strongest signal across both Fisher's exact and Cochran-valid chi-square came from X. vasicola (Fisher p = 1.6×10⁻⁴), P. avellanae (Fisher p = 7.3×10⁻⁴) and X. campestris (Fisher p = 1.0×10⁻³). The report compares the 5/17 result with two partial-support patterns in the literature. Melnyk et al. (2019) found that plant-lifestyle transitions in Pseudomonas are driven by convergent gain or loss of accessory genomic islands rather than by core-genome phylogeny. Satterwhite & Bergelson (2025) found local host adaptation in 3/5 P. syringae pathovars but only 1/5 locally dominant. The report infers that within-species plant adaptation is predominantly accessory-driven. It also proposes that in specific genera, notably Xanthomonas, accessory cassettes have stratified onto core-phylogenetic subclades, so that pathovar designations have a real within-species phylogenetic basis. This is an interpretation rather than a direct test, because accessory-gene profiling was not run. Among the 30 genus dossiers, 4 genera contain at least one species with significant subclade × plant-association segregation (Pseudomonas_E via P. avellanae, Mesorhizobium via sp002294985, Xanthomonas via both X. campestris and X. vasicola, and Agrobacterium via A. pusense), and only Xanthomonas also has species with H6 host segregation (X. campestris × Brassica, X. vasicola × Zea mays); the report presents Xanthomonas as the genus where strain-level plant adaptation is both phylogenetically structured and host-specialized at the genomic level. A discussion passage of the report still describes H7 as a null result, with no subclade-level segregation of plant-associated genomes, consistent with Melnyk et al. (2019); that passage is not reconciled with the corrected 5/17 result, so it should not be read as the settled H7 verdict. [src: plant_microbiome_ecotypes]
+### Specific functions
 
-### Annotation-table limitations were identified and operationally resolved
+Four functions had the highest core fractions among the specific functions: [src: plant_microbiome_ecotypes]
 
-An audit of 22 marker Pfams found that 12 were absent from bakta_pfam_domains despite being abundant in interproscan_domains. The audit (pfam_bakta_ips_audit.csv, 2026-04-25) found that InterProScan contained all 22 project marker Pfams. The missing set was dominated by secretion-system components, with InterProScan hit counts of PF00771 18.6K, PF01313 13.6K, PF01514 15.0K, PF02579 16.8K, PF04610 15.6K, PF07916 8.4K, PF09599 0.3K and PF01312 22.0K for T3SS; PF03135 11.0K and PF03743 17.5K for T4SS; and PF05936 7.5K (Hcp tube) and PF04183 7.5K for T6SS. The 10 Pfams that are present in bakta, mostly nitrogen fixation, CWDEs and a few others, still returned only 10–35% of the InterProScan hit count, so even those are systematically undercounted but non-zero. The report proposes, as the likely cause, that bakta uses a reduced "core" Pfam HMM profile set while InterProScan uses the full Pfam-A release. This coverage gap is distinct from the NB02 zero-hit query-format failure. The report's issue list (item 21) records the project as unaffected because NB10 uses InterProScan. [src: plant_microbiome_ecotypes]
+- Biofilm: 83.3% core. [src: plant_microbiome_ecotypes]
+- IAA biosynthesis: 78.1%. [src: plant_microbiome_ecotypes]
+- Nitrogen fixation: 72.3%. [src: plant_microbiome_ecotypes]
+- Phosphate solubilization: 70.9%. [src: plant_microbiome_ecotypes]
 
-The Phase 1 NB02 query used exact matching (WHERE pfam_id IN ('PF00771', …)) and returned zero rows because bakta_pfam_domains stores versioned identifiers such as PF00771.22; that bakta-only step fell back to gene-name keyword matching. Re-running with LIKE prefix patterns on the 10 Phase 2b marker Pfams recovered 19,364 domain hits across 7,962 species. Only five of those 10 Pfam IDs produced hits: nitrogenase NifH PF00142 (6,632 hits, 4,040 species, 32.4% core), cellulase GH5 PF00150 (6,898 / 3,234 / 25.9%), pectate lyase 3 PF12708 (4,149 / 2,283 / 24.6%), pectate lyase PF00544 (1,115 / 546 / 20.8%) and T6SS VgrG PF05943 (570 / 343 / 10.9%); the remaining five returned 0 hits. The recovery confirmed rather than expanded InterProScan numbers for the secretion-system Pfams, but for nitrogen fixation and CWDEs it added 4,217 species gaining at least one new marker: 2,872 gained nitrogen fixation, 1,082 CWDE pectinase and 811 CWDE cellulase, cases where InterProScan missed hits that bakta picked up. The refined cohort pipeline (NB10) used the InterProScan signature_acc field for T3SS, T4SS, T6SS and CWDE detection, recovering 280,193 InterProScan hits across 24,595 species, so its biological assignments were unaffected. These hits included 2,804 additional species with CWDE domains (cellulase/pectinase Pfams PF00150 and PF00544) not detected in Phase 1's bakta-only search; the report recommends treating bakta Pfam data as a supplement rather than a substitute for InterProScan. The report states that the query-format issue was resolved in NB13 Cell 3, where a LIKE 'PF00771%' pattern recovers the versioned IDs (its example of a stored versioned ID is PF13629.12), while the marker set itself remains literature-curated. It also notes that the higher core-genome fraction of NifH (32.4%) than of the CWDEs (21–26%) is consistent with the H2 pattern of more core-encoded beneficial functions. [src: plant_microbiome_ecotypes]
+Three functions were strongly accessory or singleton-enriched: [src: plant_microbiome_ecotypes]
 
-## Data Sources and Generated Outputs
+- T4SS: 48.5% singleton. [src: plant_microbiome_ecotypes]
+- Coronatine toxin: 45.2% singleton. [src: plant_microbiome_ecotypes]
+- Effectors: 39.8% singleton. [src: plant_microbiome_ecotypes]
 
-The report draws on these collections and tables:
-- kbase_ke_pangenome (genome, gene_cluster, pangenome, gtdb_taxonomy_r214v1, gtdb_metadata, bakta_annotations, bakta_pfam_domains, eggnog_mapper_annotations, gapmind_pathways): core pangenome data, functional annotations and pathway predictions.
-- kbase_ke_pangenome (phylogenetic_tree, phylogenetic_tree_distance_pairs): within-species phylogenetic distances for Phase 2 subclade clustering.
-- kescience_mgnify (species, genome, gene_mobilome, gene_bgc, genome_kegg_module, genome_cog): the MGnify rhizosphere/soil genome catalogue with mobilome, BGC and KEGG profiles (Phase 2).
-- kescience_bacdive (isolation, sequence_info, metabolite_utilization): BacDive strain-level isolation source and metabolic phenotypes.
-- nmdc_arkin (taxonomy_features, study_table): community-ecology co-occurrence data. [src: plant_microbiome_ecotypes]
+The report's Phase 2 extended the architecture-function analysis to 50 novel ortholog groups (OGs) with 60.1–83.1% core fractions. [src: plant_microbiome_ecotypes]
 
-Generated output files include:
-- data/genome_environment.csv, 293,059 rows: per-genome compartment classification.
-- data/species_compartment.csv, 26,511 rows: species-level compartment assignments by majority vote.
-- data/pfam_marker_hits.csv, 0 rows: Pfam domain hits from the initial query (none found).
-- data/novel_plant_markers.csv, 50 rows: plant-enriched OGs (labelled "novel" in the file).
-- data/phylo_control_results.csv, 15 rows: NB10 phylogenetic-control logistic regression, recorded as 0/14 converged.
-- data/subclade_host_mapping.csv, 0 rows: NB12 host × subclade mapping, insufficient data (the later H6 extension is described above).
-- data/subclade_full_scan.csv, 18 rows: full 65-species subclade × plant scan with Bonferroni and BH-FDR corrections (2026-04-25).
-- data/cscore_refined_cohorts.csv, 69 rows: C-score PGP–pathogen mutual-exclusion test on refined cohorts (verification #12). The result was 0 PGP-only, 3 pathogen-only and 66 dual-or-mixed, the same pattern as Phase 1. [src: plant_microbiome_ecotypes]
+### Interpretation and literature
 
-## Figures
+The report suggests that beneficial functions are under strong positive selection once acquired and become fixed in the core genome. It reads pathogenic functions (T3SS, effectors, toxins) as more dynamic, consistent with an arms-race model of host-pathogen coevolution. Both statements are the report's interpretations of the pattern. [src: plant_microbiome_ecotypes]
 
-- Compartment census showing species distribution across plant compartments (figures/nb01_compartment_census.png).
-- Heatmap of marker enrichment odds ratios across plant compartments (figures/compartment_heatmap.png).
-- Boxplot comparing core fractions of beneficial, pathogenic and colonization categories (figures/core_vs_pathogenic.png).
-- Multi-panel mobility proxy analysis covering singleton ratio, transposase OR and context variation (figures/mobility_proxies.png).
-- Volcano plot of eggNOG OG enrichment (log2 OR vs −log10 q) with known marker annotations (figures/volcano_enrichment.png).
-- Stacked bar of cohort proportions by compartment (figures/nb04_cohort_compartment_bar.png).
-- Synthesis overview of genus profiles, compartment distribution, and genomic architecture (figures/synthesis_overview.png).
-- Novel OG annotation covering functional classification, core fractions, and domain architecture (figures/novel_og_annotation.png).
-- Refined cohort comparison of Phase 1 versus Phase 2 marker panels (figures/refined_cohort_comparison.png).
-- MGnify integration covering the taxonomy bridge, host specificity, mobilome, and biosynthetic gene cluster (BGC) profiles (figures/mgnify_integration.png).
-- Phylogenetic subclade clustering and plant-association mapping from NB12 (figures/subclade_analysis.png).
-- Subclade MDS colored by plant association after the genome-ID fix, NB13 (figures/subclade_corrected.png).
-- Six-panel synthesis of Phase 2b results across H0–H7, NB15 (figures/final_synthesis.png).
-- Complementarity comparison of max-aggregated versus prevalence-weighted aggregation (figures/complementarity_comparison.png).
-- Marker gene survey overview with functional category counts and cohort distribution (figures/nb02_marker_survey.png).
-- Species-level validation panel showing pathogen ratio by ground-truth class for 18 model organisms (figures/species_validation.png).
-- Guild network of genus–genus metabolic complementarity (figures/guild_network.png).
-- Complementarity heatmap (figures/complementarity_heatmap.png).
-- Complementarity heatmap detail of top complementarity pairs (figures/complementarity_heatmap_detail.png).
-- Secretion-system sensitivity analysis, original versus revised cohort distribution (figures/sensitivity_t3ss_t6ss.png).
-- Marker prevalence in dual-nature species (figures/dual_nature_marker_drivers.png).
-- PGP versus pathogen composite scores with known organism annotations (figures/pgp_vs_pathogen_scatter.png).
-- Gene cluster count versus total marker count by cohort (figures/genome_size_vs_markers.png).
-- Random Forest feature importance for compartment classification (figures/feature_importance_compartment.png).
-- Dot plot of transposase co-occurrence odds ratio per functional category (figures/hgt_per_marker_transposase.png).
-- Contig co-location distances of marker–transposase pairs (figures/hgt_contig_distance.png). [src: plant_microbiome_ecotypes]
+The report says the pattern aligns with Levy et al. (2018), who found plant-associated bacteria enriched in core metabolic functions but depleted in mobile elements. It contrasts with Loper et al. (2012), who found Pseudomonas biocontrol traits largely accessory. The report suggests taxonomic scope may explain the discrepancy. Its analysis spans 25,660 species, while Loper et al. studied 10 strains within a single species group. [src: plant_microbiome_ecotypes]
 
-## Caveats and Limitations
+## Horizontal gene transfer proxies and mobilome signals
 
-Plant-compartment labels were inferred primarily from NCBI isolation_source metadata, whose quality and coverage vary; only 7,995 of 293,059 genomes, or 2.7%, had plant-associated annotations, and the endophyte category contained only 29 species, below the 30-species threshold. The report states that more targeted isolation could expand the endophyte compartment to enable a full four-way compartment comparison. Plant association was determined for 293,059 GTDB r214 genomes from NCBI isolation_source regex matching as the primary source, cross-validated against the ncbi_env EAV table (695 genomes upgraded) and BacDive isolation records; BacDive identified 2,482 plant-related strains but contributed 0 new genome upgrades beyond ncbi_env, which the report reads as complete overlap between these metadata sources for the plant-associated genome set. Species-level classification used majority vote, with mean confidence 0.88. [src: plant_microbiome_ecotypes]
+The report's horizontal gene transfer (HGT) evidence gives a mixed picture. The pangenome analysis rests on indirect proxies (transposase/integrase singletons) rather than direct mobile-element annotation. The MGnify analysis adds direct mobilome counts at genus level, but those counts are not direct proof of HGT. Transposase/integrase co-occurrence with plant markers is strong, but markers are not enriched among singletons. Genus-level mobilome counts in MGnify are higher in plant-associated genera, which the report says contrasts with genome-level literature. The report labels its HGT proxy results for hypothesis H4 as "partial". The proxy limits are stated in. [src: plant_microbiome_ecotypes] See also [[concepts/mobile-elements-and-horizontal-transfer-of-plant-interaction-genes]].
 
-The marker set is literature-curated and gene presence does not establish expression or phenotype. T3SS, T6SS, flagella, chemotaxis, biofilm, quorum sensing, and secretion functions can support colonization, interbacterial competition, beneficial symbiosis, or pathogenicity, and negative controls were frequently classified as dual-nature. In the NB08 negative controls, Escherichia, Salmonella and Clostridioides were 100% classified as dual-nature, and Staphylococcus was 98%. Combining this with the genome-size confound, the report concludes that the NB02 dual-nature rate of 60.3% substantially overestimates genuine plant-adapted duality. It adds that the NB07 composite scoring (25.2% dual-nature) only partially addresses this, because it depends on arbitrary scoring weights. The report documents T3SS classification as context-dependent (adversarial-review issue I3). It cautions that classification as beneficial or pathogenic from genomic markers alone is insufficient: the same T3SS that delivers pathogenic effectors in Pseudomonas syringae facilitates beneficial nodulation signaling in Rhizobium, and context (host genotype, environmental conditions, community composition) determines the outcome (Osayande et al. 2025). RNA-seq or experimental validation is required to determine whether PGP and pathogenic marker sets are co-expressed under the same conditions. The report adds that presence of both marker types does not confirm simultaneous expression. Such validation is needed to tell genuine lifestyle flexibility from annotation artifacts (e.g., T6SS serving inter-bacterial competition rather than pathogenicity). [src: plant_microbiome_ecotypes]
+### Transposase/integrase co-occurrence proxy
 
-Genome size correlates with total marker count at r = 0.44, p < 1e-300. Among plant-associated species, the dual-nature rate was 54% in the lowest genome-size quartile versus 87% in the top three quartiles; approximately 33% of dual-nature species shifted to neutral after genome-size normalization in an earlier sensitivity analysis. The report states that this gradient was measured directly on refined cohort data and is observational, not model-dependent; the 78.7% refined dual-nature value therefore contains a real genome-size gradient and remains dependent on marker definitions and scoring assumptions. The earlier sensitivity analysis described the normalization effect as meaningful but not eliminating the dual-nature pattern. The limitations recap states that all 50 novel OGs retain positive plant-association coefficients with genome size as a covariate (resolved in NB14). That statement is superseded by the report's per-species analysis, in which 48/50 converged and were significant, while COG2351 and COG5343 had singular design matrices and do not count as successful adjusted fits. [src: plant_microbiome_ecotypes]
+The proxy used 986,464 transposase/integrase singleton clusters (722,674 transposase plus 263,790 integrase). Among 1,136 plant-associated species, those carrying singleton marker gene clusters were 16× more likely to carry transposase/integrase singletons (Fisher's exact OR=15.95, p=8.8e-20). [src: plant_microbiome_ecotypes]
 
-Phylogenetic control remains incomplete. The original genus-level fixed-effect logistic regression is described in the report's results text as having "failed to converge for 0/14 markers", whereas the report's data table lists the same NB10 output as "0/14 converged". The two wordings are inconsistent. The report's limitations recap (item 13) states it explicitly: NB10 attempted genus-level fixed-effects logistic regression for all 14 refined markers, and all models failed to converge (0/14). That recap and the data table's "0/14 converged" both say no model converged. The results-text phrasing is the outlier, and the report does not reconcile it. A third passage, in the Phase 1 compartment results, says the planned genus-level logistic regression was not completed because of a code error (an undefined `logit` import), so the H1 compartment enrichments are not phylogenetically controlled beyond the PERMANOVA test itself. The report explains the failure as plant association being heavily confounded with genus-level taxonomy, so that standard maximum-likelihood logistic regression cannot fit; the cluster-robust GLM is a practical genus-level analogue rather than a full phylogenetic generalized linear mixed model. The limitations section adds that RESEARCH_PLAN.md specified genus-level fixed effects, but Phase 1 used phylum-level control because of computational cost. It says NB10's genus-level logit "failed for 0/14 markers". It describes the partial resolution in NB14: a scikit-learn L1-regularized logit with top-20 genus dummies and log₁₀(genome size) as covariates produced convergent fits, with "9/17 markers" having bootstrap 95% CIs excluding zero. The results text reports this result as 9/14, so its denominator is inconsistent within the report. The canonical 9/14 result supersedes the recap's 9/17 denominator. The 9/14 figure rests on 100-replicate L1-bootstrap CIs. These are biased near zero and only suggestive. The later genus-cluster-robust GLM found 8/14 markers significant. Phylogeny-versus-ecology variance decomposition remains future work, and compartment profiling uses PERMANOVA rather than logit as the primary test. A full GTDB-tree covariance analysis was not feasible because a dense 25K × 25K covariance matrix would be intractable in memory. The report names sparse approximations or species subsampling as the practical path. The within-genus shuffle used only 200 permutations, which is under-resolved for p ≤ 0.005, and a full permulation-style analysis remains future work. [src: plant_microbiome_ecotypes]
+This signal is mixed. The overall singleton enrichment ratio for plant-interaction markers was 0.78, meaning markers are less mobile than the genomic average (Wilcoxon p<1e-300). The report reads this as common individual HGT events, with markers as a class under stronger purifying selection than average, likely because they are functionally important once acquired. It also says this mix shows the limits of proxy approaches. [src: plant_microbiome_ecotypes]
 
-The raw OG enrichment was saturated at 5,341/5,671 significant tests (94.2%). The report cautions that this mostly reflects taxonomic divergence, meaning genome-wide compositional differences, rather than plant-specific functional enrichment. Only the 50 OGs surviving phylogenetic control represent candidate plant-interaction genes. Although 48/50 gene families survived phylum and genome-size control, two models were singular, and the earlier phylum-level models had convergence warnings, which the report attributes likely to quasi-separation when some phyla are entirely plant-associated or entirely non-plant. The report states that these warnings mean the reported p-values and odds ratios should be treated as approximate. Finer-grained control proved intractable. Family-level logistic regression (NB08) found insufficient within-family variation for all 10 OGs tested, indicating that plant association is taxonomically clustered at the family level. The planned genus-level fixed effects were not executed in Phase 1 because of computational constraints. The report's practical reading is that plant-associated functional enrichment is real but partially confounded by phylogeny. It is difficult to disentangle whether the genes cause plant association or whether plant-associated clades simply retain them. The causal direction between plant association and enriched functions therefore remains unresolved. [src: plant_microbiome_ecotypes]
+The report defines cross-species context variation as an ortholog group (OG) being core in one species and singleton in another. It was higher for pathogenic markers (0.534) than beneficial markers (0.450), but the difference was not significant (Kruskal-Wallis p=0.122). [src: plant_microbiome_ecotypes]
 
-The complementarity analysis was limited by 80 GapMind pathways, a potentially over-stringent core-level completeness threshold, and loss of 62/322 genera, or 19.3%, in the NMDC taxonomy bridge, which matched 260 of 322 genera (80.7%) to GTDB. The corrected effect is small, with Cohen’s d = −0.39 for prevalence weighting, but unmatched genera could include complementary partners. The report states that the impact of the 62 lost genera on the H3 complementarity analysis is unknown. If they include key complementary partners, the observed redundancy signal could be artifactual. The adversarial-review issue table records the NMDC taxonomy bridge as 80.7% matched (issue I5), with sensitivity to unmatched genera deferred to future work. The report states that the 80-pathway GapMind level may be too coarse, and that its redundancy result does not rule out a complementarity signal at finer-grained metabolic resolution than the 80 GapMind pathway categories can detect. It adds that reaction-level complementarity or substrate-specific analysis could reveal patterns masked by the current pathway-level aggregation. The report records the max-aggregation inflation (d = −7.54) as partially resolved in NB14 by the prevalence-weighted re-test (d = −0.39, same direction). The core-level completeness threshold, which scored 0% across all compartments, remains a separate open question. [src: plant_microbiome_ecotypes]
+### Per-marker and contig co-location results
 
-HGT evidence is indirect because GeNomad mobile-element annotations were unavailable. The transposase/integrase co-occurrence signal, lower overall marker singleton ratio, and MGnify genus-level mobilome enrichment do not provide a single genome-level estimate of horizontal transfer. MGnify BGC, mobilome, and defense data were available only for the soil biome, so those comparisons do not directly contrast rhizosphere with bulk soil. The current proxies are transposase/integrase singletons and MGnify mobilome aggregates. The report proposes replacing them with direct mobile-element annotations from GeNomad mobile-element predictions, to strengthen the mobilome conclusions and resolve the genus-versus-genome scale-dependent signal. [src: plant_microbiome_ecotypes]
+In the per-marker analysis, plant growth promoting (PGP) markers showed the strongest transposase co-occurrence: DAPG biocontrol OR=8.75, ACC deaminase OR=6.43 and nitrogen fixation OR=3.76. Among pathogenic markers, T4SS had OR=3.23, T6SS OR=2.66 and effectors OR=2.67. The report calls these enrichments significant. [src: plant_microbiome_ecotypes]
 
-The MGnify and pangenome classifications have only 11.7% Jaccard overlap because they measure different phenomena: isolation metadata versus metagenomic detection. The report notes that this low concordance limits the strength of cross-validation conclusions. The report attributes the low concordance to data-source and sampling differences rather than classification error. It notes that 93 pangenome plant genera were found in MGnify soil but not rhizosphere, which suggests broader environmental associations. It also counts 390 pangenome-only plant genera not found in MGnify rhizosphere, which it suggests likely include opportunistic soil bacteria isolated from plants but not rhizosphere specialists, and 341 MGnify-only rhizosphere genera that may include uncultured lineages absent from GTDB; both explanations are tentative. The subclade analysis is additionally limited by phylogenetic-tree coverage, with only 18/65 candidate species represented. Expanded tree coverage, accessory-gene profiling, gene-content trees, and direct mobile-element annotations are needed to resolve these uncertainties. The current subclade method is core-phylogeny-based. Two analyses remain outstanding: accessory-gene presence/absence profiling as an alternative subclade definition, and gene-content-versus-species-tree comparisons to identify HGT-driven incongruences. Both require larger gene-cluster-by-genome data pulls than the project executed. The report also notes that expanding tree coverage would directly increase the power of any within-species phylogenetic analysis. [src: plant_microbiome_ecotypes]
+Contig co-location analysis found 498,677 marker-transposase pairs on shared contigs across 18,569 species. T4SS had the most co-located pairs (84,411) and the closest median distance (238 genes). Fifteen pairs were immediately adjacent (gene-number distance 1). They spanned effectors, T6SS, type III secretion system (T3SS), quorum sensing, cellulase and T4SS, in species including Rhizobium ecuadorense, Phytobacter ursingii and Burkholderia puraquae. [src: plant_microbiome_ecotypes]
 
-## Future Directions
+### MGnify mobilome cross-validation
 
-The report prioritizes a sparse or subsampled full phylogenetic generalized linear mixed model (PGLMM) using GTDB-tree covariance; transcriptomic validation of dual-nature organisms; AlphaFold and pathway-based mechanistic analysis of COG3569, COG1845, COG0843, and COG0316; oxygen-tolerance experiments targeting high-affinity cytochrome oxidases; accessory-genome and gene-content-tree analyses of subclade adaptation; expanded KBase Data Lakehouse phylogenetic-tree coverage; finer-grained compartment sampling; reaction-level complementarity; GeNomad integration; SynCom design; and crop-specific biocontrol studies focused on host-specialized lineages. For synthetic-community design, the report proposes, rather than demonstrates, using genus dossiers, core rhizosphere genera, and BGC profiles, following the approach of Song et al. (2026) for Bacillus SynComs. It names the 84 NRP/siderophore-producing plant genera identified in NB11 as prime candidates. It also names the 17-genera core rhizosphere set (NB11) and the species-level Tier-1 markers (nitrogen fixation, ACC deaminase, T3SS) as candidate organisms and gene targets for targeted experiments. All 50 OGs have annotated function from NB09 but lack mechanism-level proposals. For the top OGs (COG3569, COG1845, COG0843, COG0316), AlphaFold structural prediction or systematic cross-referencing with biochemical pathway databases would generate testable mechanistic hypotheses about plant-interaction roles. These would go beyond the current "energy metabolism / Fe-S cluster / inorganic ion transport" classifications. The report also argues that targeted isolation of crop-specific protective genera, optionally screened against the corresponding H6 pathovars, would yield more effective biocontrol agents than generalist approaches. That advantage is prospective, not a measured result. The originally planned NB13 co-occurrence network expansion (Louvain modules, hub centrality, partial Mantel, and NMDC abiotic_features and metabolomics_gold integration) was re-scoped to validation, Pfam and subclade fixes when the paired adversarial review surfaced higher-priority methodological issues; its complementarity sub-item was executed in NB14, and the remaining sub-items are deferred as exploratory enhancements on which the H3 verdict does not depend. [src: plant_microbiome_ecotypes]
+In the MGnify soil mobilome analysis, 17,323 mobilome entries were detected by ISEScan, ICEfinder and geNomad across 563 pangenome genera with data. Element types included IS110, IS701, IS1634, IS256 and IS3 elements, plasmids, prophages, terminal inverted repeats and viral sequences. Plant-associated genera carried significantly more mobile elements per genome than non-plant genera (median 3.7 vs 2.8; Mann-Whitney U p=1.49×10⁻⁵). [src: plant_microbiome_ecotypes]
+
+### Conflict with genome-level literature
+
+This genus-level result appears to contradict Levy et al. (2018) and Bograd et al. (2025), who report fewer mobile elements in plant-associated genomes. The report notes a likely cause: rhizosphere/soil genera, where HGT is frequent, differ from the endosphere-focused genome-level comparisons. It calls the mobilome signal scale-dependent (genus versus genome level). [src: plant_microbiome_ecotypes]
+
+The report hypothesizes that plant-adapted strains may shed mobile elements as beneficial functions stabilize into the core genome, consistent with its 64.6% core fraction for PGP genes. At genus level, accessory-element diversity across strains would inflate aggregate counts. It suggests plant adaptation involves HGT-mediated accessory gene acquisition followed by core genome stabilization. [src: plant_microbiome_ecotypes] This is an interpretation, not a direct test.
+
+The genus-level enrichment agrees with Rajabal et al. (2024), who describe the rhizosphere as an HGT hotspot. The partial H4 proxy results align with Ghaly et al. (2024), who found integrons as HGT hotspots in plant-associated bacteria. They also align with Pinto-Carbo et al. (2016), who demonstrated HGT between obligate plant symbionts. [src: plant_microbiome_ecotypes]
+
+### Limits and proposed work
+
+The pangenome HGT analysis used transposase/integrase singletons as proxies, and the MGnify mobilome aggregates give genus-level counts rather than direct evidence of transfer. The report proposes adding direct mobile-element annotations when GeNomad mobile-element predictions become available in the KBase Data Lakehouse. That would strengthen H4 conclusions and help resolve the genus-versus-genome signal. [src: plant_microbiome_ecotypes]
+
+## Functional redundancy versus complementarity among co-occurring genera
+
+The large Phase 1 effect size of d = −7.54 was replaced by a small but stable effect of |d| ≈ 0.4, and the report attributes most of the change to a formula error. The direction of the result is robust at the resolution of 80 GapMind pathways. [src: plant_microbiome_ecotypes] See also [[concepts/functional-redundancy-versus-complementarity-among-co-occurring-genera]].
+
+### The corrected effect size
+
+The report replaced the early Phase 1 emphasis on d = −7.54 as a dramatic effect with a small but stable effect of |d| ≈ 0.4. It calls the earlier emphasis an artifact. Likewise, the earlier statement that NB06's max-aggregated species-to-genus scores inflated d to −7.54 was replaced by the NB14 re-test, which gave d = −0.39, described as credible in magnitude and in the same direction. [src: plant_microbiome_ecotypes]
+
+The main cause was the formula. NB06 divided the mean difference by the SD (standard deviation) of permutation means, which shrinks toward zero by the central limit theorem. The correct denominator is the raw pair-level SD, which NB14 uses. [src: plant_microbiome_ecotypes]
+
+Recomputing NB06's max-aggregated complementarity with a consistent formula on the same data gave d ≈ −0.43. Max-aggregation means binary pathway presence or absence per genus. Prevalence-weighting uses the fraction of species with the pathway. Switching to prevalence-weighting reduced |d| from ≈0.43 to 0.39, about a 10% effect. The report therefore attributes the apparent 20× reduction in effect magnitude to about 90% formula correction and about 10% aggregation correction. The direction held under both methods. [src: plant_microbiome_ecotypes]
+
+### Original NB06 numbers
+
+The NMDC taxonomy bridge matched 260 of 322 genera (80.7%) to GTDB. All 69 genera in 348 soil/rhizosphere samples had GapMind data across 80 pathways. The 1,048 co-occurring genus pairs had mean complementarity of 10.72. The permutation null, from 1,000 iterations preserving richness, gave 12.74±0.27. [src: plant_microbiome_ecotypes]
+
+### Interpretation
+
+The report states that the result is consistent with Louca et al. (2018), who argued that functional redundancy is an emergent property of microbial systems. It adds that the corrected effect size is now within the range typical of comparable analyses. It also calls the result consistent with Puente-Sanchez et al. (2024). Puente-Sanchez et al. found that complementarity can drive genome streamlining in some contexts. [src: plant_microbiome_ecotypes]
+
+The report proposes, as an explanation rather than a measurement, that environmental filtering for the same functions is the likely dominant assembly mechanism, not niche partitioning. BacDive metabolite utilization cross-validated GapMind predictions at 83.1% consistency. The report reads this as confirming that the pathway completeness scores are reliable. [src: plant_microbiome_ecotypes] See [[concepts/reliability-and-coverage-limits-of-gapmind-pathway-predictions]].
+
+### The C-score test of PGP–pathogen exclusion
+
+The C-score test of exclusion between PGP (plant growth promoting) and pathogen genera could not be run on the NMDC data. The original data held 0 PGP-dominant and 2 pathogen-dominant genera, and the other 67 were dual-nature. The Phase 2b re-test on refined cohorts gave 0 PGP-dominant, 3 pathogen-dominant and 66 dual-or-mixed genera among 69 NMDC co-occurring genera. Verification #12, which required at least 5 PGP-only genera, was not met. This did not change H3. Dual-nature genera dominate under both the Phase 1 25-marker panel and the Phase 2 17-marker panel. The report therefore concludes the test is structurally underpowered in this dataset, not a marker-panel artifact. [src: plant_microbiome_ecotypes] See [[concepts/dual-nature-plant-associated-bacteria-and-the-validity-of-marker-based-cohorts]].
+
+### Caveats and open work
+
+- **Unmatched genera.** The taxonomy bridge lost 62 genera (19.3%), and sensitivity analysis of this loss was deferred to future work. [src: plant_microbiome_ecotypes] The effect on H3 is unknown. If the unmatched genera include key complementary partners, the redundancy signal could be artifactual. [src: plant_microbiome_ecotypes] See [[concepts/genus-level-taxonomy-bridging-to-pangenome-clades-and-its-coverage-limits]].
+- **Resolution.** The complementarity signal may exist at a finer metabolic resolution than the 80 GapMind pathway categories can detect. [src: plant_microbiome_ecotypes] The report states the direction of redundancy is robust at pathway resolution. [src: plant_microbiome_ecotypes] The report proposes reaction-level or substrate-specific complementarity analysis to reveal patterns that pathway-level aggregation masks. [src: plant_microbiome_ecotypes]
+- **Core-level threshold.** Core-level completeness scoring yielded 0% across all compartments, which suggests the threshold is too stringent for broad taxonomic comparisons. [src: plant_microbiome_ecotypes] The threshold remains a separate open question. [src: plant_microbiome_ecotypes]
+
+## Plant-enriched ortholog groups and their phylogenetic and genome-size controls
+
+Genome-wide testing found that 5,341 of 5,671 tested ortholog groups (OGs) were significantly associated with plant versus non-plant species. Most of that signal reflects taxonomic divergence. A small subset of 50 OGs survives phylum-level control, and 48 of those 50 also survive a per-species regression that adds genome size. Family-level and genus-level controls were not achieved, so phylogenetic confounding remains only partly resolved. [src: plant_microbiome_ecotypes]
+
+### Genome-wide enrichment is near-saturated
+
+The NB03 enrichment analysis aggregated 93M eggNOG annotations on the server. It gave OG-level prevalence for 5,671 OGs that passed a 5% prevalence filter. Fisher's exact tests with Benjamini-Hochberg false discovery rate (BH-FDR) correction found 5,341 of these (94.2%) significantly associated with plant status (q<0.05). Of the 5,341, 3,840 showed strong enrichment (OR>2, where OR is the odds ratio). [src: plant_microbiome_ecotypes]
+
+The report reads this near-saturation as genome-wide compositional difference between plant-associated and non-plant bacteria. It does not read it as plant-specific functional enrichment. The raw Fisher test effectively detects taxonomic divergence, and the report treats the phylum-controlled subset as the meaningful signal. [src: plant_microbiome_ecotypes]
+
+The top NB03 enriched OGs were COG3569 (OR=8.92), COG1764 (OR=9.29), COG5343 (OR=7.74), COG0654 (OR=12.66) and COG1845 (OR=14.47). [src: plant_microbiome_ecotypes]
+
+### Phylum-level control leaves 50 OGs
+
+All 50 top OGs survived phylum-level logistic regression with 28 large phyla as fixed effects. Odds ratios attenuated. For COG3569 the Fisher OR of 8.92 fell to a phylo-controlled OR of 6.01. COG3569 was the top hit (q=7.7e-242). It occurred in 54% of plant-associated species and 12% of non-plant species. [src: plant_microbiome_ecotypes]
+
+Two limits apply to this result. All of the NB03 phylum-controlled models showed convergence warnings, likely from quasi-separation when a phylum is entirely plant-associated or entirely non-plant. The report therefore treats the p-values and odds ratios as approximate. The attenuation also indicates partial phylogenetic confounding, because plant-associated species cluster taxonomically. The report states that a substantial ecological signal persists. [src: plant_microbiome_ecotypes]
+
+The report concludes that the phylogenetic null is partially rejected. It describes the 50 OGs as candidates for previously unrecognized plant-interaction functions. It cites Saati-Santamaria et al. (2025), who found numerous uncharacterized genes upregulated during root colonization. It also cites Zhou et al. (2025), who reported that >99% of phyllosphere antimicrobial peptides were previously uncharacterized. The report later reframed the term "novel OGs", which it judged overstated, as "enriched gene families". [src: plant_microbiome_ecotypes] See [[concepts/functional-characterization-of-plant-enriched-gene-families]] and [[concepts/genome-sampling-depth-genome-size-and-phylogeny-as-confounders-of-gene-content-and-pangenome-associations]].
+
+### Finer phylogenetic control was not achieved
+
+Family-level logistic regression (NB08) found insufficient within-family variation for all 10 OGs tested. The report takes this to mean that plant association is taxonomically clustered at the family level. The planned genus-level fixed effects were not run because of computational constraints. [src: plant_microbiome_ecotypes]
+
+The report interprets the enrichment as real but partly confounded by phylogeny. It says it is hard to tell whether the genes cause plant association or whether plant-associated clades simply retain them. It proposes phylogenetic independent contrasts or phylogenetically informed mixed models to resolve this. [src: plant_microbiome_ecotypes]
+
+### Genome-size control (NB14, Phase 2b)
+
+An earlier Phase 2b draft tested each OG with a prevalence-based Bernoulli simulation. Paired adversarial review flagged that test as circular by construction. The report replaced it with the real per-species OG matrix from NB03 and re-ran the analysis. [src: plant_microbiome_ecotypes] See [[concepts/adversarial-review-pre-registration-and-multiple-testing-discipline]].
+
+The new test regressed each of the 50 per-species presence vectors from top50_og_species.csv on is_plant, log₁₀(genome_size) and top-10 phylum dummies. It used 22,384 species with complete covariates, of which 1,134 were plant-associated and 21,250 non-plant. The models were unpenalized statsmodels Logit with Wald inference and BH-FDR across the 50 OGs. [src: plant_microbiome_ecotypes]
+
+After phylum and genome-size control, 48 of 50 OGs (96%) kept a positive plant-association coefficient. Each was large (|coef| > 0.2) and significant at BH-FDR q < 0.05. Controlled odds ratios for the top 10 ranged from 4.4 (COG5516) to 6.6 (COG1845, cytochrome oxidase ctaE). The report gives q-values as small as 10⁻⁹⁶ (COG3569). [src: plant_microbiome_ecotypes]
+
+The genome-size coefficient was strongly positive, with a median of 3.4 on the log₁₀ scale. The report concludes that plant-associated species genuinely have larger genomes. That effect is absorbed by the genome-size term and does not explain away the plant effect, because both coefficients stay large and positive. [src: plant_microbiome_ecotypes]
+
+The two OGs that did not fit were COG2351 and COG5343. Their design matrices were singular, possibly from perfect separation by a phylum dummy. Their raw prevalence gaps were 62% vs 23% and 64% vs 21%. The report calls these numerical failures rather than biological rejections, since the raw signals are 3× higher in plant than non-plant species. On this basis the report closes the genome-size confound (its item C4). A later limitations statement says all 50 OGs keep positive coefficients once genome size is included. That wording differs from the 48/50 significance result above. The 48/50 figure is the one reported at q<0.05. [src: plant_microbiome_ecotypes]
+
+## Functional annotation of the 50 plant-enriched ortholog groups
+
+All 50 plant-enriched ortholog groups (OGs) from Phase 1 were annotated, and none is a hypothetical protein. The dominant themes are electron transport, iron-sulfur cluster biosynthesis and inorganic ion transport. The report reads these as support for rhizosphere metabolic competitiveness, not plant-specific signaling. This is an annotation-based interpretation. The report notes that mechanism-level proposals are still missing. [src: plant_microbiome_ecotypes] See also [[concepts/functional-characterization-of-plant-enriched-gene-families]].
+
+### Annotation coverage
+
+The annotation used eggNOG descriptions, InterProScan domain hits across 18 databases, GO terms and MetaCyc pathways. Coverage was 50/50 OGs for eggNOG descriptions and 50/50 for InterProScan domains. GO terms covered 48/50 OGs, with 699 unique terms. MetaCyc pathways covered 39/50 OGs. The 1,206,652 gene clusters carrying these OGs span 14,329–16,166 species per OG. [src: plant_microbiome_ecotypes]
+
+### Functional categories
+
+Unknown function (S) is the largest COG category, followed by energy production (C) and inorganic ion transport (P). [src: plant_microbiome_ecotypes] The categories are below.
+
+| COG category | OGs |
+|---|---|
+| Unknown function (S) | 19/50 (38%) [src: plant_microbiome_ecotypes] |
+| Energy production (C) | 7/50 (14%) [src: plant_microbiome_ecotypes] |
+| Inorganic ion transport (P) | 6/50 (12%) [src: plant_microbiome_ecotypes] |
+| Carbohydrate metabolism (G) | 4/50 (8%) [src: plant_microbiome_ecotypes] |
+| Secondary metabolite biosynthesis (Q) | 3/50 (6%) [src: plant_microbiome_ecotypes] |
+
+The 19 unknown-function OGs have characterized domains but no clear plant-interaction mechanism. The report treats them as candidates for experimental characterization. [src: plant_microbiome_ecotypes]
+
+### Electron transport and iron-sulfur biosynthesis
+
+Electron transport and energy metabolism account for 7/50 (14%) of the OGs. They include cytochrome c oxidase subunits, NADH dehydrogenase COG0649 and ubiquinol-cytochrome c reductase COG0723. The oxidase COG1845/ctaE has an odds ratio (OR) of 14.5 and occurs in 93.2% of plant-associated species versus 48.7% of non-plant-associated species (Key Findings §7, "Novel OGs are functionally characterized"). COG0843/ctaD has an OR of 13.7. [src: plant_microbiome_ecotypes]
+
+The report calls the enrichment of high-affinity oxidases consistent with Preisig et al. (1996). That work showed that cbb3-type oxidases enable respiration in microaerobic root nodules. The report also cites Colburn-Clifford & Allen (2010) for such oxidases enabling respiration in microaerobic root nodules and xylem. It says this explains why energy-metabolism genes are among the strongest plant-association signals. It describes Preisig et al. as characterizing high-affinity cbb3 oxidase as essential for symbiotic nitrogen fixation. From this the report suggests that microaerobic adaptation is a key niche axis. [src: plant_microbiome_ecotypes]
+
+The iron-sulfur cluster biosynthesis OG COG0316/iscA occurs in 94.3% of plant-associated species (Key Findings §7, "Novel OGs are functionally characterized"). The report describes iron-sulfur clusters as essential cofactors for nitrogenase, respiratory chain complexes and oxidative stress defense. It cites Fuangthong et al. (2015) for a link between IscR-mediated Fe-S cluster regulation and both pathogenicity and oxidative stress resistance in plant-associated bacteria. [src: plant_microbiome_ecotypes]
+
+Inorganic ion transport is consistent, in the report's view, with the nutrient-acquisition demands of rhizosphere colonization. [src: plant_microbiome_ecotypes]
+
+### Genomic context
+
+All 50 OGs had core gene fractions of 60.1–83.1%, against a baseline of 46.8%. The report reads this as reinforcing stable inheritance of plant-enriched functions in the core genome. A cross-reference with MGnify rhizosphere KEGG modules confirmed that 8 modules from the novel OGs are present in rhizosphere species. [src: plant_microbiome_ecotypes]
+
+### Limits and proposed work
+
+The 50 OGs have annotated function but lack mechanism-level proposals. For the top novel OGs (COG3569, COG1845, COG0843 and COG0316), the report proposes AlphaFold structural prediction or cross-referencing with biochemical pathway databases. The aim is testable hypotheses about their plant-interaction roles. To test the microaerobic-adaptation hypothesis, it proposes measuring oxygen tolerance ranges in plant-associated versus non-plant strains. [src: plant_microbiome_ecotypes]
+
+## Dual-nature prevalence under the marker survey and composite scoring
+
+The report finds that most plant-associated bacteria carry both plant growth-promoting (PGP) and pathogenic markers, but the size of the dual-nature group depends strongly on the scoring method. The binary marker survey (NB02) gives 60.3% dual-nature species. The composite score (NB07) gives 25.2%. The report itself says the inclusive rate overestimates genuine duality and that the refined rate depends on arbitrary weights. [src: plant_microbiome_ecotypes] See [[concepts/dual-nature-plant-associated-bacteria-and-the-validity-of-marker-based-cohorts]] for the wider question.
+
+### Marker survey (NB02)
+
+The binary method classifies a species as dual-nature if it carries at least one PGP marker and at least one pathogenic marker. NB02 searched a curated set of 91 marker genes (39 PGP, 44 pathogenic, 9 colonization). It used bakta annotations, Pfam domains, KEGG KOs and product descriptions. It found 588,098 marker gene clusters across 25,660 species. [src: plant_microbiome_ecotypes]
+
+By this rule 15,474 of 25,660 species (60.3%) are dual-nature. The report puts the share at 65–85% per compartment. Elsewhere it gives a range of 60–85% across plant-associated bacteria. [src: plant_microbiome_ecotypes]
+
+The most prevalent functional categories were general bacterial functions:
+
+| Category | Clusters |
+|---|---|
+| T6SS products | 80,324 [src: plant_microbiome_ecotypes] |
+| Chemotaxis | 69,986 [src: plant_microbiome_ecotypes] |
+| Quorum sensing | 57,201 [src: plant_microbiome_ecotypes] |
+| T3SS (type III secretion system) products | 52,247 [src: plant_microbiome_ecotypes] |
+| T4SS | 48,145 [src: plant_microbiome_ecotypes] |
+
+Among PGP functions, the most common were phosphate solubilization (23,876 clusters), phenazine (12,727), biofilm (7,512) and nitrogen fixation (6,139). [src: plant_microbiome_ecotypes]
+
+### Composite scoring (NB07)
+
+The composite score weights PGP markers at 40%, core fraction at 20%, complementarity at 15%, metabolic breadth at 10% and a pathogen penalty at 15%. Adaptive thresholds, set at the median of non-zero scores, sort species into four cohorts. This is more stringent. It classifies 38.0% of species as neutral, 29.5% as pathogenic, 25.2% as dual-nature and 7.3% as beneficial. [src: plant_microbiome_ecotypes]
+
+### Why the two schemes differ
+
+The report attributes the inclusive NB02 result to the broad prevalence of general functions, such as flagella, chemotaxis and T6SS, that span both marker categories. It explains the 35 percentage point gap between schemes as the difference between carrying both marker types and scoring highly on both axes. The weighting covers genomic architecture and metabolic context. The report calls NB02 more inclusive and NB07 more discriminating but more assumption-laden. [src: plant_microbiome_ecotypes]
+
+Example dual-nature genera:
+
+- *Pseudomonas_E* has 358 species. Its PGP markers are HCN, phenazine and phosphate solubilization. Its pathogenic markers are T2SS, T3SS, T6SS and effectors. [src: plant_microbiome_ecotypes]
+- *Bradyrhizobium* has 73 species. Its PGP markers are nitrogen fixation and ACC deaminase. Its pathogenic markers are T3SS, T4SS and CWDE. [src: plant_microbiome_ecotypes]
+- *Streptomyces* has 261 species. Its PGP markers are phenazine and phosphate solubilization. Its pathogenic markers are CWDE and T3SS. [src: plant_microbiome_ecotypes]
+
+### Interpretation and literature context
+
+The report says genomic markers alone cannot sort bacteria into beneficial or pathogenic. As its example, the same T3SS delivers pathogenic effectors in *Pseudomonas syringae* and facilitates beneficial nodulation signaling in *Rhizobium*. It states that host genotype, environmental conditions and community composition determine the outcome. [src: plant_microbiome_ecotypes]
+
+The report relates this to Drew et al. (2021), who described a parasite-mutualist continuum using shared molecular machinery. It also cites Etesami (2025), who documented the paradoxical dual nature of PGPB. It says its prevalence figures corroborate both. It calls its analysis the first genome-scale quantification across 25,660 species. It says the finding challenges the binary classification used in most PGPB screening programs. [src: plant_microbiome_ecotypes]
+
+### Caveats
+
+- The report says the NB02 rate of 60.3% substantially overestimates genuine plant-adapted duality. It gives two causes: nonspecific markers and genome-size confounding. Many species count as dual-nature simply because they are typical bacteria with general motility and secretion capabilities. [src: plant_microbiome_ecotypes] See [[concepts/genome-sampling-depth-genome-size-and-phylogeny-as-confounders-of-gene-content-and-pangenome-associations]].
+- NB07 partly addresses this by weighting genomic architecture and metabolic context. The refined 25.2% still depends on arbitrary scoring weights. [src: plant_microbiome_ecotypes]
+
+## Species-level validation of beneficial, pathogenic and dual-nature cohorts
+
+The report's species-level check found that the categorical cohort labels do not separate beneficial from pathogenic species, while a continuous pathogenicity ratio separates them weakly. The evidence is a single 18-species panel, so it is modest. [src: plant_microbiome_ecotypes] See also [[concepts/dual-nature-plant-associated-bacteria-and-the-validity-of-marker-based-cohorts]].
+
+### The validation panel
+
+The panel replaces an earlier genus-level agreement figure. It holds 18 model organisms with experimentally confirmed phenotypes: 7 beneficial, 7 pathogenic and 4 neutral non-plant controls. The report ran it in notebook NB13, and all 18 species were found in the refined cohort data. [src: plant_microbiome_ecotypes]
+
+- Beneficial: P. simiae WCS417, P. protegens CHA0, B. velezensis FZB42, A. brasilense Sp245, R. leguminosarum, P. phytofirmans PsJN and S. meliloti. [src: plant_microbiome_ecotypes]
+- Pathogenic: P. syringae, R. solanacearum, X. campestris, A. tumefaciens, E. amylovora, P. carotovorum and C. michiganensis. [src: plant_microbiome_ecotypes]
+
+### Replaced earlier validations
+
+The report rejects the earlier Phase 1 figure of 92.7% genus-level agreement as tautological, because cohorts are defined from marker presence. NB13's species-level pathogen-ratio Mann-Whitney comparison supersedes the genus-level validation. An earlier Phase 2b draft reported a 77.8% relaxed accuracy (14/18). It counted dual-nature as correct for both beneficial and pathogenic species, so it could not fail for any dual-nature assignment. The report calls it arithmetically 14/18 but methodologically tautological, with no discriminative information. In the same way, Random Forest cohort prediction reached 99.9% accuracy only trivially, since cohorts are defined by marker presence. [src: plant_microbiome_ecotypes]
+
+### The categorical label fails at species level
+
+All 14 beneficial and pathogenic ground-truth species were assigned to the dual-nature class. The categorical cohort label therefore cannot discriminate beneficial from pathogenic ground truth. This held from R. leguminosarum and A. brasilense at the beneficial end to P. syringae and X. campestris at the pathogenic end. [src: plant_microbiome_ecotypes]
+
+All 4 neutral controls were also misclassified:
+
+- E. coli K-12 as dual-nature. [src: plant_microbiome_ecotypes]
+- M. tuberculosis as dual-nature. [src: plant_microbiome_ecotypes]
+- D. radiodurans as beneficial. [src: plant_microbiome_ecotypes]
+- T. thermophilus as pathogenic. [src: plant_microbiome_ecotypes]
+
+The report attributes these errors to the generality of the marker set, not to a failure to detect plant adaptation. Flagella, secretion, chemotaxis and biofilm markers overlap with "beneficial" or "pathogenic" markers in all bacteria. [src: plant_microbiome_ecotypes]
+
+### The continuous pathogenicity ratio
+
+The only discriminative signal is continuous. The ratio n_pathogen / (n_pgp + n_pathogen) is lower in known beneficial species (median 0.50) than in known pathogens (median 0.60). The Mann-Whitney test gave U = 9, p = 0.027 on N = 7 vs 7. The report calls this a small effect at a small sample size, though statistically consistent. [src: plant_microbiome_ecotypes]
+
+In a separate check from the NB08 revision, the PGP (plant growth promoting) versus pathogen score scatter placed B. subtilis, R. leguminosarum, B. japonicum and S. meliloti in the expected quadrants. [src: plant_microbiome_ecotypes]
+
+### Practical implication
+
+The report says to treat the refined cohort labels as a coarse screen, not a species-level classifier. The continuous pathogenicity ratio is what discriminates within the dual-nature class. [src: plant_microbiome_ecotypes]
+
+For a stronger follow-up, the report proposes adding near-pure beneficial organisms (Methylobacterium extorquens) and near-pure pathogens (Xylella fastidiosa). These would help establish a more defensible panel. [src: plant_microbiome_ecotypes]
+
+## Refined 17-marker panel, negative controls and genome-size gradient
+
+The Phase 2 refined 17-marker panel removed ubiquitous bacterial functions, and the negative controls improved. Plant-associated species still stayed mostly dual-nature (78.7%). The report describes this as persistent marker co-occurrence under the stricter panel. This section does not treat it as established biological duality. It also finds a genome-size gradient that the headline rate hides. [src: plant_microbiome_ecotypes]
+
+### Why the panel was refined
+
+The Phase 1 91-marker panel included ubiquitous bacterial functions (flagella, chemotaxis, T6SS, biofilm, quorum sensing, T2SS). These classified even *Escherichia* and *Salmonella* as 100% dual-nature. NB08 negative controls showed the same for non-plant genera: *Escherichia*, *Salmonella* and *Clostridioides* were 100% dual-nature, and *Staphylococcus* was 98%. The report attributes this to markers such as flagella, chemotaxis, biofilm, quorum sensing and secretion systems being ubiquitous across bacteria. [src: plant_microbiome_ecotypes] See [[concepts/dual-nature-plant-associated-bacteria-and-the-validity-of-marker-based-cohorts]].
+
+### The refined panel
+
+Phase 2 reduced the panel to 17 plant-specific markers (9 PGP, plant growth promoting, and 8 pathogenic). It also applied KEGG module completeness gating to multi-gene systems. The removed categories were flagella, chemotaxis, T6SS, biofilm, quorum sensing and T2SS, which had only 1.2–2.4× enrichment in plant versus non-plant species. [src: plant_microbiome_ecotypes] The gates were:
+
+| Module | System | Minimum genes |
+|---|---|---|
+| M00175 | nitrogen fixation | ≥2 [src: plant_microbiome_ecotypes] |
+| M00332 | T3SS (type III secretion system) | ≥3 [src: plant_microbiome_ecotypes] |
+| M00333 | T4SS | ≥3 [src: plant_microbiome_ecotypes] |
+
+Gating had very different effects by system:
+- T3SS: positive species fell from 10,300 to 1,661 (−8,855 false positives, 86% reduction). [src: plant_microbiome_ecotypes]
+- Nitrogen fixation: nif-positive species fell by 346 (14% reduction). [src: plant_microbiome_ecotypes]
+- T4SS: the impact was minimal, because most hits were already multi-gene. [src: plant_microbiome_ecotypes]
+
+The report documents T3SS as having a dual interpretation, so its classification is context-dependent. [src: plant_microbiome_ecotypes]
+
+### Refined classification and controls
+
+Across the refined cohort of 25,660 species, 12,463 (48.6%) were dual-nature, 6,272 (24.4%) pathogenic, 3,394 (13.2%) beneficial and 3,531 (13.8%) neutral. Among the 1,115 plant-associated species, 878 (78.7%) were dual-nature, 108 (9.7%) pathogenic, 94 (8.4%) beneficial and 35 (3.1%) neutral. [src: plant_microbiome_ecotypes]
+
+The negative controls improved. Escherichia, which was ubiquitously dual-nature in Phase 1, was 25% PGP-only. Salmonella was 0% PGP-only, Staphylococcus 18% and Mycobacterium 6%. Positive controls were mostly beneficial or dual-nature: Rhizobium 97%, Bradyrhizobium 100%, Azospirillum 100% and Mesorhizobium 99%. [src: plant_microbiome_ecotypes]
+
+### Dual-nature persists under the stricter panel
+
+Under the refined panel, 878 of 1,115 plant-associated species (78.7%) were dual-nature. The report explains this by the remaining markers co-occurring in plant-associated genomes. Their prevalences among plant-associated genomes were phosphate solubilization 57.9%, CWDE cellulase 63%, phenazine 63% and T4SS 45.8%. [src: plant_microbiome_ecotypes] This explanation is the report's interpretation of those prevalences.
+
+### Sensitivity to secretion-system classification
+
+Reclassifying T3SS, T6SS and T2SS from "pathogenic" to "colonization" markers changed 16.4% of dual-nature species to PGP-only. Plant-associated species still stayed 86.0% dual-nature, so the finding does not rest only on secretion-system annotations. [src: plant_microbiome_ecotypes]
+
+In the marker-driver analysis, the most prevalent pathogenic markers in dual-nature species were T6SS products (64%), T2SS (55%), chemotaxis (52%) and T3SS products (50%). The most prevalent PGP markers were quorum sensing (49%), flagella (40%) and phenazine (34%). Chemotaxis and flagella are general motility functions, and they contribute substantially to the dual-nature classification. [src: plant_microbiome_ecotypes]
+
+### Genome-size gradient
+
+Genome size, measured as gene cluster count, correlates moderately with total marker count (r=0.44, p<1e-300). Larger genomes therefore accumulate more markers by chance. Among plant-associated species, the dual-nature rate was 54% in the bottom genome-size quartile and 87% in the top three quartiles, measured directly on refined cohort data. The adversarial-review disposition table separately records a quartile analysis of 54% dual-nature in the bottom quartile versus 87% in the "top" group, and calls the observational genome-size gradient confirmed. [src: plant_microbiome_ecotypes]
+
+Genome-size normalization shifts 33% of dual-nature species to neutral. This is meaningful but does not eliminate the dual-nature pattern. The report states the shift as ~33% and concludes that the 78.7% headline masks a real gradient, and that the gradient is observational rather than model-dependent. [src: plant_microbiome_ecotypes] See [[concepts/genome-sampling-depth-genome-size-and-phylogeny-as-confounders-of-gene-content-and-pangenome-associations]].
+
+## Genus-cluster-robust and L1 models of marker association with plant hosts
+
+A genus-cluster-robust generalized linear model (GLM) found 8 of 14 markers significantly associated with plant hosts at q<0.05 after Benjamini-Hochberg false discovery rate (BH-FDR) correction. It agreed with an L1-penalized model on 13 of 14 markers. The report treats this as a practical stand-in for a full phylogenetic mixed model, which it could not run. [src: plant_microbiome_ecotypes]
+
+### Why the first approach failed
+
+The research plan specified genus-level fixed effects, but Phase 1 used phylum-level control because of computational cost. NB10's statsmodels logit with genus fixed effects failed to converge for all 14 markers (0/14 converged). The report attributes this to plant association being heavily confounded with genus-level taxonomy. [src: plant_microbiome_ecotypes]
+
+### L1 model (NB14)
+
+NB14 used scikit-learn L1-penalized logit (saga, C=1.0) with top-20 genus dummies, log₁₀(genome_size) and a 100-replicate bootstrap. In the main Phase 2b account, 9/14 markers had bootstrap 95% CIs excluding zero. The Limitations section reports the same fits as 9/17 markers. The report cautions that L1 bootstrap CIs are biased near zero and that 100 bootstrap replicates is small. A reviewer had called the L1-bootstrap version suggestive rather than confirmatory. [src: plant_microbiome_ecotypes]
+
+### Cluster-robust GLM
+
+The model was an unpenalized statsmodels binomial GLM. It used top-10 phylum fixed-effect dummies and log₁₀(genome_size), with cluster-robust covariance over 7,555 genus clusters across 24,554 species. It gives proper Wald inference without L1 shrinkage. The report closed issue C1 with it. The report also says the result supports separate species-level, cassette-level and not-robust signal tiers. [src: plant_microbiome_ecotypes]
+
+Eight markers survived BH-FDR q<0.05 with |coef|>0.2. [src: plant_microbiome_ecotypes] Each line gives coefficient, odds ratio (OR), 95% Wald CI and q.
+
+- acc_deaminase: coef 2.08, OR 8.01, CI [4.19, 15.32], q 2.1×10⁻⁹. [src: plant_microbiome_ecotypes]
+- t3ss: coef 1.00, OR 2.71, CI [1.94, 3.80], q 2.6×10⁻⁸. [src: plant_microbiome_ecotypes]
+- nitrogen_fixation: coef 1.00, OR 2.71, CI [1.54, 4.78], q 1.3×10⁻³. [src: plant_microbiome_ecotypes]
+- phenazine: coef 0.75, OR 2.12, CI [1.69, 2.64], q 5.9×10⁻¹⁰. [src: plant_microbiome_ecotypes]
+- cwde_cellulase: coef 0.63, OR 1.87, CI [1.46, 2.40], q 2.5×10⁻⁶. [src: plant_microbiome_ecotypes]
+- phosphate_solubilization: coef 0.52, OR 1.68, CI [1.20, 2.35], q 4.8×10⁻³. [src: plant_microbiome_ecotypes]
+- cwde_pectinase: coef 0.46, OR 1.59, CI [1.25, 2.01], q 3.4×10⁻⁴. [src: plant_microbiome_ecotypes]
+- effector: coef 0.30, OR 1.35, CI [1.09, 1.67], q 1.2×10⁻². [src: plant_microbiome_ecotypes]
+
+Six markers were not significant:
+
+- dapg_biocontrol: coef −0.02, OR 0.98, CI [0.41, 2.33], q 0.96. [src: plant_microbiome_ecotypes]
+- t4ss: coef −0.02, OR 0.98, CI [0.72, 1.34], q 0.96. [src: plant_microbiome_ecotypes]
+- hydrogen_cyanide: coef −0.04, OR 0.96, CI [0.52, 1.76], q 0.96. [src: plant_microbiome_ecotypes]
+- iaa_biosynthesis: coef −0.09, OR 0.91, CI [0.40, 2.06], q 0.96, labeled an L1 false positive. [src: plant_microbiome_ecotypes]
+- siderophore: coef −0.33, OR 0.72, CI [0.44, 1.17], q 0.26. [src: plant_microbiome_ecotypes]
+- acetoin_butanediol: coef −0.38, OR 0.69, CI [0.46, 1.03], q 0.11. [src: plant_microbiome_ecotypes]
+
+### The one disagreement
+
+IAA biosynthesis was the only discordant marker. The L1 model gave coef = 0.61 (significant), while the cluster-robust model gave coef = −0.09, p = 0.82. The report calls this the kind of L1-shrinkage-near-zero artifact the adversarial review flagged. It counts it as one L1 false positive. [src: plant_microbiome_ecotypes]
+
+### Limits
+
+A full phylogenetic generalized linear mixed model (PGLMM) with a GTDB-tree-derived random-effect covariance would be stronger than genus clustering. The report considers its 25K × 25K dense covariance matrix intractable in memory. It proposes sparse approximations or species subsampling as the practical path. PGLMMs with the full GTDB tree remain future work. [src: plant_microbiome_ecotypes]
+
+## Within-genus permutation and the three-tier marker verdict
+
+Within-genus label shuffling, which the report calls the strictest species-level null, kept only 3 of 15 testable plant-association markers: nitrogen fixation, ACC (1-aminocyclopropane-1-carboxylate) deaminase and T3SS (type III secretion system). Combined with the cluster-robust GLM (generalized linear model), this gives a three-tier verdict. The evidence is one permutation test on one marker panel, and the report lists caveats about its resolution and multiple testing. [src: plant_microbiome_ecotypes]
+
+### The test
+
+For each marker, the test permutes plant/non-plant labels within genus, which preserves the genus-level plant-association rate. It then compares the observed Fisher odds ratio with the null distribution. The report links this approach to "phylogenetic permulations", which combine phylogenetic simulation and permutation to give unbiased empirical p-values when standard parametric nulls are confounded. [src: plant_microbiome_ecotypes]
+
+### Which markers survive
+
+Three markers survive: nitrogen fixation (perm p < 0.001), ACC deaminase (perm p < 0.001) and T3SS (perm p = 0.005). The other 12 fail. They are phenazine, IAA biosynthesis, CWDE (cell wall degrading enzyme) cellulase, CWDE pectinase, effector, DAPG biocontrol, hydrogen cyanide, siderophore, acetoin/butanediol, phosphate solubilization, T4SS (type IV secretion system) and phytotoxin. Their plant enrichment is statistically consistent with reshuffling labels within each genus. The three survivors are the nif nitrogen-fixation operon, the ACC deaminase enzyme and the hrp/hrc T3SS structural cluster. Specific plant-associated species within genera carry them, and non-plant species in those genera do not reliably have them. [src: plant_microbiome_ecotypes]
+
+### The three-tier verdict
+
+The combined verdict is 3 markers robust at species level, 5 cassette-level (genus-acquired but not species-distinguishing) and 6 not robust under any test. The report says this breakdown supersedes the earlier "9/17 survive L1" framing. [src: plant_microbiome_ecotypes]
+
+| Tier | Markers | Basis |
+|---|---|---|
+| 1: species-level robust | nitrogen fixation, ACC deaminase, T3SS | Large coefficients, Wald CIs (confidence intervals) that do not cross zero, and survival of within-genus permutation [src: plant_microbiome_ecotypes] |
+| 2: cassette-level | phenazine, CWDE cellulase, CWDE pectinase, phosphate solubilization, effector | Robust under the cluster-robust GLM but fail the within-genus shuffle [src: plant_microbiome_ecotypes] |
+| 3: not robust | DAPG biocontrol, T4SS, hydrogen cyanide, IAA biosynthesis, siderophore, acetoin/butanediol | Not significant in any test. L1-bootstrap had suggested IAA, and the others were known weak signals [src: plant_microbiome_ecotypes] |
+
+For tier 2, the report reads the signal as real after accounting for within-genus correlation. When a genus is plant-associated, the cassette tends to be acquired, but it is not species-specific within the genus. The report calls this ecologically meaningful genus-acquired plant adaptation, but not a species-level distinguisher. [src: plant_microbiome_ecotypes]
+
+### Interpretation
+
+The report concludes that most marker-level plant-association signals are genus-scale, not species-scale. Plant adaptation is largely a property of which genera happen to be plant-associated, and within those genera marker presence does not reliably separate plant-associated from non-plant species. This does not invalidate the H1/H2 compartment and architecture findings, which already operate at genus, family and phylum scale. The headline dual-nature rate (78.7%) and the compartment-specific marker enrichments should be read as genus-level genomic backgrounds of plant-associated lineages, not as species-level functional evidence of plant adaptation. [src: plant_microbiome_ecotypes] See [[concepts/dual-nature-plant-associated-bacteria-and-the-validity-of-marker-based-cohorts]] and [[concepts/compartment-specific-functional-differentiation-of-plant-associated-bacteria]].
+
+### Caveats
+
+- The shuffle used n = 200 permutations, which is under-resolved for p ≤ 0.005. The T3SS result is therefore marginal. [src: plant_microbiome_ecotypes]
+- The report applied no multiple-testing correction across the 15 markers. A Bonferroni α of 0.0033 would demote T3SS, while nitrogen fixation and ACC deaminase would stay significant. [src: plant_microbiome_ecotypes]
+- The within-genus partition suits signal suspected to be genus-scale. The report names a permulation-style test against the full GTDB tree as the stricter follow-up. [src: plant_microbiome_ecotypes]
+
+## Plant-association subclade segregation within species
+
+Within species, plant association segregates onto phylogenetic subclades in only a minority of testable species. The report's final verdict (H7) is weak support: 5 of 17 testable species (29%) pass Bonferroni-corrected Fisher's exact test, and the signal is strongest in Xanthomonas and Pseudomonas. An earlier 5-species draft result was replaced by this verdict. [src: plant_microbiome_ecotypes] The evidence comes from one genome-based scan, and the report gives caveats on the small-cell tests. See also [[concepts/within-species-subclade-segregation-of-plant-association-and-host-specialization]].
+
+### Results of the full scan
+
+Among 17 species with at least 3 plant and 3 non-plant genomes and at least 2 subclades, 5 pass Bonferroni-corrected Fisher's exact test at α = 0.05/17 = 0.0029. Three of them also satisfy Cochran's rule for the parametric chi² test. The five species are Xanthomonas vasicola (p = 1.6×10⁻⁴), Mesorhizobium sp002294985 (p = 1.1×10⁻⁴), Agrobacterium pusense (p = 4.5×10⁻⁴), Pseudomonas_E avellanae (p = 7.3×10⁻⁴) and Xanthomonas campestris (p = 1.0×10⁻³). Twelve testable species show no such clustering. The 5/17 figure comes from the full 18-species scan, which widened the candidate pool beyond the first five species. A later limitations note states the same result as a scan of 65 candidate species. [src: plant_microbiome_ecotypes]
+
+| Species | N genomes | Plant genomes | Best subclade % plant | Fisher p | BH-FDR q | Cochran-valid chi² |
+|---|---|---|---|---|---|---|
+| Xanthomonas vasicola | 101 | 30 | 71% | 1.6×10⁻⁴ | 0.0013 | yes [src: plant_microbiome_ecotypes] |
+| Mesorhizobium sp002294985 | 84 | 78 | 97% | 1.1×10⁻⁴ | 0.0013 | no, small cells (Fisher only) [src: plant_microbiome_ecotypes] |
+| Agrobacterium pusense | 80 | 13 | 100% | 4.5×10⁻⁴ | 0.0026 | no, small cells (Fisher only) [src: plant_microbiome_ecotypes] |
+| Pseudomonas_E avellanae | 319 | 68 | 31% | 7.3×10⁻⁴ | 0.0031 | yes [src: plant_microbiome_ecotypes] |
+| Xanthomonas campestris | 128 | 42 | 42% | 1.0×10⁻³ | 0.0034 | yes [src: plant_microbiome_ecotypes] |
+
+BH-FDR is the Benjamini-Hochberg false discovery rate. All five pass Bonferroni. [src: plant_microbiome_ecotypes]
+
+### Robustness
+
+X. vasicola, P. avellanae and X. campestris also satisfy Cochran's rule and are the most robust results. The other two pass only through Fisher's exact test, which is exact and not subject to the small-cell constraint. The report places the pattern mainly in Xanthomonas and Pseudomonas, which are known for pathovar-level host specialization, with additional cases in Mesorhizobium and Agrobacterium. [src: plant_microbiome_ecotypes]
+
+### Earlier five-species draft
+
+The first analysis chose five species with ≥175 genomes and high plant-associated fractions. It used phylogenetic distance-based agglomerative clustering. [src: plant_microbiome_ecotypes] The species were:
+
+- X. euvesicatoria: 332 genomes, 169 (51%) plant-associated, 3 subclades. [src: plant_microbiome_ecotypes]
+- P. avellanae: 319 genomes, 68 (21%) plant-associated, 3 subclades. [src: plant_microbiome_ecotypes]
+- S. meliloti: 241 genomes, 191 (79%) plant-associated, 2 subclades. [src: plant_microbiome_ecotypes]
+- P. amygdali: 239 genomes, 32 (13%) plant-associated, 3 subclades. [src: plant_microbiome_ecotypes]
+- R. laguerreae: 175 genomes, 139 (79%) plant-associated, 2 subclades. [src: plant_microbiome_ecotypes]
+
+The draft flagged P. amygdali on chi² alone (p = 0.031). That result fails Cochran's rule and Fisher's 2×2 collapse, and it does not survive Bonferroni in the larger scan. After the genome-ID (identifier) fix and the statistical validity checks, downstream H7 support remained weak, in 1/5 species. [src: plant_microbiome_ecotypes]
+
+### Interpretation
+
+The report's earlier statement of a null H7 result, with no subclade-level segregation, is replaced by the weak-support verdict above. That earlier statement was framed as consistent with Melnyk et al. (2019). They found that plant-lifestyle transitions in Pseudomonas are driven by convergent gain/loss of accessory genomic islands rather than core-genome phylogeny. The report also cites Satterwhite & Bergelson (2025), who found local host adaptation in 3/5 P. syringae pathovars but only 1/5 locally dominant. [src: plant_microbiome_ecotypes]
+
+The report offers these readings as interpretation, not as measured results:
+
+- Within-species plant adaptation is predominantly accessory-driven. In specific genera, notably Xanthomonas, accessory cassettes have stratified onto core-phylogenetic subclades. [src: plant_microbiome_ecotypes]
+- Pathovar designations in those genera have a real phylogenetic basis at the within-species level. [src: plant_microbiome_ecotypes]
+- Plant adaptation may be mediated by horizontal acquisition of accessory gene clusters that can appear in any phylogenetic background, rather than by vertical inheritance along specific clonal lineages. [src: plant_microbiome_ecotypes]
+- Accessory genome profiling is therefore important where adaptation is predominantly accessory-driven. Core-genome phylotyping can still be informative in the specific genera, notably Xanthomonas, where accessory cassettes have stratified onto core-phylogenetic subclades. The null-phase conclusion that strain-level prediction requires accessory profiling rather than core-genome phylotyping was superseded by the weak-support verdict. [src: plant_microbiome_ecotypes]
+
+### Caveats
+
+Mesorhizobium sp002294985 and Agrobacterium pusense rest on Fisher's exact test alone, because small cells rule out the chi² test. The report also notes that 47/65 candidate species lack phylogenetic tree coverage in the data platform, which limits the scan. Host-by-subclade extensions are outside this section's claims, apart from one mention: 2/9 species showed robust pathovar-host segregation (X. campestris × Brassica, X. vasicola × Zea mays). [src: plant_microbiome_ecotypes]
+
+## Subclade-by-host specialization and pathovar associations
+
+Two of the nine testable species show robust subclade-by-host specialization: Xanthomonas campestris on Brassica and Xanthomonas vasicola on Zea mays. Both pass within-species and across-species Bonferroni correction. The report treats these two results as the robust ones. [src: plant_microbiome_ecotypes] See [[concepts/within-species-subclade-segregation-of-plant-association-and-host-specialization]] for the wider concept.
+
+### Scope of the test
+
+Nine species had enough plant-host annotation for a subclade × host test. The thresholds were at least 5 host-annotated genomes, at least 2 hosts and at least 2 subclades. The subclade scan on the full 18-species set was extended to host association on 2026-04-25, with within-species Bonferroni correction for the (subclade × host) pair search and a correction across species. Two species passed both corrections. [src: plant_microbiome_ecotypes]
+
+### The two robust associations
+
+*Xanthomonas campestris* segregates to Brassica hosts. In subclade 2, 46 of 47 genomes are on Brassica. The raw p is 2.7×10⁻¹², and it is 3.3×10⁻¹¹ after within-species pair-search Bonferroni. The report gives the same value for the Bonferroni-within and Bonferroni-across corrections. [src: plant_microbiome_ecotypes]
+
+*Xanthomonas vasicola* segregates to *Zea mays*. The report gives 47/52 in subclade 0. The raw p is 1.4×10⁻¹¹, and the corrected p is 1.7×10⁻¹⁰. [src: plant_microbiome_ecotypes]
+
+The report calls both canonical pathovar-host specializations, confirmed at the genomic level. It notes they are biologically expected. *X. campestris* pv. campestris is the canonical (textbook) Brassica pathogen. *X. vasicola* pv. vasculorum is a known maize/sugarcane pathogen. [src: plant_microbiome_ecotypes]
+
+### Near miss
+
+*Ralstonia solanacearum* passes the BH-FDR correction but not the across-species Bonferroni. Its values are p = 5.9×10⁻³ within species and q-BH 1.8×10⁻². [src: plant_microbiome_ecotypes] It therefore does not count among the robust associations.
+
+### Genus-level synthesis
+
+Among the 30 dossier genera, 4 contain at least one species with significant subclade × plant-association segregation. These are *Pseudomonas_E* (via *P. avellanae*), *Mesorhizobium* (via sp002294985), *Xanthomonas* (via *X. campestris* and *X. vasicola*) and *Agrobacterium* (via *A. pusense*). [src: plant_microbiome_ecotypes]
+
+*Xanthomonas* is the only one of these genera with both H7 subclade segregation and H6 host segregation. The report concludes that strain-level plant adaptation there is both phylogenetically structured and host-specialized at the genomic level. [src: plant_microbiome_ecotypes]
+
+The report's limitations section restates the H6 result as robust pathovar-host segregation in 2 of 9 species. Its future-directions section names the same two pairs, *X. campestris* × Brassica and *X. vasicola* × maize. [src: plant_microbiome_ecotypes]
+
+## MGnify rhizosphere cross-validation, biome catalogue and biosynthetic gene clusters
+
+The report cross-validated its pangenome-derived plant classification against the MGnify genome catalogue (20,473 species across 4 biomes). MGnify independently supported T3SS (type III secretion system) enrichment in rhizosphere biomes and yielded host-specific and core genus lists. Concordance of plant-associated genus lists was low (11.7% Jaccard), and the report says this limits the strength of its cross-validation conclusions. [src: plant_microbiome_ecotypes] See [[entities/kescience-mgnify]] and [[concepts/isolation-metadata-versus-metagenomic-cross-validation-of-plant-associated-taxa]].
+
+### Biome catalogue and taxonomy bridge
+
+The taxonomy bridge linked 20,473 MGnify species across 4 biomes to 1,185 pangenome genera, with 9,603 MGnify species in matched genera. The report integrates KBase Data Lakehouse pangenome data (293K genomes) with this catalogue. [src: plant_microbiome_ecotypes] Biome composition was uneven, and soil dominated:
+
+- Soil: 19,472 species in 4,229 genera. [src: plant_microbiome_ecotypes]
+- Tomato rhizosphere: 579 species in 309 genera. [src: plant_microbiome_ecotypes]
+- Maize rhizosphere: 336 species in 212 genera. [src: plant_microbiome_ecotypes]
+- Barley rhizosphere: 86 species in 52 genera. [src: plant_microbiome_ecotypes]
+
+### T3SS and KEGG module enrichment
+
+MGnify independently confirmed T3SS as a plant-association marker. Prevalence was roughly 2× higher in rhizosphere biomes (tomato 24.0%, maize 21.6%, barley 22.3%) than in bulk soil (12.3%). KEGG module M00332 (T3SS) was enriched in all 3 rhizosphere biomes (22–24%) over soil (12.3%). Modules M00238, M00769, M00136, M00615 and M00438 were each 2–3× enriched in rhizosphere. The report says this agrees with Gonzalez-Vallina et al. (2024), who found family-specific T3SS/T6SS (type VI secretion system) enrichment in rhizosphere metagenomes. It also cites Tampakaki (2022), who found T3SS widespread in both beneficial and pathogenic plant bacteria. The report states that the integration independently validates T3SS enrichment, mobilome patterns and core rhizosphere genera. [src: plant_microbiome_ecotypes]
+
+### Host specificity and core genera
+
+MGnify detected 17 genera across all 3 crop rhizospheres, including Pseudomonas_E, Streptomyces, Variovorax, Telluria and Acidovorax. It found 117 genera unique to tomato, 54 to maize and 5 to barley. The report calls the 17 shared genera a candidate core rhizosphere microbiome for crop-agnostic biocontrol. It calls host-specific genera candidates for crop-specific biocontrol formulations. It proposes targeted isolation of crop-specific protective genera, optionally screened against the matching H6 pathovars, and expects this to yield more effective biocontrol agents than generalist approaches. [src: plant_microbiome_ecotypes]
+
+### Low classification concordance
+
+Only 11.7% Jaccard overlap separated pangenome-derived plant genera (487) from MGnify rhizosphere genera (438). Pangenome classification uses cultivation metadata on where a strain was isolated. MGnify records where a genome is detected metagenomically. The report attributes the low overlap to these different data sources and to sampling biases, not to classification error. It suggests the 390 pangenome-only genera likely include opportunistic soil bacteria isolated from plants rather than rhizosphere specialists. It suggests the 341 MGnify-only genera may include uncultured lineages absent from GTDB. MGnify soil contained 93 pangenome plant genera that were absent from MGnify rhizosphere. The report reads this as broader environmental associations. [src: plant_microbiome_ecotypes]
+
+### Biosynthetic gene clusters (BGCs)
+
+In the MGnify integration, 84 plant-associated genera produce NRP/siderophore BGCs. Top producers were Mycobacterium (406), Pseudomonas_E (125) and Streptomyces (113). The report calls this consistent with the known importance of siderophore-mediated iron acquisition in plant colonization. It regards these genera as prime candidates for synthetic community design. It also proposes genus dossiers, core genera and BGC profiles as inputs to plant-growth-promoting synthetic communities, following Song et al. (2026) for Bacillus SynComs. [src: plant_microbiome_ecotypes]
+
+The soil BGC analysis covered 579 pangenome genera with data. It classified 17,608 BGCs into MiBIG categories [src: plant_microbiome_ecotypes]:
+
+- Polyketide: 23.1%. [src: plant_microbiome_ecotypes]
+- NRP: 13.9%. [src: plant_microbiome_ecotypes]
+- Saccharide: 13.2%. [src: plant_microbiome_ecotypes]
+- RiPP: 12.6%. [src: plant_microbiome_ecotypes]
+- Terpene: 12.7%. [src: plant_microbiome_ecotypes]
+
+Average BGC-to-MiBIG similarity scores ranged from 0.38–0.89. [src: plant_microbiome_ecotypes]
+
+### Limits on the MGnify comparisons
+
+MGnify BGC, mobilome and defense annotations exist only for the soil biome. They are not available for the tomato, maize or barley rhizosphere biomes. The mobilome and BGC analyses therefore compare soil-dwelling plant-associated genera with soil-dwelling non-plant genera. They do not compare rhizosphere with bulk soil. The BGC genus results above carry this limit. The T3SS comparison does use rhizosphere biomes against soil. [src: plant_microbiome_ecotypes]
+
+## Genome-ID mismatch and phylogenetic-tree coverage limits on subclade analysis
+
+The report found two limits on its within-species subclade analysis: a genome-ID mismatch that produced a false null, and sparse phylogenetic-tree coverage that cannot be fixed inside the project. The ID mismatch was diagnosed and corrected, and the result was rerun. The tree-coverage gap is a database limit that the report calls irreducible for now. [src: plant_microbiome_ecotypes] See also [[concepts/within-species-subclade-segregation-of-plant-association-and-host-specialization]] and [[concepts/join-key-validity-and-identifier-format-mismatches]].
+
+### The genome-ID mismatch and its correction
+
+The report's first null result for within-species plant-association subclades came from a join failure, not from biology. NB12 reported 0/5 significant species for H7, and the report traced this to a genome-ID format mismatch. The table phylogenetic_tree_distance_pairs stores bare NCBI accessions (GCA_..., GCF_...). The file genome_environment.csv uses GTDB prefixes (GB_GCA_..., RS_GCF_...). After the merge, the is_plant_associated column was entirely NaN. In the Phase 2 pass, all 5 species therefore showed 0 testable subclade × plant-association enrichments, because the plant-associated subset dropped to zero. [src: plant_microbiome_ecotypes]
+
+NB13 fixed this by prepending GB_ to GCA_ accessions and RS_ to GCF_ accessions. Matching went from 0 to 1306/1306 genomes. The fix recovered 599 plant-associated genomes across the 5 originally tested species, which NB12 had silently dropped. With the fix, the original 5-species set shows 1/5 significant under all metrics. The corrected result replaces the earlier 0/5 null. [src: plant_microbiome_ecotypes]
+
+### Too few species in the original subset
+
+The report also concludes that the original NB12 subset of 5 species, chosen by genome count, was too small for honest H7 conclusions. It reran the analysis on all 65 plant-associated species with ≥20 genomes, with output in data/subclade_full_scan.csv. That scan resolved the genome-ID linkage and ran the 18 species that had tree data. Of 17 testable species, 5 pass Bonferroni-Fisher, and 3 of those are also Cochran-valid. [src: plant_microbiome_ecotypes]
+
+### Phylogenetic-tree coverage
+
+Only 18 of the 65 plant-associated species with ≥20 genomes (28%) have any distance data in kbase_ke_pangenome.phylogenetic_tree_distance_pairs. The report used this table, which has 22.6M rows, to build within-species distance matrices for MDS visualization and clustering. [src: plant_microbiome_ecotypes]
+
+The other 47 species are absent from the tree. [src: plant_microbiome_ecotypes] The report lists major plant-associated taxa among them:
+
+- *Bradyrhizobium japonicum* and *B. diazoefficiens* [src: plant_microbiome_ecotypes]
+- *Mesorhizobium ciceri* and *Sinorhizobium medicae* [src: plant_microbiome_ecotypes]
+- *Burkholderia glumae* and *Methylobacterium extorquens* [src: plant_microbiome_ecotypes]
+- *Streptomyces scabiei*, *Xylella taiwanensis* and *Clavibacter michiganensis* [src: plant_microbiome_ecotypes]
+
+The report calls this a database-coverage limitation, not a project methodology issue. It says the gap bounds H7 power regardless of method. The true H7 effect across all 65 candidate species cannot be estimated until the GTDB tree is more completely populated in the KBase Data Lakehouse. The report notes this in docs/pitfalls.md under a new entry on phylogenetic-tree availability. [src: plant_microbiome_ecotypes]
+
+### Proposed next steps
+
+The report proposes expanding tree coverage, which would directly increase the power of any within-species phylogenetic analysis. It also lists two outstanding items. The first is accessory-gene presence/absence profiling as an alternative subclade definition, because the current method is core-phylogeny-based. The second is comparing gene-content trees with species trees to identify HGT-driven incongruences. Both need larger gene-cluster-by-genome data pulls than this project executed. [src: plant_microbiome_ecotypes]
+
+## Pfam annotation gaps between bakta and InterProScan
+
+The `bakta_pfam_domains` table undercounts Pfam domains compared with `interproscan_domains`. A direct audit of 22 marker Pfams found 12 absent from bakta and abundant in InterProScan. The Phase 1 zero-hit query had a separate, narrower cause: versioned Pfam IDs. The report's cause for the broader gap is a proposed explanation, not a tested one. [src: plant_microbiome_ecotypes] See also [[concepts/reference-database-table-choice-and-pfam-versioning-in-lakehouse-queries]], [[entities/bakta-pfam-domains]] and [[entities/interproscan-domain-annotation]].
+
+### The zero-hit query and its fix
+
+The Phase 1 NB02 query used exact IDs such as `WHERE pfam_id IN ('PF00771', …)` and returned zero rows. The cause was that `bakta_pfam_domains` stores versioned Pfam IDs (for example `PF13629.12`) instead of bare accessions. After the zero-hit query, that step fell back to gene-name keyword matching. An earlier account of NB02 said no Pfam hits were found, likely because of the query format. The report replaced it with the recovery result below. NB13 Cell 3 resolved the problem with a `LIKE 'PF00771%'` pattern. [src: plant_microbiome_ecotypes]
+
+Re-running with LIKE patterns on the 10 Phase 2b marker Pfams recovered 19,364 domain hits across 7,962 species. Five of the 10 produced hits, and the other five returned 0 hits. [src: plant_microbiome_ecotypes] Per-Pfam results, as hits, species and core fraction:
+
+- Nitrogenase NifH PF00142: 6,632 hits, 4,040 species, 32.4% core. [src: plant_microbiome_ecotypes]
+- Cellulase GH5 PF00150: 6,898 hits, 3,234 species, 25.9% core. [src: plant_microbiome_ecotypes]
+- Pectate lyase 3 PF12708: 4,149 hits, 2,283 species, 24.6% core. [src: plant_microbiome_ecotypes]
+- Pectate lyase PF00544: 1,115 hits, 546 species, 20.8% core. [src: plant_microbiome_ecotypes]
+- T6SS VgrG PF05943: 570 hits, 343 species, 10.9% core. [src: plant_microbiome_ecotypes]
+
+The report considers the higher core-genome fraction of NifH (32.4%) than of the CWDEs (21–26%) consistent with its H2 pattern. [src: plant_microbiome_ecotypes]
+
+### The 22-Pfam audit
+
+After the paired adversarial review flagged a T3SS narrative inconsistency, the report audited all 22 marker Pfams queried across NB02 and NB10. Twelve of the 22 are completely absent from `bakta_pfam_domains` although abundant in `interproscan_domains`. [src: plant_microbiome_ecotypes] The absent set is dominated by secretion-system components. InterProScan hit counts:
+
+- T3SS: PF00771 (18.6K), PF01313 (13.6K), PF01514 (15.0K), PF02579 (16.8K), PF04610 (15.6K), PF07916 (8.4K), PF09599 (0.3K), PF01312 (22.0K). [src: plant_microbiome_ecotypes]
+- T4SS: PF03135 (11.0K), PF03743 (17.5K). [src: plant_microbiome_ecotypes]
+- T6SS: PF05936 (7.5K, Hcp tube), PF04183 (7.5K). [src: plant_microbiome_ecotypes]
+
+The 10 Pfams that are present in bakta, mostly nitrogen fixation and CWDEs, return only 10–35% of the InterProScan hit count. They are therefore undercounted but not absent. The report proposes, as a likely cause, that bakta uses a reduced "core" Pfam profile set while InterProScan uses the full Pfam-A release. [src: plant_microbiome_ecotypes]
+
+### Effect on the project's conclusions
+
+NB10 already used the `signature_acc` field of `interproscan_domains` for T3SS, T4SS, T6SS and CWDE markers. The report therefore judges its 280,193-hit InterProScan recovery correct and the refined cohort assignments unaffected. It also states that, because NB10 already uses InterProScan, the project's biological claims are unaffected. That recovery covered 24,595 species and added 2,804 species with CWDE domains (PF00150, PF00544) that the Phase 1 bakta-only search missed. NB13 Cell 3's LIKE recovery confirms, rather than expands, the InterProScan numbers for secretion-system Pfams. [src: plant_microbiome_ecotypes]
+
+For nitrogen fixation and CWDEs, the LIKE recovery did add markers: 4,217 species gained at least one new marker that InterProScan had missed. These were 2,872 species for nitrogen fixation, 1,082 for CWDE pectinase and 811 for CWDE cellulase. The report describes these as cases where bakta and InterProScan diverge. [src: plant_microbiome_ecotypes]
+
+### Recommendation
+
+For future Lakehouse projects, the report advises treating `bakta_pfam_domains` as a supplement to `interproscan_domains`, not a substitute. It also advises cross-checking any Pfam-based query against the InterProScan table before concluding that a function is missing. [src: plant_microbiome_ecotypes]
+
+## Genus dossiers and mechanism hypotheses for plant-associated genera
+
+The genus dossiers integrate refined cohorts, cluster-robust marker survivors, MGnify mobilome and biosynthetic gene cluster (BGC) profiles, and species-level H7/H6 significance for 30 top plant-associated genera. Their main result is that these genera nearly all carry both plant growth promoting (PGP) and pathogenic markers, and every genus in the table below is assigned to the dual-nature cohort. The evidence is descriptive per-genus tabulation. See [[concepts/dual-nature-plant-associated-bacteria-and-the-validity-of-marker-based-cohorts]] for the cohort question. [src: plant_microbiome_ecotypes]
+
+### The dossier deliverable
+
+The refreshed file `genus_dossiers_v2.csv` has 30 genera × 23 columns. It joins the refined cohort distribution, a continuous PGP ratio, the top-3 PGP and pathogen markers per genus, and the genus-scale cluster-robust GLM survivors from NB14. It also holds MGnify mobilome and BGC profiles and species-level H7/H6 significance. Soil-biome MGnify data exist for 19/30 genera. [src: plant_microbiome_ecotypes]
+
+Column definitions:
+- PGP ratio is sum(n_pgp) / sum(n_pgp + n_pathogen) across plant-associated species in the genus. Values below 0.5 mark a genus as more pathogen-marker-rich, for example Xanthomonas at 0.28 and Chryseobacterium at 0.23. [src: plant_microbiome_ecotypes]
+- Cluster-robust markers survive the cluster-robust GLM at q < 0.05 BH-FDR. [src: plant_microbiome_ecotypes]
+- MGnify BGC counts come from the soil biome only. A dash means the genus is absent from MGnify soil. [src: plant_microbiome_ecotypes]
+
+### Genus table
+
+Each row gives plant-associated species, PGP ratio, MGnify soil BGCs, H7-significant species, H6-significant species–host pairs, and cluster-robust markers. A dash means none was listed, or no BGC data. Every genus is dual-nature. [src: plant_microbiome_ecotypes]
+
+| Genus | Species | PGP ratio | Soil BGCs | H7 | H6 | Cluster-robust markers |
+|---|---|---|---|---|---|---|
+| Pseudomonas_E | 82 | 0.53 | 424 | P. avellanae | — | ACC, cellulase, pectinase, effector, phenazine, phosphate-sol, T3SS [src: plant_microbiome_ecotypes] |
+| Rhizobium | 52 | 0.34 | 39 | — | — | ACC, cellulase, pectinase, effector, N-fix, phenazine, phosphate-sol, T3SS [src: plant_microbiome_ecotypes] |
+| Mesorhizobium | 47 | 0.52 | 14 | M. sp002294985 | — | ACC, cellulase, pectinase, effector, N-fix, phenazine, phosphate-sol, T3SS [src: plant_microbiome_ecotypes] |
+| Bradyrhizobium | 44 | 0.49 | 488 | — | — | ACC, cellulase, pectinase, effector, N-fix, phenazine, phosphate-sol, T3SS [src: plant_microbiome_ecotypes] |
+| Streptomyces | 35 | 0.44 | 593 | — | — | cellulase, pectinase, effector, phenazine, phosphate-sol [src: plant_microbiome_ecotypes] |
+| Microbacterium | 19 | 0.50 | 84 | — | — | cellulase, effector, phenazine, phosphate-sol [src: plant_microbiome_ecotypes] |
+| Sphingomonas | 19 | 0.42 | 33 | — | — | cellulase, pectinase, effector, phenazine, phosphate-sol [src: plant_microbiome_ecotypes] |
+| Methylobacterium | 17 | 0.41 | — | — | — | cellulase, pectinase, effector, phenazine, phosphate-sol [src: plant_microbiome_ecotypes] |
+| Paraburkholderia | 14 | 0.49 | 61 | — | — | ACC, cellulase, pectinase, effector, N-fix, phenazine, phosphate-sol, T3SS [src: plant_microbiome_ecotypes] |
+| Curtobacterium | 13 | 0.40 | 10 | — | — | cellulase, pectinase, phenazine [src: plant_microbiome_ecotypes] |
+| Xanthomonas | 12 | 0.28 | — | X. campestris; X. vasicola | X. campestris × Brassica; X. vasicola × Zea mays | cellulase, pectinase, effector, phenazine, phosphate-sol, T3SS [src: plant_microbiome_ecotypes] |
+| Rathayibacter | 11 | 0.43 | — | — | — | cellulase, pectinase, effector, phenazine, phosphate-sol [src: plant_microbiome_ecotypes] |
+| Chryseobacterium | 11 | 0.23 | 8 | — | — | cellulase, pectinase, effector, phenazine [src: plant_microbiome_ecotypes] |
+| Frankia | 10 | 0.60 | — | — | — | cellulase, pectinase, N-fix, phenazine, phosphate-sol [src: plant_microbiome_ecotypes] |
+| Agrobacterium | 10 | 0.32 | — | A. pusense | — | cellulase, pectinase, effector, phenazine, phosphate-sol [src: plant_microbiome_ecotypes] |
+
+These rows are the genera given for this section; the dossier covers 30 genera in total. Xanthomonas is the only genus here with H6-significant species–host pairs. [src: plant_microbiome_ecotypes]
+
+Among the genera listed here, Streptomyces has the most soil BGCs (593), followed by Bradyrhizobium (488) and Pseudomonas_E (424). Methylobacterium, Xanthomonas, Rathayibacter, Frankia and Agrobacterium have no soil BGC data. The BGC counts cover the soil biome only, so they do not describe rhizosphere biomes. [src: plant_microbiome_ecotypes] See [[entities/kescience-mgnify]] for the data source.
+
+### Mechanism hypotheses and confidence
+
+The report grades mechanism hypotheses by cohort and confidence, as listed below. [src: plant_microbiome_ecotypes]
+
+| Mechanism | Cohort | Confidence |
+|---|---|---|
+| Nitrogen fixation (nifHDK) | Beneficial | High [src: plant_microbiome_ecotypes] |
+| Siderophore iron acquisition | Beneficial | High [src: plant_microbiome_ecotypes] |
+| T3SS effector injection | Pathogenic | High [src: plant_microbiome_ecotypes] |
+| Cell wall degradation (CWDE) | Pathogenic | High [src: plant_microbiome_ecotypes] |
+| ACC deaminase stress relief | Beneficial | Medium [src: plant_microbiome_ecotypes] |
+| Biocontrol antimicrobials (DAPG/phenazine) | Beneficial | Medium [src: plant_microbiome_ecotypes] |
+| Context-dependent T6SS | Dual-nature | Medium [src: plant_microbiome_ecotypes] |
+| PGP + secretion system co-occurrence | Dual-nature | Medium [src: plant_microbiome_ecotypes] |
+
+Related pages: [[entities/bacterial-nitrogen-fixation-nif-genes]] and [[entities/acc-deaminase-acds]].
+
+## Genome census, compartment assignment and plant host species
+
+The genome census asked how many of 293,059 GTDB r214 genomes are plant-associated, which plant compartment each belongs to, and which host species they come from. It found 7,995 plant-associated genomes in 1,136 species, with the root and the unspecific Plant_other class largest and the endophyte class too small for the study's threshold. The evidence is metadata-based, so it depends on the quality of NCBI isolation_source records. [src: plant_microbiome_ecotypes]
+
+### Census sources and classification
+
+Plant association came from three sources: NCBI isolation_source regex matching (primary), ncbi_env EAV table cross-validation, and BacDive isolation records. The ncbi_env cross-validation upgraded 695 genomes. BacDive identified 2,482 plant strains but gave 0 new upgrades. The report reads this as complete overlap between BacDive and ncbi_env for the plant-associated genome set. Species-level classification used majority vote with mean confidence 0.88. [src: plant_microbiome_ecotypes]
+
+Only 7,995 of 293,059 genomes (2.7%) had plant-associated annotations. The census counted 1,136 plant-associated species and 7,995 plant-associated genomes, against 25,375 known non-plant species and 285,064 known non-plant genomes. [src: plant_microbiome_ecotypes]
+
+### Compartment assignment
+
+Compartment assignments, as species and genomes:
+
+- Root: 292 species, 2,446 genomes. [src: plant_microbiome_ecotypes]
+- Rhizosphere: 160 species, 941 genomes. [src: plant_microbiome_ecotypes]
+- Phyllosphere: 157 species, 1,334 genomes. [src: plant_microbiome_ecotypes]
+- Endophyte: 29 species, 291 genomes. [src: plant_microbiome_ecotypes]
+- Plant_other: 498 species, 2,983 genomes. [src: plant_microbiome_ecotypes]
+
+Rhizobia dominate the root compartment: Rhizobium has 47 species, Mesorhizobium 45 and Bradyrhizobium 41. The phyllosphere is dominated by Sphingomonas (16 species), Methylobacterium (13) and Pseudomonas_E (13). Pseudomonas_E is the only genus with significant presence across all compartments. [src: plant_microbiome_ecotypes]
+
+The endophyte class, at 29 species, fell below the study's 30-species threshold. The report proposes more targeted isolation to expand it, which would allow a full four-way compartment comparison. [src: plant_microbiome_ecotypes]
+
+### Plant host species
+
+The report parsed 11,852 genomes with identifiable plant hosts from NCBI isolation_source. Species-level aggregation gave 1,307 species across 19 testable hosts, each with at least 10 species. Rice (Oryza sativa) is the most common host. [src: plant_microbiome_ecotypes] Species counts per host:
+
+- rice: 286 [src: plant_microbiome_ecotypes]
+- Arabidopsis thaliana: 184 [src: plant_microbiome_ecotypes]
+- wheat: 122 [src: plant_microbiome_ecotypes]
+- maize: 98 [src: plant_microbiome_ecotypes]
+- soybean: 84 [src: plant_microbiome_ecotypes]
+- potato: 58 [src: plant_microbiome_ecotypes]
+- tomato: 57 [src: plant_microbiome_ecotypes]
+- sugarcane: 47 [src: plant_microbiome_ecotypes]
+- lettuce: 34 [src: plant_microbiome_ecotypes]
+- banana: 30 [src: plant_microbiome_ecotypes]
+- pepper: 25 [src: plant_microbiome_ecotypes]
+- cotton: 24 [src: plant_microbiome_ecotypes]
+- grape: 22 [src: plant_microbiome_ecotypes]
+- strawberry: 18 [src: plant_microbiome_ecotypes]
+- peanut: 17 [src: plant_microbiome_ecotypes]
+- citrus: 14 [src: plant_microbiome_ecotypes]
+- tea: 13 [src: plant_microbiome_ecotypes]
+- tobacco: 12 [src: plant_microbiome_ecotypes]
+- apple: 10 [src: plant_microbiome_ecotypes]
+
+### Limits
+
+Compartment classification rests on NCBI isolation_source metadata of variable quality and coverage. [src: plant_microbiome_ecotypes]
+
+## Adversarial-review closure, data sources and study limitations
+
+The report closed its adversarial-review issues in follow-up notebooks and a close-out commit. It also lists the data tables it used and states several limits that remain. The closure is the report's own account of its work. [src: plant_microbiome_ecotypes]
+
+### Adversarial-review closure
+
+Three fixable issues were resolved in notebooks NB13–NB15. They were the tautological genus-level validation, the original zero-hit Pfam query (documented as a limitation), and the NB12 subclade genome-ID mismatch. Four statistical controls that the research plan specified but Phase 1 had not run were also completed: C1, C4, I1, and within-genus label shuffling. The report states that all five issues from the paired adversarial review of 2026-04-24 were closed on 2026-04-25. NB08 separately reports twelve additional analyses that addressed concerns raised during adversarial review. [src: plant_microbiome_ecotypes]
+
+For the wider review framework, see [[concepts/adversarial-review-pre-registration-and-multiple-testing-discipline]].
+
+### Close-out of research-plan deviations
+
+Four gaps between the plan and its execution were closed in commit `8f9086e`. The report states that all four are formally closed and that the plan is fully reconciled with execution. [src: plant_microbiome_ecotypes]
+
+- NB04's genus-level logistic-regression cell called bare `logit(...)`, but the import was `import statsmodels.formula.api as smf`, so the call should have been `smf.logit(...)`. The cell now points readers to NB14's cluster-robust GLM as the canonical Phase 2b answer. The original code is kept verbatim in a fenced block for chronology. [src: plant_microbiome_ecotypes]
+- NB13 was planned as a co-occurrence network expansion. It was re-scoped to validation, Pfam and subclade fixes when the review found higher-priority methodological issues. [src: plant_microbiome_ecotypes]
+- The complementarity sub-item (`complementarity_v2.csv`) was kept and run in NB14 Cell 5, which closed H3's I1 issue. [src: plant_microbiome_ecotypes]
+- The remaining NB13 sub-items are deferred as exploratory enhancements. The H3 verdict does not depend on them. [src: plant_microbiome_ecotypes]
+
+### Novelty claim
+
+The report describes its classification of 25,660 bacterial species into plant-interaction cohorts, using pangenome-scale marker genes, as the first systematic classification at this scale. It contrasts this with earlier studies of tens to hundreds of genomes. [src: plant_microbiome_ecotypes]
+
+### Data sources
+
+The report drew on the following tables.
+
+| Database | Tables | Use |
+|---|---|---|
+| `kbase_ke_pangenome` | `genome`, `gene_cluster`, `pangenome`, `gtdb_taxonomy_r214v1`, `gtdb_metadata`, `bakta_annotations`, `bakta_pfam_domains`, `eggnog_mapper_annotations`, `gapmind_pathways` | Core pangenome data, functional annotations, pathway predictions [src: plant_microbiome_ecotypes] |
+| `kbase_ke_pangenome` | `ncbi_env` | Environmental metadata for genome classification [src: plant_microbiome_ecotypes] |
+| `kbase_ke_pangenome` | `interproscan_domains`, `interproscan_go`, `interproscan_pathways` | InterProScan domain hits, GO terms and MetaCyc pathways for novel ortholog group (OG) annotation (Phase 2) [src: plant_microbiome_ecotypes] |
+| `kbase_ke_pangenome` | `phylogenetic_tree`, `phylogenetic_tree_distance_pairs` | Within-species phylogenetic distances for subclade clustering (Phase 2) [src: plant_microbiome_ecotypes] |
+| `kescience_mgnify` | `species`, `genome`, `gene_mobilome`, `gene_bgc`, `genome_kegg_module`, `genome_cog` | MGnify rhizosphere/soil genome catalogue: mobilome, biosynthetic gene cluster (BGC) and KEGG profiles (Phase 2) [src: plant_microbiome_ecotypes] |
+| `kescience_bacdive` | `isolation`, `sequence_info`, `metabolite_utilization` | Strain-level isolation source and metabolic phenotypes [src: plant_microbiome_ecotypes] |
+| `nmdc_arkin` | `taxonomy_features`, `study_table` | Community ecology co-occurrence data [src: plant_microbiome_ecotypes] |
+
+### Limitations
+
+- The marker set remains literature-curated. [src: plant_microbiome_ecotypes]
+- Phylogeny versus ecology variance decomposition remains future work. [src: plant_microbiome_ecotypes]
+- The dual-nature classification rests on gene presence. [src: plant_microbiome_ecotypes] Presence of both PGP and pathogenic markers does not show that both are expressed. Transcriptomic or experimental validation is needed to tell genuine lifestyle flexibility from annotation artifacts. One example is T6SS genes serving inter-bacterial competition rather than pathogenicity. [src: plant_microbiome_ecotypes] See [[concepts/dual-nature-plant-associated-bacteria-and-the-validity-of-marker-based-cohorts]].
+
+### Proposed follow-up
+
+The report proposes RNAseq under beneficial versus pathogenic conditions. This would show whether the two gene sets are co-expressed or differentially regulated. The NB11 17-genera core rhizosphere set and the species-level Tier-1 markers (nitrogen fixation, ACC deaminase, type III secretion system, T3SS) offer candidate organisms and gene targets for such experiments. [src: plant_microbiome_ecotypes]
+
+## Data files from the genome census to the phase 1 synthesis
+
+The report provides its outputs as CSV tables in `data/`. They cover compartment classification, marker hits, enrichment, genus-level abundances, genus-pair complementarity scores and annotations of the 50 plant-enriched ortholog groups (OG). [src: plant_microbiome_ecotypes]
+
+### Files a result depends on
+
+- Compartment classification: `data/genome_environment.csv` has 293,059 rows of per-genome compartment classification. [src: plant_microbiome_ecotypes] `data/species_compartment.csv` has 26,511 rows of species-level assignments by majority vote. [src: plant_microbiome_ecotypes]
+- Marker detection: `data/bakta_marker_hits.csv` (387,822 rows) [src: plant_microbiome_ecotypes] and `data/kegg_marker_hits.csv` (39,640 rows, KEGG ortholog marker hits) [src: plant_microbiome_ecotypes] hold hits. `data/pfam_marker_hits.csv` has 0 rows because no Pfam domain hits were found. [src: plant_microbiome_ecotypes]
+- Cohorts: `data/cohort_assignments.csv` holds the final composite cohort assignments, 25,660 rows. [src: plant_microbiome_ecotypes]
+- Enrichment: `data/enrichment_results.csv` holds OG-level results in 5,671 rows. [src: plant_microbiome_ecotypes] `data/logistic_phylo_controlled.csv` holds 50 rows of phylo-controlled logistic regression results. [src: plant_microbiome_ecotypes]
+- Novel plant-enriched OGs: `data/novel_plant_markers.csv` has 50 rows of novel plant-enriched OGs. [src: plant_microbiome_ecotypes] Annotations include eggNOG per-gene-cluster annotations (1,206,652 rows) [src: plant_microbiome_ecotypes], InterProScan domain hits (4,455 rows) [src: plant_microbiome_ecotypes] and Bakta gene/product annotations (12,580 rows). [src: plant_microbiome_ecotypes]
+- Genus abundances: `data/nmdc_genus_abundance.csv` holds 40,271 rows of genus-level abundances. [src: plant_microbiome_ecotypes]
+- Complementarity: `data/complementarity_network.csv` holds 2,346 genus-pair scores. [src: plant_microbiome_ecotypes]
+
+## Data files from the refined analyses and phase 2b corrections
+
+The report supplies CSV outputs and notebooks for its refined analyses and Phase 2b corrections. [src: plant_microbiome_ecotypes]
+
+The full host–subclade scan is stored in data/h6_host_subclade_full.csv. The report calls it the new Phase 2b evidence behind the revised H6 verdict, which is recorded in data/hypothesis_verdicts_final.csv. Genome-level subclade assignments for the 18 species with phylogenetic data are in data/species_subclade_definitions_full.csv. The full subclade scan is in data/subclade_full_scan.csv. [src: plant_microbiome_ecotypes]
+
+The Phase 2b robustness controls are stored as separate files. L1 phylogenetic controls are in data/regularized_phylo_control.csv. Within-genus shuffling is in data/sensitivity_shuffle.csv. Cluster-robust GLM results are in data/c1_cluster_robust.csv. The compartment results are in data/sensitivity_results.csv, data/h1_dbrda_results.csv and data/h1_compartment_dispersions.csv. [src: plant_microbiome_ecotypes]
+
+The corrected complementarity analysis is documented in 14_deferred_controls.ipynb and data/complementarity_v2.csv. The Pfam recovery analysis is documented in 13_validation_pfam_subclade.ipynb, with its hit, impact and audit tables. [src: plant_microbiome_ecotypes]
+
+## Notebooks and scripts
+
+The report provides fifteen numbered analysis notebooks and four standalone scripts. The notebooks cover genome census, marker survey, enrichment, compartment profiling, genomic architecture, complementarity, synthesis, adversarial revisions, MGnify integration, subclade analysis and final verdicts. [src: plant_microbiome_ecotypes]
+
+Several results depend on specific files:
+
+- `14_deferred_controls.ipynb` holds the L1-regularized logit, genome-size covariate, within-genus shuffling and prevalence-weighted complementarity controls. [src: plant_microbiome_ecotypes]
+- `_run_c1_cluster_robust.py` fits a cluster-robust GLM (clustered by genus) for 17 markers. It gives Wald inference without L1 shrinkage (item 18, 2026-04-25). [src: plant_microbiome_ecotypes]
+- `_run_subclade_full_scan.py` runs the full 65→18 species subclade × plant-association scan. It uses Bonferroni and BH-FDR correction (item 19, 2026-04-25). [src: plant_microbiome_ecotypes]
+- `_run_h6_host_subclade.py` runs the 18-species subclade × host plant scan. It applies Bonferroni correction within and across species. [src: plant_microbiome_ecotypes]
+- `_run_h1_dbrda.py` decomposes H1 location versus dispersion with PERMANOVA, PERMDISP and db-RDA (item 20, 2026-04-25). [src: plant_microbiome_ecotypes]
+- `13_validation_pfam_subclade.ipynb` fixes the subclade genome IDs. `12_subclade_og_analysis.ipynb` is kept for figure provenance of the 5-species subset. [src: plant_microbiome_ecotypes]
+- `11_mgnify_integration.ipynb` documents the MGnify analysis. [src: plant_microbiome_ecotypes]
+- The adversarial issue disposition table points to notebooks 13, 14 and 15. [src: plant_microbiome_ecotypes]
+- `15_final_synthesis.ipynb` gives the final H0–H7 verdicts, integrating Phase 2b corrections. [src: plant_microbiome_ecotypes]
+
+## Caveats and Open Work
+
+- Plant-compartment classification rests on NCBI isolation_source metadata of variable quality, and only 7,995 of 293,059 genomes (2.7%) are plant-annotated. [src: plant_microbiome_ecotypes]
+- Many markers (flagella, chemotaxis, biofilm, quorum sensing, secretion systems) are ubiquitous across bacteria and not plant-specific. [src: plant_microbiome_ecotypes]
+- Chemotaxis and flagella contribute substantially to dual-nature classification. [src: plant_microbiome_ecotypes]
+- The C-score PGP–pathogen exclusion test is structurally underpowered in the NMDC data. The report says dual-nature genera dominate under both marker panels, so it is not a panel artifact. [src: plant_microbiome_ecotypes] Only 80.7% of NMDC genera matched, and sensitivity to that loss was deferred. [src: plant_microbiome_ecotypes]
+- GapMind core-level completeness scored 0% across all compartments, suggesting the threshold is too stringent. [src: plant_microbiome_ecotypes]
+- 47 of 65 candidate species lack phylogenetic-tree coverage. The report calls this a database limit that leaves the H7 effect across all 65 species unestimable. [src: plant_microbiome_ecotypes]
+- L1 bootstrap confidence intervals are biased near zero, and 100 bootstraps is small. [src: plant_microbiome_ecotypes] A full phylogenetic mixed model was intractable at 25K x 25K, so the genus-level GLM is a practical stand-in. [src: plant_microbiome_ecotypes] A permulation-style test against the full GTDB tree is the stricter follow-up. [src: plant_microbiome_ecotypes]
+- Accessory-gene presence/absence subclade definitions and gene-content trees remain outstanding. [src: plant_microbiome_ecotypes]
+- The report treats the T3SS dual interpretation as a context-dependent classification. [src: plant_microbiome_ecotypes]
 
 ## Slots Into
 
-- [[concepts/ecotype-environment-gene-content]] — plant compartments, host specificity, and within-species subclade segregation connect environmental context to genomic architecture.
-- [[concepts/environment-embedding-geography]] — root, rhizosphere, phyllosphere, and crop-rhizosphere comparisons quantify compartment and biome effects on functional profiles.
-- [[concepts/pangenome-integration]] — core/accessory gene architecture, enriched eggNOG families, marker panels, and accessory-driven plant adaptation extend pangenome synthesis.
-- [[concepts/gene-function-acquisition-depth]] — transposase associations, mobilome enrichment, and accessory plant-interaction cassettes provide evidence about acquisition and retention depth.
-- [[concepts/metabolic-model-gapfilling]] — GapMind pathway completeness, BacDive validation, and corrected complementarity analyses contribute pathway-level metabolic evidence.
-- [[concepts/multi-omics-integration]] — integration of pangenome, InterProScan, eggNOG, GapMind, NMDC, MGnify, and host metadata demonstrates cross-platform ecological analysis.
-- [[concepts/condition-specific-fitness]] — the distinction between genomic marker presence and beneficial, pathogenic, or context-dependent activity motivates condition-specific validation.
-- [[concepts/phylogenetic-confounding-of-pangenome-associations]] — the collapse of the original compartment PERMANOVA effect after excluding dominant species, the COG3569 OR attenuation, and the three-tier marker robustness verdict show taxonomic confounding of plant associations.
-- [[concepts/adaptive-versus-housekeeping-functional-differentiation]] — beneficial clusters are more core-encoded than pathogenic clusters.
-- [[concepts/two-speed-bacterial-genome]] — core-encoded PGP functions and plant-enriched OGs contrast with singleton-enriched T4SS, coronatine, and effectors.
-- [[concepts/horizontal-gene-transfer-driven-innovation]] — mixed HGT proxies and the purifying-selection interpretation.
-- [[concepts/scale-dependent-mobile-element-associations]] — the genus-level MGnify mobilome excess contrasts with genome-level reports and awaits GeNomad annotations.
-- [[concepts/adversarial-research-quality-assurance]] — Phase 2b correction of the Cohen's d formula error and of the tautological genus-level agreement figure.
-- [[concepts/community-metabolic-interdependence]] — co-occurring genera are weakly redundant rather than complementary.
-- [[concepts/computational-pathway-prediction-validation]] — BacDive metabolite-utilization data largely agree with GapMind predictions.
-- [[concepts/functional-marker-validation]] — marker-panel refinement, KEGG module gating, the validation panel, and the continuous pathogenicity ratio.
-- [[concepts/dual-nature-plant-associated-bacteria]] — prevalence and interpretation of dual-nature genomes and their scheme dependence.
-- [[concepts/ontology-and-category-schema-sensitivity]] — NB02 and NB07 give different dual-nature rates under different classification rules.
-- [[concepts/sampling-depth-and-downsampling-effects]] — the NB02 versus refined-panel dual-nature comparison spans different populations.
-- [[concepts/core-gene-annotation-paradox]] — annotated, core-rich plant-enriched OGs often still lack a clear plant-interaction mechanism.
-- [[concepts/research-attention-inequality]] — the characterized-but-unexplained OGs are candidates for experimental characterization.
-- [[concepts/ecotype-clustering-validity]] — core-phylogeny subclades are not yet compared with accessory-gene subclade definitions.
-- [[concepts/callability-limited-comparative-inference]] — only a minority of candidate species have tree distance pairs.
-- [[concepts/cultivation-collection-bias-in-ecological-genomics]] — the endophyte compartment is small and labels depend on isolation metadata.
-- [[concepts/pathway-versus-reaction-evidence-resolution]] — the pathway-level GapMind resolution may mask reaction-level complementarity.
-- [[concepts/competitive-exclusion-consortium-design]] — proposed SynCom and crop-specific biocontrol design from NB11 genus candidates.
-- [[concepts/genome-wide-versus-locus-specific-ecological-adaptation]] — Xanthomonas pathovar-host subclade segregation, the 5/17 partial subclade signal, and crop-specific genera.
-- [[concepts/confirmatory-exploratory-ecological-association-discordance]] — Fisher-only versus Cochran-valid subclade results, BH-FDR versus Bonferroni outcomes, and the under-resolved within-genus permutation test.
-- [[concepts/taxonomic-nomenclature-reconciliation]] — the genome-ID prefix mismatch that produced the original null subclade result, and the partially matched NMDC taxonomy bridge.
-- [[concepts/homology-search-negative-evidence]] — zero Pfam hits arose from a versioned-ID query format and from bakta's incomplete Pfam coverage, not from biological absence.
-- [[concepts/evidence-triangulation-for-functional-annotation]] — bakta and InterProScan each recover marker hits the other misses, so combined annotation sources change marker calls.
-- [[concepts/cross-tenant-data-bridging]] — exact-match Pfam queries and the NMDC genus bridge lose records silently across tables.
-- [[concepts/phenotype-database-coverage-bias]] — BacDive identified plant strains but added no genome upgrades beyond NCBI metadata.
-- [[concepts/sample-size-aware-phenotype-consensus]] — species-level plant labels came from majority voting over genome labels with reported mean confidence.
-- [[concepts/pangenome-core-boundary-and-clade-size-bias]] — the genome-wide core baseline is a gene-cluster-level fraction pooled across species pangenomes, not a species-level average.
-- [[concepts/gene-cooccurrence-ecological-guilds]] — co-occurring NMDC genus pairs were less complementary than a richness-preserving permutation null.
-- [[concepts/experimental-prioritization-of-functional-dark-matter]] — the plant-enriched gene families are framed as candidates for previously unrecognized plant-interaction functions. [src: plant_microbiome_ecotypes]
+- [[concepts/compartment-specific-functional-differentiation-of-plant-associated-bacteria]]: the refined compartment effect is a location-only R² of 0.060, about 6% of variance [src: plant_microbiome_ecotypes], whereas the original Phase 1 R² of 0.527 was an inflated artifact. [src: plant_microbiome_ecotypes]
+- [[concepts/dual-nature-plant-associated-bacteria-and-the-validity-of-marker-based-cohorts]]: dual-nature rates range from 25.2% to 78.7% by method, and the label fails at species level. [src: plant_microbiome_ecotypes]
+- [[concepts/core-versus-accessory-partitioning-of-gene-functions-and-trait-genes]]: beneficial clusters are 64.6% core, against 45.2% for pathogenic clusters. [src: plant_microbiome_ecotypes]
+- [[concepts/within-species-subclade-segregation-of-plant-association-and-host-specialization]]: 5 of 17 species show segregation, and 2 of 9 show host specialization. [src: plant_microbiome_ecotypes]
+- [[concepts/adversarial-review-pre-registration-and-multiple-testing-discipline]]: adversarial review replaced inflated and circular results. [src: plant_microbiome_ecotypes]
+- [[concepts/domain-based-marker-detection-and-annotation-method-bias]]: 12 of 22 marker Pfams are absent from bakta but abundant in InterProScan. [src: plant_microbiome_ecotypes]

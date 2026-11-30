@@ -1,66 +1,56 @@
 ---
 type: "Compound"
-description: "Copper evidence spans metal fitness, cross-resistance, and soil functional genomics."
-sources: ["summaries/counter_ion_effects__REPORT.md", "summaries/field_vs_lab_fitness__REPORT.md", "summaries/metal_cross_resistance__REPORT.md", "summaries/metal_fitness_atlas__REPORT.md", "summaries/metal_specificity__REPORT.md", "summaries/microbeatlas_metal_ecology__REPORT.md", "summaries/soil_metal_functional_genomics__REPORT.md"]
+description: "Metal tested as CuCl2 and CuSO4 across organisms."
+sources: ["summaries/comprehensive_metal_ecology__REPORT.md", "summaries/counter_ion_effects__REPORT.md", "summaries/metal_cross_resistance__REPORT.md", "summaries/metal_fitness_atlas__REPORT.md", "summaries/metal_specificity__REPORT.md", "summaries/soil_metal_functional_genomics__REPORT.md"]
+aliases: ["Cu"]
 ---
 # Copper
 
-## What it is
+Copper (Cu) is a metal tested as CuCl₂ and CuSO₄ across organisms. It has fitness data in 23 Fitness Browser organisms. [src: metal_fitness_atlas]
 
-- **Canonical name:** copper. [src: counter_ion_effects]
-- **Known alias:** Cu. [src: counter_ion_effects]
-- **Stable external identifier:** No stable external identifier was reported in the source document. [src: counter_ion_effects]
+## Key facts
 
-## Evidence from counter-ion analysis
+- Copper has Fitness Browser metal-experiment coverage in 23 organisms. [src: metal_fitness_atlas] See [[entities/fitness-browser]].
+- In the Pan-Bacterial Metal Fitness Atlas, copper (toxic) has 2,139 important genes, core fraction 0.867, delta +0.090, OR (odds ratio) 1.91 and p-value 3.8e-27. [src: metal_fitness_atlas] See [[concepts/core-genome-enrichment-of-metal-stress-fitness-genes]].
+- 1,346 of 2,594 copper-important gene records (51.9%) are metal-specific. [src: metal_specificity] See [[concepts/metal-specific-versus-pleiotropic-stress-gene-classification]].
 
-Copper was included among 14 metals analyzed across 19 organisms and 86 organism × metal pairs to test whether chloride counter ions confound genome-wide metal-fitness measurements. [src: counter_ion_effects]
+## Counter-ion and salt effects
 
-Copper-important gene records overlapped with NaCl-important records at **41.0%** across **16 organisms**. [src: counter_ion_effects] This was close to cobalt at **41.3%** and exceeded nickel at **39.3%**. [src: counter_ion_effects] The shared signal was interpreted as shared cellular-stress biology rather than chloride contamination, potentially involving cell-envelope integrity, DNA repair, and ion homeostasis; these mechanistic categories remain hypotheses because formal functional-enrichment tests were not performed. [src: counter_ion_effects]
+The copper salt comparison is confounded by growth conditions, so chloride effects are not cleanly separated. [src: counter_ion_effects] See [[concepts/counter-ion-confounding-in-metal-fitness-assays]] and [[summaries/counter_ion_effects__REPORT]].
 
-Chloride-delivered metals had a mean NaCl overlap of **41.6%**, versus **37.8%** for non-chloride metals, but chloride dose was not considered the primary driver because zinc sulfate supplied **0 mM chloride** and still had **44.6%** overlap. [src: counter_ion_effects]
+- The report cites Danilova et al. (2020) for 2.5-fold CuSO₄–CuCl₂ toxicity differences at 0.5 M, a range where osmotic effects dominate. [src: counter_ion_effects]
+- [[entities/pseudomonas-stutzeri-rch2]] (psRCH2) is the only organism tested with copper as both CuCl₂ (anaerobic, 3 replicates) and CuSO₄ (aerobic, 3 replicates). [src: counter_ion_effects]
+- Its cross-salt copper fitness correlation is r=0.439. Within-replicate correlations are higher: r=0.720 for CuCl₂ and r=0.859 for CuSO₄. [src: counter_ion_effects]
+- This comparison is severely confounded by aerobic versus anaerobic growth, because hundreds of genes differ between those conditions independent of copper. [src: counter_ion_effects]
+- Aerobic CuSO₄ without Cl⁻ correlated more strongly with NaCl (sodium chloride) (r=0.450) than anaerobic CuCl₂ did (r=0.212). [src: counter_ion_effects] The report reads this as arguing against chloride as the primary confound and as suggesting shared aerobic stress mechanisms. [src: counter_ion_effects]
+- In DvH ([[entities/desulfovibrio-vulgaris-hildenborough]]), the whole-genome fitness correlation between copper and NaCl was r=0.532. [src: counter_ion_effects] See [[concepts/shared-metal-and-osmotic-stress-fitness-determinants]].
+- In the per-metal NaCl-overlap analysis, copper (chloride) had mean overlap 41.0% across 16 organisms, with mean maximum Cl⁻ of 2 mM. [src: counter_ion_effects]
 
-In *Desulfovibrio vulgaris* Hildenborough (DvH), the whole-genome Pearson correlation between copper and NaCl fitness profiles was **r=0.532**, ranking copper third among 13 metals. [src: counter_ion_effects] The DvH hierarchy did not follow chloride concentration: zinc sulfate supplied zero chloride yet ranked first at **r=0.715**, while copper ranked below zinc and manganese (**r=0.545**) and above cobalt (**r=0.498**). [src: counter_ion_effects] Copper's relatively high NaCl correlation is consistent with broad toxicity across multiple cellular systems, but this is an extrapolation from fitness-profile patterns rather than a direct biochemical measurement. [src: counter_ion_effects]
+## Cross-resistance with other metals
 
-## Cross-metal fitness evidence
+Copper's fitness profiles correlate positively with those of each of the five metals shown below in the consensus matrix. [src: metal_cross_resistance] The values are mean Pearson r. See [[concepts/universal-positivity-and-chemistry-specific-magnitude-of-metal-cross-resistance]] and [[summaries/metal_cross_resistance__REPORT]].
 
-The gene-resolution metal cross-resistance study **supports** a broadly positive shared metal-stress architecture involving copper: **98.1%** of gene-level fitness correlations were positive (**311/317**), and Cu-Zn, Cu-Fe, Co-Cu, and Cu-Ni associations had mean correlations of **r = 0.48** (**n = 16**), **r = 0.45** (**n = 7**), **r = 0.43** (**n = 24**), and **r = 0.43** (**n = 24**), respectively. [src: metal_cross_resistance] This **refines** the copper–NaCl evidence because the shared response is not limited to a chloride comparison, although no copper-specific mechanism was established. [src: metal_cross_resistance]
+| Pair | Mean r | Organisms | Sign consistency |
+|---|---|---|---|
+| Cu-Zn ([[entities/zinc]]) | 0.48 | 16 | 100% [src: metal_cross_resistance] |
+| Cu-Fe ([[entities/iron]]) | 0.45 | 7 | 100% [src: metal_cross_resistance] |
+| Co-Cu ([[entities/cobalt]]) | 0.43 | 24 | 96% [src: metal_cross_resistance] |
+| Cu-Ni ([[entities/nickel]]) | 0.43 | 24 | 96% [src: metal_cross_resistance] |
+| Al-Cu ([[entities/aluminum]]) | 0.34 | 17 | 94% [src: metal_cross_resistance] |
 
-No metal pair showed systematically negative cross-resistance; cross-resistance was interpreted as a universal directional layer combined with chemistry-dependent magnitude, based on gene-level fitness correlations rather than direct biochemical measurements. [src: metal_cross_resistance] The three-tier classification of general-stress, metal-shared, and metal-specific genes was made across metals rather than copper alone and does not replace copper-specific conservation analysis. [src: metal_cross_resistance]
+## Environmental associations
 
-## Within-metal salt comparison
+Bedrock copper is not significantly associated with genus niche breadth in the three GeoROC models cited here (J_Cu, K_Cu and the joint M model). [src: comprehensive_metal_ecology] See [[concepts/environmental-drivers-of-genus-niche-breadth-and-metal-gene-density]].
 
-In *Pseudomonas syringae* RCH2 (psRCH2), copper was tested as CuCl₂ and CuSO₄. [src: counter_ion_effects] The cross-salt fitness-profile correlation was **r=0.439**, versus within-replicate correlations of **r=0.720** for CuCl₂ and **r=0.859** for CuSO₄. [src: counter_ion_effects]
+- In the GeoROC J_Cu model without pH control (n = 1,212 genera), metal-gene density has β_metal = −0.0208 (p_metal = 6.6×10⁻⁸). Bedrock Cu has β_bedrock = −0.0036 (p_raw = 0.235, p_BH = 0.333). [src: comprehensive_metal_ecology]
+- With pH control (K_Cu, n = 1,212), bedrock Cu has β = −0.0024 (p = 0.437, NS, not significant). pH has β = +0.0110 (p = 7.9×10⁻⁴). [src: comprehensive_metal_ecology]
+- In the joint GeoROC M model, bedrock Cu has β = −0.0011 (p = 0.736, NS). [src: comprehensive_metal_ecology]
+- In the bacterial global MGnify MAG (metagenome assembled genomes) analysis, the Cu-specific set of 71 KOs (KEGG orthologs) has a significant negative association (β = −0.019, BH-FDR p = 7.7×10⁻⁵). [src: comprehensive_metal_ecology]
 
-CuSO₄ had a higher NaCl correlation than CuCl₂, **r=0.450** versus **r=0.212**, despite supplying no chloride. [src: counter_ion_effects] This argues against chloride as the primary confound, but cannot isolate counter-ion effects because CuCl₂ was tested anaerobically and CuSO₄ aerobically. [src: counter_ion_effects]
+## Soil functional genomics
 
-## Relation to atlas robustness and ecological breadth
+The copper-specific soil analysis found 116 COGs (clusters of orthologous groups) at FDR (false discovery rate) < 0.05, using 7,566 samples with nearby KBase genomes at 10 km. Top positive associations include cell division and nucleotide transport (BQ, FQ, FK, CF). Top negative associations include energy production (DI, CE), which suggests energetic trade-offs under copper stress. The report calls this direction, with membrane transport enrichment, consistent with known copper toxicity mechanisms in bacteria. [src: soil_metal_functional_genomics] See [[summaries/soil_metal_functional_genomics__REPORT]] and [[concepts/spatial-matching-of-environmental-samples-to-genomes]].
 
-The Pan-Bacterial Metal Fitness Atlas **supports** broadly conserved cellular functions among copper-associated fitness defects: among **2,139** copper-important genes, the core fraction was **0.867**, the core-fraction delta **+0.090**, with **OR=1.91** and **p=3.8e-27**. [src: metal_fitness_atlas] Copper was tested across **23 organisms**, although exposure concentrations were not normalized by dose or tolerance threshold. [src: metal_fitness_atlas]
-
-The metal-specificity analysis **refines** this result: **1,346/2,594 (51.9%)** copper-important gene records were metal-specific under its threshold, showing significant metal fitness defects but a sick rate below 5% across non-metal experiments. [src: metal_specificity] Thus copper-associated fitness includes broadly conserved or shared-stress functions and a substantial condition-specific component; this analysis covered 7,609 metal-important records across 24 organisms, not the full atlas set. [src: metal_specificity]
-
-After shared-stress genes were removed, copper's corrected Metal Fitness Atlas core-genome enrichment changed from **+0.090** to **+0.084**. [src: counter_ion_effects] Core-genome enrichment was preserved for **12 of 14 metals**, supporting the conclusion that atlas-wide core enrichment was not attributable to shared NaCl-stress genes. [src: counter_ion_effects] The atlas result **refines** this evidence because the uncorrected copper enrichment is also statistically strong at cross-species scale, while the two values address different gene sets. [src: metal_fitness_atlas]
-
-Metal-important genes overall were **87.4%** core versus **76.9%** for baseline genes (**OR=2.08, p=4.3e-162**) across **22 organisms and 14 metals**. [src: metal_fitness_atlas] This **supports** a two-tier interpretation in which core general-stress functions dominate broad metal-fitness signals while accessory efflux, sequestration, and detoxification functions remain plausible specialized mechanisms. [src: metal_fitness_atlas] Consistently, metal-specific genes were core-enriched but less so than general sick genes: pooled core fractions were **84.8% (2,969/3,500)** and **90.2% (2,183/2,420)**, respectively, with **p=0.011** between categories. [src: metal_specificity]
-
-The field-versus-lab DvH analysis **refines** the atlas result by placing copper in an aggregate heavy-metals category: heavy-metal-important genes had a **71.2%** core fraction versus a **76.3%** all-gene baseline, with **198** genes and **FDR q=0.14**. [src: field_vs_lab_fitness] Because this aggregates cobalt, nickel, zinc, copper, manganese, selenium, molybdate, tungstate, and aluminum, it does not establish copper-specific conservation. [src: field_vs_lab_fitness] The aggregate pattern **supports** the hypothesis that some efflux-pump and metal-binding functions may be accessory, without contradicting the conclusion that copper–NaCl overlap is not primarily chloride-driven. [src: field_vs_lab_fitness]
-
-The cross-resistance study found no association between multi-metal tolerance scores and BacDive metal-environment isolation at Fitness Browser species scale (**Spearman rho approximately -0.02, p > 0.8**); the matched analysis was underpowered, yielding **20 independent species** after strain collapsing. [src: metal_cross_resistance] This **refines** the environmental interpretation: species-scale validation remains inconclusive rather than showing that cross-resistance lacks ecological relevance. [src: metal_cross_resistance]
-
-The MicrobeAtlas metal-ecology study **supports** a possible ecological link for copper as one component of genus-level metal-type diversity: across 606 genera, diversity across metal types predicted broader inferred niche breadth in phylogenetic generalized least-squares (PGLS; a model accounting for shared ancestry), whereas total AMR cluster count and core AMR fraction did not. [src: microbeatlas_metal_ecology] However, the analysis did not isolate copper-specific effects; in leave-one-metal-out tests, excluding Cu retained a positive coefficient (**β = +0.0102, p = 0.115**) but was not significant, and reducing the maximum diversity score from 7 to 6 also reduced predictor variance and power. [src: microbeatlas_metal_ecology] This **refines** the fitness evidence by making ecological generalism a hypothesis about repertoires spanning multiple metals, not evidence that copper alone causes habitat expansion. [src: microbeatlas_metal_ecology]
-
-The soil functional-genomics analysis **supports** an environmental association for copper at community gene-content scale: among 51,748 soil samples and nine metals, 2,355 significant COG–metal associations were identified at FDR < 0.05, with transporters such as ABC and RND systems and biosynthesis genes prominent among top hits. [src: soil_metal_functional_genomics] In the copper-specific subset, 116 COGs were significant at FDR < 0.05 using 7,566 samples with nearby KBase genomes within 10 km; positive associations included cell-division and nucleotide-transport categories, while negative associations included energy-production categories, suggesting an observational energetic trade-off rather than demonstrating mechanism. [src: soil_metal_functional_genomics] Biome-stratified PGLS found distinct metal–COG relationships in soil, marine, and wastewater environments, which **refines** the broader ecological-generalism hypothesis toward environment-specific responses rather than a universal copper-resistance programme. [src: soil_metal_functional_genomics]
-
-## Limitations and next tests
-
-Copper's **41.0%** overlap is threshold-dependent because NaCl importance was defined as fit < -1 or n_sick ≥ 1. [src: counter_ion_effects] NaCl is not a pure chloride control because it supplies both Na⁺ and Cl⁻ and produces osmotic effects. [src: counter_ion_effects] Matched CuCl₂/CuSO₄ RB-TnSeq experiments under identical conditions are needed to isolate counter-ion effects. [src: counter_ion_effects]
-
-The copper-specific fraction is threshold- and coverage-dependent: the metal-specificity analysis used a 5% non-metal sick-rate threshold, excluded 40.7% of metal-important gene records because of locusId mismatches, and did not validate classifications against Fitness Browser `specificphenotype` annotations. [src: metal_specificity] It therefore complements rather than replaces the atlas estimate. [src: metal_specificity]
-
-The soil associations **refine** but do not overturn the fitness-based evidence because co-contamination among chromium, copper, lead, and zinc may make apparent copper associations non-specific; the conditional db-RDA result was **R² = 0.799, p = 0.005** with **999 permutations**, and its unconditional metal-only R² was not reported. [src: soil_metal_functional_genomics] Planned partial-correlation, effect-size, spatial-residual, and 5 km/20 km proximity sensitivity analyses are needed before interpreting these associations as copper-specific or biologically large. [src: soil_metal_functional_genomics]
-
-Copper-specific DvH fitness–conservation analysis, quantitative gene-cluster prevalence, and genomic-context analysis would test whether the aggregate heavy-metal pattern applies to copper resistance rather than other metals. [src: field_vs_lab_fitness] Metal-concentration normalization relative to MIC, phylogenetic independent contrasts, and pangenome-scale validation are needed to distinguish universal stress responses from chemistry-specific copper effects. [src: metal_cross_resistance] The atlas further recommends separating genes important for metals but not other stresses and testing regulatory or expression-based models after concentration-relative-to-MIC normalization. [src: metal_fitness_atlas] Further work should resolve locusId mismatches and use concentration-normalized experiments to test whether copper-specific determinants remain specific across organisms. [src: metal_specificity] The soil analysis additionally requires Spark access to rerun tables from `kescience_mgnify` and `kbase_ke_pangenome`, because no local Spearman-rho or residual files were available. [src: soil_metal_functional_genomics]
-
-Copper-related evidence connects to [[concepts/condition-specific-fitness]], which synthesizes shared and condition-specific fitness responses, and [[concepts/cofitness-network-architecture]], which addresses cross-condition fitness-profile structure. [src: counter_ion_effects] The findings also bear on [[concepts/gene-essentiality]] because removal of shared-stress genes left the atlas core-enrichment conclusion robust. [src: counter_ion_effects] Cross-metal correlations connect copper to [[concepts/metal-cross-resistance]], which synthesizes universal directional cross-resistance and chemistry-dependent magnitude. [src: metal_cross_resistance] The atlas evidence connects copper to [[concepts/pangenome-integration]] through core/accessory conservation analysis. [src: metal_fitness_atlas] The metal-specificity result additionally connects it to [[concepts/condition-specific-fitness]] by separating copper-associated genes with metal-specific defects from broadly sick genes. [src: metal_specificity]
-
-The source analyses are summarized in [[summaries/counter_ion_effects__REPORT]], [[summaries/field_vs_lab_fitness__REPORT]], [[summaries/metal_cross_resistance__REPORT]], [[summaries/metal_fitness_atlas__REPORT]], [[summaries/metal_specificity__REPORT]], [[summaries/microbeatlas_metal_ecology__REPORT]], and [[summaries/soil_metal_functional_genomics__REPORT]]. [src: counter_ion_effects] [src: field_vs_lab_fitness] [src: metal_cross_resistance] [src: metal_fitness_atlas] [src: metal_specificity] [src: microbeatlas_metal_ecology] [src: soil_metal_functional_genomics]
+Caveats:
+- The 10 km matching criterion means many nearby genomes may not be co-located with the copper measurements. [src: soil_metal_functional_genomics]
+- The report says sensitivity analyses at 5 km and 20 km are needed before COG-copper associations can be attributed to the measured sites. [src: soil_metal_functional_genomics] That rerun is still pending. [src: soil_metal_functional_genomics]

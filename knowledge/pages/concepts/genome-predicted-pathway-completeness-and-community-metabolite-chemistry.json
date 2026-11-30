@@ -1,0 +1,87 @@
+{
+ "sections": {
+  "lead": {
+   "claims": {
+    "discoveries:n521": "edit",
+    "discoveries:n522": "edit",
+    "discoveries:n523": "edit",
+    "essential_metabolome:n58": "edit",
+    "nmdc_community_metabolic_ecology:n103": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "limits-annotation-and-matching": {
+   "claims": {
+    "essential_metabolome:n58": "edit",
+    "essential_metabolome:n59": "edit",
+    "fw300_metabolic_consistency:n46": "edit",
+    "metabolic_capability_dependency:n77": "edit",
+    "metabolic_capability_dependency:n85": "edit",
+    "nmdc_community_metabolic_ecology:n104": "edit",
+    "nmdc_community_metabolic_ecology:n107": "edit",
+    "nmdc_community_metabolic_ecology:n108": "edit",
+    "nmdc_community_metabolic_ecology:n111": "edit",
+    "nmdc_community_metabolic_ecology:n112": "edit",
+    "nmdc_community_metabolic_ecology:n149": "edit",
+    "nmdc_community_metabolic_ecology:n150": "edit",
+    "pathway_capability_dependency:n11": "edit",
+    "pgp_pangenome_ecology:n95": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "limits-gene-presence-versus-expression": {
+   "claims": {
+    "cf_formulation_design:n404": "edit",
+    "genotype_to_phenotype_enigma:n115": "edit",
+    "genotype_to_phenotype_enigma:n154": "edit",
+    "metal_fitness_atlas:n111": "edit",
+    "nmdc_community_metabolic_ecology:n103": "edit",
+    "nmdc_community_metabolic_ecology:n148": "edit",
+    "plant_microbiome_ecotypes:n539": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "the-nmdc-soil-test": {
+   "claims": {
+    "discoveries:n520": "edit",
+    "discoveries:n521": "edit",
+    "discoveries:n522": "edit",
+    "discoveries:n523": "edit",
+    "discoveries:n525": "edit",
+    "discoveries:n528": "edit",
+    "nmdc_community_metabolic_ecology:n109": "edit",
+    "nmdc_community_metabolic_ecology:n110": "edit",
+    "nmdc_community_metabolic_ecology:n25": "edit",
+    "nmdc_community_metabolic_ecology:n26": "edit",
+    "nmdc_community_metabolic_ecology:n27": "edit",
+    "nmdc_community_metabolic_ecology:n85": "edit",
+    "nmdc_community_metabolic_ecology:n86": "edit",
+    "nmdc_community_metabolic_ecology:n91": "edit",
+    "nmdc_community_metabolic_ecology:n92": "edit",
+    "nmdc_community_metabolic_ecology:n93": "edit",
+    "nmdc_community_metabolic_ecology:n95": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

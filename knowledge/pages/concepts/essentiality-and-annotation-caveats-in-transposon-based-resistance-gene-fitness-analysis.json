@@ -1,0 +1,106 @@
+{
+ "sections": {
+  "essential-genes-are-censored": {
+   "claims": {
+    "amr_fitness_cost:n107": "edit",
+    "amr_fitness_cost:n5": "edit",
+    "amr_fitness_cost:n6": "edit",
+    "conservation_vs_fitness:n36": "edit",
+    "conservation_vs_fitness:n45": "edit",
+    "essential_genome:n66": "edit",
+    "functional_dark_matter:n248": "edit",
+    "module_conservation:n13": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "fitness-is-not-lethality": {
+   "claims": {
+    "adp1_triple_essentiality:n134": "edit",
+    "adp1_triple_essentiality:n137": "edit",
+    "adp1_triple_essentiality:n221": "edit",
+    "adp1_triple_essentiality:n5": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "keyword-based-amr-identification": {
+   "claims": {
+    "amr_fitness_cost:n104": "edit",
+    "amr_fitness_cost:n112": "edit",
+    "amr_fitness_cost:n7": "edit",
+    "amr_fitness_cost:n8": "edit",
+    "discoveries:n229": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "adp1_triple_essentiality:n5": "edit",
+    "amr_fitness_cost:n104": "edit",
+    "amr_fitness_cost:n108": "edit",
+    "amr_fitness_cost:n111": "edit",
+    "amr_fitness_cost:n7": "edit",
+    "conservation_vs_fitness:n45": "edit",
+    "essential_genome:n66": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "organism-coverage": {
+   "claims": {
+    "amr_pangenome_atlas:n102": "edit",
+    "amr_pangenome_atlas:n50": "edit",
+    "amr_strain_variation:n39": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "polar-effects": {
+   "claims": {
+    "amr_fitness_cost:n111": "edit",
+    "truly_dark_genes:n92": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "relative-fitness-and-effect-size": {
+   "claims": {
+    "amr_cofitness_networks:n99": "edit",
+    "amr_fitness_cost:n108": "edit",
+    "amr_fitness_cost:n109": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

@@ -1,0 +1,87 @@
+{
+ "sections": {
+  "annotation-depth": {
+   "claims": {
+    "amr_cofitness_networks:n14": "edit",
+    "amr_cofitness_networks:n89": "edit",
+    "amr_pangenome_atlas:n76": "edit",
+    "amr_pangenome_atlas:n77": "edit",
+    "amr_pangenome_atlas:n78": "edit",
+    "amr_pangenome_atlas:n79": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "cog-categories-show-amr-genes-target-defense-and-ion-handling-functions": {
+   "claims": {
+    "amr_pangenome_atlas:n24": "edit",
+    "amr_pangenome_atlas:n25": "edit",
+    "amr_pangenome_atlas:n26": "edit",
+    "amr_pangenome_atlas:n27": "edit",
+    "amr_pangenome_atlas:n28": "edit",
+    "amr_pangenome_atlas:n29": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "keyword-mechanism-classes-and-their-unclassified-remainder": {
+   "claims": {
+    "amr_environmental_resistome:n120": "edit",
+    "amr_environmental_resistome:n124": "edit",
+    "amr_environmental_resistome:n30": "edit",
+    "amr_environmental_resistome:n31": "edit",
+    "amr_fitness_cost:n104": "edit",
+    "amr_fitness_cost:n112": "edit",
+    "amr_fitness_cost:n8": "edit",
+    "amr_pangenome_atlas:n103": "edit",
+    "amr_pangenome_atlas:n146": "edit",
+    "amr_pangenome_atlas:n147": "edit",
+    "amr_pangenome_atlas:n52": "edit",
+    "amr_pangenome_atlas:n62": "edit",
+    "amr_pangenome_atlas:n63": "edit",
+    "amr_pangenome_atlas:n64": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "amr_cofitness_networks:n89": "edit",
+    "amr_pangenome_atlas:n103": "edit",
+    "amr_pangenome_atlas:n24": "edit",
+    "amr_pangenome_atlas:n76": "edit",
+    "amr_pangenome_atlas:n77": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "limits-of-classification-based-tests": {
+   "claims": {
+    "gene_copy_number_variation:n86": "edit",
+    "ibd_phage_targeting:n1041": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

@@ -1,164 +1,391 @@
 ---
 type: "Summary"
-description: "Summary of the ENIGMA genotype \u00d7 condition project that predicts bacterial growth phenotypes from KEGG-ortholog content, finding binary growth partly predictable but growth kinetics not, and proposing field-relevant active-learning experiments for Oak Ridge."
+description: "Summary of the project Genotype x Condition to Phenotype Prediction from ENIGMA Growth Curves."
 doc_type: "short"
 full_text: "sources/genotype_to_phenotype_enigma__REPORT.md"
 ---
-# Genotype × Condition to Phenotype Prediction from ENIGMA Growth Curves
+# Genotype x Condition to Phenotype Prediction from ENIGMA Growth Curves
 
-## Overview
-
-This project integrates ENIGMA growth curves, the ENIGMA Genome Depot, Fitness Browser RB-TnSeq (random barcode transposon sequencing) gene-fitness data, Web of Microbes exometabolomics, Carbon Source Phenotypes (`globalusers_carbon_source_phenotypes`), pangenome data, and global 16S environmental data to test whether bacterial growth phenotypes can be predicted from genome content and growth condition. The corpus contains 46,389 genome × condition training pairs, and the study distinguishes predictable binary growth capability from poorly predictable continuous kinetics. It also links model failures to a field-relevant active-learning proposal for the Oak Ridge contaminated subsurface site. The report lists Adam Arkin (ORCID: 0000-0002-4999-2931; U.C. Berkeley / Lawrence Berkeley National Laboratory) as an author. [src: genotype_to_phenotype_enigma]
+This report asks whether bacterial growth phenotypes, from binary growth to continuous kinetics, can be predicted interpretably from genome content and growth condition, to support experimental design at the ENIGMA Oak Ridge contaminated subsurface site. The main answer is mixed. Binary growth is predictable for some condition classes and not others, and continuous kinetics are not predictable under cross-genus holdout. The evidence is direct modeling on one project's data (46,389 training pairs from two phenotype datasets), and several validations are stated as unfinished. [src: genotype_to_phenotype_enigma]
 
 ## Key Findings
 
-- The integrated ENIGMA growth-curve corpus contains 27,632 curves across 123 strains, 195 molecules, 303 plates, and 7.57M timepoints. Of these, 15,227 curves (55.1%) showed no detectable growth, 9,861 (35.7%) were fit-ok, and modified Gompertz fits had median R² = 0.98. Fit-ok curves had median µmax = 0.028 h⁻¹, median lag = 11.4 h, and median asymptotic OD increase A = 0.315; 40% showed at least two growth phases in their smoothed derivative. In the fit-ok subset (n=9,861), the reported IQRs and ranges were mumax 0.017-0.048 h^-1 (range 0.001-0.50), lag 5.2-18.5 h (range 0-48), and asymptotic A 0.14-0.66 OD (range 0.05-2.77); the median R^2 was 0.980 (IQR 0.96-0.99; range 0.80-1.00), and the median growth-curve area under the curve was 15.8 OD*h (IQR 5.5-31.5; range 0.3-98). The report gives the median µmax as a doubling time of ~24.5 h. It treats the no-growth fraction as a biological signal of substrate incompatibility or stress lethality, not as measurement failure. It reads the frequent multiphase curves as suggesting that sequential substrate utilization is widespread among Oak Ridge isolates; that reading is an interpretation, not a direct measurement. [src: genotype_to_phenotype_enigma]
+### Binary growth is predictable only for some condition classes
+Binary growth from KO (KEGG ortholog) presence/absence is predictable on amino acids (AUC 0.775, tryptophan 0.933) and nucleosides (0.780). It is moderately predictable on carbon sources (0.695) and not predictable on metals, antibiotics or nitrogen. The full-corpus model reaches AUC 0.620 overall under genus-blocked holdout across 106 genera. A genus-blocked audit of its per-pair predictions gives 65.1% overall accuracy, with 7,844 false positives and 7,101 false negatives. One class-level number needs care: metals show AUC 0.605 but are trivially predicted because of a 98% growth rate. [src: genotype_to_phenotype_enigma] See [[concepts/predictability-of-binary-growth-phenotypes-from-gene-content]].
 
-- ENIGMA growth data align with Fitness Browser data through 486 strain × condition anchor pairs covering 7 strains and 72 conditions; 275 pairs (56.6%) showed measurable growth, which gives balanced positive and negative labels for binary prediction. Four media names (RCH2_defined_noCarbon, LB, R2A, M9) match exactly between ENIGMA and the Fitness Browser, and 42 molecules align by normalized compound name. Pseudomonas anchor strains grew in 43-61% of conditions, consistent with metabolic generalists, whereas Pedobacter (23.5%) and Acidovorax (22.4%) grew much less often, consistent with more specialized metabolic repertoires; the report treats the no-growth fraction itself as a prediction target. Five conditions—cytidine, glycine, inosine, thymidine, and uridine—occur in all four aligned datasets, while 30 occur in three datasets, including acetate, citrate, ethanol, glycerol, pyruvate, and succinate. A further 107 occur in two datasets, spanning various carbon sources, amino acids, metals, and antibiotics. A separate carbon-source phenotype corpus contains 795 genomes and 379 conditions, and the combined modeling corpus contains 46,389 pairs across 727 genomes and 363 conditions with 4,293 shared [[entities/kegg]] orthologs (KOs). [src: genotype_to_phenotype_enigma]
+### Continuous kinetics are not predictable from gene content
+Growth rate (µmax), lag and yield show negative R² under genus-blocked holdout. This holds for the full KO model and for a bulk-feature regression. An earlier model with 7 strains gave the same null result. Weak univariate correlations, such as n_tRNA vs µmax at r=+0.30, are attributed to phylogenetic confounding. The report calls this a biological limit, not a data problem, because gene presence encodes capability, not kinetic rate. This is an interpretation. The report notes that binary KO presence does not capture enzyme kinetics, expression or ribosome efficiency. [src: genotype_to_phenotype_enigma] See [[concepts/predictability-of-continuous-growth-kinetics-from-gene-content]].
 
-- Hierarchical clustering on Jaccard distance of 7,167 unique KO presence/absence features across 123 strains identified 8 metabolic guilds spanning 20 taxonomic orders. Guilds aligned with, but were not identical to, taxonomy; genome sizes ranged from 2.6 to 11.4 Mb, and strains contained 1,256–3,014 unique KOs with median 2,121. The Pseudomonas_E guild contained 27 strains and averaged 2,658 KOs, while the Flavobacteriales guild contained 6 strains and averaged 1,372 KOs, the fewest functional genes, and is described as the hardest out-of-distribution prediction target. The Pseudomonas_E guild contains 5 of 7 Fitness Browser anchor strains, making it the best-sampled guild for modeling, and genome size correlates strongly with KO diversity. COG (Clusters of Orthologous Groups) class profiles show guild-specific functional enrichment, with the largest differences in categories L (replication/repair/recombination) and M (cell wall/membrane biogenesis). [src: genotype_to_phenotype_enigma]
+### Model features are coherent but only partly validated
+SHAP (Shapley additive explanations) features are mechanistically coherent. A ribose transporter predicts ribose growth, and protocatechuate cycloisomerase predicts aromatic catabolism. Concordance with Fitness Browser is weak (1.19× enrichment), and the report explains this by saying cross-genus gene presence and within-strain essentiality are different questions. SHAP credit spreading across correlated features may also dilute it. At the hypothesis-outcome stage the report said full Fitness Browser concordance validation with correlation-group expansion remained undone. Later in the report that condition-matched validation with correlation-group expansion is complete, and pathway-level (KEGG-module) expansion remains for future work. Training-set size matters. With 7 strains the model learned that big genomes grow on amino acids, and with 46K pairs it learned condition-specific catabolic genes. [src: genotype_to_phenotype_enigma] See [[concepts/training-set-size-and-the-shift-from-genome-scale-to-gene-specific-predictive-features]] and [[concepts/concordance-between-cross-genus-predictive-genes-and-within-strain-gene-fitness]].
 
-- Genus-level environmental profiling across all GTDB genomes found that globally sampled Pseudomonas was 37.8% clinical, 12.9% soil/plant, and 9.4% aquatic, whereas all ENIGMA Pseudomonas belonged to the environmental Pseudomonas_E fluorescens/protegens clade. Rhodanobacter was 55% aquatic, 10% contaminated, and 0% clinical in the analyzed profiles. The report infers that ENIGMA's subsurface field isolates occupy environmental niches underrepresented in the NCBI genome collection, so transfer learning from clinical phenotype databases may be biased. The 14 ENIGMA genera occurred in 4,086–288,686 of 464,000 global 16S samples; Caulobacter occurred in 289K samples, Rhodanobacter in 228K, and Pseudomonas in 206K. [src: genotype_to_phenotype_enigma]
+### Small exometabolomic data needs a simpler method
+For Web of Microbes (6 strains, 105 metabolites), multivariate GBDT (gradient boosted decision trees) fails (AUC=0.500 at n=6). Univariate per-metabolite correlation recovers 940 mechanistic gene-metabolite associations (454 production, 486 consumption) across all 62 variable metabolites. [src: genotype_to_phenotype_enigma] This is one small dataset, so its scope is limited, but the associations are mechanistic and the comparison favors the simpler method. See [[concepts/gene-metabolite-association-discovery-in-small-exometabolomic-datasets]].
 
-- Local Oak Ridge co-occurrence and global environmental data support a pH-driven niche partition. Across 587 100-Well-Survey communities, two anti-correlated genus clusters produced 47 significant pairs with |rho| > 0.2 and p < 0.01. Cluster A comprised Brevundimonas, Caulobacter, Sphingomonas, Variovorax, and Sphingobium; Cluster B comprised Rhodanobacter, Ralstonia, Dyella, Serratia, and Comamonas. The strongest within-cluster pair in Cluster A had rho = +0.56 and in Cluster B rho = +0.40, and the clusters were negatively correlated with each other (Brevundimonas–Rhodanobacter rho = -0.34). Across 464K global 16S samples, Cluster A averaged pH 6.78 and 15.7°C, while Cluster B averaged pH 5.43 and 22.6°C: a difference of 1.35 pH units and 6.9°C. The acidic cluster appeared in 3,720 exclusive global samples versus 179,023 for the neutral-pH cluster, which the report describes as 48x rarer. Dominant environments were aquatic 33%, plant 23%, and soil 22% for the neutral-pH Cluster A, versus aquatic 39%, soil 23%, and plant 18% for the acidic Cluster B. The report's narrative text gives these as pH 5.4 and 6.8, argues that the pattern mirrors the Oak Ridge contamination gradient where nitric acid leachate lowers pH in plume wells, and interprets it as a global rather than site-specific pH-driven niche partition; this explanation rests on observational co-occurrence and environmental averages rather than a direct causal test. [src: genotype_to_phenotype_enigma]
+### Ecology and experiment selection
+The Oak Ridge co-occurrence pattern recurs across 464K global samples as a pH-driven niche partition. Cluster B environments average pH 5.4, 1.35 units more acidic than Cluster A's 6.8. This is correlational and genus-level. The report also hypothesizes that the clusters differ in pH-dependent growth. Confident prediction errors concentrate in particular genus × condition-class cells, such as Sphingomonas on other carbon sources. The report reads these errors as a possible missing feature, a regulatory mismatch or a genuine biological oddity, without settling on one cause. Separately, the report proposes 50 experiments for the next ENIGMA growth screens. It states that these experiments correspond to prediction failures in the current corpus. [src: genotype_to_phenotype_enigma] See [[concepts/active-learning-for-selecting-growth-experiments-from-model-errors]] and [[concepts/ph-driven-niche-partitioning-and-genus-co-occurrence-in-contaminated-subsurface-communities]].
 
-- A strain-name collision caused 12 of 32 genus-level mismatches when ENIGMA strains were matched to the KBase Data Lakehouse pangenome through `ncbi_strain_identifiers` short identifiers such as MT20. One collision matched Rhodanobacter glycinis to Streptococcus pneumoniae and introduced 1,751 spurious clinical genomes into environmental profiles. Using CORAL brick 522 GTDB-Tk assignments and checking genus consistency reduced verified linkages from 32 to 20 and eliminated all false matches. The report documents this pitfall as affecting any project that links ENIGMA strains to the pangenome by name. More generally, it describes the pitfall as a systematic data-integration hazard for any project that links field isolates to reference databases by short strain identifiers. [src: genotype_to_phenotype_enigma]
+### Data foundation
+Growth curves align with Fitness Browser through 486 anchor pairs (7 strains × 72 conditions). Of 27,632 wells, 15,227 (55.1%) show no detectable growth. Hierarchical clustering of gene content gives 8 metabolic guilds across 123 strains. Short strain names caused false matches in a single integration failure. Short-name collisions injected 1,751 spurious clinical genomes into environmental profiles, and MT20 is one example, matching an unrelated Streptococcus pneumoniae. These same short-name matches, made through ncbi_strain_identifiers, produced 12 genus-level mismatches among 32 linkages. A fix using CORAL brick 522 GTDB-Tk taxonomy cut verified linkages from 32 to 20 and removed all false matches. [src: genotype_to_phenotype_enigma]
 
-- The initial 7-strain model used 486 anchor pairs with four hierarchical feature levels: 28 phylogeny features, 8 bulk scalars, 4,305 prevalence-filtered KO features plus 23 COG classes, and 7 condition-class and concentration features. The prevalence filter removed 456 core KOs (p > 0.95) and 2,406 rare KOs (p < 0.05), and no PCA was applied, so every retained KO remains a named feature. It achieved AUC 0.633 for binary growth under leave-one-strain-out validation. Here, AUC means area under the receiver-operating-characteristic curve. Correlation-grouped SHAP (SHapley Additive exPlanations) attributed 25.3% of total importance to a 63-feature genome-scale axis and 45.9% to condition class; specific KO blocks such as membrane adaptation, tRNA modification, aromatic catabolism, and flagellar motility contributed approximately 2% each. The report states that naive SHAP on 4,305 KOs splits credit across correlated gene blocks. It also states that correlation grouping at |r|>0.8 reveals a 63-feature genome-scale axis that dominates with small training sets. It cautions that individual SHAP values within a group should be interpreted as "this group matters" rather than "this specific KO matters." [src: genotype_to_phenotype_enigma]
+## Predicting binary growth from KO content by condition class
 
-- In the preliminary model comparison, the ENIGMA-only gradient-boosted decision-tree (GBDT) model achieved AUC 0.633 at 100% coverage, whereas GapMind achieved AUC 0.646, 78.8% accuracy, and 24.3% coverage on 118 testable pairs, with 96.5% recall and 79% precision: it almost never misses a grower but sometimes predicts growth when a pathway is present but unused. Matched-condition Carbon Source Phenotypes transfer achieved AUC 0.800 and 76.8% accuracy at 23% coverage, while internal five-fold Carbon Source Phenotypes validation achieved AUC 0.858. Approximately 76% of ENIGMA conditions lacked GapMind pathway coverage or Carbon Source Phenotypes training data; on these conditions, prediction fell to approximately AUC 0.63. The compared models differ in coverage and evaluation settings, so their AUCs are not directly equivalent. The report's discussion states GapMind's performance as 78.8% accuracy and 24% coverage, describes it as mechanistic, and treats it as complementary to the data-driven GBDT (AUC 0.78 on amino acids, broader coverage). In that framing, GapMind serves high-confidence pathway-level predictions, and GBDT gives broader coverage with lower confidence. The H4 hypothesis outcome describes Carbon Source Phenotypes transfer as supported for matched conditions. It reports AUC 0.800 versus 0.633 for ENIGMA-only training on matched conditions, plus full-corpus AUC 0.78 for amino acids. [src: genotype_to_phenotype_enigma]
+Binary growth can be predicted from KEGG ortholog (KO) presence/absence on some condition classes and not on others. Amino acids and nucleosides are predictable, carbon sources moderately so, and metals, antibiotics and nitrogen are not. The evidence comes from a full-corpus model trained on 46,389 pairs and tested with genus-blocked holdout across 106 genera. The class-level numbers aggregate predictions across all genus holdouts. [src: genotype_to_phenotype_enigma] See [[concepts/predictability-of-binary-growth-phenotypes-from-gene-content]] for the cross-project view.
 
-- Full-corpus LightGBM gradient-boosted decision-tree modeling used 46,389 pairs (13,632 ENIGMA + 32,757 Carbon Source Phenotypes) from 727 genomes, 106 genus-blocked holdouts, and 4,293 shared KOs. Overall binary-growth AUC was 0.620, but performance varied by condition class: amino acids AUC 0.775 across 7,765 pairs, nucleosides AUC 0.780 across 829 pairs, carbon sources AUC 0.695 across 8,965 pairs, other conditions AUC 0.654 across 24,590 pairs, antibiotics AUC 0.619 across 238 pairs, metals AUC 0.605 across 232 pairs, and nitrogen AUC 0.435 across 152 pairs. The report labels nitrogen performance as worse than random. It describes the metals AUC as trivially "predicted" because metal conditions had a 98% growth rate. The report summarizes binary growth as predictable from KO presence/absence on amino acids (AUC 0.775, with tryptophan reaching 0.933) and nucleosides (0.780), moderately predictable on carbon sources (0.695), and not predictable on metals, antibiotics, or nitrogen from KO content alone; 95 of 343 tested conditions achieve AUC > 0.75. The report's headline statement summarizes full-corpus genotype-to-phenotype prediction across 727 genomes this way: binary growth on amino acids/nucleosides is predictable from KO content (AUC 0.78), while growth rate is not. The report presents this as establishing the boundary between what gene content can and cannot predict about bacterial physiology. The report also finds that the growth-predictive KOs identified cross-genus and the metabolite-production-associated KOs identified within-genus are different feature sets (Spearman rho=0.043), answering different biological questions. [src: genotype_to_phenotype_enigma]
+### Question and validation design
 
-- Adding KEGG-pathway-based KO × condition interaction features increased mean AUC from 0.620 to 0.653. These features ask whether a genome has KOs relevant to the tested condition's catabolic pathway. The report states the gain as +0.032, with improvement in 80 of 106 held-out genera; the effect was strongest for Microbacterium (+0.088) and Sphingomonas (+0.074). Across 343 individually testable conditions, 95 achieved AUC > 0.75. The best individual conditions were tryptophan (0.933), phenylalanine (0.932), valine (0.927), mannose (0.904), and galactose (0.895); the worst were turanose (0.059) and adonitol (0.010), which the report describes as complex sugars with rare catabolic pathways. In the full-corpus GBDT modeling (46K pairs, 106 genus-blocked holdouts), SHAP identified condition-specific predictors including K03762 (proP, proline/betaine transporter), K10440 (rbsC, ribose transporter), K01857 (pcaB, protocatechuate cycloisomerase for aromatic catabolism), K13633 (ftrA, AraC-family carbon catabolism regulator), and K01214 (treX, isoamylase for complex carbohydrates). The report describes these as the mechanistically correct transporters and catabolic enzymes. [src: genotype_to_phenotype_enigma]
+The report asks whether growth phenotype, from binary growth to continuous kinetics, can be predicted interpretably from genome content and growth condition at the ENIGMA Oak Ridge contaminated subsurface site. Validation holds out each of 106 genera with at least 50 pairs and trains on all other genera. The report calls this the most stringent test of cross-genus generalization. It reports AUC (area under curve), accuracy and balanced F1 per held-out genus. Predictions are then aggregated across holdouts and stratified by condition class. A separate analysis reports AUC for 343 conditions that have at least 30 predictions and both growth classes. [src: genotype_to_phenotype_enigma]
 
-- Continuous µmax, lag, and yield-related max_A were not predictable under genus-blocked holdout from KO presence/absence or bulk genomic features, producing negative R² in both the 46K-pair model and dedicated bulk-feature regression. Weak univariate correlations—n_unique_KOs with µmax at r = +0.42 and n_tRNA with µmax at r = +0.30—were phylogenetically confounded and provided zero cross-genus predictive power. The report interprets this as a biological limitation: gene content encodes whether an organism can use a substrate, whereas rate depends on enzyme kinetics, expression, regulatory context, and ribosome efficiency. Ribosome efficiency is captured by codon usage bias (CUB), which requires nucleotide sequences that are not accessible on JupyterHub. The report states that predicting continuous growth parameters would require CUB computation from GenBank files, which are available on the CGCMS server, or expression data. The same null appeared in the preliminary n = 7 anchor analysis, where continuous mumax, lag, and max_A regressions also had negative R². [src: genotype_to_phenotype_enigma]
+### Preliminary models on matched conditions
 
-- Comparing 7 strains with 46K pairs showed a qualitative shift from genome-scale to condition-specific prediction. With 7 strains, the model learned a genome-size and condition-class pattern equivalent to “big genomes grow on amino acids”; with 46K pairs, it identified substrate-relevant transporters, catabolic enzymes, and regulators. The report therefore concludes that mechanistic gene-specific prediction requires hundreds of genomes per condition rather than a small number of anchor strains. In SHAP terms, the n = 7 anchor model assigned 45.9% importance to condition class and 25.3% to genome-scale features. The 46K-pair model instead surfaced the ribose transporter (K10440), the proline transporter (K03762), protocatechuate cycloisomerase (K01857), and AraC regulators (K13633). In the full-corpus SHAP beeswarm, KO presence pushed predictions toward growth and KO absence pushed them toward no-growth. This matches the expectation that having the catabolic gene enables growth on the corresponding substrate. [src: genotype_to_phenotype_enigma]
+The preliminary models give these values, each on its own terms.
 
-- SHAP features were mechanistically coherent—for example, a ribose transporter predicted ribose growth and protocatechuate cycloisomerase predicted aromatic catabolism. Fitness Browser concordance, however, was weak but positive: 18.7% of top SHAP KOs expanded into correlation-grouped gene blocks (|r|>0.8; 57 KOs → 335 Fitness Browser loci) showed significant matched-condition fitness effects (|t|>4), compared with a 16.3% random baseline, giving 1.19× enrichment. Enrichment ranged from 1.72× for Cup4G11 to 0.83× for pseudo1_N1B4. The report interprets this as a distinction between gene presence across genera and gene essentiality within one strain, rather than evidence that the SHAP features are non-mechanistic. A gene can be critical for cross-genus prediction yet show no fitness defect when disrupted in one strain, because of redundant pathways or differences between the lab condition and the growth assay. SHAP also spreads credit across correlated features, so the causal gene may be a correlated neighbor of the highlighted one, which dilutes concordance. The report further cautions that the model predicts growth correctly (AUC 0.78 for amino acids) through combinations of prevalence-variable KOs that act as genus-level proxies, not through individually mechanistically causal genes. It characterizes the features as barely more fitness-significant than random genes under matched conditions. [src: genotype_to_phenotype_enigma]
+| Model | AUC | Accuracy | Coverage | Note |
+|---|---|---|---|---|
+| ENIGMA-only GBDT (gradient boosted decision tree) | 0.633 | not reported | 100% | Generic KO features, n=7 [src: genotype_to_phenotype_enigma] |
+| GapMind baseline | 0.646 | 78.8% | 24.3% | Pathway completeness for amino acids/carbon [src: genotype_to_phenotype_enigma] |
+| CSP (carbon source phenotypes) transfer, matched | 0.800 | 76.8% | 23% | CSP-trained KOs on matched conditions [src: genotype_to_phenotype_enigma] |
+| CSP internal 5-fold | 0.858 | not reported | not reported | Presented as an achievable ceiling with sufficient data [src: genotype_to_phenotype_enigma] |
 
-- In the Web of Microbes analysis of 6 strains and 105 metabolites, multivariate GBDT failed at n = 6 strains with AUC = 0.500, whereas univariate per-metabolite point-biserial correlations identified 940 strong associations with |r| > 0.7 across all 62 variable metabolites. The associations included 454 production relationships and 486 consumption relationships, using a feature set of 156 Fitness Browser-cognate KOs, defined as KOs with significant fitness effects on rich media in Pseudomonas Fitness Browser anchor organisms that are also variable across the 6 Web of Microbes strains. Examples included K01048 with taurine production, K05710 with thymine production, K02613 with lactate consumption, and K07334 with hypoxanthine consumption. Growth-predictive KOs and metabolite-production-associated KOs had Spearman rho = 0.043, which the hypothesis-outcomes section reports as ρ ≈ 0.04, indicating different feature sets and biological questions. The report's methodological conclusion is that method choice should follow sample size: multivariate GBDT identifies condition-specific features for cross-genus growth prediction at n = 46K pairs, whereas univariate per-metabolite correlation recovers within-genus metabolite signal at n = 6 strains that multivariate models miss. The report argues that gene content explains both "can it grow?" and "what does it produce?" when each question is analyzed with the method suited to its sample size and biological resolution. These six-strain associations are correlational and do not constitute independent causal validation. [src: genotype_to_phenotype_enigma]
+On 118 testable pairs, GapMind reached 96.5% recall and 79% precision. It almost never misses a grower, but it sometimes predicts growth when the pathway is present and unused. About 76% of ENIGMA conditions have neither GapMind coverage nor CSP training data. These include metals, antibiotics, nitrogen and stress conditions. On them, prediction falls to AUC ~0.63, no better than generic KO features. [src: genotype_to_phenotype_enigma]
 
-- Auditing 42,771 genus-blocked holdout predictions gave 65.1% overall accuracy, 7,844 false positives, and 7,101 false negatives. Filtering to confident predictions with |p − 0.5| > 0.25 identified 1,276 high-confidence errors concentrated in genus × condition-class cells including Methylobacterium on amino acids, Sphingomonas on other carbon sources (described in the report's summary as complex carbons), and Microbacterium on nucleosides. The report offers three explanations for these confident errors. One is a missing feature, where the gene family is not in the KO ontology or is not shared across the genus holdout. Another is a regulatory mismatch, where the gene is present but not expressed under the test condition. The third is a genuine biological oddity. These are alternative hypotheses, not resolved causes. Pairing the confident errors with uncertainty-rich regions produced the active-learning candidate ranking. [src: genotype_to_phenotype_enigma]
+### Full-corpus model by condition class
 
-- Active learning ranked 343 conditions using error rate × model uncertainty × field-relevance weight and proposed 50 next experiments. Field relevance doubled the weight for conditions matching Oak Ridge geochemistry: nitrogen sources including nitrate, organic acids associated with necromass decomposition, low-pH-compatible substrates, and aromatic compounds. The ranking prioritized organic acids, nitrate, and low-pH-relevant substrates where the model is least confident and field relevance is highest; these are proposed experiments, not measured outcomes. The top conditions included fumaric acid, melibionic acid, fumarate, itaconic acid, 2-hydroxypropanoic acid (lactic acid), hydroxy-glutaric acid γ-lactone, difumarate, L-glutamic acid, nitrate, and pyruvic acid. The report describes these as overwhelmingly organic acids and nitrogen-cycle compounds. That is the class where the full-corpus model performs worst (AUC 0.654 for "other" carbon metabolism, 0.435 for nitrogen). It is also where Oak Ridge contamination chemistry matters most, through the nitric-acid-driven pH drop and organic acid accumulation in plume sediments. Prescottella, with 16% growth across tested conditions, and Microbacterium, with 23%, were selected as especially informative genera. The proposed experiments correspond to 7,844 current prediction failures, but formal retrospective comparison with random selection remains outstanding. [src: genotype_to_phenotype_enigma]
+The full model trained on 46,389 pairs (13,632 ENIGMA and 32,757 CSP) from 727 genomes and 4,293 shared KOs. With genus-blocked holdout across 106 genera, it reached an overall AUC of 0.620. [src: genotype_to_phenotype_enigma] The class results are below.
 
-## Data and Methods
+| Condition class | AUC | Pairs | Report's reading |
+|---|---|---|---|
+| Amino acids | 0.775 | 7,765 | Genuinely predictable from KO content [src: genotype_to_phenotype_enigma] |
+| Nucleosides | 0.780 | 829 | Well-predicted [src: genotype_to_phenotype_enigma] |
+| Carbon sources | 0.695 | 8,965 | Moderately predictable [src: genotype_to_phenotype_enigma] |
+| Other | 0.654 | 24,590 | Mixed [src: genotype_to_phenotype_enigma] |
+| Antibiotics | 0.619 | 238 | Marginal [src: genotype_to_phenotype_enigma] |
+| Metals | 0.605 | 232 | Trivially "predicted" because of a 98% growth rate [src: genotype_to_phenotype_enigma] |
+| Nitrogen | 0.435 | 152 | Worse than random [src: genotype_to_phenotype_enigma] |
 
-- The report describes the ENIGMA growth curves as 123 strains x 194 conditions = 13,632 (strain x condition) pairs from `enigma_coral` growth bricks. Binary growth is defined as any OD increase above 0.05, and continuous parameters (mumax, lag, max_A) come from fit-ok modified Gompertz fits. The Carbon Source Phenotypes corpus (`globalusers_carbon_source_phenotypes`; Dileep et al., a preprint in preparation) is described as 795 genomes x 379 conditions = 53,301 pairs with literature-curated binary growth labels. It also carries pre-computed KofamScan KO and BacFormer embeddings and is available for pretraining. The combined corpus contains 46,389 pairs across 727 genomes and 363 conditions, with 4,293 shared KEGG orthologs (KOs) as features. [src: genotype_to_phenotype_enigma]
+The report states the verdict the same way in several places. Amino acids and nucleosides are predictable (AUC ~0.78), carbon sources moderately (0.70), and metals, antibiotics and nitrogen are not. The metal AUC is not real skill, because nearly all metal pairs show growth. The antibiotic, metal and nitrogen classes each have only a few hundred pairs. [src: genotype_to_phenotype_enigma]
 
-- KO presence/absence features came from Genome Depot protein → KO annotations. They were prevalence-filtered across the combined 727-genome corpus by removing 456 core KOs (present in >95% of genomes) and 2,406 rare KOs (present in <5%). The report gives 4,293 retained named features, for example K10440 = ribose transporter rbsC. The initial 7-strain model description instead gives 4,305 prevalence-filtered KOs under the same removal counts, and the two counts are reported separately. Condition class was one-hot encoded (amino acid, carbon source, metal, antibiotic, nitrogen, nucleoside, other) plus log10(concentration in mM), which the report describes as 7 features. Three KEGG-pathway interaction features (n_relevant_KOs, frac_relevant, has_any_relevant) count the genome's KOs in the KEGG pathway relevant to the tested condition. That pathway is mapped by keyword matching to KEGG pathway descriptions. Features correlated at |r|>0.8 were grouped into connected-component blocks. The largest block, 63 features covering genome size, gene count, operons, rRNA/tRNA, and co-inherited KOs, is the "genome scale axis." [src: genotype_to_phenotype_enigma]
+### Interaction features and individual conditions
 
-- All models used LightGBM (v4.6) gradient-boosted decision trees (GBDT) with num_leaves=31, min_data_in_leaf=20, feature_fraction=0.3, bagging_fraction=0.8, bagging_freq=5, reg_alpha=0.5, reg_lambda=2.0, n_estimators=300, and learning_rate=0.05. The report justifies GBDT over linear models by non-linear gene × condition interactions such as epistasis and threshold effects. That justification is a modeling rationale, not a reported head-to-head performance comparison. [src: genotype_to_phenotype_enigma]
+Adding KEGG-pathway-based KO-by-condition interaction features raised mean AUC from 0.620 to 0.653 (+0.032). It improved prediction for 80 of 106 held-out genera. The gain was strongest for Microbacterium (+0.088) and Sphingomonas (+0.074). [src: genotype_to_phenotype_enigma]
 
-- In the genus-level blocked holdout, each of 106 genera with ≥50 pairs was held out while the model trained on all other genera. AUC, accuracy, and balanced F1 were reported per held-out genus. Per-condition AUC was computed only for the 343 conditions with ≥30 predictions and both growth classes. The 7 Fitness Browser anchor strains served as a biological validation set, not as training data. Top SHAP features were expanded to correlation-grouped gene blocks, mapped to Fitness Browser loci via `fb_pangenome_link.tsv`, and checked for significant fitness effects (|t|>4) in matched experiments against a genome-wide random baseline. The overall Fitness Browser concordance table (`data/fb_concordance.tsv`) covers 7 anchor strains. The condition-matched concordance table with enrichment (`data/fb_concordance_matched.tsv`) also covers 7 anchor strains. [src: genotype_to_phenotype_enigma]
+Of 343 testable conditions, 95 have AUC > 0.75 and are described as genuinely predictable from KO content. The best-predicted substrates are tryptophan (AUC 0.933), phenylalanine (0.932), valine (0.927), mannose (0.904) and galactose (0.895). The worst are turanose (0.059) and adonitol (0.010), described as complex sugars with rare catabolic pathways. [src: genotype_to_phenotype_enigma]
 
-- The report's data inventory lists the following sources. ENIGMA growth curves: 303 plates, 27,632 curves, and 7.57M timepoints across 123 strains x 195 molecules. ENIGMA Genome Depot: 3,110 genomes and 6.8M proteins, with 3.7M KO and 6.4M COG annotations. Fitness Browser: 7 anchor strains and 27M fitness scores, giving 486 anchor (strain x condition) pairs. Web of Microbes: 6 strains and 630 metabolite observations, covering 105 compounds per strain. Carbon Source Phenotypes: 795 genomes x 379 conditions, with ~53K binary growth labels. Microbial Atlas (16S): 464K samples and 260M OTU counts, with the 14 ENIGMA genera in 4K-289K samples each. Local CORAL data: 596 locations and 587 ASV communities, with 123 strains mapped to 24 wells. [src: genotype_to_phenotype_enigma]
+### Hypothesis outcomes
 
-- The report's notebook and output inventory covers several analyses. `NB01_curve_fitting.ipynb` performs modified Gompertz fitting of 27,632 growth curves. `NB07_full_corpus_prediction.ipynb` runs the full-corpus GBDT (46K pairs) with genus-blocked holdout, per-condition analysis, and SHAP. NB08 (per-metabolite correlation) covers Web of Microbes exometabolomic prediction. It reports GBDT failure at n=6, a null result that the NB08 prediction figure gives as AUC=0.500. It also reports per-metabolite point-biserial correlation, with 940 KO-metabolite associations, which the report calls mechanistic, across 62/62 variable metabolites. NB09 (conflict detection) audits 42,771 predictions against ground truth and identifies 1,276 confident errors, together with per-genus × condition-class error patterns used for candidate ranking. NB10 (active learning) produces a 50-condition proposal ranked by error × uncertainty × field relevance, giving top candidates for the next ENIGMA experiments. The correlation-expanded SHAP KO → Fitness Browser locus mapping table (`data/fb_ko_mapping.tsv`) has 335 rows. [src: genotype_to_phenotype_enigma]
+The report judges H2 (paradigm complementarity) supported. GapMind is mechanistic with 78.8% accuracy and 24% coverage. GBDT is data-driven with AUC 0.78 on amino acids and broader coverage but lower confidence. It judges H4 (CSP transfer) supported for matched conditions: AUC 0.800 versus 0.633 for ENIGMA-only on matched conditions, and full-corpus AUC 0.78 for amino acids. The report summarizes the result as binary amino-acid and nucleoside growth being predictable from KO content (AUC 0.78) across 727 genomes, while growth rate is not. [src: genotype_to_phenotype_enigma]
 
-## Caveats
+## Why continuous growth parameters are not predictable
 
-- Condition alignment was based on normalized names and produced 42 molecular matches; the report estimates that ChEBI-ID-based canonicalization could expand this to 60–80 matches through programmatic ChEBI ID resolution. That would enlarge the cross-dataset anchor frame for Fitness Browser concordance checks, but the expansion is proposed, not demonstrated. [src: genotype_to_phenotype_enigma]
+The report finds that continuous growth parameters (µmax, lag, yield) cannot be predicted from KO (KEGG ortholog) content or bulk genomic features when whole genera are held out. The evidence is a negative result in an early n=7 analysis and in later genus-blocked models on the ENIGMA data. The report reads it as a biological limit, not a data shortage. [src: genotype_to_phenotype_enigma] Compare [[concepts/predictability-of-continuous-growth-kinetics-from-gene-content]] and [[concepts/predictability-of-binary-growth-phenotypes-from-gene-content]].
 
-- Only 35.7% of growth curves were fit-ok. Although the 55.1% no-growth fraction is interpreted as biological, approximately 9% of curves failed fitting for technical reasons including monotone violations, short duration, and edge-well effects. [src: genotype_to_phenotype_enigma]
+### Negative R² in two models
+In an early variance-partitioning analysis with n=7, the continuous targets mumax, lag and max_A had negative R² and were not predictable cross-strain. Growth rate (mumax), lag time and yield (max_A) also had negative R² under genus-blocked holdout. This held in the full KO model (NB07, 46K pairs). The report also states it held in a dedicated bulk-feature regression, and lists its features as genome size, rRNA/tRNA copies, GC%, coding density, KO count and operons. That list conflicts with another statement in the report, which says GC% was planned but not computed for the growth model because it was available for only 32/727 genomes. [src: genotype_to_phenotype_enigma] The report does not make clear which statement describes the regression, so the exact feature set is uncertain.
 
-- Genus-level biogeography used Microbial Atlas 16S data. Species-level biogeography was available for only 20 pangenome-linked strains with verified GTDB matches. [src: genotype_to_phenotype_enigma]
+### Weak correlations that do not predict
+Weak univariate correlations exist: n_unique_KOs vs mumax gave r=+0.42, and n_tRNA vs mumax gave r=+0.30. The report attributes them to phylogenetic confounding. Large-genome genera such as Pseudomonas grow fast, and small-genome genera such as Pedobacter grow slowly. Under cross-genus holdout, these correlations provide zero predictive power. [src: genotype_to_phenotype_enigma]
 
-- Spearman co-occurrence measures correlation rather than causation. Spearman co-occurrence suggests shared or exclusive niches but does not prove direct interaction. The report recommends compositionally aware SparCC analysis on the full 100WS ASV matrix to strengthen the niche-partition result. The report's expectations that Cluster B strains should show different pH-dependent growth profiles than Cluster A strains, and that cluster-distinguishing genomic features should predict pH tolerance, are proposals rather than validated results. [src: genotype_to_phenotype_enigma]
+### Why the report thinks it fails
+The report calls this a fundamental biological limitation, not a data problem. KO presence/absence says whether an organism can use a substrate, not how fast it uses it. It supports the "not a data problem" argument by pointing to 46K training pairs and 123 ENIGMA strains with continuous targets. [src: genotype_to_phenotype_enigma] This is the report's interpretation, not a separate measurement.
 
-- Uranium, nitrate, and metal concentrations are available in CORAL bricks 10/80, but sample-to-location name resolution is incomplete, preventing a completed local test of contamination levels for the acidic Cluster B strains. The proposed test would link strain-isolation-well coordinates, already in `coral_strain_locations.tsv`, to per-well geochemistry. It would ask whether Cluster B (acid-tolerant) strains come from higher-contamination wells locally, not just globally. [src: genotype_to_phenotype_enigma]
+The report says growth rate depends on enzyme kinetics (Kcat, Km), expression levels and ribosome efficiency. Binary KO presence/absence captures none of these. It links ribosome efficiency to codon usage bias (CUB). [src: genotype_to_phenotype_enigma]
 
-- GC%, codon usage bias (CUB), and Morgan molecular fingerprints were not used: GC% was available for only 32 of 727 genomes, CUB required nucleotide sequences inaccessible from JupyterHub, and Morgan fingerprints required RDKit. CUB computation from GenBank files is proposed as the next test of continuous growth-rate prediction. The proposed measure is gRodon S-value or ENC computed from CDS nucleotide sequences. It would test whether ribosomal efficiency explains the µmax variation that KO presence cannot. It requires GenBank files on the CGCMS server (`/data/www/CGCMS/static/enigma1/genomes/gbff/`), which are not currently accessible from JupyterHub. The report cites Xu et al. (2025, Phydon) as showing that this is the natural next feature. [src: genotype_to_phenotype_enigma]
+### Features that were not available
+Several planned features were not computed for the growth model [src: genotype_to_phenotype_enigma]:
 
-- The Fitness Browser concordance analysis produced 1.19× enrichment after correlation-group expansion, but full validation with KEGG-module expansion remains to be done. That pathway-level expansion would include all KOs in the same KEGG module as a top-SHAP KO. It may recover additional mechanistic signal, distinguishing "wrong feature, right pathway" from "wrong pathway," but remains untested. The H3 hypothesis-outcomes section instead states that full Fitness Browser concordance validation with correlation-group expansion remains to be done. That sits uneasily with the 1.19× result being described as following correlation-group expansion. Both statements are retained as reported, not reconciled. The report also notes that the n = 7 initial analysis—4 Pseudomonas_E strains and one each of Cupriavidus, Acidovorax, and Pedobacter, evaluated by leave-one-strain-out—did not test cross-genus generalization, per-condition prediction quality, or condition-specific features. [src: genotype_to_phenotype_enigma]
+- GC% was available for only 32/727 genomes. [src: genotype_to_phenotype_enigma]
+- CUB needs nucleotide sequences that JupyterHub cannot access. [src: genotype_to_phenotype_enigma]
+- Morgan molecular fingerprints need RDKit. [src: genotype_to_phenotype_enigma]
 
-- The active-learning framework is actionable but H6 is only partially supported. The report links the proposed 50 experiments to 7,844 prediction failures in the current corpus. It suggests that resolving even a fraction of them would move overall accuracy from 65.1% toward the per-class ceiling of ~78% seen on amino acids and nucleosides. This is a projection, not a measured gain. A formal retrospective subsampling test comparing AL-ranked additions with random selection, followed by wet-lab execution of the 50-condition proposal, remains necessary. The H6 passage calls Prescottella (16%) and Microbacterium (23%) the two genera with the least reliable current predictions. It does not define those percentages there, so they should not be read as prediction-accuracy figures. The formal H6 test, called AL retrospective subsampling, would measure accuracy improvement per labeled pair when experiments are added in AL-ranked order versus random order, using held-out current data. The NB10 ranking framework for it is already in place, but the test has not been run. The 50-experiment list (fumaric acid, melibionic acid, nitrate, etc. × Prescottella/Microbacterium) is the report's deliverable. Executing it in the wet lab is an ENIGMA experimental decision, not an analytical one. [src: genotype_to_phenotype_enigma]
+The report says these features would be needed for continuous growth-rate prediction. The report itself states the conclusion as a limit of KO presence. [src: genotype_to_phenotype_enigma]
 
-- The report states the interaction-feature gain as +0.032, which does not exactly match the difference between its stated mean AUC endpoints of 0.620 and 0.653. Both values are retained as reported, not reconciled. [src: genotype_to_phenotype_enigma]
+### Proposed next step
+The report names CUB as the natural next feature. It correlates with maximum growth rate through ribosomal protein optimization, but it needs nucleotide sequences that are not currently accessible. It cites Xu et al. (2025, Phydon) as showing this. [src: genotype_to_phenotype_enigma] See [[entities/codon-usage-bias]].
 
-- The stated concordance rates of 18.7% and 16.3% do not yield exactly the stated 1.19× enrichment ratio. All three reported values are retained without reconciliation. [src: genotype_to_phenotype_enigma]
+The proposed analysis computes CUB as a gRodon S-value or ENC from CDS nucleotide sequences. It would test whether ribosomal efficiency explains the µmax variation that KO presence cannot. It needs GenBank files on the CGCMS server, which JupyterHub cannot currently reach. Continuous prediction would otherwise need expression data. [src: genotype_to_phenotype_enigma]
 
-- The ENIGMA growth-curve dimensions stated as 123 strains x 194 conditions are not consistent with the stated 13,632 pairs. The reported dimensions and the pair count are preserved separately. [src: genotype_to_phenotype_enigma]
+The report counts this as support for its hypothesis H1 (feature resolution × phenotype resolution), which it rates strongly supported. Condition-specific KOs best predict binary amino-acid growth, while growth rate needs bulk features such as CUB that are not yet available. [src: genotype_to_phenotype_enigma]
 
-- The report states that its Act I–III backbone is complete. Remaining work is either extensions that require data outside JupyterHub reach or formal validations of already-delivered frameworks. [src: genotype_to_phenotype_enigma]
+## Mechanistic SHAP features, Fitness Browser concordance and the n=7 to 46K transition
 
-## Figures
+The report found that SHAP (Shapley additive explanations) features in its growth model are mechanistically coherent, for example a ribose transporter predicting ribose growth. They agree only weakly with [[entities/fitness-browser]] (FB) fitness data. With 7 strains the model learned genome scale and condition class. With 46K pairs it learned condition-specific catabolic genes. The evidence comes from one modeling project. The report's FB validation with correlation-group expansion is complete. Its proposed KEGG-module expansion of the top SHAP KOs remains undone. [src: genotype_to_phenotype_enigma]
 
-The report's figures show condition overlap across four datasets, an anchor-strain growth heatmap, growth-corpus parameter distributions, example growth-curve fits, a plate-level quality-control summary, KO-profile PCA colored by guild and taxonomy, COG functional profiles by guild, genome size versus KO diversity, a genus environment heatmap, pangenome species environment profiles, global genus occurrence, the Oak Ridge and global genus co-occurrence matrices, a cluster environment comparison, well guild distribution, an Oak Ridge strain isolation map, the modeling feature summary, the KO prevalence filter, target distributions, variance partitioning, grouped SHAP importance, the top 20 SHAP features, a feature-correlation matrix, and a preliminary model comparison. Further figures show the prediction-coverage gap and full-corpus model results. They also show bulk genomic features versus continuous growth parameters, ROC curves by condition class, confusion matrices, per-condition AUC, and model diagnostics. Others cover full-corpus SHAP features, a SHAP comparison of the n=7 and full-corpus models, and a SHAP beeswarm. Others cover detailed and overall condition-matched Fitness Browser concordance, high-confidence prediction-error detection, active-learning candidates, and the proposed active-learning experiments. The exometabolomic figures show a metabolite-production KO heatmap, mechanistic gene–metabolite examples, Fitness Browser cognate results, and an exometabolomic method comparison. [src: genotype_to_phenotype_enigma]
+### Small-corpus model (n=7 strains)
 
-Named figure files include the following [src: genotype_to_phenotype_enigma]:
-- `NB00_growth_corpus_stats.png`: growth-corpus scale summary.
-- `NB00_per_strain_curves.png`: per-strain curve counts.
-- `NB00_strain_tiers.png`: strain data-availability tiers.
-- `NB01_curve_fit_examples.png`: 12 representative Gompertz fits.
-- `NB01_parameter_distributions.png`: mu, lag, A, R^2, and AUC distributions.
-- `NB01_qc_summary.png`: per-plate QC pass rates.
-- `NB01_single_brick_qc.png`: single-brick validation.
-- `NB02_anchor_growth_heatmap.png`: growth matrix for 7 anchor strains x conditions. [src: genotype_to_phenotype_enigma]
-- `NB00_condition_overlap.png`: initial condition overlap assessment.
-- `NB02_condition_overlap_4way.png`: 4-dataset condition overlap.
-- `NB02_coverage_summary.png`: coverage matrix distributions.
-- `NB03_ko_pca_guilds.png`: KO PCA by guild and taxonomy.
-- `NB03_cog_by_guild.png`: COG profiles by metabolic guild.
-- `NB03_genome_vs_ko.png`: genome size vs KO diversity.
-- `NB04_genus_env_heatmap.png`: genus x environment (GTDB-wide).
-- `NB04_pangenome_env_profiles.png`: species-clade environment profiles.
-- `NB04_global_genus_occurrence.png`: global 16S genus occurrence.
-- `NB04_oak_ridge_strain_map.png`: Oak Ridge well locations.
-- `NB04_well_guild_distribution.png`: guild composition per well.
-- `NB04_oakridge_cooccurrence.png`: local Spearman co-occurrence.
-- `NB04_global_cooccurrence.png`: global Jaccard co-occurrence.
-- `NB04_cluster_env_comparison.png`: pH/temperature niche comparison.
-- `NB05_feature_summary.png`: feature dimensionality per level + condition class distribution.
-- `NB05_target_distributions.png`: binary growth and continuous target distributions in anchor set.
-- `NB06_variance_partition.png`: cumulative AUC + incremental + SHAP by feature level.
-- `NB06_shap_top20.png`: top 20 SHAP features with KEGG annotations.
-- `NB06_feature_correlation.png`: correlation matrix of top-50 features showing correlated blocks.
-- `NB06_group_shap.png`: group-level SHAP after correlation grouping.
-- `NB07_model_comparison.png`: GapMind vs CSP (Carbon Source Phenotypes) transfer vs ENIGMA-only comparison.
-- `NB07_coverage_gap.png`: condition coverage gap by condition class.
-- `NB07_full_corpus_results.png`: per-condition-class and per-genus AUC (genus-blocked holdout).
-- `NB07_full_corpus_shap.png`: top 20 SHAP features from full-corpus model.
-- `NB07_bulk_vs_continuous.png`: bulk genomic features vs continuous growth parameters.
-- `NB07_confusion_matrices.png`: confusion matrices per condition class (7 panels + overall).
-- `NB07_roc_curves.png`: ROC curves overlaid by condition class.
-- `NB07_shap_beeswarm.png`: SHAP beeswarm (feature value + direction for top 20).
-- `NB07_shap_comparison_n7_vs_full.png`: feature importance shift, n=7 genome-scale → n=46K condition-specific.
-- `NB07_per_condition_auc.png`: per-condition AUC (top 10 per class, 60 conditions).
-- `NB07_model_diagnostics.png`: genus holdout AUC distribution + interaction feature scatter.
-- `NB07_fb_concordance_detail.png`: SHAP vs random per strain with enrichment fold.
-- `NB08_wom_prediction.png`: Web of Microbes GBDT prediction (AUC=0.500), SHAP overlap, per-metabolite accuracy.
-- `NB08_production_ko_heatmap.png`: 6 strains × 30 metabolites with paired KO presence sidebar.
-- `NB08_mechanistic_examples.png`: 4 worked examples, taurine/thymine production and lactate/hypoxanthine consumption.
-- `NB08_method_comparison.png`: GBDT (random) vs per-metabolite correlation (62/62 explained).
-- `NB08_fb_cognate_results.png`: 940 KO-metabolite associations, production vs consumption.
-- `NB09_conflict_detection.png`: confusion breakdown, confident errors, per-genus × condition-class error heatmap.
-- `NB09_active_learning_candidates.png`: top 30 AL candidates by combined error × uncertainty score.
-- `NB10_active_learning_proposal.png`: final 50-experiment proposal ranked by field-relevance-weighted score. [src: genotype_to_phenotype_enigma]
+The small model learned genome scale and condition class, not condition-specific genes. Nested LightGBM GBDT (gradient boosted decision tree) models, run with leave-one-strain-out cross-validation on 486 pairs, reached AUC (area under curve) 0.633 for binary growth with the full feature set. SHAP with correlation grouping (|r| > 0.8 connected components) found a 63-feature genome-scale axis holding 25.3% of total SHAP. That axis covers genome size, gene count, operons, rRNA/tRNA, and co-inherited KOs (KEGG orthologs) and COGs (clusters of orthologous groups). Condition class held 45.9%. Specific KO blocks for membrane adaptation, tRNA modification, aromatic catabolism and flagellar motility contributed about 2% each and were biologically coherent. [src: genotype_to_phenotype_enigma]
+
+The report states several limits on this analysis:
+- The 7 strains were 4 Pseudomonas_E and 1 each of Cupriavidus, Acidovorax and Pedobacter. [src: genotype_to_phenotype_enigma]
+- It did not test cross-genus generalization, per-condition prediction quality, or condition-specific features. [src: genotype_to_phenotype_enigma]
+- The report says the model effectively learned "big genomes grow on amino acids", which is biologically real but not the condition-specific prediction needed for practical use. [src: genotype_to_phenotype_enigma]
+
+### Full-corpus model (n=46K pairs)
+
+With 46K pairs, condition-specific catabolic genes emerged in the SHAP analysis. This contrasts with the n=7 model, which found genome-scale features. [src: genotype_to_phenotype_enigma] The genes named were:
+- K03762 (proP, proline/betaine transporter) [src: genotype_to_phenotype_enigma]
+- K10440 (rbsC, ribose transporter) [src: genotype_to_phenotype_enigma]
+- K01857 (pcaB, protocatechuate cycloisomerase for aromatic catabolism) [src: genotype_to_phenotype_enigma]
+- K13633 (ftrA, AraC-family carbon catabolism regulator) [src: genotype_to_phenotype_enigma]
+- K01214 (treX, isoamylase for complex carbohydrates) [src: genotype_to_phenotype_enigma]
+
+The report calls these mechanistically the right genes for predicting substrate utilization. It reads the shift as quantifying the corpus size needed to move from genome-scale to gene-specific prediction. It also concludes that this takes hundreds of genomes per condition, not a handful. [src: genotype_to_phenotype_enigma] This is the report's interpretation of a comparison between two models. See [[concepts/training-set-size-and-the-shift-from-genome-scale-to-gene-specific-predictive-features]].
+
+### Fitness Browser concordance
+
+Concordance with FB fitness data is only weakly above random. The 7 FB anchor strains served as a biological validation set, not as training data. The method took top SHAP features and expanded them to correlation-grouped blocks at |r|>0.8. It mapped the blocks to FB loci through fb_pangenome_link.tsv. It then tested for significant fitness effects (|t|>4) in matched experiments, against a genome-wide random baseline. The expansion gave 57 KOs mapping to 335 FB loci. Concordance was 18.7% against a 16.3% random baseline, reported as 1.19x enrichment. The report calls this a weak positive: the features are barely more fitness-significant than random genes under matched conditions. Per-strain enrichment ranged from 1.72x in Cup4G11 to 0.83x in pseudo1_N1B4, which showed no enrichment. [src: genotype_to_phenotype_enigma]
+
+The report offers these readings of the weak concordance:
+- Growth prediction (AUC 0.78 for amino acids) works through combinations of prevalence-variable KOs that act as genus-level proxies, not through individually causal genes. [src: genotype_to_phenotype_enigma]
+- It still argues that K10440 predicting ribose growth is a genuine gene-function relationship. [src: genotype_to_phenotype_enigma]
+- Weak concordance does not make the features non-mechanistic. Gene presence across genera and gene essentiality within one strain are different biological questions. [src: genotype_to_phenotype_enigma]
+- A gene can matter across genera but show no fitness defect in one strain, because of redundant pathways or because the lab condition differs from the growth assay. [src: genotype_to_phenotype_enigma]
+- SHAP spreads credit over correlated features, so the causal gene may be a correlated neighbor of the highlighted one. This would dilute concordance. [src: genotype_to_phenotype_enigma]
+
+See [[concepts/concordance-between-cross-genus-predictive-genes-and-within-strain-gene-fitness]].
+
+### Interpretation method and status
+
+SHAP TreeExplainer decomposes each prediction into contributions from individual KOs and condition features. Global importance is mean |SHAP| across predictions. Features correlated at |r|>0.8 are grouped into connected-component blocks. The report sums SHAP within groups to avoid credit-splitting. It reads individual values inside a group as "this group matters", not "this specific KO matters". Naive SHAP on 4,305 KOs splits credit across correlated blocks. Grouping reveals the 63-feature axis that dominates with small training sets. [src: genotype_to_phenotype_enigma]
+
+The report rates H3 (biological meaningfulness) as only partially addressable. The features are coherent. The correlation-group-expanded FB concordance validation is complete, and the 1.19x figure uses correlation-expanded blocks. An earlier statement in the report's hypothesis outcomes, that this validation remained undone, is stale. The report proposes expanding top-SHAP KOs to all KOs in their KEGG module. That could separate "wrong feature, right pathway" from "wrong pathway". [src: genotype_to_phenotype_enigma]
+
+## Web of Microbes exometabolomics and per-metabolite KO associations
+
+In Web of Microbes (WoM) exometabolomics, the report finds that the method must match the sample size. Multivariate gradient boosted decision tree (GBDT) prediction fails with 6 strains. Univariate per-metabolite correlation between gene presence and metabolite change recovers 940 gene-metabolite associations. The evidence comes from one small dataset of 6 strains, so it supports the method comparison, not general claims about WoM. [src: genotype_to_phenotype_enigma]
+
+### GBDT fails at n=6; per-metabolite correlation succeeds
+
+The WoM analysis covers 6 strains and 105 metabolites. Multivariate GBDT fails on it, with AUC (area under curve) = 0.500 at n=6. Point-biserial correlation between KO (KEGG ortholog) presence and metabolite production works under the same conditions. It identifies 940 strong associations (|r| > 0.7) across all 62 variable metabolites. [src: genotype_to_phenotype_enigma]
+
+The feature set is small. It uses 156 KOs that have significant rich-media fitness effects in Pseudomonas Fitness Browser (FB) anchor organisms and also vary across the 6 WoM strains. The report's notebook NB08 records this analysis. [src: genotype_to_phenotype_enigma]
+
+### Production and consumption associations
+
+The 940 associations split into 454 production associations and 486 consumption associations. In a production association, KO presence accompanies metabolite production. In a consumption association, KO presence accompanies metabolite consumption or degradation. [src: genotype_to_phenotype_enigma]
+
+The report gives these examples:
+- K01048 (PAPS synthase) with taurine production. [src: genotype_to_phenotype_enigma]
+- K05710 (thymidine phosphorylase) with thymine production. [src: genotype_to_phenotype_enigma]
+- K02613 (lactate permease) with lactate consumption. [src: genotype_to_phenotype_enigma]
+- K07334 (xanthine oxidase) with hypoxanthine consumption. [src: genotype_to_phenotype_enigma]
+
+### What the result means for method and for hypothesis H5
+
+The report concludes that the method must match sample size and biological resolution. For cross-genus growth prediction (n=46K pairs), multivariate GBDT identifies condition-specific features. For within-genus metabolite prediction (n=6 strains), univariate correlation recovers signal that multivariate models miss. [src: genotype_to_phenotype_enigma]
+
+The report revised hypothesis H5, which concerned exometabolomic prediction. Growth-predictive cross-genus KOs and metabolite-production-associated within-genus KOs are different feature sets (Spearman rho=0.043). The report says they answer different questions: "can it grow?" versus "what does it produce?". It concludes that gene content explains both growth and metabolite production when the analysis method suits the sample size and biological resolution. [src: genotype_to_phenotype_enigma]
+
+See also [[concepts/gene-metabolite-association-discovery-in-small-exometabolomic-datasets]] and [[entities/web-of-microbes]].
+
+## Global pH-driven niche partition and biogeography of ENIGMA genera
+
+The report finds that a co-occurrence pattern seen in Oak Ridge groundwater communities recurs worldwide as a pH-driven niche partition across 464K samples. The evidence is correlational and genus-level, and the report states this limit itself. [src: genotype_to_phenotype_enigma] For related ideas, see [[concepts/ph-driven-niche-partitioning-and-genus-co-occurrence-in-contaminated-subsurface-communities]].
+
+### Two anti-correlated genus clusters at Oak Ridge
+
+Spearman correlation across 587 Oak Ridge 100-Well-Survey communities identifies two anti-correlated genus clusters with 47 significant pairs (|rho| > 0.2, p < 0.01). Cluster A holds Brevundimonas, Caulobacter, Sphingomonas, Variovorax and Sphingobium, and its strongest pair has rho = +0.56. Cluster B holds Rhodanobacter, Ralstonia, Dyella, Serratia and Comamonas, with rho = +0.40. The clusters correlate negatively with each other, for example Brevundimonas–Rhodanobacter at rho = -0.34. [src: genotype_to_phenotype_enigma]
+
+### Global environmental profile of the clusters
+
+Worldwide, the Rhodanobacter-Ralstonia-Dyella cluster occupies environments 1.35 pH units more acidic and 6.9°C warmer than the Brevundimonas-Caulobacter-Sphingomonas cluster. Across 464K global 16S samples, Cluster B environments average pH 5.4, which is 1.35 units more acidic than Cluster A's 6.8. They are also 6.9 degrees C warmer. [src: genotype_to_phenotype_enigma] The detailed comparison is below.
+
+| Measure | Cluster A | Cluster B |
+|---|---|---|
+| Mean pH | 6.78 [src: genotype_to_phenotype_enigma] | 5.43 [src: genotype_to_phenotype_enigma] |
+| Mean temperature | 15.7 C [src: genotype_to_phenotype_enigma] | 22.6 C [src: genotype_to_phenotype_enigma] |
+| Exclusive samples (global) | 179,023 [src: genotype_to_phenotype_enigma] | 3,720 (48x rarer) [src: genotype_to_phenotype_enigma] |
+| Dominant environments | aquatic 33%, plant 23%, soil 22% [src: genotype_to_phenotype_enigma] | aquatic 39%, soil 23%, plant 18% [src: genotype_to_phenotype_enigma] |
+
+The report reads this as a pattern that mirrors the Oak Ridge gradient, where nitric acid leachate lowers pH in plume wells. It calls the pattern global rather than site-specific. It describes Cluster B organisms as acid-tolerant generalists enriched in contamination sites, peatlands and acidic soils. It says Cluster A organisms prefer neutral, cooler conditions typical of uncontaminated groundwater. It frames this as a fundamental microbial niche axis, not site-specific adaptation. It also frames it as global environmental validation of the local pattern. [src: genotype_to_phenotype_enigma]
+
+Earlier work showed that Rhodanobacter dominates acidic Oak Ridge wells and that community composition predicts geochemistry. According to the report, neither study connected this to a global pattern across 464K samples. [src: genotype_to_phenotype_enigma] See also [[entities/rhodanobacter]].
+
+### Biogeography of the ENIGMA genera
+
+All 14 ENIGMA genera are globally ubiquitous. They were detected in 4,086-288,686 of 464,000 samples in the Microbial Atlas 16S database. Caulobacter is the most widespread (289K samples), followed by Rhodanobacter (228K) and Pseudomonas (206K). The report calls these ecologically significant genera, not rare specialists. [src: genotype_to_phenotype_enigma]
+
+### ENIGMA isolates against genus-wide profiles
+
+Across all GTDB genomes, Pseudomonas is 37.8% clinical (driven by P. aeruginosa), 12.9% soil/plant and 9.4% aquatic. All ENIGMA Pseudomonas belong to Pseudomonas_E, the fluorescens/protegens clade, which is environmental and not clinical. Rhodanobacter is described as purely aquatic/contaminated, with 55% aquatic, 10% contaminated and 0% clinical. The report concludes that ENIGMA subsurface field isolates occupy niches underrepresented in the NCBI genome collection. It cautions that transfer learning from clinical phenotype databases may be biased. [src: genotype_to_phenotype_enigma] See [[concepts/representativeness-of-reference-genome-collections-for-environmental-field-isolates]] and [[entities/pseudomonas]].
+
+### Implications for growth prediction
+
+The report hypothesizes that Cluster B strains should show different pH-dependent growth profiles than Cluster A strains. It also hypothesizes that the genomic features distinguishing the clusters should predict pH tolerance. It argues that pH tolerance is a first-order phenotype that any genotype-to-phenotype model must capture. This niche partition is one of the foundations the report lists for its first phase. [src: genotype_to_phenotype_enigma]
+
+### Limits and proposed next steps
+
+- The Microbial Atlas analysis is at genus level (16S resolution). [src: genotype_to_phenotype_enigma]
+- Species-level biogeography is available for only 20 pangenome-linked strains with verified GTDB matches. [src: genotype_to_phenotype_enigma]
+- Spearman co-occurrence suggests shared or exclusive niches but does not prove direct interaction. [src: genotype_to_phenotype_enigma]
+- The report proposes compositionally aware SparCC analysis on the full 100WS ASV matrix to strengthen the findings. [src: genotype_to_phenotype_enigma]
+- There is no geochemistry linkage yet. Uranium, nitrate and metal concentrations per well are in CORAL bricks 10/80, but sample-to-location name resolution is incomplete. [src: genotype_to_phenotype_enigma]
+- The report proposes linking strain-isolation-well coordinates in coral_strain_locations.tsv to per-well geochemistry. This would test whether acid-tolerant Cluster B strains come from higher-contamination wells locally, not just globally. [src: genotype_to_phenotype_enigma]
+
+## Prediction failures and active-learning proposal for Oak Ridge experiments
+
+The report audited its full-corpus genus-blocked growth predictions, found confident errors clustered in particular genus × condition-class cells, and used them to rank 50 candidate experiments for Oak Ridge. The audit is a direct comparison with ground truth. The experiment proposal is a ranking framework, not a validated gain: the report says the formal test against random selection is still to be done. [src: genotype_to_phenotype_enigma] See also [[concepts/active-learning-for-selecting-growth-experiments-from-model-errors]].
+
+### Where the model fails
+
+The audit of 42,771 per-pair predictions from the full-corpus genus-blocked holdout gave an overall accuracy of 65.1%. It found 7,844 false positives (model predicts growth, actual is no-growth) and 7,101 false negatives (model predicts no-growth, actual is growth). Notebook NB09 produced this audit. [src: genotype_to_phenotype_enigma]
+
+Filtering to predictions with |p − 0.5| > 0.25 isolates 1,276 high-confidence errors. These are cases where the model commits to a wrong answer, not borderline calls. They concentrate in specific cells: Methylobacterium on amino acids, Sphingomonas on other carbon sources and Microbacterium on nucleosides. The report's summary words the Sphingomonas cell as "complex carbons". [src: genotype_to_phenotype_enigma]
+
+The report reads these errors as possible missing features (a gene family absent from the KO ontology or not shared across the genus holdout), regulatory mismatches (gene present but not expressed), or genuine biological oddities. It does not establish a single cause. KO means KEGG ortholog. [src: genotype_to_phenotype_enigma]
+
+### Ranking conditions and genera
+
+The active-learning ranking pairs high-confidence errors with uncertainty-rich regions. It scores the 343 testable conditions by error rate × model uncertainty × field relevance weight. Field relevance doubles the weight for conditions that match Oak Ridge geochemistry. These are nitrogen sources including nitrate, organic acids associated with necromass decomposition, low-pH-compatible substrates and aromatic compounds. [src: genotype_to_phenotype_enigma]
+
+The top 10 conditions are fumaric acid, melibionic acid, fumarate, itaconic acid, 2-hydroxypropanoic acid (lactic acid), hydroxy-glutaric acid γ-lactone, difumarate, L-glutamic acid, nitrate and pyruvic acid. In all, the ranking prioritizes organic acids (fumaric, melibionic, itaconic), nitrate and low-pH-relevant substrates, where the model is least confident and field relevance is highest. [src: genotype_to_phenotype_enigma]
+
+The report links this focus to the full-corpus model's weak performance on organic-acid-related and nitrogen-cycle classes. AUC is 0.654 for "other" carbon metabolism and 0.435 for nitrogen. These values come from the full-corpus modeling results (Finding 10 section of the report), where other classes, such as metals and antibiotics, also score low. The report ties the classes to Oak Ridge contamination chemistry, namely nitric-acid-driven pH drop and organic acid accumulation in plume sediments. The weighting turns generic model uncertainty into priorities for bioremediation. [src: genotype_to_phenotype_enigma]
+
+For genera, Prescottella (16% growth rate across tested conditions) and Microbacterium (23%) are the most informative test subjects. Their predictions are among the least reliable, so new data on them should improve cross-genus generalization most. Combining the genus and condition rankings gives a 50-experiment proposal for ENIGMA's next growth screens. The deliverable pairs conditions such as fumaric acid, melibionic acid and nitrate with Prescottella and Microbacterium. [src: genotype_to_phenotype_enigma]
+
+### Hypothesis H6 and what is still untested
+
+The report rates H6 (active learning) as partially supported. The NB10 set targets high-error, high-uncertainty, field-relevant conditions and the two genera with the least reliable predictions. As retrospective validation, it states that the proposed experiments correspond to 7,844 prediction failures in the current corpus. It proposes that resolving some of them might improve overall accuracy from the current 65.1%. [src: genotype_to_phenotype_enigma] The size of any gain is untested; this is a projection, not a measured gain.
+
+The formal test is still to be done. It would add experiments in active-learning-ranked versus random order, using held-out current data, and measure accuracy gain per labeled pair. The report calls the ranking framework in place and actionable. Wet-lab execution is an ENIGMA experimental decision, not an analytical one. [src: genotype_to_phenotype_enigma]
+
+## ENIGMA growth curves, anchor set and training corpus
+
+The report builds a calibrated genotype-to-phenotype model across 11 notebooks, 50 figures and 46,389 (genome × condition) training pairs from five datasets. [src: genotype_to_phenotype_enigma] This section covers the ENIGMA growth curves, the 486-pair anchor set that links them to Fitness Browser (FB) data, and the training corpus.
+
+### Scale of the datasets
+
+The five datasets are ENIGMA growth curves, ENIGMA Genome Depot, Fitness Browser, Web of Microbes and Carbon Source Phenotypes. [src: genotype_to_phenotype_enigma] The data scale summary lists each source:
+
+- ENIGMA growth curves: 303 plates, 27,632 curves, 7.57M timepoints; 123 strains x 195 molecules. [src: genotype_to_phenotype_enigma]
+- ENIGMA Genome Depot: 3,110 genomes, 6.8M proteins; 3.7M KO and 6.4M COG annotations. [src: genotype_to_phenotype_enigma]
+- Fitness Browser: 7 anchor strains, 27M fitness scores; 486 anchor (strain x condition) pairs. [src: genotype_to_phenotype_enigma]
+- Web of Microbes: 6 strains, 630 metabolite observations; 105 compounds per strain. [src: genotype_to_phenotype_enigma]
+- Carbon Source Phenotypes: 795 genomes x 379 conditions; ~53K binary growth labels. [src: genotype_to_phenotype_enigma]
+- Microbial Atlas (16S): 464K samples, 260M OTU counts; 14 ENIGMA genera in 4K-289K samples each. [src: genotype_to_phenotype_enigma]
+- CORAL (local): 596 locations, 587 ASV communities; 123 strains mapped to 24 wells. [src: genotype_to_phenotype_enigma]
+
+### The anchor set
+
+The ENIGMA corpus (27,632 curves, 123 strains, 195 molecules) aligns with FB RB-TnSeq data through 486 (strain x condition) anchor pairs. These cover 7 strains x 72 conditions. The report claims this is the first integration of ENIGMA growth curves with FB gene fitness at condition-matched scale, and says earlier work used the datasets separately. It states that it established these 486 anchor pairs, where growth curves, gene fitness and genome annotations coexist. [src: genotype_to_phenotype_enigma]
+
+Media names (RCH2_defined_noCarbon, LB, R2A, M9) match exactly between ENIGMA and FB. 42 molecules align by normalized compound name. Of the 486 anchor pairs, 275 (56.6%) show measurable growth. The report says this gives balanced positive and negative labels for binary prediction. The full ENIGMA coverage matrix spans 13,632 (strain x condition) pairs across 123 strains x 194 conditions. [src: genotype_to_phenotype_enigma]
+
+Five conditions (cytidine, glycine, inosine, thymidine, uridine) occur in all four datasets: ENIGMA, FB, the carbon source phenotype corpus and Web of Microbes. Thirty conditions occur in three datasets, including acetate, citrate, ethanol, glycerol, pyruvate and succinate. 107 conditions occur in two datasets, spanning carbon sources, amino acids, metals and antibiotics. [src: genotype_to_phenotype_enigma]
+
+### Growth-curve behaviour
+
+Of 27,632 wells across 303 plates, 15,227 (55.1%) show no detectable growth. The report reads this as a biological signal of substrate incompatibility or stress lethality, not a measurement failure. It also treats the no-growth fraction as a prediction target, namely conditions where the genome predicts that growth should not occur. [src: genotype_to_phenotype_enigma]
+
+The fit-ok subset has 9,861 curves (35.7%). Modified Gompertz fitting on these gives median R^2 = 0.98. [src: genotype_to_phenotype_enigma] The parameter distributions (median, IQR, range) are:
+
+- mumax (h^-1): 0.028, 0.017-0.048, 0.001-0.50. [src: genotype_to_phenotype_enigma]
+- Lag (h): 11.4, 5.2-18.5, 0-48. [src: genotype_to_phenotype_enigma]
+- Asymptotic A (OD): 0.315, 0.14-0.66, 0.05-2.77. [src: genotype_to_phenotype_enigma]
+- R^2: 0.980, 0.96-0.99, 0.80-1.00. [src: genotype_to_phenotype_enigma]
+- AUC (OD*h): 15.8, 5.5-31.5, 0.3-98. [src: genotype_to_phenotype_enigma]
+
+The median mumax of 0.028 h^-1 corresponds to a doubling time of ~24.5 h. The median lag is 11.4 h and the median A is 0.315. [src: genotype_to_phenotype_enigma]
+
+Diauxy is common. 40% of fit-ok curves show >=2 growth phases in their smoothed derivative. The report suggests that sequential substrate utilization is widespread among Oak Ridge isolates. [src: genotype_to_phenotype_enigma]
+
+Strains differ in how often they grow. The Pseudomonas anchor strains show 43-61% growth across conditions and are described as metabolic generalists. Pedobacter (23.5%) and Acidovorax (22.4%) grow much less often, which the report calls consistent with more specialized metabolic repertoires. [src: genotype_to_phenotype_enigma]
+
+### Training corpus
+
+The ENIGMA training source is 123 strains x 194 conditions = 13,632 pairs from `enigma_coral` growth bricks. Growth phenotypes come from modified Gompertz fits. Binary growth is any OD increase above 0.05. Fit-ok curves also keep mumax, lag and max_A. [src: genotype_to_phenotype_enigma]
+
+Carbon Source Phenotypes adds 795 genomes x 379 conditions = 53,301 pairs with literature-curated binary growth labels. They come from `globalusers_carbon_source_phenotypes` (Dileep et al., preprint). That corpus also has pre-computed KofamScan KO and BacFormer embeddings. It is available for pretraining. The preprint is in preparation. The combined corpus has 46,389 pairs across 727 genomes and 363 conditions, with 4,293 shared KEGG orthologs (KOs) as features. [src: genotype_to_phenotype_enigma]
+
+### Limits
+
+- Condition alignment is string-based and yields 42 molecular matches. The report suggests ChEBI-ID-based canonicalization would likely expand this to 60-80. [src: genotype_to_phenotype_enigma] It proposes that this would enlarge the anchor frame for FB concordance checks. [src: genotype_to_phenotype_enigma]
+- Only 35.7% of curves pass Gompertz fitting. [src: genotype_to_phenotype_enigma]
+- The report holds the 55% no-growth fraction to be biological. About 9% of curves fail fitting for technical reasons: monotone violations, short duration and edge-well effects. [src: genotype_to_phenotype_enigma]
+- The report states that the Act I–III backbone is complete. It says the remaining work is extensions that need outside data, or formal validations of frameworks already delivered. [src: genotype_to_phenotype_enigma]
+
+## Metabolic guilds, feature engineering and model design
+
+Hierarchical clustering of gene content splits the ENIGMA strain collection into eight metabolic guilds across 123 strains. [src: genotype_to_phenotype_enigma] The guild results are direct clustering results. The feature and model sections below describe design choices that the report justifies in its own words.
+
+### Metabolic guilds
+
+Clustering KO (KEGG ortholog) presence/absence with Jaccard distance on 7,167 unique KOs across 123 strains gives 8 metabolic guilds that span 20 taxonomic orders. Guilds align with taxonomy but are not identical to it, because functional gene content defines them, not phylogeny. Genome sizes range from 2.6 to 11.4 Mb and correlate strongly with KO diversity, which runs from 1,256 to 3,014 unique KOs per strain (median 2,121). COG class profiles differ by guild. The largest differences are in category L (replication/repair/recombination) and category M (cell wall/membrane biogenesis). [src: genotype_to_phenotype_enigma]
+
+Two guilds matter for modeling. The Pseudomonas_E guild has 27 strains and averages 2,658 KOs. It holds 5 of the 7 Fitness Browser anchor strains, so it is the best-sampled guild for modeling. The Flavobacteriales guild has 6 strains and averages 1,372 KOs. It has the fewest functional genes and is the hardest out-of-distribution prediction target. [src: genotype_to_phenotype_enigma]
+
+### Feature engineering
+
+The initial modeling table has 486 anchor pairs (7 strains x 72 conditions). Its features sit in four levels: L0 Phylogeny (28), L1 Bulk scalars (8), L2 Specific features (4,305 prevalence-filtered KOs plus 23 COG classes), and L3 Condition class plus concentration (7). A prevalence filter selects the KOs. It removes 456 core KOs (p > 0.95), which have no discriminative power. It also removes 2,406 rare KOs (p < 0.05), which are too sparse. The 4,305 KOs that remain are named KEGG orthologs, kept for SHAP (Shapley additive explanations) interpretability. There is no PCA, so every retained KO feature remains a named KO. [src: genotype_to_phenotype_enigma]
+
+Separately, the growth model draws genomic features per genome from ENIGMA Genome Depot (`enigma_genome_depot_enigma`). It has 4,293 KO presence/absence features, derived from genome depot protein-to-KO annotations. In that description, prevalence is computed across the combined 727-genome growth corpus. The filter removes 456 core KOs present in more than 95% of genomes and 2,406 rare KOs present in fewer than 5%. Each retained feature is a named KO. For example, K10440 is the ribose transporter rbsC. [src: genotype_to_phenotype_enigma]
+
+Two further feature groups describe the condition:
+- Condition class is a one-hot encoding of condition type (amino acid, carbon source, metal, antibiotic, nitrogen, nucleoside, other) plus log10(concentration in mM). This gives 7 features. [src: genotype_to_phenotype_enigma]
+- KEGG pathway interaction features count the genome's KOs that belong to the KEGG pathway relevant to the tested condition. Keyword matching to KEGG pathway descriptions maps conditions to pathways. [src: genotype_to_phenotype_enigma] There are 3 such features: n_relevant_KOs, frac_relevant and has_any_relevant. [src: genotype_to_phenotype_enigma]
+
+The report gives its reasons for choosing KOs. Each KO ID (identifier) represents a specific enzymatic reaction or transport function with a defined metabolic role. The report argues that KOs carry condition-specific mechanistic information that genome-scale scalars (genome size, GC%) lack. It also argues that, unlike PCA or embeddings, each KO is a named function that can be interpreted through KEGG maps and checked against independent fitness data. [src: genotype_to_phenotype_enigma]
+
+### Model design
+
+All models use LightGBM (v4.6) gradient-boosted decision trees. Regularization is tuned for the 46K-pair corpus. [src: genotype_to_phenotype_enigma] The settings are:
+- num_leaves=31 and min_data_in_leaf=20, to prevent overfitting to small genera. [src: genotype_to_phenotype_enigma]
+- feature_fraction=0.3, which subsamples 30% of 4,300 features per tree as built-in feature selection. [src: genotype_to_phenotype_enigma]
+- bagging_fraction=0.8 and bagging_freq=5, for row subsampling and variance reduction. [src: genotype_to_phenotype_enigma]
+- reg_alpha=0.5 and reg_lambda=2.0, for L1 and L2 regularization on leaf weights. [src: genotype_to_phenotype_enigma]
+- n_estimators=300 and learning_rate=0.05, a moderate ensemble with slow learning. [src: genotype_to_phenotype_enigma]
+
+The report prefers trees to linear models for two reasons. Growth phenotype depends on nonlinear gene interactions (epistasis, threshold effects, condition-dependent gene importance). Linear models also cannot capture interactions between gene presence and condition type, so they underestimate the contribution of specific KOs. GBDT (gradient boosted decision trees) handle the 4,293-dimensional binary feature space through tree splits, with no dimensionality reduction. [src: genotype_to_phenotype_enigma] See [[entities/lightgbm-gradient-boosted-decision-trees]] for the method.
+
+## Strain-name collision pitfall in pangenome linkage
+
+Matching ENIGMA strains to the KBase Data Lakehouse pangenome by short strain names produced many false links. The report documented the problem and a fix that removed all false matches at the cost of fewer linkages. [src: genotype_to_phenotype_enigma]
+
+### The collision problem
+
+Matching ENIGMA strains to the pangenome through `ncbi_strain_identifiers` caused 12 of 32 genus-level mismatches. Short names collided with unrelated organisms. For example, MT20 (ENIGMA: *Rhodanobacter glycinis*) matched the unrelated *Streptococcus pneumoniae*. Such collisions injected 1,751 spurious clinical genomes into environmental profiles. [src: genotype_to_phenotype_enigma]
+
+### The fix and its cost
+
+The fix used CORAL brick 522 (GTDB-Tk assignments) for authoritative taxonomy and cross-checked genus consistency. It reduced verified linkages from 32 to 20 and eliminated all false matches. [src: genotype_to_phenotype_enigma] The reduction is the price of removing false links.
+
+### Scope
+
+The report documents the pitfall in `docs/pitfalls.md`. It says the pitfall affects any project that links ENIGMA strains to the pangenome by name. The report presents it as a pitfall found and documented for the KBase Data Lakehouse community. It describes strain-name collisions as a systematic integration hazard for projects that link field isolates to reference databases by short strain identifiers. [src: genotype_to_phenotype_enigma] For related cross-project treatment, see [[concepts/taxonomic-synonymy-and-strain-name-collisions-in-cross-database-matching]].
+
+## Data files, notebooks and scripts
+
+The report provides source collections, generated data tables and analysis notebooks.
+
+Inputs come from the enigma_coral collection, which holds growth curves, strain metadata, isolation locations, ASV (amplicon sequence variant) community data and GTDB-Tk taxonomy. The enigma_genome_depot_enigma collection holds genome annotations for all 123 ENIGMA strains. Further collections supply RB-TnSeq fitness data for 7 anchor strains, exometabolomics for 6 strains, and the binary growth phenotype pretraining corpus. [src: genotype_to_phenotype_enigma]
+
+Key generated tables:
+- data/growth_parameters_all.parquet (27,632 rows) holds Gompertz-fitted growth parameters per well. [src: genotype_to_phenotype_enigma]
+- data/anchor_set.tsv (486 rows) holds the dense anchor strain x condition pairs. [src: genotype_to_phenotype_enigma]
+- data/modeling/anchor_modeling_table.parquet (486 x 173) holds features and targets. [src: genotype_to_phenotype_enigma]
+- data/modeling/cv_folds.tsv (7 rows) holds the leave-one-strain-out cross-validation fold assignments. [src: genotype_to_phenotype_enigma]
+- data/full_corpus_binary_results.tsv (106 rows) holds per-genus AUC and accuracy from the genus-blocked holdout. [src: genotype_to_phenotype_enigma]
+- data/per_condition_accuracy.tsv (343 rows) holds per-condition results for 343 testable conditions. [src: genotype_to_phenotype_enigma]
+
+Notebook roles: NB01 fits the Gompertz curves. NB05 covers the 4-level feature hierarchy, modeling table assembly and CV fold structure. NB06 runs the nested GBDT (gradient boosted decision tree) variance partition. NB07_full_corpus_prediction covers full-corpus GBDT on 46K pairs. [src: genotype_to_phenotype_enigma]
+
+## Caveats and Open Work
+
+- Only 35.7% of growth curves pass Gompertz fitting QC, which limits the kinetic data. [src: genotype_to_phenotype_enigma]
+- GC%, codon usage bias and Morgan fingerprints were planned but not computed. [src: genotype_to_phenotype_enigma]
+- Transfer learning from clinical phenotype databases may be biased for subsurface field isolates. [src: genotype_to_phenotype_enigma]
+- Biogeography is genus-level at 16S resolution, and co-occurrence does not prove interaction. [src: genotype_to_phenotype_enigma]
+- Geochemistry linkage is not done, because sample-to-location name resolution is incomplete. [src: genotype_to_phenotype_enigma]
+- The active-learning benefit is not shown. The report says that resolving even a fraction of the failures targeted by the proposed experiments would move accuracy from 65.1% toward a per-class ceiling of ~78%. [src: genotype_to_phenotype_enigma] Formal retrospective subsampling against random selection is still the next validation step. [src: genotype_to_phenotype_enigma]
+- Fitness Browser concordance with correlation-group expansion is already done; the current 1.19× enrichment uses correlation-expanded blocks. [src: genotype_to_phenotype_enigma] The report leaves pathway-level expansion open: adding all KOs in the same KEGG module as a top-SHAP KO may recover more mechanistic signal. [src: genotype_to_phenotype_enigma]
 
 ## Slots Into
 
-- [[concepts/condition-specific-fitness]] — binary growth is predictable for some condition classes and individual substrates, while antibiotics (AUC 0.619) are marginal, metals (AUC 0.605) are only trivially "predicted" given a 98% growth rate, and nitrogen (AUC 0.435 across 152 pairs) performed worse than random, a null result for KO-based prediction; the result also separates condition-specific growth capability from continuous kinetics. [src: genotype_to_phenotype_enigma]
-- [[concepts/gene-function-acquisition-depth]] — the 7-strain to 46K-pair comparison shows that larger training corpora shift predictors from genome-scale proxies to substrate-specific catabolic genes. [src: genotype_to_phenotype_enigma]
-- [[concepts/gene-essentiality]] — weak 1.19× Fitness Browser concordance demonstrates that cross-genus gene presence and within-strain gene essentiality answer different questions. [src: genotype_to_phenotype_enigma]
-- [[concepts/multi-omics-integration]] — growth curves, KO annotations, RB-TnSeq fitness, exometabolomics, pangenomes, and environmental metadata are integrated, with method choice matched to sample size and phenotype resolution. [src: genotype_to_phenotype_enigma]
-- [[concepts/environment-embedding-geography]] — global 16S data connect Oak Ridge co-occurrence to a pH difference of 1.35 units and a temperature difference of 6.9°C between genus clusters. [src: genotype_to_phenotype_enigma]
-- [[concepts/ecotype-environment-gene-content]] — eight functional metabolic guilds, ENIGMA environmental outlier status, and the pH-partitioned Cluster A/Cluster B ecology link gene content to environmental distribution. [src: genotype_to_phenotype_enigma]
-- [[concepts/cross-tenant-data-bridging]] — the study establishes 486 condition-matched Fitness Browser anchors and documents a strain-name collision that generated 1,751 spurious clinical genomes. [src: genotype_to_phenotype_enigma]
-- [[concepts/subsurface-bacillota-specialization]] — the Oak Ridge-focused active-learning proposal prioritizes acidic, nitrogen-related, and organic-acid conditions relevant to contaminated subsurface physiology. [src: genotype_to_phenotype_enigma]
-- [[concepts/capability-versus-kinetic-predictability]] — binary growth capability is partly predictable from KO content while µmax, lag, and yield are not under cross-genus holdout, and gene-specific signal emerges only with the large training corpus. [src: genotype_to_phenotype_enigma]
-- [[concepts/active-learning-experiment-selection]] — 50 proposed Oak Ridge conditions ranked by error, uncertainty, and field relevance, not yet retrospectively compared with random selection. [src: genotype_to_phenotype_enigma]
-- [[concepts/computational-pathway-prediction-validation]] — GapMind shows high recall but lower precision, and roughly three-quarters of ENIGMA conditions lack GapMind or Carbon Source Phenotypes coverage. [src: genotype_to_phenotype_enigma]
-- [[concepts/metabolic-capacity-specialization]] — Pseudomonas anchors grow on far more conditions than Pedobacter and Acidovorax, consistent with generalist versus specialized repertoires. [src: genotype_to_phenotype_enigma]
-- [[concepts/cultivation-collection-bias-in-ecological-genomics]] — clinical dominance of global Pseudomonas genomes contrasts with environmental ENIGMA isolates. [src: genotype_to_phenotype_enigma]
-- [[concepts/phenotype-database-coverage-bias]] — transfer from clinically skewed phenotype databases may bias predictions for subsurface isolates. [src: genotype_to_phenotype_enigma]
-- [[concepts/subsurface-hydrogeological-zonation]] — anti-correlated genus clusters across 587 100-Well-Survey communities at Oak Ridge. [src: genotype_to_phenotype_enigma]
-- [[concepts/taxonomic-nomenclature-reconciliation]] — `ncbi_strain_identifiers` name collisions caused genus mismatches that GTDB-Tk assignments resolved. [src: genotype_to_phenotype_enigma]
-- [[concepts/feature-attribution-with-correlated-genomic-features]] — correlation grouping at |r|>0.8 produced a 63-feature genome-scale axis, and SHAP credit sharing among correlated features dilutes Fitness Browser concordance. [src: genotype_to_phenotype_enigma]
-- [[concepts/phylogenetic-confounding-of-pangenome-associations]] — univariate genome-feature correlations with µmax were phylogenetically confounded and did not transfer across genera, and predictive KO combinations can act as genus-level proxies. [src: genotype_to_phenotype_enigma]
-- [[concepts/cross-condition-metabolic-comparability]] — media and normalized compound-name alignment linked ENIGMA, Fitness Browser, Carbon Source Phenotypes, and Web of Microbes conditions. [src: genotype_to_phenotype_enigma]
-- [[concepts/sampling-depth-and-downsampling-effects]] — training-set size changed what the model learned: with 7 anchor strains it learned genome scale (25.3%) and condition class (45.9%), and with 46K training pairs it learned condition-specific KOs. [src: genotype_to_phenotype_enigma]
-- [[concepts/taxonomic-resolution-dependent-functional-inference]] — Microbial Atlas biogeography was resolved only at genus level (16S), and species-level analysis was available for only 20 pangenome-linked strains with verified GTDB matches. [src: genotype_to_phenotype_enigma]
-- [[concepts/gene-cooccurrence-ecological-guilds]] — the anti-correlated Oak Ridge genus clusters rest on Spearman co-occurrence, which does not prove direct interaction; the report proposes compositionally aware SparCC on the full 100WS ASV matrix. [src: genotype_to_phenotype_enigma]
+- [[concepts/predictability-of-binary-growth-phenotypes-from-gene-content]]: class-level AUCs, with predictable amino acids and nucleosides and unpredictable metals, antibiotics and nitrogen. [src: genotype_to_phenotype_enigma]
+- [[concepts/predictability-of-continuous-growth-kinetics-from-gene-content]]: negative R² for µmax, lag and yield under genus-blocked holdout. [src: genotype_to_phenotype_enigma]
+- [[concepts/training-set-size-and-the-shift-from-genome-scale-to-gene-specific-predictive-features]]: the shift from n=7 to 46K pairs. [src: genotype_to_phenotype_enigma]
+- [[concepts/concordance-between-cross-genus-predictive-genes-and-within-strain-gene-fitness]]: 1.19× enrichment concordance. [src: genotype_to_phenotype_enigma]
+- [[concepts/gene-metabolite-association-discovery-in-small-exometabolomic-datasets]]: 940 associations from univariate correlation. [src: genotype_to_phenotype_enigma]
+- [[concepts/ph-driven-niche-partitioning-and-genus-co-occurrence-in-contaminated-subsurface-communities]]: the global pH 5.4 vs 6.8 partition. [src: genotype_to_phenotype_enigma]
+- [[concepts/active-learning-for-selecting-growth-experiments-from-model-errors]]: confident-error cells and the 50-experiment proposal, whose formal test is pending. [src: genotype_to_phenotype_enigma]
+- [[concepts/taxonomic-synonymy-and-strain-name-collisions-in-cross-database-matching]]: short-name collisions such as MT20. [src: genotype_to_phenotype_enigma]

@@ -1,0 +1,95 @@
+{
+ "sections": {
+  "enrichment-test": {
+   "claims": {
+    "prophage_ecology:n118": "edit",
+    "prophage_ecology:n119": "edit",
+    "prophage_ecology:n120": "edit",
+    "prophage_ecology:n121": "edit",
+    "prophage_ecology:n34": "edit",
+    "prophage_ecology:n96": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "prophage_ecology:n126": "edit",
+    "prophage_ecology:n34": "edit",
+    "prophage_ecology:n96": "edit",
+    "prophage_ecology:n97": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lineage-clustering-and-threshold-sensitivity": {
+   "claims": {
+    "prophage_ecology:n32": "edit",
+    "prophage_ecology:n33": "edit",
+    "prophage_ecology:n65": "edit",
+    "prophage_ecology:n66": "edit",
+    "prophage_ecology:n67": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lineages-versus-modules": {
+   "claims": {
+    "prophage_ecology:n126": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "parallels-in-other-projects": {
+   "claims": {
+    "clay_confined_subsurface:n90": "edit",
+    "comprehensive_metal_ecology:n454": "edit",
+    "ecotype_functional_differentiation:n60": "edit",
+    "functional_dark_matter:n427": "edit",
+    "gc_ecotype_ecology:n90": "edit",
+    "microbeatlas_metal_ecology:n235": "edit",
+    "microbeatlas_metal_ecology:n4": "edit",
+    "microbeatlas_metal_ecology:n419": "edit",
+    "plant_microbiome_ecotypes:n456": "edit",
+    "plant_microbiome_ecotypes:n498": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "specialists-and-generalists": {
+   "claims": {
+    "prophage_ecology:n35": "edit",
+    "prophage_ecology:n36": "edit",
+    "prophage_ecology:n37": "edit",
+    "prophage_ecology:n39": "edit",
+    "prophage_ecology:n97": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

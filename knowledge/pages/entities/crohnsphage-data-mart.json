@@ -1,0 +1,69 @@
+{
+ "sections": {
+  "caveats": {
+   "claims": {
+    "ibd_phage_targeting:n877": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "key-facts": {
+   "claims": {
+    "discoveries:n170": "edit",
+    "discoveries:n171": "edit",
+    "discoveries:n172": "edit",
+    "ibd_phage_targeting:n1676": "edit",
+    "ibd_phage_targeting:n1677": "edit",
+    "ibd_phage_targeting:n891": "edit",
+    "ibd_phage_targeting:n956": "edit",
+    "pitfalls:n60": "edit",
+    "pitfalls:n61": "edit",
+    "pitfalls:n62": "edit",
+    "pitfalls:n63": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "discoveries:n170": "edit",
+    "discoveries:n171": "edit",
+    "ibd_phage_targeting:n678": "edit",
+    "pitfalls:n46": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "mixed-legacy-and-modern-taxon-naming": {
+   "claims": {
+    "discoveries:n179": "edit",
+    "ibd_phage_targeting:n677": "edit",
+    "ibd_phage_targeting:n678": "edit",
+    "pitfalls:n37": "edit",
+    "pitfalls:n38": "edit",
+    "pitfalls:n46": "edit",
+    "pitfalls:n47": "edit",
+    "pitfalls:n48": "edit",
+    "pitfalls:n49": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

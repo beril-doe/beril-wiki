@@ -1,0 +1,90 @@
+{
+ "sections": {
+  "conjugation-and-metal-resistance-markers-in-cultured-isolates": {
+   "claims": {
+    "oak_ridge_cultivation_gap:n25": "edit",
+    "oak_ridge_cultivation_gap:n26": "edit",
+    "oak_ridge_cultivation_gap:n29": "edit",
+    "oak_ridge_cultivation_gap:n57": "edit",
+    "oak_ridge_cultivation_gap:n60": "edit",
+    "oak_ridge_cultivation_gap:n92": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "episomal-loss-as-an-explanation": {
+   "claims": {
+    "oak_ridge_cultivation_gap:n134": "edit",
+    "oak_ridge_cultivation_gap:n30": "edit",
+    "oak_ridge_cultivation_gap:n93": "edit",
+    "oak_ridge_cultivation_gap:n94": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "oak_ridge_cultivation_gap:n29": "edit",
+    "oak_ridge_cultivation_gap:n92": "edit",
+    "oak_ridge_cultivation_gap:n93": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "limits-of-the-evidence": {
+   "claims": {
+    "gene_function_ecological_agora:n1200": "edit",
+    "plant_microbiome_ecotypes:n861": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "related-evidence-from-other-reports": {
+   "claims": {
+    "amr_pangenome_atlas:n48": "edit",
+    "amr_pangenome_atlas:n50": "edit",
+    "amr_pangenome_atlas:n7": "edit",
+    "comprehensive_metal_ecology:n275": "edit",
+    "plant_microbiome_ecotypes:n466": "edit",
+    "plant_microbiome_ecotypes:n488": "edit",
+    "plant_microbiome_ecotypes:n489": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "tensions": {
+   "claims": {
+    "oak_ridge_cultivation_gap:n29": "edit",
+    "oak_ridge_cultivation_gap:n92": "edit",
+    "plant_microbiome_ecotypes:n488": "edit",
+    "plant_microbiome_ecotypes:n489": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

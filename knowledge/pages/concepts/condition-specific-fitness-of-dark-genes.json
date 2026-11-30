@@ -1,0 +1,120 @@
+{
+ "sections": {
+  "candidate-examples": {
+   "claims": {
+    "functional_dark_matter:n350": "edit",
+    "functional_dark_matter:n351": "edit",
+    "functional_dark_matter:n352": "edit",
+    "functional_dark_matter:n353": "edit",
+    "functional_dark_matter:n354": "edit",
+    "functional_dark_matter:n390": "edit",
+    "functional_dark_matter:n391": "edit",
+    "functional_dark_matter:n396": "edit",
+    "functional_dark_matter:n397": "edit",
+    "truly_dark_genes:n41": "edit",
+    "truly_dark_genes:n42": "edit",
+    "truly_dark_genes:n43": "edit",
+    "truly_dark_genes:n62": "edit",
+    "truly_dark_genes:n63": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "caveats-polar-effects-operons-and-lab-bias": {
+   "claims": {
+    "amr_cofitness_networks:n86": "edit",
+    "amr_fitness_cost:n111": "edit",
+    "aromatic_catabolism_network:n56": "edit",
+    "costly_dispensable_genes:n50": "edit",
+    "functional_dark_matter:n294": "edit",
+    "metal_specificity:n28": "edit",
+    "truly_dark_genes:n92": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "condition-specificity-and-conservation": {
+   "claims": {
+    "adp1_triple_essentiality:n53": "edit",
+    "conservation_fitness_synthesis:n28": "edit",
+    "field_vs_lab_fitness:n21": "edit",
+    "fitness_effects_conservation:n23": "edit",
+    "fitness_effects_conservation:n24": "edit",
+    "functional_dark_matter:n450": "edit",
+    "functional_dark_matter:n540": "edit",
+    "functional_dark_matter:n541": "edit",
+    "functional_dark_matter:n542": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "costly_dispensable_genes:n50": "edit",
+    "functional_dark_matter:n13": "edit",
+    "truly_dark_genes:n36": "edit",
+    "truly_dark_genes:n37": "edit",
+    "truly_dark_genes:n92": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "stress-versus-nutrient-and-community-conditions": {
+   "claims": {
+    "discoveries:n261": "edit",
+    "discoveries:n262": "edit",
+    "discoveries:n263": "edit",
+    "functional_dark_matter:n1": "edit",
+    "functional_dark_matter:n13": "edit",
+    "functional_dark_matter:n565": "edit",
+    "pathway_capability_dependency:n86": "edit",
+    "truly_dark_genes:n36": "edit",
+    "truly_dark_genes:n37": "edit",
+    "truly_dark_genes:n64": "edit",
+    "truly_dark_genes:n65": "edit",
+    "truly_dark_genes:n66": "edit",
+    "truly_dark_genes:n67": "edit",
+    "truly_dark_genes:n68": "edit",
+    "truly_dark_genes:n69": "edit",
+    "truly_dark_genes:n76": "edit",
+    "truly_dark_genes:n77": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "tensions": {
+   "claims": {
+    "functional_dark_matter:n13": "edit",
+    "functional_dark_matter:n450": "edit",
+    "functional_dark_matter:n541": "edit",
+    "truly_dark_genes:n36": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

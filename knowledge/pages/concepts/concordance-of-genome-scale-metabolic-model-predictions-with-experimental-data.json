@@ -1,0 +1,143 @@
+{
+ "sections": {
+  "blind-spots-on-aromatic-substrates-and-respiration": {
+   "claims": {
+    "aromatic_catabolism_network:n11": "edit",
+    "aromatic_catabolism_network:n12": "edit",
+    "aromatic_catabolism_network:n13": "edit",
+    "aromatic_catabolism_network:n40": "edit",
+    "aromatic_catabolism_network:n41": "edit",
+    "respiratory_chain_wiring:n52": "edit",
+    "respiratory_chain_wiring:n53": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "carbon-source-growth-and-draft-models": {
+   "claims": {
+    "annotation_gap_discovery:n137": "edit",
+    "annotation_gap_discovery:n46": "edit",
+    "annotation_gap_discovery:n47": "edit",
+    "annotation_gap_discovery:n48": "edit",
+    "annotation_gap_discovery:n49": "edit",
+    "annotation_gap_discovery:n58": "edit",
+    "annotation_gap_discovery:n73": "edit",
+    "annotation_gap_discovery:n74": "edit",
+    "annotation_gap_discovery:n75": "edit",
+    "annotation_gap_discovery:n85": "edit",
+    "fw300_metabolic_consistency:n22": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "coverage-and-method-caveats": {
+   "claims": {
+    "acinetobacter_adp1_explorer:n3": "edit",
+    "acinetobacter_adp1_explorer:n71": "edit",
+    "acinetobacter_adp1_explorer:n73": "edit",
+    "adp1_triple_essentiality:n211": "edit",
+    "adp1_triple_essentiality:n216": "edit",
+    "adp1_triple_essentiality:n245": "edit",
+    "adp1_triple_essentiality:n246": "edit",
+    "adp1_triple_essentiality:n247": "edit",
+    "adp1_triple_essentiality:n254": "edit",
+    "essential_genome:n69": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "gapfilling-dependence": {
+   "claims": {
+    "acinetobacter_adp1_explorer:n113": "edit",
+    "acinetobacter_adp1_explorer:n45": "edit",
+    "acinetobacter_adp1_explorer:n46": "edit",
+    "acinetobacter_adp1_explorer:n49": "edit",
+    "acinetobacter_adp1_explorer:n50": "edit",
+    "acinetobacter_adp1_explorer:n51": "edit",
+    "acinetobacter_adp1_explorer:n75": "edit",
+    "acinetobacter_adp1_explorer:n76": "edit",
+    "annotation_gap_discovery:n59": "edit",
+    "annotation_gap_discovery:n60": "edit",
+    "annotation_gap_discovery:n86": "edit",
+    "annotation_gap_discovery:n87": "edit",
+    "annotation_gap_discovery:n90": "edit",
+    "thermodynamic_impact:n122": "edit",
+    "thermodynamic_impact:n123": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "gene-essentiality-in-adp1": {
+   "claims": {
+    "acinetobacter_adp1_explorer:n108": "edit",
+    "acinetobacter_adp1_explorer:n24": "edit",
+    "acinetobacter_adp1_explorer:n25": "edit",
+    "acinetobacter_adp1_explorer:n61": "edit",
+    "adp1_triple_essentiality:n110": "edit",
+    "adp1_triple_essentiality:n111": "edit",
+    "adp1_triple_essentiality:n112": "edit",
+    "adp1_triple_essentiality:n113": "edit",
+    "adp1_triple_essentiality:n114": "edit",
+    "adp1_triple_essentiality:n115": "edit",
+    "adp1_triple_essentiality:n116": "edit",
+    "adp1_triple_essentiality:n117": "edit",
+    "adp1_triple_essentiality:n118": "edit",
+    "adp1_triple_essentiality:n120": "edit",
+    "adp1_triple_essentiality:n187": "edit",
+    "adp1_triple_essentiality:n191": "edit",
+    "adp1_triple_essentiality:n192": "edit",
+    "adp1_triple_essentiality:n213": "edit",
+    "adp1_triple_essentiality:n214": "edit",
+    "adp1_triple_essentiality:n255": "edit",
+    "adp1_triple_essentiality:n334": "edit",
+    "adp1_triple_essentiality:n353": "edit",
+    "adp1_triple_essentiality:n354": "edit",
+    "adp1_triple_essentiality:n355": "edit",
+    "adp1_triple_essentiality:n356": "edit",
+    "adp1_triple_essentiality:n357": "edit",
+    "adp1_triple_essentiality:n358": "edit",
+    "adp1_triple_essentiality:n4": "edit",
+    "adp1_triple_essentiality:n96": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "acinetobacter_adp1_explorer:n75": "edit",
+    "adp1_triple_essentiality:n120": "edit",
+    "adp1_triple_essentiality:n213": "edit",
+    "annotation_gap_discovery:n46": "edit",
+    "aromatic_catabolism_network:n12": "edit",
+    "aromatic_catabolism_network:n13": "edit",
+    "aromatic_catabolism_network:n41": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

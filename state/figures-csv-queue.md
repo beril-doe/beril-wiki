@@ -2,503 +2,201 @@
 
 Pages the placement pass flagged as needing a chart for evidence with no figure.
 
-## conflicts/conflict--adaptive-versus-housekeeping-functional-differentiation--a27e3db1.md
-- Plot COG category enrichment in the novel/singleton class and cross-species consistency, including mobile elements (L: +10.88%, 100% consistency) and defense (V: +2.83%), to visualize Side A's quantitative evidence, which no candidate figure covers.
+## conflicts/conflict--annotation-coverage-and-annotation-density-bias-in-functional-enrichment--b06be6b7.md
+- Visualize annotation density versus producer and consumer scores in separate panels, with fitted trends and the reported R² values (0.000 and 0.053), to show the null versus small bias underlying the atlas side of the tension; no candidate directly covers this test.
 
-## conflicts/conflict--adversarial-research-quality-assurance--eca086c5.md
-- Visualize the reported 188 strains, 96-phage inventory, 94-phage denominator, and 17,672 outcomes by project alongside implied complete-crossing counts, making the arithmetic inconsistency visible without treating filtering or missing pairs as established explanations.
+## conflicts/conflict--condition-dependent-fitness-trade-offs-of-core-versus-accessory-genes--d53ec169.md
+- Visualize the measured fitness costs of core AMR versus non-AMR core genes, identifying the cost metric and sample sizes; none of the candidates shows the comparison underlying Side B, which is needed to assess whether it conflicts with the core-gene burden finding.
 
-## conflicts/conflict--classifier-database-compatibility-in-taxonomic-quantification--2b613a7b.md
-- Visualize the reported median partial correlations side by side by source, distinguishing the original 0.0025 from the reanalysis's 0.003 comparator. No candidate explicitly covers this cross-project magnitude discrepancy; keep unreconciled baselines separate.
+## conflicts/conflict--condition-specific-fitness-correlation-across-carbon-sources--0b3602ca.md
+- Visualize the two projects' per-condition-pair correlations side by side, with measure definitions, gene/condition sets, and reported means (0.44 and 0.38). Neither candidate alone compares the estimates; a matched comparison would show whether the discrepancy is widespread or driven by particular p
 
-## conflicts/conflict--classifier-database-compatibility-in-taxonomic-quantification--eb662e56.md
-- Visualize recomputed Kuehl–training overlap as separate counts and percentages for Kuehl feature rows inside/outside the training space and training species detected/undetected, with explicit denominators and filters. This would clarify the reported 54 % exclusion, 54 % detection, and 70 % non-detec
+## conflicts/conflict--condition-specific-fitness-correlation-across-carbon-sources--ab65ba8f.md
+- Visualize the observed 72% 'any defect' rate against the 90% independence expectation from adp1_triple_essentiality; the candidate captions do not cover this central comparison, which is needed to understand the apparent tension with moderate pairwise correlation.
 
-## conflicts/conflict--cofitness-network-architecture--268ee500.md
-- Visualize antibiotic-dependent fitness shifts by mechanism (efflux +0.094 versus enzymatic inactivation -0.001; MWU p=0.007). Include per-gene distributions and group sample sizes if available; no candidate figure covers this key evidence for Side B.
+## conflicts/conflict--condition-specific-fitness-of-dark-genes--3e2ee625.md
+- Visualize stress-condition enrichment or depletion for truly dark versus annotation-lag genes, with group denominators and a stated reference baseline; no candidate explicitly covers the comparison underlying Side B.
 
-## conflicts/conflict--cofitness-network-architecture--7a75ec8a.md
-- Visualize essential-gene counts in the ICA input matrix versus inferred modules, highlighting the reported zero module members and distinguishing input exclusion from absence within measured genes. This directly addresses the page’s central measurement-boundary tension.
+## conflicts/conflict--contamination-and-metal-gradients-as-drivers-of-community-functional-potential--a39d0c33.md
+- Visualize the coverage-adjusted ENIGMA defense-model results in a side-by-side table of effect estimates, nominal p-values, and global-FDR-adjusted q-values, identifying the test family and coverage-adjustment specification. This is needed to distinguish nominal significance from attenuation after m
 
-## conflicts/conflict--cofitness-network-architecture--b0f7138a.md
-- Visualize Fitness Browser lineage coverage: 37/48 Pseudomonadota and the reported absence of Archaea, Actinobacteria, and Epsilonproteobacteria among the top 500 candidates, keeping these denominators distinct.
-- Visualize the 17,479-gene pangenome-linkage gap and approximately 2,841 additional truly dark genes estimated at the 16.3% linked rate; clearly distinguish the estimate from observed counts.
+## conflicts/conflict--core-versus-accessory-partitioning-of-gene-functions-and-trait-genes--c067364c.md
+- Visualize phaC core/accessory status among the 311 discordant species, highlighting the reported 60.1% accessory share and explicitly labeling the denominator. No candidate shows this central evidence for Side B; keep it distinct from the PGP species denominator rather than implying directly compara
 
-## conflicts/conflict--community-metabolic-interdependence--6a81cf0f.md
-- Visualize NB06 pair-level functional similarity and its permutation null distribution, annotating the reported p = 1.0 and Cohen's d = −7.54 alongside a recomputed effect size using the raw pair-level standard deviation, to distinguish redundancy direction from the claimed formula artifact.
+## conflicts/conflict--cross-cohort-portability-and-batch-dominance-in-microbiome-and-metabolomic-stratification--12aab51b.md
+- Visualize a candidate-level comparison of the 18 repaired E1 candidates and 51 Tier-A candidates, showing set overlap, each of the three filter outcomes, and cohort-specific CD direction. This is needed to determine whether zero passing all filters and 45/51 CD↑ in both cohorts reflect different can
 
-## conflicts/conflict--community-metabolic-interdependence--96c2ce9b.md
-- Visualize sample counts by study: 125 of 131 samples (95%) from nmdc:sty-11-r2h77870 and 6 from the second study; show separately that all 62 leucine samples came from the dominant study. This makes the concentration underlying the generalization limit explicit.
+## conflicts/conflict--cross-cohort-portability-and-batch-dominance-in-microbiome-and-metabolomic-stratification--19f68284.md
+- Visualize the ecotype evidence in a compact comparison table: permutation p = 0.000 for divergence, 48.9 % cross-method agreement, and bootstrap ARI = 0.16 against the > 0.30 criterion, with external replication marked absent. Distinguish target-set divergence from assignment stability; the candidat
 
-## conflicts/conflict--community-metabolic-interdependence--cdc57135.md
-- Plot the latent fraction for all 16 fitness-threshold combinations, preserving the reported 4.7%–21.1% range, to show how strongly Side B depends on classification thresholds.
+## conflicts/conflict--cross-cohort-portability-and-batch-dominance-in-microbiome-and-metabolomic-stratification--873f92a1.md
+- Visualize per-theme HMP2–Franzosa effect-direction concordance against a stated chance null alongside pooled-panel cluster membership by cohort and LOSO ARI (0.000), to distinguish single-theme replication from failed multivariate portability; none of the candidate figures covers this comparison.
 
-## conflicts/conflict--composite-functional-annotation--e8b22b58.md
-- Visualize the source-reported LV composite-COG enrichment using available counts, effect size and statistical support, explicitly noting the absence of independent validation. None of the candidate figures covers this central evidence.
+## conflicts/conflict--cross-organism-fitness-concordance-of-dark-gene-orthologs--96e36db8.md
+- Visualize the dark-versus-annotated cross-organism fitness concordance distributions for the 65 tested ortholog groups, with group counts and an estimated difference with confidence interval (reported p=0.17). Label truly dark membership to expose its representation. No candidate directly shows the 
 
-## conflicts/conflict--composite-resistance-score-limitations--4a1c9395.md
-- Visualize the two reported bridge totals side by side: phenotype analysis, 37,368 matched strains and 5,647 GTDB species; isolation-environment analysis, 42,227 matched strains and 6,426 GTDB species. No candidate explicitly compares both bridges, which is the page’s central unresolved discrepancy.
+## conflicts/conflict--dual-nature-plant-associated-bacteria-and-the-validity-of-marker-based-cohorts--c0376389.md
+- Visualize the NB07 composite dual-nature rate (25.2%) and refined-panel rate among plant-associated species (78.7%) in a comparison table that explicitly labels each classification scheme and population. No candidate covers this central quantitative contrast; avoid implying matched populations or at
 
-## conflicts/conflict--composite-resistance-score-limitations--ba02b0ad.md
-- Visualize the reported core fractions—87.4% (broad metal-important genes), 84.8% (pooled metal-specific genes), and 92.0%/91.0%/89.8% (cross-resistance tiers)—alongside each source's gene-set denominator, core definition, and aggregation method to show why these estimates are not directly comparable
+## conflicts/conflict--environmental-versus-phylogenetic-drivers-of-gene-content--1df09257.md
+- Visualize the species-level partial correlations for environment and phylogeny (reported medians 0.0025 and 0.0143), alongside a separate panel of within-family AMR environment-test results across 141 families, identifying the 20 with effects. These are the two key quantitative evidence sides; none 
 
-## conflicts/conflict--composite-resistance-score-limitations--be666d4d.md
-- Visualize the species-scale comparison of multi-metal tolerance scores with BacDive metal-environment isolation, annotating Spearman rho approximately -0.02 and p > 0.8; no candidate figure covers this null result central to the disagreement.
+## conflicts/conflict--functional-redundancy-versus-complementarity-among-co-occurring-genera--dd89408f.md
+- Visualize the original d=-7.54 and corrected |d| ≈ 0.4 side by side, labeling the permutation-mean versus raw pair-level SD denominators; this magnitude discrepancy is the page's central quantitative claim and none of the candidate figures covers it.
 
-## conflicts/conflict--compositional-robustness-of-differential-abundance-calls--b440b98c.md
-- Visualize candidate counts and filtering stages for both pipelines (digest: 33 candidates, 3 survivors; revised meta-analysis: 51 E1 and 40 provisional E3), alongside sample/sub-study eligibility and candidate-list overlap, to distinguish design differences from conflicting results.
+## conflicts/conflict--genome-sampling-depth-genome-size-and-phylogeny-as-confounders-of-gene-content-and-pangenome-associations--97db0322.md
+- Visualize the unadjusted and covariate-adjusted associations side by side for each project, labeling the predictor, openness measure, species set, and covariates. Highlight CAZyme density–cloud fraction adjusted ρ = 0.101 (genome size and genome count) versus pathway–openness adjusted rho=0.530 (gen
 
-## conflicts/conflict--computational-pathway-prediction-validation--104f87cf.md
-- Visualize BacDive utilization of WoM-produced metabolites (43%) against the reported species baseline, including sample sizes and the binomial-test result, to show the informative comparison's null result.
+## conflicts/conflict--iron-and-sulfate-reduction-signatures-in-clay-subsurface-porewater-versus-rock-attached-communities--038b1ca6.md
+- Visualize shallow versus deep IR prevalence before and after detector correction (original: 50% versus 11%; corrected: 40% versus 55.6%), explicitly marking the corrected comparison as nonsignificant. No candidate explicitly shows this detector-dependent reversal, which is the central conflict.
 
-## conflicts/conflict--condition-space-dimensionality--46629866.md
-- Visualize each report's 28 pairwise Pearson r values as a distribution with mean and median marked, to test whether summary-statistic choice explains median r = 0.25 versus mean r = 0.44.
+## conflicts/conflict--ontology-versus-name-pattern-categorization-in-pathway-enrichment-tests--485b4714.md
+- Visualize the reported coverage counts side by side: 357/409 entries with class data (discoveries) versus 514/575 categorized pathways and the separately reported 90 % of 575 (ibd_phage_targeting). Explicitly label the differing denominators and unresolved pathway-set/coverage definitions; this comp
 
-## conflicts/conflict--condition-space-dimensionality--aeb98adb.md
-- Visualize deletion growth profiles of aromatic degradation genes across carbon sources to show the reported quinate specificity; no candidate figure focuses on this module.
+## conflicts/conflict--pangenome-openness-and-its-correlates--19eeff7c.md
+- Visualize unadjusted and genome-count-adjusted pathway–openness and CAZyme–openness correlations side by side, with sample sizes and uncertainty where available. None of the candidate captions covers the before/after control comparison central to this conflict; show missing CAZyme effect sizes as un
 
-## conflicts/conflict--condition-specific-fitness--369569e8.md
-- Visualize the cross-project conservation comparison: atlas broad metal-important genes (87.4% core; 76.9% baseline), DvH heavy-metal-important genes (71.2% core; not significantly enriched after multiple-testing correction), and DvH field-stress genes (83.6% core). Label differing gene-set definitio
+## conflicts/conflict--pangenome-openness-and-its-correlates--b79f04f0.md
+- Visualize genus-level M22 gains versus pangenome openness and species-level pathway variability versus openness as separate scatterplots, with reported correlation estimates, uncertainty, taxon counts, and covariate handling where available. These are the two central quantitative claims; the candida
 
-## conflicts/conflict--condition-specific-fitness--478c939d.md
-- Visualize the 859 occurrence-conditioned universally essential families versus the 15 families essential across all 48 organisms, explicitly distinguishing gene absence from non-essentiality where present; candidate captions do not establish coverage of this contrast.
-- Visualize within-pilot taxonomy–metabolite CCA association and cross-cohort LOSO ARI=0.000 in separate, scope-labeled panels, preserving the distinction between association and reproducibility. No candidate explicitly covers this comparison.
+## conflicts/conflict--pangenome-scale-prediction-of-metal-tolerance-from-gene-content--47afc9ec.md
+- Visualize repertoire-predicted metal tolerance against measured metal fitness in the validation set, with validation performance and a null baseline, to show the failed validation underlying Side B; no candidate figure covers this comparison.
 
-## conflicts/conflict--condition-specific-fitness--8a1793da.md
-- Visualize variable metabolic pathway count versus pangenome openness with genome-count control, showing the reported rho=0.530 and p=2.83e-203. No candidate explicitly covers this positive association; ecotype count is a different predictor.
+## conflicts/conflict--pangenome-scale-prediction-of-metal-tolerance-from-gene-content--c09450e9.md
+- Visualize normalized gene-content metal scores for bioleaching versus other genera, showing individual genera and group distributions with sample sizes and the reported enrichment test, to assess the null group result alongside high-ranking specialists; no candidate figure covers this comparison.
 
-## conflicts/conflict--confirmatory-exploratory-ecological-association-discordance--c1d44874.md
-- Visualize the cross-project median comparison: original environmental partial correlation 0.0025 across 172 species (cited as 0.003 by the reanalysis) versus reanalysed 0.081 across 183 species. Annotate differences in genome inclusion, embedding coverage and downsampling to make clear these are not
+## conflicts/conflict--phylogenetic-confounding-of-phenotype-metal-tolerance-associations--b65a3917.md
+- Visualize within-class catalase and urease associations alongside pooled associations, and the validation report's within-phylum score deltas with uncertainty and sample sizes. These stratified results are central to assessing Simpson's paradox and the claimed signal beyond phylogeny, but no candida
 
-## conflicts/conflict--core-genome-burden-paradox--39aa8e5b.md
-- Visualize the two reported contrasts side by side: 33 organisms, essential 86.1% core versus non-essential 81.2%; 43 bacteria, essential 82% core versus always-neutral 66%. Label cohort sizes and comparison-group definitions explicitly to show why these are not matched estimates.
+## conflicts/conflict--phylogenetic-structure-versus-ecological-adaptation-in-gene-content-patterns--0e9fc86a.md
+- Visualize the within-species GC phylogenetic-control results, showing the 82% of testable species with ecological effects and the tested-species denominator. No candidate covers this central evidence side; keep it distinct from the gene-content correlation summary because the designs and response va
 
-## conflicts/conflict--cross-tenant-data-bridging--34478c5a.md
-- Plot HC and CD sample counts by sub-study, marking the ≥10-sample threshold: 45 sub-studies meet it for HC, 5 for CD, and 0 for both. This would expose the missing within-study contrast underlying structural unidentifiability.
-- Visualize CCA r=0.964 and cross-cohort LOSO ARI=0.000 in separate, clearly labeled panels to distinguish strong association from null cluster transfer; the candidate cross-method ARI figure does not cover this comparison.
+## conflicts/conflict--phylogenetic-structure-versus-ecological-adaptation-in-gene-content-patterns--30ebee07.md
+- Visualize plant-association effect sizes before and after phylum-level control, with uncertainty, to show the reported attenuation and persistence; none of the candidate figures shows the controlled comparison.
 
-## conflicts/conflict--cross-tenant-data-bridging--d89b8efa.md
-- Visualize binary-growth AUC for tryptophan (0.933), phenylalanine (0.932), and valine (0.927), with reported continuous-phenotype R² in a separate panel, to distinguish classification performance from quantitative growth prediction; no candidate figure covers this contrast.
+## conflicts/conflict--support-gene-networks-around-catabolic-pathways--f177e7ee.md
+- Visualize a denominator-audit table using the stated 51 total genes and 8 core genes: distinguish total/core (51/8) from support/core ((51−8)/8), and compare both with the reported “over 8×” and “7:1” claims. Explicit count definitions and computed ratios are needed to expose the discrepancy without
 
-## conflicts/conflict--ecotype-clustering-validity--b299ade6.md
-- Plot reported silhouette scores and bootstrap/leave-one-study-out ARI by feature type and dataset in separate panels to compare within-dataset separation with resampling and cross-cohort reproducibility without treating the metrics as interchangeable.
-
-## conflicts/conflict--ecotype-clustering-validity--c09534c6.md
-- Visualize the original median partial correlation (0.003) and reanalysis median (0.081) alongside their sampling designs: diversity-maximizing downsampling capped at 250 genomes versus all genomes with embeddings, up to 3,505 per species. Explicitly mark the absolute values as not comparable across 
-
-## conflicts/conflict--ecotype-environment-gene-content--16573a14.md
-- Visualize stage-specific PERMANOVA R²: earlier 25-marker analysis, 0.527 before and 0.072 after excluding the three genome-rich species per compartment; refined 17-marker analysis, 0.071. Keep marker panels distinct and mark the refined exclusion test as not yet reported, preventing conflation of th
-
-## conflicts/conflict--ecotype-environment-gene-content--744fe541.md
-- Visualize the soil-metal analysis’s 2,355 significant COG–metal associations as an association matrix, with conditional db-RDA R² = 0.799 annotated, to show the subsystem-specific signal absent from the candidate figures.
-
-## conflicts/conflict--ecotype-environment-gene-content--751c5f9a.md
-- Visualize the reported soil-metal–COG associations alongside correlations among chromium, copper, lead and zinc to show the functional signal and why individual-metal drivers remain unresolved; distinguish observed associations from pending partial-correlation analyses.
-
-## conflicts/conflict--ecotype-environment-gene-content--80c3f5a3.md
-- Visualize the Harvard Forest genus-level variance partition, highlighting the 41% explained by the combined treatment × horizon factor without attributing it to treatment alone. Alongside it, show the species-level comparison’s reported test statistics and uncertainty, if available, labeling the dif
-
-## conflicts/conflict--environment-embedding-geography--1f216267.md
-- Visualize the reported medians side by side: original environment measure, 0.0025; reanalysis across all 183 species, 0.081. Annotate the reported genome-set, extraction, and downsampling differences to avoid implying equivalent estimands; no candidate clearly shows this cross-project comparison.
-
-## conflicts/conflict--environment-embedding-geography--32d28f91.md
-- Visualize the soil-study db-RDA variance partition, distinguishing conditional R² = 0.799 from total variance explained; label the unconditional metal-only R² as not reported until computed.
-
-## conflicts/conflict--environment-embedding-geography--545921e4.md
-- Visualize valid-coordinate and embedding coverage rates for clinical versus environmental isolates alongside each group's share of all genomes and embedded genomes, with explicit denominators and gut isolates distinguished from clinical isolates; category composition alone cannot resolve the conflic
-
-## conflicts/conflict--environment-embedding-geography--b4822dc2.md
-- Visualize the reported 7.6% and 41% results with their response variables, model terms, and analysis scopes to assess the proposed reconciliation without treating unlike quantities as directly comparable; no candidate clearly covers this comparison.
-
-## conflicts/conflict--environment-embedding-geography--cb98a920.md
-- Plot the genome-size-adjusted partial Spearman correlations side by side: prophage module count rho=0.468 versus PHB rho=-0.047. No candidate directly visualizes this central cross-project contrast.
-
-## conflicts/conflict--environmental-resistome--86566e6b.md
-- Visualize within-family testing outcomes: 20 of 141 testable families (14%) significant after FDR correction, distinguishing testable from untestable families.
-- Visualize strain-analysis eligibility and metadata coverage alongside the 19.5% AMR-ecotype prevalence; show that only 2 species passed strict testing criteria, distinguishing unresolved effects from null results.
-
-## conflicts/conflict--environmental-resistome--9415d508.md
-- Plot species-level multi-metal tolerance against metal-associated isolation, with sample size and the reported Spearman correlation, to show the null result alongside the positive isolate-level comparison.
-
-## conflicts/conflict--environmental-resistome--e8ac0fe1.md
-- Visualize the T4SS–CAZy co-occurrence and inferred HGT counts alongside the absence of CAZy genes on plasmids and 12 IMEs among the top 100 accumulators, distinguishing association from mechanistic evidence for transfer.
-
-## conflicts/conflict--environmental-resistome--ecbc42fd.md
-- Compare 15,550 unassigned clusters (18.7%) with 18,448 Other/Unclassified clusters (22.2%), showing each project's denominator and mechanism vocabulary to expose the unresolved classification mismatch. No candidate figure explicitly covers this comparison.
-
-## conflicts/conflict--environmental-resistome--fae2f385.md
-- Visualize the unresolved source discrepancy side by side: digest efflux shares of 21% (human gut) and 1% (aquatic), η²=0.127, versus report shares of 7.0% and 1.1%, η²=0.055. The mechanism-composition figure does not cover this cross-source comparison; retain denominator and filtering uncertainty.
-
-## conflicts/conflict--experimental-prioritization-of-functional-dark-matter--6247b74c.md
-- Visualize stress proportions among strong-phenotype truly dark genes (28.7%) versus annotation-lag genes (43.2%), with OR = 0.53 and p < 0.001. No candidate explicitly covers this comparison, which is essential to Side B and the denominator tension.
-
-## conflicts/conflict--fitness-condition-coverage-prioritization-bias--75ed847c.md
-- Visualize profiling depth alongside reported outcomes: MR-1's 25/100 top candidates across 121 conditions, novel-family metal specificity of 45.6% versus 58.2%, and DvH's retained specificity despite 608 non-metal experiments. Keep scoring rules and denominators distinct; this comparison would clari
-
-## conflicts/conflict--fitness-module-detection-sensitivity--88be0085.md
-- Visualize matched Atlas precomputed and metal-specificity recomputed module z-scores, with normalization axes identified and |z| = 2.0 marked, to examine the discrepancy between 600 responsive records and 0 metal-specific modules without treating those outcomes as equivalent.
-
-## conflicts/conflict--gene-cooccurrence-ecological-guilds--47e6a7b4.md
-- Visualize complementarity-score distributions for co-occurring versus random genus pairs, annotated with Cohen's d ≈ −0.4 and permutation p < 0.001. No candidate figure covers this central counterevidence.
-
-## conflicts/conflict--gene-essentiality--1a13b45e.md
-- Visualize FBA accuracy across the 574 organism–carbon-source combinations, showing the 42.5% baseline and organism-level variation; no candidate clearly covers this key evidence of poor growth-prediction performance.
-
-## conflicts/conflict--gene-essentiality--1ce33d4d.md
-- Visualize the 39.8% and 14.7% overlap estimates side by side, annotated with each analysis's thresholds, organism sets, and denominators where available; no candidate directly compares the conflicting estimates.
-
-## conflicts/conflict--gene-essentiality--bfe2a15f.md
-- Visualize the 859 universally essential families among 17,222 ortholog families alongside their organism membership coverage, distinguishing essentiality among member organisms from presence or essentiality across the whole sample.
-
-## conflicts/conflict--gene-essentiality--d462367f.md
-- Visualize the reported essential-gene core fractions side by side: 82% and 82.2% under strongest-effect grouping across approximately 194,000 genes from 43 bacteria versus 86.1% among 148,826 genes from 33 organisms. Annotate organism sets, inclusion filters, grouping rules, and pangenome mappings t
-
-## conflicts/conflict--genetic-perturbation-coverage-bias--0037f318.md
-- Visualize ADP1 mutant-recovery counts and proportions by conservation class, including class denominators, to show the reported core-gene coverage enrichment separately from fitness burden.
-
-## conflicts/conflict--homology-search-negative-evidence--11bde588.md
-- Visualize the reported 0 hits across 11 tested domains and the separate 12/22 coverage gap, labeling source and query format where established, to distinguish total query failure from partial under-reporting without conflating the tests.
-
-## conflicts/conflict--homology-search-negative-evidence--8853ea91.md
-- Visualize marker-level annotation presence/absence for the Pfam audits reporting 12/22 missing markers and 7 of 33 markers with zero clusters, retaining each audit's marker set and genome coverage. Add matched InterProScan results where available to distinguish marker-selection effects from substrat
-
-## conflicts/conflict--horizontal-gene-transfer-driven-innovation--60dc31ce.md
-- Visualize COG L enrichment among novel/singleton genes (+10.88%) alongside separate panels for focal-set MGE-machinery rates (PSII 0%, PUL 0%, mycolic acid 0.57%) and PSII neighborhood frequency (10.91% versus 10.6% baseline). Keep differing measurement units explicit to show the evidence tension wi
-
-## conflicts/conflict--horizontal-gene-transfer-driven-innovation--afc5d92e.md
-- Visualize strict-class acquisition-depth proportions: neg_trna_synth_strict has 24.7% recent and 10.7% ancient gains (2.3×); neg_ribosomal_strict and neg_rnap_core_strict have 6.3% and 6.0% ancient gains, respectively, with recent proportions unavailable. Annotate the digest’s ~1× ratio as having un
-
-## conflicts/conflict--lab-field-fitness-concordance--1e5ceb53.md
-- Visualize dark-gene lab–field concordance (29/47), annotating Fisher's combined p=0.031 and one-sided binomial p=0.072 separately to show that they test different questions.
-- Plot the reported NMDC trait–condition correlations and FDR results (441 of 449 exploratory tests at FDR < 0.05), highlighting the abundance-confounding caveat underlying the validation dispute.
-
-## conflicts/conflict--lab-field-fitness-concordance--59292395.md
-- Visualize genus-level laboratory metal tolerance versus field abundance for the aggregate test, with genus labels and inclusion flags for the aggregate and prevalence-filtered sets. This would support the reported correlation and help investigate the unresolved n = 12 versus n = 11 discrepancy witho
-
-## conflicts/conflict--lab-field-fitness-concordance--85017f97.md
-- Visualize the conflicting sample-size claims (42K strains versus n=10 isolates) and observed d=+1.00 versus the minimum detectable effect of approximately d=0.93 at 80% power, distinguishing reference-set size from tested-group size without assuming the conflict is resolved.
-
-## conflicts/conflict--laboratory-fitness-versus-natural-selection--a172813c.md
-- Visualize DvH core percentages by condition class across fitness thresholds to show the threshold dependence and the -1.0 exception: lab-antibiotic 76.2% versus heavy-metals 76.7%, contradicting the report's claim that heavy-metals was always lowest.
-
-## conflicts/conflict--metabolic-model-gapfilling--68690ec7.md
-- Visualize the reported FBA-versus-knockout essentiality contingency counts and concordance underlying Side B's moderate agreement; no candidate explicitly covers this endpoint, which differs from growth defects.
-
-## conflicts/conflict--metabolic-model-gapfilling--bf4946ce.md
-- Visualize Complex I predicted flux alongside subunit growth defects by substrate to assess aromatic specificity and the mismatch between model flux and fitness evidence; the candidate quinate-specific flux heatmap does not establish this comparison.
-- Plot Complex I aromatic deficits by validated NDH-2 status (−0.297 with NDH-2; −0.156 without; p = 0.52) to show the unsupported compensation hypothesis.
-
-## conflicts/conflict--metabolic-model-gapfilling--c50aa829.md
-- Visualize baseline predicted versus observed growth/no-growth outcomes for organism–carbon-source combinations, highlighting 42.5% accuracy and 330 false positives; no candidate figure directly supports Side A's quantitative claim.
-
-## conflicts/conflict--ontology-and-category-schema-sensitivity--3d6cb564.md
-- Visualize schema coverage by source: discoveries reports regex 3/52 CD-up pathways in 7 themes and MetaCyc 262/409 pathways in 12 IBD themes; ibd_phage_targeting reports regex 44/409 background pathways and MetaCyc 514/575 HUMAnN3 pathways (reported as 90 %). Label populations separately and retain 
-
-## conflicts/conflict--pangenome-conservation-fitness-decoupling--3d49a2ee.md
-- Visualize the cross-project delta comparison: cadmium, atlas -0.010 versus counter-ion pre-correction -0.008; molybdenum, atlas +0.148 versus counter-ion pre-correction +0.132. None of the candidate captions identifies a direct comparison of these conflicting values; a paired-point plot would show t
-
-## conflicts/conflict--pangenome-conservation-fitness-decoupling--8173d997.md
-- Visualize baseline knockout fitness distributions by singleton, other accessory, and core status in amr_pangenome_atlas, marking the singleton median of -0.019. No candidate directly visualizes Side B's fitness–prevalence result.
-
-## conflicts/conflict--pangenome-conservation-fitness-decoupling--ae3d6d63.md
-- Compare the reported 71.2% core DvH result with the 84.8% core metal-specific result pooled across 22 organisms, labeling gene-set definitions, source attribution, and organism scope to show why the fractions are not directly comparable.
-
-## conflicts/conflict--pangenome-core-boundary-and-clade-size-bias--b490a636.md
-- Visualize essential-core odds ratios with confidence intervals by clade-size stratum, with lifestyle stratification where available, to distinguish consistent enrichment direction from stronger effects in larger clades. The supplied figure captions do not establish coverage of these comparisons.
-
-## conflicts/conflict--pangenome-openness-determinants--37cb32ff.md
-- Visualize pathway variability versus pangenome openness and ecological breadth versus pathway completeness; no candidate clearly depicts these reported associations, which are central to the contrast with the null result.
-
-## conflicts/conflict--phage-defense-syndromes-and-arms-race--d33388e9.md
-- Visualize CRISPR-Cas prevalence under EggNOG description matching (96%) versus Cas1 PF01867 detection (approximately 55%) to show the central detection-method discrepancy; none of the candidate captions identifies this comparison.
-
-## conflicts/conflict--phylogenetic-confounding-of-pangenome-associations--6afa1ce0.md
-- Visualize pooled versus within-phylum enrichment estimates for the clay study's Wood–Ljungdahl pathway and [NiFe]-hydrogenase, including reported uncertainty and significance, to show the associations removed by correction; no candidate explicitly covers this comparison.
-
-## conflicts/conflict--phylogenetic-confounding-of-pangenome-associations--782017fa.md
-- Visualize within-lineage environmental tests by phylum and family, distinguishing significant, nonsignificant, and untestable groups and showing environmental breadth and sampling balance. This would contextualize the reported significance in five of six phyla and 20 of 141 families, central to the 
-
-## conflicts/conflict--provenance-aware-resource-discovery--f19db99c.md
-- Compare cluster counts by UniRef level and collection: refdata_uniref100_2026_01 = 475,217,233; refdata_uniref90_2026_01 = 188,848,220; refdata_uniref50_2026_01 = 60,315,044. Mark corresponding kbase_uniref* counts as unreported, not zero, to expose the missing evidence needed to assess sample scale
-
-## conflicts/conflict--research-attention-inequality--9d0916a3.md
-- Visualize known-publication Caulobacter lipid A genes retrieved versus missed by PaperBLAST, showing the reported ~80% false-negative rate and audit denominator if available. No candidate figure directly supports this key retrieval-failure evidence; distinguish this gene-set-specific result from an 
-
-## conflicts/conflict--sampling-depth-and-downsampling-effects--8542320b.md
-- Plot NaN rates by ecological class (Environmental: 21%; Human-associated: 7%) to show the differential missingness central to the comparison; no candidate figure explicitly covers these rates.
-
-## conflicts/conflict--sampling-depth-and-downsampling-effects--cd13abd8.md
-- Plot matched-species correlation estimates from ecotype_analysis and ecotype_env_reanalysis side by side, annotated with genome sample sizes and methodological differences, to display the reported scale difference without implying that downsampling caused it.
-
-## conflicts/conflict--shared-stress-versus-stressor-specific-fitness--2a0ca793.md
-- Visualize the discoveries digest's separate classification yielding 55% genuine metal tolerance determinants, showing category counts and the denominator to distinguish it from the 60.2% NaCl-relative classification.
-
-## conflicts/conflict--shared-stress-versus-stressor-specific-fitness--b75f9138.md
-- Plot manganese, zinc and iron conservation estimates side by side for both reports' uncorrected values and the counter-ion analysis's corrected values, distinguishing the pre-existing cross-report discrepancy from the correction effect and highlighting iron's sign reversal.
-
-## conflicts/conflict--taxonomic-resolution-dependent-functional-inference--4b4aa6ed.md
-- Visualize core-versus-novel COG functional partitioning across the 32 species in cog_analysis to show the consistency of Side A; no candidate figure covers this comparison.
-
-## conflicts/conflict--transposon-callability-bias--4e810812.md
-- Visualize each study's baseline core fraction with and without putatively essential genes, alongside gene counts and the excluded genes' core fraction, to test whether exclusion raises or lowers the baseline. None of the candidate figures directly shows this comparison.
-
-## conflicts/conflict--two-speed-bacterial-genome--925df07d.md
-- Visualize the two reported baselines side by side: plant_microbiome_ecotypes, 46.8% core and 35.3% singleton; phage_defense_arsenal, 46.8% core and 37.9% singleton across 132,531,501 gene clusters. Mark the first project's denominator as unspecified to expose the unresolved singleton discrepancy wit
-
-## conflicts/conflict--two-speed-bacterial-genome--a9e6e6ef.md
-- Visualize amino acid enrichment in separate panels for COG E (core versus singleton) and SEED Amino Acids (essential versus non-essential), preserving each contrast’s units and category definitions; no candidate figure shows the metabolic evidence underlying the apparent tension.
-
-## conflicts/conflict--two-speed-bacterial-genome--c03a2981.md
-- Visualize the conflicting reported core fractions—63.8% for nifH clusters (pgp_pangenome_ecology), 72.3% for nitrogen fixation and 32.4% for domain-based NifH hits (plant_microbiome_ecotypes)—with project, analysis and counting-unit labels. Mark unspecified denominators explicitly; no candidate show
+## conflicts/conflict--within-species-metabolic-ecotypes-from-pathway-variation--2d6602ca.md
+- Visualize the two evidence sets in separate, explicitly labeled panels: 60.5% of species with phylogeny-dominated gene content, and 40 of 108 species (37%) with isolation-source-associated GC content after ANI-cluster control at FDR < 0.05. Include the 59% overlap between environmental definitions a
 
 ## summaries/acinetobacter_adp1_explorer__REPORT.md
-- Visualize reaction conservation counts (1,248 core, 62 variable, 20 genome-unique) and gapfilling dependence (105,376 of 121,519 growth predictions), with gap counts by prediction outcome if available, to support the conservation and prediction-reliability claims.
-- Plot connection match counts and denominators by identifier type to distinguish direct matches from the indirect cluster-ID bridge.
-
-## summaries/adp1_deletion_phenotypes__REPORT.md
-- Visualize condition-specificity scores and gene counts by carbon source to contextualize the 625 condition-specific genes and the 51-gene quinate-specific set.
-- Compare gene length, annotation coverage, and pangenome-core status for missing versus present TnSeq-dispensable genes and uncertain-class genes to show coverage bias.
+- Visualize gapfilled-reaction counts by growth-prediction outcome (false negatives versus correct predictions), including distributions and sample sizes, to assess the claim that false negatives have higher gap counts and the resulting dependence of prediction reliability on gapfilling.
 
 ## summaries/adp1_triple_essentiality__REPORT.md
-- Visualize refined FBA-versus-knockout confusion matrices and RB-TnSeq-versus-knockout concordance across thresholds to distinguish moderate FBA concordance from systematic RB-TnSeq disagreement.
-- Compare reported predictor AUCs by medium for continuous fitness, essentiality fraction, and proteomics, preserving differences in gene coverage and measurement context.
-- Plot proteomics expression distributions by knockout essentiality, retaining sample sizes and the caveat that expression was averaged across 7 Acinetobacter strains.
+- Visualize ROC curves for inverted fitness, essentiality fraction and proteomics, separated by rich and minimal media and labeled with AUC and gene counts; no candidate shows the central contrast between useful continuous predictors and below-chance essentiality fraction.
 
 ## summaries/alphafold_msa_annotation__REPORT.md
-- Visualize domain-hit counts across MSA-depth bins, stratified by pangenome class, to show the annotation-richness gradient and contextualize Spearman ρ = 0.7563; the candidate figure does not cover this association.
-
-## summaries/amr_environmental_resistome__REPORT.md
-- Visualize within-phylum and within-family environment effects using reported effect sizes and significance, including non-significant strata, to show the strength and limits of phylogenetic control.
+- Visualize mean domain hits and distinct IPR families across MSA-depth bins, stratified by pangenome class, to show the annotation-richness gradient and distinguish within-class trends from the pooled Spearman correlation (ρ = 0.7563). The available figure covers class differences, not this central r
 
 ## summaries/amr_pangenome_atlas__REPORT.md
-- Visualize AMR burden by environment category, showing sample sizes and the restriction to well-classified species; distinguish the excluded Other/Unknown group.
-- Plot environmental diversity against AMR count and core fraction for the 2,684 eligible species to show both correlations without implying causality.
-- Compare AMR and non-AMR fitness distributions under the tested laboratory conditions, retaining organism coverage and the source's measurement-count discrepancy.
+- Visualize AMR counts and core fractions by isolation-source category, with sample sizes and count distributions; this supports the central clinical-versus-environmental contrast while exposing imbalance and within-category variation.
+- Plot AlphaEarth environmental diversity against AMR count and AMR core fraction for the 2,684 eligible species; the reported correlations need scatterplots to show spread, outliers and possible confounding.
+- Compare AMR and non-AMR fitness distributions, also stratifying AMR by conservation class and mechanism; the very small median differences and large measurement count require distributional context rather than p-values alone.
 
 ## summaries/amr_strain_variation__REPORT.md
-- Visualize resistance-island counts by mechanism from paragraph 11 as a bar chart to make the composition comparable; mechanisms are not mutually exclusive.
-- Visualize temporal AMR-count slopes across 513 species, distinguishing FDR-significant results, to show the distribution around zero and the absence of corrected significant trends.
-- Visualize AMR genes per genome by environmental category for each annotation approach, including group sample sizes, to assess the reported host-associated burden difference.
-
-## summaries/annotation_gap_discovery__REPORT.md
-- Visualize resolution by EC-number availability: dark reactions, 8/50 (16%), versus known-EC reactions, 88/151 (58.3%), to show the annotation barrier absent from the candidate figures.
+- Visualize case-study AMR Jaccard-distance UMAPs for K. pneumoniae, S. aureus and S. enterica, colored by ecotype and isolation environment with missing metadata explicit, to assess the claimed visible environmental structuring without implying a supported association.
+- Plot species-level AMR genes per genome by environmental category for both classifiers, including sample sizes and unclassified species, to show the burden distributions underlying the host-associated enrichment and unequal metadata coverage.
 
 ## summaries/aromatic_catabolism_network__REPORT.md
-- Visualize ortholog-transferred Complex I fitness versus background by substrate condition, distinguishing aromatic substrates from acetate and succinate and stratifying by organism where possible; no candidate figure covers this quantitative evidence or its cross-species caveat.
-
-## summaries/bacdive_metal_validation__REPORT.md
-- Visualize within-phylum contamination-versus-environmental metal-score differences, with sample sizes and reported significance, including the Bacillota and Bacteroidota null results, to assess whether the overall signal persists beyond phylum composition.
+- Visualize the 13-condition Complex I-versus-background fitness comparison, distinguishing aromatic from non-aromatic substrates. The per-condition effects, especially acetate (-1.55) and succinate (-1.39), are essential to understanding why the pooled aromatic comparison does not establish aromatic 
 
 ## summaries/bacdive_phenotype_metal_tolerance__REPORT.md
-- Visualize pooled versus within-class effect sizes for catalase and urease to show the sign reversals and phylogenetic confounding that the univariate figure does not capture.
-
-## summaries/bacillota_b_subsurface_accessory__REPORT.md
-- Visualize raw and CheckM-rescaled OG counts, GC content, and CheckM completeness by cohort; the synthesis figure covers genome size but not these supporting comparisons and null quality-control results.
+- Visualize pooled versus class-stratified catalase and urease effect sizes, with sample sizes and uncertainty where available, to show the catalase sign reversal and the Actinomycetes-driven urease association; these are key evidence for phylogenetic confounding not covered by the candidate figures.
 
 ## summaries/berdl_data_atlas__REPORT.md
-- Visualize UC1's validated join coverage and five-category fitness distribution within the 55,454-gene cohort; no candidate figure shows these quantitative validation results.
+- Compare shared-key counts and realized project counts by tenant pair using cross_tenant_bridges.csv, realized_use.csv and untapped_bridges.csv; distinguish schema-level opportunity from observed reuse and highlight the five zero-use bridges. Tenant reuse frequency alone does not show this contrast.
 
 ## summaries/caulobacter_fur_lipida_loss__REPORT.md
-- Visualize paired transcript and protein changes for canonical Lpt components and lptC2, distinguishing protein contrasts and noting single-replicate proteomics, to expose transcript–protein discordance.
-- Visualize ChvI cohort sizes (20 unique-to-early, 10 both-phase, 49 late) and functional-category proportions, retaining the nonsignificant enrichment result (p = 0.243).
-- Visualize respiratory-set fitness phenotype prevalence (34.6%) against genome background (33.25%), with p = 0.515 and fold = 1.04×, to show the lack of enrichment.
+- Visualize envelope-stress phenotype-bearing rates for Path A (17/32, 53.1%), Path B (9/26, 34.6%) and genome background (1311/3943, 33.25%), with enrichment statistics and the original 10% threshold, to show why only Path A is enriched.
+- Visualize paired transcript and protein changes for LptD, LptE and lptC2, distinguishing intermediate-to-rescued from wild-type-to-rescued protein contrasts. This is needed to show transcript–protein discordance and lptC2's partial recovery from an intermediate decrease; label protein measurements a
 
 ## summaries/cf_formulation_design__REPORT.md
-- Visualize strict-safe formulations by size, niche coverage, inhibition, engraftability, and bootstrap confidence intervals to expose the coverage–engraftability tradeoff and overlapping score intervals.
-- Plot metabolic predictors against measured inhibition, including model fit, to show that metabolic competition explains only part of inhibition.
-- Visualize commensal growth-rate and lag advantages relative to PA14, retaining the tension between the 13.8% rate-advantage result and the categorical no-outgrowth claim.
-
-## summaries/clay_confined_subsurface__REPORT.md
-- Visualize WL, NiFe, and SR prevalence in deep-clay versus soil genomes before and after within-phylum control, with denominators and adjusted test results, to distinguish cohort-level enrichment from phylogenetic confounding. Exclude the invalidated IR markers.
-
-## summaries/cofitness_coinheritance__REPORT.md
-- Visualize genome, cluster, and co-fitness pair counts for the 11 target species, marking the two zero-co-fitness Ralstonia exclusions, to clarify uneven sampling and primary-analysis coverage.
-
-## summaries/conservation_fitness_synthesis__REPORT.md
-- Visualize core-versus-accessory burden by functional category, preserving the +7.8pp motility/chemotaxis, +12.9pp RNA-metabolism, and +6.2pp protein-metabolism excesses and the reversed cell-wall pattern; no candidate explicitly covers this function-specific contrast.
-
-## summaries/costly_dispensable_genes__REPORT.md
-- Visualize condition-specific phenotype rates by selection quadrant: 14.1% for costly+dispensable, 16.7% for costly+conserved, and 2.7% for neutral+dispensable. No candidate figure shows this evidence that some costly+dispensable genes retain condition-specific effects.
-
-## summaries/ecotype_env_reanalysis__REPORT.md
-- Visualize group-specific NaN exclusion rates (Environmental: 10/47 = 21%; Mixed/Other: 13/66 = 20%; Human-associated: 7/100 = 7%) to show differential attrition; preserve the reported denominators rather than substituting classification totals.
-
-## summaries/ecotype_functional_differentiation__REPORT.md
-- Visualize the per-species genome counts, ecotype counts, silhouette scores, and assigned-genome counts from paragraph 6 to show clustering strength and assignment coverage; none of the candidate figures covers this evidence.
+- Plot weighted metabolic overlap versus PA14 inhibition for the 142-isolate cohort, highlighting candidate direct-antagonist residuals; show training versus cross-validated R² to convey the limited predictive power and overfitting.
+- Visualize recommended strict-safe formulations by community size (k=1–5), comparing niche coverage, mean inhibition and engraftability alongside bootstrap composite-score confidence intervals. This exposes the coverage–engraftability tradeoff and overlapping uncertainty behind the k=2 versus k=3 cho
 
 ## summaries/enigma_carbon_census_1__REPORT.md
-- Visualize genus abundance distributions across soil, freshwater and periphyton, with a separate marine panel, to support the environmental-atlas comparisons; label enrichment statistics exploratory and occurrence as distinct from degradation activity.
-- Plot callable-versus-dark physicochemical descriptor distributions, showing individual compounds and n=9 nominally callable compounds; identify xanthine's category error and label uncorrected comparisons descriptive.
+- Visualize callable versus organism-dark physicochemical descriptor distributions (especially Complexity, molecular weight and heavy-atom count), showing all compounds and group sizes; medians alone conceal overlap and the uncertainty from only 9 callable compounds. Treat the contrasts as descriptive
 
 ## summaries/enigma_contamination_functional_potential__REPORT.md
-- Visualize exploratory defense-score effect estimates and bootstrap confidence intervals by mapping mode and model family, with sample sizes and global FDR q-values, to show how coverage and covariate adjustment affect the associations.
-
-## summaries/enigma_sso_asv_ecology__REPORT.md
-- Visualize paired groundwater–sediment dissimilarities and genus abundances across the 5 wells to show community differentiation; retain the 18-month sampling-offset caveat.
-- Visualize metabolic guild correlations as a matrix to show the reported associations across 9 wells without implying causal interactions.
-- Visualize groundwater variance explained by well, filter size, depth, and sampling date to distinguish spatial structure from short-term temporal variation.
-
-## summaries/env_embedding_explorer__REPORT.md
-- Visualize the seven metadata-attribute coverage rates from data/coverage_stats.csv as a bar chart to show the uneven availability of coordinates, isolation_source, host and structured environmental fields discussed in paragraph 20.
-
-## summaries/essential_genome__REPORT.md
-- Visualize essential versus non-essential gene-length distributions, marking medians of 675 bp and 885 bp and the 17.8% of essential genes shorter than 300 bp; this contextualizes the small-gene insertion caveat.
-- Visualize module-transfer prediction counts and coverage by organism and predicted function; no candidate figure covers the 1,382 predictions or their uneven distribution across organisms.
-
-## summaries/essential_metabolome__REPORT.md
-- Visualize the per-genome GapMind prediction counts for the seven mapped organisms alongside the Keio E. coli genome's 0 predictions to show uneven annotation coverage; distinguish missing coverage from biological pathway absence.
-
-## summaries/euk_in_prok_correlates__REPORT.md
-- Plot measured sample depth against eukaryotic fraction for the 292 runs, colored by study, to show the negative correlation and its uncontrolled batch confounding; NEON soil runs lacked depth measurements.
-- Plot within-NEON eukaryotic-fraction distributions across the 47 sites to support the geographic association and Arctic-versus-temperate comparison not covered by the vegetation figure.
+- Visualize exploratory defense-model coefficients and bootstrap 95% CIs by mapping mode for coverage-adjusted and fraction-aware models, with p-values and global FDR q-values annotated. This comparison is central to the specification-dependent positive associations and shows that only the relaxed cov
 
 ## summaries/field_vs_lab_fitness__REPORT.md
-- Plot core-genome percentages and gene counts for lab-specific, field-specific, field-biased, universal, and neutral genes to show the specificity comparison directly.
-- Plot core-genome percentage by condition class across fitness thresholds from -1 to -3 to visualize the reported robustness.
-
-## summaries/fitness_effects_conservation__REPORT.md
-- Visualize ephemeral-niche gene prevalence overall (4,450 genes; 2.7%) and by conservation class (core 3.0%, auxiliary 1.7%, singleton 1.6%) to show the reported enrichment among core genes; no candidate explicitly covers this comparison.
+- Plot percent core versus fitness threshold (-3.0, -2.0, -1.5, -1.0) for all six condition classes, with the 76.3% baseline, to show threshold robustness and the lab-antibiotic dip that the single-threshold conservation figure cannot show.
 
 ## summaries/functional_dark_matter__REPORT.md
-- Visualize candidate rankings, weight sensitivity, and Route A versus Route B organism coverage to distinguish robust priorities from scoring-dependent choices.
-- Visualize environmental concordance with its confidence interval, binomial and combined-test results, separating pre-registered predictions from confounded exploratory correlations.
-- Visualize dark-versus-annotated ortholog concordance and stress-versus-carbon/nitrogen accessory status to show the null comparison and reversed conservation hypothesis.
-
-## summaries/fw300_metabolic_consistency__REPORT.md
-- Visualize BacDive positive and negative strain counts and sample sizes for the four discordant metabolites to distinguish tryptophan's high-confidence non-utilization from strain variability and sparse evidence.
+- Visualize full-pangenome conservation as ortholog-group counts or shares by taxonomic tier, distinguishing gene-level fallback assignments and the superseded eggNOG classification; this is needed to interpret the claim that 55.9% of dark-gene groups are kingdom-level.
+- Plot cumulative coverage versus number of selected organisms for the FB-only and extended covering sets, with their coverage denominators explicit; this would clarify the reported early-coverage gains and why 98.7% extended coverage is not directly comparable to 100% FB-only coverage.
 
 ## summaries/gene_function_ecological_agora__REPORT.md
-- Visualize acquisition-depth percentages and recent-to-ancient ratios for control classes and focal pathways; these are the atlas centerpiece. Preserve the differing housekeeping ratios and reported contradictions.
-- Visualize rank-specific producer and participation effect sizes for mycolic-acid and PSII tests alongside the regulatory-versus-metabolic results, including reported confidence intervals, sample sizes and thresholds; distinguish supported, marginal and null outcomes.
-- Visualize leaf_consistency distributions by acquisition depth and focal hypothesis, including the atlas reference and mycolic sub-clade comparison; summary values conceal important within-clade heterogeneity.
+- Visualize producer and consumer Cohen's d with reported confidence intervals by taxonomic rank for the Mycobacteriaceae mycolic-acid and Cyanobacteria PSII tests, including the mycolic-positive sub-clade recomputation and the d ≥ 0.3 threshold. The headline confirmations depend on rank and sub-clade
+- Visualize the Sankoff control-comparison effect sizes at UniRef50 (d=0.146) and strict-class KO resolution (d=0.665–3.558), labeling the control pairs and sample sizes. This central amplification claim needs a comparison that makes the changed control definitions explicit; the available score-distri
 
 ## summaries/genotype_to_phenotype_enigma__REPORT.md
-- Visualize genus-blocked binary-growth AUC by condition class and before versus after KO × condition interactions; these are central prediction results not covered by candidate figures. Preserve the reported endpoints 0.620 and 0.653 and the separately reported gain +0.032.
-- Visualize held-out continuous-phenotype prediction performance for µmax, lag, and max_A, including negative R², to show the key contrast between binary-growth predictability and continuous-phenotype failure.
+- Visualize genus-blocked predictive performance: condition-class AUCs with pair counts and a chance reference, alongside held-out R² for µmax, lag and yield for KO and bulk-feature models. None of the candidates shows the central contrast between class-dependent binary prediction and failed kinetic p
+- Visualize the genus × condition-class distribution of high-confidence errors, including cell denominators, to show the concentration underlying the active-learning proposal; no candidate covers this evidence.
+
+## summaries/harvard_forest_warming__REPORT.md
+- Visualize treatment R² for the confounded paired DNA/RNA subset alongside the direct-only DNA × mineral, RNA × mineral, and RNA × organic analyses, labeling sample sizes and p-values. This is the central H1 result: the apparent DNA–RNA imbalance disappears after removing the horizon × incubation con
 
 ## summaries/ibd_phage_targeting__REPORT.md
-- Compare superseded within-ecotype differential-abundance calls with confound-free within-substudy effects and replication status to show why target prioritization changed.
-- Visualize pathway-theme enrichment under v1.7 versus v1.8 alongside species-resolved pathway and BGC evidence to distinguish ontology-driven reversal from E. coli-specific iron specialization.
-- Plot HMP2 versus Franzosa metabolite effect sizes and theme-level sign concordance, marking strict replications, discordant bile-acid signals and the unbridgeable polyamines.
+- Visualize the joint taxonomy–metabolomics CC1 scores by diagnosis and species/metabolite loadings to show the claimed dominant CD axis and its contributors; no candidate covers this evidence.
+- Visualize the paired HMP2 species–bile-acid correlations as a substrate/product heatmap to show the contrasting target signatures underlying bile-acid coupling costs; no candidate covers these correlations.
 
 ## summaries/lanthanide_methylotrophy_atlas__REPORT.md
-- Visualize eggNOG versus Bakta PQQ evidence among xoxF carriers, preserving the initial 2,320-genome observation separately from the follow-up 2,185-genome count, to distinguish annotation gaps from unresolved cofactor absence.
-- Visualize marker-specific agreement and source-only calls for lanmodulin and xoxJ to explain why annotation-source calibration changes interpretation.
-- Compare xoxF, lanmodulin and xoxJ prevalence with stress-associated product counts across the 37 REE-AMD MAGs to show the evidence for stress-biology dominance.
-
-## summaries/lignin_community_enrichment__REPORT.md
-- Visualize observed OTUs, Shannon diversity and Pielou evenness by treatment, preserving reported uncertainty, to show enrichment-associated diversity loss.
-- Visualize within-group Bray–Curtis distances by treatment and marker to show poor ITS reproducibility relative to 16S, especially in Round 2.
-
-## summaries/metabolic_capability_dependency__REPORT.md
-- Visualize species-level silhouette scores and cluster–isolation-environment association statistics, distinguishing significant from non-significant results; the candidate figures do not directly show these quantitative ecotype comparisons.
+- Visualize PQQ support categories among xoxF-bearing genomes (complete/partial eggNOG, Bakta-only strong/partial, and neither source), showing counts and percentages to distinguish annotation-source rescue from the unresolved no-PQQ-evidence remainder; these quantitative categories are currently pros
 
 ## summaries/metal_cross_resistance__REPORT.md
-- Visualize gene counts, proportions, and mean pangenome core fractions for the general-stress, metal-shared, and metal-specific tiers to show the three-tier conservation gradient.
-- Visualize multi-metal tolerance scores by BacDive metal-environment isolation status to show the null association; distinguish the 20 independent matched species from the limitation section's n = 26.
+- Visualize the three gene tiers with gene counts and fully core percentages (general stress: 1,484, 57.2%; metal-shared: 2,306, 50.4%; metal-specific: 4,372, 45.7%) to show the tier-size differences and the conservation gradient underlying the evolutionary interpretation; no candidate figure covers t
 
-## summaries/metal_fitness_atlas__REPORT.md
-- Visualize z-normalized module responsiveness by organism and metal, including 600 responsive records among 19,453 tested records, to show response prevalence and coverage differences.
-- Plot gene-presence repertoire scores against measured metal fitness for matched organisms to illustrate the reported failure of repertoire-based prediction.
-
-## summaries/metal_specificity__REPORT.md
-- Visualize metal-specific fractions by metal, retaining exact numerators and denominators, to show metal-dependent variation.
-- Visualize candidate-family metal-specific fractions alongside mean non-metal sick rates and record denominators to support candidate prioritization.
-
-## summaries/microbeatlas_metal_ecology__REPORT.md
-- Visualize the full sensitivity-results table, including leave-one-metal-out and leave-one-environment-out coefficients, standard errors, sample sizes, p-values and BH-FDR q-values. Distinguish nominal from FDR significance and preserve discrepancies between narrative and tabulated results; the robus
-
-## summaries/module_conservation__REPORT.md
-- Visualize module-gene versus all-gene core fractions (86.0% versus 81.5%), annotating the +4.5 percentage-point difference, OR=1.46, and p=1.6e-87, to distinguish strong statistical enrichment from its modest absolute effect.
-
-## summaries/paperblast_explorer__REPORT.md
-- Visualize publication counts by year to show the 2020–2021 peak and incomplete early-2026 coverage.
-- Visualize organism and gene counts by domain, retaining Unknown classifications, to clarify taxonomic representation.
-- Compare protein and unique-paper counts across curated contributors to show differences in annotation coverage.
+## summaries/neon_mag_functional_discovery__REPORT.md
+- Visualize limonene-pathway KO presence by MAG or genus, ordered by pathway step and annotated with pathway-class counts and field-only status, to show why K00128-only cyanobacteria are false positives and K14731 carriers lack the entry enzyme.
 
 ## summaries/pathway_capability_dependency__REPORT.md
-- Visualize variable pathway count versus pangenome openness across 2,810 species, with genome-count-adjusted and within-genus correlations; the ecotype-count figure addresses a different relationship.
-
-## summaries/phage_defense_arsenal__REPORT.md
-- Plot species counts by number of detected prophage modules to show the distribution and saturation at 7 modules (35% of species), with the broad-classifier caveat.
-
-## summaries/phb_granule_ecology__REPORT.md
-- Visualize NMDC PHB inference-score correlations with abiotic variables, preserving exact rho and p values; distinguish small effect sizes from statistical significance and note that measurements are point-in-time.
-- Visualize putative phaC acquisition counts alongside family phaC prevalence for the listed recipient families; label these as phylogenetic-discordance-based candidates, not confirmed horizontal transfers.
+- Visualize variable pathway count versus accessory gene-cluster fraction across 2,810 species, showing genome-count effects and the genome-count-adjusted association (raw Spearman rho=0.327; partial rho=0.530). No candidate covers this central pan-bacterial correlation, and a plot is needed to assess
 
 ## summaries/plant_microbiome_ecotypes__REPORT.md
-- Visualize compartment-effect R² across the original, genome-rich-species-excluded, and refined-marker analyses to distinguish sampling sensitivity from the remaining small effect; identify differing panels and cohorts.
-- Plot observed co-occurring-genus complementarity against the richness-preserving permutation-null distribution to show the corrected redundancy effect.
-- Create a forest plot of all 14 cluster-robust marker odds ratios with 95% confidence intervals and BH-FDR q-values to show which associations survive adjustment.
-
-## summaries/prophage_ecology__REPORT.md
-- Visualize the 95 module-species co-occurrence tests across 15 species, showing observed versus null co-occurrence, z scores, and contig co-localization by module, to assess the proposed core-backbone versus accessory-function distinction.
-
-## summaries/pseudomonas_carbon_ecology__REPORT.md
-- Visualize Random Forest cross-validation balanced accuracy (0.408 +/- 0.169) against the 0.250 chance baseline, using fold-level scores if available, to show the uncertainty limiting fine-grained environment prediction.
-
-## summaries/respiratory_chain_wiring__REPORT.md
-- Visualize standard-condition protein levels and genome percentiles for Complex I, NDH-2, and ACIAD3522 alongside the genome median; distinguish these baseline measurements from unmeasured carbon-source-specific expression changes.
+- Visualize the refined 607-species, 17-marker compartment analysis: show compartment centroids and dispersion alongside PERMANOVA R²=0.071 and location-only R²=0.060. The available enrichment heatmap does not show the corrected small compartment effect or distinguish location from dispersion.
+- Plot the 14 cluster-robust marker odds ratios with 95% confidence intervals, BH-FDR significance and within-genus permutation survival. This makes the dense quantitative results and the distinction between genus-scale association and the three species-level survivors interpretable.
 
 ## summaries/truly_dark_genes__REPORT.md
-- Visualize the census of 57,011 dark genes: 33,105 annotation-lag, 6,427 truly dark, and 17,479 unlinked, keeping unassessed genes distinct from confirmed unknowns.
-- Visualize the reported stress-condition comparison, 28.7% versus 43.2% (OR = 0.53; p < 0.001), to support the rejected enrichment hypothesis; preserve any conflicting comparisons separately.
+- Visualize condition-category frequencies for truly dark versus annotation-lag genes with strong fitness, highlighting stress depletion and community/iron enrichment. Keep the reported stress comparisons (28.7% vs 43.2% and 43.3% vs 54.7%) separate with explicit denominators or mark their unresolved 
 
 ## summaries/webofmicrobes_explorer__REPORT.md
-- Visualize ModelSEED link categories for 257 identified compounds: 69 exact-name, 107 formula-only, and 81 unmatched; separately show formula-match expansion to 900 molecules to distinguish coverage from mapping confidence.
-- Plot ENIGMA isolate Increased and Emerged counts alongside reported novelty rates and calculated E/(E+I), keeping them distinct because the reported denominator is unclear.
-- Visualize pangenome genome counts by taxon, labeling species-clade counts as top-5-capped rather than exhaustive totals.
+- Visualize ModelSEED linkage confidence for the 257 identified compounds: 69 definitive exact-name links, 107 formula-only ambiguous links, and 81 unmatched; show separately that formula matches expand to 900 candidate molecules (8.4 per formula on average). This distinguishes apparent coverage from 
 
 ## topics/data-infrastructure-provenance-and-research-practice.md
-- Visualize the provenance audit mapping 20 database names to 7 maintained resources in six provenance classes, with a separate comparison of 16,640 genuine NMDC samples versus 51,711,888 NCBI-mirror biosamples, to clarify why names and scale do not establish provenance.
+- Visualize the NMDC audit's mapping of 20 database names to 7 real resources, grouped by tenant and inferred provenance class, with resource sample counts; this would make the label overloading and genuine-NMDC versus NCBI-mirror scale contrast inspectable.
+- Visualize MAG cohort retention from 246 to 73 by habitat, showing before-and-after counts and retention rates; an overall attrition count alone cannot show the claimed bias toward water habitats.
 
-## topics/ecotypes-and-environmental-gene-content-differentiation.md
-- Visualize gene-content ecotype silhouette-score distributions (mean 0.215, median 0.174) to show cluster overlap; no candidate directly covers this evidence.
+## topics/distributed-computation-and-analysis-execution.md
+- Visualize the execution timings as a workload- and source-labeled table: Smeli baseline ~300s, BROADCAST ~274s and two-stage ~310s; separately reported ~210s per organism; and 94s–1642s per species under cluster load. Keep distinct projects separate rather than implying a shared benchmark, so reader
 
 ## topics/functional-dark-matter-and-annotation-resolution.md
-- Visualize PaperBLAST's organism-level literature coverage as a Lorenz curve to show the concentration underlying the reported Gini coefficient of 0.967; separately show the 5,218 multi-member protein families with no literature.
+- Visualize the functional_dark_matter census by evidence tier and organism: 57,011 of 228,709 genes are dark, including 7,787 with strong fitness effects and 9,557 essential genes. Show per-organism dark fractions to make the reported >35% versus <15% heterogeneity visible.
+- Visualize the truly_dark_genes reannotation flow from 57,011 dark genes into 17,479 unlinked/unassessed genes and 39,532 linked genes, then 33,105 reclassified and 6,427 still hypothetical. This distinguishes reannotation lag from persistent darkness without treating unassessed genes as resolved.
+- Visualize the paired eggNOG-mapper versus Bakta annotation coverage for COG, KEGG, Pfam and GO reported in discoveries. The reversal across annotation types is central to the claim that annotation source determines what is visible.
 
 ## topics/gene-essentiality-and-perturbation-assay-validity.md
-- Visualize the ADP1 RB-TnSeq-versus-complete-knockout confusion matrix at the 0.05 essentiality-fraction threshold across 1,933 genes to show assay discordance.
-- Compare gene length, annotation coverage and pangenome-core status between ADP1 genes with and without deletion-growth data to expose nonrandom sampling.
-- Plot condition coverage across the 48 Fitness Browser organisms to show how unequal assay coverage limits detectable phenotypes.
+- Plot NaCl gene-set overlap against delivered chloride for the 86 organism × metal pairs, distinguishing metal salts and highlighting zinc sulfate at 0 mM chloride, to assess the claimed absence of chloride scaling and organism-level variability.
 
 ## topics/gene-fitness-landscapes-and-cofitness-modules.md
-- Visualize ICA module counts against the reported calling criteria (|weight| >= 0.3 and at most 50 genes) to clarify procedure-dependent module boundaries.
-- Visualize overlap between metal-important and NaCl-important gene records, including 4,304/10,821 (39.8%) and 36.7% without the Synechococcus elongatus outlier, to distinguish shared stress requirements from metal-specific effects.
-
-## topics/laboratory-fitness-versus-natural-selection-and-gene-conservation.md
-- Visualize dark-gene lab–field concordance: 29 of 47 testable clusters (61.7%), with the one-sided binomial p = 0.072 and Fisher's combined p = 0.031 shown separately to preserve the differing statistical evidence.
+- Visualize module membership size and cofitness enrichment under normality-based versus absolute-correlation thresholding (100–280 versus 5–50 genes; 59% versus 94.2% enrichment). No candidate shows this central evidence that membership rules determine module validity.
 
 ## topics/lanthanide-dependent-methylotrophy.md
-- Plot xoxF habitat-enrichment odds ratios with adjusted p-values and sample sizes, retaining null mining and volcanic/geothermal results and the non-significant REE-impacted result, to distinguish broad habitat associations from REE-specific enrichment.
+- Visualize the PQQ annotation reconciliation in paragraph 12 as a count-flow diagram or compact table: distinguish the 2,320-genome pilot from the 2,185-genome comparison, then show 1,288 Bakta-rescued annotations and 897 residual genomes. This is needed to distinguish annotation gaps from unresolved
 
 ## topics/metabolic-models-and-pathway-level-evidence.md
-- Visualize baseline FBA performance across 574 organism–carbon-source combinations: 42.5% overall accuracy and 330 false positives, highlighting the validation gap.
-- Compare assignment success by EC-number availability: 8/50 (16%) without EC numbers versus 88/151 (58.3%) with EC numbers, showing the reaction-to-gene mapping barrier.
-
-## topics/metabolic-traits-auxotrophy-and-community-dependence.md
-- Visualize amino-acid pathway–metabolite associations underlying the 11-of-13 negative-direction result, including uncertainty and untestable pathways, to distinguish directional consistency from statistical support.
-- Plot latent-capability fractions across all 16 threshold combinations to show the reported sensitivity from 4.7% to 21.1%.
+- Visualize the thermodynamic formulation and input-source comparisons: growth under hard deltaG cutoffs versus concentration-aware TMFA, flux changes with Marvin versus OPAM2 across 10 organisms, and reaction-sign disagreement for eQuilibrator versus dGPredictor versus pKa-source changes. These disti
 
 ## topics/pangenome-structure-and-genome-evolution.md
-- Visualize COG functional enrichment across core, accessory and novel/singleton genes by species to show the two-speed genome pattern and its consistency.
-- Plot recent-to-ancient acquisition ratios by function class, preserving the disagreement between the digest's ~1× housekeeping baseline and the report's 2.3× tRNA-synthetase ratio.
-- Visualize metabolic pathway variability versus pangenome openness with genome-count adjustment, alongside the separate environment and phylogeny null tests; distinguish predictor sets and correction methods.
+- Visualize pathway variability versus pangenome openness across species, showing both the raw relationship and the relationship adjusted for genome count (partial Spearman rho 0.530). This is the page's strongest openness correlate, and the available AMR and CAZyme figures do not show it.
 
 ## topics/resistance-defense-systems-and-mobile-elements.md
-- Visualize gene-level fitness correlations across the 317 organism–metal-pair observations, highlighting 311/317 positive correlations (98.1%); no candidate directly supports the cross-metal claim.
-- Visualize anti-phage defense-family prevalence and co-occurrence, with annotation sensitivity distinguished; no candidate covers these claims.
-- Visualize prophage-marker density versus AMR repertoire breadth alongside local proximity odds ratios at 3 and 5 genes, distinguishing species-scale association from local genomic proximity.
+- Visualize defense-system burden versus prophage-cluster load and prophage marker density versus AMR repertoire breadth, with sample sizes, reported correlations and adjustment status. No candidate covers these central mobility-proxy associations; show the distributions and confounding limits rather 
 
 ## topics/sampling-coverage-and-statistical-confounding.md
-- Visualize environment versus study-only predictive performance under random and held-out-study validation, alongside biome–study nesting, to expose study confounding.
-- Compare eukaryotic detection across GOTTCHA2, Kraken2 and Centrifuge, distinguishing run-level detection from domain-level signal and annotating database scope.
-- Plot held-out-species Jaccard overlaps for E1 (0.230) and E3 (0.064) against the 0.3 leakage bound to illustrate the analysis-design caveat.
-
-## topics/subsurface-and-soil-community-ecology.md
-- Visualize the low-clay versus high-clay cross-validation difference across 5,441 soil samples: 0.024 (95% CI: −0.423, 0.161), with a zero reference line to show the uncertainty underlying the null predictive result.
+- Visualize NMDC sample counts by study and biome as a study-by-biome heatmap or stacked proportions, showing the reported roughly 80–100% nesting of each biome within one study; this is needed to see why biome and batch effects cannot be separated.
 
 ## topics/translational-microbiome-and-phage-therapeutics.md
-- Visualize within-carrier pathway results by Tier-A species, including 33 passing pathways for H. hathewayi and 20 for E. coli, alongside iron/heme enrichment (OR 8.1; FDR 7e-6), to distinguish functional shifts from target-ranking evidence.
-- Visualize the reported bile-acid substrate–product correlations across 468 paired CSM* HMP2 samples to show the evidence underlying potential community costs of target removal, retaining the single-cohort and non-causal caveats.
+- Visualize the CF metabolic-overlap–PA14-inhibition relationship with genus labels and residuals, alongside training R² = 0.274 and cross-validated R² = 0.145 ± 0.142. None of the candidates shows the central evidence distinguishing metabolic competition from additional antagonism or its out-of-sampl

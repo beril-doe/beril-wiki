@@ -1,0 +1,74 @@
+{
+ "sections": {
+  "compensation-and-regulation-hypotheses": {
+   "claims": {
+    "amr_cofitness_networks:n73": "edit",
+    "amr_cofitness_networks:n74": "edit",
+    "amr_cofitness_networks:n79": "edit",
+    "amr_cofitness_networks:n80": "edit",
+    "amr_cofitness_networks:n81": "edit",
+    "amr_cofitness_networks:n83": "edit",
+    "amr_cofitness_networks:n84": "edit",
+    "amr_environmental_resistome:n94": "edit",
+    "amr_fitness_cost:n25": "edit",
+    "amr_fitness_cost:n26": "edit",
+    "amr_fitness_cost:n36": "edit",
+    "amr_pangenome_atlas:n96": "edit",
+    "module_conservation:n15": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "amr_cofitness_networks:n25": "edit",
+    "amr_cofitness_networks:n26": "edit",
+    "amr_cofitness_networks:n80": "edit",
+    "amr_cofitness_networks:n84": "edit",
+    "discoveries:n223": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "organism-versus-mechanism": {
+   "claims": {
+    "amr_cofitness_networks:n23": "edit",
+    "amr_cofitness_networks:n24": "edit",
+    "amr_cofitness_networks:n25": "edit",
+    "amr_cofitness_networks:n26": "edit",
+    "amr_cofitness_networks:n27": "edit",
+    "amr_cofitness_networks:n5": "edit",
+    "amr_cofitness_networks:n71": "edit",
+    "amr_cofitness_networks:n72": "edit",
+    "amr_strain_variation:n66": "edit",
+    "discoveries:n223": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "tensions": {
+   "claims": {
+    "amr_fitness_cost:n25": "edit",
+    "amr_fitness_cost:n26": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

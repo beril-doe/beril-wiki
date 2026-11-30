@@ -1,0 +1,66 @@
+{
+ "sections": {
+  "groundwater-stability-over-9-days": {
+   "claims": {
+    "discoveries:n184": "edit",
+    "enigma_sso_asv_ecology:n135": "edit",
+    "enigma_sso_asv_ecology:n73": "edit",
+    "enigma_sso_asv_ecology:n74": "edit",
+    "enigma_sso_asv_ecology:n76": "edit",
+    "enigma_sso_asv_ecology:n77": "edit",
+    "enigma_sso_asv_ecology:n78": "edit",
+    "enigma_sso_asv_ecology:n79": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "interpretation": {
+   "claims": {
+    "enigma_sso_asv_ecology:n135": "edit",
+    "enigma_sso_asv_ecology:n80": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "discoveries:n184": "edit",
+    "enigma_sso_asv_ecology:n73": "edit",
+    "enigma_sso_asv_ecology:n74": "edit",
+    "enigma_sso_asv_ecology:n77": "edit",
+    "enigma_sso_asv_ecology:n78": "edit",
+    "enigma_sso_asv_ecology:n81": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "limits-sediments-and-time": {
+   "claims": {
+    "enigma_sso_asv_ecology:n144": "edit",
+    "enigma_sso_asv_ecology:n153": "edit",
+    "enigma_sso_asv_ecology:n81": "edit",
+    "enigma_sso_asv_ecology:n82": "edit",
+    "lab_field_ecology:n30": "edit",
+    "lab_field_ecology:n45": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

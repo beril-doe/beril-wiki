@@ -1,0 +1,114 @@
+{
+ "sections": {
+  "desulfovibrio-vulgaris-hildenborough-dvh-lab-classes": {
+   "claims": {
+    "field_vs_lab_fitness:n11": "edit",
+    "field_vs_lab_fitness:n12": "edit",
+    "field_vs_lab_fitness:n121": "edit",
+    "field_vs_lab_fitness:n22": "edit",
+    "field_vs_lab_fitness:n23": "edit",
+    "field_vs_lab_fitness:n25": "edit",
+    "field_vs_lab_fitness:n76": "edit",
+    "field_vs_lab_fitness:n77": "edit",
+    "field_vs_lab_fitness:n78": "edit",
+    "field_vs_lab_fitness:n79": "edit",
+    "field_vs_lab_fitness:n80": "edit",
+    "field_vs_lab_fitness:n81": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "evidence-against-core-enrichment-across-22-organisms": {
+   "claims": {
+    "metal_fitness_atlas:n1": "edit",
+    "metal_fitness_atlas:n103": "edit",
+    "metal_fitness_atlas:n2": "edit",
+    "metal_fitness_atlas:n92": "edit",
+    "pathway_capability_dependency:n31": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "evidence-that-resistance-genes-are-accessory": {
+   "claims": {
+    "amr_environmental_resistome:n94": "edit",
+    "amr_fitness_cost:n64": "edit",
+    "amr_fitness_cost:n79": "edit",
+    "amr_pangenome_atlas:n82": "edit",
+    "amr_pangenome_atlas:n91": "edit",
+    "lab_field_ecology:n34": "edit",
+    "prophage_amr_comobilization:n45": "edit",
+    "prophage_amr_comobilization:n69": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "amr_pangenome_atlas:n82": "edit",
+    "metal_fitness_atlas:n1": "edit",
+    "metal_fitness_atlas:n103": "edit",
+    "metal_fitness_atlas:n94": "edit",
+    "metal_fitness_atlas:n99": "edit",
+    "metal_specificity:n22": "edit",
+    "metal_specificity:n96": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "reconciling-the-two": {
+   "claims": {
+    "counter_ion_effects:n101": "edit",
+    "counter_ion_effects:n152": "edit",
+    "metal_cross_resistance:n34": "edit",
+    "metal_cross_resistance:n36": "edit",
+    "metal_cross_resistance:n42": "edit",
+    "metal_fitness_atlas:n94": "edit",
+    "metal_fitness_atlas:n99": "edit",
+    "metal_specificity:n22": "edit",
+    "metal_specificity:n23": "edit",
+    "metal_specificity:n96": "edit",
+    "metal_specificity:n98": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "tensions": {
+   "claims": {
+    "field_vs_lab_fitness:n25": "edit",
+    "field_vs_lab_fitness:n78": "edit",
+    "functional_dark_matter:n451": "edit",
+    "metal_fitness_atlas:n1": "edit",
+    "metal_fitness_atlas:n2": "edit",
+    "metal_fitness_atlas:n92": "edit",
+    "metal_fitness_atlas:n99": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

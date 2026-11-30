@@ -1,42 +1,44 @@
 ---
 type: "Organism"
-description: "Human gut bacterium whose apparent Crohn's-disease enrichment in IBD metagenome re-analyses moved from a flagged protective-species paradox to a confound-free CD-up call after feature-leakage repair."
+description: "Bile-acid 7α-dehydroxylating gut bacterium whose Crohn's disease enrichment was falsely called in pooled analysis."
 sources: ["summaries/discoveries.md", "summaries/ibd_phage_targeting__REPORT.md", "summaries/pitfalls.md"]
+aliases: ["C. scindens"]
 ---
 # Clostridium scindens
 
-*Clostridium scindens* is the named gut species at the centre of the apparent Crohn's-disease (CD) enrichment paradox in the IBD metagenome re-analyses [src: ibd_phage_targeting]. The central digest describes it as a protective species: a secondary bile-acid producer via 7α-dehydroxylation, a TGR5 activator, present at ~79 % prevalence in healthy individuals, and an inhibitor of *C. difficile* [src: discoveries]. It is also one of the named organisms in the ecotype feature-leakage analysis [src: pitfalls].
+*Clostridium scindens* (also *C. scindens*) is a bile-acid 7α-dehydroxylating gut bacterium. In the ibd_phage_targeting project, its Crohn's disease (CD) enrichment was first called from pooled analysis. The project then retracted H2c, the claim that within-ecotype stratification resolved the resulting paradox. A confound-free within-substudy analysis confirmed the CD enrichment. [src: discoveries, ibd_phage_targeting] The evidence comes from one project and its digests, not from independent reports.
 
-## Aliases
+## Key facts
 
-- Aliases: *C. scindens*, *Clostridium scindens* [src: discoveries]
+- The digest describes *C. scindens* as a protective species. It makes secondary bile acids by 7α-dehydroxylation, activates TGR5, has ~79 % prevalence in healthy individuals and inhibits *C. difficile*. [src: discoveries]
+- The *bai* operon mechanism of 7α-dehydroxylation is established in *Clostridium scindens*-like bacteria. [src: ibd_phage_targeting] See [[concepts/bile-acid-7-dehydroxylation-deficit-and-the-ecological-cost-of-targeting-bile-acid-transforming-species]].
+- *C. scindens* fails the NB05 protective-analog exclusion because it is on the curated protective list. [src: ibd_phage_targeting]
 
-## Bile-acid metabolism
+## The pooled enrichment call
 
-The report cites the `bai` operon of *Clostridium scindens*-like bacteria as the mechanism of bile-acid 7α-dehydroxylation, and treats it as the literature anchor for the NB09c bile-acid network finding [src: ibd_phage_targeting]. See [[entities/bile-acid-7alpha-dehydroxylation]].
+A preliminary pooled Mann-Whitney differential-abundance analysis called *C. scindens* CD-enriched at log₂FC +2.67. This contradicted its protective role. [src: discoveries, ibd_phage_targeting]
 
-## The CD-enrichment call and its re-analysis
+The report considered three explanations: a compositional artifact, strain heterogeneity and ecotype mixing in the pooled analysis. [src: ibd_phage_targeting] The digest gives these mechanisms:
+- Loss of Ruminococcaceae in severe patients inflates the relative abundance of surviving *C. scindens*. [src: discoveries]
+- Not all strains carry the *bai* operon, so species presence does not mean functional presence. [src: discoveries]
+- Pooled analysis averages across patient subgroups with different microbiomes. [src: discoveries]
 
-The v2 preliminary IBD report (2026-03-28) called *C. scindens* CD-enriched at log₂FC = +2.67 from pooled Mann-Whitney differential abundance (DA — testing whether a taxon's abundance differs between groups), a direct conflict with its documented protective role and ~79 % healthy prevalence; three explanations were considered possible at that stage — compositional artifact, strain heterogeneity, and ecotype mixing in the pooled analysis [src: discoveries, ibd_phage_targeting]. See [[entities/mann-whitney-u-test]].
+The digest proposed compositional-aware differential abundance (ANCOM-BC, MaAsLin2 or LinDA) within patient ecotypes as the fix. [src: discoveries]
 
-The preliminary interpretation spelled the three candidate mechanisms out as reasons the call was false: (1) compositional / relative-abundance artifact — Ruminococcaceae loss in severe patients inflates the relative abundance of surviving *C. scindens* strains; (2) strain heterogeneity — not all *C. scindens* strains carry the `bai` operon, so species-level presence ≠ functional presence; (3) ecotype mixing — pooled analysis averages across patient subgroups with different microbiomes [src: discoveries].
+In NB00, *C. scindens* stayed CD-enriched under both methods tested (raw log₂FC +5.66; CLR Δ +1.25). The report concluded that compositional correction alone is insufficient and that strain heterogeneity and ecotype mixing remained possible. CLR is the centered log-ratio. [src: ibd_phage_targeting]
 
-At that point compositional-aware DA (ANCOM-BC / MaAsLin2 / [[entities/linda]]) run *within* patient ecotypes was only the **proposed** fix, not a reported validation [src: discoveries]. The preliminary false-call framing is in tension with the later within-substudy result below, which found the species genuinely CD↑; the tension is not resolved by averaging the two, and what the digest later retracts is the H2c claim that stratification resolved the paradox, not this analysis proposal [src: discoveries]. Relevant concepts: [[concepts/compositional-robustness-of-differential-abundance-calls]], [[concepts/gut-microbiome-ecotypes-as-patient-strata]].
+## Retraction of the paradox resolution
 
-Compositional correction alone did **not** remove the signal — a null result for explanation (1): *C. scindens* remained CD-enriched under both methods (raw log₂FC +5.66; CLR Δ +1.25, where CLR is the centred log-ratio transform used to blunt compositional bias), leaving strain heterogeneity and ecotype mixing live at that stage [src: ibd_phage_targeting].
+NB04 had called *C. scindens* nonsignificant within both ecotypes. This was the basis of its "paradox resolved" claim (H2c). [src: pitfalls] The report retracts H2c. The nonsignificant call came from feature leakage: samples were clustered on taxon abundances, then the same taxa were tested within clusters. [src: ibd_phage_targeting] The pitfalls digest calls it a self-selection effect. [src: pitfalls] See [[concepts/substudy-nesting-and-feature-leakage-in-pooled-cohort-microbiome-comparisons]].
 
-The report's own implication is that pooled Mann-Whitney on relative abundance is systematically under-sensitive for protective-species depletion, an artifact of compositional bias plus pooled-cohort heterogeneity, and that *C. scindens* is not resolvable at that level; resolution required a design that eliminates study confounding, namely the within-IBD-substudy CD-vs-nonIBD meta-analysis [src: ibd_phage_targeting].
+Two analyses replaced it:
+- **Within-substudy meta-analysis (NB04c).** In the confound-free within-IBD-substudy CD-vs-nonIBD meta-analysis, *C. scindens* is CD↑ with pooled CLR-Δ +1.18, FDR 1e-8 and 4/4 sign concordance across sub-studies. [src: ibd_phage_targeting] The digest says this directly contradicted H2c. [src: discoveries] FDR is the false discovery rate.
+- **Leave-one-species-out refit.** *C. scindens* is CD↑ within both E1 and E3 once it is excluded from the clustering input. [src: discoveries, ibd_phage_targeting] The intervals are E1 CI +0.68, +0.87 and E3 CI +1.13, +1.71. [src: pitfalls] The report states that NB04's nonsignificant result within both ecotypes is contradicted. [src: ibd_phage_targeting]
 
-## Retraction of the "paradox resolved" claim
+The report's reading is that this is not a paradox. It attributes the enrichment to *C. scindens* being more prevalent in the IBD-cohort source studies than in the healthy-cohort source studies in cMD. This is the report's explanation, not a separately tested result. The within-substudy design controls the nesting of healthy-cohort versus IBD-cohort studies in cMD. [src: ibd_phage_targeting]
 
-Before the repair work, NB04 reported a 33-species within-ecotype Tier-A list (18 E1, 15 E3) with the H2c *C. scindens* paradox marked "RESOLVED by stratification"; two rigor-repair notebooks (NB04b + NB04c) then applied three evidence filters to every candidate [src: discoveries].
+## Open Directions
 
-H2c is **retracted**. Under the confound-free within-IBD-substudy CD-vs-nonIBD contrast, *C. scindens* is genuinely CD↑ with pooled CLR-Δ = +1.18, FDR = 1e-8 (FDR — false discovery rate, the multiple-testing-adjusted error rate) and 4/4 sign concordance across sub-studies; the NB04 within-ecotype "n.s." call was a feature-leakage artifact of clustering samples on taxon abundances and then testing the same taxa within cluster, and under leave-one-species-out (LOO) refit *C. scindens* is CD↑ in both E1 and E3 once it is not part of the clustering input — this **contradicts** the earlier paradox-resolution claim rather than qualifying it [src: discoveries, ibd_phage_targeting]. See [[concepts/selection-on-outcome-leakage]] and [[concepts/ecotype-clustering-validity]].
-
-The pitfalls digest records the reversal with intervals: *C. scindens* went from NB04 "n.s. within both ecotypes" (the basis for the "paradox RESOLVED" claim) to CD↑ in both E1 (CI +0.68, +0.87) and E3 (CI +1.13, +1.71) under LOO, making the within-ecotype n.s. call a self-selection effect [src: pitfalls].
-
-The same confound-free analysis reversed several other NB04 within-ecotype calls — *F. prausnitzii*, *R. hominis* and *L. eligens* had been called CD↑ within both E1 and E3 and are CD↓ under the confound-free design — so the *C. scindens* reversal is part of a systematic artifact of feature leakage plus the substudy × diagnosis confound, not an isolated species-level correction; critically, both compositional-bias-aware DA methods tried on the within-ecotype subsets (CLR-MW and LinDA) share that bias, so agreement among within-ecotype methods alone does not resolve the direction [src: ibd_phage_targeting].
-
-## Status as an intervention target
-
-Despite being CD↑ under the confound-free design, *C. scindens* was excluded at the A4 screening step on the curated protective list, alongside *Anaerostipes hadrus* (−0.32 confound-free effect) and *Roseburia faecis* (−2.74 effect) [src: ibd_phage_targeting]. This bears on [[concepts/ecological-cost-of-microbiome-target-depletion]].
+- Test whether *bai*-operon carriage differs between CD and non-IBD strains, using strain-level genomes. This would address the strain-heterogeneity explanation.
+- Run ANCOM-BC, MaAsLin2 or LinDA within substudies to check that the +1.18 CLR-Δ holds under compositional-aware methods.
+- Compare *C. scindens* prevalence by source study to test the report's prevalence explanation directly.

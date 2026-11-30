@@ -1,0 +1,79 @@
+{
+ "sections": {
+  "general-caveats-on-fitness-as-evidence": {
+   "claims": {
+    "adp1_triple_essentiality:n5": "edit",
+    "annotation_gap_discovery:n1": "edit",
+    "annotation_gap_discovery:n87": "edit",
+    "annotation_gap_discovery:n88": "edit",
+    "aromatic_catabolism_network:n68": "edit",
+    "functional_dark_matter:n502": "edit",
+    "lab_field_ecology:n28": "edit",
+    "metabolic_capability_dependency:n73": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "enigma_carbon_census_1:n174": "edit",
+    "enigma_carbon_census_1:n4": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "limits-for-target-isolates": {
+   "claims": {
+    "enigma_carbon_census_1:n171": "edit",
+    "enigma_carbon_census_1:n174": "edit",
+    "enigma_carbon_census_1:n19": "edit",
+    "enigma_carbon_census_1:n30": "edit",
+    "enigma_carbon_census_1:n4": "edit",
+    "enigma_carbon_census_1:n50": "edit",
+    "enigma_carbon_census_1:n55": "edit",
+    "enigma_carbon_census_1:n73": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "related-evidence-from-another-project": {
+   "claims": {
+    "adp1_triple_essentiality:n76": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "the-measured-fitness-route-in-the-enigma-carbon-census": {
+   "claims": {
+    "enigma_carbon_census_1:n1": "edit",
+    "enigma_carbon_census_1:n209": "edit",
+    "enigma_carbon_census_1:n227": "edit",
+    "enigma_carbon_census_1:n236": "edit",
+    "enigma_carbon_census_1:n251": "edit",
+    "enigma_carbon_census_1:n3": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

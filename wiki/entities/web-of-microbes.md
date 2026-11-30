@@ -1,65 +1,77 @@
 ---
 type: "Dataset"
-description: "Exometabolomics database linking microbial compounds to organism observations"
-sources: ["summaries/fw300_metabolic_consistency__REPORT.md", "summaries/genotype_to_phenotype_enigma__REPORT.md", "summaries/pitfalls.md", "summaries/webofmicrobes_explorer__REPORT.md"]
+description: "Curated growth observations across organisms, held as kescience_webofmicrobes."
+sources: ["summaries/berdl_data_atlas__REPORT.md", "summaries/discoveries.md", "summaries/fw300_metabolic_consistency__REPORT.md", "summaries/genotype_to_phenotype_enigma__REPORT.md", "summaries/pitfalls.md", "summaries/webofmicrobes_explorer__REPORT.md"]
+aliases: ["WoM", "kescience_webofmicrobes"]
 ---
 # Web of Microbes
 
-## Identity
+Web of Microbes (WoM; held as kescience_webofmicrobes) is a curated collection of growth and exometabolomic observations. It holds 10,744 observations across 37 organisms. [src: berdl_data_atlas, webofmicrobes_explorer] It is a small, single-laboratory, 2018 snapshot that records production but not consumption. [src: webofmicrobes_explorer, pitfalls]
 
-**Canonical name:** Web of Microbes. [src: fw300_metabolic_consistency]
+## Key facts
 
-**Known alias:** WoM. [src: fw300_metabolic_consistency]
+- Tables used: observation and organism supply the curated growth observations. [src: berdl_data_atlas] Other analyses also use compound, environment and project. [src: fw300_metabolic_consistency]
+- The explorer report uses the kescience_webofmicrobes tables compound, environment, organism, project and observation for metabolite production/excretion profiles, described as exometabolomics data. [src: webofmicrobes_explorer]
+- For curated phenotype work, one report recommends kescience_bacdive ([[entities/bacdive]]) for organismal traits and kescience_webofmicrobes for carbon utilization, joined via ncbi_taxon_id. [src: berdl_data_atlas]
+- Kosina et al. (2018) introduced WoM with the same data analyzed in the explorer report. [src: webofmicrobes_explorer]
+- The explorer report claims the first characterization of WoM in a multi-collection lakehouse context. [src: webofmicrobes_explorer] See [[entities/kbase-data-lakehouse]].
+- The snapshot is frozen in 2018, and newer data lives in GNPS2, not here. [src: pitfalls]
 
-**Stable external identifier:** None was reported in the source documents. [src: fw300_metabolic_consistency]
+## Contents
 
-Web of Microbes is an exometabolomics database used in the FW300-N2E3 metabolic-consistency analysis, alongside [[entities/kescience-fitnessbrowser]], [[entities/bacdive]], and [[entities/gapmind]]. [src: fw300_metabolic_consistency] It was also used in the ENIGMA genotype-to-phenotype study to associate metabolites with growth-predictive genes and Fitness Browser-cognate KOs. [src: genotype_to_phenotype_enigma] A separate exploration characterized a 2018 snapshot and its links to Fitness Browser, ModelSEED, GapMind, and pangenome resources. [src: webofmicrobes_explorer]
+The 37 organisms come from 5 ENIGMA-funded projects. See [[entities/enigma]]. The generated file data/wom_organisms.csv lists these 37 WoM organisms with observation counts and category labels. [src: webofmicrobes_explorer] The groups are:
 
-## Evidence from fw300_metabolic_consistency
+- 6 biocrust isolates, with 5,604 observations in BG11 media, the largest data block. [src: webofmicrobes_explorer]
+- 4 other isolates: Escherichia coli, Zymomonas, Synechococcus and Microcoleus. [src: webofmicrobes_explorer]
+- 10 triculture time-series entries and 2 native microbiome entries. [src: webofmicrobes_explorer]
+- 4 theoretical auxotroph predictions and 1 control. [src: webofmicrobes_explorer]
 
-Web of Microbes identified 58 metabolites that were produced or increased by *Pseudomonas* FW300-N2E3, comprising 27 emerged metabolites and 31 increased metabolites. [src: fw300_metabolic_consistency]
+WoM tracks 589 metabolites, of which 332 (56.4%) are unidentified and carry the Unk_ prefix. [src: webofmicrobes_explorer] The pitfalls digest gives ~56% and advises filtering these out for named-metabolite analyses. [src: pitfalls] The report states that 408 metabolites (69.3% of all 589) show at least one change, in a sentence that refers to 257 identified metabolites. The most active compounds are amino acids (glutamine, proline, phenylalanine) and nucleotides (adenine, adenosine, guanine). [src: webofmicrobes_explorer]
 
-Of the 58 metabolites, 21 could be cross-referenced against at least one other database; 17/21 (81%) were fully concordant across all matched databases, 4/21 (19%) were partially concordant, and none were fully discordant. [src: fw300_metabolic_consistency] The mean concordance score for the 21 testable metabolites was 0.94. [src: fw300_metabolic_consistency] Across 41 individual metabolite-database comparisons, 37 were concordant (90.2%). [src: fw300_metabolic_consistency]
+Generated tables: wom_compounds.csv has 589 rows, wom_environments.csv has 10 rows, and wom_projects.csv has 5 rows with DOIs. [src: webofmicrobes_explorer]
 
-The remaining 37 metabolites, representing 64% of the Web of Microbes observations, were observed only in Web of Microbes and were not tested in BacDive, predicted by GapMind, or used as Fitness Browser conditions for FW300-N2E3. [src: fw300_metabolic_consistency] Web of Microbes was manually matched to 28/58 metabolites (48%) in Fitness Browser carbon or nitrogen-source conditions, 8/58 (14%) in BacDive *P. fluorescens* utilization data, and 13/58 (22%) in GapMind pathway predictions. [src: fw300_metabolic_consistency]
+## Action encoding
 
-The Web of Microbes measurements were exometabolomic observations from FW300-N2E3 grown on R2A rich medium. [src: fw300_metabolic_consistency] The report emphasizes that Web of Microbes metabolite production is not equivalent to growth-based utilization, because exometabolomics can measure overflow metabolism, biosynthetic byproduct release, or active ecological secretion. [src: fw300_metabolic_consistency]
+WoM uses a 4-action system whose meaning differs between the control and organism entries. [src: webofmicrobes_explorer, pitfalls] Interpreting a code needs the actor, and mixing the two meanings is wrong. [src: pitfalls] The E/I distinction was not prominently documented and had to be decoded from the data. [src: webofmicrobes_explorer]
 
-The pitfalls audit **refines** interpretation of Web of Microbes organism observations: codes `I` and `E` mean increased and emerged, respectively, while `N` means no change and `D` occasionally means decreased; the binary “produced” definition is `action IN ('I', 'E')`. [src: pitfalls] In the “The Environment” control, however, `D` means detected and `N` means not detected, so actor context is required. [src: pitfalls] The 2018 snapshot **refines** this account by showing 1,338 `I`, 1,155 `E`, and 7,509 `N` organism observations, with `E` and `I` mutually exclusive, while no organism-level decreased or consumption action was present; its control contained 742 `D` and 1,023 `N` observations. [src: webofmicrobes_explorer] The same snapshot contained 589 metabolites, including 332 (56.4%) unidentified compounds with an `Unk_` prefix. [src: webofmicrobes_explorer]
+| Actor | Action | Meaning | Observations |
+|---|---|---|---|
+| Control ("The Environment") | D | Detected in starting medium [src: discoveries] | 742 [src: webofmicrobes_explorer] |
+| Control | N | Not detected [src: discoveries] | 1,023 [src: webofmicrobes_explorer] |
+| Organisms | I | Increased (present in control, level went up) [src: discoveries] | 1,338 [src: webofmicrobes_explorer] |
+| Organisms | E | Emerged (absent from medium, now detected, de novo production) [src: discoveries] | 1,155 [src: webofmicrobes_explorer] |
+| Organisms | N | No significant change | 7,509 [src: webofmicrobes_explorer] |
 
-The ENIGMA analysis **supports and refines** this production-versus-utilization distinction: with n = 6 strains, multivariate gradient-boosted decision-tree modeling failed to predict growth from Web of Microbes data (AUC = 0.500), whereas univariate per-metabolite point-biserial correlations identified 940 strong associations with |r| > 0.7 across all 62 variable metabolites—454 production relationships and 486 consumption relationships. [src: genotype_to_phenotype_enigma]
+E and I are mutually exclusive, with zero overlap across all 10,744 observations. [src: discoveries, webofmicrobes_explorer, pitfalls]
 
-Those associations used a focused set of 156 Fitness Browser-cognate KOs and included K01048 with taurine production, K05710 with thymine production, K02613 with lactate consumption, and K07334 with hypoxanthine consumption. [src: genotype_to_phenotype_enigma] Growth-predictive KOs and metabolite-production-associated KOs had Spearman rho = 0.043, which **supports** the interpretation that these datasets address different biological questions rather than providing interchangeable evidence. [src: genotype_to_phenotype_enigma]
+### Producing a binary label
 
-## Key cross-database observations
+A raw action selection does not give a binary produced/consumed label. The genotype_to_phenotype_enigma notebooks NB02 and NB08 define produced as action IN ('I', 'E'). That counts compounds that increased in supernatant or emerged from below the detection limit to reach detection. Including N makes every strain look like a production generalist and collapses the signal. Excluding E misses genuinely novel production. [src: pitfalls]
 
-Tryptophan was increased in the Web of Microbes exometabolome, while Fitness Browser recorded 231 genes with significant fitness effects on tryptophan and GapMind predicted a complete tryptophan-biosynthesis pathway. [src: fw300_metabolic_consistency] The same analysis found that 0 of 50 *P. fluorescens* strains in BacDive utilized tryptophan as a carbon source, making tryptophan the strongest production-versus-utilization discordance associated with the Web of Microbes data. [src: fw300_metabolic_consistency]
+## Production without consumption
 
-Malate was increased in Web of Microbes, involved 92 Fitness Browser genes, was utilized by 49/49 BacDive strains (100%), and had a complete GapMind pathway prediction. [src: fw300_metabolic_consistency]
+The 2018 snapshot has no Decreased (consumption) action for any organism. All 742 D observations belong to the control, so the database records production but not consumption. [src: discoveries, webofmicrobes_explorer] This is by design, not a query bug. The pitfalls digest also lists D as occasionally meaning decreased in the observation.action field. [src: pitfalls] The explorer report and the discoveries digest state that no organism has such an action. [src: webofmicrobes_explorer, discoveries] See [[concepts/production-versus-consumption-coverage-in-exometabolomic-databases]].
 
-Arginine was increased in Web of Microbes, involved 270 Fitness Browser genes, was utilized by 40/48 BacDive strains (83%), and had a complete GapMind pathway prediction. [src: fw300_metabolic_consistency]
+## Links to Fitness Browser and ModelSEED
 
-Valine emerged in Web of Microbes, involved 160 Fitness Browser genes, was utilized by 1/1 BacDive strain, and had a complete GapMind pathway prediction. [src: fw300_metabolic_consistency]
+Two WoM organisms are exact strain matches to Fitness Browser (FB) organisms. Pseudomonas sp. FW300-N2E3 matches pseudo3_N2E3, with 5,854 genes and 211 experiments. Pseudomonas sp. GW456-L13 matches pseudo13_GW456_L13, with 5,243 genes and 106 experiments. E. coli BW25113 is the same strain as Keio, which enables direct metabolite-to-gene-fitness linking. [src: discoveries] See [[entities/pseudomonas-fluorescens-fw300-n2e3]], [[entities/pseudomonas-sp-gw456-l13]], [[entities/escherichia-coli]] and [[concepts/matching-exometabolite-profiles-to-gene-fitness-experiments]].
 
-The newer exploration **supports** the feasibility of metabolite-to-fitness analyses: for `pseudo3_N2E3`, 19 WoM-produced metabolites matched Fitness Browser carbon or nitrogen-source experiments, including lactate, malate, arginine, tryptophan, valine, lysine, threonine, trehalose, and other amino acids and nucleotides; 5 were `E` products and 14 were `I` metabolites. [src: webofmicrobes_explorer] It also identified direct Fitness Browser matches for *Pseudomonas* FW300-N2E3 and GW456-L13, with 5,854 genes and 211 experiments and 5,243 genes and 106 experiments, respectively. [src: webofmicrobes_explorer]
+For the matched organisms, FB carbon-source experiments test metabolites that WoM detects as produced, with 109 metabolite-condition name overlaps. [src: discoveries]
 
-## Cross-database integration and limitations
+Of 257 identified (non-unknown) WoM compounds, 69 match ModelSEED molecules by exact name and 107 by formula. That totals 176 (68.5%), which enables reaction-level annotation for the majority of metabolites. [src: discoveries] See [[concepts/compound-identifier-ambiguity-in-linking-metabolites-to-metabolic-models]].
 
-Only 21/58 Web of Microbes metabolites (36%) could be tested against another database, and only 3 metabolites had four-way coverage across Web of Microbes, Fitness Browser, BacDive, and GapMind. [src: fw300_metabolic_consistency] The Web of Microbes R2A rich-medium measurements and Fitness Browser minimal-medium single-substrate experiments differ in growth conditions, limiting direct comparison of production and fitness results. [src: fw300_metabolic_consistency]
+## Use in downstream projects
 
-Manual name matching may have missed additional Web of Microbes correspondences because of nomenclature differences, although excluding two approximate Fitness Browser matches changed the mean concordance score only from 0.937 to 0.930. [src: fw300_metabolic_consistency] The 2018 exploration **refines** the integration assessment: of 257 identified, non-unknown compounds, 69 (26.8%) had definitive ModelSEED links by exact name matching, while 107 (41.6%) had formula-only links; the latter expanded to 900 ModelSEED molecules, leaving 81 unmatched (31.5%), so formula matches are candidate sets rather than definitive identifications. [src: webofmicrobes_explorer]
+### FW300-N2E3 consistency
 
-The ENIGMA Web of Microbes analysis was limited to n = 6 strains for the multivariate model and 62 variable metabolites; its reported correlations therefore do not establish causal metabolite effects. [src: genotype_to_phenotype_enigma] The 2018 snapshot was additionally small—37 organisms (20 experimental organisms)—and came from a single laboratory. [src: webofmicrobes_explorer]
+The full WoM profile for FW300-N2E3 has 105 rows in data/wom_profile.tsv. Cross-database matching started from 58 WoM metabolites, 27 Emerged and 31 Increased. Of these, 21 could be cross-referenced against at least one other database. Among these 21, 17 (81%) were fully concordant, 4 (19%) were partially concordant, and none were fully discordant, with a mean concordance score of 0.94. [src: fw300_metabolic_consistency] See [[concepts/cross-database-concordance-of-metabolite-evidence]].
 
-The pitfalls findings **support** cautious use of Web of Microbes action codes and **refine** cross-database interpretation: the four-valued BacDive utilization vocabulary (`+`, `-`, `produced`, and `+/-`) is not binary, and for *Pseudomonas fluorescens*, indole had 60 “produced” entries but only 1 actual utilization test. [src: pitfalls] Consequently, only explicit `+` and `-` observations should enter utilization percentages. [src: pitfalls]
+The WoM measurements used R2A rich medium, whereas FB used minimal medium with single C/N sources. Some WoM metabolites may therefore only be produced on rich media. [src: fw300_metabolic_consistency] See [[entities/r2a-medium]].
 
-The 2018 export **contrasts with** the expected richer current resource because it contains no organism consumption action; this prevents the stronger test of whether consumed metabolites predict gene essentiality. [src: webofmicrobes_explorer] GapMind matching was blocked by internal pathway identifiers rather than simple metabolite names, and species-level pangenome matching requires strain-to-genome mapping, although genus-level pangenome representation was available for all WoM organism genera. [src: webofmicrobes_explorer]
+### Gene-metabolite association in ENIGMA
 
-The Web of Microbes results feed the cross-database synthesis in [[concepts/multi-omics-integration]] and the evidence-joining analysis in [[concepts/cross-tenant-data-bridging]]. [src: fw300_metabolic_consistency]
+The ENIGMA study uses WoM exometabolomics for 6 strains. The data are 630 metabolite observations, with 105 compounds per strain. Multivariate GBDT (gradient boosted decision tree) prediction fails on this set. Univariate per-metabolite correlation succeeds. It recovers 940 mechanistic gene-metabolite associations (454 production, 486 consumption) across all 62 variable metabolites. The features are an FB-cognate set of 156 KOs (KEGG orthologs). These are KOs with significant rich-media fitness in Pseudomonas FB anchors that are also variable across the 6 WoM strains. [src: genotype_to_phenotype_enigma] See [[concepts/gene-metabolite-association-discovery-in-small-exometabolomic-datasets]].
 
-## Source
+## Limits
 
-- [[summaries/fw300_metabolic_consistency__REPORT]] — metabolic consistency analysis integrating Web of Microbes, Fitness Browser, BacDive, and GapMind. [src: fw300_metabolic_consistency]
-- [[summaries/genotype_to_phenotype_enigma__REPORT]] — genotype-to-phenotype modeling linking exometabolomics associations with growth and gene features. [src: genotype_to_phenotype_enigma]
-- [[summaries/pitfalls]] — database interpretation, action-code semantics, and utilization-coding safeguards. [src: pitfalls]
-- [[summaries/webofmicrobes_explorer__REPORT]] — 2018 Web of Microbes snapshot, action semantics, compound-link quality, and cross-collection integration. [src: webofmicrobes_explorer]
+The data are small (37 organisms, 5 projects) and come from a single laboratory. See [[concepts/taxonomic-and-single-laboratory-coverage-limits-of-exometabolomic-data]]. The 37 organisms (20 experimental) are too few for statistical analyses across organism groups. [src: webofmicrobes_explorer]

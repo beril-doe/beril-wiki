@@ -1,34 +1,24 @@
 ---
 type: "Organism"
-description: "Bacterial genus enriched during sequential lignin passage"
-sources: ["summaries/lignin_community_enrichment__REPORT.md"]
+description: "Bacterial genus known for degrading aromatics including phenylpropanoids, enriched in Round 2 groups."
+sources: ["summaries/enigma_carbon_census_1__REPORT.md", "summaries/lignin_community_enrichment__REPORT.md"]
 ---
 # Comamonas
 
-## What this entity is
+Comamonas is a bacterial genus known for degrading aromatic compounds, including phenylpropanoids. [src: lignin_community_enrichment] Two projects bear on it: a carbon census of genomes (ENIGMA) and a lignin-enrichment community experiment. See [[summaries/enigma_carbon_census_1__REPORT]] and [[summaries/lignin_community_enrichment__REPORT]].
 
-**Canonical name:** Comamonas. [src: lignin_community_enrichment]
+## Key facts
 
-**Known aliases:** No aliases were reported in this document. [src: lignin_community_enrichment]
+- Comamonas is known for degrading aromatic compounds including phenylpropanoids. [src: lignin_community_enrichment]
+- The lignin-enrichment report labels it an aromatic compound degrader. [src: lignin_community_enrichment]
+- In the ENIGMA Carbon Census, Comamonas is one of the high-versatility genera, listed with Polaromonas, Alcaligenes, Burkholderia, Paraburkholderia and Hydrogenophaga. [src: enigma_carbon_census_1] The census also finds that Burkholderiales dominate utilizer counts (see [[entities/burkholderiales]]). [src: enigma_carbon_census_1]
 
-**Stable external identifier:** No stable external identifier was reported in this document. [src: lignin_community_enrichment]
+## Enrichment in lignin cultures
 
-Comamonas is a bacterial genus detected in the lignin-enrichment community experiment. [src: lignin_community_enrichment]
+Comamonas was low in the base community (0.1%) and enriched 17–51x in Round 2 bacterial groups (3.6–5.1%). In the bacterial L-versus-LC comparison, it was enriched in L with CLR (centered log-ratio) effect -6.8. The report links this later-passage enrichment to Kanokratana et al. (2018, PMID 29169786, PubMed identifier), who found Comamonas to be a major genus in Napier-grass-enriched lignocellulose-degrading consortia. [src: lignin_community_enrichment] See [[concepts/labile-carbon-effects-on-lignin-degrading-community-structure]].
 
-## Evidence from lignin passage
+## Catabolic capacity in the ENIGMA Carbon Census
 
-Comamonas increased from 0.1% in the base bacterial community to 3.6–5.1% in Round-2 groups, corresponding to a reported 17–51× enrichment. [src: lignin_community_enrichment]
+The census supports phylogenetic concentration of utilizers. Burkholderiales dominate utilizer counts, and the high-versatility genera Polaromonas, Alcaligenes, Burkholderia, Paraburkholderia, Comamonas and Hydrogenophaga cluster in that order. [src: enigma_carbon_census_1]
 
-Its enrichment during sequential passage supports [[concepts/condition-specific-fitness]] by showing that the abundance of a bacterial genus depended on the lignin and labile-carbon history of the community. [src: lignin_community_enrichment]
-
-Comamonas was also conditionally responsive in the L-versus-LC comparison, where it was enriched in lignin-only communities with a CLR effect of -6.8. [src: lignin_community_enrichment]
-
-The reported abundance and CLR effects are taxonomic associations rather than direct measurements of lignin-degradation genes or pathway activity. [src: lignin_community_enrichment]
-
-## Relation to ecological memory
-
-The persistence of Comamonas enrichment into Round-2 communities contributes to the study’s broader evidence for history-dependent community restructuring, which is synthesized under [[concepts/ecological-memory]]. [src: lignin_community_enrichment]
-
-## Source
-
-- [[summaries/lignin_community_enrichment__REPORT]] — summary of the lignin-enrichment and sequential-passage experiment. [src: lignin_community_enrichment]
+Comamonas spans two capacities: 3-hydroxybenzoate at 92% and 4-hydroxybenzaldehyde at 85%. These fractions are counted only among depot genomes that already carry some catabolic call. They show specialization within the called set, not absolute prevalence across all Comamonas genomes. [src: enigma_carbon_census_1] See [[concepts/taxonomic-distribution-of-aromatic-compound-catabolism]].

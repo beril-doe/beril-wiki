@@ -1,0 +1,93 @@
+{
+ "sections": {
+  "fragile-temporary-views": {
+   "claims": {
+    "pitfalls:n171": "edit",
+    "pitfalls:n172": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "key-facts": {
+   "claims": {
+    "gene_function_ecological_agora:n589": "edit",
+    "pitfalls:n232": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "gene_function_ecological_agora:n589": "edit",
+    "pitfalls:n137": "edit",
+    "pitfalls:n171": "edit",
+    "pitfalls:n232": "edit",
+    "pitfalls:n250": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "pandas-conversion-problems": {
+   "claims": {
+    "gc_ecotype_ecology:n166": "edit",
+    "gc_ecotype_ecology:n167": "edit",
+    "pitfalls:n450": "edit",
+    "pitfalls:n451": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "process-loss-and-recovery": {
+   "claims": {
+    "pitfalls:n233": "edit",
+    "pitfalls:n234": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "result-size-caps": {
+   "claims": {
+    "pitfalls:n250": "edit",
+    "pitfalls:n251": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "sql-strictness": {
+   "claims": {
+    "pitfalls:n137": "edit",
+    "pitfalls:n138": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

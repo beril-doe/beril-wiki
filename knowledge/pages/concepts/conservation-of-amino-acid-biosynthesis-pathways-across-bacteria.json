@@ -1,0 +1,123 @@
+{
+ "sections": {
+  "caveats": {
+   "claims": {
+    "annotation_gap_discovery:n89": "edit",
+    "essential_metabolome:n39": "edit",
+    "nmdc_community_metabolic_ecology:n103": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "conservation-in-seven-organisms": {
+   "claims": {
+    "essential_metabolome:n1": "edit",
+    "essential_metabolome:n11": "edit",
+    "essential_metabolome:n12": "edit",
+    "essential_metabolome:n13": "edit",
+    "essential_metabolome:n14": "edit",
+    "essential_metabolome:n15": "edit",
+    "essential_metabolome:n16": "edit",
+    "essential_metabolome:n17": "edit",
+    "essential_metabolome:n2": "edit",
+    "essential_metabolome:n37": "edit",
+    "essential_metabolome:n38": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "essential_metabolome:n1": "edit",
+    "essential_metabolome:n52": "edit",
+    "essential_metabolome:n54": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "tensions": {
+   "claims": {
+    "essential_metabolome:n1": "edit",
+    "essential_metabolome:n51": "edit",
+    "metabolic_capability_dependency:n35": "edit",
+    "metabolic_capability_dependency:n36": "edit",
+    "metabolic_capability_dependency:n37": "edit",
+    "pathway_capability_dependency:n48": "edit",
+    "pathway_capability_dependency:n50": "edit",
+    "pathway_capability_dependency:n51": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "the-serine-gap-in-desulfovibrio-vulgaris": {
+   "claims": {
+    "essential_metabolome:n1": "edit",
+    "essential_metabolome:n3": "edit",
+    "essential_metabolome:n42": "edit",
+    "essential_metabolome:n43": "edit",
+    "essential_metabolome:n44": "edit",
+    "essential_metabolome:n45": "edit",
+    "essential_metabolome:n46": "edit",
+    "essential_metabolome:n47": "edit",
+    "essential_metabolome:n48": "edit",
+    "essential_metabolome:n49": "edit",
+    "essential_metabolome:n50": "edit",
+    "essential_metabolome:n51": "edit",
+    "essential_metabolome:n6": "edit",
+    "essential_metabolome:n7": "edit",
+    "essential_metabolome:n74": "edit",
+    "essential_metabolome:n75": "edit",
+    "essential_metabolome:n8": "edit",
+    "essential_metabolome:n9": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "variation-beyond-this-sample": {
+   "claims": {
+    "essential_metabolome:n2": "edit",
+    "essential_metabolome:n53": "edit",
+    "essential_metabolome:n54": "edit",
+    "essential_metabolome:n55": "edit",
+    "functional_dark_matter:n23": "edit",
+    "metabolic_capability_dependency:n35": "edit",
+    "metabolic_capability_dependency:n36": "edit",
+    "metabolic_capability_dependency:n37": "edit",
+    "metabolic_capability_dependency:n64": "edit",
+    "metabolic_capability_dependency:n90": "edit",
+    "metabolic_capability_dependency:n98": "edit",
+    "pathway_capability_dependency:n48": "edit",
+    "pathway_capability_dependency:n49": "edit",
+    "pathway_capability_dependency:n50": "edit",
+    "pathway_capability_dependency:n51": "edit",
+    "pathway_capability_dependency:n52": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

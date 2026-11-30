@@ -1,0 +1,97 @@
+{
+ "sections": {
+  "a-wider-rhizosphere-module": {
+   "claims": {
+    "discoveries:n721": "edit",
+    "pgp_pangenome_ecology:n135": "edit",
+    "pgp_pangenome_ecology:n136": "edit",
+    "pgp_pangenome_ecology:n5": "edit",
+    "pgp_pangenome_ecology:n6": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "caveats": {
+   "claims": {
+    "lanthanide_methylotrophy_atlas:n167": "edit",
+    "plant_microbiome_ecotypes:n415": "edit",
+    "plant_microbiome_ecotypes:n450": "edit",
+    "plant_microbiome_ecotypes:n46": "edit",
+    "plant_microbiome_ecotypes:n539": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "discoveries:n716": "edit",
+    "pgp_pangenome_ecology:n1": "edit",
+    "pgp_pangenome_ecology:n3": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "nifh-as-a-separate-guild": {
+   "claims": {
+    "discoveries:n720": "edit",
+    "pgp_pangenome_ecology:n10": "edit",
+    "pgp_pangenome_ecology:n14": "edit",
+    "pgp_pangenome_ecology:n7": "edit",
+    "pgp_pangenome_ecology:n76": "edit",
+    "pgp_pangenome_ecology:n8": "edit",
+    "pgp_pangenome_ecology:n9": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "proposed-follow-up-in-the-source-report": {
+   "claims": {
+    "pgp_pangenome_ecology:n131": "edit",
+    "pgp_pangenome_ecology:n132": "edit",
+    "pgp_pangenome_ecology:n137": "edit",
+    "pgp_pangenome_ecology:n138": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "the-pqqc-acds-module": {
+   "claims": {
+    "discoveries:n716": "edit",
+    "pgp_pangenome_ecology:n1": "edit",
+    "pgp_pangenome_ecology:n12": "edit",
+    "pgp_pangenome_ecology:n13": "edit",
+    "pgp_pangenome_ecology:n2": "edit",
+    "pgp_pangenome_ecology:n3": "edit",
+    "pgp_pangenome_ecology:n72": "edit",
+    "pgp_pangenome_ecology:n73": "edit",
+    "pgp_pangenome_ecology:n96": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

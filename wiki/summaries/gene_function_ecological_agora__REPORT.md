@@ -1,958 +1,1890 @@
 ---
 type: "Summary"
-description: "Summary of the Gene Function Ecological Agora project, a GTDB-r214-scale Producer \u00d7 Participation and Sankoff-parsimony atlas of clade \u00d7 KO gene-function innovation and acquisition depth, with its pre-registered hypothesis verdicts, ecological grounding, methodology revisions and caveats."
+description: "Summary of the project Gene Function Ecological Agora."
 doc_type: "short"
 full_text: "sources/gene_function_ecological_agora__REPORT.md"
 ---
 # Gene Function Ecological Agora
 
-## Overview
+This page summarises the report Gene Function Ecological Agora. The report closes Phases 1A, 1B, 2, 3 and 4. The atlas covers 18,989 P1B-qualified species representatives and holds 13.7M (rank × clade × KO) producer/participation scores. Two of four pre-registered hypotheses are confirmed: Mycobacteriaceae × mycolic-acid Innovator-Isolated, and Cyanobacteria × photosystem II (PSII) Innovator-Exchange at class rank. Bacteroidota PUL has a final verdict of qualified pass: its deep-rank absolute-zero criterion was falsified, but the Sankoff diagnostic recovered the signal. The Alm 2006 r ≈ 0.74 reproduction is not reproduced. A multiple-testing pass finds 14 of 16 formal tests survive family-wise Bonferroni correction. [src: gene_function_ecological_agora]
 
-The Gene Function Ecological Agora project completed Phases 1A, 1B, 2 and 3, Phase 4 deliverables P4-D1 through P4-D5, and the NB28 synthesis, across 28 notebooks. It built a GTDB-r214 atlas spanning 18,989 species representatives. The atlas holds 13.74M rank × clade × KO (KEGG Orthology group) producer/participation scores, 17.07M Sankoff-parsimony gain events and 3.94M KO × genus MGE (mobile-genetic-element) machinery records, plus environmental, phenotype and gene-neighborhood integrations. Two of four pre-registered hypotheses were confirmed. The first was NB12 Mycobacteriaceae × mycolic-acid Innovator-Isolated. The second was NB16 Cyanobacteria × PSII (photosystem II) Innovator-Exchange at class rank. The headline states that both confirmed hypotheses survived D2 annotation-density residualization and were grounded in expected biomes at p < 10⁻¹¹. One further hypothesis was qualified/reframed, and the Alm 2006 point estimate was not reproduced at GTDB scale. [src: gene_function_ecological_agora]
+## Key Findings
 
-The project’s central methodological framework is Producer × Participation (M5/M6). It classifies clade × function tuples into four categories by producer and participation behavior: Innovator-Isolated, Innovator-Exchange, Sink/Broker-Exchange and Stable. The classification is direction-agnostic. It uses a per-rank null model with prevalence-binned cohorts, which makes it usable at deep ranks where DTL (duplication–transfer–loss) reconciliation is intractable. Its producer_z score measures production rate as paralog expansion above the per-rank null. The categories are deep-rank and direction-agnostic because donor inference was deferred under M25. Sankoff parsimony is a weighted-parsimony reconstruction of gene gains on a tree. Combined with M22 recipient-rank attribution, it gives a tree-aware acquisition-depth signal from 17M gain events on the 18,989-leaf GTDB-r214 species tree, binned as recent / older_recent / mid / older / ancient. It replaced the earlier parent-rank dispersion permutation null, which the NB08c diagnostic identified as the wrong metric. D2 annotation-density residualization found producer_z to be bias-immune (R² = 0.000). consumer_z carried a small bias (R² = 0.053) that did not change any verdict. D2 residualization supplied the bias diagnostics, and leaf_consistency supplied the within-clade-structure diagnostics. [src: gene_function_ecological_agora]
+### Three hypotheses supported (one qualified), one not reproduced
 
-## Phase 2 control reclassification and full-scale KO atlas (NB09c, NB10, NB10b)
+The report's final verdicts on its four pre-registered hypotheses are: Bacteroidota PUL a qualified pass, Mycobacteriaceae mycolic acid supported, PSII supported at class rank, and Alm 2006 not reproduced. [src: gene_function_ecological_agora] NB11 (regulatory versus metabolic) is a separate reframing and is not one of the four. [src: gene_function_ecological_agora] The mycolic and PSII confirmations survive annotation-density residualization and are grounded in expected biomes at p < 10⁻¹¹. [src: gene_function_ecological_agora]
 
-### Adjudication rules and plan v2.7 commitments
+The Mycobacteriaceae result passes at family and order ranks. Producer Cohen's d is 0.309 at family rank and 0.288 at order rank, and both Mann–Whitney p-values are well below α/4 = 0.0125. The order-rank d falls just under the 0.3 threshold, so that test passes on the producer-high, consumer-low and Bonferroni criteria. The mycolic-acid gains are recent-skewed: 79.87% recent, versus 48.79% atlas-wide. [src: gene_function_ecological_agora]
 
-The report states that the Bacteroidota PUL hypothesis remains falsified at the pre-registered absolute-zero criterion (Finding 1B closure, item 2). M12's relative-threshold framing applies only to control-class methodology validation, meaning whether the methodology distinguishes HGT-active classes from housekeeping baselines. It does not apply to hypothesis adjudication. To prevent backsliding, plan v2.7 separates the two uses. The four pre-registered hypotheses (Bacteroidota PUL, Mycobacteriota mycolic-acid, Cyanobacteria PSII, Alm 2006 TCS reproduction) retain absolute-criterion adjudication, and M12 governs methodology QC only. [src: gene_function_ecological_agora]
+The PSII result holds only at class rank, with producer d=+1.50 and consumer d=+0.70. Genus, family and order verdicts are STABLE. The phylum verdict is INNOVATOR-ISOLATED. The class-rank sample is 21 PSII KOs, not 21 independent species. [src: gene_function_ecological_agora] The report keeps the n=21 sample size as a genuine concern. [src: gene_function_ecological_agora] In its response to adversarial review 8 (C9), it explains the rank dependence instead of treating it as a contradiction. The genus, family and order STABLE verdicts are biologically expected, because PSII is a near-universal feature with deep ancestry within Cyanobacteria. The phylum reversal is a substrate artifact: consumer data are insufficient at phylum rank (consumer d is NaN). [src: gene_function_ecological_agora]
 
-The report concedes a circularity in its producer-null validation: natural_expansion is selected for paralog count ≥ 3 and is then tested against a null designed to detect paralog expansion. Plan v2.7 binds M20 in response. M20 is an independent paralog holdout for producer-null validation at Phase 2, sourced from a curation independent of the natural_expansion construction: Pfam clans with documented paralog families per Treangen & Rocha 2011, and KO orthogroups with cross-organism duplicates per the Csurös 2010 Count framework. This is a plan commitment; this section reports no completed M20 result. [src: gene_function_ecological_agora]
+Bacteroidota PUL Innovator-Exchange fails at all 4 deep ranks under the pre-registered absolute-zero criterion. The final disposition is nonetheless a qualified pass, because the Sankoff diagnostic recovers a signal (d=0.15 in NB08c). The final verdict table gives raw p=1×10⁻³, which survives Bonferroni correction. [src: gene_function_ecological_agora] The Alm 2006 point estimate of r ≈ 0.74 did not reproduce at GTDB scale (P4-D3: r=0.10–0.29, n=18,989). Qualitative TCS HK recent-skew at architectural resolution and r=0.67 consumer-side concordance do generalize. [src: gene_function_ecological_agora]
 
-On phylogenetic non-independence, the report argues against adding PIC (phylogenetic independent contrasts). Classical Felsenstein PIC controls for taxon non-independence on per-species traits. Sankoff parsimony (M16, plan v2.6) is intrinsically tree-aware, because per-leaf parsimony (`gain_events / n_present_leaves`) already encodes tree topology. On this argument, PIC stacked on Sankoff would be double-counting. The report names a different residual concern at GTDB scale: UniRef-cluster non-independence. Multiple UniRef50s within a Pfam family inherit related phylogenetic distributions, so a Mann-Whitney test across UniRefs treats them as iid and inflates effective N. Plan v2.7 binds M19 for this: a cluster-bootstrap on UniRefs at Pfam-family granularity (B = 200 resamples per function class), recomputing per-leaf Sankoff Cohen's d (a standardized mean difference) under each bootstrap and reporting a 95% CI. As noted elsewhere on this page, the first-pass M18 test describes its M19 CIs as KO-level resampling within class, and the report does not reconcile the two. The PIC argument is in tension with the review closure below, which lists I3 as an open limit because no PIC correction was implemented. [src: gene_function_ecological_agora]
+### Framework signal is real but small at UniRef50, larger at KO level
 
-### Strict-class housekeeping retest (NB09c)
+The Sankoff parsimony diagnostic recovers the expected direction (p = 2.1×10⁻⁵), but Cohen's d is only 0.146 at UniRef50. The report softened its claim to say UniRef50 gives "small but real" HGT signal. Aggregating to KOs amplified d to 0.665–3.558 for the best pairs on clean tRNA-synthetase and RNAP-core housekeeping. The first pass had 0/9 pairs passing. The pass rests on the narrower housekeeping definition. At full scale, 6/6 strict pairs pass. The recent-to-ancient gain ratio acts as a function-class signature, with CRISPR-Cas at 24.5×. Housekeeping classes are not near 1× in the atlas: tRNA-synthetase is 2.3× (24.7/10.7) and RNAP core is 6.4× (38.5/6.0). [src: gene_function_ecological_agora] In the full atlas, HGT-active classes run 4–10× higher than clean housekeeping. At report v1.8 these ratios were not yet cross-validated against an independent dataset. [src: gene_function_ecological_agora]
 
-The retest reclassified housekeeping by KO range:
-- Ribosomal: `K02860..K02899 ∪ K02950..K02998`, 89 KOs total, 83 in panel.
-- tRNA synthetase: `K01866..K01890`, 25 KOs, 20 in panel.
-- RNAP core: `{K03040, K03043, K03046}`, 3 KOs, all in panel.
-Positive controls were unchanged, because their Pfam-accession matching is more specific than description-match. [src: gene_function_ecological_agora]
+### Regulatory versus metabolic and architectural findings are modest
 
-NB09c reused NB09b's per-KO Sankoff scores directly, with no new tree work, and recomputed pairwise Cohen's d. 6/9 strict pairs PASSED at d ≥ 0.3 with a 95% CI lower bound > 0. Passing pairs (n_pos; n_neg; d; 95% CI; one-sided p):
-- pos_crispr_cas vs neg_trna_synth_strict: 6; 20; +3.558; [+2.93, +21.53]; 4×10⁻⁶.
-- pos_crispr_cas vs neg_rnap_core_strict: 6; 3; +1.905; [+1.47, +11.88]; 0.012.
-- pos_betalac vs neg_trna_synth_strict: 110; 20; +0.812; [+0.72, +0.95]; <10⁻¹⁵.
-- pos_betalac vs neg_rnap_core_strict: 110; 3; +0.753; [+0.67, +0.86]; 0.0017.
-- pos_tcs_hk vs neg_trna_synth_strict: 310; 20; +0.690; [+0.60, +0.88]; <10⁻¹⁵.
-- pos_tcs_hk vs neg_rnap_core_strict: 310; 3; +0.665; [+0.58, +0.85]; 0.0015.
-The tRNA-synth values here (+3.558, +0.812, +0.690) are the NB09c panel values. The d = 0.65, 0.79 and 2.50 cited elsewhere on this page for the tRNA-synth pairs match the full-atlas NB10 rail recorded below. [src: gene_function_ecological_agora]
+NB11 reached "H1 REFRAMED — H0-atlas fallback". No test reaches d ≥ 0.3, and the strong-form asymmetry is not supported. The pools are large, so the effects are genuinely small. The report reads the consumer_z effect (d=−0.211, regulatory KOs more clumped) as the direction the complexity hypothesis predicts. The test table itself labels that same result a small effect in the opposite direction, and it falls short of the pre-registered threshold. See [[concepts/complexity-hypothesis-regulatory-versus-metabolic-gene-transfer-asymmetry]]. Higher architectural diversity per KO correlates with more cross-clade exchange, from a census of 376 KOs. The mechanism is proposed, not established. Phase 3 closed at PASS_MIXED, with consumer concordance r=0.67 and producer concordance r=0.09. [src: gene_function_ecological_agora]
 
-All three pairs against the strict ribosomal class failed and kept negative d (n_pos; n_neg; d; 95% CI; p):
-- pos_betalac vs neg_ribosomal_strict: 110; 83; −0.836; [−1.17, −0.52]; 0.87.
-- pos_crispr_cas vs neg_ribosomal_strict: 6; 83; −0.919; [−1.15, −0.66]; 0.71.
-- pos_tcs_hk vs neg_ribosomal_strict: 310; 83; −1.705; [−2.15, −1.33]; 0.96. [src: gene_function_ecological_agora]
+### Independent grounding and null cross-checks
 
-The report explains that the 3 ribosomal_strict pairs still fail because the K02860-K02899 + K02950-K02998 range is a pre-2000 KEGG-numbering approximation that itself mixes universal r-proteins with accessory variants. Strict-class summaries (n KOs; median Sankoff/n_present; median n_present leaves):
-- neg_ribosomal_strict: 83; 18.83 (q25=0.11, q75=23.13, bimodal); 13.
-- neg_rnap_core_strict: 3; 0.073; 18,758.
-- neg_trna_synth_strict: 20; 0.032; 18,917.
-On the report's reading, tRNA-synth and RNAP core are clean universal housekeeping. Ribosomal_strict is bimodal: about half of its 83 KOs are universal and half are clade-restricted. [src: gene_function_ecological_agora]
+Three findings ground in expected biomes at p < 10⁻¹¹. BacDive anchors confirm two of three, and AlphaEarth environmental clusters confirm all three. Soil enrichment in Mycobacteriaceae was not found (fold 0.88×). Annotation-density residualization changed no verdict. Pangenome openness did not track recent gains across 894 genera (Pearson r = +0.017). The report concludes the two measure distinct phenomena. The two clade-targeted tests are directional but underpowered. [src: gene_function_ecological_agora]
 
-The report's verdict is M18 PASS on the cleanest housekeeping (tRNA-synth + RNAP core). Cohen's d amplifies from 0.146 (UniRef50 NB08c, positive versus all housekeeping) to 0.665–3.558 (KO NB09c, best pairs), which the report calls a 4–25× amplification depending on positive class. It concludes that the substrate-hierarchy claim survives at KO resolution. [src: gene_function_ecological_agora]
+### Methodological self-correction
 
-M21 (a new commitment in plan v2.8) restricts M18-style methodology validation and any d-based metric across Phase 2/3 to tRNA-synth (`K01866..K01890`) + RNAP core (`{K03040, K03043, K03046}`) as canonical clean housekeeping. Ribosomal, under both the description-match and the strict K02860-K02899 + K02950-K02998 range, is judged too contaminated at KO level. It is dropped as load-bearing housekeeping and reported as informational only. The generalizable lesson the report draws is that class detection that worked at UniRef50 (description-match, mostly clean) does not survive KO aggregation, because the 50% majority-vote threshold for "KO is class X" admits accessory members of the class. [src: gene_function_ecological_agora]
+The deliverables tally at the v3.0 Final Synthesis counted 25 methodology revisions (M1–M25). [src: gene_function_ecological_agora] M26, tree-based donor inference at genus rank, was added afterwards, so the final count is 26 documented revisions. [src: gene_function_ecological_agora] The report identifies three pre-registration omissions. It acknowledges that revising the negative-control criterion after seeing data weakens pre-registration discipline. The cumulative revisions show pre-registration was insufficiently calibrated to substrate-resolution behavior. The report treats the revisions as not 26 hypothesis tests. The 2 tests that fail Bonferroni (Mycobacteriaceae × soil; NB11 regulatory-versus-metabolic) are null results already reported. Nine adversarial review rounds were integrated, and REVIEW_9 contributed 3 new useful citations. REVIEW_4, 5 and 7 contained fabricated citations checked via PubMed. [src: gene_function_ecological_agora]
 
-### Full-scale KO atlas and M22 attribution (NB10, NB10b)
+## Report overview and project closure
 
-NB10 (full KO atlas) and NB10b (M22 recipient-rank gain attribution) ran on 18,989 species × 13,062 KOs. They produced 28,008,764 (species, KO) presence rows materialized from MinIO, 13,739,162 (rank, clade, KO) producer/consumer scores across 5 ranks (genus → phylum), 17,073,194 Sankoff parsimony gain events on the GTDB-r214 tree (M16) and 18,988 internal tree nodes. [src: gene_function_ecological_agora]
+The report closes all its research phases. It confirms 2 of 4 pre-registered hypotheses. It reports an informative null at atlas scale for P4-D4. It ends with a multiple-testing check in which 14 of 16 formal tests survive family-wise Bonferroni, and the 2 that do not are reported as null results. [src: gene_function_ecological_agora]
 
-Producer × Participation categories at full scale (tuples; definition):
-- Stable: 11,829,746; low producer + low participation.
-- Innovator-Isolated: 803,196; high producer + low participation.
-- Sink/Broker-Exchange: 741,587; low producer + high participation.
-- Innovator-Exchange: 50,026; high producer + high participation, which the report calls rare and the v2 plan's hardest call.
-- insufficient_data: 314,607; n_clades_with too low for the consumer null.
-Innovator-Exchange constitutes 0.36% of scored tuples. The report calls it the methodology's hardest defensible call without donor inference, since the classification does not infer donors. [src: gene_function_ecological_agora]
+### Project status and confirmed hypotheses
 
-The M18 amplification-gate verdict from NB09c (2.69M-row panel subset) reproduced at full atlas scale: 6/6 strict pairs PASSED Cohen's d ≥ 0.3 with a 95% bootstrap CI lower bound > 0 (n_pos; n_neg; d; 95% CI):
-- pos_crispr_cas vs neg_trna_synth_strict: 6; 21; 2.504; [1.31, 16.16].
-- pos_crispr_cas vs neg_rnap_core_strict: 6; 3; 1.905; [1.55, 11.58].
-- pos_betalac vs neg_trna_synth_strict: 110; 21; 0.792; [0.68, 0.90].
-- pos_betalac vs neg_rnap_core_strict: 110; 3; 0.753; [0.66, 0.86].
-- pos_tcs_hk vs neg_trna_synth_strict: 310; 21; 0.647; [0.54, 0.80].
-- pos_tcs_hk vs neg_rnap_core_strict: 310; 3; 0.665; [0.58, 0.82].
-The tRNA-synth control has n_neg = 21 here, against 20 in the NB09c panel. [src: gene_function_ecological_agora]
+The status header lists Phases 1A, 1B, 2 and 3 as closed. Phase 4 is complete, with P4-D1 through P4-D5 all closed. The two confirmed hypotheses are NB12 Mycobacteriaceae × mycolic-acid Innovator-Isolated and NB16 Cyanobacteria × PSII (photosystem II) Innovator-Exchange at class rank. Both survive D2 residualization and are grounded in expected biomes at p < 10⁻¹¹. P4-D5 performs the D2 annotation-density bias residualization, which the report says closes a long-standing pre-registration debt. [src: gene_function_ecological_agora] See [[entities/mycobacteriaceae]] and [[concepts/clade-level-innovation-signals-and-their-rank-dependence]].
 
-The report asserts that these d values match the NB09c panel-only test almost exactly. It attributes the small drift to slightly different sample composition (NB09c best d = 3.558 with n_pos = 6, n_neg = 20) and says the substrate-hierarchy claim is reconfirmed at full atlas scale. Its summary repeats the point: NB09c (6/9 strict pairs PASS, best d = 3.56) and the NB10 M21 sanity rail (6/6 strict pairs PASS, best d = 2.50) "match within Cohen's d ≤ 0.04 across all comparable pairs". The report's own values contradict that agreement claim for the CRISPR-Cas versus tRNA-synth pair (3.558 in NB09c against 2.504 at full scale), and the effect-size agreement claim should not be relied on. What replicated is the pass verdict, which is a separate claim from effect-size agreement. [src: gene_function_ecological_agora]
-
-Per-rank score distributions for the KO atlas are in `figures/p2_ko_atlas_per_rank.png`. The per-class acquisition-depth distribution over 17M gain events tagged by recipient-rank LCA (lowest common ancestor) is in `figures/p2_m22_acquisition_depth_per_class.png`. [src: gene_function_ecological_agora]
-
-Acquisition depth by control class (recent % = genus-level gain; older_recent %; mid %; older %; ancient % = phylum-or-above; total gains):
-- pos_crispr_cas: 58.7; 27.6; 7.0; 4.3; 2.4; 20,898.
-- pos_tcs_hk: 45.1; 32.9; 10.6; 7.0; 4.4; 518,106.
-- pos_betalac: 44.2; 32.7; 10.7; 7.5; 4.9; 139,000.
-- neg_ribosomal_strict: 38.9; 33.3; 12.4; 9.1; 6.3; 79,168.
-- neg_rnap_core_strict: 38.5; 34.2; 12.2; 9.0; 6.0; 4,086.
-- neg_trna_synth_strict: 24.7; 31.8; 17.5; 15.2; 10.7; 15,060. [src: gene_function_ecological_agora]
+### Ecological and phenotype grounding
 
-Recent-to-ancient ratios as reported:
-- pos_crispr_cas: 58.7 / 2.4 = 24.5. The report calls this highly recent-skewed and consistent with documented HGT activity.
-- pos_tcs_hk: 45.1 / 4.4 = 10.3.
-- pos_betalac: 44.2 / 4.9 = 9.0.
-- neg_ribosomal_strict: 38.9 / 6.3 = 6.2. The report calls this mixed, as expected for the contaminated strict-K range, so it is not a clean control value.
-- neg_rnap_core_strict: 38.5 / 6.0 = 6.4.
-- neg_trna_synth_strict: 24.7 / 10.7 = 2.3. This is the most ancient-skewed class, which the report reads as consistent with universal vertical inheritance. [src: gene_function_ecological_agora]
+The P4-D1 grounding (NB23+24+25) gives these enrichments: [src: gene_function_ecological_agora]
 
-The report states that the recent/ancient ratio for HGT-active classes is 4–10× higher than for clean housekeeping. Its two clean housekeeping classes have different ratios, however: 2.3 for tRNA-synth and 6.4 for RNAP core. Against RNAP core the stated range does not hold uniformly, so the 4–10× comparison should not be treated as established. The earlier statement on this page that housekeeping-strict functions sit at ~1× is likewise not borne out by these per-class ratios. [src: gene_function_ecological_agora]
+- Cyanobacteriia: 2.77× photic aquatic enrichment, p<10⁻⁵². [src: gene_function_ecological_agora]
+- Mycobacteriaceae: 7.88× host-pathogen enrichment, p<10⁻⁴⁵. [src: gene_function_ecological_agora]
+- Bacteroidota: 1.40× gut/rumen enrichment, p<10⁻³⁵. [src: gene_function_ecological_agora]
 
-NB10 and NB10b each needed multiple execution attempts. Long-running Python processes on the JupyterHub instance were killed silently after ~17–25 min of execution, with no error message. The report judges the kill consistent with cluster-scheduler or session-timeout behavior rather than code errors, because the inline 5-rank loop runs in 13 s and the issue only appears inside long-running sessions. That cause is suspected, not established. [src: gene_function_ecological_agora]
+BacDive phenotype anchors confirm mycobacterial aerobic-rod and Bacteroidota saccharolytic profiles. The report says the phenotype anchors confirm the Mycobacteriaceae predictions and the Phase 1B Bacteroidota predictions. AlphaEarth environmental clustering recovers ecological structure, with focal clades concentrated in expected environmental clusters. [src: gene_function_ecological_agora] See [[concepts/ecological-and-phenotypic-grounding-of-gene-flow-signatures]].
 
-The report aligns these depth signatures with literature. All of the following are interpretations, not independent validation:
-- Recent-skewed gains for HGT-active classes align with Smillie et al. 2011 (within-phylum HGT in the human gut microbiome) and Forsberg et al. 2012 (cross-phylum AMR resistome). Bonomo (2017) documents specific β-lactamase families (TEM, CTX-M, NDM, OXA-48) with cross-phylum spread. The report calls the +44.2% recent / 4.9% ancient signature for `pos_betalac` (n=139,000 gain events) the GTDB-scale instantiation of this pattern.
-- CRISPR-Cas recent skew (58.7% recent, 24.5× ratio) aligns with Metcalf et al. 2014 on cross-tree-of-life HGT of class-I CRISPR-Cas. The report reads it as consistent with dispersal mainly via mobile-element-borne transfers in the recent past; no donors were identified.
-- TCS HK recent skew (45.1% recent, 10.3× ratio) is described as consistent with Alm 2006's correlation of TCS HK abundance with recent-LSE fraction (r = 0.74 in 207 genomes). The explicit r ≈ 0.74 reproduction was deferred to Phase 4 (P4-D3); its later NOT REPRODUCED outcome is recorded under the hypothesis verdicts.
-- The housekeeping vertical signature (tRNA-synth 24.7% recent / 10.7% ancient; ratio 2.3×) is read as extending Phillips et al. 2012, who found low paralogy in bacterial ribosomal proteins (geometric mean 1.02 paralogs vs 1.63 for other universal genes) due to dosage balance. The report frames low paralogy and low recent acquisition as two manifestations of the same dosage-constrained selective regime. [src: gene_function_ecological_agora]
+### Mobile-element context
 
-The report gives three provenance statements for its methods. Sankoff parsimony at GTDB scale follows the Mirkin et al. 2003 + Csurös 2010 precedent of using parsimony as an HGT proxy where full DTL reconciliation (AleRax, ALE, Notung) is computationally infeasible. M22 extracts gain locations from the parsimony reconstruction and assigns each to the rank-LCA of its descendant leaves. The report says this is the same level of phylogenetic-origin claim Alm 2006 made via lineage-specific-expansion analysis. The four-quadrant Producer × Participation framework is the project's own construction (per the M14 close-reading correction in DESIGN_NOTES v2.4); Puigbò et al. 2010's tree-versus-net decomposition is only its closest literature analog. The report also claims novelty for the 13.7 M (rank × clade × KO) producer/participation scores plus 17 M gain events with recipient-rank and depth-bin attribution. It contrasts this with prior HGT-atlas work that was clade-restricted (Smillie 2011 = 1,093 gut-microbiome genomes) or function-class-restricted (Forsberg 2012 = the AMR resistome), and calls its atlas the first full-bacterial-tree-scale, all-KO-spanning, depth-resolved acquisition map under a unified methodology. That priority claim is the report's own and is not independently verified here. [src: gene_function_ecological_agora]
+Per-cluster MGE-machinery fractions are 0%, 0% and 0.57%. The PSII gene neighborhood sits at the random baseline, 10.91% against a Poisson expectation of 10.6%. The report reads these results as showing that all three pre-registered atlas KOs (PSII, PUL and mycolic) are not phage-borne. [src: gene_function_ecological_agora] See [[concepts/mobile-genetic-element-context-of-horizontally-acquired-gene-families]].
 
-At this milestone the pre-registered hypotheses were not yet tested. NB10/NB10b delivered the atlas methodology and substrate, while NB11 (regulatory-versus-metabolic Tier-1) and NB12 (Mycobacteriota mycolic-acid) were to test the research-plan hypotheses. M22 is recipient-and-depth attribution, not donor–recipient flow. Per the v2.9 DESIGN_NOTES rationale, deep-rank donor inference is ruled out by codon-amelioration timescales (post-amelioration composition signal degrades for events older than ~10–100 Myr) and by computational scale (per-family DTL reconciliation is infeasible at GTDB). M22 reports the rank-LCA of leaves under each gain event, which is where the gain landed, not who donated it. [src: gene_function_ecological_agora]
-
-Further caveats at this milestone:
-- The ribosomal class is documented as contaminated. The K02860-K02899 + K02950-K02998 strict range is bimodal (q25=0.11, median=18.83 on Sankoff/n_present), mixing universal r-proteins with clade-restricted accessory variants. Under M21, canonical clean housekeeping is tRNA-synth + RNAP core only, and ribosomal is informational only.
-- AMR is excluded from the positive-control panel. Per M17, the bakta_amr substrate is Pseudomonadota-biased, with 49% of AMR UniRefs >50% Pseudomonadota at NB08c Diagnostic D. AMR appears in summaries as `info_amr` (54.8% recent, 4.1% ancient) for transparency but is not load-bearing.
-- Phylogenetic non-independence is only partially addressed. KO aggregation collapses intra-Pfam-family UniRef duplication, and M19 cluster-bootstrap CIs handle function-class-level Cohen's d. Per-(clade × KO) tuple-level CIs would need further bootstrap work and were deferred.
-- Annotation-density residualization (D2) was not yet implemented at atlas level. Per-genome `annotated_fraction` was computed and stored but not regressed out of the (rank × KO) scores; P4-D5 later closed this, as recorded under D2 annotation-density residualization.
-- CPR / DPANN under-representation is acknowledged, and D3 effective-N reporting flags it per phase. [src: gene_function_ecological_agora]
-
-The milestone's next steps were plans, not results:
-- NB11, the Tier-1 regulatory-versus-metabolic diagnostic, was to join `p2_ko_atlas.parquet` + `p2_m22_acquisition_profile.parquet` against `p2_ko_pathway_brite.tsv` from NB09. KOs would be categorized as KEGG BRITE B-level regulatory (09120 Genetic IP + 09130 Environmental IP) or metabolic (09100 Metabolism) and compared at FWER<0.05. The test as later run is recorded under Regulatory versus metabolic test (NB11). That section describes its categories by KEGG pathway ranges rather than BRITE identifiers; the report does not say whether category membership changed between the plan and the run.
-- NB12 was to filter the atlas to mycolic-acid pathway KOs (KEGG ko00540 + FAS-II + mycolyl transferase) and Mycobacteriota clades (or family `f__Mycobacteriaceae`) and test Innovator-Isolated at q < 0.0125 (Bonferroni for 4 focal tests).
-- Phase 3 candidate selection was to take KOs with strong Producer × Participation signal (off-(low,low) at q<0.05 with Cohen's d ≥ 0.3) and ≥2 distinct Pfam architectures. These would hand off to the Phase 3 architectural deep-dive (NB13–NB18), including the Cyanobacteria PSII Broker hypothesis at genus rank with composition-based donor inference. As recorded under NB16, that test was instead run donor-undistinguished.
-- Phase 4 P4-D1 phenotype/ecology grounding was deferred. It was to cross-reference (clade × function-class) tuples against NMDC sample biomes, MGnify metagenomics studies, GTDB metadata isolation-source, BacDive metabolic phenotypes, Web of Microbes interaction data and Fitness Browser fitness phenotypes. At this stage these were prospective validation sources, not completed validation. [src: gene_function_ecological_agora]
-
-`ADVERSARIAL_REVIEW_5.md` raised 4 critical + 6 important + 3 suggested issues against the v1.8 milestone (Phase 2 atlas + M22 attribution + literature synthesis). According to the report, one important finding traced to a fabricated literature citation (verified via PubMed). Three critical findings restated concerns already addressed in REPORT v1.5–v1.8 / plan v2.7–v2.9, and two findings misframed defensible methodology. Two genuine new concerns, the small-n caveat and M22 biological-validation anchors, drove plan-level commitments. The fabricated item (I1 + biological-claims §1) cited Mendoza et al. 2020, "Hologenome evolution: mathematical model with horizontal gene transfer" (*Microbiome* 8:1, doi:10.1186/s40168-020-00825-5, PMID:32160912). The report says PMID 32160912 actually points to Rezaeipandari et al. (2020), a WHOQOL-OLD cross-cultural validation for Persian-speaking populations in *Health and Quality of Life Outcomes* 18(1):67, doi:10.1186/s12955-020-01316-0, unrelated to HGT. That verification is source-reported and was not independently checked here. [src: gene_function_ecological_agora]
-
-## Phase 1A pilot, null-model diagnostics and run caveats
-
-### Pilot scope, substrates and readiness
-
-The Phase 1A pilot subset was statistically informative but biologically narrow: 1,000 species across 110 phyla and 1,200 UniRef50s in 6 classes. The report said Phase 1B at full GTDB scale (27,690 species, all UniRef50s) was needed for headline atlas verdicts. At the pilot close, the substantive hypotheses were untested: Bacteroidota PUL Innovator-Exchange, Mycobacteriota mycolic-acid Innovator-Isolated, Cyanobacteria PSII Broker, and Alm 2006 reproduction at higher resolutions all required the corresponding phase to run. The report also stated that the atlas was not yet a hypothesis-generating resource, because per-clade × function quadrant verdicts needed the full GTDB UniRef50 atlas of Phase 1B. The methodology revisions M1–M4 were pre-Phase-1B, so their effect was untested until Phase 1B execution. Phase 1 made no direction inference: it was acquisition-only by plan design, and direction at genus rank was reserved for the Phase 3 architectural deep-dive. [src: gene_function_ecological_agora]
+### Reframed and unreproduced results
 
-The pilot drew on `kbase_ke_pangenome` tables. `genome`, `gtdb_species_clade`, `gtdb_taxonomy_r214v1`, `gtdb_metadata` and `pangenome` formed the core scaffold for species, taxonomy, quality and pangenome size. `eggnog_mapper_annotations` supplied KO, COG (clusters of orthologous groups), KEGG_Pathway, BRITE and PFAMs, the last serving as a domain-name fallback for control detection. `interproscan_domains` was the authoritative Pfam annotation source for accession-based control detection. The paralog fallback (n_gene_clusters when UniRef90 is absent) covered 21.5% of presence rows, and the report asked Phase 1B to report with-and-without-fallback sensitivity. CPR / DPANN under-representation is an acknowledged scope limit per RESEARCH_PLAN.md, which the report calls a substrate constraint rather than a Phase 1A failure. [src: gene_function_ecological_agora]
+NB11 H1 is reframed. Its direction supports the Jain 1999 complexity hypothesis at small effect size, and the report says Burch et al. 2023 (PMID:37232518) independently validates it in the same direction. [src: gene_function_ecological_agora] See [[concepts/complexity-hypothesis-regulatory-versus-metabolic-gene-transfer-asymmetry]].
 
-Phase 1A pilot data artifacts (file; rows; description):
-- `data/p1a_pilot_species.tsv`: 1,000; phylum-stratified species sample with quality + annotation density.
-- `data/p1a_pilot_uniref50.tsv`: 1,200; UniRef50 pilot pool with control_class + IPR/GO/pathway enrichment.
-- `data/p1a_pilot_extract.parquet`: 6,638; (species, UniRef50) presence + paralog count.
-- `data/p1a_null_producer_lookup.parquet`: 876; per-(rank, clade, prevalence-bin) cohort moments.
-- `data/p1a_null_consumer_lookup.parquet`: 4,800; per-(rank, UniRef50) consumer z-score.
-- `data/p1a_uniref_prevalence_bin.tsv`: 6,000; per-(rank, UniRef50) prevalence bin.
-- `data/p1a_pilot_scores.parquet`: 9,201; per-(rank, clade, UniRef50) producer + consumer z-scores.
-- `data/p1a_control_validation.tsv`: 30; per-(rank, control_class) score summary with pass/fail verdicts.
-- `data/p1a_alm_2006_pilot_backtest.tsv`: 5; per-rank Alm 2006 TCS HK reproduction summary.
-- `data/p1a_extraction_log.json`, `data/p1a_null_diagnostics.json` and `data/p1a_pilot_atlas_diagnostics.json`: 1 each; NB01, NB02 and NB03 audit logs.
-- `data/p1a_phase_gate_decision.json` and `data/p1a_phase_gate_summary.md`: 1 each; the NB04 formal gate verdict and human-readable gate document. [src: gene_function_ecological_agora]
+The report did not reproduce Alm 2006 r ≈ 0.74 at GTDB scale. P4-D3 gave r = 0.10–0.29. The report says the methodology generalizes, with NB17 architectural concordance r = 0.67, even though the point-estimate reproduction fails. [src: gene_function_ecological_agora]
 
-The pilot figure table describes `p1a_null_producer_distribution.png` as the producer null cohort distribution by prevalence bin (sanity check). It describes `p1a_null_consumer_distribution.png` as consumer null permutation distribution shapes (single-rank version, superseded) and `p1a_paralog_count_distribution.png` as the paralog count distribution by control class (sanity check). `p1a_null_per_rank_distributions.png` shows per-rank producer cohort sizes + consumer z-distributions (the multi-rank story). `p1a_scores_by_class_per_rank.png` holds violin plots of producer + consumer z by control class per rank (the headline distribution figure). `figures/p1a_producer_consumer_per_rank.png` is the Producer × Consumer scatter per rank, colored by control class (the atlas-style view). [src: gene_function_ecological_agora]
+P4-D4 returns an informative null at atlas scale. The report interprets it as M22 and pangenome openness measuring distinct evolutionary phenomena. [src: gene_function_ecological_agora] See [[concepts/pangenome-openness-and-its-correlates]].
 
-Two further computational caveats come from the Reproduction section. JupyterHub idle-timeout runs ~17–25 min, and the workaround is `.ipynb → .py + nohup + intermediate parquets` (used for NB10, 10b, 26). The driver heap ceiling defaults to `-Xmx4g` and is raised via environment for heavy coalesce writes. The report offers these as reusable patterns for future BERIL projects working at similar scale (1B-row table joins + 28M-row species-level data + 17M event attribution). [src: gene_function_ecological_agora]
+### Final synthesis and review response
 
-### Pilot producer-null calibration and the TCS HK power analysis
+The NB28 final synthesis provides 6 data deliverables. In its completed form it provides 11 figures; the enumerated initial set at v3.2 contains eight. [src: gene_function_ecological_agora] M26 adds tree-based parsimony donor inference at genus rank, which is distinct from the deferred M25 composition-based donor inference. [src: gene_function_ecological_agora] See [[entities/sankoff-parsimony]].
 
-The pilot formulated a multi-rank Producer × Participation null-model framework for clade-level innovation atlases on UniRef50-scale substrates. It paired a clade-matched neutral-family producer null with a parent-rank dispersion permutation consumer null, and the report says both were formulated, calibrated and validated at pilot scale. The consumer null was later replaced by Sankoff parsimony, as described elsewhere on this page. The natural_expansion class served as the producer positive control: 200 UniRef50 clusters with documented within-species paralog count ≥ 3 and cross-species presence in ≥ 5 pilot species. It showed positive producer z-scores at all five ranks, with effect size growing monotonically with rank. Producer z mean (95% CI; n):
-- genus: +0.13 σ [0.08, 0.18]; 975.
-- family: +0.19 σ [0.13, 0.26]; 802.
-- order: +0.31 σ [0.22, 0.39]; 654.
-- class: +0.50 σ [0.38, 0.61]; 482.
-- phylum: +0.55 σ [0.43, 0.67]; 457.
-The report reads this as validating that the clade-matched neutral-family null detects real paralog expansion above cohort baseline. Without that signal, all subsequent Phase 1A scoring would rest on a null model unable to discriminate signal from noise. [src: gene_function_ecological_agora]
+The per-hypothesis [[entities/leaf-consistency]] distribution (S7) gives these values: [src: gene_function_ecological_agora]
 
-Pilot paralog comparisons by rank and control class (n; observed mean paralogs; cohort mean; raw difference; percent difference; producer z):
-- phylum natural_expansion: 457; 1.77; 1.27; +0.50; +39.5%; +0.55.
-- phylum pos_tcs_hk: 186; 1.07; 1.30; −0.24; −18.4%; −0.23.
-- phylum neg_ribosomal: 315; 1.04; 1.18; −0.13; −11.4%; −0.15.
-- phylum neg_rnap_core: 284; 1.01; 1.20; −0.18; −15.2%; −0.24.
-- phylum neg_trna_synth: 248; 1.02; 1.20; −0.18; −15.0%; −0.19.
-- phylum pos_amr: 272; 1.17; 1.34; −0.17; −12.6%; −0.16.
-- class natural_expansion: 482; 1.74; 1.28; +0.46; +36.0%; +0.50.
-- order natural_expansion: 654; 1.56; 1.28; +0.28; +22.3%; +0.31.
-- family natural_expansion: 802; 1.45; 1.27; +0.18; +14.3%; +0.19.
-- genus natural_expansion: 975; 1.31; 1.20; +0.11; +9.3%; +0.13. [src: gene_function_ecological_agora]
+- PSII: LC=0.88, canonical class-defining. [src: gene_function_ecological_agora]
+- PUL: 0.41, a phylum tendency. [src: gene_function_ecological_agora]
+- Mycolic: 0.15, below the atlas value of 0.20, which reveals within-Mycobacteriaceae heterogeneity. [src: gene_function_ecological_agora]
 
-At phylum rank, natural_expansion UniRefs had 39.5% more paralogs than the cohort baseline (1.77 vs 1.27 paralogs per phylum). The negative controls (ribosomal, tRNA-synth, RNAP) sat ~12–15% below cohort baseline, which the report calls the dosage-constrained signature. TCS HK at UniRef50 sat 18% below cohort, the opposite direction from the Alm 2006 family-level expansion claim. [src: gene_function_ecological_agora]
+The review response recomputes the sub-clade effect (I10). For the mycolic-positive sub-clade (10 of 13 genera), producer Cohen's d is 0.39, against d=0.31 at family rank. The report calls this modest amplification. It also adds 3 new verified citations: Williams 2024, López Sánchez 2026 and Gisriel 2023. [src: gene_function_ecological_agora]
 
-The report gives a power analysis for detecting a positive TCS HK effect at α=0.05 with a one-sided t-test (rank; n; minimum detectable d at 80% power; observed z; power if the Alm 2006 effect were d=0.3; power if d=0.5):
-- genus: 73; 0.29; −0.10; 0.81; 0.99.
-- family: 124; 0.23; −0.16; 0.95; 1.00.
-- order: 157; 0.20; −0.19; 0.98; 1.00.
-- class: 174; 0.19; −0.23; 0.99; 1.00.
-- phylum: 186; 0.18; −0.23; 0.99; 1.00. [src: gene_function_ecological_agora]
+### Multiple-testing check
 
-On this analysis, HK paralog expansion at any biologically interesting effect size (d ≥ 0.3) at UniRef50 resolution would have been detected with 81–99% probability at all ranks. It was not: the observed z was consistently negative, indicating slight under-expansion. The report says this rules out underpowering as the explanation. In its account, TCS HK paralog signal is genuinely absent (and slightly negative) at UniRef50, the original Alm 2006 effect lives at family resolution where a single HK family aggregates many UniRef50s, and the substrate-hierarchy argument is the right interpretation. That resolution-dependence is the report's interpretation of a null result. [src: gene_function_ecological_agora]
+NB30's correction finds that 14 of 16 formal hypothesis tests survive family-wise Bonferroni. The 2 that do not are Mycobacteriaceae × soil and NB11 regulatory-versus-metabolic. The report says these are correctly null results that it already reports as such. The report rejects the reviewer's "26-revision × FWER" framing as a category mistake. It describes M1–M26 as methodology revisions, mostly pre-registration corrections with three post-hoc metric corrections (M14, M21, M23), rather than 26 alternative tests. [src: gene_function_ecological_agora] See [[concepts/adversarial-review-pre-registration-and-multiple-testing-discipline]].
 
-### Pre-registration discipline and planned Phase 1B additions
+### Provenance
 
-The adversarial reviewer noted that revising the negative-control criterion ("near zero" → "≤ 0 with CI not strongly positive") after seeing data weakens pre-registration discipline, and the report calls this a fair pre-registration concern. Its framing is that the dosage-constraint biology on housekeeping genes (Andersson 2009; Bratlie et al 2010 for ribosomal proteins) was anticipated during plan v2 design, but its quantitative consequence (negative producer z, not zero) was not encoded into the pre-registered criterion. On that account M2 corrects a pre-registration omission rather than redefining a target. The prior expectation of no paralog expansion is preserved and tightened to "should not show paralog expansion AND should show dosage-constraint suppression". The report says a future Phase 1B / Phase 2 plan should pre-register this corrected expectation, not the original one. The M2 revision remains a data-driven, post-hoc change. [src: gene_function_ecological_agora]
+The chronological trail preserves each adversarial-review response, each diagnostic and each methodology revision (M1–M26). It covers 28 notebooks across 4 phases plus a synthesis pass. [src: gene_function_ecological_agora]
 
-The report called the reviewer's C1 ("no concrete multiple-testing strategy") partially overcalled, because plan v2.1 has a hierarchical Tier-1 / Tier-2 / Tier-3 strategy. It accepted that implementation details remained TBD at that stage. These were the BH-FDR (Benjamini–Hochberg false discovery rate) variant and the effective-N for KEGG-BRITE × GTDB-family clusters, which it called a real Phase 1B/2 deliverable. Phase 1B NB02 was assigned to specify the BH-FDR variant + effective-N within KEGG BRITE × GTDB family. The report called the "render meaningful discoveries impossible" framing hyperbole given the strategy. [src: gene_function_ecological_agora]
+## Pre-registered hypothesis verdicts across phases
 
-Two additions were planned for Phase 1B. The first was a known-HGT positive control set for the consumer null (addressing C2). AMR was the closest current control, but the parent-phylum anchor masks intra-phylum HGT (M1). Phase 1B therefore added specific β-lactamase families with documented cross-phylum spread (CARD `bla` group) and class-I CRISPR-Cas systems (Pfam family), per Metcalf et al 2014's documented cross-tree-of-life HGT. The second promoted PIC (phylogenetic independent contrasts) from an optional Phase 2 sensitivity in plan v2 to mandatory at Phase 1B for consumer-null and producer-null score reporting (addressing I1). This plan is in tension with the final review closure recorded below, which lists I3 as an open limit because no PIC correction was implemented. The report does not reconcile the two. [src: gene_function_ecological_agora]
+The report pre-registered a small set of weak-prior hypotheses and scored them across Phases 1B, 2, 3 and 4. Its final dispositions are a qualified pass for H1 (Bacteroidota PUL), support for H2 (mycolic acid) and H3 (PSII), and "not reproduced" for H4 (Alm 2006 at GTDB scale). The NB11 regulatory-versus-metabolic asymmetry is a separate bonus test that was reframed. [src: gene_function_ecological_agora]
 
-The pilot's next-step plan named the later tests as pre-registered hypotheses, not results:
-- Phase 1B: Bacteroidota → Innovator-Exchange on PUL CAZymes (deep-rank category).
-- Reproduce Alm 2006 TCS HK paralog expansion at KO level (one of two canonical reproductions per the v2 plan).
-- Phase 2: Mycobacteriota → Innovator-Isolated on mycolic-acid pathway.
-- Phase 3: Cyanobacteria → Broker on PSII architectures (genus rank, with donor inference).
-The NB16 test recorded below was instead run donor-undistinguished, with support at class rank. [src: gene_function_ecological_agora]
-
-### Phase 1B full-scale results
+At the Phase 3 closure the report gave an interim tally of 2 of 4 currently-testable hypotheses confirmed, 1 falsified at UniRef50 and 1 reframed at small effect size in the literature-predicted direction. That tally is not the final disposition. [src: gene_function_ecological_agora]
 
-At this report stage Phase 1B was complete with gate verdict `PASS_REFRAMED`, and Phases 2–4 were in planning. Phase 1B applied methodology revisions M1–M4 at full GTDB scale: 18,989 bacterial GTDB representatives × 100,192 targeted UniRef50s (10K-per-class cap) → 1.54 M (species, UniRef50) presence rows → 1.29 M (rank, clade, UniRef) producer scores. Wall time was ≈ 1 hour total across NB05–NB08. The 1.54 M presence-row count differs from the 28M (species, UniRef50) presence rows listed for `data/p1b_full_extract_local.parquet` in the data inventory, and the report does not reconcile the two. [src: gene_function_ecological_agora]
-
-The producer null was responsive at GTDB scale. The natural_expansion class (UniRefs with documented within-species paralog count ≥ 3 in ≥ 5 species) showed monotone-growing positive producer z across all 5 ranks, which the report calls stronger than at pilot scale. Producer z mean; raw paralog above cohort:
-- genus: +0.13 σ; +9.3 %.
-- family: +0.19 σ; +14.3 %.
-- order: +0.31 σ; +22.3 %.
-- class: +0.77 σ; +55.2 %.
-- phylum: +0.89 σ; +64.5 %.
-Negative controls (ribosomal / tRNA-synth / RNAP core) sat ~12 % below cohort with z ≈ −0.15, the dosage-constrained signature M2 anticipates (Notebooks 06, 07). [src: gene_function_ecological_agora]
-
-The M1 fix stratified the consumer-null parent rank per child rank rather than always using phylum. It produced the rank gradient that Phase 1A's parent-phylum-only anchor had masked (child rank; M1 parent rank; informative consumer z mean):
-- genus: family; −10.48.
-- family: order; −6.40.
-- order: class; −4.18.
-- class: phylum; −1.84.
-The Phase 1A parent-phylum anchor had produced a flat-then-jump pattern (≈−4 σ at deep ranks, −1.36 at class), whereas M1 shows the gradient is monotone (Notebook 06). This parent-rank dispersion metric was later replaced by Sankoff parsimony (M14). [src: gene_function_ecological_agora]
+### Verdict summary
 
-The pre-registered Phase 1B hypothesis was that Bacteroidota is Innovator-Exchange (high producer + high participation) for PUL CAZyme UniRef50s. Innovator-Exchange was operationalised as "both producer and consumer 95 % CI lower bound > 0". By that criterion the hypothesis was falsified at all 4 deep ranks (0/4 supported). The report calls the absolute-zero criterion over-stringent at UniRef50 resolution. A relative threshold revealed a graded HGT signal: at family→order parent rank, CAZymes (`hyp_cazyme`) showed +0.78 σ less clumping than ribosomal proteins (median consumer z = −6.21 vs −6.99; Mann-Whitney U one-sided p = 1 × 10⁻⁴³). Bacteroidota PUL CAZymes specifically showed producer z ∈ [−0.07, −0.10] across deep ranks (95 % CIs entirely below zero) and consumer z ∈ [−9.3, −2.8] at parent ranks. Both legs of Innovator-Exchange therefore failed by the absolute criterion. By the relative criterion, CAZymes still discriminated from housekeeping genes, but Bacteroidota CAZymes showed no additional lift relative to other phyla's CAZymes. `figures/p1b_bacteroidota_pul_position.png` shows Bacteroidota PUL position against other phyla's CAZymes per rank. This parent-rank relative diagnostic is separate from the later Sankoff relative signal (Cohen's d = 0.15) recorded under the hypothesis verdicts. [src: gene_function_ecological_agora]
+The final synthesis states that 2 of 4 pre-registered weak-prior hypotheses were confirmed at acceptable effect sizes, that all 3 confirmed hypotheses were ecologically and phenotypically grounded, and that all atlas claims survived annotation-density residualization. A headline synthesis says 3 of 4 confirmed hypotheses survive D2 annotation-density residualization, are grounded in expected biomes at p<10⁻¹¹, are non-phage-borne, and have within-clade structure characterized by leaf_consistency. The report's text thus gives "2 of 4" and "3 of 4" counts, and elsewhere "3 of 3". [src: gene_function_ecological_agora] I report each as stated. The "phenotypically grounded" wording is narrower in the Phase 4 grounding work: BacDive phenotype anchors confirm two of the three findings (Mycobacteriaceae and Bacteroidota), while AlphaEarth environmental-cluster concentration confirms all three. [src: gene_function_ecological_agora]
 
-The pre-registered cross-phylum HGT positive controls (β-lactamase + class-I CRISPR-Cas, plan v2.3 HIGH 1) all sat at strongly negative absolute consumer z, meaning they were clumped at parent ranks. A relative-threshold diagnostic at family rank gave a different picture (class; median consumer z; Δ vs neg_ribosomal; one-sided MW p):
-- pos_amr: −7.37; −0.37; 0.94.
-- pos_tcs_hk: −6.57; +0.43; 5×10⁻⁴.
-- pos_betalac: −6.37; +0.62; 5×10⁻⁸.
-- pos_crispr_cas: −5.81; +1.18; 1×10⁻⁸⁰.
-β-lactamase and class-I CRISPR-Cas discriminated from housekeeping genes by 0.6–1.2 σ. The AMR control (the bakta_amr set, dominated by clade-specific resistance variants) did not, which the report attributes to bakta_amr's inherent narrowness rather than to methodology failure. The report says the gate document's "HIGH 1 known-HGT controls fail" framing overstates: the controls fail the absolute Innovator-Exchange threshold but pass the relative-discrimination diagnostic. Its Phase 2 framing was that HGT signal is real at UniRef50 but small in magnitude, and KO aggregation was expected, not yet shown, to amplify it. The diagnostic (Notebook 08b) was captured at user request after the original Phase 1B narrative proved over-pessimistic. [src: gene_function_ecological_agora]
+At an interim Phase 2 stage, one of three currently-testable hypotheses was supported, the NB12 mycolic-acid result. At that stage Cyanobacteria × PSII (photosystem II) was not yet tested and was scheduled for a genus-rank deep-dive in Phase 3. The Alm 2006 reproduction was deferred to Phase 4. [src: gene_function_ecological_agora]
 
-The report calls one diagnostic pattern genuinely unexpected. At order rank (parent = class), positive HGT controls had median consumer z = −4.51 versus −3.69 for negative controls. Positive controls were thus more clumped than negatives, the opposite of expectation (Mann-Whitney U one-sided p = 1.0, no discrimination in the expected direction). One proposed explanation was that order rank has only 689 clades and 245 parent classes, and that this small parent-clade count may inflate null variance for the consumer-null permutation; this was a possibility, not a demonstrated cause. The report records the substrate-hierarchy claim as a partial confirmation. A tree-aware metric (Sankoff parsimony, NB08c, which the report calls the canonical Alm-2006-style approach) recovered the expected direction (positive HGT > negative housekeeping at p = 2.1×10⁻⁵), and the report treats the order-rank anomaly as a metric artifact. However, the effect size at UniRef50 was small (Cohen's d = 0.146 on Sankoff). Phase 2 KO aggregation had to amplify it to d ≥ 0.3 to validate the substrate-hierarchy reasoning; otherwise an M11 reconciliation-based redesign (gene-tree vs species-tree, AleRax sub-sampling) would trigger. The later M18 outcome is recorded under Methodological contributions. [src: gene_function_ecological_agora]
+| Hypothesis | Phase | Verdict | Key figures |
+|---|---|---|---|
+| H1 Bacteroidota → Innovator-Exchange on PUL | 1B | Qualified pass (deep-rank absolute-zero falsified; Sankoff diagnostic recovers) [src: gene_function_ecological_agora] | d=0.15 (NB08c) [src: gene_function_ecological_agora] |
+| H2 Mycobacteriota → Innovator-Isolated on mycolic-acid | 2 | Supported at family and order ranks [src: gene_function_ecological_agora] | producer d=+0.31, consumer d=−0.19 (NB12) [src: gene_function_ecological_agora] |
+| H3 Cyanobacteria → Innovator-Exchange on PSII | 3 | Supported at class rank [src: gene_function_ecological_agora] | producer d=+1.50, consumer d=+0.70 (NB16) [src: gene_function_ecological_agora] |
+| H4 Alm 2006 r ≈ 0.74 at GTDB scale | 2/3/4 | Not reproduced [src: gene_function_ecological_agora] | r=0.10–0.29 (n=18,989) [src: gene_function_ecological_agora] |
+| Bonus: NB11 regulatory < metabolic, d≥0.3 | 2 | Reframed (small effect) [src: gene_function_ecological_agora] | consumer d=−0.21 [src: gene_function_ecological_agora] |
 
-### Phase 1B diagnostic resolution (NB08b/NB08c) and the first Phase 2 KO gate
+### Bacteroidota PUL (H1)
 
-At its close Phase 1B carried the verdict `PASS_REFRAMED + qualified`. The report judged the methodology not broken, but the substrate-hierarchy framing became an *empirical bet* on Phase 2 amplification rather than an established conclusion, and the project entered Phase 2 with a sharp falsifiable test. The closure's methodology summary reported three results. Multi-rank null-model construction works at full GTDB scale. M1 rank-stratified parent ranks give a clean monotone clumping gradient. The producer null is responsive: the natural_expansion class showed +64.5 % paralog above cohort at phylum, p ≈ 10⁻⁸⁰. Full-scale per-rank null distributions and per-class scores are shown in `figures/p1b_null_per_rank_distributions.png` and `figures/p1b_scores_by_class_per_rank.png`. [src: gene_function_ecological_agora]
+The hypothesis was falsified at the UniRef50 absolute-zero criterion in NB07. The UniRef50 NB08c Sankoff diagnostic still recovered a small consumer-z signal of d=0.15. Close-reading reframed it at v2.5, and a KO retest was deferred. NB23 found Bacteroidota 1.40× enriched in gut/rumen, p<10⁻³⁵. NB24 characterized the PUL anchors as saccharolytic and glycoside-hydrolase-rich (n=577). NB26c found 0% MGE (mobile genetic element) machinery, and the table cites Sonnenburg 2010 for ICE-mediated transfer. PUL LC=0.41 (2× atlas) is read as a phylum tendency with within-phylum heterogeneity, consistent with Yu 2025. [src: gene_function_ecological_agora] See [[entities/bacteroidota]] and [[entities/sankoff-parsimony]].
 
-Reviewer item I8 set this +64.5% against a recomputed +39.4%. The report calls that a phase-mixing error. The +39.4% figure uses the Phase 1A pilot means (`obs_mean = 1.77, cohort_mean = 1.27`), whereas +64.5% is the Phase 1B full-scale figure (`obs_mean = 2.09, cohort_mean = 1.27`). Both are correctly computed at their own scale. The report reads the pilot-to-full-scale increase, which it writes as +39.5% → +64.5%, as methodology validation. The reviewer's +39.4% and the report's +39.5% for the same pilot comparison are both recorded as written. [src: gene_function_ecological_agora]
+### Mycobacteriaceae mycolic acid (H2)
 
-The Phase 1B closure stated that the pre-registered hypothesis (Bacteroidota → Innovator-Exchange on PUL CAZymes) was falsified, failing at all 4 deep ranks under the absolute-zero criterion. The NB08b relative-threshold diagnostic showed that CAZymes do discriminate from housekeeping (+0.78 σ at family rank, p = 1×10⁻⁴³). In Cohen's d terms, however, the discrimination is small (≈ 0.07–0.09), below biologically meaningful effect sizes. The report states that the hypothesis is genuinely not supported at UniRef50 resolution and that this is not a methodology save. It adds that the PUL hypothesis remains falsified by either criterion, because the relative-threshold framing changes only how control-class behaviour is described, not the hypothesis-test outcome. This Phase 1B wording differs from the final synthesis's "qualified pass" label recorded under the hypothesis verdicts. [src: gene_function_ecological_agora]
+NB12 supports Innovator-Isolated at family and order ranks. At family rank (f__Mycobacteriaceae, 582 mycolic KOs) producer d=+0.309 has p=2×10⁻⁶ and consumer d=−0.193 has p<10⁻¹⁵. At order rank (o__Mycobacteriales, 614 mycolic KOs) producer d=+0.288 has p=5×10⁻⁶ and consumer d=−0.285 has p<10⁻¹⁵. So p<10⁻¹⁵ applies to the consumer tests only. The report also gives 79.9% recent versus 0% ancient acquisition. [src: gene_function_ecological_agora] The report concludes that its atlas methodology recovers a biologically expected signal at the pre-registered thresholds. See [[entities/mycobacteriaceae]]. NB23 found Mycobacteriaceae 7.88× enriched in host-pathogen environments, p<10⁻⁴⁵. NB24 reported an aerobic-rod, Gram+, catalase anchor (n=318). NB26c found 0.57% MGE machinery, and the table cites Marrakchi 2014 for chromosomal localization. [src: gene_function_ecological_agora]
 
-A reviewer cited literature on rapid CAZyme HGT (horizontal gene transfer). The report replies that this counter-evidence describes transfer at the PUL/family aggregation level, not at the UniRef50 sequence-cluster level. On its reading, the UniRef50-level falsification is consistent with that literature: family-level CAZyme HGT exists but operates on aggregated functional units, so the two differ in substrate resolution rather than necessarily in biology. [src: gene_function_ecological_agora]
+The claim is narrowed. Mycolic LC=0.15 (0.75× atlas) was first read as sub-clade-specific rather than pan-family, and the synthesis treats the family-rank d=0.31 as a population-mixture average. [src: gene_function_ecological_agora] The Phase 4 response to Adversarial Review 9 (I10) supersedes the early sub-clade reading with the NB29 recomputation. The mycolic-positive group (LC ≥ 0.5) comprises 10 of 13 genera, with producer d=+0.394 and consumer d=+0.006. The mycolic-low group (LC < 0.5) has 3 genera, including g__Mycobacterium. [src: gene_function_ecological_agora] The report's refined claim is that this 10-genus sub-clade is mycolic-acid Innovator-Isolated, with producer d=0.39 at genus rank. The consumer signal vanishes at genus rank, which the report attributes to family-rank aggregation. [src: gene_function_ecological_agora]
 
-NB08b's broader reading was that HGT signal *is* detectable at UniRef50. CAZymes, β-lactamases and class-I CRISPR-Cas all showed +0.6 to +1.2 σ less clumping than housekeeping at family rank, with p << 10⁻⁷. The signal magnitude is small, well below the absolute Innovator-Exchange threshold that the Phase 1B hypothesis pre-registered. The report kept the substrate-hierarchy reasoning in a softer form. It *expected* KO aggregation to produce much larger effect sizes by collapsing sequence-cluster-specific clade restriction. If amplification failed, the consumer-null methodology itself might need replacing (M11: direct phyletic-incongruence on KO presence/absence instead of parent-rank dispersion). [src: gene_function_ecological_agora]
+### Cyanobacteria PSII (H3)
 
-The page records above one explanation for the order-rank inversion: the small number of parent clades. The report also proposed a second possibility. Intra-phylum HGT-active genes may cluster within a few orders inside a single phylum, which would make them *more* clumped at parent = class than housekeeping genes, which spread to many classes. The report offered this as a possible explanation and did not test it. [src: gene_function_ecological_agora]
+NB16 supports the donor-undistinguished joint Broker-OR-Open Innovator-Exchange hypothesis at class rank: producer d=1.50, consumer d=0.70, p<10⁻³, with ancient acquisition 7× lower than atlas-wide PSII, interpreted as a donor-origin signature. [src: gene_function_ecological_agora] The summary table describes genus rank as "too sparse", but the Phase 4 response to Adversarial Review 8 (C9) reports that genus rank was evaluated: n=2,350, producer d=+0.08, consumer d=−0.53, verdict STABLE. [src: gene_function_ecological_agora] The report treats this genus-rank null as expected, because PSII is a class-defining innovation. [src: gene_function_ecological_agora] The phenotype anchor is weak, with BacDive coverage of only n=4, judged too thin for phenotype anchoring. In NB25, 35.6% of the 90 AlphaEarth-covered Cyanobacteriia species fell in cluster 0, whose environment is marine+sponge. [src: gene_function_ecological_agora] PSII has 0% MGE machinery in NB26c, and its 10.91% gene-neighborhood association is approximately the 10.6% baseline in NB26g. PSII LC=0.88 (4.4× atlas) is read as canonical class-defining innovation, validating the Cardona 2018 framing. [src: gene_function_ecological_agora]
 
-Revision M12 (new at plan v2.4) made HGT-class-versus-housekeeping deltas a primary atlas metric alongside absolute consumer z. At deep ranks it operationalised Innovator-Exchange as "≥ X σ less clumped than housekeeping at the rank's parent" rather than "absolute consumer z > 0". X was to be calibrated empirically from Phase 2 data. [src: gene_function_ecological_agora]
+### Alm 2006 reproduction (H4)
 
-The NB08c diagnostic followed a close-reading of Alm, Huang & Arkin 2006 (`docs/alm_2006_methodology_comparison.md`), which the report says revealed three load-bearing misreadings:
-- Alm 2006 never named "producer/consumer" or four-quadrant categories. It reported a correlation r = 0.74 between HPK count and recent-LSE fraction. The four-quadrant Open/Broker/Sink/Closed framework is the project's own construction.
-- It worked at the single-domain level (IPR005467 / COG4582), which is comparable to UniRef50, not at "family aggregation".
-- It used phylogenetic-tree-aware reconciliation, not parent-rank dispersion.
-The substrate-hierarchy claim was therefore reformulated from "UniRef50 is too narrow, aggregate to KO" to "*we used the wrong metric on the right substrate*". M14 reframed the project's relationship to Alm 2006 from "generalizing" to "Alm-2006-inspired", and M15 made Sankoff parsimony (a lightweight tree-aware metric) mandatory. The report's lesson is that anchor papers must be close-read for exact methodology before infrastructure is built on extrapolations from them. This correction **refines** the pilot TCS HK reasoning recorded above, which had placed the Alm 2006 effect at family resolution. [src: gene_function_ecological_agora]
+The Alm 2006 r ≈ 0.74 relation (TCS HK count versus LSE fraction) was not reproduced at full GTDB scale: r=0.10–0.29 across four framings (n=18,989). TCS is two-component system and HK is histidine kinase. NB17 architectural concordance was r=0.67 consumer-side, so the qualitative result holds at architectural resolution but its quantitative point estimate does not. [src: gene_function_ecological_agora]
 
-The report documents the anchor's prominence in its rebuttal of REVIEW_4 C1, which claimed that Alm 2006 was uncited. Alm 2006 is the first reference in `references.md` (line 9, "Methodological anchor" section) and is referenced ≥30 times across `DESIGN_NOTES.md`. It has a dedicated 460-line memo at `docs/alm_2006_methodology_comparison.md`, linked from the README. It is also cited in REPORT.md's Phase 1B Diagnostic Resolution section (v1.3) under M14. [src: gene_function_ecological_agora]
+### Regulatory versus metabolic asymmetry (NB11)
 
-Diagnostic NB08c ran [[entities/sankoff-parsimony]] on the GTDB-r214 tree. It tested whether the order-rank anomaly was a metric artifact of parent-rank dispersion or a methodology failure. The result was a metric artifact: Sankoff recovers the expected direction, with positive HGT above negative housekeeping at p = 2.1×10⁻⁵. Headline panel C plots Sankoff parsimony score / n_present_leaves per UniRef. In it, positive HGT classes (TCS HK, β-lactamase, CAZymes) sit above housekeeping classes (ribosomal, tRNA-synth, RNAP), with Cohen's d = 0.15 (small effect; p = 2.1×10⁻⁵). The four panels are in `figures/p1b_metric_diagnostic_panels.png`. [src: gene_function_ecological_agora]
+This was reframed (H0 fallback) because signals at d=0.14–0.21 fell below the d ≥ 0.3 threshold. The consumer d=−0.21 is in the direction of the Jain 1999 complexity hypothesis. Regulatory MGE was 4.13% versus 0.37% for metabolic. The report cites Burch et al. 2023 (PMID:37232518) as independent validation of the direction. Burch et al. used shotgun libraries from 74 prokaryote genomes transferred into E. coli. The report's own "Lactobacillaceae scale" wording in its Final Synthesis is a slip. [src: gene_function_ecological_agora] The report reframed its headline from this asymmetry to clade-level innovation and an acquisition-depth atlas anchored to ecology (v2.8). [src: gene_function_ecological_agora] See [[concepts/complexity-hypothesis-regulatory-versus-metabolic-gene-transfer-asymmetry]].
 
-The other NB08c panels were diagnostic:
-- Panel A shows K = n_clades_with at order rank per class. Both positive HGT and negative housekeeping classes have median K = 1, so UniRefs are clade-restricted regardless of class. The distributions differ statistically (p < 10⁻¹⁹), but the medians are the same, so K bias does not explain the order-rank anomaly.
-- Panel B shows within-[[entities/pseudomonadota]] dispersion (n_pseudo_families / n_pseudo_species). Positive controls have *lower* dispersion than negative housekeeping (pos median 0.25, neg median 0.33). The report judged the metric biased by class coverage and dropped it. Its reasoning was that housekeeping genes are pan-Pseudomonadota, whereas HGT-active classes are clade-specific within the phylum.
-- Panel D shows the Pseudomonadota fraction per UniRef. Only AMR is strongly Pseudomonadota-biased (median 50 %; 49 % of AMR UniRefs >50 % Pseudomonadota), and all other classes are ≤ 4 % median. The report calls this an AMR detection-bias confound, because bakta_amr is sourced from the Pseudomonadota-heavy reference set of [[entities/amrfinderplus]]. [src: gene_function_ecological_agora]
+### Final-state summary
 
-NB08c median Sankoff/n_present by class, with the report's annotation:
-- none (random atlas baseline): 24.5; top, because random sparse-presence UniRefs require many gains.
-- pos_tcs_hk: 19.75; above housekeeping.
-- pos_betalac: 19.0; above housekeeping.
-- hyp_cazyme: 19.0; above housekeeping.
-- neg_rnap_core: 17.5; an inversion, with RNAP ranking above CRISPR-Cas (small).
-- pos_crispr_cas: 17.0.
-- neg_trna_synth: 14.0.
-- neg_ribosomal: 12.8; correctly the lowest housekeeping class.
-- pos_amr: 12.0; anomalously low, which the report attributes to Pseudomonadota detection bias.
-- natural_expansion: 4.5; correctly the lowest (broad conservation by selection). [src: gene_function_ecological_agora]
+The final-state synthesis calls the atlas methodologically sound (interpretable effect sizes, controlled D2 bias, honest Alm 2006 reproduction limit), biologically interpretable, and mechanism-informed (pre-registered KOs not phage-borne; ICEs and chromosomal recombination implicated by literature). Its wording that 3 of 3 confirmed hypotheses are anchored in expected biomes and phenotypes overstates the phenotype evidence. All three have ecology consistency, but phenotype anchors confirm only Mycobacteriaceae and Bacteroidota, and Cyanobacteriia n=4 is too thin. [src: gene_function_ecological_agora]
 
-The report drew four conclusions from NB08c:
-- The effect size at UniRef50 remains small. Cohen's d = 0.15 is well below the d ≥ 0.3 threshold pre-registered for atlas-grade discrimination. The "+0.6 to +1.2 σ less clumped than housekeeping" framing in REPORT.md v1.2 was in parent-rank z-units, not Cohen's d, and overstated the effect magnitude.
-- The softened substrate-hierarchy reading still holds: HGT signal at UniRef50 is real but small. KO amplification is now an empirical claim that Phase 2 must demonstrate, not a substrate-hierarchy guarantee.
-- The within-phylum dispersion metric (Diagnostic B) was wrong, because it tracked class coverage rather than HGT activity. The right within-phylum analog is per-phylum Sankoff parsimony.
-- AMR is a confounded positive control and should be excluded from the Phase 2 positive-control panel, leaving β-lactamase, CRISPR-Cas and TCS HK.
-This Pseudomonadota-detection explanation for AMR differs from the Phase 1B relative-threshold passage above, which attributed AMR's failure to the narrowness of bakta_amr. The report does not reconcile the two. [src: gene_function_ecological_agora]
+## Methodology contributions, novel findings and limits of the atlas
 
-Two revisions followed. M16 made Sankoff parsimony on the GTDB-r214 tree topology the primary atlas metric for Phase 2 and demoted parent-rank dispersion to diagnostic only. As noted elsewhere on this page, other passages credit this replacement to M14 or M15. M18 (plan v2.6) set a hard amplification gate: the Phase 2 KO atlas had to show Cohen's d ≥ 0.3 on Sankoff parsimony for at least one positive HGT control class versus negative housekeeping. The UniRef50 baseline is stated as d = 0.15 in one passage and as d = 0.146 from NB08c in another. If the gate failed, the substrate-hierarchy claim would be falsified and the M11 redesign would trigger. That redesign is a switch from Sankoff to gene-tree-versus-species-tree reconciliation, per Phase 3's original sub-sample reservation, with AleRax sub-sampling named as the route. The report calls this a falsification gate, not a validated prediction. [src: gene_function_ecological_agora]
+The report documents 26 methodology revisions, three novel findings (architectural promiscuity, the recent-to-ancient ratio, and Mycobacteriaceae heterogeneity) and several stated limits of the atlas. The atlas covers 18,989 P1B-qualified species representatives spanning the bacterial domain of GTDB r214 and holds 13.7M (rank × clade × KO) producer/participation scores. Its main quantitative caveat is that the Alm 2006 point estimate did not reproduce at full scale. [src: gene_function_ecological_agora]
 
-The report records several lessons as pre-registration omissions:
-- Negative-control criterion. The v2 criterion specified "producer mean within ±1σ of zero" for housekeeping classes. The pilot showed all three negative controls at producer z ≈ −0.15 (CIs entirely below zero), and the criterion was revised post-hoc to "CI upper bound ≤ 0.5". The lesson drawn is that a known biological prior should be encoded in the criterion text.
-- Absolute-zero Innovator-Exchange definition. Plan v2 defined Innovator-Exchange as "both producer and consumer 95 % CI lower bound > 0". All positive controls (β-lactamase, CRISPR-Cas, AMR, TCS HK) sat at strongly negative consumer z and failed it. The report says a post-gate diagnostic (NB08b) nonetheless showed positive HGT classes +0.6–1.2 σ less clumped than housekeeping at family rank (p << 10⁻⁷). By the family-rank table above, that range holds for β-lactamase and class-I CRISPR-Cas; TCS HK separated by only +0.43 (p = 5×10⁻⁴), and AMR did not separate in the expected direction (−0.37; p = 0.94). M12 recalibrated the criterion against an empirical housekeeping baseline, post hoc.
-- Origin of the revisions. The report says most revisions originated in genuine biology engagement (M2 dosage cost, M14 Alm 2006 close-reading, M17 Pseudomonadota AMR bias) rather than data accommodation. It concedes that the cumulative count shows pre-registration was insufficiently calibrated against substrate-resolution behavior.
-- Corrective discipline. Before invoking substrate, methodology or "we need more data" explanations, run a focused diagnostic first. NB04b, NB08b and NB08c together took ~3 hours to write and ran in seconds-to-minutes. They dispositively distinguished metric/criterion problems from methodology failures. [src: gene_function_ecological_agora]
+### Methodology contributions
 
-The first Phase 2 step pulled KO assignments for Phase 1B's 18,989 species from `kbase_ke_pangenome.eggnog_mapper_annotations.KEGG_ko` in the KBase Data Lakehouse:
-- 103,629,867 gene clusters across the 18,989 species.
-- 74,450,297 eggNOG-annotated clusters (71.8% annotation rate).
-- 43,803,890 (gene_cluster, KO) edges after parsing the comma- / `ko:`-prefixed `KEGG_ko` field.
-- 13,062 unique KOs.
-- 28,008,764 (species, KO) presence rows after aggregation, with paralog count = distinct UniRef90s per (species, KO).
-- 3,592,556 UniRef50s with a dominant KO (median dominant-fraction = 1.0; q25 = 0.97, which the report calls a clean projection).
-- 748 control-panel KOs by description-match: 310 TCS HK, 110 β-lactamase, 6 CRISPR-Cas, 249 ribosomal, 54 tRNA-synth and 19 RNAP core.
-The full assignment parquet (1.4 GB) went to MinIO, and a 2.69 MB control-panel subset (`p2_ko_assignments_panel.parquet`) was kept locally. On this JupyterHub setup Spark Connect does not share a filesystem between workers and driver, so atlas-scale parquets are MinIO-only. [src: gene_function_ecological_agora]
+The report structures its 26 documented revisions as transparent pre-registration corrections plus post-hoc diagnostic responses. [src: gene_function_ecological_agora] Its main contributions are the following.
 
-The first-pass M18 test is shown in `figures/p2_m18_amplification_panel.png`. Sankoff parsimony was scored on the GTDB-r214 species tree, pruned to 18,989 P1B leaves, for all 748 panel KOs in 11 seconds. Pairwise Cohen's d came with what the report labels M19 cluster-bootstrap CIs, implemented as B = 200 with KO-level resampling within class. That implementation differs from M19 as bound in plan v2.7, which specified cluster-bootstrap on UniRefs at Pfam-family granularity (B = 200 resamples per function class); the report does not reconcile the two. The result was 0/9 pairs PASS on the d ≥ 0.3 + CI lower-bound > 0 threshold. The best pair reported, pos_betalac vs neg_trna_synth, had d = +0.2118 (95% CI [−0.138, +0.531]) and a one-sided (greater) Mann–Whitney p = 1.1×10⁻⁵. The signed direction reversed against expectation for the ribosomal and RNAP core comparisons (d = −0.66 to −2.97). [src: gene_function_ecological_agora]
+- **Producer × Participation (M5/M6).** This is a direction-agnostic per-clade categorization into Innovator-Isolated, Innovator-Exchange, Sink-Broker-Exchange or Stable. It works at deep ranks where DTL reconciliation is intractable, using per-rank null models with prevalence-binned cohorts. [src: gene_function_ecological_agora] The report presents it as this project's own construction, which Alm 2006 did not use. [src: gene_function_ecological_agora]
+- **Sankoff parsimony with M22 recipient-rank gain attribution.** It gives a tree-aware acquisition-depth signal at full GTDB scale, covering 17M gain events on an 18,989-leaf tree. [src: gene_function_ecological_agora] It replaced a parent-rank dispersion permutation null, which the NB08c diagnostic showed to be the wrong metric. [src: gene_function_ecological_agora] See [[entities/sankoff-parsimony]].
+- **D2 annotation-density residualization (P4-D5).** It found producer_z bias-immune (R²=0.000). [src: gene_function_ecological_agora] It found a small consumer_z bias (R²=0.053) that does not change any verdict. [src: gene_function_ecological_agora]
+- **Tree-based parsimony donor inference at genus rank (M26, NB28b).** It is distinct from the deferred composition-based M25 inference. It uses M22, the species tree and a presence matrix to produce Open/Broker/Sink/Closed labels with explicit ambiguity. [src: gene_function_ecological_agora]
+- **Supporting tools.** These are a pangenome → genome-context cross-walk (P4-D2) for cargo-on-MGE measurement, demonstrated on PSII (photosystem II). [src: gene_function_ecological_agora] They also include leaf_consistency (NB28e) for per-event uncertainty [src: gene_function_ecological_agora] and a multi-substrate convergence framework (P4-D1). [src: gene_function_ecological_agora]
 
-First-pass class medians (n KOs; median Sankoff/n_present; median n_present_leaves):
-- neg_rnap_core: 19; 14.50; —.
-- neg_ribosomal: 249; 11.35; ~29.
-- pos_betalac: 110; 2.64; 390.
-- pos_crispr_cas: 6; 2.04; 1499.
-- pos_tcs_hk: 310; 1.47; 918.
-- neg_trna_synth: 54; 0.30; —. [src: gene_function_ecological_agora]
+### Novel findings
 
-The report calls the neg_ribosomal median n_present ≈ 29 leaves (out of 18,989) the smoking gun, because genuine universal r-proteins should be present in essentially all species. The description-match rule `LOWER(ipr_desc) LIKE '%ribosomal protein%'` had filled the class mostly with clade-restricted accessory r-proteins. These included RimM, RbfA, processing factors, silencing factors and false matches to mitochondrial ribosomal proteins. This contamination motivated the strict-class retest shown in `figures/p2_m18c_strict_class_panel.png`, whose PASS outcome under M21 strict housekeeping is recorded under Methodological contributions. [src: gene_function_ecological_agora]
+- **Architectural promiscuity tracks HGT (horizontal gene transfer) propensity (NB15).** Mixed-category KOs show a median of 46 architectures per KO, against 1 for PSII. [src: gene_function_ecological_agora] NB17 found consumer-side architectural-versus-KO concordance of r=0.67, framed as analogous to Denise 2019's claim that modular systems exchange more. [src: gene_function_ecological_agora]
+- **The recent-to-ancient acquisition ratio is a function-class signature (NB10b/M22).** CRISPR-Cas shows a 24.5× ratio, read as HGT-active. [src: gene_function_ecological_agora] Among strict housekeeping classes, the measured ratios are 2.3× for tRNA synthetases (24.7 / 10.7), described as the most ancient-skewed and consistent with universal vertical inheritance, and 6.4× for RNAP core (38.5 / 6.0). [src: gene_function_ecological_agora] The synthesis prose of the report gives housekeeping-strict as ~1×, but the measured class ratios in the M22 acquisition-depth attribution (NB10b) do not match that figure. [src: gene_function_ecological_agora]
+- **Heterogeneity within Mycobacteriaceae (NB28f S7).** Mycolic LC=0.15 is lower than the atlas reference of 0.20. The report concludes that the family-rank Innovator-Isolated finding is driven by mycolic-acid-positive species, not the family as a whole. [src: gene_function_ecological_agora] See [[entities/mycobacteriaceae]].
 
-### Null-model and control diagnostics
+### Convergence across three substrates
 
-The Phase 1A pilot null producer distribution (`figures/p1a_null_producer_distribution.png`, notebook `02_p1a_null_model_construction.ipynb`) visualizes the producer-z null. That null is a per-rank, prevalence-bin, clade-matched neutral-family permutation null (M5/M6). Cohort moments, the mean and standard deviation of paralog count, were computed per (rank, prevalence_bin) from neutral-family UniRef50s in the same cohort. All bins have ≥30 cohort members at all 5 ranks, which the report takes as validating that producer-z scoring against this null is statistically tractable. [src: gene_function_ecological_agora]
+The report argues that atlas findings are robust because three independent substrates converge. They are KO-level Sankoff parsimony effect sizes against per-rank nulls (NB12 producer d=0.31, NB16 producer d=1.50), ecology grounding by Fisher's enrichment in expected biomes (NB23), and phenotype anchors (NB24). NB23 found Cyanobacteriia 2.77× enriched in photic aquatic environments, p<10⁻⁵². NB24 found Mycobacteriaceae 89.4% aerobic-leaning, Gram-positive, non-motile, rod-shaped and catalase-positive. It found Bacteroidota saccharolytic, glycoside-hydrolase-rich and 1.5× anaerobe enriched. The report states that a finding in any single layer would be circumstantial. [src: gene_function_ecological_agora]
 
-The Phase 1A pilot null consumer distribution (`figures/p1a_null_consumer_distribution.png`, same notebook) shows the single-rank consumer-z permutation null on UniRef50 prevalence patterns. It has a unimodal null shape per rank, with distinct shapes per rank, which the report reads as making consumer-z comparable across ranks. The figure is kept for provenance only. Its description says it was superseded by the per-rank null in NB02 Phase 1A v1.1 plus the Phase 1B M16 Sankoff diagnostic. The same description also says it was superseded by the NB08c Sankoff parsimony diagnostic (M14), which uses tree-aware reconciliation. The source names M16 in one clause and M14 in the other, and the Phase 1A figure list later on this page credits M14. [src: gene_function_ecological_agora]
+The P4-D1 substrate audit measured coverage of the 18,989 species field by field. isolation_source covers 76.8% and geo_loc_name covers 88.8%; these two figures form the 76.8–88.8% range the synthesis quotes for biome assignment, but they measure those metadata fields, not biome assignment. env_broad_scale (ENVO) covers 48.6%, and MGnify biome labels cover 28.4% (5,392 species). [src: gene_function_ecological_agora] BacDive phenotype anchors cover 32% of species, and AlphaEarth 64-dim embeddings cover 27%. [src: gene_function_ecological_agora]
 
-The Phase 1A pilot paralog count distribution by class (`figures/p1a_paralog_count_distribution.png`, notebook `01_p1a_pilot_data_extraction.ipynb`) is a sanity check run before scoring, on the 1K species × 1.2K UniRef50 pilot. natural_expansion showed the wide distribution expected of paralog-rich families. The positive controls (AMR, CRISPR-Cas) showed modest paralog inflation. The negative controls (ribosomal, tRNA-synthetase, RNAP core) clustered tightly at 1 paralog, consistent with single-copy housekeeping. [src: gene_function_ecological_agora]
+### Limits documented
 
-Ribosomal proteins, tRNA synthetases and RNAP core subunits all showed negative producer z (−0.15 to −0.24 σ across ranks; 95% CIs entirely below zero), so the pre-registered "near zero" criterion failed. The report calls the result biologically correct, because dosage-constrained genes carry fewer paralogs than typical genes at matched prevalence (Andersson 2009; Bratlie et al 2010 for ribosomal proteins). It treats this as methodology revision M2, not a methodology failure: the producer null distinguishes dosage-constrained genes from typical paralog-expansion patterns. The dosage explanation is the report's literature-based interpretation. [src: gene_function_ecological_agora]
+**Alm 2006 reproduction.** The Alm 2006 r ≈ 0.74 was not reproduced at full GTDB scale. P4-D3 obtained r=0.10–0.29. The report says methodology generalization holds, with NB17 architectural concordance r=0.67, but the point estimate does not survive scaling from 207 to 18,989 genomes. It names three mechanisms: substrate-scale heterogeneity, tree-aware versus paralog-count operationalization, and tree-rank granularity. What generalizes is the qualitative TCS (two-component system) HK (histidine kinase) recent-skew at architectural resolution. [src: gene_function_ecological_agora]
 
-In the pilot, the consumer z-score compared parent-phylum dispersion with a permutation null, for UniRef50s in ≥ 3 clades (the informative subset). Mean consumer z by rank (n_informative; report's interpretation):
-- genus: −3.77 (423); strong vertical inheritance.
-- family: −3.95 (329); strong vertical inheritance.
-- order: −4.10 (267); peak vertical clumping.
-- class: −1.36 (172); clumping weakens. [src: gene_function_ecological_agora]
+**PSII rank dependence.** PSII is STABLE at genus rank (n=2,350, d=0.08). It is INNOVATOR-EXCHANGE at class rank (n=21, d=1.50). It is INNOVATOR-ISOLATED at phylum rank (d=1.60). The report regards class rank as biologically appropriate per Cardona 2018, because PSII evolved before Cyanobacteria diversification and so the genus null is expected. It identifies the phylum reversal as a substrate artifact from insufficient reference consumer data. [src: gene_function_ecological_agora]
 
-The report calls this the first interpretable biological pattern in the atlas. At class rank, UniRef50 dispersion approaches the random-permutation null. The report reads this as consistent with cross-class HGT becoming detectable above noise; it is consistency, not direct evidence of transfer. From genus through order, vertical inheritance dominates. The report aligns the pattern with literature that most prokaryotic HGT happens within phylum boundaries (Smillie et al 2011; Soucy et al 2015 review) and that cross-phylum HGT is rarer and biased toward specific function classes (Hooper et al 2007). That alignment is literature context, not an additional pilot measurement. [src: gene_function_ecological_agora]
+**Donor inference.** Composition-based donor inference (M25) was deferred because per-CDS sequence is absent from the queryable schemas of the KBase Data Lakehouse. External FASTA plus codon profiling would also exceed the Phase 3 budget. Phase 3 therefore reports the joint Innovator-Exchange label without separating Broker from Open-donor, the same level at which Alm 2006 made claims. M26 shipped as an exploratory layer with explicit ambiguity bookkeeping. Full DTL reconciliation cross-validation (Liu 2021 DTLOR or Bansal 2013) remains future work. [src: gene_function_ecological_agora]
 
-AMR showed strongly negative consumer z (−4.4 to −4.8) under parent-phylum dispersion at genus, family and order ranks. The report does not read this as absence of HGT. AMR is a documented intra-phylum HGT phenomenon (Forsberg et al 2012 for the soil resistome; Smillie et al 2011 for the gut microbiome). In the report's account it is intense within [[entities/pseudomonadota]] or Bacillota and rare across phyla. A null that measures cross-phylum dispersion therefore makes intra-phylum HGT look clumped, so the parent-phylum anchor masks the signal. The report cites Forsberg 2012 as context for the AMR intra-phylum HGT pattern that motivated M1. [src: gene_function_ecological_agora]
+**Reconciliation scale.** AleRax / ALE does not run at full GTDB scale. Four-quadrant labels exist only at genus rank for the Phase 3 candidate set (~10K KOs), not atlas-wide. [src: gene_function_ecological_agora]
 
-The pilot TCS HK producer back-test was null. Two-component-system histidine kinase UniRef50 clusters had mean producer z ≈ −0.2 across all ranks, with only 4–11% above zero (rank: UniRef50s scored; positive z; above 2σ; mean producer z):
-- genus: 73; 8 (11%); 2; −0.10.
-- family: 124; 8 (6%); 2; −0.16.
-- order: 157; 7 (4%); 3; −0.19.
-- class: 174; 9 (5%); 2; −0.23.
-- phylum: 186; 9 (5%); 2; −0.23. [src: gene_function_ecological_agora]
+**Gene-neighborhood scale.** Two separate failures stopped the Bacteroidota PUL analysis. First, even the SusC/SusD canonical-only set of 2 KOs gave 723K focal features × 210K contigs, and the 1.3GB serialized result exceeded spark.driver.maxResultSize at toPandas. Second, after sampling to 309 random Bacteroidota species (80K focal features × 21K contigs), the pandas merge of about 24M rows ran out of memory on the 9GB DataFrame. [src: gene_function_ecological_agora] Bacteroidota has 2,581 species, 8× Cyanobacteriia. The PSII neighborhood analysis shipped, with 10.91% MGE-neighbor at random baseline. PUL and mycolic analysis at scale was deferred. The report holds that per-cluster MGE-machinery rates of 0% / 0.57% suffice for its headline non-phage-borne conclusion. [src: gene_function_ecological_agora]
 
-The report calls this a negative result for Alm 2006 reproduction at sequence-cluster resolution, not a methodology failure. Alm, Huang & Arkin (2006) measured paralog expansion at the HK family level, as the number of distinct HK genes per genome. A UniRef50 typically corresponds to a single HK protein variant and cannot aggregate to the family. The report says the pilot validates the plan's substrate hierarchy. Under that hierarchy, Alm 2006 reproduction was pre-registered at Phase 2 (KO-level aggregation; KEGG ko02020) and Phase 3 (Pfam multidomain architecture census, the resolution Alm 2006 actually used). The null rules out the simpler reading that any sequence-cluster-level methodology will reproduce Alm 2006. Phase 1A thus used Alm 2006 as a back-test target deferred to Phase 2/3, and Smillie 2011 as literature context for the cross-rank consumer-z trend. [src: gene_function_ecological_agora]
+**Ecological depth.** P4-D1 used MGnify categorical biome labels (28% species coverage, 18 biome categories) and did not query per-sample taxa-coverage matrices. [src: gene_function_ecological_agora]
 
-A mid-pilot audit found that `kbase_ke_pangenome.interproscan_domains` had not been used in v1. The table holds 146 M Pfam hits across 132.5 M cluster representatives (83.8 % cluster coverage). The data-sources section below gives InterProScan Pfam as 833M hits at the same 83.8% cluster coverage, and the report does not reconcile the two hit counts. v1 control detection had relied on `eggnog_mapper_annotations.PFAMs`, which stores domain names (`HisKA`) rather than accessions (`PF00512`). That made it unsuitable as the sole accession-based control substrate. [src: gene_function_ecological_agora]
+## Bacteroidota PUL Innovator-Exchange and cross-phylum HGT positive controls
 
-Taking the union with InterProScan accessions increased the detected controls (v1 eggNOG name match → v2 union; gain):
-- Ribosomal proteins: 9,005 → 19,389 UniRef50s; 2.2×.
-- tRNA synthetases: 5,640 → 8,514; 1.5×.
-- TCS HKs: 38,488 → 43,217; 1.1×. [src: gene_function_ecological_agora]
+The report tested whether Bacteroidota PUL CAZyme UniRef50s are Innovator-Exchange (high producer and high participation). The pre-registered hypothesis failed under its absolute-zero criterion at all 4 deep ranks. The report concludes the absolute criterion was over-stringent at UniRef50 resolution. A relative comparison with ribosomal proteins shows CAZymes with +0.78 σ less clumping at family→order parent rank. The pre-registered cross-phylum positive controls β-lactamase and class-I CRISPR-Cas discriminate from housekeeping by 0.6–1.2 σ. [src: gene_function_ecological_agora]
 
-At the biological level, 4 of 5 controls reached 100% pool coverage across pilot species. Only AMR failed the 80% threshold, at 68.8%, which the report calls biologically expected because environmental and uncultivated lineages carry less AMR. The v1 implementation went through 8 iterations of bug-fixing before the substrate audit. Results stabilized once the pipeline switched to InterProScan. The report draws the lesson to audit substrate before implementing, not after debugging. [src: gene_function_ecological_agora]
+### Bacteroidota PUL Innovator-Exchange hypothesis
 
-The Phase 1A gate recorded four revisions:
-- M1 made the consumer-null parent ranks rank-stratified (genus → family parent, family → order parent, order → class parent, class → phylum parent), so that the null is sensitive to HGT events at the rank where they occur.
-- M2 set the negative-control criterion as CI upper ≤ 0.5, not "near zero".
-- M3 confirmed that Alm 2006 reproduction was deferred to Phase 2/3.
-- M4 accepted the paralog fallback (option a), with sensitivity reporting. [src: gene_function_ecological_agora]
+The pre-registered criterion required both the producer and consumer 95 % confidence interval (CI) lower bounds to exceed 0. By that criterion the hypothesis was falsified at all 4 deep ranks (0/4 supported). Bacteroidota PUL CAZymes show producer z between −0.07 and −0.10 across deep ranks, with 95 % CIs entirely below zero. Their consumer z lies between −9.3 and −2.8 at parent ranks. Both legs therefore fail the absolute criterion. [src: gene_function_ecological_agora]
 
-The M2 gate threshold is more specific than the pilot prose, which gives the corrected criterion as "≤ 0 with CI not strongly positive". The report does not reconcile the two wordings. With M1–M4 applied, Phase 1B could proceed at full GTDB scale (27,690 species, all UniRef50s). That species count matches the core-scaffold total under data sources, whereas the atlas itself spans 18,989 species representatives. [src: gene_function_ecological_agora]
+The report concludes that the absolute-zero criterion was over-stringent at UniRef50 resolution. At family→order parent rank, CAZyme UniRef50s show +0.78 σ less clumping than ribosomal proteins. Median consumer z is −6.21 for CAZymes against −6.99 for ribosomal proteins, with Mann-Whitney U one-sided p = 1 × 10⁻⁴³. CAZymes still discriminate from housekeeping under the relative criterion. Bacteroidota CAZymes show no additional lift over other phyla's CAZymes. [src: gene_function_ecological_agora]
 
-Other pilot figures show per-rank score distributions by control class (`figures/p1a_scores_by_class_per_rank.png`) and per-rank null-model distributions (`figures/p1a_null_per_rank_distributions.png`). [src: gene_function_ecological_agora]
+### Cross-phylum HGT positive controls
 
-### Run-time and computational caveats
+The pre-registered positive controls (β-lactamase and class-I CRISPR-Cas) all sit at strongly negative absolute consumer z, meaning they are clumped at parent ranks. Under the relative diagnostic, β-lactamase and class-I CRISPR-Cas discriminate from housekeeping by 0.6–1.2 σ. [src: gene_function_ecological_agora] At family rank, the median consumer z, the difference from the ribosomal negative control (Δ) and the one-sided Mann-Whitney p are:
 
-End-to-end, the project needs ~6–8 hours of cold-start wall time (~3h Spark-side + ~5h pandas-side). With cached intermediate parquets, the synthesis pass alone (NB28a → 28f) takes ~5 minutes. Three of the five documented performance caveats are:
-- The Spark-Connect driver result-size cap is 1 GB serialized. The workaround is MinIO staging (`coalesce.write.parquet → read locally`).
-- The pandas spatial merge runs out of memory at ~10M+ rows. This README caveat places the failure at NB26h (Bacteroidota PUL gene-neighborhood, 723K × 210K contigs) and proposes batched processing or a full-Spark Stage 6. The run log described under Caveats gives a different account: it attributes the full-scale 723K × 210K failure to the Spark driver cap and the pandas failure to a sampled run. The report does not reconcile the two accounts.
-- Setting Spark `autoBroadcastJoinThreshold = -1` is harmful: NB10 hung 17+ min until the setting was removed. [src: gene_function_ecological_agora]
+| Control set | Median consumer z | Δ vs neg_ribosomal | One-sided MW p |
+|---|---|---|---|
+| pos_amr | −7.37 | −0.37 | 0.94 [src: gene_function_ecological_agora] |
+| pos_tcs_hk | −6.57 | +0.43 | 5×10⁻⁴ [src: gene_function_ecological_agora] |
+| pos_betalac | −6.37 | +0.62 | 5×10⁻⁸ [src: gene_function_ecological_agora] |
+| pos_crispr_cas | −5.81 | +1.18 | 1×10⁻⁸⁰ [src: gene_function_ecological_agora] |
 
-### NB30 test families and revision bookkeeping
+AMR does not discriminate. The report reads this as consistent with the narrowness of the bakta_amr set, which is dominated by clade-specific resistance variants, and not as a methodology failure. [src: gene_function_ecological_agora]
 
-The NB30 Family 3 rows give residualized effects for the focal clades. These are [[entities/mycobacteriaceae]] (family) and Mycobacteriales (order) in the NB12 mycolic analysis, and [[entities/cyanobacteriia]] (class) in the NB16 PSII analysis (test; d_residualized; p_residualized; status):
-- NB12 Mycobacteriaceae × mycolic family consumer_z: −0.16; 1.6×10⁻⁵; survives.
-- NB12 Mycobacteriales × mycolic order producer_z: +0.29; 5×10⁻⁶; survives.
-- NB16 Cyanobacteriia × PSII producer_z (class rank): +1.50; 2.1×10⁻⁵; survives.
-- NB16 Cyanobacteriia × PSII consumer_z (class rank): +0.63; 2.3×10⁻⁵; survives. [src: gene_function_ecological_agora]
+### Correction to the gate document
 
-Five of the six Family 3 tests survive. The non-surviving one is the NB11 regulatory-versus-metabolic null, which the project explicitly reframed as a small effect in the complexity-hypothesis direction. The report states that this test is not a false positive. [src: gene_function_ecological_agora]
+The gate-decision document's "HIGH 1 known-HGT controls fail" framing overstates the result. The controls fail the absolute Innovator-Exchange threshold, but they pass the relative-discrimination diagnostic. The diagnostic in notebook 08b was captured at user request after the original Phase 1B narrative was over-pessimistic. [src: gene_function_ecological_agora]
 
-NB30 survival by test family (tests; surviving Bonferroni; share):
-- Family 1, pre-registered hypotheses: 4; 4; 100%.
-- Family 2, P4-D1 biome enrichment: 6; 5; 83%.
-- Family 3, P4-D5 residualization replication: 6; 5; 83%.
-- Total formal tests: 16; 14; 88%. [src: gene_function_ecological_agora]
+See also [[concepts/horizontal-gene-transfer-inference-metrics-and-control-class-calibration]] and [[entities/bacteroidota]].
 
-The report states that the actual hypothesis-test family is the 4 pre-registered hypotheses (H1–H4). Biome enrichment and residualization replication are supporting test families. A family-wise error rate (FWER) correction across the 16 formal tests in these 3 families leaves 14 of 16 surviving Bonferroni at family-specific α. The 2 non-surviving tests are correctly null results. [src: gene_function_ecological_agora]
+## Mycobacteriaceae mycolic-acid Innovator-Isolated hypothesis
 
-The report rejects the reviewer's treatment of M1–M26 as 26 independent hypothesis tests on the same data. In its account, most M-numbers are pre-registration corrections documented for transparency: M1 positive controls, M2 dosage biology, M3 substrate hierarchy validation, M4 power analysis, M11 reconciliation contingency, M12 absolute-zero criterion, M13 cohort threshold tightening, M14 misreading-of-Alm-2006 correction, M16 Sankoff-parsimony metric, M19/M20 review-driven analyses, M22 acquisition-depth attribution, M23 minimum n_neg, M24 canonical effect-size reporting, M25 composition-donor-inference deferral and M26 tree-based donor inference. Three are post-hoc metric corrections on already-collected data: M14 Sankoff replacing parent-rank dispersion, M21 strict-housekeeping and M23 n_neg ≥ 20. Each was triggered by a specific failed diagnostic and is reported with that diagnostic. Earlier passages count 25 revisions (M1–M25). This is not a conflict: the report says its status updates layer chronologically, and M26 tree-based donor inference was added later, at the synthesis stage. Two descriptions do conflict, and the report does not reconcile them. M14 and M23 appear in both the pre-registration-correction list and the post-hoc list. M1 is described here as positive controls, but in the Phase 1A gate table as rank-stratified parent ranks. [src: gene_function_ecological_agora]
+The report pre-registered the prediction that Mycobacteriaceae are Innovator-Isolated (high Producer, low Participation) on mycolic-acid pathway KOs, and it found support at both family and order ranks. A later recomputation on sub-clades sharpened the claim: the producer-side signal is robust, and the consumer-side signal depends on rank. The family-rank and order-rank tests give Mann–Whitney p-values well below the Bonferroni threshold of α/4 = 0.0125. The acquisition-depth distribution of Mycobacteriaceae gains differs from the atlas-wide one, and the report reads this as an Innovator-Isolated signature. [src: gene_function_ecological_agora] See also [[entities/mycobacteriaceae]].
 
-Two synthesis layers are descriptive classifications outside the test families, so no multiple-testing correction applies to them. Figure S7 shows distribution shapes (focal versus atlas reference), and its medians (mycolic 0.15, PSII 0.88, PUL 0.41) are reported as observations, not p-values. The per-(genus × KO) Open/Broker/Sink/Closed assignment uses parsimony rules plus a minimum-event-count threshold (≥5). It is not a null-hypothesis test, and plan v2.16 makes it reportable as an exploratory layer. [src: gene_function_ecological_agora]
+### The pre-registered test
 
-The report's methods references include four tool and dataset papers:
-- Parks et al. (2022) for [[entities/gtdb]], a genome-based bacterial and archaeal taxonomy: "GTDB: an ongoing census of bacterial and archaeal diversity through a phylogenetically consistent, rank normalized and complete genome-based taxonomy", *Nucleic Acids Research* 50(D1):D785–D794, doi:10.1093/nar/gkab776.
-- Jones et al. (2014) for [[entities/interproscan]] 5, a genome-scale protein-function classification method: "InterProScan 5: genome-scale protein function classification", *Bioinformatics* 30(9):1236–1240, doi:10.1093/bioinformatics/btu031.
-- Cantalapiedra et al. (2021) for [[entities/eggnog]]-mapper v2, a method for functional annotation, orthology assignment and domain prediction: "eggNOG-mapper v2: functional annotation, orthology assignments, and domain prediction at the metagenomic scale", *Molecular Biology and Evolution* 38(12):5825–5829, doi:10.1093/molbev/msab293.
-- Schwengers et al. (2021) for [[entities/bakta]], a bacterial-genome annotation method: "Bakta: rapid and standardized annotation of bacterial genomes via alignment-free sequence identification", *Microbial Genomics* 7(11):000685, doi:10.1099/mgen.0.000685. [src: gene_function_ecological_agora]
+NB12 tested whether Mycobacteriaceae (GTDB f__Mycobacteriaceae / o__Mycobacteriales) are Innovator-Isolated on the mycolic-acid KO set at family and order ranks, with q < 0.0125 (α/4 Bonferroni). Both pre-registered criteria passed at both ranks after correction: Producer above the atlas median and Consumer below it. This was the first pre-registered weak-prior hypothesis the project supported empirically. [src: gene_function_ecological_agora]
 
-## Synthesis-stage refinements and review closure
+- Family rank, f__Mycobacteriaceae: 582 mycolic KOs, producer d +0.309 (p 2×10⁻⁶), consumer d −0.193 (p <10⁻¹⁵), verdict Innovator-Isolated. [src: gene_function_ecological_agora]
+- Order rank, o__Mycobacteriales: 614 mycolic KOs, producer d +0.288 (p 5×10⁻⁶), consumer d −0.285 (p <10⁻¹⁵), verdict Innovator-Isolated. [src: gene_function_ecological_agora]
 
-### Mycolic-acid sub-clade recomputation (NB29)
+The family-rank producer d just exceeds the d ≥ 0.3 threshold and the order-rank value falls just below it. At both ranks the directions are correct and the p-values are well below 0.0125. [src: gene_function_ecological_agora]
 
-The S7 leaf_consistency analysis found within-Mycobacteriaceae heterogeneity (LC=0.15, below the atlas reference of 0.20). The report took this to suggest that the family-rank d=0.31 effect was a population-mixture average. Reviewer item REVIEW_9 I10 noted that the project had never recomputed Cohen's d (a standardized mean difference) on the mycolic-positive sub-clade alone. NB29 (`29_review9_mycolic_subclade.py`) carried out that recomputation. [src: gene_function_ecological_agora]
+### Acquisition depth
 
-NB29 effect sizes (grouping; genera; producer d; consumer d):
-- Family-rank Mycobacteriaceae (original NB12): 13; +0.309; −0.193.
-- All genera at genus rank, no LC filter: 13; +0.326; +0.020.
-- Mycolic-positive sub-clade (LC ≥ 0.5): 10; +0.394; +0.006.
-- Mycolic-low sub-clade (LC < 0.5): 3; +0.211; +0.043. [src: gene_function_ecological_agora]
+Percentages are given as recent / older_recent / mid / older / ancient.
 
-The report names the 10 mycolic-positive genera (mean LC ≥ 0.5) as Williamsia, Smaragdicoccus, Lawsonella, Hoyosella, Tomitella, Tsukamurella, Dietzia, Gordonia, Nocardia and Williamsia_A. It calls all of them known mycolate-producing Mycobacteriales/Corynebacteriales genera. The 3 mycolic-low genera (mean LC < 0.5) were g__Mycobacterium, g__Corynebacterium and g__Rhodococcus. [src: gene_function_ecological_agora]
+- Mycobacteriaceae × mycolic gains: 79.87 / 16.72 / 3.41 / 0.00 / 0.00. [src: gene_function_ecological_agora]
+- All mycolic-acid gains atlas-wide: 48.79 / 31.81 / 9.60 / 6.12 / 3.68. [src: gene_function_ecological_agora]
 
-The report calls one result surprising: g__Mycobacterium itself sits in the mycolic-low sub-clade, with mean LC=0.36 and median 0.08. Its explanation is that the project's 11-KO mycolic panel is calibrated to long-chain Mycobacterium-style mycolate biosynthesis. Only the M. tuberculosis complex carries all panel KOs at high prevalence, and many environmental Mycobacterium species do not. On this account the mycolic-positive sub-clade is the broader Mycobacteriales/Corynebacteriales lineages that carry the panel uniformly. This explanation is the report's interpretation and was not separately tested. It is in tension with the earlier S7 reading recorded below, which named the M. tuberculosis, M. leprae and M. avium complexes as examples of mycolic-positive sub-clades. The report does not reconcile the two readings, and both are recorded as written. [src: gene_function_ecological_agora]
+The report reads high paralog expansion, within-clade-only recent acquisitions and zero deep cross-clade exchange as a textbook Innovator-Isolated signature. [src: gene_function_ecological_agora]
 
-The report draws three conclusions from NB29. First, the producer effect is modestly amplified in the mycolic-positive sub-clade (d=0.39 versus family-rank d=0.31), so within-clade heterogeneity is real but does not dramatically dilute the original finding. Second, the consumer signal vanishes at genus rank (d=+0.006 versus d=−0.193 at family rank), which the report attributes to family-rank aggregation rather than to sub-clade-specific signal. Third, the refined supported claim is that "the mycolate-producing sub-clade of Mycobacteriaceae (10 of 13 genera) is mycolic-acid Innovator-Isolated, producer d=0.39 at genus rank". On that claim, the consumer-side Innovator-Isolated component is weaker than the family-rank framing implied. [src: gene_function_ecological_agora]
+### Producer × Participation classes
 
-### Leaf_consistency computation and per-event uncertainty
+The family-rank subset contains 582 (clade × KO) tuples. Innovator-Isolated is above its atlas reference share, and the two exchange classes are below theirs. [src: gene_function_ecological_agora] Values are count, subset %, atlas reference %.
 
-The species-level KO-presence parquet has 28M rows on MinIO. It made per-(rank × clade × KO) prevalence computation tractable, with a ~36s vectorized merge. The report says the initial v3.2 deferral of per-event leaf_consistency was a planning error, because this 28M-row data had been on MinIO since Phase 2 NB10 as the atlas's build substrate. Leaf_consistency then landed at v3.3. NB28e computed species-with-KO / total-species-in-clade per (rank × clade × KO) and vectorized-merged the result to 16.7M gain events (97.8% coverage); the full per-event uncertainty file described below has 17.07M rows. By depth bin the values fell monotonically: recent 0.34, older_recent 0.30, mid 0.26, older 0.23, ancient 0.20. The report reads this as validating M22. Per-control-class medians were neg_rnap_core_strict 0.97, neg_trna_synth_strict 0.94 and neg_ribosomal_strict 0.92, versus pos_crispr_cas 0.29, pos_tcs_hk 0.13 and info_amr 0.11. The report reads this ordering as confirming the housekeeping-versus-HGT-active framework. [src: gene_function_ecological_agora]
+- Innovator-Isolated: 67, 11.51, 5.85 (803K / 13.7M). [src: gene_function_ecological_agora]
+- Stable: 497, 85.40, 86.10. [src: gene_function_ecological_agora]
+- Sink/Broker-Exchange: 17, 2.92, 5.40. [src: gene_function_ecological_agora]
+- Innovator-Exchange: 1, 0.17, 0.36. [src: gene_function_ecological_agora]
 
-Bootstrap-based per-event uncertainty for M22 attribution was deferred because it would need ~50 hr of compute, and n_leaves_under shipped as the primary proxy. A later review response (C9) says leaf_consistency now provides one uncertainty proxy (n=16.7M gain events), with per-depth_bin medians ranging from 0.05 ancient to 0.26 recent. Bootstrap-based per-event uncertainty remains future work. These medians differ from the 0.34 → 0.20 per-bin values quoted above, which the report elsewhere gives as means. Both sets are recorded as written. [src: gene_function_ecological_agora]
+The report puts Innovator-Isolated enrichment at 2.0× the atlas baseline and reads it as elevated lineage-specific paralog expansion with within-clade containment. It calls Innovator-Exchange essentially absent: the subset has 1 tuple, against 50,026 Innovator-Exchange (clade × KO) tuples across the whole atlas (from the report's "Phase 2 Atlas + M22 Acquisition Attribution" section, Producer × Participation deep-rank category distribution). [src: gene_function_ecological_agora]
 
-The report defines leaf_consistency as the fraction of clade species carrying a KO per (rank × clade × KO). It calls this a descriptive point estimate, not a tested significance claim. It rejects a reviewer's multiple-testing objection on that basis. Supporting 7 shows distribution shapes without p-values, and the per-hypothesis medians (mycolic 0.15, PSII 0.88, PUL 0.41) are point estimates, not test outcomes. The report accepts as a forward-looking caveat that any future test using LC as a test statistic would need multiple-testing correction. The current synthesis does not test LC against null distributions. [src: gene_function_ecological_agora]
+### Interpretation
 
-### Literature qualifying the DTL and donor framing
+The report reads the result as mycolic-acid biosynthesis arising in the Corynebacteriales common ancestor, followed by within-clade paralog expansion, with the *M. tuberculosis* PE/PPE family expansion as a within-genus example. It treats the zero-ancient-or-older-gains signature (M22) as a cell-envelope coupling constraint: the pathway did not move across phyla because it cannot. Its stated prior is that no case is documented of a non-mycolic-acid lineage acquiring functional mycolic-acid biosynthesis. [src: gene_function_ecological_agora]
 
-Williams et al. 2024 (DOI 10.1093/ismejo/wrae129, PMID 39001714), a review of modern phylogenetic reconciliation, qualifies the project's "DTL doesn't scale to GTDB" framing. Principled DTL (duplication–transfer–loss) methods are scaling, but not yet to the full 18,989-leaf tree. López Sánchez et al. 2026 (DOI 10.1177/15578666261426009, PMID 41955011) describe a directly parallel Sankoff-Rousseau algorithm for HGT inference using KEGG functions on bacterial species. The report calls M22 conceptually similar and proposes, as future work, a benchmark of M22 outputs against that algorithm on a shared substrate. DTL reconciliation cross-validation (Liu 2021 DTLOR / Bansal 2013) was out of scope per the REVIEW_8 I9 acknowledgement, and the report calls this an honest reportable limit. [src: gene_function_ecological_agora]
+### Sub-clade recomputation (NB29)
 
-Composition-based donor inference (M25) was deferred because per-CDS sequence is not available in the KBase Data Lakehouse's queryable schemas. The exploratory M26 tree-based donor labels were also not validated against documented HGT cases. The report names Cyanobacteria → plastid PSII transfer, AMR plasmid transfers and ICE-mediated PUL transfers per Sonnenburg 2010 as such cases. It calls that validation (REVIEW item C8) a fair future-work suggestion that would strengthen M26 but is not in scope for the current synthesis pass. [src: gene_function_ecological_agora]
+An earlier S7 leaf_consistency (LC) analysis found within-Mycobacteriaceae heterogeneity (LC=0.15, below the atlas reference 0.20), suggesting the family-rank d=0.31 was a population-mixture average. A review noted that Cohen's d had never been recomputed on the mycolic-positive sub-clade, and NB29 does this. [src: gene_function_ecological_agora] Values are genera, producer d, consumer d.
 
-Gisriel et al. 2023 (DOI 10.3389/fpls.2023.1289199, PMID 38053766) report within-Cyanobacteria HGT of FaRLiP photosystem I variants. The report says this qualifies but does not contradict the Cardona 2018 PSII donor-origin framing it uses for NB16. In its account, the donor-origin claim holds for PSII core machinery, while PSI FaRLiP variants are a separate, niche-specific photosystem subset that does undergo within-Cyanobacteria HGT. [src: gene_function_ecological_agora]
+- Family-rank Mycobacteriaceae (original NB12): 13, +0.309, −0.193. [src: gene_function_ecological_agora]
+- All genera, genus rank, no LC filter: 13, +0.326, +0.020. [src: gene_function_ecological_agora]
+- Mycolic-positive (LC ≥ 0.5): 10, +0.394, +0.006. [src: gene_function_ecological_agora]
+- Mycolic-low (LC < 0.5): 3, +0.211, +0.043. [src: gene_function_ecological_agora]
 
-### Pre-registered versus exploratory outputs
+The mycolic-positive sub-clade comprises Williamsia, Smaragdicoccus, Lawsonella, Hoyosella, Tomitella, Tsukamurella, Dietzia, Gordonia, Nocardia and Williamsia_A, all known mycolate-producing genera. The mycolic-low sub-clade holds g__Mycobacterium, g__Corynebacterium and g__Rhodococcus. Surprisingly, g__Mycobacterium itself sits there (mean LC=0.36, median 0.08). The report's explanation is that the 11-KO panel is calibrated to long-chain Mycobacterium-style mycolate biosynthesis, but only the *M. tuberculosis* complex carries all panel KOs at high prevalence, unlike many environmental Mycobacterium species. The mycolic-positive sub-clade is the set of lineages that uniformly carry the panel. [src: gene_function_ecological_agora]
 
-The initial atlas synthesis pass produced 6 data deliverables and 7 figures, with all artifacts in `data/p4_*.parquet` / `data/p4_*.tsv` and `figures/p4_synthesis_*.png`. Later synthesis versions name further figures, which the report classifies by analysis status:
-- Pre-registered atlas tests: Hero 2 (Three-Substrate Convergence Card), Supporting 4 (PSII rank-dependence) and Supporting 5 (Hypothesis Verdict Card).
-- Exploratory atlas observations: Hero 1 (Atlas Innovation Tree), Hero 3 + H3-B (Acquisition-Depth Function Spectrum + signature plane), Supporting 6 (Function × Environment flow), N7 (Atlas heatmap) and N8 (Four-quadrant summary).
-- Synthesis-discovered findings: Supporting 7 (per-hypothesis leaf_consistency, within-clade heterogeneity) and Supporting 8 (atlas confidence ridge). [src: gene_function_ecological_agora]
+What stands after the recomputation:
+- The producer effect is modestly amplified in the mycolic-positive sub-clade (d=0.39 versus family-rank d=0.31), so heterogeneity does not dramatically dilute the original finding. [src: gene_function_ecological_agora]
+- The consumer signal vanishes at genus rank (d=+0.006 versus d=−0.193 at family rank). The report attributes the family-rank effect to family-rank aggregation. [src: gene_function_ecological_agora]
+- The refined claim is that the mycolate-producing sub-clade (10 of 13 genera) is mycolic-acid Innovator-Isolated, producer d=0.39 at genus rank. [src: gene_function_ecological_agora]
+- The original NB12 finding holds but is sharpened: the producer-side signature is robust and the consumer-side signal is rank-dependent. [src: gene_function_ecological_agora]
 
-The report warns against conflating these classes. The pre-registered tests carry specific Cohen's d thresholds and falsification criteria from RESEARCH_PLAN. The exploratory observations and synthesis findings are descriptive patterns surfaced during the synthesis pass. Under its v3.5 reframing, the biome enrichments (Mycobacteriaceae 7.88× host-pathogen, Cyanobacteriia 2.77× photic aquatic, Bacteroidota 1.40× gut/rumen) demonstrate statistical association, not causal mechanism. They leave open whether environment drives function-class innovation, innovation drives niche occupancy, or a third factor drives both. The three-substrate convergence framework (atlas + ecology + phenotype) gives convergent evidence from three independent measurement substrates, but it does not establish causation. [src: gene_function_ecological_agora]
+### Caveats
 
-### Review closure
+- The consumer-side Innovator-Isolated component is weaker than the original family-rank framing implied. [src: gene_function_ecological_agora]
+- The candidate set has 715 KOs, chosen by membership in KEGG pathways ko00061, ko00071, ko01040 and ko00540 (actually LPS biosynthesis, included for plan-faithfulness), or in a curated list of 11 mycolic-acid-specific KOs, all present in the GTDB substrate. [src: gene_function_ecological_agora]
+- The curated list includes Pks13/K11778, KasA/K11533, KasB/K11534 and InhA/K00208, among others. [src: gene_function_ecological_agora]
+- The pool includes general fatty-acid biosynthesis, so the test is somewhat conservative. A stricter definition might amplify the signal at the cost of sample size. [src: gene_function_ecological_agora]
 
-The adversarial-review table records one Mendoza 2020 PMID-hijack in round 5, with M23 actionable and a final-column rating of low. Round 7 recorded one fabrication (Koech 2025) plus one PMID error (Burch 2023). Its added literature was Burch 2023, Bansal 2013, Ślesak 2024 and Denise 2019, and it was rated high. Round 8 raised 3 critical, 4 important and 2 suggested items, had 7/7 citations verified by the auto-verifier and 0 fabrications, and added Liu 2021, Kundu 2018, Benzerara 2026 and Yu 2025; its rating was "highest to date". The report calls the C9 critique (PSII rank-dependence) substantively correct and acknowledges it with biological framing. In a later response (C3) it presents PSII as a class-defining innovation per Cardona 2018, under which the genus-rank null is expected, not anomalous. [src: gene_function_ecological_agora]
+## Cyanobacteria PSII Innovator-Exchange test across taxonomic ranks
 
-Other closed review items rest on the report's own arguments. On C1 (multiple-testing burden), the M-revisions are pre-registration corrections, not 25 alternative tests. Only 4 pre-registered hypotheses were tested, giving Bonferroni α=0.0125, and the significant findings (NB12 p<10⁻⁶, NB16 p<10⁻⁵, P4-D1 p<10⁻¹¹) survive trivially. On C5 ("p-hacking" via M-revisions), the report separates pre-registration corrections (most M-numbers) from the genuine post-hoc metric changes, which it limits to M14, M21 and M23. On C6 (Alm anchor failure), the report holds that "the project's intellectual lineage is methodology generalization of Alm 2006, not point-estimate reproduction". [src: gene_function_ecological_agora]
+The pre-registered hypothesis predicted that Cyanobacteria would show high Producer and high Participation scores on photosystem II (PSII) Pfam architectures, using a donor-undistinguished joint Broker OR Open criterion. The hypothesis was supported at Cyanobacteriia class rank (INNOVATOR-EXCHANGE). Genus, family and order verdicts were STABLE. The phylum verdict was INNOVATOR-ISOLATED, with producer d=1.60 and no consumer null. The support is donor-undistinguished. At class rank the test rests on 21 PSII KOs, not on independent species. [src: gene_function_ecological_agora]
 
-The report owns four genuine remaining open items as real methodological limits, with future-work commitments in its "Four honest limits" section:
-- C2: sample-size effect inflation, especially PSII n=21.
-- I3: phylogenetic non-independence, because no PIC (phylogenetic independent contrasts) correction was implemented.
-- I5: unquantified cross-phase error propagation.
-- I7: mixed TCS architectural concordance. [src: gene_function_ecological_agora]
+### Result at each rank
 
-The v3.4 README Reproduction section documents 5 computational caveats: the Spark-Connect driver result-size cap, pandas spatial-merge out-of-memory failures, harmful autoBroadcast defaults, JupyterHub idle-timeout and the driver heap ceiling. Extracting these into a standalone methodology-library entry remains future work. [src: gene_function_ecological_agora]
+The producer signal is large at class and phylum rank (d=1.50 and d=1.60). It is small at genus, family and order rank (d ≈ 0.08–0.20). At phylum rank the verdict is INNOVATOR-ISOLATED, which the report attributes solely to missing consumer reference data. [src: gene_function_ecological_agora]
 
-### NB30 multiple-testing demonstration
+| Rank | n_KOs | Producer d | Consumer d | Producer MW p | Consumer MW p | Verdict |
+|---|---|---|---|---|---|---|
+| genus (137 Cyanobacteria genera pooled) | 2,350 | +0.08 | −0.53 | 1.00 | 1.00 | STABLE [src: gene_function_ecological_agora] |
+| family (42 families) | 705 | +0.20 | −1.28 | 0.97 | 1.00 | STABLE [src: gene_function_ecological_agora] |
+| order (19 orders) | 301 | +0.19 | −1.42 | 0.99 | 1.00 | STABLE [src: gene_function_ecological_agora] |
+| class (c__Cyanobacteriia) | 21 | +1.50 | +0.70 | 2×10⁻⁵ | 2×10⁻⁴ | INNOVATOR-EXCHANGE [src: gene_function_ecological_agora] |
+| phylum (p__Cyanobacteriota) | 21 | +1.60 | NaN | 7×10⁻⁶ | n/a | INNOVATOR-ISOLATED [src: gene_function_ecological_agora] |
 
-A standard `/submit` review (REVIEW.md, 2026-04-29) flagged, as a critical-tier suggestion, "implement proper multiple testing correction for the 26 methodology revisions". The report says it had already separated pre-registration corrections from genuine multiple testing, but that the suggestion warranted an explicit empirical demonstration. NB30 enumerated all formally tested significance claims and grouped them into test families. It then applied family-wise Bonferroni and Benjamini-Hochberg FDR (false discovery rate) correction. Result: 14 of 16 formal hypothesis tests survive family-wise Bonferroni, and the 2 non-surviving tests are null results the project already reports as such. [src: gene_function_ecological_agora]
+At class rank both pre-registered criteria passed at α/4 = 0.0125. Producer scores were above the atlas non-housekeeping median (d=1.50), and so were consumer scores (d=0.70). The consumer result means PSII KOs were less phylogenetically clumped than typical non-housekeeping KOs at this rank. The report states the test as asking whether PSII KOs sit higher in Cyanobacteriia's score distribution than reference KOs do in their own class distributions. Its answer is yes (d=1.50, p=2×10⁻⁵). [src: gene_function_ecological_agora]
 
-NB30 pre-registered hypothesis family (test; raw p; Bonferroni survival; verdict):
-- H1 Bacteroidota PUL Innovator-Exchange: 1×10⁻³; survives; qualified pass.
-- H2 Mycobacteriota mycolic Innovator-Isolated (family): 1×10⁻⁶; survives; SUPPORTED. This raw p differs from the NB12 family producer p = 2×10⁻⁶, and the report does not reconcile the two values.
-- H3 Cyanobacteria PSII Innovator-Exchange (class): 2.1×10⁻⁵; survives; SUPPORTED.
-- H4 Alm 2006 r ≈ 0.74 reproduction: 1×10⁻⁴³; survives; NOT REPRODUCED, with p significant due to large n and r=0.10–0.29 too small. [src: gene_function_ecological_agora]
+The n=21 reflects the PSII KOs themselves (K02703–K02727, minus a few absent from the atlas). Each is one observation against 554,280 class-rank KO × clade tuples. [src: gene_function_ecological_agora]
 
-NB30 biome-enrichment family (test; raw p; Bonferroni survival):
-- Cyanobacteriia × marine: 8.3×10⁻¹⁹; survives.
-- Cyanobacteriia × photic aquatic: 1.5×10⁻⁵³; survives.
-- Mycobacteriaceae × soil: 0.87; does not survive. This is correctly null: the fold was 0.88×, and the project reports soil as not enriched.
-- Mycobacteriaceae × host-pathogen: 3.6×10⁻⁴⁶; survives.
-- Mycobacteriaceae × (soil OR host-pathogen): 8.0×10⁻¹²; survives.
-- Bacteroidota × gut/rumen: 3.6×10⁻³⁶; survives. [src: gene_function_ecological_agora]
+### Why the rank matters
 
-NB30 Family 3, the P4-D5 residualization replication tests at Bonferroni α=0.00833 (test; d_residualized; p_residualized; survival):
-- NB11 producer_z regulatory versus metabolic: +0.06; 0.69; does not survive. This is correctly null, because the original H1 d≥0.3 criterion was falsified and reframed.
-- NB12 Mycobacteriaceae × mycolic family producer_z: +0.31; 2×10⁻⁶; survives.
-- NB12 Mycobacteriaceae × mycolic family consumer_z: −0.16; 1.6×10⁻⁵; survives.
-- NB12 Mycobacteriales × mycolic order producer_z: +0.29; 5×10⁻⁶; survives.
-- NB16 Cyanobacteriia × PSII producer_z (class rank): +1.50; 2.1×10⁻⁵; survives.
-- NB16 Cyanobacteriia × PSII consumer_z (class rank): +0.63; 2.3×10⁻⁵; survives. [src: gene_function_ecological_agora]
+The report treats the phylum reversal as a substrate artifact. The phylum test lacks enough reference consumer data (NaN), so the verdict moves from EXCHANGE to ISOLATED only because consumer data thin out. It calls the phylum producer signal (d=1.60) consistent with the class signal (d=1.50). [src: gene_function_ecological_agora]
 
-## Key findings
+The report reads the weak signal at finer ranks as expected. Within Cyanobacteria, PSII is near-universal with deep ancestry, so the STABLE verdicts at genus, family and order are biologically expected. It reads the d ≈ 0.08–0.20 producer signals there as near-uniformity. It calls class rank the biologically appropriate resolution, because Cyanobacteriia as a class carries PSII innovation relative to the rest of the bacterial tree. It considers the rank gradient consistent with PSII paralog expansion being a whole-class property. It says pooling 137 genera dilutes the signal because most genera lack the full PSII paralog repertoire. [src: gene_function_ecological_agora] These are the report's interpretations.
 
-### Hypothesis verdicts
+The report cites Cardona et al. for the claim that PSII evolution predates Cyanobacteria diversification. It describes that work as phylogenomic and Bayesian relaxed-clock evidence that a water-oxidizing photosystem appeared about 1 Gyr before the MRCA of described Cyanobacteria. [src: gene_function_ecological_agora]
 
-- **Bacteroidota × PUL (polysaccharide utilization loci) CAZymes (carbohydrate-active enzymes):** the original absolute-zero Innovator-Exchange criterion was falsified at UniRef50 resolution. It remains falsified under that pre-registered criterion: the four pre-registered hypotheses keep absolute-criterion adjudication, and M12 governs methodology QC only. Sankoff diagnostics recovered a small relative HGT (horizontal gene transfer) signal, Cohen’s d = 0.15. The final synthesis therefore labels the result a qualified pass/reframed finding, not evidence for the original strong criterion. Its anchors were 1.40× gut/rumen enrichment (p < 10⁻³⁵) and a saccharolytic, glycoside-hydrolase (GH)-rich BacDive profile (n = 577). MGE-machinery was 0%, and transfer is ICE (integrative and conjugative element)-mediated per Sonnenburg 2010. LC (leaf_consistency) = 0.41 (2× atlas) is described as a phylum tendency with within-phylum heterogeneity, consistent with Yu 2025. [src: gene_function_ecological_agora]
-- **Mycobacteriaceae × mycolic acid:** supported at family rank (producer d = +0.31, consumer d = −0.19) and at order rank (producer d = +0.288, consumer d = −0.285). The family-rank Innovator-Isolated subset contained 67 of 582 tuples, or 11.51%, against 5.85% atlas-wide. Its anchors were 7.88× host-pathogen enrichment (p < 10⁻⁴⁵), an aerobic-rod, Gram-positive, catalase phenotype profile (n = 318) and 0.57% MGE-machinery (chromosomal per Marrakchi 2014). LC = 0.15 (0.75× atlas) is described as sub-clade-specific, not pan-family. [src: gene_function_ecological_agora]
-- **Cyanobacteriia × PSII:** supported at class rank with producer d = +1.50 (p = 2×10⁻⁵) and consumer d = +0.70 (p = 2×10⁻⁴). Genus, family and order tests were STABLE, with producer d values of +0.08, +0.20 and +0.19, respectively. Its anchors were 2.77× photic-aquatic enrichment (p < 10⁻⁵²) and a thin BacDive anchor (n = 4). The final verdict table annotates the class-rank support with "genus rank too sparse" and lists AlphaEarth cluster 0 (marine+sponge dominant, NB25) as the substitute anchor. It records 0% MGE-machinery and a 10.91% gene-neighborhood rate equal to the Poisson baseline. LC = 0.88 (4.4× atlas) is called a canonical class-defining innovation that validates the Cardona 2018 framing. [src: gene_function_ecological_agora]
-- **Alm 2006 reproduction:** the reported r ≈ 0.74 was not reproduced across 18,989 species representatives (summary range r = 0.10–0.29). Four framings gave Pearson r values of 0.288, 0.157, 0.100 and 0.105, and Spearman r values of 0.333, 0.222, 0.152 and 0.106. The qualitative TCS-HK (two-component-system histidine kinase) architectural result still held: consumer-side KO-to-architecture concordance was r = 0.673 (reported as r = 0.67 in the verdict summary). Producer concordance was exploratory at r = 0.093. [src: gene_function_ecological_agora]
-- **Regulatory versus metabolic functions:** no test met the pre-registered d ≥ 0.3 threshold, so this bonus hypothesis was labelled REFRAMED (small effect). The primary score tests gave producer d = +0.059 and consumer d = −0.211; recent-acquisition d = +0.141. The consumer direction supports the Jain 1999 complexity hypothesis at small effect size. The report states that Burch et al. 2023 independently validated this direction empirically. The final verdict line places that validation "at the same direction at *Lactobacillaceae* scale". Elsewhere the report describes Burch et al. as transferring 74-prokaryote-genome libraries into *E. coli*; both descriptions are recorded as written. MGE-machinery was 4.13% for regulatory KOs and 0.37% for metabolic KOs. [src: gene_function_ecological_agora]
+### Acquisition depth
 
-### Regulatory versus metabolic test (NB11)
+Cyanobacteria PSII gains (n=1,026) are rarely ancient, unlike PSII gains atlas-wide. The report states that Cyanobacteria has 7× fewer ancient PSII gains than the atlas-wide PSII population. [src: gene_function_ecological_agora]
 
-NB11 ran the Phase 2 headline test against the atlas. It asked whether KOs in regulatory KEGG categories differ in innovation/acquisition signatures from KOs in metabolic categories. Regulatory categories were Genetic Information Processing `ko03xxx` plus Environmental Information Processing `ko02010-ko02065`; metabolic categories were Metabolism `ko00xxx-ko019xx`. The pre-registered criterion required Cohen’s d ≥ 0.3 with a 95% CI (confidence interval) excluding zero, and a Mann-Whitney p < α/4 = 0.0125 (Bonferroni correction for four headline tests). No test reached d ≥ 0.3. Two of four tests showed small but statistically significant signals after Bonferroni correction, and two were null. [src: gene_function_ecological_agora]
+| Population | recent % | older_recent % | mid % | older % | ancient % |
+|---|---|---|---|---|---|
+| Cyanobacteria PSII gains (n=1,026) | 32.26 | 36.26 | 12.96 | 16.47 | 2.05 [src: gene_function_ecological_agora] |
+| All PSII gains atlas-wide (n=11K) | 27.37 | 30.58 | 12.85 | 14.31 | 14.90 [src: gene_function_ecological_agora] |
 
-Each test below reports a 95% bootstrap CI and a two-sided Mann–Whitney p-value. [src: gene_function_ecological_agora]
+The report interprets the near-zero ancient fraction as a donor-origin signature. PSII originated in or near the Cyanobacteria lineage, so Cyanobacteria does not receive ancient cross-phylum PSII transfers. It attributes the atlas-wide 14.9% to non-Cyanobacteria phyla, including Chloroflexota and certain Proteobacteria, that received PSII by documented HGT (horizontal gene transfer). The literature anchor is that Cyanobacteria's ancestor evolved PSII and other phyla received it by HGT well afterward. [src: gene_function_ecological_agora]
 
-- T1 producer_z_median: n_reg = 1,554, n_met = 4,970, d = +0.059, 95% bootstrap CI [−0.011, +0.124], two-sided Mann–Whitney p = 0.71 (no signal).
-- T2 consumer_z_median: n_reg = 1,552, n_met = 4,964, d = −0.211, 95% bootstrap CI [−0.288, −0.150], two-sided Mann–Whitney p < 10⁻¹⁵ (small effect, opposite direction).
-- T3 recent_acquisition_pct: n_reg = 1,554, n_met = 4,970, d = +0.141, 95% bootstrap CI [+0.092, +0.189], two-sided Mann–Whitney p = 3.0×10⁻⁶ (small effect, weak direction match).
-- T4 n_clades_with_max: n_reg = 1,552, n_met = 4,964, d = +0.020, 95% bootstrap CI [−0.045, +0.082], two-sided Mann–Whitney p = 0.12 (no signal). [src: gene_function_ecological_agora]
+The report contrasts this with the recent-skewed acquisition signature of broadly HGT-active classes, which it cites to Smillie et al. and the Forsberg-Bonomo β-lactamase literature. It calls the low ancient percentage the opposite signature and a diagnostic complement. [src: gene_function_ecological_agora]
 
-The report concludes that the strong-form regulatory-versus-metabolic asymmetry hypothesis is not supported at GTDB scale. This is the H0-atlas fallback outcome the plan reserved, under which the atlas continues as a descriptive resource. The T2 direction runs against the strong prior. Regulatory KOs are more clumped than metabolic KOs (lower consumer z), which the report reads as more vertical inheritance. This contradicts the naive “regulatory genes flow more than metabolic” prior, which is sometimes inferred from Alm 2006. The TCS histidine-kinase signal itself is real (TCS-HK versus tRNA-synthetase d = 0.65 in the NB10 M21 sanity rail), but it does not generalize to the regulatory category as a whole. T3 is weakly consistent with a softer hypothesis: regulatory KOs showed 47.3% recent acquisitions versus 45.9% for metabolic KOs. However, d = 0.14 is below the project’s biological-significance threshold. [src: gene_function_ecological_agora]
+The report's summary of the class-level finding is that Cyanobacteriia as a class exchange PSII KOs more than reference clades do. It anchors this to the photic-aquatic biome, with 2.77× photic enrichment (p<10⁻⁵²) and the 2.05% versus 14.9% depth signature. [src: gene_function_ecological_agora]
 
-The most exchange-active category was neither regulatory nor metabolic alone. KOs in both regulatory and metabolic pathways had 2× the Innovator-Exchange rate (0.57%) of pure regulatory (0.27%) or pure metabolic (0.28%) KOs. The report therefore places the atlas asymmetry between pathway-overlap and pathway-pure KOs, not between regulatory and metabolic KOs as such. This is a category-level observation from a single project. [src: gene_function_ecological_agora]
+### Caveats
 
-- Metabolic: 5,038,487 clade × KO tuples; 0.28 Innovator-Exchange, 4.24 Innovator-Isolated, 5.20 Sink/Broker-Exchange, 87.85 Stable (percent).
-- Regulatory: 1,609,066 tuples; 0.27 Innovator-Exchange, 5.72 Innovator-Isolated, 7.16 Sink/Broker-Exchange, 84.50 Stable (percent).
-- Mixed: 4,888,614 tuples; 0.57 Innovator-Exchange, 8.04 Innovator-Isolated, 5.71 Sink/Broker-Exchange, 83.68 Stable (percent).
-- Other (off-target pathways): 398,805 tuples; 0.33 Innovator-Exchange, 4.08 Innovator-Isolated, 9.96 Sink/Broker-Exchange, 82.73 Stable (percent).
-- Unannotated: 1,804,190 tuples; 0.13 Innovator-Exchange, 4.88 Innovator-Isolated, 2.52 Sink/Broker-Exchange, 89.98 Stable (percent). [src: gene_function_ecological_agora]
+- The test used joint Innovator-Exchange (Broker OR Open) without separating Broker from Open. That is the same level of phylogenetic-origin claim that Alm 2006 made. [src: gene_function_ecological_agora]
+- The signal is class-rank-only, and pooling washes it out at family, order and genus. [src: gene_function_ecological_agora] The report says this makes PSII Innovator-Exchange specifically a class-rank phenomenon, not a generic Cyanobacteria-wide HGT signature at every taxonomic resolution. [src: gene_function_ecological_agora]
+- The report proposes testing individual lineages, such as Synechococcus and Prochlorococcus marine clades, for finer-grained PSII evolution patterns. [src: gene_function_ecological_agora]
 
-The report states that mixed-category KOs populate the Innovator-Exchange quadrant at 2× the rate of either pure category (0.57% versus 0.27% / 0.28%). Mixed-category KOs are those with both regulatory and metabolic pathway annotations. The report presents this as a novel, hypothesis-generating observation, not a confirmed mechanism. Regulatory Sink/Broker-Exchange (7.16%) was also somewhat elevated versus metabolic (5.20%). The report reads this as regulatory KOs taking part in more cross-clade exchange events, although the exchange direction is unclear. The mixed-category observation shifted Phase 3 priorities toward Pfam architectures of pathway-overlap KOs in the Phase-3 candidate set. At this stage that was a proposed target, not a result. [src: gene_function_ecological_agora]
+For the rank dependence of such signals, see [[concepts/clade-level-innovation-signals-and-their-rank-dependence]].
 
-Acquisition depth by KO category (percent of gains in recent / older_recent / mid / older / ancient bins):
-- Metabolic: 45.92 / 32.17 / 10.23 / 7.04 / 4.64.
-- Regulatory: 47.27 / 32.07 / 9.68 / 6.64 / 4.34.
-- Mixed: 47.62 / 32.75 / 9.82 / 6.15 / 3.66.
-- Other: 39.99 / 30.17 / 11.38 / 9.71 / 8.75.
-- Unannotated: 46.88 / 31.37 / 9.79 / 6.95 / 5.01. [src: gene_function_ecological_agora]
+## Architectural promiscuity and cross-clade exchange propensity
 
-The report cautions that differences across these categories are small. The "other" category has the most ancient-skewed profile; it covers off-target pathways (ko04xxx organismal systems, ko05xxx human diseases). The report attributes the skew to these being mostly evolutionarily older or eukaryotic-derived annotations that pass through PROKKA → eggNOG mapping accidentally. This is an interpretation, not a tested explanation. By contrast, the class-level recent-to-ancient signatures (NB10b M22) were clean and informative: CRISPR-Cas 24.5×, tRNA-synth 2.3× and β-lactamase 9.0×. They held even though the pooled regulatory/metabolic asymmetry is small. [src: gene_function_ecological_agora]
+The report finds that higher architectural diversity per KO correlates with elevated cross-clade exchange at the atlas level. The census behind this was focused: 376 KOs across 4 subsets, not the full atlas. The mechanism is a proposal, not an established result. [src: gene_function_ecological_agora]
 
-At GTDB scale, the NB10 Producer × Participation cross-classification left 50K Innovator-Exchange (clade × KO) tuples as the substantive map. NB11 indicates these tuples are not concentrated by the regulatory-versus-metabolic split. The report adds that NB11's pooled null does not invalidate the four pre-registered weak-prior hypotheses, each of which tests a specific clade × function tuple. It only means that a regulatory/metabolic asymmetry cannot be used to predict them. The report says NB12 becomes more diagnostic as a result. [src: gene_function_ecological_agora]
+### Candidate set and census design
 
-The phase-level verdict table labels the regulatory-versus-metabolic asymmetry (Phase 2 Tier-1) H1 REFRAMED (H0 fallback). Signals exist at d = 0.14–0.21 but fall below the d ≥ 0.3 threshold. The report calls these effects statistically significant but biologically small, in the range Cohen 1988 calls small. It treats them as descriptive, not as evidence for a strong-form asymmetry. For T2, regulatory KOs were more phylogenetically clumped than metabolic KOs (consumer_z d = −0.211, Mann–Whitney p < 10⁻¹⁵, n_reg = 1,552 versus n_met = 4,964). The report interprets this as regulatory KOs showing less HGT, as the complexity hypothesis predicts; the effect is small. [src: gene_function_ecological_agora]
+Filtering the atlas to off-(low,low) Producer × Participation tuples gave 10,750 candidate KOs, out of 13,062 atlas KOs. The architecture census then ran on 4 focused subsets totaling 376 KOs. It took 131 s across 3.0M gene_clusters. Outputs were p3_candidate_set.tsv (10,750 rows), p3_architecture_census_per_ko.tsv (15,264 rows) and p3_architecture_summary_per_ko.tsv. [src: gene_function_ecological_agora]
 
-### Mycolic-acid hypothesis test (NB12)
+### Architectures per KO by subset
 
-The pre-registered H1 predicted that Mycobacteriaceae (GTDB `f__Mycobacteriaceae` / `o__Mycobacteriales`) would be Innovator-Isolated on the mycolic-acid pathway KO set. Innovator-Isolated means high Producer and low Participation. The test was set at deep ranks (family and order) at q < 0.0125 (α/4 Bonferroni). The report grounds the prediction in Marrakchi et al. (2014, *Chemistry & Biology* 21(1):67–85, doi:10.1016/j.chembiol.2013.11.011, PMID 24374164). That paper documents mycolic acids as major and specific lipid components of the mycobacterial cell envelope, essential for the survival of members of the genus Mycobacterium. [src: gene_function_ecological_agora]
+The report describes the census as revealing an architectural-promiscuity-correlates-with-flow finding. [src: gene_function_ecological_agora] The table gives each subset's values as reported.
 
-NB12 results by rank (Cohen's d, a standardized mean difference, with Mann–Whitney p):
-- Family `f__Mycobacteriaceae`, n = 582: producer d = +0.309 (p = 2×10⁻⁶), consumer d = −0.193 (p < 10⁻¹⁵), classified Innovator-Isolated.
-- Order `o__Mycobacteriales`, n = 614: producer d = +0.288 (p = 5×10⁻⁶), consumer d = −0.285 (p < 10⁻¹⁵), classified Innovator-Isolated. [src: gene_function_ecological_agora]
+| Subset | KOs | Median architectures per KO | Dominant fraction | Top architecture |
+|---|---|---|---|---|
+| PSII, photosystem II (K02703-K02727) | 24 | 1 | 1.00 | PF00124 (PsbA) [src: gene_function_ecological_agora] |
+| Mycolic-acid (NB12-curated specific) | 11 | 5 | 0.93 | PF13561 (Enoyl-ACP reductase) [src: gene_function_ecological_agora] |
+| Two-component system (TCS) histidine kinase (HK) (control_class = pos_tcs_hk) | 292 | 15 | 0.66 | PF00072_PF00486 (Response_reg + Trans_reg_C) [src: gene_function_ecological_agora] |
+| Mixed-top-50 (highest Innovator-Exchange in mixed category) | 48 | 46 | 0.76 | PF00005 (ABC transporter) [src: gene_function_ecological_agora] |
 
-The family producer effect (0.309) just exceeds the d ≥ 0.3 effect-size threshold, while the order effect (0.288) falls just below it. The report still judged the hypothesis supported. At both ranks the directions were correct on both criteria, and the Mann–Whitney p-values were well below α/4 = 0.0125. Its verdict table marks H1 SUPPORTED: NB12, both criteria pass at family + order, d=0.31 with strong p, striking depth signature. The phase-level verdict table states H1 SUPPORTED at family + order (producer d=0.31, consumer d=−0.19, p<10⁻¹⁵; 79.9% recent / 0% ancient). The report's own more conservative reading is that the strict d ≥ 0.3 criterion is met cleanly only at family rank. On that reading the Innovator-Isolated signature is strongest at family rank. At order rank it is weaker, though still directionally consistent and significant. [src: gene_function_ecological_agora]
+The report links each subset to an earlier exchange behavior:
+- **PSII:** Cyanobacteria-class Innovator-Exchange behavior in NB16, restricted by rank, listed as within-clade paralog expansion. [src: gene_function_ecological_agora]
+- **Mycolic-acid:** NB12 Innovator-Isolated behavior at family and order in Mycobacteriaceae. [src: gene_function_ecological_agora] See [[entities/mycobacteriaceae]].
+- **TCS HK:** an atlas-wide signature class. In the report's section "M21 sanity rail at full atlas scale", the M21 sanity rail passes for TCS HK at Cohen's d=0.647 against strict tRNA synthetases and d=0.665 against strict RNAP core. [src: gene_function_ecological_agora]
+- **Mixed-top-50:** NB11 Innovator-Exchange elevated to 2× the rate of pure regulatory or metabolic KOs. [src: gene_function_ecological_agora]
 
-At family rank the 582 Mycobacteriaceae × mycolic-acid (clade × KO) tuples split into four classes. There were 67 Innovator-Isolated (11.51%, versus 5.85% atlas-wide, 803K / 13.7M) and 497 Stable (85.40% versus 86.10%). There were 17 Sink/Broker-Exchange (2.92% versus 5.40%) and 1 Innovator-Exchange (0.17% versus 0.36%). The report calls this a 2.0× Innovator-Isolated enrichment over the atlas baseline. It reads the enrichment as more lineage-specific paralog expansion and within-clade containment than in typical tuples. Innovator-Exchange is essentially absent: 1 tuple versus ≥ 50K typical of HGT-active classes. [src: gene_function_ecological_agora]
+### Interpretation and claimed novelty
 
-The mycolic-acid candidate set was 715 KOs, drawn from two routes. The first route was KEGG_Pathway membership in ko00061 (fatty acid biosynthesis), ko00071 (fatty acid degradation), ko01040 (biosynthesis of unsaturated fatty acids) and ko00540. ko00540 came from the plan spec but is actually LPS biosynthesis, and was included for plan-faithfulness. The second route was a curated list of 11 mycolic-acid-specific KOs: Pks13/K11778, KasA/K11533, KasB/K11534, InhA/K00208, Ag85 mycolyltransferases K01205/K11211/K11212, MmaA methyltransferases K20274/K11782, K00667 and K00507. All 11 are present in the GTDB substrate. Because the pool includes general fatty-acid biosynthesis, it is broader than strict mycolic acid, and the report calls the test somewhat conservative. The report suggests a stricter definition might amplify the signal further, but at the cost of sample size; that amplification is untested. The analysis spans 459 Mycobacteriaceae species × 715 candidate KOs with Sankoff parsimony attribution. The report calls this quantitative phylogenomic confirmation of the literature's mechanistic prediction; "confirmation" is the report's interpretation. [src: gene_function_ecological_agora]
+The report claims this is novel: to its knowledge, no prior atlas-style work at GTDB scale has framed cross-clade exchange propensity as a function of within-KO architectural promiscuity. The mechanism is a proposal. KOs with many possible domain combinations may be more modular and less constrained by host-specific protein-protein interaction networks, which applies the Jain 1999 complexity hypothesis at the architectural level. See [[concepts/complexity-hypothesis-regulatory-versus-metabolic-gene-transfer-asymmetry]]. When the Phase 3 census was written, the report proposed Phase 4 P4-D2 (MGE context per gain event) and P4-D3 (Alm r ≈ 0.74) as possible formal tests of the finding. This was an earlier plan, not a statement of outstanding work. [src: gene_function_ecological_agora] MGE means mobile genetic elements.
 
-The report proposed further work in this phase without completing it, including the following. One proposal applies a Pfam architectural lens to the 67 Innovator-Isolated tuples, to find which mycolic-acid-related architectures are most lineage-specific; that question is not answered here. Another is an explicit Alm 2006 r ≈ 0.74 reproduction (P4-D3). The report cautions that Alm 2006 tested histidine-kinase (HPK) count versus lineage-specific expansion (LSE) fraction across 207 genomes broadly, not Mycobacteriaceae mycolic acid. It nonetheless calls the two results biologically consistent, since both show paralog expansion as a clade-level signature in specific function classes. [src: gene_function_ecological_agora]
+### Limits
+
+The census is focused: 376 KOs across 4 subsets, not atlas-wide. An 833M-row IPS scan with the full 10,750-KO scope was infeasible via Spark Connect within practical timescales. That led the v2.11 reframe to scope Phase 3 down to focused subsets. [src: gene_function_ecological_agora] See [[concepts/spark-query-scale-limits-and-notebook-session-constraints-in-lakehouse-analyses]].
+
+## Phase 3 closure, gate verdict and limitations
+
+Phase 3 of Gene Function Ecological Agora closed at gate verdict PASS_MIXED. The consumer-side KO–architecture concordance was confirmatory (r=0.67), and the producer-side concordance was exploratory (r=0.09). [src: gene_function_ecological_agora]
+
+### Gate verdict and how Phase 4 uses it
+
+The architectural phase-gate (notebook `18_p3_phase_gate.py`, with a decision JSON and a summary Markdown) returned PASS_MIXED. Under plan v2.11, Phase 4 synthesis treats Phase 3 results as mixed-concordance. Consumer/participation signal is confirmatory at r ≥ 0.6, and producer signal is exploratory at r < 0.6. Phase 4 atlas claims therefore rest on Phase 1B and Phase 2 KO-level results as primary evidence. Phase 3 architectural results support the consumer-side patterns and serve as exploratory commentary for producer-side patterns. [src: gene_function_ecological_agora]
+
+### Limitations of Phase 3
+
+- Consumer concordance (r=0.67) is confirmatory. [src: gene_function_ecological_agora]
+- Producer-signal concordance is exploratory (r=0.09). Paralog count is intrinsically per-KO, and its decomposition across architectures dilutes the signal. [src: gene_function_ecological_agora]
+- Composition-based donor inference was deferred under M25. Per-CDS sequence data (codon usage, k-mers) are not in the queryable schemas of the KBase Data Lakehouse. [src: gene_function_ecological_agora]
+
+### Effort
+
+Six notebooks (NB13-NB18) closed in about 1 day total, 4× under the v2 plan budget. The report credits the v2.11 reframe that deferred composition-based donor inference. [src: gene_function_ecological_agora]
+
+## Regulatory versus metabolic KOs and the complexity hypothesis
+
+NB11 asked whether regulatory KOs show different innovation and acquisition signatures than metabolic KOs. The verdict is "H1 REFRAMED — H0-atlas fallback". No test reaches the pre-registered d ≥ 0.3, and the strong-form asymmetry is not supported at GTDB scale. The pools are large (1,554 regulatory and 4,970 metabolic KOs), so the effects are small rather than underpowered. The report reads the small effect that did appear as consistent with the complexity hypothesis. [src: gene_function_ecological_agora] See also [[concepts/complexity-hypothesis-regulatory-versus-metabolic-gene-transfer-asymmetry]].
+
+### Design and pre-registered criterion
+
+Regulatory KOs were KEGG BRITE 09120 Genetic IP plus 09130 Environmental IP. Metabolic KOs were 09100 Metabolism. NB11 used pathway ranges ko03xxx plus ko02010–ko02065 for regulatory and ko00xxx–ko019xx for metabolic. The criterion required Cohen's d ≥ 0.3, a 95% CI (confidence interval) excluding zero, and Mann-Whitney p < α/4 = 0.0125, Bonferroni-corrected for 4 headline tests. Two of four tests show small Bonferroni-significant signals and two are null. [src: gene_function_ecological_agora]
+
+### Per-test results
+
+- T1 producer_z_median (n_reg 1,554, n_met 4,970): d +0.059, 95% bootstrap CI [−0.011, +0.124], MW p 0.71; no signal. [src: gene_function_ecological_agora]
+- T2 consumer_z_median (n_reg 1,552, n_met 4,964): d −0.211, CI [−0.288, −0.150], MW p <10⁻¹⁵; a small effect in the opposite direction, failing the combined criteria. [src: gene_function_ecological_agora]
+- T3 recent_acquisition_pct (n_reg 1,554, n_met 4,970): d +0.141, CI [+0.092, +0.189], MW p 3.0×10⁻⁶; a small effect with weak direction match. [src: gene_function_ecological_agora]
+- T4 n_clades_with_max (n_reg 1,552, n_met 4,964): d +0.020, CI [−0.045, +0.082], MW p 0.12; no signal. [src: gene_function_ecological_agora]
+
+Regulatory KOs are more clumped than metabolic KOs, contrary to the strong prior that regulatory genes flow more. They have slightly more recent acquisitions (47.3% vs 45.9% recent), but d = 0.14 is below the report's biological-significance threshold. The two-component system histidine-kinase signal is real (TCS-HK vs tRNA-synthetase d = 0.65 in the NB10 M21 sanity rail). It does not generalize across the regulatory category. [src: gene_function_ecological_agora]
+
+### Producer × Participation and acquisition depth
+
+Mixed regulatory-and-metabolic KOs show 2× the Innovator-Exchange rate (0.57%) of pure regulatory (0.27%) or pure metabolic (0.28%) KOs. [src: gene_function_ecological_agora] Percentages of clade × KO tuples are listed as Innovator-Exchange / Innovator-Isolated / Sink-Broker-Exchange / Stable:
+
+- metabolic, 5,038,487 tuples: 0.28 / 4.24 / 5.20 / 87.85 [src: gene_function_ecological_agora]
+- regulatory, 1,609,066 tuples: 0.27 / 5.72 / 7.16 / 84.50 [src: gene_function_ecological_agora]
+- mixed, 4,888,614 tuples: 0.57 / 8.04 / 5.71 / 83.68 [src: gene_function_ecological_agora]
+- other, 398,805 tuples: 0.33 / 4.08 / 9.96 / 82.73 [src: gene_function_ecological_agora]
+- unannotated, 1,804,190 tuples: 0.13 / 4.88 / 2.52 / 89.98 [src: gene_function_ecological_agora]
+
+The report suggests the higher regulatory Sink/Broker-Exchange (7.16% vs 5.20% metabolic) means more cross-clade exchange with unclear direction. [src: gene_function_ecological_agora]
+
+Acquisition-depth percentages follow as recent / older_recent / mid / older / ancient. The report calls differences across categories small. [src: gene_function_ecological_agora]
+
+- metabolic: 45.92 / 32.17 / 10.23 / 7.04 / 4.64 [src: gene_function_ecological_agora]
+- regulatory: 47.27 / 32.07 / 9.68 / 6.64 / 4.34 [src: gene_function_ecological_agora]
+- mixed: 47.62 / 32.75 / 9.82 / 6.15 / 3.66 [src: gene_function_ecological_agora]
+- other: 39.99 / 30.17 / 11.38 / 9.71 / 8.75 [src: gene_function_ecological_agora]
+- unannotated: 46.88 / 31.37 / 9.79 / 6.95 / 5.01 [src: gene_function_ecological_agora]
+
+The "other" category covers off-target ko04xxx organismal-systems and ko05xxx human-diseases pathways. It has the most ancient-skewed profile, which the report calls consistent with mostly older or eukaryotic-derived annotations passing through PROKKA → eggNOG mapping by accident. NB10b M22 class-level recent-to-ancient ratios are CRISPR-Cas 24.5×, tRNA-synth 2.3× and β-lactamase 9.0×. [src: gene_function_ecological_agora]
+
+### The complexity-hypothesis reading
+
+Jain et al. (1999) attribute less probable horizontal transfer of informational gene products to their membership in large, complex systems. The report reads NB11's clumping result (consumer_z d=−0.211) as less horizontal gene transfer (HGT) among regulatory KOs, as that hypothesis predicts. It judges the effect real across the full bacterial tree but too small to dominate per-clade × per-function-class patterns at the pre-registered threshold. [src: gene_function_ecological_agora]
+
+The report treats Burch et al. 2023 (PMID:37232518) as genomic-level validation, with NB11 as its GTDB-scale instantiation. Burch et al. put 74-prokaryote-genome shotgun libraries into Escherichia coli. They found transferability declines as connectivity increases, strongest for translational proteins. The report says the two studies recover the same signal at different scales. It frames the verdict as a contribution to the literature, not a contradiction of the working hypothesis. [src: gene_function_ecological_agora]
+
+The report interprets mixed-category KOs as having fewer constraints than either pure category. It treats this as a hypothesis-generating observation for Phase 3 architectural work. [src: gene_function_ecological_agora]
+
+### Consequences for the project
+
+Phase 2 H1 is falsified at the strong-form criterion. The atlas continues as a descriptive resource without the regulatory-asymmetry headline. NB11 confirms the 50K Innovator-Exchange clade × KO tuples from NB10 are not concentrated by the regulatory/metabolic split. The null does not invalidate the four pre-registered hypotheses. It only prevents using regulatory/metabolic asymmetry to predict them. [src: gene_function_ecological_agora] At Phase 2, following NB11, the report planned to shift Phase 3 architectural priorities toward Pfam architectures of mixed-category pathway-overlap KOs; the report's Phase 3 closure later carries out that architectural follow-up. [src: gene_function_ecological_agora]
+
+## Alm 2006 paralog-expansion reproduction and TCS histidine kinase back-tests
+
+The report tested whether Alm, Huang & Arkin (2006) can be reproduced at several resolutions. Alm et al. reported lineage-specific paralog expansion versus horizontal gene transfer (HGT) acquisition strategies of two-component-system (TCS) histidine kinases (HK) across bacterial niches. At UniRef50 sequence-cluster resolution it was not reproduced, and a power analysis rules out underpowering as the cause. A Pfam-architecture back-test (NB17) kept the consumer signal but not the producer signal. A genome-scale test (P4-D3) across 18,989 species representatives did not reproduce r ≈ 0.74. [src: gene_function_ecological_agora]
+
+### UniRef50 reproduction fails
+
+TCS HK UniRef50 clusters show mean producer z ≈ −0.2 across all ranks, and only 4–11% are above zero. [src: gene_function_ecological_agora] Per rank, with UniRefs scored, positive z, above 2σ and mean producer z:
+- Genus: 73, 8 (11%), 2, −0.10. [src: gene_function_ecological_agora]
+- Family: 124, 8 (6%), 2, −0.16. [src: gene_function_ecological_agora]
+- Order: 157, 7 (4%), 3, −0.19. [src: gene_function_ecological_agora]
+- Class: 174, 9 (5%), 2, −0.23. [src: gene_function_ecological_agora]
+- Phylum: 186, 9 (5%), 2, −0.23. [src: gene_function_ecological_agora]
+
+At Phase 1A the report called this a negative result at sequence-cluster resolution, not a methodology failure. Its early explanation was that Alm et al. counted distinct HK genes per genome at the HK-family level and that each UniRef50 typically matches one HK protein variant and cannot aggregate to the family. [src: gene_function_ecological_agora] At that phase it also said the pilot supported its v2 substrate hierarchy, with Alm 2006 reproduction pre-registered for Phase 2 KO-level aggregation (KEGG ko02020) and Phase 3 Pfam multidomain architecture census. [src: gene_function_ecological_agora] It also said the Phase 1A negative result ruled out the idea that any sequence-cluster-level method would reproduce Alm 2006. [src: gene_function_ecological_agora]
+
+The Phase 1B close reading of Alm 2006 superseded these early interpretations. Alm et al. worked at the single-domain level (IPR005467 / COG4582), comparable to UniRef50 and not family aggregation, and they used phylogenetic-tree-aware reconciliation, not parent-rank dispersion. [src: gene_function_ecological_agora] The report therefore reformulated the substrate claim: not that UniRef50 is too narrow, but that it used the wrong metric on the right substrate. [src: gene_function_ecological_agora] The Phase 1A negative result is thus limited to the pilot's parent-rank dispersion test. A tree-aware metric, Sankoff parsimony (NB08c), recovered the expected direction, with positive HGT above negative housekeeping at p = 2.1×10⁻⁵. [src: gene_function_ecological_agora] If Phase 2 failed to amplify to d ≥ 0.3, the report said the substrate-hierarchy claim would be falsified. [src: gene_function_ecological_agora]
+
+### Power analysis
+
+The power analysis used a one-sided t-test at α=0.05. The report concludes that underpowering does not explain the absent, slightly negative signal. [src: gene_function_ecological_agora] Per rank, with n, minimum detectable d at 80% power, observed z, and power for d=0.3 and d=0.5:
+- Genus: 73, 0.29, −0.10, 0.81, 0.99. [src: gene_function_ecological_agora]
+- Family: 124, 0.23, −0.16, 0.95, 1.00. [src: gene_function_ecological_agora]
+- Order: 157, 0.20, −0.19, 0.98, 1.00. [src: gene_function_ecological_agora]
+- Class: 174, 0.19, −0.23, 0.99, 1.00. [src: gene_function_ecological_agora]
+- Phylum: 186, 0.18, −0.23, 0.99, 1.00. [src: gene_function_ecological_agora]
+
+### Pfam-architecture back-test (NB17)
+
+The 292 TCS HK candidate KOs decompose into ~4,000 distinct Pfam architectures across 3.2M gene_clusters. Concordance used Spearman correlation across 8,498 overlapping family × architecture tuples, joined through interproscan_domains. Family-rank KO–architecture concordance was mixed. Producer r = 0.093 was exploratory and below the 0.6 threshold. Consumer r = 0.673 was confirmatory and above it. [src: gene_function_ecological_agora]
+
+The report explains this as follows:
+- Paralog count is a per-KO quantity that does not map cleanly to per-architecture aggregation. [src: gene_function_ecological_agora]
+- Consumer behavior is a property of where an architecture lives in the tree. [src: gene_function_ecological_agora]
+- Producer scores reflect within-clade paralog expansion, where architecture grain captures domain shuffling that the KO grain hides. [src: gene_function_ecological_agora]
+
+The top architectures by gain count all show ~45% recent and ~4-5% ancient acquisition. [src: gene_function_ecological_agora] Gain events:
+- PF00072_PF00486 (Response_reg + Trans_reg_C): 76,212. [src: gene_function_ecological_agora]
+- PF00072 (Response_reg alone): 39,861. [src: gene_function_ecological_agora]
+- PF00072_PF00196 (Response_reg + GerE): 37,528. [src: gene_function_ecological_agora]
+- PF00512_PF00672_PF02518 (HisKA + ExtSensor + HATPase_c): 25,878. [src: gene_function_ecological_agora]
+- PF00512_PF02518 (HisKA + HATPase_c, the canonical Alm 2006 architecture): 25,462. [src: gene_function_ecological_agora]
+
+The report treats HisKA + HATPase_c as equivalent to Alm's IPR005467 single-domain detection scaled to multidomain. It has about 25K gain events with a 44.7% recent / 4.5% ancient profile, which the report calls consistent with Alm's lineage-specific-expansion finding. The full r ≈ 0.74 reproduction was deferred to Phase 4 P4-D3. [src: gene_function_ecological_agora]
+
+### P4-D3: genome-scale reproduction not achieved
+
+P4-D3 was the headline quantitative anchor to Alm 2006, an explicit r ≈ 0.74 reproduction at GTDB scale. It joined per-genome HPK counts (PF00512 hits in interproscan_domains) to M22 recent-LSE fractions across 18,989 P1B-qualified species representatives. The verdict was NOT REPRODUCED. Correlations were significant but modest, r = 0.10–0.29, against Alm's r ≈ 0.74 in 207 genomes. [src: gene_function_ecological_agora] Results (Pearson r, Spearman r, p):
+- HPK count vs recent TCS gains at genus rank: 0.288, 0.333, <10⁻³⁰⁰. [src: gene_function_ecological_agora]
+- HPK count vs recent-LSE fraction per gene cluster: 0.157, 0.222, <10⁻¹⁰⁵. [src: gene_function_ecological_agora]
+- HPK count vs recent-LSE per TCS HK KO: 0.100, 0.152, <10⁻⁴³. [src: gene_function_ecological_agora]
+- Alm-2006-style HPK fraction vs recent-LSE fraction: 0.105, 0.106, <10⁻⁴⁷. [src: gene_function_ecological_agora]
+
+The report proposes three explanations:
+- Alm used 207 mostly cultivated, highly annotated genomes. This substrate spans the bacterial domain of GTDB r214 and includes weakly annotated lineages where HPK detection is sparse. [src: gene_function_ecological_agora]
+- M22 Sankoff-parsimony recent-rank gain attribution would miss expansions within a single recent species. It overlaps with, but differs from, Alm's per-genome paralog counts. [src: gene_function_ecological_agora]
+- M22 "recent" means leaf-adjacent gains, so the definitions diverge for older expansions. [src: gene_function_ecological_agora]
+
+The report says NB17 had already shown at architectural resolution that Alm's qualitative result holds, with consumer-side concordance r = 0.67. It concludes its lineage is methodological generalization of Alm, not point-estimate reproduction. P4-D3 landed with P4-D5, the long-deferred D2 annotation-density residualization flagged in adversarial reviews 4–7. [src: gene_function_ecological_agora]
+
+### Context
+
+Phase 1A UniRef50 parent-phylum dispersion was z ≈ −4 σ at genus, family and order rank, and z ≈ −1.4 σ at class rank. The report recommends interproscan_domains over eggNOG PFAMs for domain-accession queries. [src: gene_function_ecological_agora]
+
+## Producer null validation and dosage-constrained negative controls
+
+The report checked its producer null, the clade-matched neutral-family null, with a positive control (natural_expansion) and with dosage-constrained negative controls. At pilot scale the null responded to natural_expansion, which the report takes as showing it detects real paralog expansion above the cohort baseline. The negative controls (ribosomal proteins, tRNA synthetases, RNAP core subunits) came out below zero rather than near zero. The report therefore revised its negative-control criterion (M2). At full GTDB scale, natural_expansion again showed monotone-growing positive producer z across all five ranks. The ribosomal, tRNA-synth and RNAP core negative controls again sat below cohort at that scale. [src: gene_function_ecological_agora]
+
+### Positive control: natural_expansion
+
+The natural_expansion class has 200 UniRef50 clusters with documented within-species paralog count ≥ 3 and presence in ≥ 5 pilot species. The report chose it as positive ground truth for null responsiveness. Its producer z-scores are positive at all five ranks and grow monotonically with rank. [src: gene_function_ecological_agora]
+
+The pilot producer z means by rank, with 95% CI (confidence interval) and n, run as follows. [src: gene_function_ecological_agora]
+
+- genus: +0.13 σ, CI [0.08, 0.18], n = 975. [src: gene_function_ecological_agora]
+- family: +0.19 σ, CI [0.13, 0.26], n = 802. [src: gene_function_ecological_agora]
+- order: +0.31 σ, CI [0.22, 0.39], n = 654. [src: gene_function_ecological_agora]
+- class: +0.50 σ, CI [0.38, 0.61], n = 482. [src: gene_function_ecological_agora]
+- phylum: +0.55 σ, CI [0.43, 0.67], n = 457. [src: gene_function_ecological_agora]
+
+The report concludes that the null detects real paralog expansion above the cohort baseline. [src: gene_function_ecological_agora]
+
+### Raw paralog counts
+
+The report notes that an adversarial reviewer said z-scores alone do not convey biologically meaningful effect sizes. The pilot raw-count analysis for natural_expansion gives these values. [src: gene_function_ecological_agora]
+
+- phylum: n = 457, observed mean 1.77, cohort mean 1.27, raw Δ +0.50, +39.5% above cohort. [src: gene_function_ecological_agora]
+- class: n = 482, observed 1.74, cohort 1.28, raw Δ +0.46, +36.0%. [src: gene_function_ecological_agora]
+- order: n = 654, observed 1.56, cohort 1.28, raw Δ +0.28, +22.3%. [src: gene_function_ecological_agora]
+- family: n = 802, observed 1.45, cohort 1.27, raw Δ +0.18, +14.3%. [src: gene_function_ecological_agora]
+- genus: n = 975, observed 1.31, cohort 1.20, raw Δ +0.11, +9.3%. [src: gene_function_ecological_agora]
+
+### Negative controls: dosage-constrained, not null-zero
+
+Ribosomal proteins, tRNA synthetases and RNAP core subunits have negative producer z, from −0.15 to −0.24 σ across ranks. Their 95% CIs lie entirely below zero. The report calls this biologically correct. In its account, dosage-constrained genes carry fewer paralogs than typical genes at matched prevalence. It states that the producer null distinguishes dosage-constrained genes from typical paralog-expansion patterns. [src: gene_function_ecological_agora]
+
+At phylum rank in the pilot, the raw counts for the negative controls sit below the cohort mean. [src: gene_function_ecological_agora]
+
+- neg_ribosomal: n = 315, observed 1.04, cohort 1.18, raw Δ −0.13, −11.4%, producer z −0.15. [src: gene_function_ecological_agora]
+- neg_rnap_core: n = 284, observed 1.01, cohort 1.20, raw Δ −0.18, −15.2%, z −0.24. [src: gene_function_ecological_agora]
+- neg_trna_synth: n = 248, observed 1.02, cohort 1.20, raw Δ −0.18, −15.0%, z −0.19. [src: gene_function_ecological_agora]
+
+Two other classes also fall below cohort at phylum rank. The report writes their percentages with the label "above cohort", but the values are negative. pos_tcs_hk has n = 186, observed 1.07, cohort 1.30, raw Δ −0.24, −18.4% and z −0.23. pos_amr has n = 272, observed 1.17, cohort 1.34, raw Δ −0.17, −12.6% and z −0.16. [src: gene_function_ecological_agora]
+
+The report describes the negative controls (ribosomal, tRNA-synth, RNAP) as sitting ~12–15% below cohort baseline, which it calls the dosage-constrained signature. [src: gene_function_ecological_agora]
+
+### Revision M2
+
+The pre-registered "near zero" criterion for negative controls was wrong. The report replaces it with "≤ 0 with CI not strongly positive". It labels this a methodology revision (M2), not a methodology failure. It adds that pre-registered criteria need biological grounding before Phase 1B, because dosage-constraint biology demands a ≤ 0 criterion. [src: gene_function_ecological_agora]
+
+### Repeat at full GTDB scale
+
+At full GTDB scale, natural_expansion again shows monotone-growing positive producer z across all five ranks. The report says this is stronger than at pilot scale. The mean producer z and the paralog count relative to cohort by rank are listed below. [src: gene_function_ecological_agora]
+
+- genus: +0.13 σ, +9.3 %. [src: gene_function_ecological_agora]
+- family: +0.19 σ, +14.3 %. [src: gene_function_ecological_agora]
+- order: +0.31 σ, +22.3 %. [src: gene_function_ecological_agora]
+- class: +0.77 σ, +55.2 %. [src: gene_function_ecological_agora]
+- phylum: +0.89 σ, +64.5 %. [src: gene_function_ecological_agora]
+
+At phylum rank the natural_expansion excess is +64.5 % above cohort, with p ≈ 10⁻⁸⁰. The ribosomal, tRNA-synth and RNAP core negative controls sit ~12 % below cohort with z ≈ −0.15, the signature M2 anticipates. [src: gene_function_ecological_agora]
+
+### What the report concludes
+
+The report concludes that the pilot shows signal-to-noise: the producer null responds to natural_expansion, and the consumer null responds through vertical inheritance in the negative controls. It reports that multi-rank null-model construction works at full GTDB scale. Its M1 rank-stratified parent ranks reveal a clean monotone gradient in clumping signal. It lists the producer null (clade-matched neutral-family) and the consumer null (parent-rank dispersion permutation) as formulated, calibrated and validated at pilot scale, as part of a multi-rank Producer × Participation framework for UniRef50-scale substrates. [src: gene_function_ecological_agora]
+
+## Innovator-Exchange hypotheses and relative-threshold diagnostics
+
+The Bacteroidota PUL Innovator-Exchange hypothesis fails at all 4 deep ranks under the pre-registered absolute-zero criterion. That failure stays in the audit trail. The report's final verdict on the hypothesis is a qualified pass, given in its pre-registered hypothesis verdicts and in its multiple-testing correction pass. The relative framing changes how control-class behaviour is described, not the absolute-criterion failure. The Phase 1B verdict was PASS_REFRAMED + qualified. At Phase 1B the substrate-hierarchy framing was an empirical bet on Phase 2 amplification, and the report's later Phase 2 gate reports that the bet passed. The relative-threshold diagnostic (NB08b) and the Sankoff parsimony test (NB08c) both show small effects. [src: gene_function_ecological_agora]
+
+### Phase 1A scope and what it left untested
+
+Phase 1A did not reproduce the Alm 2006 TCS (two-component system) HK (histidine kinase) paralog expansion at UniRef50. It deferred that reproduction to Phases 2/3 under the v2 plan. The pilot multi-rank cross-section showed strong vertical clumping at deep ranks that weakens at class rank. At that stage the report read this as support for UniRef50 in an existence test, but as too narrow for Alm 2006-type family-level signals. That family-level explanation was an earlier misreading, which the report's Phase 1B diagnostic resolution and its lessons later corrected: Alm worked at single-domain resolution comparable to UniRef50, so the project had used the wrong metric on the right substrate. At Phase 1A four items remained untested: Bacteroidota PUL Innovator-Exchange, Mycobacteriota mycolic-acid Innovator-Isolated, Cyanobacteria PSII (photosystem II) Broker, and Alm 2006 reproduction at higher resolutions. [src: gene_function_ecological_agora] See [[entities/bacteroidota]] and [[concepts/clade-level-innovation-signals-and-their-rank-dependence]].
+
+### Bacteroidota PUL result under absolute and relative criteria
+
+The pre-registered Bacteroidota PUL CAZyme Innovator-Exchange hypothesis fails at all 4 deep ranks under the absolute-zero criterion. The relative-threshold diagnostic (NB08b) showed that CAZymes do discriminate from housekeeping, by +0.78 σ at family rank with p = 1×10⁻⁴³. That discrimination is small, with Cohen's d of about 0.07–0.09, below biologically meaningful effect sizes. The absolute-zero failure therefore stands as the original criterion's result, while the report's final verdict is a qualified pass. [src: gene_function_ecological_agora]
+
+A tree-aware metric, Sankoff parsimony (NB08c), which the report calls the canonical Alm-2006-style approach, recovers the expected direction: positive HGT (horizontal gene transfer) above negative housekeeping, p = 2.1×10⁻⁵. The effect size at UniRef50 is small, with Cohen's d = 0.146 on Sankoff. [src: gene_function_ecological_agora] See [[entities/sankoff-parsimony]] and [[concepts/horizontal-gene-transfer-inference-metrics-and-control-class-calibration]].
+
+### Revised definitions and gate decisions
+
+The Phase 1B verdict was PASS_REFRAMED + qualified. The methodology was not broken. The substrate-hierarchy framing was an empirical bet on Phase 2 amplification, which the report's Phase 2 entry gate later passed. [src: gene_function_ecological_agora] The report revised its plan in these ways at that interim stage:
+
+- As an interim quality-control revision for control-class methodology, deep-rank Innovator-Exchange was to be operationalised as "≥ X σ less clumped than housekeeping at the rank's parent" rather than "absolute consumer z > 0". X is to be calibrated empirically from Phase 2 data. The report's adversarial-review response limits this relative rule to that quality-control use, and pre-registered hypothesis adjudication keeps the absolute criterion. [src: gene_function_ecological_agora]
+- M12, new at v2.4, makes HGT-class versus housekeeping deltas a primary atlas metric alongside absolute consumer z. [src: gene_function_ecological_agora]
+- The earlier revised M11 said to switch from parent-rank dispersion to direct phyletic-incongruence on KO presence/absence if KO-level relative-threshold discrimination did not substantially amplify UniRef50's +0.6–1.2 σ at family rank. The report's Phase 1B diagnostic resolution superseded this contingency: Sankoff became the primary atlas metric. [src: gene_function_ecological_agora]
+- Phase 2 KO aggregation had to amplify to d ≥ 0.3 to validate the substrate-hierarchy reasoning. If it did not, a reconciliation-based redesign would trigger, using gene-tree versus species-tree comparison and AleRax sub-sampling. The Phase 2 gate later reported a pass. [src: gene_function_ecological_agora]
+
+### Honest accounting
+
+The report concedes that its original NB07/NB08 narrative, "everything fails at UniRef50; substrate-hierarchy explains it; Phase 2 KO required", was too pessimistic. It identifies the Innovator-Exchange criterion in plan v2 as a pre-registration omission, because it specified an absolute threshold without anchoring it to the empirically appropriate scale. Its general lesson is that atlas-level criteria should be calibrated against an empirical baseline, such as housekeeping classes, rather than against absolute zero. This matters most where substrate resolution shifts the null distribution. [src: gene_function_ecological_agora] See [[concepts/adversarial-review-pre-registration-and-multiple-testing-discipline]].
+
+## Phase gates, methodology revisions and scope limits
+
+Three inter-phase transition gates are covered here, each with a qualified verdict: Phase 1A → 1B was PASS_WITH_REVISION, Phase 1B → Phase 2 was PASS_REFRAMED with corrected scope, and Phase 3 → Phase 4 was PASS_MIXED. [src: gene_function_ecological_agora] The PASS_MIXED verdict reflects consumer KO–architecture concordance of r=0.67 (confirmatory) and producer concordance of r=0.09 (exploratory). [src: gene_function_ecological_agora] The Phase 1A pilot was a calibration milestone, not a source of headline atlas verdicts, and the report states several scope limits next to each result. [src: gene_function_ecological_agora]
+
+### Phase 1A: scope and gate
+
+Phase 1A calibrated producer and consumer multi-rank null models. It validated that the producer null detects real paralog signal, using the natural_expansion class. It validated negative-control behavior only under a revised criterion. Reproducing the Alm 2006 two-component system (TCS) histidine kinase (HK) paralog expansion was not achieved at UniRef50, and the v2 plan deferred it to Phases 2/3. Phase 1A also did not test the four pre-registered Phase 1B/2/3 hypotheses, because those require full-scale runs. [src: gene_function_ecological_agora]
+
+The gate decision was PASS_WITH_REVISION. It permitted Phase 1B at full GTDB scale (27,690 species, all UniRef50s) with revisions M1–M4 applied. [src: gene_function_ecological_agora] Three of those revisions are described:
+
+- **M2** sets the negative-control criterion at confidence interval (CI) upper ≤ 0.5, not "near zero". [src: gene_function_ecological_agora]
+- **M3** confirms that Alm 2006 reproduction is deferred to Phase 2/3 for substrate hierarchy validation. [src: gene_function_ecological_agora]
+- **M4** accepts paralog fallback option a for Phase 1B and requires sensitivity reporting. [src: gene_function_ecological_agora]
+
+M1 is identified in the report as the revision that found parent-rank anchoring at phylum suboptimal. Phase 1B uses rank-stratified parents instead. [src: gene_function_ecological_agora]
+
+### Phase 1A limits
+
+The Phase 1A atlas was not yet a hypothesis-generating resource. A full GTDB UniRef50 atlas was needed before per-clade × function quadrant verdicts had meaning. The effects of M1–M4 were untested before Phase 1B, whose execution would validate them. [src: gene_function_ecological_agora]
+
+The pilot was statistically informative but biologically narrow. It covered 1,000 species across 110 phyla and 1,200 UniRef50s in 6 classes, so headline atlas verdicts needed a Phase 1B run. As completed, Phase 1B covered 18,989 bacterial GTDB representatives × 100,192 targeted UniRef50s with a 10K-per-class cap, not the 27,690 species and all UniRef50s that the Phase 1A gate had permitted. [src: gene_function_ecological_agora] Further limits:
+
+- Phase 1 is acquisition-only by design. At Phase 1A the report reserved direction inference at genus rank for the Phase 3 architectural deep-dive. [src: gene_function_ecological_agora] Phase 3 then deferred composition-based donor inference (M25), because per-CDS sequence is absent from queryable KBase Data Lakehouse schemas. [src: gene_function_ecological_agora] The report later added M26, tree-based parsimony donor inference at genus rank, as an exploratory layer distinct from the deferred M25 method. [src: gene_function_ecological_agora]
+- The n_gene_clusters paralog fallback, used when UniRef90 is absent, covers 21.5% of presence rows. Phase 1B should report with-and-without-fallback sensitivity. [src: gene_function_ecological_agora]
+- CPR and DPANN under-representation is an acknowledged scope limit of the research plan. The report calls it a substrate constraint, not a Phase 1A failure. [src: gene_function_ecological_agora]
+
+### Phase 1B and the reframed gate
+
+Phase 1B was reported complete with verdict PASS_REFRAMED, and Phases 2–4 were in planning. It applied M1–M4 to 18,989 bacterial GTDB representatives × 100,192 targeted UniRef50s, with a 10K-per-class cap. This gave 1.54 M (species, UniRef50) presence rows and 1.29 M (rank, clade, UniRef) producer scores. Wall time was about 1 hour across NB05–NB08. [src: gene_function_ecological_agora]
+
+The Phase 1B → Phase 2 gate, PASS_REFRAMED with corrected scope, adds further revisions [src: gene_function_ecological_agora]:
+
+- **M6**: the Phase 2 substrate is KO, not UniRef50. [src: gene_function_ecological_agora]
+- **M7**: carry the M1 rank-stratified parents forward. [src: gene_function_ecological_agora]
+- **M8**: carry the M2 negative-control criterion forward. [src: gene_function_ecological_agora]
+- **M9**: at the gate, PIC (phylogenetic independent contrasts) was re-promoted to mandatory for Phase 2 after its deferral from Phase 1B. [src: gene_function_ecological_agora] This commitment did not last. The fourth adversarial review led the report to retire M9 and use M19 instead, a cluster-bootstrap of UniRefs at Pfam-family granularity (B = 200 resamples per function class) that reports 95% CIs. [src: gene_function_ecological_agora]
+- **M10**: use a per-class cap pattern at KO scale. [src: gene_function_ecological_agora]
+
+Notebook 08 and `data/p1b_phase_gate_summary.md` document the gate, with the diagnostic correction in 08b. [src: gene_function_ecological_agora]
+
+## Consumer-z dispersion across ranks and rank-stratified parents
+
+In the Phase 1A pilot, the consumer z-score measured parent-phylum dispersion against a permutation null, and the informative subset was restricted to UniRef50s in ≥ 3 clades. The M1 revision below was an intermediate step. Under the Phase 2 commitments (M16–M18 in plan v2.6), Sankoff parsimony later replaced consumer-z dispersion as the primary atlas metric, and parent-rank dispersion became diagnostic only. The later KO atlas is not restricted to this UniRef50 informative subset. [src: gene_function_ecological_agora]
+
+The pilot with the parent-phylum anchor gave a flat-then-jump pattern across ranks. The M1 revision, which uses rank-stratified parents, replaced that pattern with a monotone gradient. The earlier pilot readings are superseded by the M1 values. [src: gene_function_ecological_agora]
+
+### Earlier pilot result: parent-phylum anchor (replaced)
+
+The pilot gave these informative-subset means:
+
+| Rank | Mean consumer z | n_informative | Report's reading |
+|---|---|---|---|
+| genus | −3.77 | 423 | strong vertical inheritance [src: gene_function_ecological_agora] |
+| family | −3.95 | 329 | strong vertical inheritance [src: gene_function_ecological_agora] |
+| order | −4.10 | 267 | peak vertical clumping [src: gene_function_ecological_agora] |
+| class | −1.36 | 172 | clumping weakens, cross-class HGT (horizontal gene transfer) signal emerging [src: gene_function_ecological_agora] |
+
+The pilot read this as dispersion approaching the random-permutation null at class rank. It took that as consistent with cross-class HGT becoming detectable above noise, with vertical inheritance dominating from genus through order. It said the pattern aligns with literature that places most prokaryotic HGT within phyla, and treats cross-phylum HGT as rarer and biased toward specific function classes. The report replaced these values and this interpretation with the M1 results below. [src: gene_function_ecological_agora]
+
+### Why the parent-phylum anchor was too coarse
+
+AMR showed strongly negative consumer z (−4.4 to −4.8) under parent-phylum dispersion at genus, family and order ranks. The report does not read this as absence of HGT, because AMR is a documented intra-phylum HGT phenomenon. It reads the result as the parent-phylum anchor masking the signal. It states that AMR HGT is intense within Pseudomonadota or Bacillota but rare across phyla. A null that measures cross-phylum dispersion therefore makes intra-phylum HGT look clumped. [src: gene_function_ecological_agora]
+
+### M1 rank-stratified parents
+
+The M1 revision for Phase 1B sets the parent rank by child rank: genus to family, family to order, order to class, and class to phylum. In the full-GTDB analysis, informative mean consumer z rises monotonically from genus to class: [src: gene_function_ecological_agora]
+
+| Child rank | Parent rank | Mean consumer z |
+|---|---|---|
+| genus | family | −10.48 [src: gene_function_ecological_agora] |
+| family | order | −6.40 [src: gene_function_ecological_agora] |
+| order | class | −4.18 [src: gene_function_ecological_agora] |
+| class | phylum | −1.84 [src: gene_function_ecological_agora] |
+
+The report states that the Phase 1A parent-phylum anchor produced a flat-then-jump pattern, with ≈−4 σ at deep ranks and −1.36 at class. It states that M1 shows the gradient is monotone. [src: gene_function_ecological_agora]
+
+## Order-rank anomaly in HGT controls and the Sankoff parsimony diagnostic
+
+The report found that, at order rank, positive horizontal gene transfer (HGT) controls were more clumped than negative controls, the opposite of expectation. A follow-up diagnostic using Sankoff parsimony on the GTDB-r214 tree recovered the expected direction, so the report concludes the anomaly comes from the parent-rank dispersion metric and not from the framework. The recovered effect is small (Cohen's d = 0.15) and falls below the pre-registered threshold. [src: gene_function_ecological_agora] See also [[entities/sankoff-parsimony]] and [[concepts/horizontal-gene-transfer-inference-metrics-and-control-class-calibration]].
+
+### The order-rank anomaly
+
+At order rank (parent=class), positive HGT controls had median consumer z = −4.51 against −3.69 for negative controls, so positives were more clumped than negatives. The Mann-Whitney U one-sided p was 1.0, which means no discrimination in the expected direction. The report notes the anomaly appears at one rank only. [src: gene_function_ecological_agora]
+
+The report offered three possible explanations:
+- Order rank has only 689 clades and 245 parent classes, and this small parent-clade count may inflate null variance in the consumer-null permutation. [src: gene_function_ecological_agora]
+- Intra-phylum HGT-active genes may cluster within a few orders, which would make them more clumped at parent=class than housekeeping genes, since those spread to many classes. [src: gene_function_ecological_agora]
+- A metric mis-calibration specific to small-K parent-rank scenarios. [src: gene_function_ecological_agora]
+
+It proposed repeating the diagnostic at KO aggregation level to tell metric-specific from substrate-specific causes. [src: gene_function_ecological_agora]
+
+### Re-reading Alm 2006
+
+Close-reading of Alm 2006 showed the project had misread it in three ways. The four-quadrant framework is the project's own construction. Alm 2006 worked at single-domain level (about UniRef50, not "family"). It also used phylogenetic-tree-aware reconciliation, not parent-rank dispersion. The report therefore reformulated its substrate-hierarchy claim. The new wording is that the project used the wrong metric on the right substrate. The old wording was that UniRef50 is too narrow and should be aggregated to KO. [src: gene_function_ecological_agora]
+
+### The Sankoff parsimony diagnostic (NB08c)
+
+NB08c applied Sankoff parsimony on the GTDB-r214 tree to test whether the anomaly was a metric artifact (parent-rank dispersion) or a methodology failure. [src: gene_function_ecological_agora]
+
+**Ruling out K bias.** In panel A, median order-rank K was 1 for both positive HGT and negative housekeeping UniRefs, so UniRefs are clade-restricted regardless of class. The distributions differed at p < 10⁻¹⁹ but shared a median, so K bias does not explain the anomaly. [src: gene_function_ecological_agora]
+
+**Within-Pseudomonadota dispersion.** Positive controls showed lower dispersion than negative housekeeping, with a median of 0.25 against 0.33. The report says this metric is biased by class coverage. Housekeeping genes occur in every Pseudomonadota family, while HGT-active classes are clade-specific within the phylum. [src: gene_function_ecological_agora]
+
+**Direction recovered.** In panel C, the positive HGT classes (TCS HK, β-lactamase, CAZymes) scored above housekeeping (ribosomal, tRNA-synth, RNAP) on Sankoff score per present leaf. TCS is two-component system and HK is histidine kinase. The effect was Cohen's d = 0.15, a small effect, with p = 2.1×10⁻⁵. [src: gene_function_ecological_agora]
+
+Median Sankoff score per present leaf (Sankoff/n_present) by class:
+
+| Class | Median | Note |
+|---|---|---|
+| none (random atlas baseline) | 24.5 | top; sparse-presence UniRefs require many gains [src: gene_function_ecological_agora] |
+| pos_tcs_hk | 19.75 | above housekeeping [src: gene_function_ecological_agora] |
+| pos_betalac | 19.0 | above housekeeping [src: gene_function_ecological_agora] |
+| hyp_cazyme | 19.0 | above housekeeping [src: gene_function_ecological_agora] |
+| neg_rnap_core | 17.5 | inversion: RNAP ranks above CRISPR-Cas (small) [src: gene_function_ecological_agora] |
+| pos_crispr_cas | 17.0 | [src: gene_function_ecological_agora] |
+| neg_trna_synth | 14.0 | [src: gene_function_ecological_agora] |
+| neg_ribosomal | 12.8 | correctly the lowest housekeeping class [src: gene_function_ecological_agora] |
+| pos_amr | 12.0 | anomalously low; attributed to Pseudomonadota detection bias [src: gene_function_ecological_agora] |
+| natural_expansion | 4.5 | correctly lowest; broad conservation by selection [src: gene_function_ecological_agora] |
+
+### The AMR confound
+
+Only AMR is strongly Pseudomonadota-biased, with a median Pseudomonadota fraction of 50 %. 49 % of AMR UniRefs are more than 50 % Pseudomonadota. All other classes have a median of 4 % or less. The report attributes this to bakta_amr being sourced from AMRFinderPlus's Pseudomonadota-heavy reference set. [src: gene_function_ecological_agora]
+
+### What this resolves and what remains open
+
+The report concludes that the order-rank anomaly is a parent-rank-dispersion artifact. Sankoff parsimony, which it calls the canonical Alm-2006-faithful tree-aware metric, recovers the expected direction, and the report says the framework is not broken. The low natural_expansion score supports the metric being biologically meaningful in direction, since broadly conserved UniRefs need few gain events. [src: gene_function_ecological_agora]
+
+Several limits remain:
+- The UniRef50 Cohen's d of 0.15 is well below the pre-registered d ≥ 0.3 threshold for atlas-grade discrimination. [src: gene_function_ecological_agora]
+- The earlier "+0.6 to +1.2 σ less clumped than housekeeping" framing used parent-rank z-units, not Cohen's d, and overstated effect magnitude. [src: gene_function_ecological_agora]
+- The HGT signal at UniRef50 is real but small. At this Phase 1B point the report expected KO aggregation to amplify it and treated that as an empirical claim, not a guarantee. The report's later "Phase 2 Entry — M18 Amplification Gate" section shows KO aggregation passing that gate, and its "Phase 2 Atlas + M22 Acquisition Attribution" section reconfirms the amplification at full atlas scale, so Phase 2 has demonstrated it. [src: gene_function_ecological_agora]
+- The report names per-phylum Sankoff parsimony as the right within-phylum analog of dispersion. [src: gene_function_ecological_agora]
+
+## Methodological commitments for Phase 1B and Phase 2
+
+The report commits Phase 1B and Phase 2 to a set of methodological changes: new positive controls, mandatory phylogenetic correction, a primary atlas metric, and a hard pass/fail gate for Phase 2. These are commitments in the plan, not results. [src: gene_function_ecological_agora]
+
+### Phase 1B commitments
+
+The report names AMR as the closest current consumer-null control. It also notes a limit: the parent-phylum anchor masks intra-phylum HGT (horizontal gene transfer). [src: gene_function_ecological_agora]
+
+Phase 1B adds known-HGT positive controls: β-lactamase families with documented cross-phylum spread (the CARD `bla` group) and class-I CRISPR-Cas systems (a Pfam family). The CRISPR-Cas choice follows Metcalf et al 2014's documented cross-tree-of-life HGT. See [[entities/crispr-cas]]. [src: gene_function_ecological_agora]
+
+Phylogenetic independent contrasts (PIC) become mandatory in Phase 1B. They were an optional Phase 2 sensitivity analysis in plan v2. They now apply to consumer-null and producer-null score reporting. [src: gene_function_ecological_agora]
+
+Phase 1B NB02 will specify the BH-FDR variant and the effective-N within KEGG BRITE × GTDB family. [src: gene_function_ecological_agora]
+
+Sichert & Cordero (2021) was added to the references as literature context for the Phase 1B Bacteroidota PUL hypothesis. See [[entities/bacteroidota]]. [src: gene_function_ecological_agora]
+
+### Phase 2 commitments (M16–M18, plan v2.6)
+
+M16 makes [[entities/sankoff-parsimony]] on the GTDB-r214 tree topology the primary Phase 2 atlas metric. Parent-rank dispersion drops to diagnostic use only. [src: gene_function_ecological_agora]
+
+M17 excludes AMR (bakta_amr) from the Phase 2 positive-control panel because of Pseudomonadota detection bias. β-lactamase, CRISPR-Cas and TCS HK (two-component system histidine kinase) families serve as positive controls. natural_expansion serves as a sanity check on paralog signal. [src: gene_function_ecological_agora]
+
+M18 is a hard amplification gate. The Phase 2 KO atlas must show Cohen's d ≥ 0.3 on Sankoff parsimony for at least one positive HGT control versus negative housekeeping. The UniRef50 baseline is d = 0.15. [src: gene_function_ecological_agora]
+
+If Phase 2 fails to reach d ≥ 0.3, the substrate-hierarchy claim is falsified. That failure triggers the M11 redesign, which switches from Sankoff to gene-tree-versus-species-tree reconciliation, as Phase 3's original sub-sample reservation set out. [src: gene_function_ecological_agora]
+
+## Substrate hierarchy and UniRef50/Pfam substrate audits
+
+The report audited which Lakehouse tables supply Pfam hits and tested whether UniRef50 clusters can show horizontal gene transfer (HGT). The audits found that `interproscan_domains` was the better Pfam source, and the strict claim that UniRef50 cannot detect HGT was softened to "small but real" signal. [src: gene_function_ecological_agora]
+
+### Substrate audit in the pilot
+
+A mid-pilot audit found that `kbase_ke_pangenome.interproscan_domains` had not been used in the first pilot version. At the time of that audit it held 146 M Pfam hits across 132.5 M cluster representatives, with 83.8 % cluster coverage. This is the pilot-audit tally. The report's Final Data Catalog gives a larger final table count of 833M hits. [src: gene_function_ecological_agora] The first version detected controls through `eggnog_mapper_annotations.PFAMs`, which stores domain names such as HisKA instead of accessions such as PF00512. [src: gene_function_ecological_agora] Switching to a union with InterProScan accessions raised the number of detected UniRef50s in each control class:
+
+- Ribosomal proteins: 9,005 to 19,389, a 2.2× gain. [src: gene_function_ecological_agora]
+- tRNA synthetases: 5,640 to 8,514, a 1.5× gain. [src: gene_function_ecological_agora]
+- TCS (two-component system) HKs (histidine kinases): 38,488 to 43,217, a 1.1× gain. [src: gene_function_ecological_agora]
+
+The first implementation went through 8 iterations of bug-fixing before the audit. Results stabilized once it switched to InterProScan. The report draws the lesson that substrate should be audited before implementation, not after debugging. [src: gene_function_ecological_agora]
+
+At the biological level, 4 of 5 controls reached 100% coverage across pilot species. Only AMR failed the 80% threshold, at 68.8%. The report calls this biologically expected, because environmental and uncultivated lineages carry less AMR. [src: gene_function_ecological_agora]
+
+### Pre-flight Pfam audit (NB13)
+
+The plan specified `bakta_pfam_domains` as the architectural substrate, with HMMER recomputation as a fallback. It cited a prior plant_microbiome_ecotypes audit in which 12/22 marker Pfams were silently missing. The NB13 audit reproduced that pattern: 7 of 33 marker Pfams had zero clusters in `bakta_pfam_domains`. These included all 4 critical PSII (photosystem II) Pfams: PsbA/PF00124, PsbB/PF02530, PsbC/PF02533 and PsbD/PF00421. [src: gene_function_ecological_agora]
+
+`interproscan_domains` had only 1 zero-coverage marker, PF13415, a minor HATPase variant. The report names it the authoritative Pfam source from the Phase 1A substrate audit. The median bakta/IPS coverage ratio was 0.102, so IPS had about 10× higher coverage on average. [src: gene_function_ecological_agora]
+
+The report chose `interproscan_domains` for all Phase 3 architectural work, which removed the planned HMMER fallback. It states that the Cyanobacteria PSII hypothesis test would have been structurally impossible with the bakta substrate, which had zero PSII Pfam hits. The outputs are p3_pfam_completeness_audit.tsv and p3_pfam_audit_decision.json. [src: gene_function_ecological_agora]
+
+### Substrate-hierarchy claim, softened
+
+The Phase 1A NB04 M3 revision pre-registered the claim that UniRef50 captures sequence-cluster-specific variants. It held that UniRef50 is therefore too narrow to detect family-level HGT or paralog signal. [src: gene_function_ecological_agora] The later result softened this claim.
+
+- **Detectable signal:** At UniRef50 resolution, CAZymes, β-lactamases and class-I CRISPR-Cas showed +0.6 to +1.2 σ less clumping than housekeeping genes at family rank, with p << 10⁻⁷. [src: gene_function_ecological_agora]
+- **Small magnitude:** The signal is well below the absolute Innovator-Exchange threshold that the Phase 1B hypothesis pre-registered. [src: gene_function_ecological_agora]
+- **Retraction:** The report retracts the strict form, "UniRef50 cannot detect HGT", as too pessimistic. It concludes that UniRef50 gives small but real HGT signal. [src: gene_function_ecological_agora]
+- **Earlier prediction, since tested:** At this phase the report expected KO aggregation to give larger effect sizes, because aggregating UniRef50s into KO families collapses the sequence-cluster-specific clade restriction. This was a prediction then, not a result. The report's later sections (Phase 2 Entry — M18 Amplification Gate, and Phase 2 Atlas + M22 Acquisition Attribution) test it and report amplification. Its Phase 1B Diagnostic Resolution section also revises the substrate-only explanation to "we used the wrong metric on the right substrate." [src: gene_function_ecological_agora]
+
+## M18 KO amplification gate
+
+The M18 gate asked whether aggregating genes to KOs amplifies the Sankoff parsimony Cohen's d from the UniRef50 baseline of 0.146 to at least 0.3 for at least one positive horizontal gene transfer (HGT) control class against negative housekeeping. A pass leads to the full atlas (NB10). A fail triggers a redesign based on gene-tree versus species-tree reconciliation with AleRax sub-sampling. The gate passed after three notebooks and one diagnostic-driven correction round. The first test had 0/9 pairs passing. The pass rests on a stricter housekeeping definition that keeps only tRNA synthetase and RNAP core KOs as negatives. [src: gene_function_ecological_agora] See [[entities/sankoff-parsimony]] for the method.
+
+### KO substrate (NB09)
+
+The substrate uses the 18,989 species of Phase 1B, with KO assignments from the eggNOG annotation table `KEGG_ko` in the KBase Data Lakehouse. The extraction covers 103,629,867 gene clusters, of which 74,450,297 are eggNOG-annotated (71.8% annotation rate). Parsing yields 43,803,890 gene-cluster–KO edges and 13,062 unique KOs. Aggregation gives 28,008,764 species–KO presence rows, where paralog count is the number of distinct UniRef90s per species–KO pair. The projection assigns a dominant KO to 3,592,556 UniRef50s, with median dominant-fraction 1.0 and q25 0.97. [src: gene_function_ecological_agora]
+
+Description matching identified 748 control-panel KOs. They are 310 TCS HK (two-component system histidine kinase), 110 β-lactamase, 6 CRISPR-Cas, 249 ribosomal, 54 tRNA-synth and 19 RNAP core. The full assignment parquet (1.4 GB) stays on MinIO, and a 2.69 MB panel subset is kept locally. Spark Connect on this JupyterHub setup does not share a filesystem between workers and driver, so atlas-scale parquets are MinIO-only. [src: gene_function_ecological_agora]
+
+### First pass (NB09b): marginal, direction reversed
+
+NB09b scored Sankoff parsimony for all 748 panel KOs on the GTDB-r214 species tree, pruned to 18,989 leaves, in 11 seconds. Confidence intervals (CIs) came from M19 cluster bootstrapping (B = 200, KO-level resampling within class). No pair passed: 0/9 met d ≥ 0.3 with a CI lower bound above 0. The best pair, pos_betalac versus neg_trna_synth, had d +0.2118, 95% CI [−0.138, +0.531] and one-sided MW p 1.1×10⁻⁵. The signed direction reversed against expectation for ribosomal and RNAP core comparisons, with d = −0.66 to −2.97. [src: gene_function_ecological_agora]
+
+Median Sankoff/n_present shows the reversal. The negative classes neg_rnap_core (19 KOs) and neg_ribosomal (249 KOs) had medians of 14.50 and 11.35. The positive classes had lower medians: pos_betalac 2.64, pos_crispr_cas 2.04 and pos_tcs_hk 1.47. neg_trna_synth had 0.30. The description-matched ribosomal class was dominated by clade-restricted accessory proteins and mitochondrial ribosomal protein false matches. [src: gene_function_ecological_agora]
+
+### Strict-class re-test (NB09c): pass
+
+NB09c redefined housekeeping by KEGG K-ID ranges. Ribosomal was K02860..K02899 ∪ K02950..K02998 (89 KOs, 83 in panel). tRNA synthetase was K01866..K01890 (25 KOs, 20 in panel). RNAP core was K03040, K03043 and K03046 (3 KOs, all in panel). Positive controls were unchanged. NB09c reused NB09b's per-KO Sankoff scores and recomputed Cohen's d. Six of nine strict pairs passed d ≥ 0.3 with a CI lower bound above 0. [src: gene_function_ecological_agora] Values below are Cohen's d, 95% CI and one-sided MW p.
+
+- pos_crispr_cas vs neg_trna_synth_strict (6 vs 20): +3.558, [+2.93, +21.53], 4×10⁻⁶. Pass. [src: gene_function_ecological_agora]
+- pos_crispr_cas vs neg_rnap_core_strict (6 vs 3): +1.905, [+1.47, +11.88], 0.012. Pass. [src: gene_function_ecological_agora]
+- pos_betalac vs neg_trna_synth_strict (110 vs 20): +0.812, [+0.72, +0.95], <10⁻¹⁵. Pass. [src: gene_function_ecological_agora]
+- pos_betalac vs neg_rnap_core_strict (110 vs 3): +0.753, [+0.67, +0.86], 0.0017. Pass. [src: gene_function_ecological_agora]
+- pos_tcs_hk vs neg_trna_synth_strict (310 vs 20): +0.690, [+0.60, +0.88], <10⁻¹⁵. Pass. [src: gene_function_ecological_agora]
+- pos_tcs_hk vs neg_rnap_core_strict (310 vs 3): +0.665, [+0.58, +0.85], 0.0015. Pass. [src: gene_function_ecological_agora]
+- pos_betalac vs neg_ribosomal_strict (110 vs 83): −0.836, [−1.17, −0.52], 0.87. Fail. [src: gene_function_ecological_agora]
+- pos_crispr_cas vs neg_ribosomal_strict (6 vs 83): −0.919, [−1.15, −0.66], 0.71. Fail. [src: gene_function_ecological_agora]
+- pos_tcs_hk vs neg_ribosomal_strict (310 vs 83): −1.705, [−2.15, −1.33], 0.96. Fail. [src: gene_function_ecological_agora]
+
+neg_trna_synth_strict had median Sankoff/n_present 0.032 and median n_present_leaves 18,917. neg_rnap_core_strict had 0.073 and 18,758. neg_ribosomal_strict had median 18.83 (q25 = 0.11, q75 = 23.13, bimodal) and median n_present_leaves 13. The report concludes that tRNA synthetase and RNAP core are clean universal housekeeping, while about half of the 83 strict ribosomal KOs are universal and half clade-restricted. It attributes the ribosomal failure to the range being a pre-2000 KEGG-numbering approximation that mixes universal ribosomal proteins with accessory variants. [src: gene_function_ecological_agora]
+
+### Verdict and commitments
+
+Cohen's d rose from 0.146 (UniRef50, NB08c, positives versus all housekeeping) to 0.665–3.558 (KO, NB09c, best pairs). The report calls this a 4–25× amplification depending on positive class. It concludes that the substrate-hierarchy claim survives at KO resolution and that the full Phase 2 atlas can proceed. The switch from marginal to pass was a one-hour diagnostic that reused NB09b's per-KO scores. [src: gene_function_ecological_agora]
+
+A new commitment, M21 (plan v2.8), initially restricted M18-style validation and any d-based metric in Phase 2/3 to tRNA-synth and RNAP core as canonical housekeeping. Ribosomal controls are reported as informational only. This broke plan v2.7's methodology freeze, which the report says had pre-authorized such an explicit revision. [src: gene_function_ecological_agora]
+
+A later commitment, M23 (plan v2.10), narrowed M21. It requires n_neg ≥ 20 for primary hypothesis tests. Comparisons against neg_rnap_core_strict (n=3) and the excluded ribosomal class therefore become informational only. neg_trna_synth_strict (n=20) is the load-bearing housekeeping control. The three PASS pairs against tRNA-synth survive M23 with stable estimates. [src: gene_function_ecological_agora]
+
+### Caveats
+
+- Description-based class detection that was mostly clean at UniRef50 did not survive KO aggregation, because the 50% majority-vote threshold admits accessory members of a class. [src: gene_function_ecological_agora]
+- The report recommends KEGG's modern bacterial ribosomal-protein KO list, or reliance on tRNA-synth and RNAP core only (the M21 path), rather than the approximate ribosomal range. [src: gene_function_ecological_agora]
+
+## Full-tree KO atlas, Producer × Participation classes and sanity-rail validation
+
+The full-tree KO atlas ran on 18,989 species × 13,062 KOs and produced Producer × Participation classes for clade × KO tuples. The same run repeated the substrate-hierarchy sanity rail at full scale, and it reproduced the earlier panel-subset result. The report also says the pre-registered hypotheses had not yet been tested at this milestone. [src: gene_function_ecological_agora]
+
+### Atlas substrate
+
+NB10 (full KO atlas) and NB10b (M22 recipient-rank gain attribution) ran on 18,989 species × 13,062 KOs. NB10 materialized 28,008,764 species–KO presence rows from MinIO. It generated 13,739,162 rank–clade–KO producer/consumer scores across 5 ranks, from genus to phylum. It identified 17,073,194 Sankoff parsimony gain events on the GTDB-r214 tree using M16. The tree had 18,988 internal nodes, and the atlas parquet occupied 94.7 MB locally. [src: gene_function_ecological_agora] See [[entities/sankoff-parsimony]] for the method.
+
+### Producer × Participation classes
+
+The report concludes that the four-quadrant structure exists at full GTDB scale and that the methodology can produce defensible scores at that resolution. [src: gene_function_ecological_agora] Deep-rank clade × KO tuples fell into these classes:
+
+| Class | Tuples | Description |
+|---|---|---|
+| Stable | 11,829,746 | low producer + low participation [src: gene_function_ecological_agora] |
+| Innovator-Isolated | 803,196 | high producer + low participation [src: gene_function_ecological_agora] |
+| Sink/Broker-Exchange | 741,587 | low producer + high participation [src: gene_function_ecological_agora] |
+| Innovator-Exchange | 50,026 | high producer + high participation (rare; the v2 plan's hardest call) [src: gene_function_ecological_agora] |
+| insufficient_data | 314,607 | n_clades_with too low for consumer null [src: gene_function_ecological_agora] |
+
+The report states the same cross-classification as 803K Innovator-Isolated, 50K Innovator-Exchange and 742K Sink/Broker-Exchange tuples. Innovator-Exchange makes up 0.36% of scored tuples. The report calls it the methodology's hardest defensible call without donor inference. It says this rarity shows where to focus the Phase 3 architectural deep-dive. [src: gene_function_ecological_agora]
+
+### M21 sanity rail at full atlas scale
+
+The M18 amplification gate from the NB09c panel subset reproduces at full atlas scale. The report's NB09 section describes that local control-panel subset as a 2.69 MB file. All 6 of 6 strict pairs pass Cohen's d ≥ 0.3 with a 95% bootstrap CI lower bound above 0. [src: gene_function_ecological_agora] The pairs are:
+
+| Pair | n_pos | n_neg | Cohen's d | CI |
+|---|---|---|---|---|
+| pos_crispr_cas vs neg_trna_synth_strict | 6 | 21 | 2.504 | [1.31, 16.16] [src: gene_function_ecological_agora] |
+| pos_crispr_cas vs neg_rnap_core_strict | 6 | 3 | 1.905 | [1.55, 11.58] [src: gene_function_ecological_agora] |
+| pos_betalac vs neg_trna_synth_strict | 110 | 21 | 0.792 | [0.68, 0.90] [src: gene_function_ecological_agora] |
+| pos_betalac vs neg_rnap_core_strict | 110 | 3 | 0.753 | [0.66, 0.86] [src: gene_function_ecological_agora] |
+| pos_tcs_hk vs neg_trna_synth_strict | 310 | 21 | 0.647 | [0.54, 0.80] [src: gene_function_ecological_agora] |
+| pos_tcs_hk vs neg_rnap_core_strict | 310 | 3 | 0.665 | [0.58, 0.82] [src: gene_function_ecological_agora] |
+
+Several d values resemble the NB09c panel-only test, but the CRISPR-Cas versus tRNA-synth estimate changed substantially. NB09c's best d was 3.558 with n_pos = 6 and n_neg = 20, against 2.504 here with n_neg = 21. The report attributes the drift to slightly different sample composition. The report states that the substrate-hierarchy claim is reconfirmed at full atlas scale. [src: gene_function_ecological_agora]
+
+The report compares the two validations directly. NB09c on the panel subset had 6/9 strict pairs pass at d ≥ 0.3, with best d = 3.56. The NB10 full-atlas rail had 6/6 pass, with best d = 2.50. [src: gene_function_ecological_agora]
+
+### Limitations stated for this phase
+
+- The pre-registered hypotheses were not yet tested. NB10/NB10b deliver the atlas methodology and substrate. NB11 (regulatory-vs-metabolic Tier-1) and NB12 (Mycobacteriota mycolic-acid) test the actual research-plan hypotheses. [src: gene_function_ecological_agora] The report treats the atlas-as-deliverable interpretation as independent of those tests' outcomes. [src: gene_function_ecological_agora]
+- The ribosomal class is documented as contaminated. The strict range K02860-K02899 + K02950-K02998 is bimodal, with q25=0.11 and median=18.83 on Sankoff/n_present. It mixes universal r-proteins with clade-restricted accessory variants. [src: gene_function_ecological_agora] M21 binds canonical clean housekeeping to tRNA-synth plus RNAP core only, and reports ribosomal results as informational only. [src: gene_function_ecological_agora] See [[entities/ribosomal-protein-families]].
+- AMR is excluded from the positive-control panel under M17. The bakta_amr substrate is Pseudomonadota-biased, with 49% of AMR UniRefs more than 50% Pseudomonadota in NB08c Diagnostic D. [src: gene_function_ecological_agora]
+- Phylogenetic non-independence is only partly addressed. KO aggregation collapses intra-Pfam-family UniRef duplication, and M19 cluster-bootstrap CIs handle function-class-level Cohen's d. Tuple-level CIs per clade × KO would need more bootstrap work and are deferred. [src: gene_function_ecological_agora]
+- At NB10/NB10b, atlas-level D2 annotation-density residualization was still pending. Per-genome annotated_fraction was stored but not regressed out per (rank × KO) score. The report assigned closure to P4-D5, and the P4-D5 section later reports the residualization complete, with all headline findings surviving and all hypothesis verdicts preserved. [src: gene_function_ecological_agora]
+- CPR / DPANN underrepresentation is acknowledged, and D3 effective-N reporting flags it per phase. [src: gene_function_ecological_agora]
+
+## Recipient-rank acquisition-depth attribution across the GTDB tree
+
+The report tags about 17M gain events in the GTDB KO atlas by the rank of the last common ancestor (LCA) of the recipient leaves. This gives each function class an acquisition-depth distribution across the GTDB tree. [src: gene_function_ecological_agora] In the report's final synthesis, the recent-to-ancient ratio is itself a function-class signature: CRISPR-Cas is 24.5× and housekeeping is ~1× (recent ≈ ancient, vertical inheritance dominant). [src: gene_function_ecological_agora] The class profiles and ratios below are the Phase 2 values. They do not match the final-synthesis housekeeping figure of ~1×. In the Phase 2 profiles, every class listed has more recent than ancient gains, and the housekeeping tRNA-synthetase class has the lowest ratio. The method attributes recipients and depth, not donors. [src: gene_function_ecological_agora]
+
+### Acquisition-depth distributions by class (Phase 2 values)
+
+The table gives percentages in five depth bins: recent (genus-level), older_recent, mid, older and ancient (phylum-or-above). [src: gene_function_ecological_agora] CRISPR-Cas is the most recent-skewed class. The tRNA-synthetase class is the flattest.
+
+| Class | Gains | Recent | Older_recent | Mid | Older | Ancient |
+|---|---|---|---|---|---|---|
+| pos_crispr_cas | 20,898 | 58.7 | 27.6 | 7.0 | 4.3 | 2.4 [src: gene_function_ecological_agora] |
+| pos_tcs_hk | 518,106 | 45.1 | 32.9 | 10.6 | 7.0 | 4.4 [src: gene_function_ecological_agora] |
+| pos_betalac | 139,000 | 44.2 | 32.7 | 10.7 | 7.5 | 4.9 [src: gene_function_ecological_agora] |
+| neg_ribosomal_strict | 79,168 | 38.9 | 33.3 | 12.4 | 9.1 | 6.3 [src: gene_function_ecological_agora] |
+| neg_rnap_core_strict | 4,086 | 38.5 | 34.2 | 12.2 | 9.0 | 6.0 [src: gene_function_ecological_agora] |
+| neg_trna_synth_strict | 15,060 | 24.7 | 31.8 | 17.5 | 15.2 | 10.7 [src: gene_function_ecological_agora] |
+
+(TCS = two-component system; HK = histidine kinase.)
+
+### Recent-to-ancient ratios (Phase 2 values)
+
+The report summarizes each class as recent% divided by ancient%:
+
+- CRISPR-Cas: 58.7 / 2.4 = 24.5, highly recent-skewed and consistent with documented HGT activity (HGT = horizontal gene transfer). [src: gene_function_ecological_agora]
+- TCS HK: 45.1 / 4.4 = 10.3. [src: gene_function_ecological_agora]
+- β-lactamase: 44.2 / 4.9 = 9.0. [src: gene_function_ecological_agora]
+- Ribosomal: 38.9 / 6.3 = 6.2, mixed, as expected for the contaminated strict-K range. [src: gene_function_ecological_agora] A later summary gives 6.2-6.3×. [src: gene_function_ecological_agora]
+- RNAP core: 38.5 / 6.0 = 6.4. [src: gene_function_ecological_agora]
+- tRNA-synthetase: 24.7 / 10.7 = 2.3, the most ancient-skewed class and consistent with universal vertical inheritance. [src: gene_function_ecological_agora]
+
+The report says this is M22 doing what it was designed to do. M22 separates recent acquisition from ancient inheritance per clade × function-class across the full GTDB tree. AMR appears as `info_amr` (54.8% recent, 4.1% ancient) for transparency and is not load-bearing. [src: gene_function_ecological_agora]
+
+### Relation to the literature
+
+The report says its signatures align with established HGT literature and operationalize it as a per-class statistic at GTDB scale. [src: gene_function_ecological_agora]
+
+- **HGT-active classes.** Recent-skewed gains align with Smillie et al. 2011 (within-phylum HGT in the human gut microbiome) and Forsberg et al. 2012 (cross-phylum AMR resistome, β-lactamase spread in soil and clinical lineages). [src: gene_function_ecological_agora] Bonomo (2017) documents cross-phylum spread of TEM, CTX-M, NDM and OXA-48. The report treats the pos_betalac signature (n=139,000 gain events) as the GTDB-scale instance of that pattern. [src: gene_function_ecological_agora]
+- **CRISPR-Cas.** The recent skew aligns with Metcalf et al. 2014 on cross-tree-of-life HGT of class-I systems. The report reads it as dispersal mainly via mobile-element-borne transfers in the recent past. [src: gene_function_ecological_agora] See [[entities/crispr-cas]].
+- **TCS HK.** The skew is consistent with Alm 2006, who found TCS HK abundance correlates with recent-LSE fraction (r = 0.74 in a 207-genome substrate). [src: gene_function_ecological_agora] At the Phase 2 milestone the report deferred explicit reproduction of r ≈ 0.74 to Phase 4 (P4-D3). [src: gene_function_ecological_agora] P4-D3 later reported r ≈ 0.74 as NOT REPRODUCED at full GTDB scale. Correlations were r=0.10–0.29 across four framings (n=18,989) and were statistically significant but biologically modest. [src: gene_function_ecological_agora]
+- **Housekeeping.** The tRNA-synthetase signature extends Phillips et al. 2012, who found low paralogy in bacterial ribosomal proteins from dosage balance (geometric mean 1.02 paralogs vs 1.63 for other universal genes). [src: gene_function_ecological_agora] The report reads its result as extending low paralogy under dosage constraint to low recent acquisition under dosage constraint, both from the same selective regime. [src: gene_function_ecological_agora] See [[concepts/paralog-expansion-and-gene-copy-number-constraint]].
+
+### Method precedent and framework
+
+GTDB-scale [[entities/sankoff-parsimony]] follows Mirkin et al. 2003 and Csurös 2010, who used parsimony as an HGT proxy where full DTL reconciliation (AleRax, ALE, Notung) is infeasible. M22 assigns each parsimony gain to the rank-LCA of its descendant leaves. The report calls this the same level of phylogenetic-origin claim as Alm 2006's lineage-specific-expansion analysis. The Producer × Participation four-quadrant framework is the project's own construction, per the M14 correction in DESIGN_NOTES v2.4. Its closest literature analog is Puigbò et al. 2010's tree-versus-net decomposition. [src: gene_function_ecological_agora]
+
+### Claimed novelty
+
+The atlas provides 13.7 M (rank × clade × KO) producer/participation scores and 17 M gain events with recipient-rank and depth-bin attribution. Earlier work was clade-restricted (Smillie 2011, 1,093 gut-microbiome genomes) or function-class-restricted (Forsberg 2012, the AMR resistome). The report claims the Phase 2 atlas is the first full-bacterial-tree-scale, all-KO-spanning, depth-resolved acquisition map under a unified methodology. [src: gene_function_ecological_agora]
+
+### Limits
+
+M22 reports the rank-LCA of leaves under each gain event, which is where the gain landed and not who donated it. Deep-rank donor inference is constrained because composition signal degrades for events older than ~10–100 Myr, and per-family DTL reconciliation is infeasible at GTDB scale. [src: gene_function_ecological_agora]
+
+## Execution pattern for long-running notebook jobs
+
+Two notebooks in this report, NB10 and NB10b, needed several execution attempts because long-running Python processes on the project's JupyterHub instance were killed silently. The report gives an execution pattern that worked and recommends it for later phases. The evidence is the report's operational note from these runs. The note offers a consistent-with explanation, not a diagnosis. [src: gene_function_ecological_agora]
+
+### The failure mode
+
+Long-running Python processes on this JupyterHub instance were killed silently after about 17–25 minutes of execution. No error message appeared, and the process simply disappeared between a print and the next operation. [src: gene_function_ecological_agora]
+
+The report says the kill is consistent with cluster scheduler or session timeout behavior and not with code errors. Its support is that the inline 5-rank loop runs in 13 s, and the problem appears only inside long-running sessions. [src: gene_function_ecological_agora] See also [[concepts/spark-query-scale-limits-and-notebook-session-constraints-in-lakehouse-analyses]].
+
+### The pattern that worked
+
+The report lists four practices.
+
+- **Run plain scripts.** Bypass `jupyter nbconvert --execute`. Convert the notebook to a plain `.py` script and run it with `nohup python3 -u script.py`. This removes ipykernel buffering and gives predictable backgrounding. [src: gene_function_ecological_agora]
+- **Checkpoint often.** Save intermediates after each major stage: the producer null, the Sankoff step and the attribution loop. Use direct `pd.to_parquet`, not wrapper functions that do reconstruction. [src: gene_function_ecological_agora] For the Sankoff step, see [[entities/sankoff-parsimony]].
+- **Write recovery scripts.** These load the intermediates and finish the remaining stages, so recovery is per stage and the heavy computation is not repeated. NB10 finalize and NB10b finalize2 are the templates. [src: gene_function_ecological_agora]
+- **Write the smallest files first.** The kill threshold seems to fire mid-write on the largest parquet file. TSVs and summaries should therefore be saved before large outputs. [src: gene_function_ecological_agora]
+
+### Recommendation
+
+The report says this pattern adds operational complexity but is reliable. It states that Phase 2 NB11/NB12 and all of Phase 3/4 should follow the same script-with-checkpoints architecture. [src: gene_function_ecological_agora]
+
+## Phase 2 closure synthesis and literature framing
+
+The Phase 2 closure synthesis (v2.2, 2026-04-27, Pass-2 literature framing) places the NB12 and NB11 results in the literature and names the follow-up work. The report reads the NB12 Mycobacteriaceae mycolic-acid Innovator-Isolated phenotype as consistent with established mycolic-acid biology. It treats NB11 as a falsification of the strong-form asymmetry prior and states several limits on both notebooks. All Phase 2 tests use atlas-derived scores. [src: gene_function_ecological_agora]
+
+### Literature framing of NB12 (mycolic acids)
+
+The report cites Marrakchi et al. (2014) for mycolic acids as major, specific lipid components of the mycobacterial cell envelope, essential for the survival of members of the genus Mycobacterium. It adds that mycolic-acid intermediates need host enzymatic context, the mAGP complex, to be incorporated into the envelope. [src: gene_function_ecological_agora] From this it draws a mechanistic basis for two NB12 M22 results.
+
+- **Zero ancient gains.** Cross-phylum acquisition would disrupt cell-envelope integrity, so none is possible. [src: gene_function_ecological_agora]
+- **79.87% recent gains.** Paralog expansion within Mycobacteriaceae produces variant mycolic-acid synthesis genes adapted to mycobacterial-specific envelope chemistry. [src: gene_function_ecological_agora] The *M. tuberculosis* PE/PPE family is the example given. [src: gene_function_ecological_agora]
+
+The report calls the literature the mechanistic prediction. It calls the atlas the quantitative phylogenomic confirmation at GTDB scale: 459 Mycobacteriaceae species × 715 mycolic-acid candidate KOs × Sankoff parsimony attribution. [src: gene_function_ecological_agora] See [[entities/mycobacteriaceae]] and [[entities/sankoff-parsimony]].
+
+The report also links the result to Alm 2006. Mycobacteriaceae × mycolic-acid is not what Alm tested, because that study used HPK count versus LSE fraction across 207 genomes broadly. The report still calls the two results biologically consistent. Both show paralog expansion detectable as a clade-level signature in specific function classes. [src: gene_function_ecological_agora]
+
+### NB11 and the regulatory-versus-metabolic prior
+
+The report says NB11's H1 REFRAMED verdict is itself a finding. It falsifies the strong-form regulatory-versus-metabolic asymmetry prior at GTDB scale and at the pre-registered d ≥ 0.3 threshold. NB11 effect sizes (d=0.14-0.21) are statistically significant but biologically small, within the range Cohen 1988 calls "small". The report therefore frames the H0-atlas fallback as correct. The small signals are descriptive and are not evidence for strong-form asymmetry. [src: gene_function_ecological_agora] See [[concepts/complexity-hypothesis-regulatory-versus-metabolic-gene-transfer-asymmetry]].
+
+One new observation came out of NB11. Mixed-category KOs, which participate in both regulatory and metabolic pathways, show 2× the Innovator-Exchange rate of pure categories (0.57% vs 0.27% / 0.28%). The report treats this as hypothesis-generating. It asks whether KOs at the regulatory/metabolic interface have distinct architectural diversity that drives their elevated exchange rate. [src: gene_function_ecological_agora]
+
+### Limits stated on the results
+
+- At order rank, NB12 producer Cohen's d is 0.288, just under the 0.3 threshold. The test passes through the producer_high, consumer_low and Bonferroni-significant criteria. The strict d ≥ 0.3 criterion is met cleanly only at family rank. [src: gene_function_ecological_agora]
+- The report therefore offers a more conservative reading. The Innovator-Isolated signature is strongest at family rank (Mycobacteriaceae) and weaker but directionally consistent at order rank (Mycobacteriales). [src: gene_function_ecological_agora]
+- The 715-KO NB12 candidate set is broader than the strict mycolic-acid pathway. It includes general fatty-acid biosynthesis (ko00061, ko00071, ko01040), so the test is somewhat conservative. [src: gene_function_ecological_agora]
+- A strict set of curated mycolic-acid-specific KEGG-KOs (n=11) would amplify the signal but at very small sample size. The 715-KO pool balances signal and sample size. [src: gene_function_ecological_agora]
+- All Phase 2 tests use atlas-derived scores. Tests against independent experimental HGT (horizontal gene transfer) datasets are deferred to Phase 4. [src: gene_function_ecological_agora]
+
+### Planned follow-up
+
+- **NB13–NB16 Phase 3 architectural deep-dive.** It tests the Cyanobacteria × PSII (photosystem II) Broker hypothesis at genus rank with composition-based donor inference. [src: gene_function_ecological_agora] The candidate KOs come from Phase 2 with strong Producer × Participation signal and ≥2 distinct Pfam architectures. Open / Broker / Sink / Closed labels are applied at genus rank only. [src: gene_function_ecological_agora]
+- **Mixed-category follow-up.** It asks whether pathway-overlap KOs with elevated Innovator-Exchange rates are structurally distinct, for example multidomain proteins with both regulatory and catalytic domains. [src: gene_function_ecological_agora]
+- **NB12 candidate KO refinement.** It applies the Pfam architectural lens to the 67 Mycobacteriaceae × mycolic Innovator-Isolated tuples to find the most lineage-specific mycolic-acid-related architectures. [src: gene_function_ecological_agora]
+- **Phase 4 P4-D1.** It cross-references NB12 tuples against Mycobacteriaceae soil, animal-host and clinical metadata. The aim is to test whether within-clade paralog expansion correlates with niche-specific phenotype. [src: gene_function_ecological_agora] The motivation is the well-documented niche divergence among *M. tuberculosis*, *M. avium*, *M. smegmatis* and environmental species. [src: gene_function_ecological_agora]
+- **Phase 4 P4-D3.** It runs the explicit computation to reproduce Alm r ≈ 0.74. [src: gene_function_ecological_agora]
+
+### Overall conclusion
+
+The closure synthesis substantiates the v2.9 strategic reframe. The atlas centerpiece, innovation plus acquisition-depth anchored to clade phylogeny, is what is delivering scientifically. [src: gene_function_ecological_agora] See [[concepts/clade-level-innovation-signals-and-their-rank-dependence]].
+
+## Annotation-density residualization of headline findings
+
+The P4-D5 analysis re-tested the report's headline findings after regressing annotation density and other per-clade covariates out of the producer and consumer scores. All hypothesis verdicts survived. The evidence is one residualization run over per-clade aggregates, applied to the NB11, NB12 and NB16 tests. [src: gene_function_ecological_agora]
+
+### Method and covariate fit
+
+D2 annotation-density adjustment had been specified in plan v1 and v2 as regressing per-genome annotated fraction out as a nuisance covariate, but it was deferred several times across phases before P4-D5. P4-D5 regressed four per-clade aggregate covariates against producer_z and consumer_z separately with ordinary least squares (OLS). The covariates were clade size, mean annotated fraction, mean GC% and mean genome size. It then computed residuals and re-ran the NB11, NB12 and NB16 hypothesis tests on the residualized scores. [src: gene_function_ecological_agora]
+
+Producer R² was 0.000, and producer_z was uncorrelated with all 4 covariates. The report attributes this to the within-rank null model behind producer_z, which already absorbs prevalence and clade-size effects, so residualization has no purchase on producer scores. [src: gene_function_ecological_agora]
+
+Consumer R² was 0.053, which the report calls small but non-zero. [src: gene_function_ecological_agora] The consumer model coefficients on the z-scaled covariates were:
+
+- mean_annotated_fraction_z = −1.27: higher-annotated clades have more-negative consumer_z, consistent with fewer "missing" KOs at higher annotation density. [src: gene_function_ecological_agora]
+- clade_size_z = +1.13: larger clades have less-negative consumer_z. [src: gene_function_ecological_agora]
+- mean_genome_size_z = −0.49. [src: gene_function_ecological_agora]
+- mean_gc_z = −0.05. [src: gene_function_ecological_agora]
+
+### Headline tests before and after residualization
+
+Producer-side effect sizes were unchanged by residualization. Consumer-side effects changed little. The largest absolute change was the NB16 consumer-side effect, +0.70 → +0.63, and the NB12 family-rank consumer-side effect fell from −0.19 to −0.16. Every residualized test except the NB11 producer comparison (residualized p = 0.69) has a residualized p-value of 2.3×10⁻⁵ or smaller. [src: gene_function_ecological_agora]
+
+| Test | Raw Cohen's d | Residualized d | Residualized p |
+|---|---|---|---|
+| NB11 regulatory vs metabolic, producer_z | +0.06 | +0.06 | 0.69 [src: gene_function_ecological_agora] |
+| NB11 regulatory vs metabolic, consumer_z | −0.21 | −0.21 | <10⁻¹⁰ [src: gene_function_ecological_agora] |
+| NB12 Mycobacteriaceae × mycolic family, producer_z | +0.31 | +0.31 | 2×10⁻⁶ [src: gene_function_ecological_agora] |
+| NB12 Mycobacteriaceae × mycolic family, consumer_z | −0.19 | −0.16 | 1.6×10⁻⁵ [src: gene_function_ecological_agora] |
+| NB12 Mycobacteriales × mycolic order, producer_z | +0.29 | +0.29 | 5×10⁻⁶ [src: gene_function_ecological_agora] |
+| NB12 Mycobacteriales × mycolic order, consumer_z | −0.29 | −0.28 | <10⁻¹⁰ [src: gene_function_ecological_agora] |
+| NB16 Cyanobacteriia × PSII (photosystem II), class rank, producer_z | +1.50 | +1.50 | 2.1×10⁻⁵ [src: gene_function_ecological_agora] |
+| NB16 Cyanobacteriia × PSII, class rank, consumer_z | +0.70 | +0.63 | 2.3×10⁻⁵ [src: gene_function_ecological_agora] |
+
+The report names the NB12 family-rank consumer-side effect, d −0.19 → −0.16, as the largest attenuation, about 16% relative attenuation, and it stayed significant. [src: gene_function_ecological_agora]
+
+### Verdicts
+
+Direction and significance were preserved for all three headline verdicts. NB11 stayed H1 REFRAMED, with consumer-side d −0.21 in the complexity-hypothesis direction. NB12 stayed H1 SUPPORTED for Mycobacteriaceae × mycolic acid, as Innovator-Isolated. NB16 stayed H1 SUPPORTED at class rank for Cyanobacteria × PSII, as Innovator-Exchange. [src: gene_function_ecological_agora] See [[concepts/complexity-hypothesis-regulatory-versus-metabolic-gene-transfer-asymmetry]], [[entities/mycobacteriaceae]] and [[concepts/annotation-coverage-and-annotation-density-bias-in-functional-enrichment]] for the wider context.
+
+### Outputs
+
+P4-D5 produced a residualized atlas of 13.7M rows, a diagnostics file, a hypothesis replication table and a residualization-panel figure. [src: gene_function_ecological_agora]
+
+## Pangenome openness versus recent acquisition
+
+Phase 4 deliverable P4-D4 asked whether species pangenome openness tracks genus-level recent acquisition of KOs (M22 recent-rank gains), as an independent cross-check of M22. The atlas-wide answer is a null: openness did not correlate with recent gains across 894 genera. The report concludes that the two measure distinct phenomena, so openness does not validate M22. The two clade-targeted tests are positive but underpowered. [src: gene_function_ecological_agora]
+
+### Design and substrate
+
+P4-D4 cross-correlates per-species pangenome openness (1 − no_core/no_gene_clusters, from motupan output in `kbase_ke_pangenome.pangenome`) with M22 recent-rank gain attribution per genus. It was designed as an independent-substrate cross-validation of M22. [src: gene_function_ecological_agora]
+
+The substrate narrowed in steps:
+- 18,989 P1B-qualified species representatives gave 10,856 with no_genomes ≥ 3, the multi-genome pangenome substrate. [src: gene_function_ecological_agora]
+- 3,539 genera had at least one multi-genome species, and 894 had ≥3 multi-genome species (the T1 substrate). [src: gene_function_ecological_agora]
+- The gain side used 7.95M M22 recent-rank gain events with depth_bin = 'recent' and non-null recipient_genus. [src: gene_function_ecological_agora]
+
+### Results
+
+All three atlas-wide comparisons (T1 overall, T2 regulatory-only and T2 metabolic-only) were null across 894 genera. The two targeted clade tests had positive point estimates, but their confidence intervals (CI) include zero.
+- T1, atlas-wide openness vs log(recent gains), 894 genera: Pearson r = +0.017, Spearman r = −0.011, 95% CI (−0.08, +0.06); null. [src: gene_function_ecological_agora]
+- T2, regulatory KOs only, n = 894: Pearson r = +0.023, Spearman r = −0.013, 95% CI (−0.08, +0.05); null. [src: gene_function_ecological_agora]
+- T2, metabolic KOs only, n = 894: Pearson r = +0.010, Spearman r = −0.017, 95% CI (−0.08, +0.05); null. [src: gene_function_ecological_agora]
+- T3a, Mycobacteriaceae × mycolic, n = 10: Pearson r = +0.46, Spearman r = +0.41, 95% CI (−0.43, +0.86); directional, underpowered. [src: gene_function_ecological_agora]
+- T3b, Cyanobacteriia × PSII (photosystem II), n = 83: Pearson r = +0.11, Spearman r = +0.12, 95% CI (−0.10, +0.34); directional, underpowered. [src: gene_function_ecological_agora]
+
+The report regards both targeted directions as consistent with the NB12/NB16 verdicts. It notes that neither test has the genus-count substrate to lift the CI off zero. Multi-genome species coverage limits these tests: 289 species across 10 genera in Mycobacteriaceae and 185 species across 83 genera in Cyanobacteriia. [src: gene_function_ecological_agora] See [[entities/mycobacteriaceae]] and [[concepts/pangenome-openness-and-its-correlates]].
+
+### Interpretation: distinct phenomena
+
+M22 recent-rank gains are between-species KO presence/absence transitions inferred by Sankoff parsimony across GTDB species representatives. A recent gain is a KO acquired by one species but absent in its sister species. Pangenome openness is within-species genome-set diversity, the fraction of non-core gene clusters across assemblies of one species. [src: gene_function_ecological_agora] See [[entities/sankoff-parsimony]].
+
+The report reads these as independent phenomena. A genus can show frequent between-species KO turnover while each species has a compact pangenome. A species can have a very open pangenome yet few M22-recent gains, because its representative shares most KOs with sister-species representatives. [src: gene_function_ecological_agora]
+
+The report therefore concludes that openness is not a valid cross-substrate validation of M22. P4-D4 assumed the two would correlate, and they did not. The null clarifies that M22 detects lineage-level, between-species gain attribution, not within-species strain diversity. [src: gene_function_ecological_agora]
+
+### Implications
+
+No headline verdict changes: NB11 H1 stays REFRAMED, and NB12 H1 and NB16 H1 stay SUPPORTED. P4-D4 did not provide cross-substrate validation of M22. [src: gene_function_ecological_agora] At the time of P4-D4, the report named P4-D1 phenotype/ecology grounding as the remaining Phase 4 route, to test whether high recent acquisition in a function class correlates with the expected biomes or phenotypes. [src: gene_function_ecological_agora] The report's P4-D1 deliverable section later completed that route, so it is no longer prospective. See [[concepts/ecological-and-phenotypic-grounding-of-gene-flow-signatures]].
+
+Outputs cover 3,539 genera for per-genus openness and 894 solid-substrate genera for the openness-versus-acquisition table, plus a diagnostics file. [src: gene_function_ecological_agora]
+
+## Biome, phenotype and environmental-cluster grounding of atlas findings
+
+The report's Phase 4 deliverable P4-D1 asked whether its pre-registered atlas findings hold up against independent ecological and phenotypic data. All three findings (NB12 mycolic-acid Innovator-Isolated, NB16 PSII (photosystem II) Innovator-Exchange and Phase 1B Bacteroidota PUL) ground in expected biomes at p < 10⁻¹¹. BacDive phenotype anchors confirm two of the three, and AlphaEarth environmental-cluster concentration confirms all three. Soil enrichment in Mycobacteriaceae was not found, and Cyanobacteriia could not be anchored with BacDive because only 4 species have records. [src: gene_function_ecological_agora] See [[concepts/ecological-and-phenotypic-grounding-of-gene-flow-signatures]] for the wider concept.
+
+P4-D1 uses three independent substrates inside the KBase Data Lakehouse. The report says the newly audited `ncbi_env` and AlphaEarth embeddings, plus `kescience_mgnify` (28.4% biome coverage), give richer environmental annotation than its earlier plan suggested. It had proposed testing whether non-Cyanobacteria PSII recipients overlap photic ecosystems. [src: gene_function_ecological_agora]
+
+### Biome enrichment (NB23)
+
+NB23 joined biome assignments to 18,989 P1B species representatives, with MGnify first, ENVO second and isolation_source third. It ran one-sided Fisher's exact tests of clade enrichment against the atlas distribution. [src: gene_function_ecological_agora]
+
+| Hypothesis | Clade (n) | Biome | Clade | Atlas | Fold | Fisher p | Tag |
+|---|---|---|---|---|---|---|---|
+| H1 NB16 PSII | Cyanobacteriia (309) | photic aquatic (marine + freshwater) | 63.8% | 23.0% | 2.77× | < 10⁻⁵² | [src: gene_function_ecological_agora] |
+| H1 narrower | Cyanobacteriia (309) | marine | 35.3% | 15.1% | 2.33× | < 10⁻¹⁸ | [src: gene_function_ecological_agora] |
+| H2 NB12 | Mycobacteriaceae (459) | host-pathogen | 16.6% | 2.1% | 7.88× | < 10⁻⁴⁵ | [src: gene_function_ecological_agora] |
+| H2 narrower | Mycobacteriaceae (459) | soil | 12.9% | 14.5% | 0.88× | 0.87, not enriched | [src: gene_function_ecological_agora] |
+| H2 combined | Mycobacteriaceae (459) | soil or host-pathogen | 29.0% | 16.4% | 1.76× | < 10⁻¹¹ | [src: gene_function_ecological_agora] |
+| H3 Phase 1B PUL | Bacteroidota (2,581) | gut/rumen | 36.1% | 25.8% | 1.40× | < 10⁻³⁵ | [src: gene_function_ecological_agora] |
+
+For [[entities/mycobacteriaceae]], the MGnify breakdown shows 53 human-skin, 16 human-vaginal, 15 human-gut and 11 chicken-gut species. The report treats the 7.88× host-pathogen enrichment as the clean anchor and attributes the failed soil enrichment to a clinical-isolate skew among the species representatives. It reads this as a refinement: the NB12 signature is concentrated in host-pathogen-niche mycobacteria, not soil mycobacteria. [src: gene_function_ecological_agora]
+
+A phylum-level sanity check matched established ecology, according to the report: Cyanobacteriota 33.2% marine, Bacillota_A (Clostridia) 81.0% gut/rumen, Bacteroidota 36.1% gut/rumen, Verrucomicrobiota 65.6% photic, Planctomycetota 38.7% marine, Chloroflexota 47.0% photic. [src: gene_function_ecological_agora]
+
+### BacDive phenotype anchoring (NB24)
+
+[[entities/bacdive]] matched 6,066 P1B species representatives (32%, via a GCF→GCA fallback), and NB24 tabulated their phenotypes per focal clade. Mycobacteriaceae (n=318 BacDive species) and Bacteroidota (n=577) both showed profiles the report calls consistent with their known biology. [src: gene_function_ecological_agora]
+
+For Mycobacteriaceae, Gram stain was positive 171 / negative 1, 194/216 records (95%) were rod-shaped and 195/196 (99%) were non-motile. 89.4% were aerobic-leaning: aerobe 40.9%, obligate aerobe 31.1%, microaerophile 17.4%. Catalase (EC 1.11.1.6) appeared 317 times, read as an aerobic marker. Top compounds tested were nitrate (552), sucrose (351), maltose (279), urea (251) and glycogen (241). [src: gene_function_ecological_agora]
+
+For [[entities/bacteroidota]], Gram stain was negative 339 / positive 4, 344 records were rod-shaped and 78% were non-motile. 33.2% were anaerobes against 22.0% atlas-wide (1.5× enriched, despite type-strain culture bias toward aerobes), and 48.7% were aerobes. Utilization of maltose (230+), raffinose (155+), esculin (228+), cellobiose, glucose and lactose is, per the report, the strongest available BacDive anchor for the Phase 1B PUL finding. Top enzymes were leucyl-aminopeptidase (415), β-galactosidase (391), α-galactosidase (340), β-glucosidase (339) and β-N-acetylhexosaminidase (299), a profile the report calls consistent with PUL. [src: gene_function_ecological_agora]
+
+Cyanobacteriia have BacDive coverage of only n=4 species, so phenotype anchoring is not feasible. Their anchoring rests on biome association (p < 10⁻⁵²) and environmental-cluster concentration. [src: gene_function_ecological_agora]
+
+### AlphaEarth environmental clusters (NB25)
+
+NB25 used k-means to group P1B species, using 64-dimension AlphaEarth embeddings, into k=10 environmental clusters. The report's final data catalog lists 5,157 rows for this clustering (p4d1_alphaearth_clusters.tsv). Cluster 0 (n=818) is marine, sponge tissue and hypoxic seawater. Cluster 4 (n=328) is sheep-rumen, stool and rumen. The table gives mean recent-gain counts per species (KOs) for six clusters. Mixed-biome clusters 5 and 8 carry the highest density, and hypersaline cluster 6 the lowest. [src: gene_function_ecological_agora]
+
+| Cluster | n | Environment | Regulatory | Metabolic | Mixed | Tag |
+|---|---|---|---|---|---|---|
+| 5 | not given | mouse-gut + marine + acid mine drainage | 3,178 | 10,891 | 6,418 | [src: gene_function_ecological_agora] |
+| 8 | not given | marine + human-gut + soil | 3,091 | 10,063 | 6,008 | [src: gene_function_ecological_agora] |
+| 1 | 812 | chicken-gut + human-gut + activated sludge | 2,652 | 8,081 | 5,780 | [src: gene_function_ecological_agora] |
+| 3 | 684 | mouse-gut + pig-gut + groundwater | 2,627 | 8,173 | 5,446 | [src: gene_function_ecological_agora] |
+| 9 | 203 | soil + grassland + groundwater + meadow soil | 1,303 | 5,314 | 3,087 | [src: gene_function_ecological_agora] |
+| 6 | 228 | hypersaline soda lake sediment + Microcystis lake | 490 | 1,475 | 1,100 | [src: gene_function_ecological_agora] |
+
+The report calls this consistent with literature that environmental generalists have higher HGT (horizontal gene transfer) rates than extremophile specialists. [src: gene_function_ecological_agora]
+
+Cyanobacteriia (n_AE=90) had 35.6% in cluster 0 and 17.8% in clusters 5+8, matching NB16 expectations. Mycobacteriaceae (n_AE=50) had 34.0% in cluster 1 and 20.0% in cluster 3, matching the NB12 host-pathogen anchor. Bacteroidota (n_AE=729) were spread across clusters 0, 1 and 3 (about 18% each), read as a wide gut and marine niche range. The report concludes that every confirmed pre-registered hypothesis is anchored to its expected biome at p < 10⁻¹¹. [src: gene_function_ecological_agora]
+
+## Environmental data substrates, audit coverage and planned follow-up tests
+
+The report planned a Phase 4 follow-up and audited which environmental data could support it. The audit counted coverage of 18,989 species for each substrate. It found that tables inside `kbase_ke_pangenome` give richer environmental annotation than the external sources first planned. [src: gene_function_ecological_agora]
+
+### Planned Phase 4 follow-up tests
+
+The report lists five planned Phase 4 deliverables. P4-D1 is phenotype/ecology grounding. It would use NMDC, MGnify, GTDB metadata, BacDive, Web of Microbes and Fitness Browser to test whether high-architectural-diversity KOs cluster in specific environments, such as gut microbiome or soil. P4-D2 would test whether high-Innovator-Exchange KOs from Phase 2 (mixed category) and Phase 3 (architectural promiscuity) are mediated by mobile genetic elements (MGE). Phage, plasmid and integron context flagging would test a mechanistic hypothesis for why pathway overlap and architectural promiscuity correlate with cross-clade flow. [src: gene_function_ecological_agora] See [[concepts/mobile-genetic-element-context-of-horizontally-acquired-gene-families]] for that topic.
+
+Three further deliverables are planned:
+- P4-D3 would reproduce the Alm 2006 r ≈ 0.74 result. It would compare per-genome HPK count (PF00512 hits) with per-genome recent-LSE fraction derived from M22. [src: gene_function_ecological_agora]
+- P4-D4 would test whether high-Innovator-Exchange clades have open pangenomes, following Tettelin 2005 and McInerney 2017. [src: gene_function_ecological_agora] See [[concepts/pangenome-openness-and-its-correlates]].
+- P4-D5 would residualize annotation-density bias, to close D2. [src: gene_function_ecological_agora]
+
+### Substrate audit for P4-D1
+
+The audit (NB22a–22f) found two pangenome-internal substrates the earlier plan had missed. `kbase_ke_pangenome.ncbi_env` holds 4.1M rows of environment metadata in entity-attribute-value (EAV) form. `kbase_ke_pangenome.alphaearth_embeddings_all_years` holds 64-dimensional satellite-imagery environmental vectors. [src: gene_function_ecological_agora] See [[entities/ncbi-env-environmental-metadata]] and [[entities/kbase-ke-pangenome]].
+
+The table gives coverage of the 18,989 species for each substrate. [src: gene_function_ecological_agora]
+
+| Substrate | Coverage | Type |
+|---|---|---|
+| `pangenome.ncbi_env` isolation_source | 76.8% [src: gene_function_ecological_agora] | text, EAV harmonized name |
+| `pangenome.ncbi_env` geo_loc_name | 88.8% [src: gene_function_ecological_agora] | country/region text |
+| `pangenome.ncbi_env` env_broad_scale (ENVO) | 48.6% [src: gene_function_ecological_agora] | controlled vocabulary, standardized biome ontology |
+| `pangenome.ncbi_env` lat_lon | 47.3% [src: gene_function_ecological_agora] | numeric geographic coordinates |
+| `pangenome.alphaearth_embeddings_all_years` | 27.2% (5,157 species) [src: gene_function_ecological_agora] | quantitative 64-dim |
+| `kescience_mgnify.species` biome_id | 28.4% (5,392 species) [src: gene_function_ecological_agora] | discrete, 18 biome categories |
+| BacDive phenotype tables (GCF→GCA fallback) | 32% (6,066 species) [src: gene_function_ecological_agora] | phenotype |
+| `gtdb_metadata.ncbi_isolation_source` | 74.6% non-trivial [src: gene_function_ecological_agora] | text |
+| NMDC species-taxid overlap | 9.4% (1,791 species) [src: gene_function_ecological_agora] | sample-level, supplementary |
+| Fitness Browser BBH | 0.18% (35 species) [src: gene_function_ecological_agora] | gene-fitness, point validation only |
+
+Every BacDive-matched species had metabolite, physiology or enzyme rows. See [[entities/bacdive]]. The GTDB isolation-source field was redundant with `ncbi_env`. [src: gene_function_ecological_agora]
+
+### Correction of the initial audit
+
+The report states that its initial audit was wrong. That audit had recommended scoping P4-D1 down to 5–7 days using only GTDB metadata, BacDive, NMDC and Fitness Browser. The user pointed out that the project had not examined `kbase_ke_pangenome.ncbi_env` or `alphaearth_embeddings`, and the earlier plan had not anchored them either. The report replaced the first scoping with the second: with those substrates added, P4-D1 became a 3-day effort and, in the report's words, substantially stronger. [src: gene_function_ecological_agora]
+
+The report recommends that future projects using `kbase_ke_pangenome` default to these internal environment tables before turning to external NMDC, MGnify or BacDive queries. Several substrates cover under a third of species. [src: gene_function_ecological_agora] See [[concepts/ecological-and-phenotypic-grounding-of-gene-flow-signatures]].
+
+## Mobile genetic element context of gain events
+
+Phase 4 deliverable P4-D2 asked how often pre-registered atlas KOs travel on mobile genetic elements (MGE), using two measurements: per-cluster MGE-machinery (does the KO itself encode an MGE protein?) and gene-neighborhood MGE-cargo (does the KO sit ±5kb from MGE machinery in genome assemblies?). The atlas-wide per-cluster result shows near-zero MGE-machinery for all three pre-registered hypothesis KO sets. The gene-neighborhood check was completed only for photosystem II (PSII), where it sits at random baseline. The Bacteroidota PUL scan was deferred for scale and the Mycobacteriaceae mycolic-acid neighborhood run never started. [src: gene_function_ecological_agora] See also [[concepts/mobile-genetic-element-context-of-horizontally-acquired-gene-families]].
+
+### Substrate and method
+
+The genomad_mobile_elements table is not ingested in the KBase Data Lakehouse, as catalog verification found. The available signal is bakta_annotations.product keyword matching for phage, transposase, integrase, plasmid, IS-element, recombinase and conjugation terms across all 132M gene_clusters. The per-KO × genus MGE-machinery fraction is MGE-flagged clusters divided by KO-bearing clusters. It was tagged onto 7.95M M22 recent-gain events. [src: gene_function_ecological_agora]
+
+The neighborhood analysis pulls all CDS features ±5kb on the same contig from kbase_genomes.feature and contig_x_feature. It maps neighbors to gene clusters through kbase_genomes.name and gene_genecluster_junction, then flags MGE through Bakta products. [src: gene_function_ecological_agora]
+
+### Per-cluster MGE-machinery
+
+Atlas-wide, 1.37% of KO-bearing gene_clusters carry MGE-context products (248,908 of 18,204,007). The pre-registered sets sit near zero [src: gene_function_ecological_agora]:
+
+| Set | Recent gains | Mean MGE-machinery fraction |
+|---|---|---|
+| Mycobacteriaceae × mycolic-acid | 6,683 | 0.57% [src: gene_function_ecological_agora] |
+| Cyanobacteriia × PSII | 236 | 0.00% [src: gene_function_ecological_agora] |
+| Bacteroidota × PUL | 1,023 | 0.00% [src: gene_function_ecological_agora] |
+
+The report reads this as showing the KOs are not themselves phage, transposase, integrase or plasmid genes. Regulatory KOs show a ~10× higher MGE-machinery rate (4.13%) than metabolic (0.37%) or mixed (0.27%) KOs, consistent with regulatory products including transposon-bound and phage-bound regulators. Biome-stratified MGE rates were similar (~1.1–2.0%), with no strong biome-specific elevation. [src: gene_function_ecological_agora]
+
+### PSII gene-neighborhood cargo
+
+The analysis covers Cyanobacteriia × PSII with 27,148 focal features and 218,321 neighbor pairs. The mean MGE-neighbor fraction is 1.65%, close to the atlas rate of 1.37%. 10.91% of focal features have at least one MGE neighbor within ±5kb. A Poisson baseline with p = 0.014 and about 8 neighbors predicts about 10.6%. The report finds no MGE-cargo enrichment and states that this rules out PSII gains traveling as phage/MGE cargo. [src: gene_function_ecological_agora]
+
+Subunit rates vary from 3.5% to 22.1%, which the report takes as a hint of differential mobility within the complex. The ensemble mean stays at baseline. [src: gene_function_ecological_agora]
+
+| KO | Subunit | Features | With MGE neighbor |
+|---|---|---|---|
+| K02720 | PsbZ | 1,769 | 22.1% [src: gene_function_ecological_agora] |
+| K02718 | PsbX/M | 1,500 | 15.5% [src: gene_function_ecological_agora] |
+| K02704 | PsbB (CP47) | 1,794 | 14.2% [src: gene_function_ecological_agora] |
+| K02703 | PsbA (D1, RC) | 4,217 | 13.7% [src: gene_function_ecological_agora] |
+| K02710 | PsbE (cyt b559α) | 1,188 | 12.6% [src: gene_function_ecological_agora] |
+| K02716 | PsbV (cyt c550) | 1,386 | 3.5% [src: gene_function_ecological_agora] |
+
+### Scale failures for PUL and mycolic acid
+
+The PUL neighborhood scan was deferred because of scale. Bacteroidota has 2,581 species, 8.4× Cyanobacteriia's 309. Even the SusC/SusD canonical-only set of 2 KOs gave 723K focal features × 210K contigs. The 1.3GB serialized Stage 5 result exceeded spark.driver.maxResultSize at toPandas. Sampling 309 random Bacteroidota species still gave 80K focal features × 21K contigs. The Stage 6 pandas merge reached ~24M rows × 9 cols and ran out of memory. The Mycobacteriaceae sampled run never started. [src: gene_function_ecological_agora]
+
+The report states that running the pipeline at scale would require batched processing in chunks of ~10K focal features, or a full-Spark Stage 6 spatial filter. It estimates either at ~1-2 days of additional engineering. The report shipped without these scans, asserting they would refine the picture but not change the headline. [src: gene_function_ecological_agora]
+
+### Combined verdict
+
+The report concludes that the pre-registered atlas KOs are not phage, transposase, integrase or plasmid cargo. [src: gene_function_ecological_agora] Support differs by case:
+
+- **PSII:** verified directly at gene-neighborhood scale, 10.91% with an MGE neighbor, at random baseline. [src: gene_function_ecological_agora]
+- **Mycobacteriaceae × mycolic-acid:** 0.57% per-cluster MGE-machinery, well below the atlas 1.37%. [src: gene_function_ecological_agora] The report adds literature consensus on chromosomal mycolic-acid operons (Marrakchi 2014). [src: gene_function_ecological_agora] See [[entities/mycobacteriaceae]].
+- **Bacteroidota × PUL:** 0% per-cluster MGE-machinery. [src: gene_function_ecological_agora] The report adds literature consensus on Integrative Conjugative Element (ICE)-mediated transfer (Sonnenburg 2010). [src: gene_function_ecological_agora] See [[entities/bacteroidota]].
+
+The report reads the atlas as consistent with mycolic-acid, PSII and PUL genes flowing through chromosomal recombination and ICEs, not phage-mediated transduction. [src: gene_function_ecological_agora]
+
+### Limits and methodology
+
+The neighborhood analysis cannot detect ICE-mediated transfer for Bacteroidota PUL. The report had already deferred that scan for scale and cited the ICE literature. Bakta keyword matching detects MGE machinery genes but not cargo genes carried on MGEs without synteny analysis. [src: gene_function_ecological_agora]
+
+The report presents the feature × contig_x_feature × name cross-walk plus bakta keyword matching as a reusable pipeline for cargo-on-MGE measurement. Spark-Connect toPandas hits its 1GB serialized cap when joining 1B-row tables filtered to >200K elements. Pandas spatial-range merges run out of memory at ~10M+ rows. Beyond ~20K focal features × ~20K contigs, the report recommends full-Spark spatial filters collecting only per-feature aggregates, or batched MinIO-staged processing. [src: gene_function_ecological_agora] See [[concepts/spark-query-scale-limits-and-notebook-session-constraints-in-lakehouse-analyses]].
+
+## M26 genus-rank donor inference and leaf_consistency synthesis
+
+M26 adds an exploratory genus-rank donor-inference layer based on tree parsimony, and the leaf_consistency synthesis tests the housekeeping-versus-HGT-active (horizontal gene transfer) framework on a new axis. The M26 labels carry stated biases and stay exploratory. [src: gene_function_ecological_agora]
+
+### M26 method and labels
+
+M26 is tree-based parsimony donor inference at genus rank, distinct from the deferred composition-based donor inference. For each recent-rank gain event into a family F for a KO K, candidate donors are the genera in F with K present, minus the recipient genus. For each genus × KO, M26 aggregates recipient gains, donor-candidate events and a donor-recipient ratio. Donor-candidate events are computed algebraically as R_FK − self_recipient, with no exponential expansion. Labels are Open-Innovator at ratio ≥2, Broker at 0.5 ≤ ratio <2, Sink at ratio <0.5, Closed-Stable when both counts are close to zero, and Insufficient when total events <5. The layer gives the four quadrant labels (Open, Broker, Sink, Closed) that the original v2 plan promised, using tree parsimony instead of composition-based inference. [src: gene_function_ecological_agora]
+
+### M26 label distributions
+
+Open-Innovator is the most common label in all three clades. The Insufficient share runs from 2.5% in Mycobacteriaceae to 44.0% in Cyanobacteriia. [src: gene_function_ecological_agora]
+
+| Clade (genus × KO tuples) | Open-Innovator | Broker | Sink | Insufficient | Source |
+|---|---|---|---|---|---|
+| Mycobacteriaceae (28,389) | 75.3% (21,365) | 13.0% (3,701) | 9.2% (2,619) | 2.5% (704) | [src: gene_function_ecological_agora] |
+| Cyanobacteriia (54,582) | 47.9% (26,158) | 3.7% (1,999) | 4.4% (2,395) | 44.0% (24,030) | [src: gene_function_ecological_agora] |
+| Bacteroidota (439,968) | 56.5% (248,581) | 4.5% (19,663) | 5.4% (23,612) | 33.7% (148,112) | [src: gene_function_ecological_agora] |
+
+The algebraic formula counts every KO-positive genus as a potential donor for all family-mates' gains, which biases results toward Open-Innovator dominance. Composition-based confirmation (M25, deferred) would show which Open-Innovator genera are empirically donor-like and which are only parsimoniously donor-compatible. M25 was deferred because per-CDS sequence is absent from the KBase Data Lakehouse queryable schemas. [src: gene_function_ecological_agora]
+
+### leaf_consistency and the signature plane
+
+leaf_consistency (LC) is species-with-KO divided by total species in each rank × clade × KO grouping. It separates near-fixed (high LC) from patchy (low LC) clade signals and can reveal within-clade heterogeneity that deep-rank averaging hides. [src: gene_function_ecological_agora]
+
+- Vertical inheritance (low recent gain, high LC): strict housekeeping classes, with RNAP core strict 0.97, tRNA-synth strict 0.94 and ribosomal strict 0.92. [src: gene_function_ecological_agora]
+- HGT-active patchy (high recent gain, low LC): CRISPR-Cas (LC 0.29), AMR (0.11) and TCS HK (0.13). TCS is two-component system and HK is histidine kinase. [src: gene_function_ecological_agora]
+- Middle of the plane: loose housekeeping classes, whose definitions include paralogs and weakly housekeeping members. [src: gene_function_ecological_agora]
+- Ancient patchy: sparsely populated, with only paralog-inflated loose-housekeeping classes. [src: gene_function_ecological_agora]
+
+The report calls this its cleanest independent validation of the framework, because LC was not used in any pre-registered hypothesis test. [src: gene_function_ecological_agora]
+
+Mean LC falls monotonically with gain depth: recent 0.34, older_recent 0.30, mid 0.26, older 0.23, ancient 0.20. The report interprets this as validating M22. Recent gains have a long right tail toward 1.0, and ancient gains compress toward 0, which the report attributes to diversification and loss. It treats recent-gain attribution as clean and ancient-gain attribution as diluted by later within-clade losses. [src: gene_function_ecological_agora]
+
+### Clade-by-function cases
+
+The atlas reference median LC is 0.20. [src: gene_function_ecological_agora]
+
+| Case | Focal n | Median LC | Relative to atlas | Reading | Source |
+|---|---|---|---|---|---|
+| Cyanobacteriia × PSII | 1,005 | 0.88 | 4.4× higher | PSII (photosystem II) KOs in 88% of species; class-defining innovation; NB16 d=1.50 sits on a near-uniform population | [src: gene_function_ecological_agora] |
+| Bacteroidota × PUL | 6,070 | 0.41 | 2.0× higher | PUL KOs in 41% of species; phylum tendency with substantial within-phylum heterogeneity | [src: gene_function_ecological_agora] |
+| Mycobacteriaceae × mycolic | 33,643 | 0.15 | 0.75× LOWER | mycolic KO present in only 15% of family members in gain clades | [src: gene_function_ecological_agora] |
+
+### Mycobacteriaceae revision
+
+The report describes mycolic-acid-positive species as a sub-clade within [[entities/mycobacteriaceae|Mycobacteriaceae]], not a uniform family-wide trait. Only a subset of species produces mycolates of the chain length characteristic of M. tuberculosis. The NB12 producer d=0.31 effect at family rank averages mycolic-positive sub-clades (the M. tuberculosis, M. leprae and M. avium complexes) with mycolic-negative or atypical members. Deep-rank Producer × Participation aggregation obscured this, and LC surfaces it. The report narrows the supported claim: sub-clades of Mycobacteriaceae are mycolic-acid Innovator-Isolated, and the family-rank effect is a population-mixture average. It attributes the 7.88× host-pathogen biome enrichment (P4-D1 NB23) mainly to mycolic-positive pathogenic sub-clades. [src: gene_function_ecological_agora]
+
+### Methods contribution and scope
+
+The species-level KO presence table in the KBase Data Lakehouse has 28M rows on MinIO. It supports per-(rank × clade × KO) prevalence computation with a vectorized merge of about 36 s in NB28e + 28f. NB28e merged LC onto 16.7M gain events with 97.8% coverage. The report calls its initial v3.2 deferral of LC a planning error. The synthesis also adds a cross-rank concordance and conflict analysis and a pre-registered verdict TSV. [src: gene_function_ecological_agora]
+
+### Deferred work
+
+- Bootstrap-based per-event uncertainty (about 50 hr of compute) was deferred, with n_leaves_under shipped as the primary proxy. [src: gene_function_ecological_agora]
+- DTL reconciliation cross-validation (Liu 2021 DTLOR, Bansal 2013) remains out of scope, as REVIEW_8 I9 acknowledges. [src: gene_function_ecological_agora]
+
+## Multiple-testing correction across test families
+
+The report ran a family-wise multiple-testing correction pass (NB30) over its formal significance claims. Of 16 formal hypothesis tests in 3 families, 14 survive Bonferroni correction at family-specific α, and the 2 that do not were already reported as null results. The report also argues that its 26 methodology revisions (M-numbers) are not 26 hypothesis tests, so they do not enter the correction. The pass applies Bonferroni and Benjamini-Hochberg false-discovery-rate correction. [src: gene_function_ecological_agora]
+
+### Test families and survival
+
+Four pre-registered hypotheses form the actual hypothesis-test family. Biome enrichment and residualization replication are supporting families. [src: gene_function_ecological_agora]
+
+| Family | Tests | Survive Bonferroni | Share |
+|---|---|---|---|
+| 1: Pre-registered hypotheses | 4 | 4 | 100% [src: gene_function_ecological_agora] |
+| 2: P4-D1 biome enrichment | 6 | 5 | 83% [src: gene_function_ecological_agora] |
+| 3: P4-D5 residualization replication | 6 | 5 | 83% [src: gene_function_ecological_agora] |
+| Total formal tests | 16 | 14 | 88% [src: gene_function_ecological_agora] |
+
+### Family 1: pre-registered hypotheses (α = 0.0125)
+
+All 4 of 4 tests survive and keep their verdicts. The four are Bacteroidota PUL, Mycobacteriota mycolic, Cyanobacteria PSII and Alm 2006 r ≈ 0.74, tested at α = 0.05 / 4 = 0.0125. [src: gene_function_ecological_agora]
+
+- H1, Bacteroidota PUL Innovator-Exchange: raw p=1×10⁻³; survives; qualified pass. [src: gene_function_ecological_agora]
+- H2, Mycobacteriota mycolic Innovator-Isolated (family rank): raw p=1×10⁻⁶; survives; supported. [src: gene_function_ecological_agora]
+- H3, Cyanobacteria PSII Innovator-Exchange (class rank): raw p=2.1×10⁻⁵; survives; supported. [src: gene_function_ecological_agora]
+- H4, Alm 2006 r ≈ 0.74 reproduction: raw p=1×10⁻⁴³; survives, but the result is not reproduced. The observed r=0.10–0.29 is too small, and the significance reflects large n. [src: gene_function_ecological_agora]
+
+### Family 2: P4-D1 biome enrichment (α = 0.00833)
+
+Five of 6 tests survive. The one that does not is the Mycobacteriaceae soil null, which the project already reported as "0.88× — NOT enriched" and which is not a false positive. [src: gene_function_ecological_agora] See [[entities/mycobacteriaceae]].
+
+- Cyanobacteriia × marine: p=8.3×10⁻¹⁹; survives. [src: gene_function_ecological_agora]
+- Cyanobacteriia × photic aquatic: p=1.5×10⁻⁵³; survives. [src: gene_function_ecological_agora]
+- Mycobacteriaceae × soil: p=0.87; does not survive; correctly null at 0.88× fold. [src: gene_function_ecological_agora]
+- Mycobacteriaceae × host-pathogen: p=3.6×10⁻⁴⁶; survives. [src: gene_function_ecological_agora]
+- Mycobacteriaceae × (soil OR host-pathogen): p=8.0×10⁻¹²; survives. [src: gene_function_ecological_agora]
+- Bacteroidota × gut/rumen: p=3.6×10⁻³⁶; survives. [src: gene_function_ecological_agora]
+
+### Family 3: P4-D5 residualization replication (α = 0.00833)
+
+This family has 6 tests, and 5 of 6 survive. The one that fails is the NB11 regulatory-versus-metabolic null. The report says the project reframed it in the small-effect complexity-hypothesis direction and that it is not a false positive. [src: gene_function_ecological_agora] See [[concepts/complexity-hypothesis-regulatory-versus-metabolic-gene-transfer-asymmetry]].
+
+| Test | d_residualized | p_residualized | Survives |
+|---|---|---|---|
+| NB11 producer_z, regulatory vs metabolic | +0.06 | 0.69 | No; original H1 d≥0.3 stays falsified and reframed [src: gene_function_ecological_agora] |
+| NB12 Mycobacteriaceae × mycolic family producer_z | +0.31 | 2×10⁻⁶ | Yes [src: gene_function_ecological_agora] |
+| NB12 Mycobacteriaceae × mycolic family consumer_z | −0.16 | 1.6×10⁻⁵ | Yes [src: gene_function_ecological_agora] |
+| NB12 Mycobacteriales × mycolic order producer_z | +0.29 | 5×10⁻⁶ | Yes [src: gene_function_ecological_agora] |
+| NB16 Cyanobacteriia × PSII producer_z (class rank) | +1.50 | 2.1×10⁻⁵ | Yes [src: gene_function_ecological_agora] |
+| NB16 Cyanobacteriia × PSII consumer_z (class rank) | +0.63 | 2.3×10⁻⁵ | Yes [src: gene_function_ecological_agora] |
+
+### Descriptive analyses outside the test families
+
+The report treats [[entities/leaf-consistency]] as a descriptive point estimate: the fraction of clade species carrying a KO, per rank × clade × KO. It reports medians (mycolic 0.15, PSII 0.88, PUL 0.41) as observations rather than p-values, and says no correction applies. It was computed once per tuple as a per-event uncertainty proxy, so there is nothing to correct. Using it as a test statistic in future would need correction. The current synthesis does not test it against null distributions. [src: gene_function_ecological_agora]
+
+M26 tree-based donor inference assigns each genus × KO to Open, Broker, Sink or Closed using parsimony rules and a minimum event count of ≥5. The report treats this as descriptive classification, not a null-hypothesis test. It applies no correction and reports the layer as exploratory under plan v2.16. [src: gene_function_ecological_agora]
+
+### Why methodology revisions are not a test family
+
+The report calls a 26-fold family-wise correction over M1–M26 a category mistake. It says these revisions are not 26 independent tests on the same data. Most are pre-registration corrections, documented for transparency rather than as alternative hypothesis tests. Examples are M1 (rank-stratified parent ranks for the consumer null), M2 (a dosage-biology pre-registration omission), M12 (relative-threshold methodology QC correcting the absolute-zero criterion), M14 (Sankoff parsimony in place of parent-rank dispersion) and M21 (strict-class housekeeping). [src: gene_function_ecological_agora] See [[entities/sankoff-parsimony]].
+
+### Limits
+
+Three revisions are genuine post-hoc metric changes on already-collected data: M14 Sankoff, M21 strict-class housekeeping and M23 n_neg ≥ 20. Each was triggered by a failed diagnostic and reported with that diagnostic, not as a new hypothesis attempt. The report states that its reported p-values are not corrected specifically for these three changes. It tells readers to weight findings by effect size, ecological grounding and phenotype-anchor convergence (its three-line-evidence framework), and not to treat individual p-values as corrected. [src: gene_function_ecological_agora]
+
+The H4 case shows that surviving correction does not mean a hypothesis is supported. [src: gene_function_ecological_agora] For related discussion see [[concepts/adversarial-review-pre-registration-and-multiple-testing-discipline]].
+
+The outputs are data/p4_multiple_testing_correction.json, data/p4_multiple_testing_correction_summary.tsv and notebooks/30_multiple_testing_correction.py. [src: gene_function_ecological_agora]
+
+## Pre-registration omissions and epistemic lessons
+
+The report found three pre-registration omissions across Phases 1A and 1B and corrected each one for the next phase. All three had the same structure, and the report treats each as a criterion problem rather than a methodology failure. The evidence is the report's own account of its pilot results and its post-hoc diagnostics. It also states that one of its revisions weakens pre-registration discipline. [src: gene_function_ecological_agora] See [[concepts/adversarial-review-pre-registration-and-multiple-testing-discipline]] for the wider discussion of this discipline.
+
+### Negative-control criterion for housekeeping genes (Phase 1A)
+
+The v2 negative-control criterion required a producer mean within ±1σ of zero for the ribosomal, tRNA-synthetase and RNAP core housekeeping classes. The Phase 1A pilot found all three negative controls at producer z ≈ −0.15, with confidence intervals (CIs) entirely below zero. The report revised the criterion post-hoc to "CI upper bound ≤ 0.5". [src: gene_function_ecological_agora]
+
+The report says it anticipated the biology during plan v2 design. Dosage-constrained genes have fewer paralogs than typical genes at matched prevalence. Its quantitative consequence, a negative rather than zero producer z, was not written into the criterion. The revised expectation is that ribosomal proteins should show no paralog expansion and should show dosage-constraint suppression. [src: gene_function_ecological_agora] See [[concepts/paralog-expansion-and-gene-copy-number-constraint]] and [[entities/ribosomal-protein-families]].
+
+An adversarial reviewer noted that changing the wording from "near zero" to "≤ 0 with CI not strongly positive" after seeing the data weakens pre-registration discipline. The report accepts this point. REVIEW_1.md and ADVERSARIAL_REVIEW_1.md are committed at the project root as the audit trail. [src: gene_function_ecological_agora]
+
+The report's lesson is that a criterion with a known biological prior should state that prior explicitly, not the absolute-null value. [src: gene_function_ecological_agora]
+
+### Absolute-zero Innovator-Exchange threshold (Phase 1B)
+
+Plan v2 defined "Innovator-Exchange" as both producer and consumer 95 % CI lower bound > 0, an absolute-zero threshold. This was a null result for the criterion. All Phase 1B positive controls (β-lactamase, CRISPR-Cas, AMR, TCS HK) had strongly negative consumer z and failed it. A post-gate diagnostic (NB08b) nonetheless found that two of the positive horizontal gene transfer (HGT) classes, β-lactamase and CRISPR-Cas, were +0.6–1.2 σ less clumped than housekeeping at family rank (p << 10⁻⁷). [src: gene_function_ecological_agora]
+
+The report judged the absolute-zero threshold over-stringent at UniRef50 resolution, because the null distribution itself is shifted there. M12 reformulated Innovator-Exchange as a relative metric: "≥ X σ less clumped than housekeeping baseline at the rank's parent", with X calibrated empirically. In the report's Phase 1B Adversarial Review 4 response, M12 applies to control-class methodology QC. The four pre-registered hypotheses keep absolute-criterion adjudication. [src: gene_function_ecological_agora] The lesson is to calibrate atlas-level criteria against an empirical baseline, such as negative controls or housekeeping classes, and not against absolute zero. This matters most at resolutions where the null is shifted. [src: gene_function_ecological_agora] See [[concepts/horizontal-gene-transfer-inference-metrics-and-control-class-calibration]].
+
+### Misreading of Alm 2006 (Phase 1B)
+
+The project's central research question framed its four-quadrant Open/Broker/Sink/Closed Innovator framework as a generalization of "the producer/consumer asymmetry observed by Alm-Huang-Arkin 2006". [src: gene_function_ecological_agora] A close reading of the original paper found three load-bearing misreadings:
+
+- Alm 2006 never named producer/consumer or four-quadrant categories. It reported a correlation of r = 0.74 between HPK count and recent-LSE fraction. [src: gene_function_ecological_agora]
+- It worked at the single-domain level (IPR005467 / COG4582), which is comparable to UniRef50 and not to family aggregation. [src: gene_function_ecological_agora]
+- It used phylogenetic-tree-aware reconciliation, not parent-rank dispersion. [src: gene_function_ecological_agora]
+
+The report therefore states that its claim that Phase 2 KO aggregation would recover Alm 2006-style signal rested on a misreading. M14 reframed the project as "Alm-2006-inspired" instead of generalizing the paper. M15 made Sankoff parsimony, a lightweight tree-aware metric, mandatory. See [[entities/sankoff-parsimony]]. The lesson is to close-read anchor papers for exact methodology before building infrastructure on extrapolations. [src: gene_function_ecological_agora]
+
+### The pattern and the corrective discipline
+
+Each omission began with a pre-registered criterion or framing that seemed well grounded. The data then failed to behave as predicted. A post-hoc diagnostic showed that the criterion was wrong and the methodology was not. A corrected criterion was then built into the next phase. [src: gene_function_ecological_agora]
+
+The report's corrective rule is to run a focused diagnostic first when a result deviates from pre-registered expectations. Only after that should one invoke substrate, methodology or "we need more data" explanations. NB04b is the Phase 1A power analysis, NB08b the Phase 1B discrimination diagnostic, and NB08c the Phase 1B Sankoff diagnostic. Together they took about 3 hours to write and ran in seconds to minutes. They distinguished metric and criterion problems from methodology failures. The report says each saved the project from a wrong conclusion. [src: gene_function_ecological_agora]
+
+## Methodology revisions and validation gates committed after adversarial review
+
+After adversarial review, the report revised its methodology and added validation gates. Plan v2.7 froze the Phase 2 methodology, and the revisions continued afterward through M23, M24 and M26 (tree-based donor inference), and a later multiple-testing correction pass. [src: gene_function_ecological_agora] It kept absolute-criterion adjudication for its four pre-registered hypotheses. It added an independent paralog holdout, a cluster bootstrap and a minimum-sample-size rule. It also accepted that the cumulative revisions show pre-registration was not well calibrated to substrate-resolution behavior. [src: gene_function_ecological_agora] One item stays open: the external quantitative cross-validation of the M22 ratios. [src: gene_function_ecological_agora]
+
+### Scope of the relative-threshold rule (M12)
+
+The report concedes that M12 (plan v2.4) reframed an absolute-zero falsification as relative discrimination. Plan v2.7 therefore limits M12's relative thresholds to control-class methodology validation, meaning whether the method separates HGT-active (horizontal gene transfer) classes from housekeeping baselines. M12 does not govern hypothesis adjudication. The Bacteroidota PUL, Mycobacteriota mycolic-acid, Cyanobacteria PSII (photosystem II) and Alm 2006 TCS (two-component system) reproduction hypotheses keep absolute-criterion adjudication. The Bacteroidota PUL hypothesis remains falsified at the pre-registered absolute-zero criterion, at UniRef50. [src: gene_function_ecological_agora]
+
+The report separates this from the CAZyme literature (Liu et al 2024; Hameleers et al 2024). That literature describes rapid CAZyme HGT at PUL/family aggregation level. The falsification was at UniRef50 sequence-cluster level, which the report treats as consistent with the literature. The weak-prior framing treats the regulatory-versus-metabolic asymmetry as something to test empirically, not assume. [src: gene_function_ecological_agora]
+
+### Producer-null validation (M20)
+
+The natural_expansion validation is circular. The class is selected for paralog count ≥ 3 and tested against a null designed to detect paralog expansion. M20 (plan v2.7) therefore requires an independent paralog holdout for Phase 2 producer-null validation. Its sources are Pfam clans with documented paralog families (Treangen & Rocha 2011) and KO orthogroups with cross-organism duplicates (Csurös 2010 Count framework). natural_expansion stays as a metric-direction sanity check, and the holdout becomes the load-bearing validation. [src: gene_function_ecological_agora]
+
+### Phylogenetic non-independence (M9 retired, M19 added)
+
+The reviewer was procedurally correct that M9 (phylogenetic independent contrasts, PIC), promoted to mandatory in plan v2.4, was never implemented. The report argues that classical Felsenstein PIC handles per-species trait non-independence. It also argues that Sankoff parsimony (M16) is already tree-aware, because per-leaf parsimony (`gain_events / n_present_leaves`) encodes tree topology. Sankoff parsimony on the GTDB-r214 tree is the primary atlas metric from Phase 2 onward. [src: gene_function_ecological_agora] See [[entities/sankoff-parsimony]].
+
+The report names a real residual concern: multiple UniRef50s within a Pfam family have related phylogenetic distributions. A Mann-Whitney test across UniRefs treats them as independent and inflates effective N. [src: gene_function_ecological_agora] Plan v2.7 bound M19 as a cluster bootstrap of UniRefs at Pfam-family granularity, with B = 200 resamples per function class, per-leaf Sankoff Cohen's d recomputed each time, and a 95% CI (confidence interval). M9 is retired in favor of M19. [src: gene_function_ecological_agora] The procedure actually run in NB09b differed from that plan. It used B = 200 with KO-level resampling within class. [src: gene_function_ecological_agora] The report says non-independence is only partially addressed. KO aggregation collapses intra-Pfam-family UniRef duplication, and M19 CIs cover function-class Cohen's d. Tuple-level CIs per clade × KO remain deferred. [src: gene_function_ecological_agora]
+
+### Effect-size gate (M18) and its defensibility
+
+M18 requires the Phase 2 KO atlas to reach Sankoff Cohen's d ≥ 0.3 for at least one positive HGT control class against negative housekeeping. Otherwise the substrate-hierarchy claim is falsified and M11 redesign triggers. The first-pass NB09b test gave a MARGINAL verdict before the M21 strict-class correction. [src: gene_function_ecological_agora] The report says M18 then passed at d=0.665-3.558 (NB09c). It says this was reproduced at full atlas scale, with 6/6 strict pairs passing and 95% CI lower bounds > 0. The report classifies Sankoff as a methodology element and the KO-level d=0.665–3.558 as the biological signal. [src: gene_function_ecological_agora]
+
+The report acknowledges that the UniRef50 baseline d=0.146 is small. It argues that under Cohen 1988 conventions the Phase 2 KO values of 0.665, 0.753, 0.792, 1.905, 2.504 and 3.558 are not below biological significance. [src: gene_function_ecological_agora]
+
+One pair raises a sample-size concern. The pos_crispr_cas versus neg_rnap_core_strict comparison has n_pos=6 versus n_neg=3, with bootstrap 95% CI [1.55, 11.58], which is wide on the upper bound. The CI lower bound is above 0 for all 6 passing pairs, so the criterion is robust to upper-bound width, although the small-n imbalance remains a defensibility concern. [src: gene_function_ecological_agora]
+
+M23 (plan v2.10) responds by pre-registering a minimum of n_neg ≥ 20 per group for primary hypothesis tests. Pairs against neg_rnap_core_strict (n=3) and neg_ribosomal_strict (excluded under M21) become informational only. Primary tests use neg_trna_synth_strict (n=20) as the load-bearing housekeeping control. The 3 passing pairs against tRNA-synth (d=0.65, 0.79, 2.50) survive this constraint. [src: gene_function_ecological_agora]
+
+### Reporting standards and the revision count
+
+M24 (plan v2.10) standardizes Cohen's d plus 95% bootstrap CI as the reporting format for all primary comparisons going forward. The report accepts that effect-size reporting had been inconsistent across phases. It attributes the cumulative M1-M22 revisions to biology engagement, not data accommodation, citing M2 dosage cost, M14 Alm 2006 close-reading, M17 Pseudomonadota AMR bias and M21 ribosomal contamination. Plan v2.7 freezes methodology at M18 + M19 + M20. [src: gene_function_ecological_agora] Later, M26 added tree-based parsimony donor inference at genus rank, distinct from the deferred composition-based M25. The report treats M26 as descriptive and exploratory, with no multiple-testing correction. [src: gene_function_ecological_agora]
+
+### Multiple-testing treatment (final state)
+
+The Tier-1 / Tier-2 / Tier-3 multiple-testing strategy of plan v2.1 left the BH-FDR variant and effective-N undefined at that stage. [src: gene_function_ecological_agora] The final treatment is the NB30 pass. NB30 groups the formal significance claims into test families and applies family-wise Bonferroni and Benjamini-Hochberg FDR (false discovery rate) correction. [src: gene_function_ecological_agora] Of 16 formal hypothesis tests, 14 survive family-wise Bonferroni. The 2 that do not are the Mycobacteriaceae × soil and NB11 regulatory-versus-metabolic tests, which the project already reported as nulls. [src: gene_function_ecological_agora]
+
+### Open items and completed validation anchors
+
+- M22 recent-to-ancient ratios (CRISPR-Cas 24.5×, tRNA-synth 2.3×) are not yet quantitatively cross-validated against an independent dataset. [src: gene_function_ecological_agora]
+- At plan v2.9, P4-D1 (Fitness Browser, BacDive, Web of Microbes) and P4-D3 (Alm r ≈ 0.74 reproduction) were designed as validation anchors. Both have since been carried out. The P4-D1 biome-enrichment family had 5 of 6 tests survive Bonferroni, and the one that did not was the Mycobacteriaceae-soil null. [src: gene_function_ecological_agora] P4-D3 did not reproduce Alm 2006 at GTDB scale and obtained r=0.10–0.29. [src: gene_function_ecological_agora] External validation also names NMDC and MGnify. [src: gene_function_ecological_agora]
+- At Phase 2 the report proposed to verify Anantharaman 2016 and Cordero & Polz 2014 and add them when Phase 4 started. The report does not establish that these additions were made. [src: gene_function_ecological_agora]
+
+## Reviewer errors and citation verification
+
+The report's fourth and fifth adversarial reviews each contained findings the project traced to reviewer error, and it checked them against the project state and PubMed. The fourth review had two findings it attributes to reviewer-side errors: one critical (C1) and one important (I8). The fifth review had one important finding resting on a fabricated citation, three repeated findings (C3, I3 and I4: one critical and two important) that restated concerns already addressed, and two findings that misframed defensible methodology. [src: gene_function_ecological_agora] See [[concepts/adversarial-review-pre-registration-and-multiple-testing-discipline]] for the wider review discipline.
+
+### Review 4: the missing Alm 2006 reference (C1)
+
+The report rejects reviewer finding C1, which said the project cites no reference to Alm, Huang & Arkin (2006). [src: gene_function_ecological_agora] The report gives four pieces of evidence:
+- Alm 2006 is the first reference in `references.md`, at line 9 in the "Methodological anchor" section. [src: gene_function_ecological_agora]
+- `DESIGN_NOTES.md` references it at least 30 times, including the v2.4 entry that documents the close-reading. [src: gene_function_ecological_agora]
+- A dedicated 460-line memo, `docs/alm_2006_methodology_comparison.md`, is linked from the README. [src: gene_function_ecological_agora]
+- REPORT.md cites it explicitly under M14 in the Phase 1B Diagnostic Resolution section (v1.3). [src: gene_function_ecological_agora]
+
+The report's explanation is that the reviewer's literature-scan subagent either did not read `references.md` or hallucinated its absence. It recommends that future adversarial runs verify "Alm 2006 cited" by exact-string match before flagging the gap as critical. [src: gene_function_ecological_agora]
+
+### Review 4: the natural-expansion comparison (I8)
+
+The report calls reviewer finding I8 a phase-mixing error. The finding compared a natural-expansion figure of +64.5% above cohort with a recomputed +39.4%. The reviewer used Phase 1A pilot means (obs_mean = 1.77, cohort_mean = 1.27, ratio +39.4%) in a comparison that reports the Phase 1B full-scale figure. The full-scale means were obs_mean = 2.09 and cohort_mean = 1.27, a ratio of +64.5%. Notebook `08_p1b_phase_gate.ipynb` line 338 documents the underlying Phase 1B paralog values. [src: gene_function_ecological_agora] For the paralog context, see [[concepts/paralog-expansion-and-gene-copy-number-constraint]].
+
+### Review 5: a fabricated citation
+
+The report identifies the review's Mendoza et al. 2020 citation, "Hologenome evolution: mathematical model with horizontal gene transfer" (*Microbiome* 8:1, PMID 32160912), as fabricated. A PubMed check found that PMID 32160912 actually points to Rezaeipandari et al. (2020). That paper is a WHOQOL-OLD validation study in Persian-speaking populations, in Health and Quality of Life Outcomes 18(1):67, doi:10.1186/s12955-020-01316-0. The report calls it unrelated to horizontal gene transfer (HGT). Two PubMed searches, "Mendoza Hologenome horizontal gene transfer" and "Mendoza horizontal gene transfer regulatory metabolic mathematical model", each returned 0 results. [src: gene_function_ecological_agora]
+
+The citation carried a specific quantitative claim: that regulatory genes show 50-fold lower transfer rates than metabolic genes. The report rejects this claim. It says the claim was the cornerstone of finding I1 and a key piece of the H1 "partially supported" verdict. [src: gene_function_ecological_agora] The same question appears in [[concepts/complexity-hypothesis-regulatory-versus-metabolic-gene-transfer-asymmetry]].
+
+### Project response
+
+The fabricated citation required no project change. The report extended its verify-before-acting protocol, recorded in the memory file `feedback_adversarial_verify_before_acting.md`, to cover fabricated papers that carry load-bearing quantitative claims. This builds on the earlier Review 4 Alm-2006 hallucination case. The memory file now records Mendoza 2020 as the second confirmed citation-fabrication case, with an explicit protocol for verifying paper citations. `DESIGN_NOTES.md` gained a v2.6 entry that captures the C1 hallucination as a reviewer-tooling pitfall and the PIC framing correction as a generalizable lesson. [src: gene_function_ecological_agora]
+
+## Adversarial review responses and their documentation
+
+The report answered adversarial reviews 1, 4 and 5 with quantitative data, framing changes and new plan commitments. [src: gene_function_ecological_agora] See also [[concepts/adversarial-review-pre-registration-and-multiple-testing-discipline]].
+
+### Review 1 (Phase 1A, v1.1)
+
+`ADVERSARIAL_REVIEW_1.md` raised several critiques. The report addresses them with quantitative data and explicit framing changes. The quantitative analyses are derived in `notebooks/04b_p1a_review_response.ipynb`. Raw outputs are in `data/p1a_effect_sizes_per_rank_class.tsv` and `data/p1a_alm2006_power_analysis.tsv`. [src: gene_function_ecological_agora]
+
+The report also states that v1 was iterated, not shipped. v2 is the milestone result, and no v1 results were used in scientific claims. [src: gene_function_ecological_agora]
+
+### Review 4 (Phase 1B, v1.5, 2026-04-27)
+
+`ADVERSARIAL_REVIEW_4.md` raised 5 critical, 7 important and 4 suggested issues against the v1.4 milestone. The substantive concerns drove plan v2.7 commitments M19 and M20 and the retirement of M9 (PIC). The review file is preserved verbatim at `ADVERSARIAL_REVIEW_4.md`. [src: gene_function_ecological_agora]
+
+One suggested item was to integrate alm_2006_methodology_comparison.md into the main narrative. The report says this was already done in the "Phase 1B Diagnostic Resolution" section (v1.3), in lesson M14, and in plan v2.5/v2.6. [src: gene_function_ecological_agora]
+
+### Review 5 (Phase 2, v1.9, 2026-04-27)
+
+`ADVERSARIAL_REVIEW_5.md` raised 4 critical, 6 important and 3 suggested issues against the v1.8 milestone. That milestone covered the Phase 2 atlas, M22 attribution and the literature synthesis. Two of the concerns were genuinely new: a small-n caveat and M22 biological-validation anchors. Both drive plan-level commitments. [src: gene_function_ecological_agora]
+
+## Complexity hypothesis, HGT methodology and verified citations
+
+This section covers how the project handled the complexity hypothesis and horizontal gene transfer (HGT) methodology in two adversarial-review responses, and how it checked the citations the reviewer supplied. Review 6 targeted the v2.2 Phase 2 closure milestone and Review 7 targeted the v2.4 Phase 3 closure milestone. The report verified citations against PubMed and Crossref and found one genuine literature gap in each round. [src: gene_function_ecological_agora]
+
+### Review 6 response (v2.3): complexity hypothesis and methodology
+
+ADVERSARIAL_REVIEW_6.md raised 5 critical, 7 important and 4 suggested issues against the v2.2 milestone, which closed Phase 2 with NB11 H1 reframed and NB12 H1 supported. The report calls the missing Jain 1999 complexity-hypothesis citation the one genuinely valuable literature contribution. It says NB11 supports that hypothesis at small effect size rather than contradicting it. It describes the rest of the review as restated issues from earlier reviews plus two factually misframed critical findings. [src: gene_function_ecological_agora]
+
+The report checked two foundational HGT citations the reviewer flagged as missing, Lawrence & Ochman 1998 and Jain et al. 1999, using PubMed. It positions Lawrence & Ochman 1998 as the historical composition-based HGT-detection method, with [[entities/sankoff-parsimony]] (M16) as the tree-aware successor. It also separates method from biology. M16 is methodology, and the d=0.665+ at KO level is the biological signal. [src: gene_function_ecological_agora]
+
+The report calls the KO aggregation amplification from d=0.146 to 0.665+ empirically observed. The M14 close-reading reframed it as metric correction rather than aggregation per se, because Alm 2006 worked at single-domain level, which is comparable to UniRef50. The report accepts that a mechanistic substrate-hierarchy explanation is missing. It defers a clearer interpretation to Phase 3, once architectural results are in. It also deferred verification of Daubin et al. 2003 to Phase 3 entry. Report v2.3 added the Review 6 response and made no plan-level changes, because the report says the genuine concerns were already in plan v2.10. [src: gene_function_ecological_agora]
+
+### Review 7 response (v2.5): citation verification
+
+ADVERSARIAL_REVIEW_7.md raised 6 critical, 8 important and 5 suggested issues against the v2.4 Phase 3 closure milestone. [src: gene_function_ecological_agora] The citation checks gave mixed results:
+
+| Citation | Outcome |
+|---|---|
+| Bansal, Alm, Kellis 2013 (DTL reconciliation) | Verified, real [src: gene_function_ecological_agora] |
+| Denise, Abby, Rocha 2019 (Type IV filament) | Verified, accurate quote [src: gene_function_ecological_agora] |
+| Burch et al. 2023, "Empirical Evidence That Complexity Limits HGT" | Reviewer cited PMID 37279472, which points to a COVID-19 sense-of-coherence study. The real paper is PMID 37232518, DOI 10.1093/gbe/evad089. [src: gene_function_ecological_agora] |
+| Koech et al. 2025, nodD-like LysR α-Proteobacteria | Self-flagged as fabricated by the reviewer [src: gene_function_ecological_agora] |
+
+The report calls this the first round in which the reviewer explicitly flagged a fabrication of its own, noting that the DOI was not found in Crossref. It contrasts this with Reviews 4, 5 and 6, which did not self-flag. A memory note records that the Burch PMID error is a residual failure mode. Verification before acting still applies, but the report says its cost-benefit is shifting as reviewer accuracy improves. [src: gene_function_ecological_agora]
+
+### What the verified literature changed
+
+The report adopts the Bansal DTL (duplication-transfer-loss) reconciliation work as the principled methodology. Its own Sankoff parsimony is the lightweight, tractable alternative at GTDB scale. It reserved AleRax for sub-sample reconciliation and names Bansal 2012 as the algorithmic predecessor. [src: gene_function_ecological_agora]
+
+Burch 2023 directly strengthens the NB11 complexity-hypothesis reframing. The report notes that Review 6 had raised the objection that regulatory-versus-metabolic asymmetry contradicts the complexity hypothesis. Report v2.3 had already framed NB11 as direction-consistent with Jain 1999. [src: gene_function_ecological_agora] See [[concepts/complexity-hypothesis-regulatory-versus-metabolic-gene-transfer-asymmetry]].
+
+Denise 2019 reported that systems encoded in fewer loci were exchanged between taxa more often. The report treats this as the genome-organization analog of NB15's finding that more architectures per KO accompany more exchange. It says both frame structural-organization simplicity as a driver of cross-clade flow. The report therefore recasts NB15 architectural promiscuity as the GTDB-scale instantiation of an established pattern about modular gene families, not a novel observation. [src: gene_function_ecological_agora]
+
+Version 2.5 added four references that were all PubMed-verified: Bansal et al. 2012 (PMID:22689773), Burch et al. 2023 (PMID:37232518, corrected from the reviewer's 37279472), Ślesak et al. 2024 (PMID:38439684) and Denise et al. 2019 (PMID:31323028). [src: gene_function_ecological_agora]
+
+See also [[concepts/adversarial-review-pre-registration-and-multiple-testing-discipline]].
+
+## Effect-size thresholds, multiple testing and validation limits
+
+The report defends its d=0.3 effect-size threshold and its per-family Bonferroni correction, and it defers biological validation of M22 to Phase 4. It also states that the atlas-wide scores are exploratory. [src: gene_function_ecological_agora] See also [[concepts/adversarial-review-pre-registration-and-multiple-testing-discipline]].
+
+### Effect-size thresholds
+
+The report sets its M18 threshold at d=0.3 and defends it as a boundary between small and medium effects. It cites the Cohen 1988 conventions of d=0.2 small, d=0.5 medium and d=0.8 large. It rejects a reviewer's use of d=0.8 as a floor for biological meaning, because d=0.8 marks a "large" effect and is not the point below which findings are meaningless. [src: gene_function_ecological_agora]
+
+Phase 2 KO results range from d=0.665 (medium-large) to d=3.56 (very large), which the report calls well within the conventionally significant range. M18 passed at d=0.665-3.56 in NB09c, and the NB10 M21 sanity rail reproduced it at full atlas scale. The report uses this to contradict the claim that Phase 2 predictions rest on insignificant foundations. [src: gene_function_ecological_agora]
+
+The mycolic-acid result is weaker. At order rank, d=0.288 falls below the threshold. The report calls this marginal and says it was already recorded as a limitation. The test passes at family rank with d=0.309 through producer_high, consumer_low and Bonferroni-significant criteria, and the order-rank result is weaker but directionally consistent. [src: gene_function_ecological_agora] See [[concepts/clade-level-innovation-signals-and-their-rank-dependence]] and [[entities/mycobacteriaceae]].
+
+The report also cites NB17's producer concordance of r=0.09. It reads this as showing that small effects do not survive at architectural granularity even when reported. The report documents mixed two-component system (TCS) architectural concordance in NB17 and treats Phase 3 as PASS_MIXED in Phase 4. The Bacteroidota PUL hypothesis remains falsified. [src: gene_function_ecological_agora] See [[entities/bacteroidota]].
+
+### Multiple testing
+
+Bonferroni correction is applied per test family. NB11, NB12 and NB16 each have 4 tests at α/4. NB11 used α/4 = 0.0125 for 4 focal tests, NB12 used the same correction, and NB09c used per-pair bootstrap confidence intervals (CIs). [src: gene_function_ecological_agora]
+
+The atlas-wide scores are not confirmatory. The 13.7M scores are exploratory and descriptive by design, under the H0-atlas fallback in plan v2. [src: gene_function_ecological_agora]
+
+M12 governs methodology quality control only. Hypothesis adjudication uses an absolute criterion. [src: gene_function_ecological_agora]
+
+### Sample size and post-hoc optimization
+
+Plan M23 requires n_neg ≥ 20 for primary tests, in response to unstable estimates at n=6 versus n=20. The 3 PASS pairs against tRNA-synth (n=20) survive M23 with stable estimates. [src: gene_function_ecological_agora]
+
+The report answers the concern about cumulative post-hoc optimization of M1-M22 with its "Lessons captured" section, a methodology freeze in plan v2.7, and M23/M24. It says each revision has an explicit NB-diagnostic rationale and is not data accommodation. [src: gene_function_ecological_agora]
+
+### Validation limits
+
+M22 lacks biological validation anchors. The report defers them to Phase 4: P4-D1 (cross-validation with NMDC, MGnify and Fitness Browser) and P4-D3 (explicit reproduction of Alm r ≈ 0.74). [src: gene_function_ecological_agora]
+
+## Cyanobacteria PSII signal across taxonomic ranks
+
+The report's adversarial review (v2.5) examined the Cyanobacteria photosystem II (PSII) signal, which is classified differently at different taxonomic ranks. It treats the class-rank result as statistically defensible and attributes the rank gradient to how PSII is distributed across Cyanobacteria. The sample is small (n=21 PSII targets), and the report itself calls that a real concern. [src: gene_function_ecological_agora]
+
+### Rank gradient
+
+The report classifies Cyanobacteria PSII as STABLE at genus, family and order ranks but INNOVATOR-EXCHANGE at class rank. The v2.5 review asked for a clearer explanation of this gradient; the report subsequently addressed that request in its Phase 4 Adversarial Review 8 response (v3.1). Phase 3 reports Innovator-Exchange as joint Broker OR Open without donor distinction, because M25 was deferred. The plan documents this deferral openly. [src: gene_function_ecological_agora]
+
+The report's explanation rests on how the analyses pool clades. The genus, family and order analyses pool 137, 42 and 19 individual Cyano clades respectively. Most individual genera do not carry the full PSII paralog repertoire, which dilutes the signal. The class rank pools all 21 PSII KOs across the single Cyanobacteriia clade. The report cautions that these are different statistical objects: many clades with variable content versus one clade with pooled content. [src: gene_function_ecological_agora]
+
+The report reads the class-rank verdict as a class-level lineage signature. It reads the gradient as consistent with PSII being a class-wide property in Cyanobacteria, not a genus-wide one. This is the report's interpretation. [src: gene_function_ecological_agora]
+
+### Small-sample defence
+
+At class rank, the report gives Mann–Whitney p=2×10⁻⁵ for producers and p=2×10⁻⁴ for consumers. Both are below the Bonferroni threshold α/4=0.0125. The effect size is d=1.50. The report says the plan's M23 minimum (n_neg ≥ 20 for primary tests) does not directly apply. The PSII test compares Cyanobacteria PSII with an atlas non-housekeeping reference of n_ref ≫ 1000, so the small sample is the target. [src: gene_function_ecological_agora]
+
+The report acknowledges that Cohen's d has higher variance at small N. It argues that a stable d=1.50 with a bootstrap-CI-positive lower bound and p=2×10⁻⁵ is a real effect detected at small N, not inflation by chance. It also says that smaller N accompanying larger d partly reflects that small-N tests need larger d to clear significance. It does not necessarily call this bias. [src: gene_function_ecological_agora]
+
+### Literature support
+
+The report says NB16's 7× lower ancient % in Cyanobacteria is consistent with Ślesak 2024 and Cardona 2018. It reads this as joint support for PSII donor-origin. It verified Ślesak 2024 on PSII evolution, but found a slight page-number error in the reviewer's citation. The actual pages are 1055-1067. The references now include the PubMed-verified Ślesak et al. 2024 (PMID:38439684). [src: gene_function_ecological_agora]
+
+See also [[concepts/clade-level-innovation-signals-and-their-rank-dependence]].
+
+## Adversarial review responses, rounds 8 and 9
+
+Adversarial reviews 8 and 9 each raised 3 critical, 4 important and 2 suggested issues, against the v3.0 Final Synthesis and the v3.4 synthesis-complete state respectively. The report answered some issues directly and called others already addressed, deferred or out of scope. Open limits remain: no Sankoff benchmark, no PIC correction and no cross-phase error propagation. [src: gene_function_ecological_agora]
+
+### Review 8 (v3.1)
+
+The auto-verifier resolved 7/7 DOIs and found no reviewer fabrications. C9's numbers (n=2,350, d=0.08 at PSII (photosystem II) genus rank) were accurate per data/p3_phase_gate_decision.json line 34. C7 was already addressed. C8 was partially valid but conflates methodology-revision transparency with multiple-hypothesis testing. The response addressed two of three critical findings and one important finding directly. [src: gene_function_ecological_agora]
+
+On I9 (duplication-transfer-loss, DTL, reconciliation), the report agreed its Sankoff parsimony approximation had no principled benchmark against modern DTL methods, and called the methodology a generation behind the state of the art. [src: gene_function_ecological_agora] See [[entities/sankoff-parsimony]]. New references:
+
+- Liu et al. (2021): the DTLOR model adds gene origin outside the sampled tree and rearrangement of syntenic regions. [src: gene_function_ecological_agora]
+- Kundu and Bansal (2018): many gene trees have multiple optimal rootings. The project's approximation lacks this rooting-uncertainty quantification. [src: gene_function_ecological_agora]
+
+The report's defences are that Sankoff parsimony is tractable at full GTDB scale (17M gain events on an 18,989-leaf tree) where exact DTL is not. It adds that Producer × Participation needs no donor inference and that M22 gives recipient-and-when signal at scale. Cross-validation against Liu 2021 DTLOR or Bansal 2012/2013 SPR-based DTL on a GTDB subset is not in scope. [src: gene_function_ecological_agora]
+
+Items reported as out of scope:
+
+- Mixed-category KOs have a median of 46 architectures/KO versus 1 for PSII. [src: gene_function_ecological_agora] This is exploratory and not pre-registered. AlphaFold or domain-shuffling validation is deferred. [src: gene_function_ecological_agora]
+- The pipeline propagates no Phase 1 UniRef50→KO projection, Phase 2 Sankoff, Phase 3 coverage or Phase 4 residualization errors into a unified confidence interval (CI). [src: gene_function_ecological_agora] Monte Carlo propagation would take ~1-2 weeks and was deferred. The report advises weighting findings by convergence across atlas effect-size, ecology grounding and phenotype anchor. [src: gene_function_ecological_agora]
+- PaperBLAST, AlphaFold and eggNOG integration is future work. [src: gene_function_ecological_agora]
+- The P4-D2 caveat documents a Spark-Connect driver result-size cap (1GB serialized) and pandas spatial-merge out-of-memory thresholds. [src: gene_function_ecological_agora]
+
+Two literature anchors were added. Benzerara et al. (2026) give direct evidence of recent Cyanobacteria → Gammaproteobacteria HGT (horizontal gene transfer) of ccyA, supporting Cyanobacteria as recent-rank donors in NB16. Yu et al. (2025) find vertical inheritance dominates Flagellimonas alginate-locus evolution, complicating "PUL = HGT". The report reads its Bacteroidota PUL result (falsified at the deep-rank absolute-zero criterion, small consumer-z signal) as consistent with more vertical than horizontal evolution at fine resolution. [src: gene_function_ecological_agora] See [[entities/bacteroidota]].
+
+### Review 9 (v3.5)
+
+The auto-verifier resolved 8/8 DOIs. All 4 contradictory-evidence papers were real. One carryover author error (Burch 2023, Dykhuizen DE) was corrected from references.md. [src: gene_function_ecological_agora]
+
+New literature:
+
+- Williams et al. 2024 is a modern reconciliation review. [src: gene_function_ecological_agora] It qualifies the "DTL doesn't scale to GTDB" framing: principled DTL is scaling, but not yet to the full 18,989-leaf tree. [src: gene_function_ecological_agora]
+- López Sánchez et al. 2026 present a parallel Sankoff-Rousseau HGT algorithm using KEGG functions. [src: gene_function_ecological_agora] The report proposes benchmarking M22 against it on a shared substrate. [src: gene_function_ecological_agora]
+- Gisriel et al. 2023 report within-Cyanobacteria HGT of FaRLiP photosystem I variants. [src: gene_function_ecological_agora] This qualifies but does not contradict the Cardona 2018 PSII donor-origin framing, which concerns PSII core machinery. [src: gene_function_ecological_agora]
+
+Framing changes:
+
+- The report separates pre-registered tests, with Cohen's d thresholds and falsification criteria, from exploratory observations. [src: gene_function_ecological_agora]
+- The NB23 biome enrichments (Mycobacteriaceae 7.88× host-pathogen, Cyanobacteriia 2.77× photic aquatic, Bacteroidota 1.40× gut/rumen) show association, not causal mechanism. [src: gene_function_ecological_agora] The report replaces "ecology grounding" with "ecology consistency" or "ecology anchoring", and "grounded in" with "consistent with". [src: gene_function_ecological_agora] Three-substrate convergence does not establish causation. [src: gene_function_ecological_agora] See [[entities/mycobacteriaceae]].
+
+Deferred items:
+
+- M26 donor inference is exploratory. Validation against documented HGT cases is out of scope. [src: gene_function_ecological_agora]
+- Bootstrap CIs on M22 attribution are deferred (~50hr compute). [src: gene_function_ecological_agora] leaf_consistency is one proxy: across n=16.7M gain events, per-depth_bin medians run from 0.05 ancient to 0.26 recent. Per-event bootstrap remains future work. [src: gene_function_ecological_agora] See [[entities/leaf-consistency]].
+- The v3.4 README documents 5 computational caveats: Spark-Connect result-size cap, pandas spatial-merge OOM, autoBroadcast harmful-default, JupyterHub idle-timeout and driver heap ceiling. [src: gene_function_ecological_agora]
+
+### Carryover items
+
+REVIEW_9 carries forward 15 still-open items from REVIEW_1 through REVIEW_8. [src: gene_function_ecological_agora] The report's responses:
+
+- Methodology revisions are pre-registration corrections, not 25 alternative tests. With 4 pre-registered hypotheses the Bonferroni α is 0.0125, and NB12 (p=1×10⁻⁶), NB16 (p=2.1×10⁻⁵) and P4-D1 (p<10⁻¹¹) survive. The review response itself wrote NB12 as p<10⁻⁶ and NB16 as p<10⁻⁵; the NB12 and NB16 values here are the raw p of the formal tests in the report's multiple-testing correction pass (v3.6), Family 1. [src: gene_function_ecological_agora] Only M14, M21 and M23 are genuine post-hoc metric changes. [src: gene_function_ecological_agora]
+- The PSII genus-rank null is expected, since PSII is class-defining per Cardona 2018. [src: gene_function_ecological_agora]
+- The parsimony approximation is positioned against Williams 2024, López Sánchez 2026, Liu 2021, Kundu 2018 and Bansal 2012. [src: gene_function_ecological_agora]
+- The lineage is methodology generalization of Alm 2006, not point-estimate reproduction. [src: gene_function_ecological_agora]
+
+Four items remain open: sample-size effect inflation, especially PSII n=21; no PIC correction for phylogenetic non-independence; unquantified cross-phase error propagation; and mixed TCS (two-component system) architectural concordance. [src: gene_function_ecological_agora]
+
+## Adversarial review trajectory across rounds
+
+The completed trajectory covers 9 adversarial review rounds; an earlier interim tally in the report counted 8, before REVIEW_9 was integrated in Phase 4 (v3.5, 2026-04-29). [src: gene_function_ecological_agora] Through round 8 the report states that reviewer quality improved monotonically: REVIEW_4, REVIEW_5 and REVIEW_7 contained fabricated citations that were checked via PubMed, while REVIEW_8 had 0 fabrications and 7/7 DOIs auto-verified. A later table extends the trajectory through round 9. [src: gene_function_ecological_agora] See also [[concepts/adversarial-review-pre-registration-and-multiple-testing-discipline]].
+
+### Fabricated citations in rounds 4 and 5
+
+REVIEW_4 falsely claimed that Alm 2006 was not cited, although it appears in references.md line 9. REVIEW_5 fabricated a paper, "Mendoza 2020 Hologenome evolution", using a PMID taken from an unrelated quality-of-life study. The report calls plausible-looking fabricated citations a stable failure mode of the `adversarial_project.v1` system prompt under standard depth. It recommends that future milestones treat all reviewer-cited papers carrying quantitative claims as requiring PubMed verification before any project change is made on their basis. [src: gene_function_ecological_agora]
+
+The report's later citation-count table lists the Mendoza 2020 PMID hijack under round 4. That is a slip in the table. The Phase 1B response to REVIEW_4 identifies the Alm 2006 citation-absence claim as its error, and the Phase 2 response to REVIEW_5 identifies the Mendoza PMID hijack. This section assigns Mendoza to round 5. [src: gene_function_ecological_agora]
+
+### Convergence of concerns in rounds 4 to 6
+
+Three rounds converged on a stable set of substantive concerns: small sample size, the cumulative M1-M22 revision pattern, and the need for M22 validation anchors. The report says all were already addressed at plan or report level. [src: gene_function_ecological_agora]
+
+- REVIEW_4 raised 2 new concerns (PIC framing, circular producer-null), 1 fabricated citation (Alm 2006) and a reviewer phase-mixing arithmetic error. [src: gene_function_ecological_agora]
+- REVIEW_5 raised 2 new concerns (small-n caveat, M22 validation) and 1 fabricated citation (Mendoza 2020, with a PMID from a Persian quality-of-life paper). [src: gene_function_ecological_agora]
+- REVIEW_6 raised 1 new concern (a foundational literature gap, Lawrence 1998 and Jain 1999), had 0 fabrications, and misframed the direction of the C5 complexity hypothesis. [src: gene_function_ecological_agora]
+
+REVIEW_4 and REVIEW_5 each contained one fabricated citation, whereas REVIEW_6 contained none. The report tentatively attributes the improvement to prompt-engineering work on the reviewer skill. The remaining issues were misframing of results (REVIEW_6 C5) and effect-size threshold disagreements (REVIEW_6 C3). The report says clearer framing in the report can address both, with no project-level changes. It concludes that the project stabilized on its supportable claims after three independent adversarial rounds. The standard /submit review (REVIEW.md, 2026-04-27) returned suggestions only, with no critical or important issues. [src: gene_function_ecological_agora]
+
+### Round-by-round record
+
+| Review | Critical findings | Fabrications | Self-flags | Net new value |
+|---|---|---|---|---|
+| 4 | 5 | 1 (Alm 2006) | 0 | medium; M19/M20 actionable [src: gene_function_ecological_agora] |
+| 5 | 5 | 1 (Mendoza 2020 PMID hijack) | 0 | low; M23 actionable [src: gene_function_ecological_agora] |
+| 6 | 4 | 0 | 0 | medium; Lawrence 1998 and Jain 1999 [src: gene_function_ecological_agora] |
+| 7 | 6 | 1 (Koech 2025) plus 1 PMID error (Burch 2023) | 1, the first | HIGH; Burch 2023, Bansal 2013, Ślesak 2024, Denise 2019 [src: gene_function_ecological_agora] |
+
+The report calls REVIEW_7 the strongest round to that point. It contributed 4 real verified citations directly relevant to the project, and the reviewer's self-flagging of fabrications was a process improvement. [src: gene_function_ecological_agora]
+
+A separate table gives severity and citations by round, 4 to 9:
+
+| Round | Severity | Citations | Note |
+|---|---|---|---|
+| 4 | 5 | 0 | the report's table lists Mendoza 2020 here; that is a slip, and the round-4 error was the false Alm 2006 claim [src: gene_function_ecological_agora] |
+| 5 | 5 | 0 | continued fabrication patterns; Mendoza 2020 PMID hijack belongs here [src: gene_function_ecological_agora] |
+| 6 | 4 | 2 (Lawrence 1998, Jain 1999) | first clean citations [src: gene_function_ecological_agora] |
+| 7 | 6 | 4 (Burch, Bansal, Ślesak, Denise) plus 1 fabrication (Koech) and 1 PMID error | higher quality; introduced self-flagging [src: gene_function_ecological_agora] |
+| 8 | 9 | 7 (Liu, Kundu, Marrakchi, Cardona, Burch, Benzerara, Yu) | 0 fabrications, 7/7 DOIs auto-verified [src: gene_function_ecological_agora] |
+| 9 | 9 | 8 (listed as "above" plus Williams, Gisriel, López Sánchez, Gorzynski) | 0 DOI fabrications; 1 author-list hallucination (Burch authors) carried over from the consolidator; substantive flagged citations all real [src: gene_function_ecological_agora] |
+
+### Rounds 8 and 9
+
+The report rates REVIEW_8 the highest-quality round. It had zero fabrications, all citations resolved, all numerical claims verified against project data, and 4 new verified citations. The report acknowledges the C9 critique (PSII, photosystem II, rank-dependence) as substantively correct and now states it explicitly with biological framing. [src: gene_function_ecological_agora] See [[concepts/clade-level-innovation-signals-and-their-rank-dependence]].
+
+REVIEW_9 contributed 3 new useful citations (Williams 2024, López Sánchez 2026, Gisriel 2023). Its I10 mycolic sub-clade prompt also produced a refined-effect-size finding. [src: gene_function_ecological_agora]
+
+### Verification protocol
+
+The project's verify-before-acting protocol (memory file `feedback_adversarial_verify_before_acting.md`) was established and reinforced. It caught the REVIEW_4, REVIEW_5 and REVIEW_7 fabrications. The report calls it obsolete for REVIEW_8, because the auto-verifier in the BERIL adversarial review tool catches DOI failures programmatically. The auto-verifier has a limit: it catches DOI fabrications, but author-list hallucinations still need manual verification via `mcp__pubmed__get_article_metadata`. [src: gene_function_ecological_agora]
+
+## Phased project plan and open methodological questions
+
+The report lays out a four-phase plan after its pilot work, with estimated durations of 4, 5, 5 and 2 weeks. Phases 1B, 2 and 3 each list a pre-registered hypothesis. Phase 1A left three methodological questions open. [src: gene_function_ecological_agora] This section describes these original plans and questions. The project later executed them and revised several. NB11 was reframed, NB12 and NB16 were supported, and P4-D3 did not reproduce Alm's r ≈ 0.74. [src: gene_function_ecological_agora]
+
+### Phase 1B: full GTDB UniRef50 atlas (estimated 4 weeks)
+
+The original plan scaled the analysis to all 27,690 GTDB species and the full UniRef50 pool of about 1.5 M unique UniRef50s, with multi-rank producer and consumer scoring. [src: gene_function_ecological_agora] The population actually scored was 18,989 bacterial GTDB representatives × 100,192 targeted UniRef50s, with a 10K-per-class cap. [src: gene_function_ecological_agora] The plan applies three methodological changes: M1 (rank-stratified parent ranks for the consumer null), M2 (a revised negative-control criterion) and M4 (paralog fallback with a sensitivity check). Its pre-registered hypothesis is that Bacteroidota are Innovator-Exchange on PUL CAZymes, tested at a deep-rank category. [src: gene_function_ecological_agora] See [[entities/bacteroidota]].
+
+### Phase 2: KO-resolution functional atlas (estimated 5 weeks)
+
+Phase 2 aggregates the UniRef50 atlas to KO functional categories. It plans a KO-level reproduction of the Alm 2006 TCS (two-component system) HK (histidine kinase) paralog expansion, one of two canonical reproductions under the v2 plan. It will test the headline regulatory-versus-metabolic asymmetry at KEGG BRITE B-level. Its pre-registered hypothesis is that Mycobacteriota are Innovator-Isolated on the mycolic-acid pathway. [src: gene_function_ecological_agora] The regulatory-versus-metabolic hypothesis (NB11) was later reframed (H1 REFRAMED), with consumer d = −0.21 supporting the direction of the Jain 1999 complexity hypothesis at small effect size. [src: gene_function_ecological_agora]
+
+### Phase 3: Pfam architecture census and genus-rank donor inference (estimated 5 weeks)
+
+Phase 3 plans a Pfam multidomain architecture census on the Phase 2 candidate KOs. The original plan added composition-based donor inference at genus rank to give full four-quadrant labels. [src: gene_function_ecological_agora] The report deferred that inference under M25, because per-CDS sequence is absent from the KBase Data Lakehouse queryable schemas. [src: gene_function_ecological_agora] During synthesis it delivered M26 instead, a tree-based parsimony donor inference at genus rank that gives Open, Broker, Sink and Closed labels with explicit ambiguity. [src: gene_function_ecological_agora] M26 is exploratory. Its algebraic donor formula counts every KO-positive genus as a potential donor for family-mates' gains, which biases it toward Open-Innovator dominance. [src: gene_function_ecological_agora]
+
+The plan also called for reproducing Alm 2006 at architectural resolution. An earlier account described that as the resolution Alm 2006 used. The report's close reading corrected this: Alm 2006 worked at the single-domain level (IPR005467 / COG4582), comparable to UniRef50. [src: gene_function_ecological_agora] The architectural backtest is therefore this project's own analysis. [src: gene_function_ecological_agora]
+
+The original Phase 3 hypothesis was that Cyanobacteria are Brokers on PSII (photosystem II) architectures, at genus rank with donor inference. [src: gene_function_ecological_agora] Under the M25 deferral, plan v2.11 reframed it as a donor-undistinguished joint Broker OR Open (Innovator-Exchange) test. [src: gene_function_ecological_agora] NB16 supported the reframed hypothesis at class rank, with producer d=1.50 and consumer d=0.70. [src: gene_function_ecological_agora] NB16 returned STABLE at genus rank, with n=2,350, producer d=+0.08 and consumer d=−0.53. [src: gene_function_ecological_agora] The report treats this genus null as expected, because PSII evolved before Cyanobacteria diversification. [src: gene_function_ecological_agora]
+
+### Phase 4: cross-resolution synthesis (estimated 2 weeks)
+
+Phase 4 plans a concordance and conflict analysis across the UniRef50, KO and Pfam architecture resolutions. Its deliverables are a final atlas heatmap with a directed flow network, verdicts on all four pre-registered hypotheses, and a methodological lesson book with a future-work roadmap. [src: gene_function_ecological_agora]
+
+### Open methodological questions raised by Phase 1A
+
+The report named three questions that Phase 1A left open. Later phases addressed each.
+
+- **M1 at full scale:** Phase 1A asked whether M1's rank-stratified consumer-null parent ranks would reveal an AMR-typical intra-phylum HGT (horizontal gene transfer) signal at full scale, testable in the Phase 1B equivalent of NB02. [src: gene_function_ecological_agora] Phase 1B showed all positive controls, AMR included, at strongly negative consumer z. They failed the absolute Innovator-Exchange criterion. [src: gene_function_ecological_agora] The report excluded AMR from the Phase 2 positive-control panel under M17, because the bakta_amr substrate has Pseudomonadota detection bias: 49% of AMR UniRefs are >50% Pseudomonadota. [src: gene_function_ecological_agora]
+- **Cross-rank consumer-z trend:** Phase 1A asked whether the trend from vertical at deep ranks to null at class holds across the full UniRef50 pool or is specific to the pilot. [src: gene_function_ecological_agora] On the targeted Phase 1B panel, M1 rank-stratified parents gave a clean monotone gradient of mean consumer z: −10.48 (genus children, family parents), −6.40 (family, order), −4.18 (order, class) and −1.84 (class, phylum). [src: gene_function_ecological_agora] This result covers the targeted panel, not the full UniRef50 pool.
+- **Positive control:** Phase 1A asked whether natural_expansion is the right positive control for full-scale Phase 1B, or whether sampling should cover paralog-count distributions more broadly. [src: gene_function_ecological_agora] The later review response judged natural_expansion circular as producer-null validation, because it is selected for paralog count ≥ 3 and tested with a null designed to detect paralog expansion. The report keeps it only as a metric-direction sanity check. M20 commits Phase 2 to an independent paralog holdout as the load-bearing validation. [src: gene_function_ecological_agora]
+
+## Producer-participation atlas: null models, gates and acquisition-depth signatures
+
+This section covers the producer-participation atlas: the null models behind producer and consumer scores, the phase gates, and the acquisition-depth signature of gene classes. The report records gate verdicts of PASS_WITH_REVISION for Phase 1A → 1B and PASS_REFRAMED for Phase 1B → 2. Its atlas shows the recent-to-ancient gain ratio acting as a function-class signature, with CRISPR-Cas at 24.5×, strict tRNA synthetases at 2.3× and strict RNAP core at 6.4× (NB10b M22 acquisition-depth attribution). [src: gene_function_ecological_agora] The support is the report's own descriptions of its figures and data tables, and the report states the validation interpretations itself.
+
+### Producer null
+The Phase 1A pilot built the producer null from neutral-family UniRef50 paralog-count means and standard deviations. These were computed for each rank × prevalence_bin cohort. All bins had ≥30 cohort members at all 5 ranks. The report reads this as showing that producer-z scoring against this null is statistically tractable. [src: gene_function_ecological_agora]
+
+### Consumer null and its replacement
+The pilot consumer null permuted UniRef50 prevalence patterns. The consumer score was the z-versus-permutation. The report later replaced this single-rank version with the NB08c Sankoff parsimony diagnostic (M14), which uses tree-aware reconciliation. The pilot version is kept for provenance. NB08c recovers the H1 direction, and the NB08b discrimination analysis sits alongside it in Phase 1B. [src: gene_function_ecological_agora] See [[entities/sankoff-parsimony]].
+
+### Control classes in the pilot
+The pilot used boxplots of paralog count per UniRef50 within control classes, on 1K species × 1.2K UniRef50. Natural_expansion showed the wide distribution expected of paralog-rich families. The AMR and CRISPR-Cas positive controls showed modest paralog inflation. Negative controls clustered tightly at 1 paralog, consistent with single-copy housekeeping. [src: gene_function_ecological_agora]
+
+### Gates
+The gate verdicts, by phase:
+
+- **Phase 1A → 1B:** PASS_WITH_REVISION (notebook 04). [src: gene_function_ecological_agora]
+- **Phase 1B → 2:** PASS_REFRAMED via a tree-aware diagnostic (notebook 08). The verdict is recorded in a 1-row summary file. [src: gene_function_ecological_agora]
+- **Phase 2 amplification gate:** The KO atlas extraction and M18 amplification gate notebooks record PASS at d=0.65–3.56. [src: gene_function_ecological_agora]
+- **NB11 Tier-1 regulatory-versus-metabolic diagnostic:** REFRAMED, in the complexity-hypothesis direction. [src: gene_function_ecological_agora] See [[concepts/complexity-hypothesis-regulatory-versus-metabolic-gene-transfer-asymmetry]].
+
+In P4-D5, D2 annotation-density residualization preserved all hypothesis verdicts. The output is a 13.74M-row residualized atlas plus 8 replication rows. The report treats convergence across independent measurement substrates as supporting robust verdicts. [src: gene_function_ecological_agora] See [[concepts/annotation-coverage-and-annotation-density-bias-in-functional-enrichment]].
 
 ### Acquisition-depth signatures
+The ratio of recent to ancient gains is itself a function-class signature. CRISPR-Cas has a 24.5× ratio, which the report characterizes as HGT-active. [src: gene_function_ecological_agora] Housekeeping classes do not all sit near 1× in the NB10b M22 attribution. Strict tRNA synthetases have a ratio of 2.3× (24.7 / 10.7), described as the most ancient-skewed and consistent with universal vertical inheritance. Strict RNAP core has a ratio of 6.4× (38.5 / 6.0). [src: gene_function_ecological_agora] The report's synthesis prose describes housekeeping classes as near 1×, and the class-specific values above do not match that wording. [src: gene_function_ecological_agora] See [[entities/crispr-cas]].
 
-M22 assigned 17,073,194 Sankoff gain events to recipient-rank depth bins. Recent-to-ancient ratios separated function classes. [src: gene_function_ecological_agora]
+The family-rank atlas heatmap shows elevated Innovator-* fractions for AMR and CRISPR-Cas in Cyanobacteriota and Actinomycetota. Housekeeping classes show low Innovator-* fractions across the board. [src: gene_function_ecological_agora]
 
-- CRISPR-Cas had 58.7% recent and 2.4% ancient gains, a 24.5× ratio.
-- TCS histidine kinases had 45.1% and 4.4%, a 10.3× ratio.
-- β-lactamases had 44.2% and 4.9%, a 9.0× ratio.
-- Clean tRNA-synthetase controls had 24.7% and 10.7%, a 2.3× ratio. [src: gene_function_ecological_agora]
+### leaf_consistency
+Leaf_consistency is the fraction of species in a recipient clade that carry the KO. Its mean is 0.34 for recent gains and 0.20 for ancient gains, a monotonic trend. The report says this validates the M22 depth signal. It also says the signal validates the housekeeping-versus-HGT-active framework independently. The report's explanation is that deeper gains diversify with subsequent loss, while recent gains land in clades where the KO is propagated. [src: gene_function_ecological_agora] This is the report's interpretation. See [[entities/leaf-consistency]].
 
-The report contrasts CRISPR-Cas at 24.5× (HGT-active) with housekeeping-strict functions at ~1× (vertical inheritance). It treats the recent-to-ancient ratio itself as a function-class signature and as the atlas centerpiece. [src: gene_function_ecological_agora]
+### Data deliverables
+The deep-rank P×P atlas has 13.74M rows. By category it holds Innovator-Isolated 803K, Innovator-Exchange 50K, Sink-Broker-Exchange 742K, Stable 11.83M and Insufficient-Data 315K. [src: gene_function_ecological_agora]
 
-Mycobacteriaceae mycolic-acid gains (53,916 events) were 79.87% recent, 16.72% older-recent, 3.41% mid, 0.00% older and 0.00% ancient. Across all mycolic-acid gains atlas-wide (n = 1.47M), the corresponding values were 48.79%, 31.81%, 9.60%, 6.12% and 3.68%; these are percentages, not gain counts. Ancient events made up 2.05% of Cyanobacteria PSII gains, against 14.90% atlas-wide. This fits a class-level donor-origin signature but does not establish donor identity. [src: gene_function_ecological_agora]
+The per-event uncertainty table has 17.07M M22 gain events. Their n_leaves_under has a median of 10 and a 75th percentile of 39. Leaf_consistency coverage is 97.8%. A 13.75M-row lookup holds species-with-KO over total-clade-species for each rank × clade × ko. [src: gene_function_ecological_agora]
 
-The report emphasizes that Mycobacteriaceae mycolic-acid acquisitions include zero ancient and zero older gains. It contrasts this with 9.8% in deeper bins (older + ancient combined) for the atlas-wide mycolic-acid distribution. The report's prose is internally inconsistent here. One passage says essentially all 53,916 gains sit at genus rank (recent, 79.9%) or family rank (older_recent, 16.7%). Another says every single one of the 53,916 gain events is recent or older-recent. The report's own table also shows 3.41% mid gains. The table values are recorded above, and the "every single one" wording is not supported by them. [src: gene_function_ecological_agora]
+Phase 1B data files:
 
-The synthesis-stage leaf_consistency metric is the fraction of species in a recipient clade that carry a KO. Its mean was 0.34 for recent gains and 0.20 for ancient gains. Hypothesis-specific values were 0.88 for Cyanobacteriia × PSII, 0.41 for Bacteroidota × PUL and 0.15 for Mycobacteriaceae × mycolic acid, against an atlas reference of 0.20. The low Mycobacteriaceae value shows that the family-level mycolic result is a mixture of within-family sub-clades, not a uniform family property. The report therefore narrows the supported claim to sub-clades of Mycobacteriaceae (M. tuberculosis / M. leprae complexes etc.). It calls the family-rank d = 0.31 effect a population-mixture average. [src: gene_function_ecological_agora]
+- 1.54M species–UniRef50 presence and paralog rows at full GTDB scale. [src: gene_function_ecological_agora]
+- 18,989 qualified species representatives. [src: gene_function_ecological_agora]
+- A 100,192-row UniRef50 panel with control_class. [src: gene_function_ecological_agora]
+- 1.29M per-(rank, clade, UniRef50) producer and consumer z rows. [src: gene_function_ecological_agora]
 
-A follow-up sub-clade analysis (I10) found producer d = +0.394 for the mycolic-positive sub-clade, which covers 10 of 13 genera. The comparison values were family-rank d = +0.309 and mycolic-low sub-clade d = +0.211, and the report calls the change a modest amplification. Consumer d was +0.006 for the mycolic-positive sub-clade. So the original consumer-side Innovator-Isolated signal is rank-dependent and strongest at family aggregation. [src: gene_function_ecological_agora]
+The Phase 1A pilot files hold 1K–9K rows. At the interim v3.2 pass, the NB28 synthesis had 6 data deliverables and 7 figures. [src: gene_function_ecological_agora] The final data catalog lists 11 synthesis figures from NB28d/f, which include H3-B, S7 and S8. [src: gene_function_ecological_agora]
 
-### Leaf-consistency signature plane and within-clade heterogeneity
+### Caveats
+The single-rank consumer null is superseded and kept only for provenance. The pilot-stage "validation" statements are the report's interpretations of its diagnostic figures. [src: gene_function_ecological_agora]
 
-The per-event uncertainty file `data/p4_per_event_uncertainty.parquet` has 17.07M rows of M22 gain events. `n_leaves_under` has a median of 10 and a 75th percentile of 39. leaf_consistency covers 97.8% of events, with a mean of 0.34 for recent gains versus 0.20 for ancient gains, which the report reads as validating the M22 depth signal. [src: gene_function_ecological_agora]
+## Lineage-specific Innovator-Exchange tests and Phase 3 architecture census
 
-The S8 atlas confidence ridge plot (`figures/p4_synthesis_S8_atlas_confidence_ridge.png`) shows the same decline in leaf_consistency, from 0.34 for recent gains to 0.20 for ancient gains, as full distributions rather than summary statistics. Recent gains have a long right tail toward 1.0, representing clades where the KO is fully fixed. Ancient gains compress toward 0, representing a KO retained in a small fraction of phylum members after diversification and loss. The report treats the plot as the atlas-wide signal-confidence map. It cautions that ancient-gain attribution is less reliable than recent-gain attribution, because subsequent within-clade losses dilute the underlying signal. [src: gene_function_ecological_agora]
+This section covers the report's Mycobacteriaceae × mycolic-acid test (NB12), its Cyanobacteriia × photosystem II (PSII) Innovator-Exchange test and its Bacteroidota polysaccharide-utilization loci (PUL) Innovator-Exchange test, plus the Phase 3 architecture census. Phase 3 closes with a PASS_MIXED gate verdict. [src: gene_function_ecological_agora] Most claims here are catalog entries and figure annotations, and several give verdicts without the underlying statistics.
 
-Hero 3, the Acquisition-Depth Function Spectrum (`figures/p4_synthesis_H3_acquisition_depth_spectrum.png`), plots per-control-class recent versus ancient gain fraction with a recent-to-ancient ratio annotation. CRISPR-Cas sits at a 24.5× ratio (high recent / low ancient), which the report reads as HGT-active. Housekeeping classes sit near 1× (recent ≈ ancient), which the report reads as dominant vertical inheritance. [src: gene_function_ecological_agora]
+### Lineage-specific tests
 
-The H3-B control-class signature plane (`figures/p4_synthesis_H3b_control_class_signature_plane.png`) places control classes by recent fraction and leaf_consistency (LC):
-- Top-left, low recent + high LC (vertical inheritance): strict housekeeping classes, namely RNAP core strict 0.97, tRNA-synth strict 0.94 and ribosomal strict 0.92. These KOs are present in nearly all clade members and have a low recent-gain rate.
-- Bottom-right, high recent + low LC (HGT-active, patchy): CRISPR-Cas 0.29, AMR 0.11 and TCS HK 0.13, with patchy distributions and active recent gains.
-- Loose housekeeping classes sit in the middle, because the loose definitions include paralogs and weakly-housekeeping members. Only strict housekeeping separates cleanly toward the vertical signature.
-- Bottom-left (ancient patchy) is sparsely populated, mainly by paralog-inflated loose-housekeeping classes. [src: gene_function_ecological_agora]
+The Mycobacteriaceae × mycolic-acid test (NB12) records H1 as SUPPORTED at family and order ranks. Its outputs hold per-rank producer d, consumer d, Mann-Whitney p and verdict, a Producer × Participation breakdown, and full test parameters with acquisition-depth profiles. The notebook ran as a script in 9.4 s. A deep-rank Bacteroidota PUL Innovator-Exchange test is a separate Phase 1B notebook. [src: gene_function_ecological_agora]
 
-The report calls this its cleanest independent validation of the housekeeping-versus-HGT-active framework. Its reason is that leaf_consistency is a measurement axis that was not used in any pre-registered hypothesis test. The plane is a descriptive classification of control classes, not a hypothesis test. [src: gene_function_ecological_agora]
+Within [[entities/mycobacteriaceae]], mycolic LC is 0.15, below the atlas reference of 0.20. The report reads this as mycolic-acid-positive species forming a sub-clade. Follow-up files answer REVIEW_9 I10: Cohen's d at family, all-genus, mycolic-positive sub-clade and mycolic-low sub-clade ranks (8 rows), per-genus mean leaf_consistency on the mycolic KO panel (13 rows), and an NB29 audit log with sub-clade composition. [src: gene_function_ecological_agora]
 
-Per-hypothesis median leaf_consistency is compared against an atlas reference of 0.20 (focal n; median LC; ratio to reference):
-- Cyanobacteriia × PSII: 1,005; 0.88; 4.4× higher. The report reads this as PSII KOs being present in 88% of Cyanobacteriia species, a canonical class-defining innovation per Cardona 2018. On that reading, the class-rank NB16 verdict (d=1.50) sits on a near-uniform population.
-- Bacteroidota × PUL: 6,070; 0.41; 2.0× higher. PUL KOs are present in 41% of Bacteroidota species, a phylum tendency with substantial within-phylum heterogeneity.
-- Mycobacteriaceae × mycolic: 33,643; 0.15; 0.75× (lower). Mycolic gains land in clades where the mycolic KO is present in only 15% of family members.
-These distributions are plotted in S7 (`figures/p4_synthesis_S7_hypothesis_leaf_consistency.png`). [src: gene_function_ecological_agora]
+For Cyanobacteriia × PSII, H1 is SUPPORTED at class rank. [src: gene_function_ecological_agora] Producer Cohen's d depends strongly on rank:
 
-The report calls the Mycobacteriaceae result (LC=0.15 < atlas reference 0.20) a novel within-clade heterogeneity discovery. It reads the NB12 family-rank producer effect (d=0.31) as an average across two groups. One group is mycolic-positive sub-clades, for example the M. tuberculosis, M. leprae and M. avium complexes. The other is mycolic-negative or atypical members. The report says this fits established biology: only a subset of Mycobacteriaceae produces mycolates of the chain length characteristic of M. tuberculosis. Deep-rank P×P aggregation obscured this heterogeneity, and leaf_consistency surfaces it. The supported claim is therefore narrower than "Mycobacteriaceae innovate mycolic-acid biosynthesis". The narrower claim is that sub-clades of Mycobacteriaceae are mycolic-acid Innovator-Isolated, and that the family-rank effect is a population-mixture average. The report links this to the 7.88× host-pathogen biome enrichment, which it says is also driven primarily by the mycolic-positive pathogenic sub-clades. That link is the report's interpretation, not a separate test. [src: gene_function_ecological_agora]
+| Rank | n | Producer d | Verdict |
+|---|---|---|---|
+| Genus | 2,350 | 0.08 | STABLE [src: gene_function_ecological_agora] |
+| Class | 21 | 1.50 | INNOVATOR-EXCHANGE [src: gene_function_ecological_agora] |
+| Phylum | 21 | 1.60 | INNOVATOR-ISOLATED [src: gene_function_ecological_agora] |
 
-### Final atlas files and M26 tree-based donor inference
+The report treats PSII as a class-defining innovation following Cardona 2018. Under that framing the class-rank verdict is biologically appropriate and the genus null is expected. It reads PSII LC=0.88 as confirming class-defining innovation, and PUL LC=0.41 as a phylum tendency. Per-test NB16 results are stored in a dedicated output set. [src: gene_function_ecological_agora] See [[concepts/clade-level-innovation-signals-and-their-rank-dependence]].
 
-The final deep-rank Producer × Participation atlas file `data/p4_deep_rank_pp_atlas.parquet` has 13.74M rows across all deep ranks. Its category counts are Innovator-Isolated 803K, Innovator-Exchange 50K, Sink-Broker-Exchange 742K, Stable 11.83M and Insufficient-Data 315K. The synthesis states the overall atlas size as 13.7M (rank × clade × KO) producer/participation scores, 17M Sankoff gain events with M22 recipient-rank attribution and 3.9M (KO × genus) MGE-machinery fractions. These span 18,989 P1B-qualified species representatives across the bacterial domain of GTDB r214. [src: gene_function_ecological_agora]
+### Genus-rank quadrants
 
-`data/p4_pre_registered_verdicts.tsv` is the formal verdict file for 5 hypotheses, with atlas / ecology / phenotype / MGE / disposition columns. It records H1 qualified pass, H2 SUPPORTED, H3 SUPPORTED at class, H4 NOT REPRODUCED and NB11 REFRAMED. The report lists its four pre-registered hypotheses in the order Bacteroidota PUL, Mycobacteriota mycolic, Cyanobacteria PSII and Alm 2006 r ≈ 0.74. Read in that order, the H1 label matches the final synthesis's qualified pass for PUL rather than the earlier falsified label. The S5 hypothesis verdict card (`figures/p4_synthesis_S5_hypothesis_verdict_card.png`) presents these verdicts. [src: gene_function_ecological_agora]
+In the genus-rank quadrant summary, Mycobacteriaceae shows Open-Innovator dominance (75%), consistent with NB12 and the tree-proxy. [src: gene_function_ecological_agora] Open-Innovator is a plurality for Cyanobacteriia and a majority for Bacteroidota, according to the quadrant table in the report's M26 tree-based parsimony donor inference at genus rank (NB28 final synthesis outputs). Both lineages carry a Broker / Sink tail that the report interprets as environment-driven flow. [src: gene_function_ecological_agora]
 
-M26 tree-based donor inference is distinct from the deferred M25 composition-based method. For each recent-rank gain event into family F for KO K, the candidate donor genera are the genera in F with K present, minus the recipient genus. For each (genus × KO) pair, the method aggregates recipient gains and donor-candidate events into a donor/recipient ratio. Donor-candidate events are computed algebraically, which avoids an exponential explosion. The classes are Open-Innovator if ratio ≥2, Broker if 0.5 ≤ ratio < 2, Sink if ratio < 0.5, Closed-Stable if both counts are close to zero, and Insufficient if total events < 5. [src: gene_function_ecological_agora]
+### Phase 3 architecture census
 
-`data/p4_genus_rank_quadrants_tree_proxy.tsv` has 4.06M rows on the Phase 3 candidate set. Its label counts are Open-Innovator 2.38M, Broker 153K, Sink 182K and Insufficient 1.34M; the passage gives no Closed-Stable count. Its confidence counts are high 1.36M, medium 646K and low 711K. [src: gene_function_ecological_agora]
+Phase 3 began with a Pfam substrate audit (33 rows) that chose interproscan_domains over bakta_pfam_domains. Candidate selection took 10,750 KOs from atlas off-(low,low). The architecture census covered 4 focused subsets. It found architectural promiscuity of 46 archs/KO for the mixed set versus 1 for PSII. [src: gene_function_ecological_agora]
 
-Tree-proxy quadrants for the focal clades (genus × candidate-KO tuples; Open-Innovator; Broker; Sink; Insufficient):
-- Mycobacteriaceae genera: 28,389; 75.3% (21,365); 13.0% (3,701); 9.2% (2,619); 2.5% (704).
-- Cyanobacteriia genera: 54,582; 47.9% (26,158); 3.7% (1,999); 4.4% (2,395); 44.0% (24,030).
-- Bacteroidota genera: 439,968; 56.5% (248,581); 4.5% (19,663); 5.4% (23,612); 33.7% (148,112).
-The N8 genus-rank four-quadrant summary (`figures/p4_synthesis_N8_four_quadrant_summary.png`) displays these breakdowns. [src: gene_function_ecological_agora]
+### Phase 4 inputs and the gate
 
-The report keeps the tree proxy exploratory. Its algebraic formula counts every genus with the KO present as a potential donor for the gains of all its family-mates, which biases results toward Open-Innovator dominance. The deferred M25 composition-based analysis would be needed to separate Open-Innovator-tagged genera that are empirically donor-like from those that are merely parsimoniously donor-compatible. The high Open-Innovator shares above should be read with this bias in mind. [src: gene_function_ecological_agora]
+The gate verdict is PASS_MIXED. The M26 tree-proxy donor inference at genus rank has 4.06M rows on the Phase 3 candidate set. Its labels are Open-Innovator 2.38M, Broker 153K, Sink 182K, and Closed-Stable / Insufficient 1.34M. Confidence is high for 1.36M rows, medium for 646K and low for 711K. [src: gene_function_ecological_agora]
 
-Joining the genus-rank atlas to the tree-proxy quadrants gives `data/p4_concordance_weighted_atlas.parquet` (8.64M rows), with agree 169K, conflict 2.55M and insufficient 5.92M. The 2.55M per-tuple disagreements are listed in `data/p4_conflict_analysis.tsv`. The report interprets most of them, the "deep-stable + genus-active" cases, as the expected relationship between ranks rather than real conflict. It estimates ~22K real rank-dependent conflicts. That split is the report's interpretation. [src: gene_function_ecological_agora]
+The concordance-weighted atlas has 8.64M rows, split into agree 169K, conflict 2.55M and insufficient 5.92M. The 2.55M conflicts are per-tuple disagreements. Most are the expected "deep-stable + genus-active" rank relationship rather than real conflicts, and about 22K are real rank-dependent conflicts. [src: gene_function_ecological_agora]
 
-The S4 PSII rank-dependence ladder (`figures/p4_synthesis_S4_psii_rank_dependence.png`) responds to REVIEW_8 C9. It plots producer Cohen's d at genus (n=2,350, d=0.08, STABLE), class (n=21, d=1.50, INNOVATOR-EXCHANGE) and phylum (n=21, d=1.60, INNOVATOR-ISOLATED). Its annotation frames PSII as a class-defining innovation per Cardona 2018. It calls the class-rank verdict biologically appropriate and the genus null expected under that framing. [src: gene_function_ecological_agora]
+## Environment, mobile-element and Alm 2006 tests of the atlas in Phase 4
 
-### Synthesis figures
+The Phase 4 tests in this report cover environment grounding (P4-D1), mobile-element context (P4-D2), the Alm 2006 reproduction (P4-D3) and pangenome openness (P4-D4). The Alm 2006 r ≈ 0.74 reproduction is recorded as NOT REPRODUCED, and the pangenome-openness comparison is an informative null. The formal verdict file records H2 as SUPPORTED and H3 as SUPPORTED at class. [src: gene_function_ecological_agora] This section rests on cataloged data files, notebooks and source tables. Their quoted descriptions give dimensions and verdict labels, not full methods.
 
-Other synthesis figures are Hero 1, the Atlas Innovation Tree (`figures/p4_synthesis_H1_innovation_tree.png`); Hero 2, the Three-Substrate Convergence Card (`figures/p4_synthesis_H2_three_substrate_convergence.png`); S6, the function × phylum × environment flow (`figures/p4_synthesis_S6_function_env_flow.png`); and N7, the atlas heatmap (`figures/p4_synthesis_N7_atlas_heatmap.png`). [src: gene_function_ecological_agora]
+### Environment grounding substrates (P4-D1)
 
-The N7 heatmap recovers the original NB22 deliverable. It shows the % of (family × KO) tuples that are Innovator-* for each top-20 phylum × control class at family rank. Cyanobacteriota and Actinomycetota show elevated Innovator-* fractions for AMR and CRISPR-Cas. Housekeeping classes show low Innovator-* fractions across the board. The report describes these as patterns at expected positions; this is a visual pattern, not a tested result. [src: gene_function_ecological_agora]
+The report assembled several Lakehouse tables to ground species in environment and phenotype. Coverage differs by source, from 100% of genomes for BioSample mapping to 9.4% of species for NMDC. [src: gene_function_ecological_agora]
 
-### Synthesis-stage review responses and literature
+- Per-genome BioSample mapping is 100%. [src: gene_function_ecological_agora]
+- The BioSample environmental metadata are a 4.1M-row EAV table. Coverage is 76.8% for isolation_source, 88.8% for geo_loc_name, 48.6% for env_broad_scale and 47.3% for lat_lon. [src: gene_function_ecological_agora]
+- AlphaEarth 64-dimension environment vectors cover 27.2%. [src: gene_function_ecological_agora]
+- MGnify biome labels cover 28.4% of species across 18 biomes. [src: gene_function_ecological_agora]
+- BacDive phenotype anchoring covers 32% of species via a GCF→GCA fallback. [src: gene_function_ecological_agora]
+- NMDC sample-level taxa enrichment covers 9.4% of species. [src: gene_function_ecological_agora]
+- The Fitness Browser BBH cross-walk covers 35 species and is used for point-validation. [src: gene_function_ecological_agora]
 
-The synthesis restates the per-rank null model and the Producer × Participation framework (M5/M6) as the project's own construction. It is a direction-agnostic per-clade categorization at deep ranks, where DTL reconciliation is not tractable; Alm 2006 did not categorize this way. The synthesis likewise restates Sankoff parsimony with M22 recipient-rank gain attribution as a tree-aware acquisition-depth signal at full GTDB scale. That signal replaced the parent-rank dispersion permutation null, which the NB08c diagnostic identified as the wrong metric. [src: gene_function_ecological_agora]
+The derived datasets follow from these sources.
 
-The references add Kundu & Bansal (2018), "On the impact of uncertain gene tree rooting on duplication-transfer-loss reconciliation" (*BMC Bioinformatics* 19(Suppl 9):290, doi:10.1186/s12859-018-2269-0, PMID 30367593). That paper documents that a large fraction of gene trees have multiple optimal rootings, and it quantifies which aspects of DTL reconciliation are conserved across rootings. The project's Sankoff approximation lacks this rooting-uncertainty quantification. [src: gene_function_ecological_agora]
+- The joined per-species environment table is 18,992 × 97. It combines the ncbi_env EAV pivot, AlphaEarth, MGnify biome and isolation_source. [src: gene_function_ecological_agora]
+- The BacDive metabolite, physiology and enzyme tables hold 137K, 6K and 94K rows, joined to 6,066 P1B species. [src: gene_function_ecological_agora]
+- The AlphaEarth k=10 K-means clustering has 5,157 rows. [src: gene_function_ecological_agora]
+- Six Fisher's exact tests cover the pre-registered Cyano/Mycobac/Bacteroidota hypotheses against expected biomes. [src: gene_function_ecological_agora]
 
-The report acknowledges that its Sankoff methodology is a generation behind the state of the art. Its defensible position has three parts. (a) Sankoff parsimony is computationally tractable at full GTDB scale (17M gain events on an 18,989-leaf tree), where exact DTL methods are not. (b) The Producer × Participation framework provides a complementary signal that does not require donor inference. (c) M22 acquisition-depth attribution surfaces recipient-and-when signal at scale, even without principled DTL. A comprehensive cross-validation against Liu 2021 DTLOR or Bansal 2012/2013 SPR-based DTL on a representative GTDB subset is out of scope. It would require external tool integration and GTDB-scale per-family gene tree estimation, and the report lists it as a defensible future direction. [src: gene_function_ecological_agora]
+Scripts for this work cover the feasibility audit (BacDive accession format, the MGnify catalog and the pangenome.ncbi_env audit), the environment pull with biome enrichment tests, BacDive anchoring and AlphaEarth clustering. [src: gene_function_ecological_agora] See [[concepts/ecological-and-phenotypic-grounding-of-gene-flow-signatures]].
 
-One critique was that 25 methodology revisions (M1–M25) inflate the testing burden. The report replies that most M-numbers are transparency about what was done, not 25 alternative hypothesis tests on the same data. They are pre-registration corrections, substrate audits, biological-control additions or metric corrections discovered through diagnostics. Examples are M1 (AMR/CRISPR-Cas positive controls), M2 (dosage biology), M12 (absolute-zero criterion), M14 (Sankoff replacing parent-rank dispersion) and M21 (strict-class housekeeping). The report counts 4 pre-registered hypotheses (Bacteroidota PUL; Mycobacteriota mycolic; Cyanobacteria PSII; Alm 2006 r ≈ 0.74) tested at Bonferroni α = 0.05 / 4 = 0.0125. It says all reported significant findings survive trivially: NB12 mycolic-acid p<10⁻⁶, NB16 PSII class p<10⁻⁵ and P4-D1 enrichments all p<10⁻¹¹. This four-test framing differs from the 16-formal-test correction pass described under Methodological contributions; both are recorded as written. [src: gene_function_ecological_agora]
+### Mobile-element tests (P4-D2)
 
-The report concedes that three revisions are genuine post-hoc metric changes on already-collected data: M14 Sankoff, M21 strict-class housekeeping and the M23 n_neg ≥ 20 minimum. Each was triggered by a failed diagnostic test. The reported p-values are not corrected for these specific changes. The report advises readers to weight findings by convergence of effect size, ecological grounding and phenotype anchor (the three-line-evidence framework), and not to treat individual p-values as corrected. [src: gene_function_ecological_agora]
+The cross-walk uses 1B feature records with start, end, strand and contig. A 1B-row name table maps pangenome gene_id to feature_id. The (KO × genus) table has 3.94M rows and an atlas baseline of 1.37% MGE-machinery fraction. A recent-gain table holds 7.95M rows with per-hypothesis breakdowns. [src: gene_function_ecological_agora]
 
-A reviewer noted that the gene-neighborhood MGE-cargo analysis cannot detect ICE-mediated transfer for Bacteroidota PUL under the Sonnenburg 2010 framework. The report says this limit was already stated in P4-D2. P4-D2 also states that bakta product-keyword matching detects MGE machinery genes but does not detect cargo genes carried on MGEs without synteny analysis. No new analysis was run in response. [src: gene_function_ecological_agora]
+In the PSII neighborhood table of 26,864 focal features, 10.91% have an MGE neighbor within ±5kb. The report describes this as at the Poisson baseline. The P4-D2 scripts cover MGE context and the gene-neighborhood pipeline iterations. [src: gene_function_ecological_agora] See [[concepts/mobile-genetic-element-context-of-horizontally-acquired-gene-families]].
 
-Reviewer item I10 concerned architectural promiscuity: mixed-category KOs show a median of 46 architectures per KO, versus 1 for PSII. The report flags this as a novel observation that is explicitly exploratory and not pre-registered. Independent structural validation against AlphaFold confidence scores or the domain-shuffling literature is out of scope. [src: gene_function_ecological_agora]
+### Alm 2006 reproduction and openness (P4-D3, P4-D4)
 
-Reviewer item I12 concerned error propagation, and the report confirms that cross-phase uncertainty bounds are not tracked. Four error sources are not propagated into a unified atlas confidence interval: Phase 1 UniRef50→KO projection errors, Phase 2 Sankoff approximation errors, Phase 3 architectural-census coverage gaps and Phase 4 residualization assumptions. Monte Carlo error propagation, estimated at ~1-2 weeks of additional work, was deferred. Readers are advised to weight findings by convergence across atlas effect size, ecology grounding and phenotype anchor. Under item S6, integration of external tools (PaperBLAST, AlphaFold, eggNOG) is also future work, and the project closes at atlas construction and interpretation, not experimental validation. [src: gene_function_ecological_agora]
+The Alm 2006 reproduction failed. The P4-D3 r ≈ 0.74 result is recorded as NOT REPRODUCED, with r=0.10-0.29. The output files hold 18,989 per-species rows of HPK (histidine kinase) count versus recent-LSE, plus 4 rows for four reproduction framings. All framings have r<0.30. [src: gene_function_ecological_agora]
 
-Under item S7, the report notes that its P4-D2 caveat documents the Spark-Connect driver result-size cap (1GB serialized) and the pandas spatial-merge out-of-memory thresholds. It says a more systematic computational-bottleneck retrospective would help future GTDB-scale projects. [src: gene_function_ecological_agora]
+In contrast, the NB17 TCS HK architectural back-test reports consumer concordance r=0.67. [src: gene_function_ecological_agora]
 
-The synthesis summarizes three ecological evidence lines. The first is biome assignment via MGnify, ENVO env_broad_scale and isolation_source (76.8–88.8% coverage). The second is BacDive metabolic-profile phenotype anchors (32% species coverage). The third is AlphaEarth 64-dim satellite-imagery embeddings as a quantitative environment vector (27% species coverage). The 76.8–88.8% range corresponds to the isolation_source and geo_loc_name figures in the substrate audit below. That audit gives env_broad_scale 48.6% and MGnify 28.4%, so the range does not describe every source named in the list. [src: gene_function_ecological_agora]
+The comparison of pangenome openness with the M22 recent-gain rate is an informative null at atlas scale. Its files hold 3,539 + 894 rows. [src: gene_function_ecological_agora] See [[concepts/pangenome-openness-and-its-correlates]].
 
-Benzerara et al. (2026), "Intracellular amorphous calcium carbonate biomineralization in methanotrophic gammaproteobacteria was acquired by horizontal gene transfer from cyanobacteria" (*Environmental Microbiology* 28(3):e70270, doi:10.1111/1462-2920.70270), reports recent Cyanobacteria → Gammaproteobacteria HGT of the ccyA gene. The report reads it as independent support for its NB16 framing that Cyanobacteria are HGT donors at recent ranks. It is an external literature anchor, not a project measurement. [src: gene_function_ecological_agora]
+### Verdicts
 
-Yu et al. (2025), "Characterization of two novel species of the genus Flagellimonas reveals the key role of vertical inheritance in the evolution of alginate utilization loci" (*Microbiology Spectrum* 13(4):e00917-25, doi:10.1128/spectrum.00917-25), finds that vertical inheritance dominates Bacteroidota AUL (alginate utilization loci) evolution at the *Flagellimonas* genus level. The report says this complicates a simple "PUL = HGT" framing. It reads the study as consistent with its Phase 1B verdict: PUL was falsified at the deep-rank absolute-zero criterion and recovered only as a small consumer-z signal. On this reading, within-Bacteroidota PUL evolution is more vertical than horizontal at fine taxonomic resolution. [src: gene_function_ecological_agora]
+The verdict file has 5 rows covering atlas, ecology, phenotype, MGE and disposition. The verdicts are H1 qualified pass, H2 SUPPORTED, H3 SUPPORTED at class, H4 NOT REPRODUCED and NB11 REFRAMED. [src: gene_function_ecological_agora] See [[concepts/adversarial-review-pre-registration-and-multiple-testing-discipline]].
 
-The adversarial-review summary table records one Alm 2006 hallucination (a false claim) for round 4, with M19/M20 actionable. The report does not say whether this is the same item as the REVIEW_4 C1 claim, noted under Caveats, that Alm 2006 was not cited. [src: gene_function_ecological_agora]
+## Source tables, adversarial review, methodology revisions and reproduction limits
 
-### Ecology and phenotype consistency
+This section covers the source tables the report draws on, its adversarial review trail, its methodology revisions and the limits on reproducing it. The report documents 25 methodology revisions and 8 preserved adversarial review files. It also gives a cold-start runtime of ~6–8 hours and lists Spark and notebook-session constraints with workarounds. [src: gene_function_ecological_agora]
 
-The three focal clades were statistically consistent with their expected environments. Script `23_p4d1_env_substrate_pull.py` joined per-species biome assignments to the 18,989 P1B species representatives, using MGnify as the primary source, ENVO as secondary and isolation_source as tertiary. Script `23b_p4d1_biome_enrichment_tests.py` then ran one-sided Fisher's exact tests of clade × expected-biome enrichment against the atlas distribution. [src: gene_function_ecological_agora]
+### Source tables
 
-- Cyanobacteriia (n = 309) showed 2.77× photic-aquatic (marine + freshwater) enrichment, 63.8% versus 23.0% atlas-wide, p < 10⁻⁵². A narrower marine-only test gave 35.3% versus 15.1%, 2.33×, p < 10⁻¹⁸.
-- Mycobacteriaceae (n = 459) showed 7.88× host-pathogen enrichment, 16.6% versus 2.1%, p < 10⁻⁴⁵. A combined soil-or-host-pathogen test gave 29.0% versus 16.4%, 1.76×, p < 10⁻¹¹.
-- Bacteroidota (n = 2,581) showed 1.40× gut/rumen enrichment, 36.1% versus 25.8%, p < 10⁻³⁵. [src: gene_function_ecological_agora]
+The core scaffold comes from the KBase Data Lakehouse database [[entities/kbase-ke-pangenome]]. The `genome`, `gtdb_species_clade`, `gtdb_taxonomy_r214v1`, `gtdb_metadata` and `pangenome` tables give 293K genomes across 27,690 species, with per-genome quality, per-species pangenome size and isolation_source as the environment label. [src: gene_function_ecological_agora]
 
-Mycobacteriaceae (n = 459) was not soil-enriched: 12.9% versus 14.5%, 0.88×, p = 0.87. The report attributes this null to the clade's species representatives skewing toward clinical isolates. Its MGnify breakdown lists 53 human-skin, 16 human-vaginal, 15 human-gut and 11 chicken-gut species. The report treats this as a refinement of NB12: the mycolic-acid Innovator-Isolated signature concentrates in host-pathogen mycobacteria, not soil mycobacteria, and the 7.88× host-pathogen enrichment is the clean anchor. The clinical-isolate skew is the report's explanation and was not separately tested. As a phylum-level sanity check, the report lists the following biome distributions, which it says match well-established ecology: p__Cyanobacteriota 33.2% marine / 60.7% photic; p__Bacillota_A (Clostridia) 81.0% gut/rumen; p__Bacteroidota 36.1% gut/rumen; p__Verrucomicrobiota 65.6% photic; p__Planctomycetota 38.7% marine; and p__Chloroflexota 47.0% photic. [src: gene_function_ecological_agora]
+- **Cluster membership:** `gene_cluster`, `gene_genecluster_junction` and `gene` give species-specific gene cluster membership, with ~1B junction rows. [src: gene_function_ecological_agora]
+- **Bakta tables:** `bakta_annotations`, `bakta_db_xrefs`, `bakta_pfam_domains` and `bakta_amr` hold the Bakta v1.12.0 reannotation of 132M cluster representatives, UniRef tier mapping, AMR-Finder products and Pfam hits. [src: gene_function_ecological_agora]
+  - `bakta_db_xrefs` gives UniRef50, UniRef90 and UniRef100 mapping per gene_cluster. These are the `db = 'UniRef'` rows, with the tier embedded in the accession. [src: gene_function_ecological_agora]
+  - `bakta_amr` is the source of AMR positive controls. [src: gene_function_ecological_agora]
+- **eggNOG-mapper:** `eggnog_mapper_annotations` gives KO, COG, KEGG_Pathway and BRITE annotation per gene_cluster. [src: gene_function_ecological_agora] It also gives PFAMs, which serve as a domain-name fallback for control detection. [src: gene_function_ecological_agora]
+- **InterProScan:** `interproscan_domains`, `interproscan_go` and `interproscan_pathways` give authoritative Pfam annotation (833M hits, 83.8% cluster coverage), GO, and MetaCyc plus KEGG pathways. [src: gene_function_ecological_agora] The report uses `interproscan_domains` for accession-based control detection. [src: gene_function_ecological_agora] `interproscan_go` gives per-cluster GO terms. [src: gene_function_ecological_agora] `interproscan_pathways` gives MetaCyc and KEGG pathway annotation. [src: gene_function_ecological_agora]
+- **Phylogeny:** `phylogenetic_tree` and `phylogenetic_tree_distance_pairs` supply the GTDB-r214 species tree for Sankoff parsimony and per-species distance pairs. [src: gene_function_ecological_agora]
+- **UniRef references:** `kbase_uniref50` and `kbase_uniref90` are small UniRef cluster reference tables. [src: gene_function_ecological_agora]
 
-BacDive phenotype profiles matched the atlas interpretations. The synthesis summarizes the anchors as Mycobacteriaceae 89.4% aerobic-leaning + Gram-positive + non-motile + rod-shaped + catalase-positive, and Bacteroidota saccharolytic + glycoside-hydrolase-rich + 1.5× anaerobe enriched; the Bacteroidota details are given in the next paragraph. Profiling drew on the 6,066 P1B species representatives with BacDive matches (32%, via GCF→GCA fallback), and pulled metabolite-utilization, physiology and enzyme phenotype tables for each focal clade. Mycobacteriaceae had 318 BacDive-matched species. Gram stain was positive in 171 records and negative in 1. Cell shape was rod-shaped in 194/216 records; the report gives this as 95%, but that percentage does not match its own fraction and should not be relied on. Motility was non-motile in 195/196 (99%). Oxygen tolerance was 89.4% aerobic-leaning: aerobe 40.9%, obligate aerobe 31.1% and microaerophile 17.4%. Catalase EC 1.11.1.6 appeared at 317 instances. The most frequently tested compounds were nitrate (552), sucrose (351), maltose (279), urea (251) and glycogen (241), which the report calls a typical mycobacterial growth-test panel. [src: gene_function_ecological_agora]
+Most data files are gitignored and are planned for archival to `microbialdiscoveryforge` MinIO on submission. The JSON audit logs and `p1a_phase_gate_summary.md` are committed to git. [src: gene_function_ecological_agora]
 
-Bacteroidota had 577 BacDive-matched species. Gram stain was negative in 339 records and positive in 4, 344 records were rod-shaped, and 78% were non-motile. Anaerobes made up 33.2% versus 22.0% atlas-wide, and aerobes 48.7%. The report calls this 1.5× enriched despite type-strain culture bias toward aerobes. The profile was saccharolytic: maltose 230+ utilized, raffinose 155+, esculin 228+, plus cellobiose, glucose and lactose. The top enzymes were leucyl-aminopeptidase (415), β-galactosidase (391), α-galactosidase (340), β-glucosidase (339) and β-N-acetylhexosaminidase (299), a glycoside-hydrolase-rich profile. The report calls this the polysaccharide-utilization signature predicted by PUL biology and the strongest available BacDive anchor for the Phase 1B PUL finding. It is a phenotype-consistency check, not a direct test of transfer. [src: gene_function_ecological_agora]
+### Adversarial review trail
 
-Cyanobacteriia BacDive coverage was too thin (n = 4 species) for phenotype anchoring. The report therefore places the NB16 anchor load on two other analyses: NB23 biome enrichment (63.8% photic aquatic, p < 10⁻⁵²) and NB25 environment-cluster concentration (35.6% in cluster 0, marine + sponge dominant). These profiles, together with AlphaEarth environmental clustering that placed focal clades in their expected environmental clusters, served as the project’s ecological anchors. [src: gene_function_ecological_agora]
+The report keeps 8 adversarial review files, ADVERSARIAL_REVIEW_1.md through ADVERSARIAL_REVIEW_8.md, as an audit trail, with response sections in REPORT.md by phase. The deliverables tally counts 7 integrated adversarial reviews, from REVIEW_1 at plan stage through REVIEW_7 at Phase 3 closure. [src: gene_function_ecological_agora]
 
-Script `25_p4d1_alphaearth_env_clusters.py` clustered the 4,633 P1B species that have AlphaEarth 64-dimensional environmental embeddings into k = 10 environmental clusters by k-means, and the clustering recovered ecological structure. That clustered set is smaller than the 5,157 species the data-coverage audit lists for AlphaEarth, and the report does not reconcile the two counts. [src: gene_function_ecological_agora]
+REVIEW_8 had 0 fabrications and 7/7 DOIs auto-verified, which the report calls its highest-quality round to date. A standard review dated 2026-04-29 called the project "exceptionally comprehensive ... model for computational reproducibility". It made 5 nice-to-have suggestions and found no critical or important issues. [src: gene_function_ecological_agora]
 
-- Among 90 Cyanobacteriia species with embeddings, 35.6% were in cluster 0 (marine+sponge dominant) and 17.8% in clusters 5+8. The report calls this heavily marine-leaning and consistent with NB16 expectations.
-- Among 50 Mycobacteriaceae species, 34.0% were in cluster 1 (gut+sludge) and 20.0% in cluster 3 (gut). The report reads this as host-clustered and matching the NB12 host-pathogen anchor.
-- 729 Bacteroidota species were spread across clusters 0/1/3 (~18% each). The report reads this as the wide gut + marine niche range of a polysaccharide-utilization specialist. [src: gene_function_ecological_agora]
+The report records three reviewer-side fabrications: the Mendoza 2020 PMID-hijack at REVIEW_5, Koech 2025 at REVIEW_7, and a Burch 2023 PMID error at REVIEW_7. The report also states that a verify-before-acting protocol was established and reinforced, and that reviewer self-flagging of fabrications is now active. [src: gene_function_ecological_agora] See [[concepts/adversarial-review-pre-registration-and-multiple-testing-discipline]] for the wider discussion.
 
-The report describes six of the ten AlphaEarth environmental clusters by size and dominant biomes (cluster; n species; dominant biomes):
-- Cluster 0: n=818; marine + sponge tissue + hypoxic seawater.
-- Cluster 1: n=812; chicken-gut + human-gut + activated sludge.
-- Cluster 3: n=684; mouse-gut + pig-gut + groundwater.
-- Cluster 4: n=328; sheep-rumen + stool + rumen.
-- Cluster 6: n=228; hypersaline soda lake sediment + Microcystis lake.
-- Cluster 9: n=203; soil + temperate grassland + groundwater + meadow soil. [src: gene_function_ecological_agora]
+The report integrated these literature citations as biological or methodological context for the atlas findings: Phillips 2012, Marrakchi 2014, Lawrence 1998, Jain 1999, Cardona 2018, Bansal 2012/2013, Burch 2023, Ślesak 2024 and Denise 2019. [src: gene_function_ecological_agora]
 
-Per-species mean recent-gain counts differed across clusters. The columns below are read as the regulatory, metabolic and mixed KO categories (cluster; regulatory; metabolic; mixed; dominant biomes):
-- Cluster 5: 3,178; 10,891; 6,418; mouse-gut + marine + acid mine drainage.
-- Cluster 8: 3,091; 10,063; 6,008; marine + human-gut + soil.
-- Cluster 1: 2,652; 8,081; 5,780; gut + sludge.
-- Cluster 3: 2,627; 8,173; 5,446; gut.
-- Cluster 6: 490; 1,475; 1,100; hypersaline + Microcystis.
-- Cluster 9: 1,303; 5,314; 3,087; soil + grassland.
-Clusters 5 and 8 hold mixed-biome species and carry the highest recent-gain density. Cluster 6 (hypersaline / extremophile niche) carries the lowest. These are descriptive cluster contrasts, not formal tests. [src: gene_function_ecological_agora]
+### Methodology revisions
 
-### Mobile-genetic-element context
+The report documents 25 revisions (M1–M25) in the RESEARCH_PLAN.md revision history, each with its rationale and triggering observation. Three were pre-registration omissions that were surfaced and corrected as project-discipline lessons: M2 dosage biology, M12 absolute-zero criterion, and M14 misreading of Alm 2006. [src: gene_function_ecological_agora]
 
-P4-D2 measured how often pre-registered atlas KOs travel via MGEs using two independent measurement substrates. The first was per-cluster MGE-machinery: whether the KO encodes an MGE protein itself. The second was gene-neighborhood MGE-cargo: whether the KO sits within ±5 kb of MGE machinery in actual genome assemblies. The `genomad_mobile_elements` table was not ingested in the KBase Data Lakehouse (catalog-verified). The per-cluster signal therefore came from `bakta_annotations.product` keyword matching for phage, transposase, integrase, plasmid, IS-element, recombinase and conjugation terms across all 132M gene_clusters. Product-name keyword matching is a proxy, not a dedicated MGE caller. [src: gene_function_ecological_agora]
+### Reproduction and runtime limits
 
-The atlas-wide MGE-machinery baseline was 1.37% of KO-bearing gene clusters: 248,908 of 18,204,007 KO-bearing clusters carried MGE-context products; the per-(KO × genus) MGE-machinery output (`data/p4d2_ko_genus_mge.parquet`) has 3.94M rows and states the same 1.37% atlas baseline. The focal hypothesis sets had 0.57% for Mycobacteriaceae mycolic-acid, 0.00% for Cyanobacteriia PSII and 0.00% for Bacteroidota PUL. The report's per-hypothesis table lists 6,683, 236 and 1,023 recent gains for these three focal clade × pathway pairs, respectively. By KO category, the MGE-machinery rate was 4.13% for regulatory KOs, 0.37% for metabolic KOs and 0.27% for mixed KOs. The report calls the regulatory rate ~10× higher and reads it as consistent with regulatory products including transposon-bound and phage-bound regulators; that reading is an interpretation, not a test. So the focal KOs are not themselves mostly phage, transposase, integrase, plasmid, insertion-sequence or recombinase products. The report combines these per-cluster rates (0%, 0%, 0.57%) with the PSII gene-neighborhood rate at random baseline (10.91% versus a Poisson expectation of 10.6%). On that basis it judges all three pre-registered focal KO groups not phage-borne. Biome-stratified MGE-machinery rates were similar (~1.1–2.0%), with no strong biome-specific elevation. These rates concern what the clustered proteins are annotated as, not whether the genes travel as cargo. [src: gene_function_ecological_agora]
+A cold start of the whole project takes ~6–8 hours of wall time, about 3h Spark-side and about 5h pandas-side. With cached intermediate parquets, the synthesis pass (NB28a → 28f) takes ~5 minutes. README.md#reproduction gives per-notebook runtime estimates and Spark-versus-local annotations. [src: gene_function_ecological_agora]
 
-The PSII gene-neighborhood analysis examined 27,148 focal features and 218,321 neighbor pairs. Of the PSII focal features, 10.91% had at least one MGE neighbor within ±5 kb, against a Poisson baseline expectation of 10.6%. The mean MGE-neighbor fraction was 1.65%, which the report calls very close to the atlas MGE-machinery rate of 1.37%. The Poisson expectation assumed the atlas MGE rate p = 0.014 and a mean of n ≈ 8 neighbors. The report concludes there was no MGE-cargo enrichment. The per-feature output table (`data/p4d2_neighborhood_psii_per_feature.parquet`) has 26,864 rows and reports 10.91% of focal features with an MGE neighbor, at the Poisson baseline; that row count differs from the 27,148 focal features stated above, and the report does not identify which is the analysis denominator. PUL and mycolic gene-neighborhood scans were deferred because large-scale Spark and pandas joins exceeded memory limits. [src: gene_function_ecological_agora]
+The report names these constraints and workarounds (see also [[concepts/spark-query-scale-limits-and-notebook-session-constraints-in-lakehouse-analyses]]):
 
-PSII subunits differed in MGE-neighbor frequency, from 3.5% to 22.1% (KO; subunit; focal features; % with an MGE neighbor):
-- K02720 PsbZ: 1,769; 22.1%.
-- K02718 PsbX/M: 1,500; 15.5%.
-- K02704 PsbB (CP47): 1,794; 14.2%.
-- K02703 PsbA (D1, RC): 4,217; 13.7%.
-- K02710 PsbE (cyt b559α): 1,188; 12.6%.
-- K02716 PsbV (cyt c550): 1,386; 3.5%.
-The report reads this spread as biological texture suggesting differential mobility within the PSII complex. That is a hypothesis, not a test, and the ensemble mean (10.91%) sits at the random-baseline expectation. [src: gene_function_ecological_agora]
+| Constraint | Workaround or note |
+|---|---|
+| Spark-Connect driver result-size cap of 1 GB serialized [src: gene_function_ecological_agora] | MinIO staging: coalesce, write parquet, read locally [src: gene_function_ecological_agora] |
+| Pandas spatial-merge out-of-memory at ~10M+ rows, hit at NB26h (Bacteroidota PUL gene neighborhood, 723K × 210K contigs) [src: gene_function_ecological_agora] | Batched processing or full-Spark Stage 6 [src: gene_function_ecological_agora] |
+| Spark `autoBroadcastJoinThreshold = -1` is harmful; NB10 hung 17+ min until it was removed [src: gene_function_ecological_agora] | Remove the setting [src: gene_function_ecological_agora] |
+| JupyterHub idle timeout of ~17–25 min [src: gene_function_ecological_agora] | Convert .ipynb to .py, run with nohup, use intermediate parquets (used for NB10, 10b, 26) [src: gene_function_ecological_agora] |
+| Default driver heap ceiling of `-Xmx4g` [src: gene_function_ecological_agora] | Raise it via the environment for heavy coalesce writes [src: gene_function_ecological_agora] |
 
-The report presents the genome-context cross-walk (P4-D2 NB26f/g) as a reusable KBase Data Lakehouse pipeline for cargo-on-MGE measurement at gene-neighborhood scale. It chains `pangenome.gene_genecluster_junction` → `pangenome.gene` → `kbase_genomes.name` → `kbase_genomes.feature` + `contig_x_feature`, and adds `kbase_ke_pangenome.bakta_annotations.product` keyword matching. It was demonstrated on PSII; the PUL and mycolic runs were deferred after a pandas spatial-merge out-of-memory failure. Two limits constrain reuse. The Spark-Connect `toPandas` driver result-size cap (1GB serialized) is reached when joining 1B-row tables filtered to >200K elements. The pandas spatial-range merge runs out of memory at ~10M+ row scale, which requires batched processing. [src: gene_function_ecological_agora]
+The report presents these as reusable patterns for future BERIL projects at similar scale: 1B-row table joins, 28M-row species-level data and 17M event attribution. [src: gene_function_ecological_agora]
 
-### Methodological contributions
+## Data files, notebooks and scripts
 
-The project contributed a per-rank Producer × Participation framework, Sankoff parsimony with recipient-rank gain attribution and D2 annotation-density residualization. It also contributed a pangenome-to-genome-context MGE cross-walk, leaf_consistency for within-clade uncertainty, and exploratory genus-rank tree-based donor inference. The full atlas contained 11,829,746 Stable, 803,196 Innovator-Isolated, 741,587 Sink/Broker-Exchange and 50,026 Innovator-Exchange tuples, plus 314,607 insufficient-data tuples. The Phase 1B full atlas at UniRef50 spanned 18,989 species × 100,192 UniRef50 groups. The report separates Sankoff as the primary atlas metric (a methodology element) from its KO-level biological signal, d = 0.665–3.558. [src: gene_function_ecological_agora]
+The report provides 28 notebooks plus 6 helper and finalize scripts across Phases 1A through 4. [src: gene_function_ecological_agora] Its main data products are listed below with their roles.
 
-The architecture census found median architectures per KO of 1 for PSII, 5 for mycolic-acid KOs, 15 for TCS-HK KOs and 46 for mixed-category KOs. Consumer-side architectural-versus-KO concordance (NB17) was r = 0.67, which the report frames as an analog of Denise 2019 (“modular systems exchange more”). This supports the exploratory hypothesis that architectural diversity is associated with cross-clade exchange. The focused architecture census does not establish causation. [src: gene_function_ecological_agora]
+The 28M-row `data/p2_ko_assignments.parquet` holds per-(species, KO) presence and is the substrate for the atlas. `data/p2_ko_atlas.parquet` holds 13.74M per-(rank × clade × KO) producer and participation rows. `data/p2_m22_gains_attributed.parquet` holds 17M Sankoff gain events with recipient-rank attribution and acquisition-depth bins. `data/p2_m22_acquisition_profile.parquet` is described as the v2.9 atlas core. `data/p4d1_env_per_species.parquet` has 18,992 species × 97 environmental attributes. `data/p4d2_ko_genus_mge.parquet` has 3.9M (KO × genus) MGE-machinery fractions. [src: gene_function_ecological_agora]
 
-The architecture-census input came from filtering the atlas to off-(low,low) Producer × Participation tuples. The report gives the result as 10,750 candidate KOs (78% of the 13,062 atlas KOs). The census itself ran on 4 focused subsets totaling 376 KOs. The report's 78% does not match its own two counts, so the percentage is recorded as written but should not be relied on. [src: gene_function_ecological_agora]
+Notebooks 09–18 hold the Phase 2/3 analyses, and notebooks 19–26 hold the Phase 4 deliverables. The NB28 synthesis is reported as 5 deliverables plus 1 lookup parquet. [src: gene_function_ecological_agora]
 
-The M18 amplification gate separated two effect-size scales. On the UniRef50 baseline the effect was small (d = 0.146). At KO level, the Phase 2 effects were d = 0.665, 0.753, 0.792, 1.905, 2.504 and 3.558. By Cohen 1988 conventions (0.2 small, 0.5 medium, 0.8 large), the report argues these are not below biological significance. On that basis it rebutted a reviewer who conflated the two scales. M18 passed at d = 0.665–3.558 (NB09c; the notebook listing gives PASS at d=0.65–3.56) and was reproduced at full atlas scale in the NB10 M21 sanity rail. There, 6/6 strict pairs passed with 95% CI lower bounds > 0. [src: gene_function_ecological_agora]
+## Caveats and Open Work
 
-Sample sizes behind some contrasts were small. The CRISPR-Cas versus RNAP-core contrast (pos_crispr_cas vs neg_rnap_core_strict) had n_pos = 6 and n_neg = 3, with a wide bootstrap 95% CI [1.55, 11.58]. In response, M23 (plan v2.10) pre-registers n_neg ≥ 20 per group for primary hypothesis tests. Under that rule, contrasts against neg_rnap_core_strict (n = 3) and the M21-excluded neg_ribosomal_strict are informational only. neg_trna_synth_strict (n = 20) serves as the load-bearing housekeeping control. A later review raised a separate concern about unstable estimates at n = 6 versus n = 20, which the report says M23 also addresses. According to the report, the 3 PASS pairs against tRNA-synth (n = 20; d = 0.65, 0.79, 2.50) survive M23 with stable estimates. [src: gene_function_ecological_agora]
-
-A multiple-testing correction pass enumerated 16 formal tests: four pre-registered hypotheses, six ecology tests and six residualization replications. Fourteen of 16 survived family-wise Bonferroni correction. The two that did not were Mycobacteriaceae × soil enrichment and the NB11 regulatory-versus-metabolic producer test, both already reported as nulls. Leaf_consistency and M26 donor labels were descriptive classifications, not hypothesis-test families. [src: gene_function_ecological_agora]
-
-Earlier phases applied a hierarchical multiple-testing strategy. NB11 and NB12 each used Bonferroni α/4 = 0.0125 for 4 focal tests, and NB09c used per-pair bootstrap CIs. Atlas-wide results across the 13.7M scores were exploratory and descriptive by design, under the H0-atlas fallback. [src: gene_function_ecological_agora]
-
-### Cyanobacteria × PSII test (NB16)
-
-NB16's pre-registered hypothesis came from the plan v2.11 reframe per M25 and was donor-undistinguished. It predicted that Cyanobacteria would show high Producer and high Participation on PSII Pfam architectures. The test ran as joint Innovator-Exchange (Broker OR Open) without Broker-versus-Open separation, so it cannot say which lineage acted as donor. [src: gene_function_ecological_agora]
-
-NB16 results by rank (number of KOs; producer d; consumer d; Mann–Whitney p for producer and consumer; verdict):
-- Genus (137 Cyano genera pooled): 2,350; +0.08; −0.53; 1.00 and 1.00; STABLE.
-- Family (42 Cyano families): 705; +0.20; −1.28; 0.97 and 1.00; STABLE.
-- Order (19 Cyano orders): 301; +0.19; −1.42; 0.99 and 1.00; STABLE.
-- Class (`c__Cyanobacteriia`): 21; +1.50; +0.70; 2×10⁻⁵ and 2×10⁻⁴; INNOVATOR-EXCHANGE (H1 SUPPORTED).
-- Phylum (`p__Cyanobacteriota`): 21; +1.60; NaN; 7×10⁻⁶ and n/a. The phylum was labelled INNOVATOR-ISOLATED, but no consumer null was available at phylum rank, so that label lacks a consumer test. [src: gene_function_ecological_agora]
-
-At class rank both pre-registered criteria passed at α/4 = 0.0125. Producer was above the atlas non-housekeeping median with a very large effect (d = 1.50). Consumer was also above the median with a moderate-large effect (d = 0.70), meaning PSII KOs were less phylogenetically clumped than typical non-housekeeping KOs at class rank. The hypothesis is supported, donor-undistinguished per M25. The phase-level verdict table summarizes it as H1 SUPPORTED at class rank (producer d=1.50, consumer d=0.70, p<10⁻³; 7× lower ancient than atlas-wide PSII, which the report calls a donor-origin signature). The signal is class-rank-only; at family, order and genus rank the pooling washes it out. The report reads this rank gradient as consistent with PSII paralog expansion being a whole-Cyanobacteriia-class property. It says pooling the 137 Cyano genera at genus rank dilutes the signal because most individual genera do not carry the full PSII paralog repertoire. This is an interpretation, not a separate test. [src: gene_function_ecological_agora]
-
-PSII acquisition depth (percent of gains in recent / older_recent / mid / older / ancient bins):
-- Cyanobacteria PSII gains (n = 1,026): 32.26 / 36.26 / 12.96 / 16.47 / 2.05.
-- All PSII gains atlas-wide (n = 11K): 27.37 / 30.58 / 12.85 / 14.31 / 14.90. [src: gene_function_ecological_agora]
-
-The report states that Cyanobacteria has “7× fewer ancient PSII gains” than the atlas-wide PSII population. That comparison is between ancient-gain percentages (2.05% of n = 1,026 versus 14.90% of n = 11K), not between absolute ancient-gain counts. The report interprets the low percentage as a donor-origin signature: PSII originated in or near the Cyanobacteria lineage, so Cyanobacteria do not receive ancient cross-phylum PSII transfers. It also reads the atlas-wide 14.9% as including PSII gains in non-Cyanobacteria recipients, namely Chloroflexota and certain Proteobacteria, that received PSII via documented HGT and are ancient for the recipient. These are interpretations; the pre-registered test itself did not identify donors. [src: gene_function_ecological_agora]
-
-For the origin claim the report cites Cardona, Sánchez-Baracaldo, Rutherford and Larkum (2018), “Early Archean origin of Photosystem II”, *Geobiology* 17(2):127–150, doi:10.1111/gbi.12322, PMID 30411862. The report describes that study as phylogenomic and Bayesian relaxed-molecular-clock evidence that a water-oxidizing photosystem appeared in the early Archean ~1 Gyr before the most recent common ancestor of described Cyanobacteria. It places that appearance before the diversification of anoxygenic photosynthetic bacteria. In a later review response the report frames PSII as a class-level, not a within-genus, innovation. There it cites the same author group as Cardona, Sánchez-Baracaldo, Rutherford & Larkum 2019 (*Geobiology* 17(2):127–150, doi:10.1111/gbi.12322, PMID 30548831), quoting "the evolution of PSII predates the diversification of Cyanobacteria". It adds that PSII evolved in ancient cyanobacterial lineages before within-genus / within-family diversification. The two bibliographic accounts give the same DOI but differ in year (2018 versus 2019) and PMID (30411862 versus 30548831); the report does not reconcile them, and both are recorded as written. [src: gene_function_ecological_agora]
-
-### Phase 3 architectural deep-dive (NB17)
-
-Phase 3 closed at gate verdict PASS_MIXED. Consumer KO-to-architecture concordance was r = 0.67 and confirmatory, while producer concordance was r = 0.09 and exploratory. Under plan v2.11, consumer/participation architectural results count as confirmatory (r ≥ 0.6) and producer architectural results as exploratory (r < 0.6). The planned Phase 4 synthesis gives primary weight to Phase 1B and Phase 2 KO-level results. Phase 3 architectures serve as supporting evidence for consumer-side patterns and only as exploratory commentary for producer-side patterns. [src: gene_function_ecological_agora]
-
-In the NB17 TCS HK architectural back-test, 292 candidate KOs decomposed into ~4,000 distinct Pfam architectures across 3.2M gene_clusters. The concordance test compared per-(family × architecture) with per-(family × KO) Producer × Participation categories at family rank, joined via `interproscan_domains`. It used Spearman correlation across the 8,498 (family × architecture) tuples that overlap the Phase 2 TCS HK KO-level atlas. Producer correlation was r = 0.093, below the 0.6 threshold (exploratory); consumer correlation was r = 0.673, above it (confirmatory). The report explains the split as a possible measurement-grain effect. Paralog count is intrinsically a per-KO quantity, and decomposing it across architectures dilutes the producer signal. Cross-clade dispersion, by contrast, is a property of where an architecture lives in the tree, so the consumer signal is preserved. [src: gene_function_ecological_agora]
-
-Gain events for the leading TCS HK architectures:
-- `PF00072_PF00486` (Response_reg + Trans_reg_C): 76,212.
-- `PF00072` (Response_reg alone): 39,861.
-- `PF00072_PF00196` (Response_reg + GerE): 37,528.
-- `PF00512_PF00672_PF02518` (HisKA + ExtSensor + HATPase_c): 25,878.
-- `PF00512_PF02518` (HisKA + HATPase_c, the canonical Alm 2006 architecture): 25,462. [src: gene_function_ecological_agora]
-
-The report describes the canonical Alm 2006 architecture (HisKA + HATPase_c) as appearing at 25K gain events, with a 44.7% recent / 4.5% ancient profile. It calls this recent-skewed signature consistent with Alm 2006's lineage-specific-expansion finding. At this stage the separate per-genome r ≈ 0.74 reproduction (HPK count versus recent-LSE fraction) was deferred to Phase 4 P4-D3. Its later outcome, non-reproduction, is recorded under the hypothesis verdicts. [src: gene_function_ecological_agora]
-
-Architecture census by focused subset (number of KOs; median architectures per KO; dominant fraction; top architecture):
-- PSII (K02703–K02727): 24; 1; 1.00; `PF00124` (PsbA).
-- TCS HK (control_class = pos_tcs_hk): 292; 15; 0.66; `PF00072_PF00486` (Response_reg + Trans_reg_C). The report places this class as an atlas-wide signature class whose M21 sanity rail passed at d = 0.65–0.79.
-- Mycolic-acid (NB12-curated specific): 11; 5; 0.93; `PF13561` (Enoyl-ACP reductase). NB12 classified Mycobacteriaceae as Innovator-Isolated at family and order rank.
-- Mixed-top-50 (highest Innovator-Exchange in mixed-category): 48; 46; 0.76; `PF00005` (ABC transporter). NB11 reported a 2× Innovator-Exchange rate for this category versus pure regulatory or metabolic KOs. [src: gene_function_ecological_agora]
-
-The report states the census total as 376 KOs and gives a runtime of 131 s for 376 KOs across 3.0M gene_clusters. Its four listed subset counts (24, 292, 11 and 48) do not add up to that stated total, and the report does not explain the discrepancy. The census was focused rather than atlas-wide. An 833M-row IPS scan at the full 10,750-KO scope was infeasible via Spark Connect within practical timescales, so the v2.11 reframe scoped Phase 3 down to focused subsets. [src: gene_function_ecological_agora]
-
-The report states that higher architectural diversity per KO correlates with elevated cross-clade exchange at the atlas level. PSII's near-zero architectural diversity (1 architecture per KO) corresponds to clade-restricted PSII flow through Cyano-internal paralog expansion. Mixed-category KOs' very high diversity (46 per KO) corresponds to NB11's elevated Innovator-Exchange rate. The report frames this as “a KO's structural diversity predicts its propensity to flow” and calls it novel at GTDB scale; the novelty claim is the authors' own assessment. The evidence is an association across four focused subsets and does not establish causation. [src: gene_function_ecological_agora]
-
-As an untested mechanism, the report suggests the hypothesis that KOs with many possible domain combinations are more modular. On this hypothesis they are also less constrained by host-specific protein–protein interaction networks, which is the Jain 1999 complexity hypothesis applied at the architectural rather than the function-class level. The report names Phase 4 P4-D2 (MGE context per gain event) and P4-D3 (Alm r ≈ 0.74) as analyses that could test it formally. [src: gene_function_ecological_agora]
-
-### Phase 2 interpretive framing
-
-The amplification from d = 0.146 on the UniRef50 baseline to d = 0.665+ at KO level is empirically observed. The M14 close-reading reframed it as metric correction rather than aggregation per se, because Alm 2006 worked at the single-domain (UniRef50-comparable) level. The report notes that a clearer theoretical framing would help Phase 3 interpretation, so the explanation remains incomplete. The Phase 2 closure holds two framings of NB11 side by side, and the project documents both. On one, NB11 is direction-consistent with Jain 1999 at small effect size. On the other, the strong-form asymmetry is falsified at the d ≥ 0.3 threshold. [src: gene_function_ecological_agora]
-
-The report treats Burch et al. 2023 (doi:10.1093/gbe/evad089, PMID 37232518) as empirical validation of the complexity hypothesis at the genomic level, and calls NB11 its GTDB-scale instantiation. As described in the report, Burch et al. transferred 74-prokaryote-genome shotgun libraries into *E. coli*. They found that “transferability declines as connectivity increases”, with translational proteins (regulatory/informational genes) showing the strongest effect. That is an external result reported by this project, not an analysis the project ran. [src: gene_function_ecological_agora]
-
-### Alm 2006 reproduction (P4-D3)
-
-The P4-D3 script `19_p4d3_alm_2006_reproduction.py` joined per-genome HPK (histidine protein kinase) count, taken from PF00512 hits via `interproscan_domains`, with per-genome recent-LSE (lineage-specific expansion) fraction from M22 recent-rank gain attribution, across all 18,989 P1B-qualified species representatives, and tested four framings of the correlation. Its outputs `data/p4d3_per_species_hpk_lse.tsv` and `data/p4d3_correlations.tsv` have 18,989 and 4 rows; the output description reports all four framings at r<0.30. [src: gene_function_ecological_agora]
-
-Alm 2006 reproduction framings (n; Pearson r; Spearman r; p):
-- HPK count versus recent TCS gains at genus rank: 18,989; 0.288; 0.333; p<10⁻³⁰⁰.
-- HPK count versus recent-LSE fraction (per GC): 18,989; 0.157; 0.222; p<10⁻¹⁰⁵.
-- HPK count versus recent-LSE per TCS HK KO: 18,989; 0.100; 0.152; p<10⁻⁴³.
-- Alm-2006-style HPK fraction versus recent-LSE fraction: 18,989; 0.105; 0.106; p<10⁻⁴⁷. [src: gene_function_ecological_agora]
-
-Verdict: NOT REPRODUCED. All four correlations are statistically significant (n = 18,989) but biologically modest (r = 0.10–0.29 versus Alm 2006's r ≈ 0.74 in 207 genomes). The strongest framing, HPK count versus recent TCS gains at genus rank, recovers r = 0.29, which the report calls less than half of Alm 2006; the notebook listing gives the same r=0.10-0.29 range. [src: gene_function_ecological_agora]
-
-The report says the NB17 TCS HK Pfam architectural finding had already established that Alm 2006's qualitative result holds at architectural resolution. That finding was the canonical PF00512 + PF02518 architecture concentrated at recent ranks, with consumer-side architectural-to-KO concordance r = 0.67. P4-D3 sharpens this: the qualitative TCS HK recent skew remains, but the explicit r ≈ 0.74 anchor does not survive scaling from 207 genomes to 18,989. The report attributes the dilution to taxonomic heterogeneity and to tree-aware versus paralog-count operationalization. It describes the project's lineage as methodological generalization of Alm 2006, not point-estimate reproduction, and calls its "Alm 2006-inspired" framing honest. It names NB17's consumer-side r = 0.67 as the project's strongest connection to Alm 2006. These attributions are the report's explanation, not separate tests. [src: gene_function_ecological_agora]
-
-### D2 annotation-density residualization (P4-D5)
-
-The P4-D5 script `20_p4d5_d2_residualization.py` regressed producer_z and consumer_z separately on four per-clade aggregate covariates by OLS (ordinary least-squares regression): clade_size, mean annotated_fraction, mean GC% and mean genome_size. It then re-ran the NB11, NB12 and NB16 hypothesis tests on the residualized scores. Producer R² was 0.000: producer_z was uncorrelated with all 4 covariates. The report explains that the within-rank null model behind producer_z already absorbs prevalence and clade-size effects, so it found no producer-side bias to remove. Consumer R² was 0.053, small but non-zero. The coefficients were mean_annotated_fraction_z = −1.27, clade_size_z = +1.13, mean_genome_size_z = −0.49 and mean_gc_z = −0.05. Higher-annotated clades had more negative consumer_z, which the report reads as consistent with fewer "missing" KOs at higher annotation density. Larger clades had less-negative consumer_z. [src: gene_function_ecological_agora]
-
-D2 had been specified in plan v1 / v2 as "per-genome annotated-fraction regressed out as nuisance covariate" but was deferred multiple times across phases. ADVERSARIAL_REVIEW_4 / 5 / 6 / 7 each pressed on whether the producer and consumer effects might be annotation-density artifacts. The report calls P4-D5 the closing of this pre-registration debt. Its empirical answer was that producer_z is bias-immune (R² = 0). consumer_z carries a small bias term (R² = 0.05), which does not change any verdict. [src: gene_function_ecological_agora]
-
-Selected raw versus residualized hypothesis-test effect sizes (Cohen's d raw → residualized; p):
-- NB11 regulatory versus metabolic producer_z: +0.06 → +0.06; p = 0.69 (null).
-- NB11 regulatory versus metabolic consumer_z: −0.21 → −0.21; p <10⁻¹⁰.
-- NB12 Mycobacteriaceae × mycolic family producer_z: +0.31 → +0.31; p = 2×10⁻⁶.
-- NB12 Mycobacteriaceae × mycolic family consumer_z: −0.19 → −0.16; p = 1.6×10⁻⁵.
-- NB12 Mycobacteriales × mycolic order producer_z: +0.29 → +0.29; p = 5×10⁻⁶.
-- NB12 Mycobacteriales × mycolic order consumer_z: −0.29 → −0.28; p <10⁻¹⁰.
-- NB16 Cyanobacteriia × PSII producer_z (class): +1.50 → +1.50; p = 2.1×10⁻⁵.
-- NB16 Cyanobacteriia × PSII consumer_z (class): +0.70 → +0.63; p = 2.3×10⁻⁵. [src: gene_function_ecological_agora]
-
-The P4-D5 verdict is that all hypothesis verdicts survive D2 annotation-density residualization. The largest attenuation was NB12 family-rank consumer-side, from d −0.19 to −0.16 (~16% relative attenuation), which stayed significant. NB11 H1 REFRAMED (consumer-side d −0.21, complexity-hypothesis direction), NB12 H1 SUPPORTED and NB16 H1 SUPPORTED at class rank all preserve direction and significance under residualization. [src: gene_function_ecological_agora]
-
-P4-D5 outputs were `data/p4d5_residualized_atlas.parquet` (13.7M rows), `data/p4d5_diagnostics.json`, `data/p4d5_hypothesis_replication.tsv` and `figures/p4d5_residualization_panel.png`. The data inventory lists the residualized atlas and the replication table at 13.74M and 8 rows and states that all hypothesis verdicts are preserved under residualization. The figure combines a residualization scatter with a raw-versus-residualized comparison of hypothesis-test d values, again with all verdicts preserved. [src: gene_function_ecological_agora]
-
-### Pangenome-openness cross-validation (P4-D4)
-
-The P4-D4 script `21_p4d4_pangenome_openness_validation.py` cross-correlated per-species pangenome openness with M22 recent-rank gain attribution at the per-genus level. Openness was computed as `1 − no_core/no_gene_clusters` from `kbase_ke_pangenome.pangenome` (motupan output). The deliverable was designed as an independent-substrate cross-validation of M22. Openness is only meaningful for multi-genome species, so the 18,989 P1B-qualified species representatives reduced to 10,856 with `no_genomes ≥ 3`. Of 3,539 genera with at least one multi-genome species, 894 had ≥3 multi-genome species and formed the T1 substrate. M22 supplied 7.95M recent-rank gain events (depth_bin = 'recent', recipient_genus non-null). [src: gene_function_ecological_agora]
-
-P4-D4 results (n genera; Pearson r; Spearman r; 95% CI; verdict):
-- T1 atlas-wide openness versus log(recent gains): 894; +0.017; −0.011; (−0.08, +0.06); null.
-- T2 regulatory KOs only: 894; +0.023; −0.013; (−0.08, +0.05); null.
-- T2 metabolic KOs only: 894; +0.010; −0.017; (−0.08, +0.05); null.
-- T3a Mycobacteriaceae × mycolic: 10; +0.46; +0.41; (−0.43, +0.86); directional, underpowered.
-- T3b Cyanobacteriia × PSII: 83; +0.11; +0.12; (−0.10, +0.34); directional, underpowered. [src: gene_function_ecological_agora]
-
-The report defines M22 recent-rank gains as between-species KO presence/absence transitions on the GTDB species tree, inferred by Sankoff parsimony across species representatives. A "recent gain" is a KO acquired by one species but absent in its sister species. Pangenome openness is instead within-species genome-set diversity: the fraction of non-core gene clusters across multiple assemblies of one species, where high openness means high strain-level variability. P4-D4 assumed the two would correlate; empirically they did not. The report concludes that pangenome openness is not a valid cross-substrate validation of M22, because the two measure distinct phenomena. On this reading, the null clarifies that M22 detects lineage-level (between-species) gain attribution, not within-species strain diversity. [src: gene_function_ecological_agora]
-
-Both targeted tests had positive directions, consistent with the NB12 and NB16 verdicts, but both confidence intervals span zero. The report attributes this to too few genera to lift the CI off zero. Multi-genome species coverage in these clades was the limiting factor: only 289 species across 10 genera in Mycobacteriaceae, and 185 species across 83 genera in Cyanobacteriia. [src: gene_function_ecological_agora]
-
-The report states that no headline verdict changes: NB11 H1 REFRAMED, NB12 H1 SUPPORTED and NB16 H1 SUPPORTED all stand, and the atlas-wide null does not undermine any pre-registered result. Cross-substrate validation of M22 remains an open project commitment that P4-D4 did not deliver. The report names P4-D1 phenotype/ecology grounding as the only remaining Phase 4 path. That test asks whether high recent acquisition in a function class correlates with the biomes and phenotypes expected for that class. `figures/p4d4_openness_vs_acquisition.png` is the four-panel openness-versus-M22-recent-acquisition figure, reporting the atlas-scale informative null (Spearman r=−0.011). [src: gene_function_ecological_agora]
-
-### Ecological grounding audit (P4-D1)
-
-The report calls P4-D1 the project's interpretive layer. It grounds the pre-registered atlas findings against three independent KBase Data Lakehouse-internal substrates, which turned out to have far better coverage than the v2.9 plan acknowledged. The NB22a–22f audit found two pangenome-internal substrates the plan had missed: `kbase_ke_pangenome.ncbi_env` (4.1M-row EAV environment metadata) and `kbase_ke_pangenome.alphaearth_embeddings_all_years` (64-dim satellite-imagery environment vectors). Combined with `kescience_mgnify` (28.4% biome coverage), these gave richer environmental annotation than the plan's external-substrate list (NMDC, MGnify, GTDB metadata, BacDive, Web of Microbes, Fitness Browser). In `ncbi_env`, isolation_source covered 76.8% and geo_loc_name 88.8% of the 18,989-species substrate. The report states that all three pre-registered atlas findings ground cleanly in expected biomes at p < 10⁻¹¹. These are NB12 mycolic-acid Innovator-Isolated, NB16 PSII Innovator-Exchange and Phase 1B Bacteroidota PUL. Two of the three were also confirmed by BacDive phenotype anchors, and three of three by AlphaEarth environment-cluster concentration. These are associations with expected environments, not causal tests. The same passage calls Phase 1B Bacteroidota PUL a confirmed pre-registered hypothesis. The final verdict table instead records PUL H1 as falsified at the pre-registered criterion. Both labels are recorded as written. [src: gene_function_ecological_agora]
-
-### Phase 4 synthesis outputs
-
-Phase 4 data deliverables included the following:
-- `data/p4_genus_rank_quadrants_tree_proxy.tsv` (4.06M rows): M26 tree-based donor inference at genus rank on the Phase 3 candidate set, with Open/Broker/Sink/Closed labels; this layer is exploratory.
-- `data/p4_conflict_analysis.tsv` (2.55M rows): per-tuple disagreements with hypothesis classification.
-- `data/p4_per_event_uncertainty.parquet` (17.07M rows): M22 gains × `n_leaves_under` plus leaf_consistency at 97.8% coverage, declining monotonically from 0.34 for recent gains to 0.20 for ancient gains.
-- `data/p4_leaf_consistency_lookup.parquet` (13.75M rows): per-(rank × clade × KO) species-with-KO / total-clade-species lookup.
-- `data/p4_review9_mycolic_genus_lc.tsv` (13 rows): per-Mycobacteriaceae-genus mean leaf_consistency on the mycolic KO panel, the basis for the sub-clade split.
-- `data/p4d1_env_per_species.parquet`: 18,992 species × 97 environmental attributes. This species count differs from the 18,989 atlas species representatives, and the report does not explain the difference.
-- `data/p4d2_neighborhood_psii_per_feature.parquet`: 26,864 PSII gene-neighborhood MGE-cargo records.
-- Also in the data inventory, from Phase 1B: `data/p1b_full_extract_local.parquet`, 28M (species, UniRef50) presence rows. [src: gene_function_ecological_agora]
-
-### Review responses
-
-A reviewer flagged a DTL reconciliation literature gap (Bansal 2013), a real foundational methods paper not previously in the references. The report added it to `references.md` v2.5 as the principled methodology against which its Sankoff parsimony is the lightweight, tractable alternative at GTDB scale. The report accepts that its Sankoff parsimony approximation operates without principled benchmarking against modern DTL reconciliation methods. The reviewer flagged two real papers, with DOIs verified. One is Liu, Mawhorter, Liu et al. (2021), "Maximum parsimony reconciliation in the DTLOR model", *BMC Bioinformatics* 22(Suppl 10):394, doi:10.1186/s12859-021-04290-6, PMID 34348661. Its DTLOR model extends DTL to handle gene origin from outside the sampled species tree and rearrangement of syntenic regions. The paper is a literature comparator; the project did not benchmark against it. [src: gene_function_ecological_agora]
-
-At this review stage M22 lacked validation anchors (C5 = REVIEW_5 I6 / REVIEW_6 I2); validation was deferred to Phase 4 P4-D1/P4-D3. This qualifies interpretations that rest on M22 gain attribution. [src: gene_function_ecological_agora]
-
-Reviewers also flagged the mycolic-acid effect at order rank as marginal (d=0.288; I2 = REVIEW_5 I5), which the report says was already listed in its v2.2 Limitations. [src: gene_function_ecological_agora]
-
-On multiple testing (I5 = REVIEW_5 C4 / REVIEW_6 C4), Bonferroni correction was applied per test family: NB11, NB12 and NB16 each had 4 tests at α/4. Atlas-wide multiple testing across 13.7M scores is exploratory by design, per the H0-atlas fallback in plan v2. [src: gene_function_ecological_agora]
-
-Reviewers raised the Cyanobacteria PSII n=21 sample size and its rank-dependent contradictions (C1 + C4 + C6), which the report accepts as a real concern. It calls the class-rank result statistically defensible: producer α=2×10⁻⁵ and consumer 2×10⁻⁴ are both well below Bonferroni α/4=0.0125, and the small n is balanced by the very large effect d=1.50. It concedes that the rank gradient (STABLE at genus/family/order, INNOVATOR-EXCHANGE at class) requires a clearer explanation. Its sharpened framing is that the genus, family and order ranks pool 137, 42 and 19 individual Cyano clades respectively, and most individual genera do not carry the full PSII paralog repertoire, diluting the signal; the class rank pools all 21 PSII KOs across the single Cyanobacteriia clade. This dilution account is an interpretation, not a separate test. [src: gene_function_ecological_agora]
-
-The report notes that the plan v2.10 M23 minimum (n_neg ≥ 20 for primary tests) does not directly apply here. The test compares Cyanobacteria PSII to the atlas non-housekeeping reference (n_ref ≫ 1000); it is the Cyano-PSII target sample that is small. The report specifies that n=21 counts the 21 PSII KOs themselves (K02703–K02727 minus a few absent in the atlas). Each KO is treated as one observation against an atlas-wide reference of 554,280 (KO × clade) tuples at class rank, so n=21 is not 21 independent species observations. The class-rank test asks whether PSII KOs sit higher in the Cyanobacteriia score distribution than reference KOs do in their own class distributions. The report answers yes (d=1.50, p=2×10⁻⁵). [src: gene_function_ecological_agora]
-
-On effect-size inflation at small samples (C4), the report calls the concern real but partially circular. It acknowledges that Cohen's d has higher variance at small N, but argues that a stable d=1.50 with a bootstrap-CI-positive lower bound and α=2×10⁻⁵ is a real effect detected at small N, not inflation by chance. It reads the flagged pattern (smaller N → larger d) as partly the statistical reality that small-N tests need larger d to clear significance, and cites NB17's r=0.09 producer concordance as showing that small effects do not survive at architectural granularity. This is the report's argument, not an independent check. [src: gene_function_ecological_agora]
-
-The report added Ślesak 2024 to its references and states that NB16's 7× lower ancient % in Cyanobacteria is consistent with both Ślesak 2024 and Cardona 2018, which it says jointly support PSII donor origin. This is supporting literature, not a direct donor-composition test. [src: gene_function_ecological_agora]
-
-The report also draws an analogy with Denise 2019, whose finding that "systems encoded in fewer loci were more frequently exchanged between taxa" it calls the genome-organization analog of its NB15 "more architectures per KO → more exchange" finding; both frame structural-organization simplicity as a driver of cross-clade flow. The two measures are not identical, and here the analog is attached to NB15 whereas the architecture-census passage above attaches the Denise 2019 framing to NB17 concordance. [src: gene_function_ecological_agora]
-
-## Data sources and coverage
-
-The project drew on the KBase Data Lakehouse. [src: gene_function_ecological_agora]
-
-- The `kbase_ke_pangenome` core scaffold covers 293K genomes and 27,690 species. It comprises the genome, GTDB species-clade, GTDB r214 taxonomy, metadata and pangenome tables.
-- InterProScan-derived annotation supplied authoritative Pfam (833M hits, 83.8% cluster coverage), GO (Gene Ontology) terms, and MetaCyc plus KEGG pathways.
-- MGnify biome labels (`kescience_mgnify.species` biome_id) covered 28.4% of species (5,392 species) across 18 biome categories.
-- BacDive phenotype anchoring covered 32% of species (6,066 species) through a GCF→GCA fallback; 100% of matched species have metabolite, physiology or enzyme rows.
-- NMDC sample-level taxa enrichment (`nmdc_arkin`) covered 9.4% of species (1,791 species) by species-taxid overlap, and was treated as supplementary.
-- A Fitness Browser BBH (bidirectional best hit) cross-walk covered 0.18% of species (35 species) and was used for point-validation only. [src: gene_function_ecological_agora]
-
-Environmental grounding coverage was uneven. Per-genome BioSample mapping reached 100%. The 4.1M-row BioSample environmental metadata table was much less complete. The substrate audit gives its field coverage as a share of the 18,989 atlas species, not of metadata rows: isolation_source 76.8%, geo_loc_name 88.8%, env_broad_scale (ENVO controlled vocabulary) 48.6% and lat_lon 47.3%. AlphaEarth 64-dim satellite-imagery environmental vectors (`alphaearth_embeddings_all_years`) covered 27.2% (5,157 species). GTDB metadata `ncbi_isolation_source` had 74.6% non-trivial coverage, but the audit marks it as redundant with `ncbi_env`. P4-D1 used MGnify biome categorical labels (28% species coverage, 18 biome categories) but did not query the MGnify per-sample taxa-coverage matrices. The report names those matrices a substantive future direction for finer-grained ecological inference. [src: gene_function_ecological_agora]
-
-The Pfam substrate was chosen by audit. The plan had specified `bakta_pfam_domains` for architectural work, with a HMMER recompute fallback. The fallback was needed because a prior audit (the `plant_microbiome_ecotypes` pitfall) had found 12/22 marker Pfams silently missing. The NB13 audit reproduced the pattern: 7 of 33 marker Pfams had zero clusters in `bakta_pfam_domains`. These included all 4 critical PSII Pfams (PsbA/PF00124, PsbB/PF02530, PsbC/PF02533, PsbD/PF00421). `interproscan_domains` had only 1 zero-coverage marker (PF13415, a minor HATPase variant). The median bakta/IPS (InterProScan) coverage ratio was 0.102, which the report describes as ~10× higher IPS coverage on average. Phase 3 therefore used `interproscan_domains` for all architectural work, which removed the need for the HMMER fallback. The bakta substrate had zero PSII Pfam hits, so the Cyanobacteria PSII test would have been structurally impossible under it. [src: gene_function_ecological_agora]
-
-## Figures
-
-- Hero 1 Atlas Innovation Tree: top 20 phyla × recent-acquisition fraction × dominant biome × log species count, with the 3 confirmed-hypothesis-bearing phyla (Actinomycetota, Cyanobacteriota, Bacteroidota) highlighted.
-- Hero 2 Three-Substrate Convergence Card: 3 hypotheses × {atlas Cohen's d, biome enrichment fold, BacDive phenotype %}.
-- Hero 3 Acquisition-Depth Function Spectrum: per-control-class recent versus ancient % with recent-to-ancient ratio annotation (CRISPR-Cas 24.5×, housekeeping ~1×).
-- Supporting 4 PSII rank-dependence ladder: genus n=2,350 d=0.08 STABLE → class n=21 d=1.50 INNOVATOR-EXCHANGE → phylum d=1.60 INNOVATOR-ISOLATED; the figure description calls this a reversal but does not establish its cause.
-- Supporting 5 Hypothesis Verdict Card: 5 hypotheses × {atlas effect, ecology fold-enrichment, phenotype anchor, MGE verdict, final disposition}.
-- Supporting 6 Function × Phylum × Environment flow: KO category → recipient phylum → dominant biome.
-- The NB22-deliverable atlas heatmap (% Innovator-* tuples per top-20 phylum × control class at family rank) and four-quadrant summary (genus-rank Open-Innovator / Broker / Sink / Closed distributions via M26 tree-based donor inference for the top-8 phyla on the Phase 3 candidate set, plus confirmed-hypothesis-clade breakdowns). [src: gene_function_ecological_agora]
-
-Further panels include H3-B, the control-class signature plane (recent fraction × leaf_consistency), which validates the housekeeping-versus-HGT-active framework. S7 is the per-hypothesis leaf_consistency distribution: PSII LC = 0.88 (canonical class-defining), PUL 0.41 (phylum tendency), and mycolic 0.15, below the atlas 0.20, which reveals within-Mycobacteriaceae heterogeneity. S8 is an atlas confidence ridge reporting leaf_consistency by depth bin: recent 0.34, older_recent 0.30, mid 0.26, older 0.23, ancient 0.20; the report reads it as independent validation of the M22 acquisition-depth signal. `figures/p2_nb11_regulatory_vs_metabolic.png` shows the Phase 2 Tier-1 regulatory-versus-metabolic comparison. [src: gene_function_ecological_agora]
-
-`figures/p2_nb11_regulatory_vs_metabolic.png` is a three-panel comparison of scores, acquisition depth and Cohen's d. `figures/p2_nb12_mycobacteriota_mycolic.png` summarizes the NB12 Mycobacteriaceae × mycolic-acid result in three panels: producer versus reference, the Producer × Participation pie, and an acquisition-depth comparison. `figures/p3_nb16_cyanobacteria_psii.png` depicts the NB16 Cyanobacteria PSII test. `figures/p3_nb17_tcs_hk_architectural.png` shows the NB17 TCS HK architectural back-test: consumer concordance r = 0.67, producer concordance r = 0.09 and the canonical `PF00512_PF02518` architecture at 25K gain events. [src: gene_function_ecological_agora]
-
-Phase 1A figures document the null model and pilot: `figures/p1a_paralog_count_distribution.png` plots paralog count per UniRef50 by control class; `figures/p1a_null_producer_distribution.png` shows the producer-z null cohort distribution per prevalence bin; `figures/p1a_null_per_rank_distributions.png` shows per-rank null distributions from genus to phylum, each rank with its own cohort moments; `figures/p1a_null_consumer_distribution.png` shows the single-rank consumer-z permutation null, later superseded by the Phase 1B M14 Sankoff diagnostic; and `figures/p1a_scores_by_class_per_rank.png` plots producer and consumer z by control class per rank. [src: gene_function_ecological_agora]
-
-Further Phase 1 figures are as follows. `figures/p1a_producer_consumer_per_rank.png` (NB03) is a per-rank producer-versus-consumer scatter colored by control class, an atlas-style view of the pilot. `figures/p1b_null_per_rank_distributions.png` (NB06) shows full-GTDB-scale null distributions per rank and replicates the Phase 1A NB02 pattern at 18,989 species. `figures/p1b_scores_by_class_per_rank.png` shows full-scale producer and consumer z by control class per rank. `figures/p1b_bacteroidota_pul_position.png` (NB07) shows Bacteroidota PUL CAZyme position against other phyla per rank, visualizing the pre-registered test outcome. `figures/p1b_metric_diagnostic_panels.png` (NB08c) is a four-panel per-class diagnostic comparing parent-rank dispersion with Sankoff parsimony as discrimination metrics; it surfaces the M14 metric correction. [src: gene_function_ecological_agora]
-
-Phase 2–3 figures are as follows:
-- `figures/p2_m18_amplification_panel.png` (NB09b) records the first-pass M18 amplification gate, a MARGINAL verdict before the M21 strict-class correction.
-- `figures/p2_m18c_strict_class_panel.png` (NB09c) records the strict-class retest, PASS at d=0.65–3.56 with M21 strict housekeeping.
-- `figures/p2_ko_atlas_per_rank.png` (NB10) shows per-rank score distributions for 13.7M (rank × clade × KO) producer/consumer scores.
-- `figures/p2_m22_acquisition_depth_per_class.png` (NB10b) shows per-class acquisition depth for 17M gain events tagged by recipient-rank LCA (lowest common ancestor), recovering the recent-to-ancient function-class signature.
-- The NB11 figure presents the reframed verdict (small effect, complexity-hypothesis direction).
-- The NB12 figure presents H1 SUPPORTED at family + order ranks.
-- The NB16 figure presents class-rank H1 SUPPORTED (d=1.50 producer, 0.70 consumer).
-- The NB17 figure gives consumer concordance r=0.67 (confirmatory) and producer r=0.09 (exploratory). [src: gene_function_ecological_agora]
-
-Phase 4 figures are as follows:
-- `figures/p4d1_clade_biome_panel.png` (NB23b) shows clade × biome enrichment: Cyanobacteriia 2.77× photic, Mycobacteriaceae 7.88× host-pathogen and Bacteroidota 1.40× gut/rumen.
-- `figures/p4d1_bacdive_phenotype_panel.png` (NB24b) shows the BacDive anchors: Mycobacteriaceae aerobic-rod-catalase and Bacteroidota saccharolytic, with Cyanobacteriia n=4 too thin.
-- `figures/p4d1_alphaearth_env_cluster_panel.png` (NB25) is the AlphaEarth k=10 environment-cluster panel, with Cyanobacteriia C0 marine at 35.6%.
-- `figures/p4d2_mge_context_panel.png` (NB26b/c) gives per-category, per-hypothesis and per-biome MGE-machinery rates: atlas baseline 1.37%, hypothesis KOs ≤0.57%.
-- `figures/p4d3_alm_2006_reproduction.png` (NB19) shows the four GTDB-scale framings of the Alm 2006 r ≈ 0.74 reproduction: NOT REPRODUCED (r=0.10–0.29). [src: gene_function_ecological_agora]
-
-## Caveats and limits
-
-The project did not identify donors at deep ranks, because per-CDS sequence data (codon usage, k-mers) were not available in queryable KBase Data Lakehouse schemas. M26 tree-based donor inference at genus rank (NB28b) uses the existing M22 output, the species tree and the presence matrix. It produces Open/Broker/Sink/Closed labels with explicit ambiguity bookkeeping. It shipped as an exploratory layer, separate from the deferred M25 composition-based donor inference. M26 algebraically counts potential family-mate donors, which biases it toward Open-Innovator classifications. According to the report, composition-based inference would require external FASTA and codon profiling that breaks the Phase 3 budget. Phase 3 therefore reports at the joint Innovator-Exchange label (Broker-or-Open donor-undistinguished), the same level at which Alm 2006 made claims. Per-family DTL reconciliation (AleRax / ALE) does not run at full GTDB scale. The four-quadrant labels therefore exist only at genus rank on the Phase 3 candidate set (~10K KOs), not atlas-wide. Composition-based confirmation and full DTL reconciliation cross-validation (Liu 2021 DTLOR / Bansal 2013) remain future work. [src: gene_function_ecological_agora]
-
-The PSII result is rank-dependent. At genus rank, n = 2,350 with d = 0.08 was STABLE. At class rank, n = 21 PSII KOs with d = 1.50 was Innovator-Exchange. At phylum rank, d = 1.60 was classified Innovator-Isolated. The report considers class rank biologically appropriate per Cardona 2018, since PSII evolved before Cyanobacteria diversified, and so describes the genus null as expected. It attributes the phylum reversal to a substrate artifact: insufficient reference consumer data left the phylum consumer statistic unavailable. Genus, family and order results were STABLE. The report reads the d ≈ 0.08–0.20 producer signals at finer ranks as the expected near-uniformity of a near-universal feature with deep ancestry: genera should not be innovating PSII because it is already shared. It notes that the phylum producer signal (d=1.60) is consistent with the class signal (d=1.50). It says the verdict shifts to ISOLATED solely because consumer data thin out at phylum rank. The class-rank interpretation fits PSII being a class-defining, ancient innovation, but it should not be generalized to all taxonomic ranks. The report itself preserves this caveat: PSII Innovator-Exchange is specifically a class-rank phenomenon, not a generic Cyanobacteria-wide HGT signature at every resolution. The supported claim is narrower: Cyanobacteriia as a class exchange PSII KOs more than reference clades do, with 2.77× photic enrichment (p<10⁻⁵²) and 2.05% ancient gains versus 14.9% atlas-wide. [src: gene_function_ecological_agora]
-
-The Alm 2006 quantitative correlation was not reproduced. The project’s 18,989-species substrate differs from the original 207-genome substrate. M22 measures tree-attributed gain events, not all per-genome paralog expansion. The two analyses also define “recent” differently. The report names three mechanisms: substrate-scale heterogeneity, tree-aware versus paralog-count operationalization, and tree-rank granularity. On substrate, Alm 2006 used 207 genomes, mostly cultivated isolates with high annotation density and broad taxonomic spread, whereas this substrate spans the full GTDB tree, including DPANN, CPR and weakly annotated lineages where HPK detection is genuinely sparse; the report argues the original signal is taxonomically heterogeneous and aggregating across the full tree dilutes it. On LSE detection, Alm 2006 used per-genome paralog counts at the HK family level, whereas M22 Sankoff recent-rank gain attribution is tree-aware and would miss expansions occurring entirely within a single recent species, so the two metrics measure overlapping but non-identical phenomena. On granularity, "recent" in M22 is a leaf-adjacent gain on the species tree that captures within-genus diversification, while Alm 2006's LSE captured all expansion regardless of phylogenetic depth; the definitions converge for very-recent expansions and diverge for older ones. These are proposed explanations, not separately tested. The methodology generalizes, but the point estimate does not survive scaling from 207 to 18,989 genomes. [src: gene_function_ecological_agora]
-
-PUL and mycolic gene-neighborhood analyses were limited by scale. The report's limitations list attributes the deferral to a pandas spatial-merge out-of-memory failure at Bacteroidota scale. Its run log, described below, gives a different account: the full-scale scan of 723K Bacteroidota focal features × 210K contigs failed on the Spark driver result-size cap, and the pandas failure came in a sampled run. The report does not reconcile these two accounts. Only the PSII neighborhood analysis shipped. For PUL and mycolic systems, the non-phage-borne conclusion therefore rests on per-cluster MGE-machinery rates (0% / 0.57%) and literature context, not on complete cargo-neighborhood scans. The report judges these rates sufficient for the headline conclusion. Its run log is more specific. Bacteroidota has 2,581 species, which the report gives as 8.4× Cyanobacteriia's 309; the limitations list gives the ratio as 8×. Even the SusC/SusD canonical-only scan (2 KOs) yielded 723K focal features × 210K contigs. Its Stage 5 result, 1.3GB serialized, exceeded `spark.driver.maxResultSize` on `toPandas`. A run sampled to 309 random Bacteroidota species (80K focal features × 21K contigs, ~105 features/contig) then ran out of memory in the Stage 6 pandas merge (~24M rows × 9 cols, a 9GB DataFrame). The Mycobacteriaceae sampled run never started. The report's decision was to ship without batched PUL/mycolic neighborhoods, stating that those scans would refine the picture but not change the headline. It nonetheless states a mechanism conclusion: mycolic-acid, PSII and PUL genes flow via chromosomal recombination and ICEs rather than phage-mediated transduction. It adds that the at-baseline PSII neighborhood rules out PSII gains travelling as phage/MGE cargo. For PUL and mycolic acid that mechanism claim rests on per-cluster rates and literature, not on direct cargo tests. [src: gene_function_ecological_agora]
-
-Cyanobacteria BacDive coverage was only n = 4. The P4-D4 pangenome-openness cross-validation was null at atlas scale, with Spearman r = −0.011 across 894 genera; the two P4-D4 outputs (`data/p4d4_pangenome_openness_per_genus.tsv` and `data/p4d4_recent_acquisition_vs_openness.tsv`) have 3,539 and 894 rows. The report reads this informative null as evidence that M22 and pangenome openness measure distinct evolutionary phenomena. The targeted Mycobacteriaceae and Cyanobacteriia openness tests were underpowered, with n = 10 and n = 83 genera, respectively. [src: gene_function_ecological_agora]
-
-Cross-phase uncertainty was not propagated into a unified atlas confidence interval. Bootstrap confidence intervals for individual M22 events were deferred. Sankoff results were not comprehensively cross-validated against DTLOR or other modern reconciliation methods. The ecology results show association or consistency with expected environments, not a causal effect of environment on gene innovation. [src: gene_function_ecological_agora]
-
-At the Phase 2 close, the verdict table recorded several items as not yet established. Bacteroidota PUL → Innovator-Exchange (Phase 1B) was falsified at the UniRef50 absolute-zero criterion (NB07) and reframed at the v2.5 close-reading, with a KO retest deferred. Cyanobacteria × PSII → Broker (Phase 3) was not yet tested, pending an architectural deep-dive at genus rank. The Alm 2006 TCS HK reproduction at r ≈ 0.74 (P4-D3) was not yet tested and was deferred to Phase 4. The later outcomes of these items appear in the hypothesis verdicts above. In the verdict table that includes the NB16 result, the report summarized: 2 of 4 currently-testable pre-registered hypotheses confirmed; 1 falsified at UniRef50; 1 reframed at small effect size in the literature-predicted direction. That count labels the PUL hypothesis falsified, whereas the final synthesis calls it a qualified pass/reframed finding; both labels are recorded as written. [src: gene_function_ecological_agora]
-
-External validation was staged across phases. The CRISPR-Cas 24.5× and tRNA-synth 2.3× recent-to-ancient ratios align qualitatively with the HGT literature (Smillie 2011, Forsberg 2012, Metcalf 2014, Phillips 2012). At Phase 2 they had not been quantitatively cross-validated against an independent dataset. All Phase 2 tests use atlas-derived scores. Tests against independent experimental HGT datasets were deferred to Phase 4. That work centred on P4-D1 phenotype/ecology grounding (NMDC, MGnify, Fitness Browser, BacDive, Web of Microbes) and the explicit Alm r ≈ 0.74 reproduction (P4-D3). [src: gene_function_ecological_agora]
-
-Effect-size reporting was inconsistent across phases. In response, plan v2.10 M24 made Cohen's d with a 95% bootstrap CI the standard format for all primary statistical comparisons going forward. The report counts 25 methodology revisions (M1–M25), each documented in the research plan revision history with its rationale and triggering observation. It lists three pre-registration omissions that surfaced and were corrected as project-discipline lessons: M2 dosage biology, the M12 absolute-zero criterion and the M14 misreading-of-Alm-2006. [src: gene_function_ecological_agora]
-
-The report contradicts itself on D2 residualization. The headline says both confirmed hypotheses (2 of 4 confirmed) survived D2 annotation-density residualization. The P4-D5 passage instead says 3 of 4 confirmed hypotheses survive D2 residualization. Both statements are recorded here as written; they are not reconciled. The final synthesis repeats the inconsistency. It closes with 2 of 4 pre-registered weak-prior hypotheses confirmed, yet says all 3 confirmed hypotheses are ecologically and phenotypically grounded and that all atlas claims survive annotation-density residualization. Its closing assessment likewise says 3 of 3 confirmed hypotheses are anchored in expected biomes and phenotypes. The same assessment describes the pre-registered KOs as not phage-borne and says ICEs and chromosomal recombination are implicated by literature, not measured. [src: gene_function_ecological_agora]
-
-Review integrity was uneven across rounds. REVIEW_4, REVIEW_5 and REVIEW_7 contained fabricated citations (verified via PubMed); REVIEW_8 had 0 fabrications and 7/7 DOIs auto-verified. It raised 3 critical, 4 important and 2 suggested issues against the v3.0 Final Synthesis. The report checked its numerical claim C9 (n=2,350 d=0.08 at PSII genus rank) against `data/p3_phase_gate_decision.json` and found it accurate. It said C7 was already addressed in v3.0. It judged C8 partially valid but said C8 conflates methodology-revision-as-transparency with multiple-hypothesis testing. The project summary counts 7 integrated adversarial reviews (REVIEW_1 through REVIEW_7). It documents three reviewer-side fabrications or errors: the Mendoza 2020 PMID hijack at REVIEW_5, Koech 2025 at REVIEW_7 and a Burch 2023 PMID error at REVIEW_7. That list omits the REVIEW_4 fabrications noted above, and the report does not reconcile the two accounts. In REVIEW_5 I1, the cited “Mendoza 2020 Hologenome evolution” paper was fabricated. Its PMID 32160912 actually points to Rezaeipandari et al. (2020), a Persian-language WHOQOL-OLD quality-of-life validation study in Health and Quality of Life Outcomes, unrelated to HGT. PubMed searches for the purported Mendoza HGT work returned 0 results. The attached claim that regulatory genes show 50-fold lower transfer rates than metabolic genes is therefore treated as fabricated, not as evidence. [src: gene_function_ecological_agora]
-
-Reviewer errors were not limited to citations. REVIEW_4 C1 falsely claimed that Alm 2006 was not cited; the report rebuts this by pointing to `references.md` line 9. [src: gene_function_ecological_agora]
+- The Alm 2006 point estimate did not survive scaling from 207 to 18,989 genomes. [src: gene_function_ecological_agora]
+- The Mycobacteriaceae family-rank finding is driven by a mycolic-acid-positive sub-clade, not the whole family. [src: gene_function_ecological_agora] The consumer signal vanishes at genus rank (d=+0.006 versus d=−0.193 at family rank). [src: gene_function_ecological_agora]
+- PSII support is donor-undistinguished. [src: gene_function_ecological_agora]
+- Composition-based donor inference (M25) was deferred because per-CDS sequence is absent from queryable schemas. [src: gene_function_ecological_agora]
+- M26 donor labels are exploratory. [src: gene_function_ecological_agora]
+- AleRax / ALE does not run at full GTDB scale. Four-quadrant labels exist only at genus rank for the Phase 3 candidate set of ~10K KOs. [src: gene_function_ecological_agora]
+- Gene-neighborhood analysis at scale was deferred. [src: gene_function_ecological_agora] The Bacteroidota PUL scan failed with out-of-memory errors and was deferred for scale, while the Mycobacteriaceae sampled run never started. [src: gene_function_ecological_agora] The PSII gene-neighborhood check found 10.91% with an MGE neighbor, at random baseline. [src: gene_function_ecological_agora]
+- PIC correction for phylogenetic non-independence is not implemented, and cross-phase error propagation is unquantified. [src: gene_function_ecological_agora]
+- The 13.7M atlas scores are exploratory and descriptive by design. [src: gene_function_ecological_agora]
+- MGnify metadata was used only as categorical biome labels with 28% species coverage. [src: gene_function_ecological_agora]
+- BacDive covers 32% of atlas species, and only 4 Cyanobacteriia species. [src: gene_function_ecological_agora]
+- Bootstrap confidence intervals on M22 attribution are deferred (~50hr compute). [src: gene_function_ecological_agora]
 
 ## Slots Into
 
-- [[concepts/gene-function-acquisition-depth]] — Sankoff/M22 acquisition depth, recent-to-ancient function-class signatures, leaf_consistency, the hypothesis verdicts and the NB11 regulatory-versus-metabolic null.
-- [[concepts/horizontal-gene-transfer-driven-innovation]] — the PUL qualified pass, PSII class-rank Innovator-Exchange, the non-phage-borne focal KOs, the Jain 1999 / Burch 2023 direction and exploratory M26 donor inference.
-- [[concepts/taxonomic-resolution-dependent-functional-inference]] — PSII rank-dependence, the narrowing of the mycolic-acid result from family to sub-clades, and the Phase 1A consumer-z clumping that weakens at class rank.
-- [[concepts/sampling-depth-and-downsampling-effects]] — Alm 2006 r ≈ 0.74 not surviving the scale-up from 207 to 18,989 genomes.
-- [[concepts/phylogenetic-confounding-of-pangenome-associations]] — tree-aware Sankoff gain attribution replacing the parent-rank permutation null, and D2 residualization.
-- [[concepts/pangenome-openness-determinants]] — the informative null between M22 acquisition and pangenome openness.
-- [[concepts/two-speed-bacterial-genome]] — CRISPR-Cas versus housekeeping recent-to-ancient ratios as HGT-active versus vertical signatures.
-- [[concepts/composite-functional-annotation]] — mixed regulatory+metabolic KOs carrying the highest Innovator-Exchange rate.
-- [[concepts/ontology-and-category-schema-sensitivity]] — architecture-per-KO medians and architectural concordance.
-- [[concepts/structural-annotation-gap]] — annotation-density bias diagnostics (producer_z versus consumer_z R²).
-- [[concepts/scale-dependent-mobile-element-associations]] — PUL/mycolic gene-neighborhood scans blocked by join scale.
-- [[concepts/confirmatory-exploratory-ecological-association-discordance]] — the Bonferroni pass separating confirmatory tests from reported nulls.
-- [[concepts/adversarial-research-quality-assurance]] — fabricated reviewer citations, the internal residualization-count inconsistency, the Alm 2006 close-reading, post-hoc criterion revisions and the focused-diagnostic discipline.
-- [[concepts/cultivation-collection-bias-in-ecological-genomics]] — uneven BioSample, MGnify and NMDC coverage of species.
-- [[concepts/phenotype-database-coverage-bias]] — BacDive 32% species coverage and the n = 4 Cyanobacteriia anchor.
-- [[concepts/cofitness-network-architecture]] — Producer × Participation categories and the association of architectural diversity with cross-clade exchange.
-- [[concepts/ecotype-environment-gene-content]] — clade-specific gene-function patterns refined by biome consistency, phenotype anchors and within-clade leaf_consistency.
-- [[concepts/environment-embedding-geography]] — AlphaEarth environmental embeddings, k = 10 clustering and their partial coverage.
-- [[concepts/environmental-resistome]] — recent-to-ancient acquisition signatures for β-lactamases, CRISPR-Cas, TCS-HK and housekeeping controls, and pilot AMR consumer z masked by a parent-phylum anchor.
-- [[concepts/pangenome-integration]] — integration of KO presence, pangenome openness, GTDB phylogeny, the Fitness Browser cross-walk and genome-context MGE measurements.
-- [[concepts/homology-search-negative-evidence]] — NB13 found 7 of 33 marker Pfams, including all 4 PSII Pfams, absent from `bakta_pfam_domains`, whereas InterProScan had only 1 zero-coverage marker.
-- [[concepts/evidence-triangulation-for-functional-annotation]] — the bakta/IPS median coverage ratio of 0.102 drove the choice of InterProScan as the authoritative Pfam source.
-- [[concepts/callability-limited-comparative-inference]] — the PSII test would have been structurally impossible on the bakta substrate.
-- [[concepts/genomic-under-representation]] — the long-deferred annotated-fraction adjustment, and the finding that consumer_z carries only a small annotation-density bias (R² = 0.05) that changes no verdict.
-- [[concepts/cross-tenant-data-bridging]] — GTDB `ncbi_isolation_source` redundant with `ncbi_env`, NMDC species-taxid overlap only supplementary, and the `genomad_mobile_elements` table not ingested, forcing Bakta product-keyword MGE matching.
-- [[concepts/lab-field-fitness-concordance]] — the Fitness Browser BBH cross-walk reached only 35 species and served for point-validation only.
-- [[concepts/functional-marker-validation]] — the saccharolytic, glycoside-hydrolase-rich Bacteroidota BacDive profile as a PUL phenotype anchor, phenotype anchoring that was infeasible for Cyanobacteriia at n = 4, the AMR positive control confounded by AMRFinderPlus Pseudomonadota detection bias, and description-matched ribosomal negative controls contaminated by accessory and false-match proteins.
-- [[concepts/chromosomal-and-integrative-gene-transfer]] — focal KOs judged not phage-borne, with ICE and chromosomal-recombination transfer implicated by literature rather than measured, and deep-rank donor identification deferred.
-- [[concepts/multi-omics-integration]] — cross-substrate convergence across phylogenomic scores, environmental metadata, phenotype tables and gene-neighborhood evidence. [src: gene_function_ecological_agora]
+- [[concepts/clade-level-innovation-signals-and-their-rank-dependence]]: PSII is Innovator-Exchange at class rank but STABLE at genus, family and order ranks. [src: gene_function_ecological_agora]
+- [[concepts/horizontal-gene-transfer-inference-metrics-and-control-class-calibration]]: Sankoff d=0.146 at UniRef50 amplified at KO level. [src: gene_function_ecological_agora]
+- [[concepts/complexity-hypothesis-regulatory-versus-metabolic-gene-transfer-asymmetry]]: NB11 shows a small effect, below d ≥ 0.3, which the report reads as consistent with the hypothesis. [src: gene_function_ecological_agora]
+- [[concepts/ecological-and-phenotypic-grounding-of-gene-flow-signatures]]: all three atlas findings ground in expected biomes. [src: gene_function_ecological_agora]
+- [[concepts/mobile-genetic-element-context-of-horizontally-acquired-gene-families]]: near-zero MGE-machinery rates for the hypothesis KO sets. [src: gene_function_ecological_agora]
+- [[concepts/pangenome-openness-and-its-correlates]]: openness does not correlate with recent gains across 894 genera. [src: gene_function_ecological_agora]
+- [[concepts/adversarial-review-pre-registration-and-multiple-testing-discipline]]: 14 of 16 tests survive Bonferroni, and 8 review rounds were integrated. [src: gene_function_ecological_agora]

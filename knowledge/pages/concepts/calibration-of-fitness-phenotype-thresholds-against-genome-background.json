@@ -1,0 +1,91 @@
+{
+ "sections": {
+  "a-fixed-threshold-below-background-is-uninformative": {
+   "claims": {
+    "caulobacter_fur_lipida_loss:n10": "edit",
+    "caulobacter_fur_lipida_loss:n105": "edit",
+    "caulobacter_fur_lipida_loss:n106": "edit",
+    "caulobacter_fur_lipida_loss:n123": "edit",
+    "caulobacter_fur_lipida_loss:n164": "edit",
+    "caulobacter_fur_lipida_loss:n240": "edit",
+    "caulobacter_fur_lipida_loss:n241": "edit",
+    "caulobacter_fur_lipida_loss:n249": "edit",
+    "caulobacter_fur_lipida_loss:n251": "edit",
+    "caulobacter_fur_lipida_loss:n299": "edit",
+    "caulobacter_fur_lipida_loss:n7": "edit",
+    "caulobacter_fur_lipida_loss:n8": "edit",
+    "caulobacter_fur_lipida_loss:n9": "edit",
+    "caulobacter_fur_lipida_loss:n90": "edit",
+    "caulobacter_fur_lipida_loss:n91": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "caulobacter_fur_lipida_loss:n240": "edit",
+    "caulobacter_fur_lipida_loss:n251": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "other-threshold-calibration-cautions": {
+   "claims": {
+    "adp1_triple_essentiality:n312": "edit",
+    "adp1_triple_essentiality:n313": "edit",
+    "adp1_triple_essentiality:n314": "edit",
+    "adp1_triple_essentiality:n315": "edit",
+    "adp1_triple_essentiality:n316": "edit",
+    "costly_dispensable_genes:n44": "edit",
+    "gene_function_ecological_agora:n1472": "edit",
+    "gene_function_ecological_agora:n462": "edit",
+    "gene_function_ecological_agora:n522": "edit",
+    "neon_mag_functional_discovery:n102": "edit",
+    "pathway_capability_dependency:n133": "edit",
+    "pathway_capability_dependency:n134": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "what-a-compendium-can-and-cannot-test": {
+   "claims": {
+    "caulobacter_fur_lipida_loss:n116": "edit",
+    "caulobacter_fur_lipida_loss:n117": "edit",
+    "caulobacter_fur_lipida_loss:n118": "edit",
+    "caulobacter_fur_lipida_loss:n119": "edit",
+    "caulobacter_fur_lipida_loss:n120": "edit",
+    "caulobacter_fur_lipida_loss:n121": "edit",
+    "caulobacter_fur_lipida_loss:n122": "edit",
+    "caulobacter_fur_lipida_loss:n263": "edit",
+    "caulobacter_fur_lipida_loss:n264": "edit",
+    "caulobacter_fur_lipida_loss:n274": "edit",
+    "caulobacter_fur_lipida_loss:n331": "edit",
+    "caulobacter_fur_lipida_loss:n332": "edit",
+    "caulobacter_fur_lipida_loss:n6": "edit",
+    "caulobacter_fur_lipida_loss:n92": "edit",
+    "essential_genome:n69": "edit",
+    "functional_dark_matter:n206": "edit",
+    "functional_dark_matter:n394": "edit",
+    "functional_dark_matter:n641": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

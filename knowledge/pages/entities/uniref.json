@@ -1,0 +1,71 @@
+{
+ "sections": {
+  "key-facts": {
+   "claims": {
+    "berdl_data_atlas:n100": "edit",
+    "berdl_data_atlas:n101": "edit",
+    "berdl_data_atlas:n158": "edit",
+    "berdl_data_atlas:n198": "edit",
+    "berdl_data_atlas:n2": "edit",
+    "berdl_data_atlas:n99": "edit",
+    "gene_function_ecological_agora:n311": "edit",
+    "gene_function_ecological_agora:n317": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "berdl_data_atlas:n100": "edit",
+    "berdl_data_atlas:n101": "edit",
+    "berdl_data_atlas:n198": "edit",
+    "berdl_data_atlas:n99": "edit",
+    "discoveries:n275": "edit",
+    "gene_function_ecological_agora:n292": "edit",
+    "gene_function_ecological_agora:n444": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "uniref50-as-a-substrate-for-family-level-signal": {
+   "claims": {
+    "gene_function_ecological_agora:n292": "edit",
+    "gene_function_ecological_agora:n444": "edit",
+    "gene_function_ecological_agora:n448": "edit",
+    "gene_function_ecological_agora:n478": "edit",
+    "gene_function_ecological_agora:n579": "edit",
+    "gene_function_ecological_agora:n580": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "uniref50-as-an-annotation-bridge": {
+   "claims": {
+    "discoveries:n275": "edit",
+    "discoveries:n286": "edit",
+    "discoveries:n287": "edit",
+    "discoveries:n288": "edit",
+    "discoveries:n289": "edit",
+    "discoveries:n290": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

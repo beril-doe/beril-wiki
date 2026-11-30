@@ -1,0 +1,95 @@
+{
+ "sections": {
+  "known-gap": {
+   "claims": {
+    "berdl_data_atlas:n244": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "berdl_data_atlas:n22": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "limits-of-structural-coverage": {
+   "claims": {
+    "alphafold_msa_annotation:n11": "edit",
+    "alphafold_msa_annotation:n36": "edit",
+    "alphafold_msa_annotation:n52": "edit",
+    "alphafold_msa_annotation:n60": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "the-join-and-its-validation": {
+   "claims": {
+    "berdl_data_atlas:n168": "edit",
+    "berdl_data_atlas:n172": "edit",
+    "berdl_data_atlas:n177": "edit",
+    "berdl_data_atlas:n24": "edit",
+    "berdl_data_atlas:n25": "edit",
+    "berdl_data_atlas:n65": "edit",
+    "berdl_data_atlas:n73": "edit",
+    "berdl_data_atlas:n74": "edit",
+    "berdl_data_atlas:n75": "edit",
+    "berdl_data_atlas:n76": "edit",
+    "berdl_data_atlas:n77": "edit",
+    "berdl_data_atlas:n78": "edit",
+    "berdl_data_atlas:n86": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "the-joined-cohort": {
+   "claims": {
+    "berdl_data_atlas:n243": "edit",
+    "berdl_data_atlas:n79": "edit",
+    "berdl_data_atlas:n80": "edit",
+    "berdl_data_atlas:n81": "edit",
+    "berdl_data_atlas:n82": "edit",
+    "berdl_data_atlas:n83": "edit",
+    "berdl_data_atlas:n84": "edit",
+    "berdl_data_atlas:n85": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "why-structure-matters-for-dark-genes": {
+   "claims": {
+    "functional_dark_matter:n348": "edit",
+    "functional_dark_matter:n559": "edit",
+    "functional_dark_matter:n757": "edit",
+    "truly_dark_genes:n125": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

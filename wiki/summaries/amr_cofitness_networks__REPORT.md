@@ -1,128 +1,112 @@
 ---
 type: "Summary"
-description: "Pan-bacterial analysis of antimicrobial-resistance gene cofitness support networks across 28 Fitness Browser organisms, covering ICA module membership, InterProScan GO enrichment, organism-versus-mechanism specificity, and the unresolved split between co-regulation and shared dispensability."
+description: "Summary of the project AMR Co-Fitness Support Networks."
 doc_type: "short"
 full_text: "sources/amr_cofitness_networks__REPORT.md"
 ---
 # AMR Co-Fitness Support Networks
 
-## Overview
-
-This report presents a pan-bacterial analysis of antimicrobial-resistance (AMR) gene cofitness support networks across 28 organisms using Fitness Browser fitness matrices, ICA (independent component analysis) fitness modules, AMR catalogs, and InterProScan functional annotations. It identifies organism-specific support-network structure, larger-than-average AMR-containing modules, and enrichment for flagellar motility and amino acid biosynthesis, while emphasizing that enrichment may reflect shared dispensability under laboratory conditions rather than direct co-regulation. [src: amr_cofitness_networks]
+This report asks what supports antimicrobial resistance (AMR) genes in cofitness networks and ICA (independent component analysis) fitness modules from the Fitness Browser (FB). It finds that support networks are enriched for flagellar motility and amino acid biosynthesis, and that organism, not resistance mechanism, shapes them. The enrichment may reflect shared dispensability in laboratory conditions rather than co-regulation, and the report says a fitness-matched permutation is needed to distinguish the two. That test is still unresolved. The analysis uses the full intersection of 28 organisms with AMR genes, fitness matrices and ICA modules; some results cover smaller organism subsets. The report calls this the first pan-bacterial mapping of AMR co-fitness neighborhoods across 28 organisms. [src: amr_cofitness_networks]
 
 ## Key Findings
 
-### AMR genes occupy large, conserved modules
+### Module membership
 
-Of 801 AMR genes with fitness data, 192 (24%) were assigned to ICA fitness modules. AMR-containing modules had a median of 46 genes versus 27 genes in non-AMR modules, a significant difference by MWU (Mann–Whitney U) test (p = 1.7×10⁻⁸). There were 136 unique module families containing AMR genes, and 208/209 (99%) AMR gene-module assignments were in cross-organism conserved module families. Module size did not differ between efflux and enzymatic AMR mechanisms (both median 48, MWU p = 0.91). The report reads the conserved-family result as a sign of ancient regulatory relationships. That reading is the report's own. The 99% figure has an explicit denominator of 208/209 AMR gene-module assignments, not the 136 module families. A report figure compares module sizes and AMR mechanism coverage (`figures/amr_module_analysis.png`). [src: amr_cofitness_networks]
+AMR genes sit in large modules, though few are assigned to modules. Only 24% of AMR genes (192/801) are in ICA modules, and those modules have a median of 46 genes versus 27 for non-AMR modules (MWU, Mann-Whitney U, p = 1.7×10⁻⁸). The report reads this as AMR genes sitting in large, multi-function cellular programs. It regards the module-size result as robust to the dispensability confound, because ICA captures condition-specific co-regulation rather than shared mean fitness. AMR genes that land in modules are in larger, cross-organism conserved modules, which the report interprets as broad programs with genuine co-regulatory structure. Of the AMR gene-module assignments, 99% (208/209) fall in cross-organism conserved module families, which the report reads as ancient regulatory relationships. AMR genes occur in 136 unique module families. Module size does not differ between efflux and enzymatic mechanisms (both 48, p = 0.91). The output files hold 818 AMR gene-to-module assignments and 209 AMR-containing modules. The second notebook covers AMR genes in ICA modules, module size comparison and family membership. [src: amr_cofitness_networks]
 
-### Cofitness networks are extensive
+### Support network scale
 
-The analysis included 28 organisms with AMR genes, fitness matrices, and ICA modules. Among 801 AMR genes with fitness data, 769 (96%) had at least one extra-operon cofitness partner at |r| > 0.3. The dataset contained 180,370 total cofitness partners, of which 179,375 were extra-operon; only 0.6% were excluded as near-operon pairs. Mean support-network sizes were 233 genes at |r| > 0.3, 110 at |r| > 0.4, and 71 at |r| > 0.5. [src: amr_cofitness_networks]
+Of 801 AMR genes with fitness data, 769 (96%) have at least one extra-operon cofitness partner at |r| > 0.3. There are 180,370 cofitness partners in total and 179,375 extra-operon partners, so only 0.6% are excluded as near-operon. Mean support-network size is 233 genes at |r|>0.3, 110 at |r|>0.4 and 71 at |r|>0.5. The report notes that the 233-gene networks include many weak associations and need confirmation at |r| > 0.4. [src: amr_cofitness_networks]
 
-### InterProScan annotations reveal functional enrichment
+Network size does not track fitness cost. Spearman rho is −0.006 (p = 0.87, N = 769). The same holds within mechanisms: efflux rho = −0.049, enzymatic +0.038, metal −0.031, all p > 0.4. So neighborhood size does not explain the uniform cost of resistance (+0.086 from amr_fitness_cost). The report suggests this null may reflect insufficient variance in fitness cost across genes. [src: amr_cofitness_networks]
 
-Using [[entities/interproscan]] GO (Gene Ontology) annotations, the analysis detected significant enrichment in AMR cofitness neighborhoods. InterProScan provided 68% gene coverage, reported as 3.6× better than the old SEED annotations. Among GO terms enriched in at least 3 organisms at FDR (false discovery rate) < 0.05, the top signals were flagellum-dependent cell motility (GO:0071973; 5 organisms; mean OR 4.7), flagellum assembly (GO:0044780; 5 organisms; mean OR 5.3), bacterial-type flagellum (GO:0009288; 4 organisms; mean OR 4.9), flagellum-dependent swarming (GO:0071978; 4 organisms; mean OR 5.0), histidine biosynthesis (GO:0000105; 3 organisms; mean OR 5.3), and tryptophan biosynthesis (GO:0000162; 3 organisms; mean OR 5.3). A report figure shows GO-term enrichment in AMR support networks (`figures/go_enrichment_interproscan.png`). [src: amr_cofitness_networks]
+### Functional enrichment
 
-The old SEED/KEGG annotation analysis found 0/280 significant enrichment tests at FDR < 0.05, whereas InterProScan GO found 35/3,193 significant tests. The report therefore treats annotation quality as critical for genome-wide cofitness functional analysis, while noting that the enrichment categories may be artifacts of shared dispensability under the experimental conditions. Separately, an old-SEED permutation analysis yielded 23 significant results among 250 tests, with membrane/cell wall as the top signal (24%, fold 1.12). This permutation result is distinct from the old-SEED 0/280 enrichment result. [src: amr_cofitness_networks]
+With InterProScan GO annotations (68% gene coverage, 3.6× better than old SEED), the report detects significant enrichment in AMR cofitness neighborhoods. Six GO terms are enriched in at least 3 organisms (FDR, false discovery rate, <0.05): [src: amr_cofitness_networks]
 
-By mechanism, efflux AMR genes showed the strongest enrichment for amino acid biosynthesis, including histidine biosynthesis in 6 organisms and tryptophan biosynthesis in 5 organisms. Metal-resistance genes showed stronger chemotaxis enrichment in 4 organisms, but no GO term was significantly mechanism-specific after FDR correction. The mechanism-specific GO analysis produced 212 significant results among 9,244 tests at FDR < 0.05. Its top signal was efflux-associated histidine biosynthesis in 6 organisms. This analysis tests for enrichment within mechanism-defined support networks, not for significant differences between mechanisms. [src: amr_cofitness_networks]
+| GO term | Description | Organisms | Mean OR (odds ratio) |
+|---|---|---|---|
+| GO:0071973 | Flagellum-dependent cell motility | 5 | 4.7 [src: amr_cofitness_networks] |
+| GO:0044780 | Flagellum assembly | 5 | 5.3 [src: amr_cofitness_networks] |
+| GO:0009288 | Bacterial-type flagellum | 4 | 4.9 [src: amr_cofitness_networks] |
+| GO:0071978 | Flagellum-dependent swarming | 4 | 5.0 [src: amr_cofitness_networks] |
+| GO:0000105 | Histidine biosynthesis | 3 | 5.3 [src: amr_cofitness_networks] |
+| GO:0000162 | Tryptophan biosynthesis | 3 | 5.3 [src: amr_cofitness_networks] |
 
-### Support networks are more organism-specific than mechanism-specific
+The notebook testing this (H1 with InterProScan GO) reports flagellar and biosynthesis enrichment. An earlier notebook testing H1 and H3 with old SEED annotations gave a null result. [src: amr_cofitness_networks]
 
-Different AMR mechanisms within the same organism shared more support partners than the same mechanism across organisms. The mean Jaccard similarity of GO terms was 0.375 for cross-mechanism comparisons within the same organism and 0.207 for within-mechanism comparisons across organisms; the difference was highly significant (MWU p = 4.3×10⁻¹³). The report interprets this as evidence that each organism’s regulatory, metabolic, and signaling architecture shapes AMR support networks more strongly than resistance-mechanism class. The report gives an example: an efflux pump in *Pseudomonas* shares more cofitness partners with a beta-lactamase in the same *Pseudomonas* than with an efflux pump in *Shewanella*. A report figure presents the Jaccard comparison (`figures/jaccard_go_comparison.png`). [src: amr_cofitness_networks]
+By mechanism, efflux AMR genes show the strongest amino acid biosynthesis enrichment (histidine in 6 organisms, tryptophan in 5). Metal resistance genes show stronger chemotaxis enrichment (4 organisms). No GO term is significantly mechanism-specific after FDR correction. Histidine biosynthesis is the only hint (efflux 68% vs metal 30%, p = 0.013 uncorrected, q = 0.18 after FDR). [src: amr_cofitness_networks]
 
-The conserved core across mechanisms included transmembrane transport in 87–100% of organisms, signal transduction in 87–100%, transcription regulation in 96–100%, and phosphorelay signaling in 91–100%. Flagellar motility occurred in 53–61% of organisms and amino acid biosynthesis in 30–73%. Histidine biosynthesis showed the only hint of mechanism specificity, with efflux at 68% versus metal resistance at 30% (p = 0.013 uncorrected; q = 0.18 after FDR), so it is not significant after correction. A report figure shows a GO-term conservation heatmap by AMR mechanism (`figures/go_conservation_heatmap.png`). [src: amr_cofitness_networks]
+The conserved core across mechanisms includes transmembrane transport (87–100% of organisms), signal transduction (87–100%), transcription regulation (96–100%) and phosphorelay signaling (91–100%). Flagellar motility (53–61%) and amino acid biosynthesis (30–73%) form a second tier. Broad GO terms such as transmembrane transport and membrane appear in nearly all support networks and genomes, which may mask more specific signals. [src: amr_cofitness_networks]
 
-The annotation comparison strengthened the organism-specificity result: within-mechanism Jaccard similarity increased from 0.069 with old KEGG annotations to 0.207 with InterProScan GO, while cross-mechanism similarity increased from 0.249 to 0.375. The cross-mechanism-versus-within-mechanism comparison had p = 1.0 with old KEGG annotations and p = 4.3×10⁻¹³ with InterProScan GO. The report calls the within-mechanism increase 3× higher and the cross-mechanism increase 1.5× higher. The old KEGG analysis reported two FDR-significant mechanism-specific terms (lipoprotein and toluene tolerance), whereas InterProScan GO reported zero. The report's comparison table gives coverage as 40–80% per organism (variable) for old annotations and 60% uniform across all genes for InterProScan GO. The 60% table value differs from the 68% gene-coverage statement elsewhere in the report, and the report does not reconcile the two. [src: amr_cofitness_networks]
+Pfam coverage is 88%, versus 68% for GO. The report proposes that Pfam domain-level enrichment may reveal more specific support-network functions than broad GO terms. [src: amr_cofitness_networks]
 
-### Network size does not predict AMR fitness cost
+Energy metabolism is not enriched (0/25 organisms, fold 0.91 in the permutation test). The report attributes this to energy metabolism being useful in laboratory conditions. [src: amr_cofitness_networks]
 
-Support-network size was not correlated with AMR gene fitness cost: Spearman rho = −0.006, p = 0.87, N = 769. Within mechanisms, correlations were rho = −0.049 for efflux, rho = +0.038 for enzymatic resistance, and rho = −0.031 for metal resistance; all p > 0.4. The report also states that the uniform resistance cost was +0.086 and was not explained by co-regulatory-neighborhood size. A report figure plots support-network size against AMR fitness cost (`figures/network_size_vs_fitness.png`). [src: amr_cofitness_networks]
+### Organism versus mechanism
 
-### Interpretation of the enrichment signal remains unresolved
+Different AMR mechanisms within one organism share more GO terms than the same mechanism across organisms. Mean GO Jaccard is 0.375 across mechanisms in the same organism, read as 38% shared. It is 0.207 for the same mechanism across organisms, read as 21% shared. The difference is highly significant (MWU p = 4.3×10⁻¹³). The report concludes that the organism's regulatory wiring shapes AMR support networks far more than mechanism does. Its example is that a *Pseudomonas* efflux pump shares more cofitness partners with a *Pseudomonas* beta-lactamase than with a *Shewanella* efflux pump. [src: amr_cofitness_networks]
 
-The flagellar motility, chemotaxis, and amino acid biosynthesis enrichment supports two interpretations: genuine co-regulation through shared transcription factors or signaling cascades, or shared dispensability under Fitness Browser laboratory conditions. Fitness Browser experiments generally use shaken liquid culture, where flagella and chemotaxis may be unnecessary, and often use rich or defined media with amino acid supplements, where biosynthesis may be redundant; AMR genes are similarly dispensable without antibiotics. [src: amr_cofitness_networks]
+The report regards this organism-specificity as robust to the dispensability confound. Whatever makes AMR genes correlate with their partners, each organism has its own characteristic set of dispensable or co-varying genes. It calls this a genuine structural property of genome organization, not an artifact of the enrichment categories. It sees this as consistent with compensation integrating AMR genes into whatever programs the organism already has. [src: amr_cofitness_networks]
 
-Evidence favoring the shared-dispensability interpretation includes enrichment for categories expected to be dispensable in shaken-flask culture, absence of energy-metabolism enrichment in 0/25 organisms with a permutation-test fold of 0.91, and the fact that the reported permutation matched conservation class but not mean fitness level. A fitness-matched permutation drawing random non-AMR genes with the same mean-fitness distribution, including the −0.05 to +0.05 range proposed in the report, is identified as the key test. The report notes that, had the random genes been drawn with the same slightly-positive fitness distribution as AMR genes, the flagellar enrichment might disappear entirely. The decision rules are stated as follows. If random slightly-positive non-AMR genes also show flagellar enrichment in their cofitness neighborhoods, shared dispensability (Interpretation B) is correct. If AMR genes uniquely enrich for flagella even among genes with similar fitness, co-regulation (Interpretation A) is supported. The report calls this the single most important follow-up analysis. [src: amr_cofitness_networks]
+The cross-organism conservation notebooks tested H4 with old KEGG annotations and then with InterProScan GO, where organism-specificity was confirmed. [src: amr_cofitness_networks]
 
-Pearson correlation removes each gene’s mean fitness before correlating profiles, so uniformly slightly positive fitness values alone would produce zero correlation. However, dispensable genes can still share condition-responsive patterns, such as greater dispensability under nutrient-rich conditions and lower dispensability under starvation, without being directly co-regulated. [src: amr_cofitness_networks]
+The report ties this to amr_fitness_cost. There, resistance mechanism predicts conservation (metal 44% accessory vs efflux 13%) but not cost. The report's reading is that cost follows the organism's gene content and growth context, while conservation follows the mechanism's acquisition history. [src: amr_cofitness_networks]
 
-The organism-specificity result is described as robust to the dispensability confound because the comparison of Jaccard similarities concerns the relative organization of support networks: different mechanisms within one organism shared more partners (J = 0.375) than the same mechanism across organisms (J = 0.207, p = 4.3×10⁻¹³). The report relates this to the contrast between mechanism-dependent conservation and cost: metal resistance was 44% accessory versus 13% for efflux, while mechanism did not explain fitness cost. These conservation and cost figures come from the `amr_fitness_cost` project. The report's own explanation is that the organism's gene content and growth context set the cost, whereas the mechanism's acquisition history sets conservation. [src: amr_cofitness_networks]
+### Annotation quality
 
-The ICA module-size result is also described as robust: AMR-containing modules had median size 46 versus 27 for non-AMR modules (p = 1.7×10⁻⁸), and ICA decomposition was interpreted as capturing condition-specific co-regulation rather than only shared mean fitness. [src: amr_cofitness_networks]
+The report concludes that annotation quality decided whether the signal was detectable. InterProScan GO turned a null result into a significant one, which the report takes to show that legacy annotations are insufficient for functional genomics. [src: amr_cofitness_networks] The columns below are old annotations (SEED/KEGG, as each claim labels them) versus InterProScan GO.
+
+| Measure | Old annotation | InterProScan GO |
+|---|---|---|
+| Coverage (old SEED/KEGG) | 40–80% per organism, variable | 60% uniform across all genes [src: amr_cofitness_networks] |
+| Significant tests (FDR<0.05) | 0 / 280 | 35 / 3,193 [src: amr_cofitness_networks] |
+| GO terms in ≥3 organisms | 0 | 6 [src: amr_cofitness_networks] |
+| Within-mechanism Jaccard | 0.069 | 0.207 (3× higher) [src: amr_cofitness_networks] |
+| Cross-mechanism Jaccard | 0.249 | 0.375 (1.5× higher) [src: amr_cofitness_networks] |
+| Cross > within p-value (old KEGG) | 1.0 | 4.3×10⁻¹³ [src: amr_cofitness_networks] |
+| Mechanism-specific terms, FDR<0.05 (old KEGG) | 2 (lipoprotein, toluene tolerance) | 0 [src: amr_cofitness_networks] |
+
+Two other analyses are on record. Old-SEED permutation enrichment gave 23 significant tests of 250, with membrane/cell wall on top (24%, fold 1.12). The mechanism-specific GO analysis gave 212 significant tests of 9,244, led by efflux histidine biosynthesis in 6 organisms. The report concludes that genome-wide cofitness analyses need high-coverage, uniformly computed annotations, and that InterProScan on pangenome cluster representatives provides them. [src: amr_cofitness_networks]
 
 ### Literature context
 
-The report credits Sagawa et al. (2017) with showing that cofitness recovers transcriptional regulatory relationships in 24 bacteria. It still leaves open whether its own AMR–motility signal reflects regulation or shared dispensability. It cites Martinez & Rojo (2011) as a review linking metabolism and intrinsic resistance, in which global metabolic regulators modulate antibiotic susceptibility; this framework would support the findings only if the co-regulation interpretation is correct. It cites Olivares Pacheco et al. (2017) as showing that efflux-pump costs in *P. aeruginosa* are metabolic, arising from proton-motive-force (PMF) drain and offset by metabolic rewiring. The report's PMF-competition explanation for efflux–flagellar cofitness (both use PMF) remains a hypothesis confounded by shared dispensability. It cites Eckartt et al. (2024, Nature) as finding compensatory mutations that target the same functional pathway as the resistance mutation. The report calls its organism-specificity finding consistent with this, which is an interpretive link rather than a direct test. [src: amr_cofitness_networks]
+The report places its results beside prior work. Sagawa et al. (2017) validated that cofitness recovers transcriptional regulatory relationships in 24 bacteria. Martinez & Rojo (2011) reviewed the link between metabolism and intrinsic resistance, noting that global metabolic regulators modulate antibiotic susceptibility. The report says this framework supports its findings only if the co-regulation interpretation is correct. Olivares Pacheco et al. (2017) showed that efflux pump costs in *P. aeruginosa* are metabolic (PMF drain) and compensated by metabolic rewiring. The report proposes PMF competition as an explanation for efflux–flagellar cofitness, since both use PMF, but shared dispensability could produce the same signal. Eckartt et al. (2024, Nature) identified compensatory mutations targeting the same functional pathway as the resistance mutation. Nichols et al. (2011, Cell) showed that condition-dependent fitness profiles reveal gene function in *E. coli*. The report's caveat to that principle is that functional enrichment in cofitness neighborhoods can reflect shared laboratory context rather than co-regulation. [src: amr_cofitness_networks]
 
-The report credits Nichols et al. (2011, Cell) with showing that condition-dependent fitness profiles reveal gene function in *E. coli*. It accepts the general principle but adds a caveat from its own analysis: functional enrichment in cofitness neighborhoods can reflect shared experimental context (laboratory conditions) rather than biological co-regulation. [src: amr_cofitness_networks]
+## Data and Methods
 
-## Caveats and Limitations
+The report draws GO terms, Pfam domains and KEGG orthology for FB gene clusters from the kbase_ke_pangenome tables interproscan_go, interproscan_domains and bakta_annotations. Fitness profiles come from cached kescience_fitnessbrowser matrices. Other projects supply the AMR gene catalog, per-gene fitness costs, ICA modules, module families, cached matrices and the FB-to-pangenome mapping. [src: amr_cofitness_networks]
 
-- The flagellar and biosynthesis enrichment may reflect shared “useless under laboratory conditions” status rather than mechanistic co-regulation. A permutation matched on mean fitness level, rather than only conservation class, is required to distinguish these explanations. [src: amr_cofitness_networks]
-- Cofitness is not equivalent to co-regulation: high cofitness indicates shared fitness phenotypes, not direct transcriptional control. Missing fitness values were treated as zero in z-score space through `np.nan_to_num`, which approximates but does not equal pairwise-complete Pearson correlation; the report considers the dense Fitness Browser matrices unlikely to substantially alter conclusions. [src: amr_cofitness_networks]
-- GO-term granularity may obscure specific signals because broad categories such as transmembrane transport and membrane functions appear in nearly all support networks and genomes. [src: amr_cofitness_networks]
-- At |r| > 0.3, the mean support network contains 233 genes and therefore includes many weak associations; confirmation at |r| > 0.4 is needed. [src: amr_cofitness_networks]
-- The null result for the relationship between network size and fitness cost may reflect insufficient variance in fitness cost across genes. [src: amr_cofitness_networks]
-- The 28 organisms are lab-adapted, phylogenetically biased, include many Pseudomonas organisms, and have limited ecological diversity. [src: amr_cofitness_networks]
-- The operon-exclusion heuristic uses a 5-ORF exclusion zone based on matrix row index position as a proxy for genomic proximity. Row position may not reliably reflect chromosomal gene order. Genomic `begin`, `end`, and `strand` columns were loaded in the annotation data and could support a proper coordinate-based exclusion in future work. Only 0.6% of pairs were excluded by the current heuristic. [src: amr_cofitness_networks]
-- The most important follow-up analyses are fitness-matched permutations; cofitness computed separately for antibiotic and standard-growth conditions; direct assessment of mean fitness for flagellar knockouts; Pfam-domain enrichment; and testing other conditionally dispensable gene classes such as phage-defense and secondary-metabolite genes. [src: amr_cofitness_networks]
+Generated tables include InterProScan GO (438,000 rows), Pfam (228,672) and Bakta KEGG (41,611) annotations for FB gene clusters. Enrichment outputs hold 3,193 per-organism GO results and 9,244 per-mechanism GO results. Further tables hold 1,078 mechanism × organism GO presence rows and 47,327 hub genes that partner with multiple AMR genes. The Jaccard comparisons hold 956 within-mechanism cross-organism rows and 71 cross-mechanism within-organism rows. The first notebook covers organism intersection, cofitness computation, operon exclusion and annotation. [src: amr_cofitness_networks]
 
-## Proposed Follow-up Analyses
+## Caveats and Open Work
 
-The report marks a fitness-matched permutation as critical. It would draw random non-AMR genes matched on mean fitness level, not just conservation class. If random genes with fitness between −0.05 and +0.05 also show flagellar or biosynthesis enrichment in their cofitness neighborhoods, the enrichment is a shared-dispensability artifact. If AMR genes still enrich uniquely among fitness-matched genes, the co-regulation interpretation is supported. [src: amr_cofitness_networks]
+The enrichment may reflect shared dispensability under laboratory conditions rather than genuine co-regulation. The report says its cofitness analysis identifies functional categories, but leaves open whether the AMR–motility signal is regulation or shared dispensability. It makes this a general caveat: genes dispensable under experimental conditions may show artifactual co-regulation in any cofitness study of lab-grown organisms. The report offers two readings of the flagellar, chemotaxis and biosynthesis enrichment. [src: amr_cofitness_networks]
 
-A second proposed test computes cofitness separately for antibiotic conditions and for standard growth. If AMR–flagella cofitness is specifically elevated under antibiotic stress, and not only under standard growth, that would support a regulatory connection rather than shared dispensability. [src: amr_cofitness_networks]
+- Co-regulation: shared transcription factors or signaling cascades co-control resistance, motility and biosynthesis, giving condition-specific cofitness. [src: amr_cofitness_networks]
+- Shared dispensability: FB experiments use shaken liquid culture, where flagella are useless, and often supplemented media, where biosynthesis is redundant. [src: amr_cofitness_networks] Nearly all FB experiments use shaken liquid culture, where flagella are useless. [src: amr_cofitness_networks] Most use rich or defined media with amino acid supplements, where biosynthesis is redundant. [src: amr_cofitness_networks] AMR genes (no antibiotics present), flagellar genes and amino acid biosynthesis genes are then all metabolic burdens, with modestly positive knockout fitness across most experiments. [src: amr_cofitness_networks] The cofitness signal would reflect membership in a laboratory-dispensable class, not a mechanistic link. [src: amr_cofitness_networks]
 
-The report also proposes checking flagellar gene dispensability directly, by testing whether flagellar gene knockouts show positive mean fitness across Fitness Browser (FB) experiments. Positive values would make the shared-dispensability explanation plausible. Near-zero or negative values would strengthen the co-regulation interpretation. This check has not yet been done. [src: amr_cofitness_networks]
+The report argues the enriched categories favor shared dispensability, because motility, chemotaxis and biosynthesis would be dispensable in shaken flask culture. [src: amr_cofitness_networks]
 
-Pfam domain annotations cover 88% of genes, compared with 68% for GO. The report therefore proposes domain-level enrichment as a way to reveal more specific support-network functions than broad GO terms can. [src: amr_cofitness_networks]
+The permutation test matched random genes by conservation class but not by mean fitness level. The report suggests flagellar enrichment might disappear entirely if random genes were drawn with the slightly positive fitness distribution of AMR genes. Pearson r subtracts each gene's mean fitness, so uniformly slightly positive genes alone would show zero correlation. Cofitness therefore needs condition-specific covariation, but dispensable genes could share responses to nutrient richness or starvation without being co-regulated. [src: amr_cofitness_networks]
 
-A final proposal extends the test to other dispensable gene classes, such as phage-defense genes, secondary-metabolite genes, or other condition-specific classes. If those classes show the same cofitness patterns as AMR genes, the signal is a general feature of dispensable genes under laboratory conditions rather than something specific to AMR. [src: amr_cofitness_networks]
+The key unresolved test is a fitness-matched permutation. It would draw random non-AMR genes with the same mean fitness distribution (−0.05 to +0.05) and match on fitness level, not just conservation. If random slightly-positive genes also show flagellar enrichment, shared dispensability is correct. If AMR genes uniquely enrich for flagella even among fitness-matched genes, co-regulation is supported. The report calls this its most important follow-up: random non-AMR genes matched on mean fitness level, with flagellar/biosynthesis enrichment among genes with fitness between −0.05 and +0.05 read as a shared-dispensability artifact. Enrichment unique to AMR genes among fitness-matched genes would support the co-regulation interpretation. [src: amr_cofitness_networks]
 
-## Data Sources and Outputs
+Other proposed analyses:
+- Compute cofitness separately for antibiotic conditions and standard growth; AMR–flagella cofitness elevated specifically under antibiotic stress would support a regulatory connection. [src: amr_cofitness_networks]
+- Check flagellar knockout mean fitness across FB experiments; positive fitness would make shared dispensability plausible, while near-zero or negative fitness would strengthen co-regulation. [src: amr_cofitness_networks]
+- Test phage defense, secondary metabolite and other condition-specific gene classes for AMR-like cofitness patterns; if they match, the signal is a general feature of lab-dispensable genes, not AMR-specific. [src: amr_cofitness_networks]
 
-- [[entities/kbase-ke-pangenome]] supplied InterProScan GO terms and Pfam domains (`interproscan_go`, `interproscan_domains`) plus `bakta_annotations` (KEGG orthology) for FB gene clusters. [src: amr_cofitness_networks]
-- [[entities/kescience-fitnessbrowser]] supplied fitness profiles for cofitness computation through cached matrices. [src: amr_cofitness_networks]
-- The AMR gene catalog (`amr_fitness_cost/data/amr_genes_fb.csv`) and per-gene fitness costs (`amr_fitness_cost/data/amr_fitness_noabx.csv`) came from the `amr_fitness_cost` project. [src: amr_cofitness_networks]
-- ICA module membership came from `fitness_modules/data/modules/`. [src: amr_cofitness_networks]
-- The FB-to-pangenome cluster mapping came from `conservation_vs_fitness/data/fb_pangenome_link.tsv`. [src: amr_cofitness_networks]
-
-Generated tables and their row counts were as follows. [src: amr_cofitness_networks]
-- `amr_cofitness_partners.csv`: 180,370 rows, covering all cofitness partners at |r|>0.3 with annotations.
-- `amr_module_membership.csv`: 818 rows of AMR gene-to-ICA-module assignments.
-- `amr_modules_characterized.csv`: 209 rows of AMR-containing modules with their properties.
-- `fb_interproscan_go.csv`: 438,000 rows of InterProScan GO terms for FB gene clusters.
-- `fb_interproscan_pfam.csv`: 228,672 rows of InterProScan Pfam domains.
-- `fb_bakta_kegg.csv`: 41,611 rows of Bakta KEGG orthology.
-- `go_enrichment_interproscan.csv`: 3,193 rows of per-organism GO enrichment results.
-- `mechanism_go_enrichment.csv`: 9,244 rows of per-mechanism GO enrichment results.
-- `go_conservation_by_mechanism.csv`: 1,078 rows of GO-term presence by mechanism × organism.
-- `hub_support_genes.csv`: 47,327 rows of hub genes, meaning genes that partner multiple AMR genes.
-- `jaccard_go_within_mechanism.csv`: 956 rows of cross-organism, within-mechanism GO Jaccard values.
-- `jaccard_go_cross_mechanism.csv`: 71 rows of within-organism, cross-mechanism GO Jaccard values.
-
-The notebook record shows three analysis outcomes. `03_support_networks.ipynb` ran the H1/H3 support-network analysis with old SEED annotations and produced a null result. `03b_enrichment_interproscan.ipynb` reran H1 with InterProScan GO and found flagellar and biosynthesis enrichment. `04b_cross_organism_interproscan.ipynb` ran H4 with InterProScan GO and confirmed organism-specificity. [src: amr_cofitness_networks]
-
-Report figures: [src: amr_cofitness_networks]
-- `amr_module_coverage.png`: ICA module coverage of AMR genes by organism.
-- `amr_module_analysis.png`: AMR versus non-AMR module sizes, and mechanism coverage.
-- `cofitness_threshold_sensitivity.png`: network size against cofitness threshold.
-- `support_network_enrichment.png`: the old SEED-based enrichment heatmap (null result).
-- `go_enrichment_interproscan.png`: InterProScan GO enrichment (significant result).
-- `network_size_vs_fitness.png`: H3 scatter of network size against fitness cost.
-- `go_conservation_heatmap.png`: GO-term conservation by mechanism across organisms.
-- `jaccard_go_comparison.png`: organism-specific versus mechanism-specific Jaccard similarity.
-- `conserved_kegg_by_mechanism.png`: old KEGG conservation by mechanism.
+Other limits:
+- Even without the dispensability confound, high cofitness implies shared fitness phenotypes, not direct transcriptional co-regulation. [src: amr_cofitness_networks]
+- The cofitness computation treats missing values as zero in z-score space (np.nan_to_num), which approximates but does not equal pairwise-complete Pearson correlation. [src: amr_cofitness_networks] The report considers this unlikely to affect conclusions for the relatively dense FB matrices. [src: amr_cofitness_networks]
+- The 5-ORF operon exclusion zone uses matrix row index as a proxy for genomic proximity, which may not reflect chromosomal gene order. [src: amr_cofitness_networks] The annotation data include begin, end and strand columns that could support coordinate-based exclusion in future work. [src: amr_cofitness_networks]
+- The 28 organisms are lab-adapted, phylogenetically biased (many Pseudomonas) and limited in ecological diversity. [src: amr_cofitness_networks]
 
 ## Slots Into
 
-- [[concepts/condition-specific-fitness]] — cofitness neighborhoods may capture condition-specific shared dispensability rather than direct co-regulation, and the report specifies fitness-matched and condition-specific tests to resolve this. [src: amr_cofitness_networks]
-- [[concepts/gene-essentiality]] — AMR, flagellar, and biosynthetic gene fitness phenotypes under laboratory conditions are central to interpreting the enrichment and the null network-size–cost relationship. [src: amr_cofitness_networks]
-- [[concepts/pangenome-integration]] — InterProScan GO annotation of pangenome cluster representatives improved coverage and transformed legacy annotation null results into detectable functional enrichment. [src: amr_cofitness_networks]
-- [[concepts/cofitness-network-architecture]] — AMR genes sit in larger, cross-organism conserved ICA modules and have many extra-operon cofitness partners. Their support networks are organized more by organism than by mechanism. [src: amr_cofitness_networks]
-- [[concepts/fitness-matched-null-models]] — the permutation matched conservation class but not mean fitness. The report names a fitness-matched permutation as the key test separating co-regulation from shared dispensability. [src: amr_cofitness_networks]
-- [[concepts/ontology-and-category-schema-sensitivity]] — old SEED/KEGG annotations gave 0/280 significant enrichment tests versus 35/3,193 with InterProScan GO. The annotation switch also moved the organism-specificity comparison from p = 1.0 to p = 4.3×10⁻¹³. [src: amr_cofitness_networks]
-- [[concepts/cross-species-fitness-transferability]] — the same AMR mechanism shares fewer cofitness GO terms across organisms (0.207) than different mechanisms within one organism (0.375), which limits how well support networks transfer across species. [src: amr_cofitness_networks]
-- [[concepts/antimicrobial-resistance-fitness-cost]] — support-network size does not predict AMR fitness cost, and the report ties cost to organism context rather than mechanism. [src: amr_cofitness_networks]
+- [[concepts/shared-dispensability-as-a-confound-in-cofitness-enrichment]]: the dispensability caveat and the proposed fitness-matched permutation. [src: amr_cofitness_networks]
+- [[concepts/annotation-coverage-and-resolution-in-genome-wide-cofitness-analysis]]: the old annotations versus InterProScan GO comparison. [src: amr_cofitness_networks]
+- [[concepts/organism-specific-versus-mechanism-specific-wiring-of-amr-support-networks]]: the Jaccard comparison favoring organism. [src: amr_cofitness_networks]
+- [[concepts/amr-genes-in-ica-fitness-modules]]: module membership and size. [src: amr_cofitness_networks]
+- [[concepts/functional-composition-of-antimicrobial-resistance-cofitness-support-networks]]: the conserved core and second-tier categories. [src: amr_cofitness_networks]

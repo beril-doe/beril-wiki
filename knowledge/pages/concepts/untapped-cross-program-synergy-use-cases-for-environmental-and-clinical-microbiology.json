@@ -1,0 +1,79 @@
+{
+ "sections": {
+  "lead": {
+   "claims": {
+    "berdl_data_atlas:n180": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "supporting-evidence-from-other-reports": {
+   "claims": {
+    "acinetobacter_adp1_explorer:n74": "edit",
+    "amr_pangenome_atlas:n85": "edit",
+    "enigma_carbon_census_1:n161": "edit",
+    "env_embedding_explorer:n90": "edit",
+    "microbeatlas_metal_ecology:n422": "edit",
+    "nmdc_community_metabolic_ecology:n23": "edit",
+    "nmdc_community_metabolic_ecology:n24": "edit",
+    "oak_ridge_cultivation_gap:n99": "edit",
+    "phb_granule_ecology:n82": "edit",
+    "prophage_ecology:n100": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "validation-needed": {
+   "claims": {
+    "amr_environmental_resistome:n122": "edit",
+    "amr_pangenome_atlas:n50": "edit",
+    "berdl_data_atlas:n180": "edit",
+    "berdl_data_atlas:n241": "edit",
+    "prophage_ecology:n135": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "why-these-bridges": {
+   "claims": {
+    "alphafold_msa_annotation:n60": "edit",
+    "berdl_data_atlas:n149": "edit",
+    "berdl_data_atlas:n167": "edit",
+    "berdl_data_atlas:n168": "edit",
+    "berdl_data_atlas:n17": "edit",
+    "berdl_data_atlas:n18": "edit",
+    "berdl_data_atlas:n19": "edit",
+    "berdl_data_atlas:n20": "edit",
+    "berdl_data_atlas:n21": "edit",
+    "berdl_data_atlas:n220": "edit",
+    "berdl_data_atlas:n242": "edit",
+    "berdl_data_atlas:n243": "edit",
+    "berdl_data_atlas:n249": "edit",
+    "berdl_data_atlas:n250": "edit",
+    "berdl_data_atlas:n65": "edit",
+    "berdl_data_atlas:n66": "edit",
+    "berdl_data_atlas:n67": "edit",
+    "berdl_data_atlas:n68": "edit",
+    "berdl_data_atlas:n69": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

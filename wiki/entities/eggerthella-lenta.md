@@ -1,50 +1,62 @@
 ---
 type: "Organism"
-description: "Eggerthella lenta, a Tier-A IBD pathobiont target"
-sources: ["summaries/ibd_phage_targeting__REPORT.md"]
+description: "Gut Actinobacterium with a lytic phage (PMBT5) in the literature and a drug-metabolism mechanism linked to Crohn's disease."
+sources: ["summaries/discoveries.md", "summaries/ibd_phage_targeting__REPORT.md"]
+aliases: ["E. lenta"]
 ---
 # Eggerthella lenta
 
-## Identity
+Eggerthella lenta (E. lenta) is a gut Actinobacterium. The ibd_phage_targeting report treats it as a Crohn's disease (CD)-associated pathobiont and a Tier-2 phage target. [src: ibd_phage_targeting] See [[summaries/ibd_phage_targeting__REPORT]] and [[summaries/discoveries]].
 
-**Canonical name:** Eggerthella lenta. [src: ibd_phage_targeting]
+## Key facts
 
-**Known aliases:** No aliases were reported in this document. [src: ibd_phage_targeting]
+- The report scored E. lenta 3.3 in NB05 and counted it among six actionable Tier-A targets. [src: ibd_phage_targeting]
+- It ranked 4 in NB05 with E1 and engraftment membership. The support was engraftment, 4/5 A3 signals and a Kumbhari IBD-adapted-strain gene signal. [src: ibd_phage_targeting]
+- The report classifies it as Tier-2, phage-feasible with monitoring. This rests on PMBT5 siphovirus literature. E. lenta is not in the PhageFoundry collection, and no in-vivo correlation was detectable. [src: ibd_phage_targeting]
+- The NB17 matrix lists a lytic PMBT5 phage tier, 70 % UC Davis prevalence and moderate bile-acid cost. It sets Tier-2 phage priority with bile-acid monitoring. [src: ibd_phage_targeting]
+- In the NB15 UC Davis CD cohort, the per-target prescribing rate for E. lenta is 70 %. [src: ibd_phage_targeting]
 
-**Stable external identifier:** No stable external identifier was reported in this document. [src: ibd_phage_targeting]
+See also [[concepts/pathobiont-target-prioritization-for-ibd-phage-therapy]] and [[concepts/phage-availability-for-gut-pathobionts-and-the-gut-anaerobe-phage-gap]].
 
-Eggerthella lenta is a bacterial species prioritized as a Tier-A pathobiont target in the report’s Crohn’s disease and inflammatory bowel disease analysis. [src: ibd_phage_targeting]
+## Association with Crohn's disease
 
-## Evidence from ibd_phage_targeting
+E. lenta is CD-enriched in the cohort-level analyses, and the report retracts its within-ecotype results. [src: ibd_phage_targeting]
 
-Eggerthella lenta received a total Tier-A prioritization score of **3.3**. [src: ibd_phage_targeting]
+- In NB00, it is CD-enriched under both raw and CLR (centered log-ratio) Mann–Whitney methods. [src: ibd_phage_targeting]
+- In the NB04c within-substudy CD-versus-nonIBD meta-analysis, it has pooled CLR-Δ +2.30, FDR (false discovery rate) 4e-9 and sign concordance 4/4. [src: ibd_phage_targeting]
+- The report retracts the earlier NB04 within-ecotype results, which were E1 CD↓ −2.4 and E3 CD↓ −0.8. [src: ibd_phage_targeting]
+- In HMP2 NB07d, E. lenta loads in the CD-positive direction on CC1 at +0.109. All six actionable Tier-A core species load positive. [src: ibd_phage_targeting]
+- In NB11 HMP2, OmpC × E. lenta has partial r=+0.29, raw ρ=+0.10 and FDR=0.40. The CCHMC (Cincinnati Children's Hospital Medical Center) cohort gives r=−0.02 (NS, not significant). The Harvard cohort gives r=+0.14 NS. [src: ibd_phage_targeting]
 
-In the donor-2708-engraftment pathobiont analysis, E. lenta was CD-up with a CLR-Δ of **+2.30** in the confound-free test. [src: ibd_phage_targeting]
+## Mechanism: drug metabolism, not biosynthetic gene clusters
 
-E. lenta was one of three species identified as an active network member in the bile-acid 7α-dehydroxylation narrative, together with [[entities/flavonifractor-plautii]] and [[entities/enterocloster-bolteae]]. [src: ibd_phage_targeting]
+The report argues that E. lenta's CD association works through a non-BGC (biosynthetic gene cluster) mechanism, anchored in Koppel et al. 2018 (PMID 29760174). This is an interpretation. [src: ibd_phage_targeting]
 
-In **468 paired HMP2 samples**, E. lenta correlated with ketodeoxycholate at **ρ = −0.14**. [src: ibd_phage_targeting]
+- NB08a found 41 BGCs in E. lenta, with 0 iron MIBiG and 0 genotoxin MIBiG matches. [src: ibd_phage_targeting]
+- Of 13 matched CB-ORFs, 0 were CD-up at FDR<0.10 and 7 (54 %) were CD-down. The mean effect was -0.28. [src: ibd_phage_targeting]
+- The report calls this pattern mechanistically consistent with Koppel et al. 2018. That work tied Eggerthella CD-association to drug-metabolism activity (cardiac glycoside reductase Cgr2 / arginine-2,3-aminomutase) rather than secondary-metabolite biosynthesis. [src: ibd_phage_targeting]
+- It also links the pattern to NB07b's finding that pathway abundance is carriage-prevalence-driven. It reads this as cardiac glycoside inactivation rather than BGC-encoded inflammatory mediators. [src: ibd_phage_targeting]
+- NB07a attributed 1 Tier-A pathway pair > 0.4 to E. lenta. [src: ibd_phage_targeting]
+- In NB07b, E. lenta showed ≤ 4 passing pathways. Its CD signal was dominated by carriage prevalence rather than within-carrier metabolic shifts. [src: ibd_phage_targeting]
+- The report suggests strain resolution may not be required for this species. [src: ibd_phage_targeting]
 
-The report interpreted these bile-acid associations as supporting a bile-acid coupling cost for targeting E. lenta, although the cost was assigned as lower than the highest cost assigned to F. plautii. [src: ibd_phage_targeting]
+## Co-occurrence and iron
 
-E. lenta was detected in **16 of 23 UC Davis Crohn’s disease patients (70 %)**. [src: ibd_phage_targeting]
+- E. lenta's mean correlation with the iron-pathway set is +0.03 (NB07c), and the report records no iron specialization. [src: ibd_phage_targeting]
+- A. caccae × E. lenta coupling is ρ_meta +0.08, the weakest E1_CD pair. [src: ibd_phage_targeting]
+- In E3_CD, only Lactonifactor × E. lenta coupling is strong, at ρ_meta = +0.27. [src: ibd_phage_targeting]
 
-The proposed state-dependent workflow retained E. lenta in the universal Tier-1 trio with [[entities/mediterraneibacter-gnavus]] and [[entities/hungatella-hathewayi]]. [src: ibd_phage_targeting]
+See [[concepts/pathobiont-co-occurrence-modules-versus-cross-feeding-with-commensals]].
 
-In the longitudinal trajectory of patient 6967, E. lenta increased **3.1×** between visits. [src: ibd_phage_targeting]
+## Bile acids
 
-## Phage relevance
+The discoveries digest names E. lenta, along with F. plautii and E. bolteae, as an active 7α-dehydroxylator. [src: discoveries] The ibd_phage_targeting report is more cautious and calls the pattern partial.
 
-E. lenta was classified as having lytic-literature phage evidence in the report’s three-layer phage evidence stack. [src: ibd_phage_targeting]
+- NB09c paired samples link E. lenta with ketodeoxycholate at ρ=−0.14. [src: ibd_phage_targeting]
+- The report gives targeting a moderate bile-acid coupling cost. It cites cholate −0.13 and ketodeoxycholate −0.14 as a partial 7α-dehydroxylation pattern. It calls this consistent with Eggerthellaceae bile-acid metabolism (Devlin & Fischbach 2015, PMID 26412091). [src: ibd_phage_targeting]
 
-The report recommended monitored lytic-phage targeting for E. lenta rather than treating available evidence as proof of in-vivo efficacy. [src: ibd_phage_targeting]
+See [[concepts/bile-acid-7-dehydroxylation-deficit-and-the-ecological-cost-of-targeting-bile-acid-transforming-species]].
 
-## Related pages
+## Longitudinal behavior
 
-This entity is documented in [[summaries/ibd_phage_targeting__REPORT]]. [src: ibd_phage_targeting]
-
-Its evidence connects to [[concepts/condition-specific-fitness]], which covers ecotype-specific and state-dependent microbial targeting. [src: ibd_phage_targeting]
-
-Its bile-acid associations connect to [[concepts/multi-omics-integration]], which covers integration of taxonomic and metabolomic evidence. [src: ibd_phage_targeting]
-
-Its strain- and phage-selection context connects to [[concepts/pangenome-integration]]. [src: ibd_phage_targeting]
+In UC Davis CD patient 6967, E. lenta rose from 0.40 at visit 1 to 1.24 at visit 2, a 3.1× change. The report reads this as general dysbiosis worsening. M. gnavus, at 14×, dominated the signature. [src: ibd_phage_targeting] See [[concepts/ecotype-aware-per-patient-phage-cocktail-design-and-state-dependent-dosing]] and [[entities/flavonifractor-plautii]].

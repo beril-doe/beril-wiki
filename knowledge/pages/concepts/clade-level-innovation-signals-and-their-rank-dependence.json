@@ -1,0 +1,127 @@
+{
+ "sections": {
+  "bacteroidota-pul-not-supported": {
+   "claims": {
+    "gene_function_ecological_agora:n1361": "edit",
+    "gene_function_ecological_agora:n184": "edit",
+    "gene_function_ecological_agora:n422": "edit",
+    "gene_function_ecological_agora:n466": "edit",
+    "gene_function_ecological_agora:n468": "edit",
+    "gene_function_ecological_agora:n552": "edit",
+    "gene_function_ecological_agora:n841": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "convergent-grounding": {
+   "claims": {
+    "discoveries:n11": "edit",
+    "discoveries:n12": "edit",
+    "gene_function_ecological_agora:n34": "edit",
+    "gene_function_ecological_agora:n38": "edit",
+    "gene_function_ecological_agora:n43": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "cyanobacteria-psii-the-verdict-flips-with-rank": {
+   "claims": {
+    "gene_function_ecological_agora:n1037": "edit",
+    "gene_function_ecological_agora:n1042": "edit",
+    "gene_function_ecological_agora:n1045": "edit",
+    "gene_function_ecological_agora:n1321": "edit",
+    "gene_function_ecological_agora:n1324": "edit",
+    "gene_function_ecological_agora:n1328": "edit",
+    "gene_function_ecological_agora:n1331": "edit",
+    "gene_function_ecological_agora:n1333": "edit",
+    "gene_function_ecological_agora:n1397": "edit",
+    "gene_function_ecological_agora:n1417": "edit",
+    "gene_function_ecological_agora:n1487": "edit",
+    "gene_function_ecological_agora:n184": "edit",
+    "gene_function_ecological_agora:n21": "edit",
+    "gene_function_ecological_agora:n40": "edit",
+    "gene_function_ecological_agora:n69": "edit",
+    "gene_function_ecological_agora:n941": "edit",
+    "gene_function_ecological_agora:n944": "edit",
+    "gene_function_ecological_agora:n947": "edit",
+    "gene_function_ecological_agora:n950": "edit",
+    "gene_function_ecological_agora:n953": "edit",
+    "gene_function_ecological_agora:n993": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "discoveries:n11": "edit",
+    "gene_function_ecological_agora:n1": "edit",
+    "gene_function_ecological_agora:n1249": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "mycobacteriaceae-mycolic-acid-supported-but-heterogeneous": {
+   "claims": {
+    "discoveries:n10": "edit",
+    "discoveries:n6": "edit",
+    "discoveries:n7": "edit",
+    "discoveries:n8": "edit",
+    "discoveries:n9": "edit",
+    "gene_function_ecological_agora:n1030": "edit",
+    "gene_function_ecological_agora:n1082": "edit",
+    "gene_function_ecological_agora:n1085": "edit",
+    "gene_function_ecological_agora:n1256": "edit",
+    "gene_function_ecological_agora:n1420": "edit",
+    "gene_function_ecological_agora:n1423": "edit",
+    "gene_function_ecological_agora:n1446": "edit",
+    "gene_function_ecological_agora:n1450": "edit",
+    "gene_function_ecological_agora:n1455": "edit",
+    "gene_function_ecological_agora:n1458": "edit",
+    "gene_function_ecological_agora:n1460": "edit",
+    "gene_function_ecological_agora:n25": "edit",
+    "gene_function_ecological_agora:n64": "edit",
+    "gene_function_ecological_agora:n808": "edit",
+    "gene_function_ecological_agora:n811": "edit",
+    "gene_function_ecological_agora:n826": "edit",
+    "gene_function_ecological_agora:n847": "edit",
+    "gene_function_ecological_agora:n859": "edit",
+    "gene_function_ecological_agora:n862": "edit",
+    "gene_function_ecological_agora:n900": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "scale-dependence-and-phylogenetic-confounding-elsewhere": {
+   "claims": {
+    "plant_microbiome_ecotypes:n336": "edit",
+    "plant_microbiome_ecotypes:n44": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

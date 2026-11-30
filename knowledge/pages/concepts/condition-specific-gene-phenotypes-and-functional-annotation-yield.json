@@ -1,0 +1,122 @@
+{
+ "sections": {
+  "annotation-yield": {
+   "claims": {
+    "adp1_deletion_phenotypes:n62": "edit",
+    "adp1_deletion_phenotypes:n63": "edit",
+    "adp1_deletion_phenotypes:n64": "edit",
+    "annotation_gap_discovery:n77": "edit",
+    "aromatic_catabolism_network:n22": "edit",
+    "aromatic_catabolism_network:n46": "edit",
+    "aromatic_catabolism_network:n63": "edit",
+    "functional_dark_matter:n348": "edit",
+    "functional_dark_matter:n556": "edit",
+    "pathway_capability_dependency:n11": "edit",
+    "pathway_capability_dependency:n85": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "caveats": {
+   "claims": {
+    "adp1_deletion_phenotypes:n72": "edit",
+    "costly_dispensable_genes:n50": "edit",
+    "functional_dark_matter:n641": "edit",
+    "truly_dark_genes:n92": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "adp1_deletion_phenotypes:n24": "edit",
+    "adp1_deletion_phenotypes:n25": "edit",
+    "adp1_deletion_phenotypes:n63": "edit",
+    "adp1_deletion_phenotypes:n64": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "proposed-extensions": {
+   "claims": {
+    "adp1_deletion_phenotypes:n106": "edit",
+    "adp1_deletion_phenotypes:n107": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "recovery-of-known-pathways": {
+   "claims": {
+    "adp1_deletion_phenotypes:n25": "edit",
+    "adp1_deletion_phenotypes:n27": "edit",
+    "adp1_deletion_phenotypes:n28": "edit",
+    "adp1_deletion_phenotypes:n29": "edit",
+    "adp1_deletion_phenotypes:n30": "edit",
+    "adp1_deletion_phenotypes:n31": "edit",
+    "adp1_deletion_phenotypes:n32": "edit",
+    "adp1_deletion_phenotypes:n33": "edit",
+    "adp1_deletion_phenotypes:n34": "edit",
+    "adp1_deletion_phenotypes:n36": "edit",
+    "adp1_deletion_phenotypes:n37": "edit",
+    "adp1_deletion_phenotypes:n56": "edit",
+    "discoveries:n364": "edit",
+    "discoveries:n366": "edit",
+    "discoveries:n367": "edit",
+    "discoveries:n368": "edit",
+    "discoveries:n369": "edit",
+    "discoveries:n370": "edit",
+    "fw300_metabolic_consistency:n33": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "specificity-in-the-adp1-deletion-collection": {
+   "claims": {
+    "acinetobacter_adp1_explorer:n70": "edit",
+    "adp1_deletion_phenotypes:n24": "edit",
+    "adp1_deletion_phenotypes:n58": "edit",
+    "discoveries:n365": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "tensions": {
+   "claims": {
+    "adp1_deletion_phenotypes:n24": "edit",
+    "adp1_triple_essentiality:n234": "edit",
+    "adp1_triple_essentiality:n341": "edit",
+    "conservation_fitness_synthesis:n28": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

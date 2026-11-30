@@ -1,0 +1,79 @@
+{
+ "sections": {
+  "design-restricting-to-one-study": {
+   "claims": {
+    "euk_in_prok_correlates:n29": "edit",
+    "euk_in_prok_correlates:n41": "edit",
+    "euk_in_prok_correlates:n59": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "geography": {
+   "claims": {
+    "euk_in_prok_correlates:n36": "edit",
+    "euk_in_prok_correlates:n37": "edit",
+    "euk_in_prok_correlates:n38": "edit",
+    "euk_in_prok_correlates:n39": "edit",
+    "euk_in_prok_correlates:n40": "edit",
+    "euk_in_prok_correlates:n45": "edit",
+    "euk_in_prok_correlates:n58": "edit",
+    "euk_in_prok_correlates:n66": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "euk_in_prok_correlates:n80": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "limits": {
+   "claims": {
+    "env_embedding_explorer:n8": "edit",
+    "euk_in_prok_correlates:n111": "edit",
+    "euk_in_prok_correlates:n42": "edit",
+    "euk_in_prok_correlates:n80": "edit",
+    "euk_in_prok_correlates:n85": "edit",
+    "harvard_forest_warming:n107": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "vegetation": {
+   "claims": {
+    "euk_in_prok_correlates:n30": "edit",
+    "euk_in_prok_correlates:n31": "edit",
+    "euk_in_prok_correlates:n32": "edit",
+    "euk_in_prok_correlates:n33": "edit",
+    "euk_in_prok_correlates:n34": "edit",
+    "euk_in_prok_correlates:n35": "edit",
+    "euk_in_prok_correlates:n57": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

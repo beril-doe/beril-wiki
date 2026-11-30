@@ -1,0 +1,78 @@
+{
+ "sections": {
+  "deduplication-and-counting-rules": {
+   "claims": {
+    "fw300_metabolic_consistency:n39": "edit",
+    "fw300_metabolic_consistency:n78": "edit",
+    "fw300_metabolic_consistency:n85": "edit",
+    "pitfalls:n423": "edit",
+    "pitfalls:n424": "edit",
+    "pitfalls:n425": "edit",
+    "pitfalls:n426": "edit",
+    "pitfalls:n427": "edit",
+    "pitfalls:n591": "edit",
+    "pitfalls:n592": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "fw300_metabolic_consistency:n40": "edit",
+    "fw300_metabolic_consistency:n81": "edit",
+    "fw300_metabolic_consistency:n86": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "sample-size-decides-confidence": {
+   "claims": {
+    "bacdive_metal_validation:n24": "edit",
+    "bacdive_metal_validation:n69": "edit",
+    "fw300_metabolic_consistency:n10": "edit",
+    "fw300_metabolic_consistency:n16": "edit",
+    "fw300_metabolic_consistency:n37": "edit",
+    "fw300_metabolic_consistency:n38": "edit",
+    "fw300_metabolic_consistency:n40": "edit",
+    "fw300_metabolic_consistency:n42": "edit",
+    "fw300_metabolic_consistency:n76": "edit",
+    "fw300_metabolic_consistency:n77": "edit",
+    "fw300_metabolic_consistency:n78": "edit",
+    "fw300_metabolic_consistency:n81": "edit",
+    "gene_function_ecological_agora:n1261": "edit",
+    "lanthanide_methylotrophy_atlas:n172": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "strain-variation-limits-species-consensus": {
+   "claims": {
+    "amr_environmental_resistome:n119": "edit",
+    "cazyme_pangenome_ecology:n80": "edit",
+    "fw300_metabolic_consistency:n41": "edit",
+    "fw300_metabolic_consistency:n84": "edit",
+    "fw300_metabolic_consistency:n86": "edit",
+    "genotype_to_phenotype_enigma:n318": "edit",
+    "phage_defense_arsenal:n14": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

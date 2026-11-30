@@ -1,0 +1,135 @@
+{
+ "sections": {
+  "annotating-modules-and-predicting-function": {
+   "claims": {
+    "discoveries:n397": "edit",
+    "discoveries:n399": "edit",
+    "discoveries:n402": "edit",
+    "discoveries:n404": "edit",
+    "discoveries:n405": "edit",
+    "discoveries:n407": "edit",
+    "discoveries:n410": "edit",
+    "discoveries:n411": "edit",
+    "discoveries:n413": "edit",
+    "discoveries:n415": "edit",
+    "discoveries:n416": "edit",
+    "discoveries:n419": "edit",
+    "fitness_modules:n34": "edit",
+    "fitness_modules:n42": "edit",
+    "functional_dark_matter:n10": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "building-and-validating-fitness-modules": {
+   "claims": {
+    "amr_cofitness_networks:n94": "edit",
+    "discoveries:n380": "edit",
+    "discoveries:n381": "edit",
+    "discoveries:n383": "edit",
+    "discoveries:n385": "edit",
+    "discoveries:n386": "edit",
+    "discoveries:n388": "edit",
+    "discoveries:n390": "edit",
+    "discoveries:n450": "edit",
+    "fitness_modules:n45": "edit",
+    "module_conservation:n12": "edit",
+    "module_conservation:n13": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "condition-specific-function-in-adp1": {
+   "claims": {
+    "adp1_deletion_phenotypes:n63": "edit",
+    "annotation_gap_discovery:n77": "edit",
+    "discoveries:n327": "edit",
+    "discoveries:n328": "edit",
+    "discoveries:n330": "edit",
+    "discoveries:n332": "edit",
+    "discoveries:n333": "edit",
+    "discoveries:n335": "edit",
+    "discoveries:n337": "edit",
+    "discoveries:n338": "edit",
+    "discoveries:n340": "edit",
+    "discoveries:n342": "edit",
+    "discoveries:n343": "edit",
+    "discoveries:n345": "edit",
+    "discoveries:n347": "edit",
+    "discoveries:n348": "edit",
+    "discoveries:n350": "edit",
+    "discoveries:n352": "edit",
+    "discoveries:n353": "edit",
+    "discoveries:n355": "edit",
+    "discoveries:n358": "edit",
+    "discoveries:n359": "edit",
+    "discoveries:n361": "edit",
+    "discoveries:n363": "edit",
+    "discoveries:n365": "edit",
+    "discoveries:n366": "edit",
+    "discoveries:n368": "edit",
+    "discoveries:n370": "edit",
+    "discoveries:n371": "edit",
+    "discoveries:n373": "edit",
+    "discoveries:n375": "edit",
+    "discoveries:n376": "edit",
+    "discoveries:n378": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "essential-genes-shared-across-bacteria": {
+   "claims": {
+    "conservation_vs_fitness:n45": "edit",
+    "discoveries:n464": "edit",
+    "discoveries:n466": "edit",
+    "discoveries:n468": "edit",
+    "discoveries:n469": "edit",
+    "discoveries:n471": "edit",
+    "discoveries:n473": "edit",
+    "discoveries:n474": "edit",
+    "discoveries:n476": "edit",
+    "discoveries:n478": "edit",
+    "essential_genome:n46": "edit",
+    "essential_genome:n64": "edit",
+    "essential_genome:n71": "edit",
+    "functional_dark_matter:n2": "edit",
+    "functional_dark_matter:n358": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "adp1_deletion_phenotypes:n63": "edit",
+    "discoveries:n381": "edit",
+    "discoveries:n413": "edit",
+    "discoveries:n415": "edit",
+    "discoveries:n466": "edit",
+    "module_conservation:n12": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

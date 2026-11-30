@@ -1,0 +1,120 @@
+{
+ "sections": {
+  "lead": {
+   "claims": {
+    "microbeatlas_metal_ecology:n419": "edit",
+    "microbeatlas_metal_ecology:n421": "edit",
+    "microbeatlas_metal_ecology:n456": "edit",
+    "microbeatlas_metal_ecology:n457": "edit",
+    "microbeatlas_metal_ecology:n464": "edit",
+    "microbeatlas_metal_ecology:n482": "edit",
+    "microbeatlas_metal_ecology:n483": "edit",
+    "microbeatlas_metal_ecology:n484": "edit",
+    "microbeatlas_metal_ecology:n485": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "other-related-evidence": {
+   "claims": {
+    "bacdive_metal_validation:n45": "edit",
+    "bacdive_metal_validation:n49": "edit",
+    "comprehensive_metal_ecology:n390": "edit",
+    "enigma_sso_asv_ecology:n131": "edit",
+    "enigma_sso_asv_ecology:n56": "edit",
+    "genotype_to_phenotype_enigma:n72": "edit",
+    "lab_field_ecology:n35": "edit",
+    "oak_ridge_cultivation_gap:n92": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "track-a-groundwater-prevalence": {
+   "claims": {
+    "microbeatlas_metal_ecology:n396": "edit",
+    "microbeatlas_metal_ecology:n402": "edit",
+    "microbeatlas_metal_ecology:n403": "edit",
+    "microbeatlas_metal_ecology:n404": "edit",
+    "microbeatlas_metal_ecology:n405": "edit",
+    "microbeatlas_metal_ecology:n407": "edit",
+    "microbeatlas_metal_ecology:n409": "edit",
+    "microbeatlas_metal_ecology:n410": "edit",
+    "microbeatlas_metal_ecology:n411": "edit",
+    "microbeatlas_metal_ecology:n412": "edit",
+    "microbeatlas_metal_ecology:n413": "edit",
+    "microbeatlas_metal_ecology:n414": "edit",
+    "microbeatlas_metal_ecology:n415": "edit",
+    "microbeatlas_metal_ecology:n416": "edit",
+    "microbeatlas_metal_ecology:n417": "edit",
+    "microbeatlas_metal_ecology:n418": "edit",
+    "microbeatlas_metal_ecology:n419": "edit",
+    "microbeatlas_metal_ecology:n420": "edit",
+    "microbeatlas_metal_ecology:n421": "edit",
+    "microbeatlas_metal_ecology:n422": "edit",
+    "microbeatlas_metal_ecology:n480": "edit",
+    "microbeatlas_metal_ecology:n509": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "track-b-the-oak-ridge-field-time-series": {
+   "claims": {
+    "microbeatlas_metal_ecology:n423": "edit",
+    "microbeatlas_metal_ecology:n427": "edit",
+    "microbeatlas_metal_ecology:n428": "edit",
+    "microbeatlas_metal_ecology:n429": "edit",
+    "microbeatlas_metal_ecology:n435": "edit",
+    "microbeatlas_metal_ecology:n436": "edit",
+    "microbeatlas_metal_ecology:n437": "edit",
+    "microbeatlas_metal_ecology:n438": "edit",
+    "microbeatlas_metal_ecology:n439": "edit",
+    "microbeatlas_metal_ecology:n442": "edit",
+    "microbeatlas_metal_ecology:n443": "edit",
+    "microbeatlas_metal_ecology:n444": "edit",
+    "microbeatlas_metal_ecology:n445": "edit",
+    "microbeatlas_metal_ecology:n446": "edit",
+    "microbeatlas_metal_ecology:n447": "edit",
+    "microbeatlas_metal_ecology:n448": "edit",
+    "microbeatlas_metal_ecology:n449": "edit",
+    "microbeatlas_metal_ecology:n450": "edit",
+    "microbeatlas_metal_ecology:n451": "edit",
+    "microbeatlas_metal_ecology:n452": "edit",
+    "microbeatlas_metal_ecology:n453": "edit",
+    "microbeatlas_metal_ecology:n454": "edit",
+    "microbeatlas_metal_ecology:n456": "edit",
+    "microbeatlas_metal_ecology:n457": "edit",
+    "microbeatlas_metal_ecology:n459": "edit",
+    "microbeatlas_metal_ecology:n460": "edit",
+    "microbeatlas_metal_ecology:n461": "edit",
+    "microbeatlas_metal_ecology:n462": "edit",
+    "microbeatlas_metal_ecology:n463": "edit",
+    "microbeatlas_metal_ecology:n464": "edit",
+    "microbeatlas_metal_ecology:n465": "edit",
+    "microbeatlas_metal_ecology:n479": "edit",
+    "microbeatlas_metal_ecology:n481": "edit",
+    "microbeatlas_metal_ecology:n482": "edit",
+    "microbeatlas_metal_ecology:n483": "edit",
+    "microbeatlas_metal_ecology:n484": "edit",
+    "microbeatlas_metal_ecology:n511": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

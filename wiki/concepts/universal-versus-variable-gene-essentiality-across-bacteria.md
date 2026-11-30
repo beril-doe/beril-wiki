@@ -1,0 +1,65 @@
+---
+type: "Concept"
+description: "How many gene families are essential in every bacterium versus only in some, what that implies for minimal gene sets and drug targets, and where it stops (conservation in genomes is a separate concept)."
+sources: ["summaries/acinetobacter_adp1_explorer__REPORT.md", "summaries/conservation_fitness_synthesis__REPORT.md", "summaries/conservation_vs_fitness__REPORT.md", "summaries/core_gene_tradeoffs__REPORT.md", "summaries/discoveries.md", "summaries/essential_genome__REPORT.md", "summaries/essential_metabolome__REPORT.md", "summaries/field_vs_lab_fitness__REPORT.md", "summaries/functional_dark_matter__REPORT.md", "summaries/genotype_to_phenotype_enigma__REPORT.md"]
+---
+# Universal versus variable gene essentiality across bacteria
+
+Only 15 gene families are reported essential in all 48 bacteria surveyed. A larger set of 859 (5.0%) of 17,222 ortholog families is essential in every organism where the family has members. Most essential families are essential in some organisms and not in others. The main evidence is one cross-organism essential-gene analysis of 48 bacteria, also stated in a central digest. [src: discoveries, essential_genome] The analysis is described as using Fitness Browser (FB) organisms. [src: essential_genome] Other reports supply literature context and caveats. The report notes that random barcode transposon sequencing (RB-TnSeq) essentiality is defined under the library-construction conditions. [src: conservation_vs_fitness]
+
+## Literature Context
+
+The candidate papers frame the question of universal essentiality mostly through computational and modelling work. A comparative-genomics review states that for most essential cellular functions two or more unrelated or distantly related proteins have evolved, and that only about 60 proteins, primarily those involved in translation, are common to all cellular life. It also estimates a simple last universal common ancestor with only 500-600 genes [PMID 15035042](https://pubmed.ncbi.nlm.nih.gov/15035042/). A systems-biology review adds that the minimal gene set is increasingly viewed as a backbone of a more complex system, and that minimizing the number of components differs from minimizing cellular complexity [PMID 25184563](https://pubmed.ncbi.nlm.nih.gov/25184563/). Bacteroidota insect endosymbionts with minimal gene sets show parallel genome degradation across all gene categories, with some stochastic differences in essential genes for genetic processing and amino acid biosynthesis [PMID 42853200](https://pubmed.ncbi.nlm.nih.gov/42853200/).
+
+Several papers bear on why essentiality varies. Phyletic retention, the number of organisms in which an ortholog is present, was the single most predictive feature of essentiality in *S. cerevisiae* and *E. coli*. The best sets of reference organisms were host-associated, small-genome relatives, and essentiality there was measured in rich media [PMID 17052348](https://pubmed.ncbi.nlm.nih.gov/17052348/). Redundant pathways make some gene roles visible only through multiple knockouts. An in silico *E. coli* model yielded over 11,000 minimal knockout sets, most with 5 or more reactions [PMID 18447928](https://pubmed.ncbi.nlm.nih.gov/18447928/). A *Salinispora* modelling study found that species models differed in predicted essential nutrient usage, and that predicted essential genes clustered differently across the species models. These are in silico predictions [PMID 30665399](https://pubmed.ncbi.nlm.nih.gov/30665399/). A *Salmonella* Typhimurium metabolic model flagged reaction sets as essential for biomass precursors. Experimentally, three single reactions were essential for growth, and knockouts of four reaction pairs gave attenuated growth [PMID 24777662](https://pubmed.ncbi.nlm.nih.gov/24777662/). Sporulation work in Firmicutes found 60 orthologues of apparently essential sporulation genes in cultivable spore-formers, but also substantial lineage differences [PMID 22882546](https://pubmed.ncbi.nlm.nih.gov/22882546/).
+
+The corpus's 15 families essential in all 48 bacteria, dominated by ribosomal and translation genes, are consistent with the translation-centred universal core described in the comparative-genomics review [PMID 15035042](https://pubmed.ncbi.nlm.nih.gov/15035042/). The corpus's own reading of that core as fitting Koonin's picture follows the same line. Its large variable class, with 4,799 families (27.9%) essential in some organisms only, is consistent with the redundancy and lineage-dependence reported in the modelling and phyletic-retention papers [PMID 18447928](https://pubmed.ncbi.nlm.nih.gov/18447928/), [PMID 17052348](https://pubmed.ncbi.nlm.nih.gov/17052348/). The corpus's paralog and alternative-pathway explanations remain untested hypotheses, so the literature supports their plausibility but does not confirm them. The 859 universal families (5.0% of 17,222) are an experimental, transposon-based set across 48 organisms. None of the candidates measure that quantity directly, so the count is new relative to these papers. The candidates also do not test the corpus's drug-target claim, which rests on the report alone. The Salmonella result suggests that metabolic-model predictions need experimental checks. In that study only some predicted sets were tested, and attenuated growth was more common than outright essentiality [PMID 24777662](https://pubmed.ncbi.nlm.nih.gov/24777662/).
+
+The single-condition caveat in the corpus also matches the literature. Essentiality measured in rich media, as in the phyletic-retention work, reflects the conditions of the assay [PMID 17052348](https://pubmed.ncbi.nlm.nih.gov/17052348/).
+
+## How many families are universally essential
+
+The analysis covers 221,005 genes across 48 organisms, of which 41,059 (18.6%) are essential. Essentiality rates run from 12.2% in Pedo557 to 29.7% in Magneto. Clade size does not predict essentiality rate (rho=-0.13, p=0.36). In total, 2,838,750 bidirectional best hit (BBH) pairs yield 17,222 ortholog groups spanning all 48 organisms. [src: essential_genome] See also [[entities/bidirectional-best-blast-hit-orthology]].
+
+The report defines universally essential families as essential in every organism where the family has members. [src: essential_genome] On that definition, 859 (5.0%) of the 17,222 ortholog families are universally essential. [src: discoveries, essential_genome] Of these, 839 are strict single-copy families (copy ratio <=1.5, no non-essential paralogs), and 20 contain paralogs. [src: essential_genome] Another report's data-source table lists universally essential gene families from the essential_genome project as 859 families across 45 organisms. [src: essential_metabolome]
+
+A much smaller core is essential in all 48 organisms with no exceptions: 15 families. [src: discoveries, essential_genome] They are the ribosomal proteins rpsC, rplW, rplK, rplB, rplA, rplF, rps11, rpsJ, rpsI and rpsM. They also include chaperonin groEL, CTP synthase pyrG, elongation factor G fusA, valyl-tRNA synthetase valS and geranyltranstransferase SelGGPS. The digest calls these the irreducible essential core of bacterial life. [src: discoveries] See [[entities/ribosomal-protein-families]].
+
+## How many families are variably essential
+
+The variable category is far larger than the universal one. 4,799 families (27.9%) are essential in some organisms and non-essential in others. [src: discoveries, essential_genome] The report calls this the largest category of essential families. [src: essential_genome] The other 11,564 families (67.1%) are never essential. [src: discoveries, essential_genome] The report counts 7,084 essential genes with no orthologs in any other FB organism. [src: essential_genome]
+
+Variably essential families have a median essentiality penetrance of 33%. Of them, 813 are >50% essential and 704 are <10% essential. [src: essential_genome]
+
+The report reads this as showing that genomic context shapes which genes an organism needs. [src: discoveries] It suggests that the presence of paralogs, alternative pathways or compensatory accessory-genome functions decides whether a gene is essential. It gives a concrete case: the same gene can be essential in Methanococcus but dispensable in Pseudomonas, depending on metabolic context. It asserts that this holds across 48 species spanning Proteobacteria, Bacteroidetes, Firmicutes and Archaea. [src: essential_genome] These are interpretations of the data, not tests of the mechanisms.
+
+## Literature context
+
+Several reports cite Rosconi et al. (2022) for strain-dependent essentiality in *S. pneumoniae*. [src: core_gene_tradeoffs, essential_genome, field_vs_lab_fitness] One report adds that it covered 36 strains and says its own work extends the idea from within-species to cross-species variation. [src: essential_genome] Another says accessory-genome composition influences the strain dependence. [src: field_vs_lab_fitness] A third uses it to support reading conservation as selection across diverse environments rather than universal essentiality. [src: core_gene_tradeoffs] The conservation_vs_fitness report maps Rosconi's categories onto its own essential-core, essential-auxiliary and essential-unmapped classes and says it extends the concept across 33 species. [src: conservation_vs_fitness]
+
+Other studies show condition and strain dependence. Lee et al. (2015) found 352 general and 199 condition-specific essential genes in *P. aeruginosa* across six media. Akusobi et al. (2025) found 259 core essential genes and 425 differentially required genes across 21 *M. abscessus* isolates. [src: field_vs_lab_fitness] Within ADP1, 499 genes are essential on minimal media versus 346 on LB, which the report attributes to the extra biosynthetic burden of minimal media. [src: acinetobacter_adp1_explorer] See also [[concepts/continuous-versus-discrete-structure-of-condition-dependent-gene-essentiality]].
+
+## Implications for minimal gene sets and drug targets
+
+The report compares its sets with earlier estimates. Koonin (2003) estimated ~60 proteins common to all cellular life, and Gil et al. (2004) proposed a minimal gene set of ~206 genes. The 15 pan-bacterial families fit Koonin's picture because they are dominated by ribosomal and translation genes. The report suggests that the cell wall and nucleotide metabolism genes among them may be bacteria-specific essentials. [src: essential_genome]
+
+The 859 families exceed Gil's set. The report attributes this to including free-living bacteria with larger genomes, not only obligate symbionts. It also says its experimental set is smaller than a computational conservation set, because it requires lethal transposon disruption in all 48 organisms. Duffield et al. (2010) identified 52 conserved essential proteins across 14 genomes. The report calls its experimental approach complementary. [src: essential_genome]
+
+For drug targets, the report asserts that only the 859 universally essential families are reliable broad-spectrum targets. [src: essential_genome]
+
+## Limits
+
+- RB-TnSeq essentiality is defined under the specific library-construction conditions. Genes essential only under stress are not captured. [src: conservation_vs_fitness] See [[concepts/limits-of-transposon-based-essentiality-calls]].
+- Essential genes are slightly shorter on average, consistent with some insertion bias in transposon data. [src: conservation_vs_fitness]
+- Whether universal essential families exist across all 43 organisms of the conservation_fitness_synthesis project is listed as open. [src: conservation_fitness_synthesis]
+- One report suggests that the most conserved but uncharacterized ortholog groups may be essential under all conditions. If so, they would lack condition-specific fitness effects and be invisible to its condition-based route. [src: functional_dark_matter]
+- Cross-genus gene presence and within-strain essentiality are different biological questions. Weak concordance between them does not mean the features are non-mechanistic. [src: genotype_to_phenotype_enigma]
+- Conservation across genomes is a separate concept: see [[concepts/essential-genes-and-core-genome-conservation]].
+
+## Open Directions
+
+- Re-run the universal and variable classification with essentiality calls from several media per organism, to see how many of the 859 families stay universal. This addresses the single-condition caveat.
+- Test the paralog, alternative-pathway and accessory-compensation explanations. For the 4,799 variable families, compare essential and non-essential organisms for paralog count and pathway completeness.
+- Check whether the 15 all-organism families depend on the 48-organism sample, by resampling subsets of organisms and recording how the universal count changes.
+- Compare the 859 families with computational minimal sets, such as Gil's, to see which genes only the experimental criterion finds.
+- Look for essential families without orthologs or annotation, to find universal essential genes of unknown function that condition-based screens may miss.

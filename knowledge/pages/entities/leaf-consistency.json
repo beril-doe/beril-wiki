@@ -1,0 +1,112 @@
+{
+ "sections": {
+  "data-products": {
+   "claims": {
+    "gene_function_ecological_agora:n134": "edit",
+    "gene_function_ecological_agora:n1430": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "depth-signal": {
+   "claims": {
+    "discoveries:n5": "edit",
+    "gene_function_ecological_agora:n1378": "edit",
+    "gene_function_ecological_agora:n1427": "edit",
+    "gene_function_ecological_agora:n1428": "edit",
+    "gene_function_ecological_agora:n1440": "edit",
+    "gene_function_ecological_agora:n1481": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "focal-clade-examples": {
+   "claims": {
+    "discoveries:n7": "edit",
+    "discoveries:n8": "edit",
+    "gene_function_ecological_agora:n1417": "edit",
+    "gene_function_ecological_agora:n1418": "edit",
+    "gene_function_ecological_agora:n1419": "edit",
+    "gene_function_ecological_agora:n183": "edit",
+    "gene_function_ecological_agora:n184": "edit",
+    "gene_function_ecological_agora:n185": "edit",
+    "gene_function_ecological_agora:n35": "edit",
+    "gene_function_ecological_agora:n39": "edit",
+    "gene_function_ecological_agora:n44": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "housekeeping-versus-hgt-active-classes": {
+   "claims": {
+    "gene_function_ecological_agora:n1411": "edit",
+    "gene_function_ecological_agora:n1415": "edit",
+    "gene_function_ecological_agora:n178": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "key-facts": {
+   "claims": {
+    "gene_function_ecological_agora:n135": "edit",
+    "gene_function_ecological_agora:n1377": "edit",
+    "gene_function_ecological_agora:n1438": "edit",
+    "gene_function_ecological_agora:n1439": "edit",
+    "gene_function_ecological_agora:n1477": "edit",
+    "gene_function_ecological_agora:n1478": "edit",
+    "gene_function_ecological_agora:n1528": "edit",
+    "gene_function_ecological_agora:n1529": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "gene_function_ecological_agora:n1477": "edit",
+    "gene_function_ecological_agora:n1528": "edit",
+    "gene_function_ecological_agora:n1529": "edit",
+    "gene_function_ecological_agora:n58": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "mycobacteriaceae-heterogeneity": {
+   "claims": {
+    "gene_function_ecological_agora:n1423": "edit",
+    "gene_function_ecological_agora:n1446": "edit",
+    "gene_function_ecological_agora:n24": "edit",
+    "gene_function_ecological_agora:n64": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

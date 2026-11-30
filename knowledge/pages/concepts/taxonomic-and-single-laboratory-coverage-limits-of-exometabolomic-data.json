@@ -1,0 +1,72 @@
+{
+ "sections": {
+  "frozen-snapshot-and-missing-consumption": {
+   "claims": {
+    "alphafold_msa_annotation:n72": "edit",
+    "discoveries:n693": "edit",
+    "pitfalls:n603": "edit",
+    "webofmicrobes_explorer:n91": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "pitfalls:n603": "edit",
+    "webofmicrobes_explorer:n79": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "small-organism-count": {
+   "claims": {
+    "genotype_to_phenotype_enigma:n115": "edit",
+    "genotype_to_phenotype_enigma:n12": "edit",
+    "genotype_to_phenotype_enigma:n255": "edit",
+    "genotype_to_phenotype_enigma:n287": "edit",
+    "genotype_to_phenotype_enigma:n310": "edit",
+    "webofmicrobes_explorer:n60": "edit",
+    "webofmicrobes_explorer:n61": "edit",
+    "webofmicrobes_explorer:n62": "edit",
+    "webofmicrobes_explorer:n63": "edit",
+    "webofmicrobes_explorer:n64": "edit",
+    "webofmicrobes_explorer:n65": "edit",
+    "webofmicrobes_explorer:n79": "edit",
+    "webofmicrobes_explorer:n90": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "strain-and-compound-coverage": {
+   "claims": {
+    "essential_genome:n70": "edit",
+    "fitness_effects_conservation:n45": "edit",
+    "fw300_metabolic_consistency:n119": "edit",
+    "metal_fitness_atlas:n107": "edit",
+    "pitfalls:n602": "edit",
+    "webofmicrobes_explorer:n14": "edit",
+    "webofmicrobes_explorer:n66": "edit",
+    "webofmicrobes_explorer:n67": "edit",
+    "webofmicrobes_explorer:n94": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

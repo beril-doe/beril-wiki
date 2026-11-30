@@ -1,111 +1,187 @@
 ---
 type: "Summary"
-description: "Summary of the ENIGMA SSO subsurface 16S ASV study testing spatial structure, hydrogeological depth zonation, inferred biogeochemical gradients, groundwater\u2013sediment differentiation, guild co-occurrence and short-term temporal stability across a 3\u00d73 well grid."
+description: "Summary of the project SSO Subsurface Community Ecology — Spatial Structure, Functional Gradients, and Hydrogeological Drivers."
 doc_type: "short"
 full_text: "sources/enigma_sso_asv_ecology__REPORT.md"
 ---
 # SSO Subsurface Community Ecology — Spatial Structure, Functional Gradients, and Hydrogeological Drivers
 
-## Overview
-
-This report analyzes sediment and groundwater 16S amplicon sequence variant (ASV) communities from the SSO subsurface site to test spatial structure, hydrogeological zonation, inferred biogeochemical functions, groundwater–sediment differentiation, guild associations, and short-term temporal stability. The central interpretation is that a contamination plume entering from the northeast and moving southwest through the saturated zone structures microbial communities at meter scale, although this plume model remains unconfirmed because direct SSO geochemistry has not yet been loaded. [src: enigma_sso_asv_ecology]
-
-A three-panel synthesis figure in the report overlays this contamination-plume model on the SSO grid, covering inferred redox patterns, processes and the plume corridor. [src: enigma_sso_asv_ecology]
+This page summarises a report on spatial, depth, functional and temporal structure of microbial communities in the Subsurface Observatory (SSO) well grid. Sediment communities show significant distance-decay across the grid (Mantel ρ = 0.323, p = 0.029). Hydrogeological zone explains 27.5% of variance in a PERMANOVA of core segments, while well identity is not significant. In groundwater, well identity dominates and sampling date explains almost nothing over 9 days. The report reads this as depth controlling plume intersection, with horizontal position secondary. It also interprets inferred processes as following a contamination-plume redox ladder, and proposes that one plume model explains all of its findings. The report calls this its explanatory model. Its M5 prediction awaits geochemistry validation, because SSO geochemistry has not been loaded into the KBase Data Lakehouse and all environmental inferences come from community composition alone. [src: enigma_sso_asv_ecology] See [[entities/subsurface-observatory-well-grid]] and [[concepts/depth-and-hydrogeological-zonation-of-subsurface-microbial-communities]].
 
 ## Key Findings
 
-### Spatial structure and the U3–M6–L7 corridor
+### Spatial structure across the grid
 
-Across 9 wells arranged in a 3×3 grid spanning approximately 6 m, the sediment dataset contained 23,458 ASVs and 37 sediment core samples aggregated per well; the well-aggregated sediment ASV abundance matrix (`data/community_matrix_sediment_asv.csv`) has dimensions 9×23,458. Mean Bray–Curtis dissimilarity was 0.747, ranging from 0.558 for U3–M6 to 0.872 for U3–L9. A Mantel test, which correlates ecological and geographic distance matrices, detected significant distance-decay of community similarity (Spearman ρ = 0.323, p = 0.029, 9,999 permutations). NMDS (non-metric multidimensional scaling) had stress = 0.067, while Procrustes correspondence between community ordination and the physical grid was marginal (m² = 0.379, p = 0.080). [src: enigma_sso_asv_ecology]
+Sediment communities show significant distance-decay over a short span, and the turnover does not follow the hillslope. [src: enigma_sso_asv_ecology] See [[entities/distance-decay]] and [[entities/mantel-test]].
 
-Report figures for the spatial analysis show a Bray–Curtis dissimilarity heatmap across the 9 SSO wells with row grouping, an NMDS ordination compared with the physical grid showing each well's nearest community neighbor, a distance-decay scatter plot with pair annotations, and a Procrustes superimposition of the community ordination onto the grid. [src: enigma_sso_asv_ecology]
+- Across the 9 wells on a 3×3 grid spanning ~6 m, similarity decays with distance (Mantel test: Spearman ρ = 0.323, p = 0.029, 9,999 permutations). [src: enigma_sso_asv_ecology]
+- Mean Bray-Curtis (BC) dissimilarity is 0.747. It ranges from 0.558 for U3–M6 to 0.872 for U3–L9. [src: enigma_sso_asv_ecology]
+- NMDS ordination achieves low stress (0.067). [src: enigma_sso_asv_ecology]
+- Procrustes analysis shows only marginal correspondence between the ordination and the physical grid (m² = 0.379, p = 0.080). [src: enigma_sso_asv_ecology]
+- Turnover is not aligned with the hillslope (uphill-downhill Mantel ρ = −0.049, p = 0.580). [src: enigma_sso_asv_ecology]
+- The report reads turnover as aligned instead with the east-west axis (column Mantel ρ = 0.227, p = 0.092). It says this points to a lateral structuring force rather than topography-driven hydrology. [src: enigma_sso_asv_ecology]
+- The report calls significant meter-scale turnover noteworthy, because most subsurface distance-decay studies operate at kilometer scales (Fierer & Jackson 2006). It concludes that contamination plumes can structure communities at sub-decameter resolution. [src: enigma_sso_asv_ecology]
 
-Community turnover was not aligned with the uphill–downhill direction (Mantel ρ = −0.049, p = 0.580), but showed a stronger, though non-significant, association with the east–west axis (column Mantel ρ = 0.227, p = 0.092). The U3–M6–L7 pairs had the three most negative distance residuals: U3–M6 had Bray–Curtis = 0.558 and residual = −0.170, M6–L7 had Bray–Curtis = 0.615 and residual = −0.154, and U3–L7 had Bray–Curtis = 0.646 and residual = −0.133. U3–M4 had the largest positive residual (Bray–Curtis = 0.871, residual = +0.105). These results identify a northeast-to-southwest diagonal corridor whose shared community composition is interpreted as consistent with a contamination-plume flow path, but the hydrological explanation remains a testable inference rather than a direct measurement. [src: enigma_sso_asv_ecology]
+### A plume corridor
 
-The report includes a residual-analysis figure showing the mean residual per well and Bray–Curtis dissimilarity by row separation. [src: enigma_sso_asv_ecology]
+Wells U3, M6 and L7 are far more similar to one another than their geographic distances predict. [src: enigma_sso_asv_ecology]
 
-The report places the SSO downhill and southwest of a contamination source at Oak Ridge Reservation Area 3, which it describes as delivering high-nitrate, low-pH water laden with heavy metals (uranium, chromium, nickel); in its model the plume enters the grid near U3 (upper-east) and flows diagonally toward L7 (lower-west), creating the Column 3 corridor. This source-and-route description is the report's framing, not a flow path measured in this analysis. [src: enigma_sso_asv_ecology]
+- U3–M6: BC = 0.558, residual = −0.170, the most similar pair in the grid. [src: enigma_sso_asv_ecology]
+- M6–L7: BC = 0.615, residual = −0.154. [src: enigma_sso_asv_ecology]
+- U3–L7: BC = 0.646, residual = −0.133. [src: enigma_sso_asv_ecology]
+- The U3-M6-L7 corridor holds the 3 most negative residuals, meaning these pairs are more similar than expected. [src: enigma_sso_asv_ecology]
+- U3-M4 and U3-L9 have the most positive residuals, meaning they are more different than expected. [src: enigma_sso_asv_ecology]
+- The report says these wells trace a diagonal corridor from northeast (U3) to southwest (L7). It aligns this corridor with the expected flow path of the plume from the Area 3 source, which is uphill and northeast of the SSO and has high nitrate, low pH and heavy metals. [src: enigma_sso_asv_ecology]
+- The report says the corridor, identified purely from Bray-Curtis dissimilarity, aligns with the expected NE→SW plume trajectory. It concludes that 16S community similarity can map subsurface hydrology at meter scale. [src: enigma_sso_asv_ecology]
+- The report gives two different pairs as the largest dissimilarity. One passage gives U3–L9 at BC = 0.872 as the most dissimilar pair. [src: enigma_sso_asv_ecology] Another describes U3–M4 (BC = 0.871, residual = +0.105) as the largest dissimilarity, spanning the plume entry point to the well farthest from the plume core. [src: enigma_sso_asv_ecology] The two values differ by 0.001, and the report text given here does not reconcile the pair names.
 
-The report's conclusions state that the U3-M6-L7 corridor, identified purely from Bray–Curtis dissimilarity patterns, aligns with the expected NE→SW plume trajectory, and claim this demonstrates that 16S community similarity can map subsurface hydrology at meter scale; because no hydrological or geochemical measurements were analyzed, this remains an inference from community data. The generated spatial-statistics table (`data/spatial_stats.csv`) contains 36 pairwise comparisons with residuals. [src: enigma_sso_asv_ecology]
+See [[concepts/geochemical-and-contamination-plume-control-of-subsurface-community-structure]] and [[concepts/meter-scale-spatial-structure-and-distance-decay-of-subsurface-communities]].
 
-### Hydrogeological depth zonation
+### Depth and hydrogeological zone
 
-PERMANOVA (permutational multivariate analysis of variance) on 37 sediment core segments found that hydrogeological zone explained 27.5% of community variance (F = 4.05, p = 0.0001), whereas well identity explained 19.2% and was not significant (F = 0.80, p = 0.979). Samples from the same well but different depths had median Bray–Curtis dissimilarity = 0.977, while samples from the same depth zone in different wells had median Bray–Curtis dissimilarity = 0.835. The report interprets this pattern as evidence that depth and saturated-zone plume intersection dominate horizontal well identity. Its conclusions state that the vertical zonation (PERMANOVA R² = 27.5%) reflects the plume's confinement to the saturated zone rather than generic depth gradients, and that communities above the water table are unaffected by contamination; no geochemical measurements were analyzed to confirm either statement, so this remains an interpretation. [src: enigma_sso_asv_ecology]
+In a [[entities/permanova]] (permutational multivariate analysis of variance) of 37 sediment core segments, hydrogeological zone is significant and well identity is not. [src: enigma_sso_asv_ecology]
 
-A sample-level ordination figure in the report colors the sediment samples by hydrogeological zone and by well, showing the zone-over-well pattern. [src: enigma_sso_asv_ecology]
+- The report describes the 37 samples as classified by depth and description into VZ (33), VSZ (25), SZ1 (54) and SZ2 (45). [src: enigma_sso_asv_ecology]
+- Hydrogeological zone (VZ/VSZ/SZ1/SZ2) explains 27.5% of variance (F = 4.05, p = 0.0001). [src: enigma_sso_asv_ecology]
+- Well identity explains 19.2% but is not significant (F = 0.80, p = 0.979, NS). [src: enigma_sso_asv_ecology]
+- Samples from the same well at different depths are nearly maximally dissimilar (median BC = 0.977). Samples from the same depth zone in different wells are more similar (median BC = 0.835). [src: enigma_sso_asv_ecology]
+- The report calls this consistent with the plume travelling through the saturated zone. Depth controls whether a sample intersects the plume, and horizontal position is secondary. [src: enigma_sso_asv_ecology]
+- The report reads the 27.5% as reflecting the plume's confinement to the saturated zone, not just generic depth gradients. It asserts that communities above the water table are unaffected by contamination. [src: enigma_sso_asv_ecology]
+- Ten of 12 dominant phyla show significant depth associations (p < 0.05). [src: enigma_sso_asv_ecology]
 
-Further report figures show the well-grid geometry with inter-well distances, the depth-zone profile across wells, within-zone versus within-well dissimilarity, phylum composition by hydrogeological zone, and zone enrichment patterns for the top phyla. [src: enigma_sso_asv_ecology]
+Phylum depth correlations (Spearman ρ with depth):
 
-The report states that 37 samples were classified by depth and description into VZ (33), VSZ (25), SZ1 (54), and SZ2 (45). Its data file of sample-to-hydrogeological-zone assignments lists 159 rows. These zone counts do not form one coherent set with the 37 core segments analyzed by PERMANOVA, and the report does not reconcile the denominators. Ten of 12 dominant phyla had significant depth associations at p < 0.05. Shallow-enriched groups included Chloroflexi (Spearman ρ = −0.73), Patescibacteria (−0.70), Myxococcota (−0.54), and Spirochaetota (−0.53); deep-enriched groups included Firmicutes (ρ = +0.76), WPS-2 (+0.52), Bacteroidota (+0.50), and Proteobacteria (+0.49). [src: enigma_sso_asv_ecology]
+| Group | Phylum | ρ |
+|---|---|---|
+| Shallow-enriched (vadose, oxic) | Chloroflexi | −0.73 [src: enigma_sso_asv_ecology] |
+| | Patescibacteria | −0.70 [src: enigma_sso_asv_ecology] |
+| | Myxococcota | −0.54 [src: enigma_sso_asv_ecology] |
+| | Spirochaetota | −0.53 [src: enigma_sso_asv_ecology] |
+| Deep-enriched (saturated, anoxic) | Firmicutes | +0.76 [src: enigma_sso_asv_ecology] |
+| | WPS-2 | +0.52 [src: enigma_sso_asv_ecology] |
+| | Bacteroidota | +0.50 [src: enigma_sso_asv_ecology] |
+| | Proteobacteria | +0.49 [src: enigma_sso_asv_ecology] |
 
-The report's phylum–depth correlation figure displays these shallow-enriched and deep-enriched phylum associations. [src: enigma_sso_asv_ecology]
+### Functional inference and the redox ladder
 
-### Inferred biogeochemical gradients
+The report maps processes onto the grid using class-level inference (22 classes, 78% coverage) and genus-level inference (65 annotated genera, 21% coverage; 12 biogeochemical process categories). The class-level redox index ranges from 0.047 at M6 to 0.227 at U3. The report interprets the spatial distribution as the thermodynamic redox ladder O₂ → NO₃⁻ → Fe(III) → SO₄²⁻ → fermentation. It runs from oxidative processes at plume entry U3, through denitrification at the M5 mixing zone, to fermentation at the L9 plume terminus. The report claims this is the first spatially explicit mapping of biogeochemical process distributions across the SSO 3×3 grid, inferred from 16S composition at phylum, class and genus resolution. [src: enigma_sso_asv_ecology] See [[concepts/taxonomy-based-functional-inference-of-biogeochemical-processes-and-the-redox-ladder]].
 
-Multi-resolution functional inference covered 22 classes at 78% coverage and 65 annotated genera at 21% coverage. The class-level redox index ranged from 0.047 at M6 to 0.227 at U3. Genus-level inference covered 12 biogeochemical process categories and mapped process hotspots onto the grid, producing a spatial pattern interpreted as an inferred redox ladder rather than direct geochemical measurement. [src: enigma_sso_asv_ecology]
+The report limits these results. Genus-level annotation covers only 21% of total reads (65 of 1,038 genera), so process abundance estimates are lower bounds. The unclassified 56% of reads could harbor additional functional capacity. The report recommends checking this gap against the class-level traits (78% coverage), which show consistent redox patterns. Trait assignments come from the literature rather than direct genomic evidence, and phylum/class-level trait scores are consensus estimates, not measurements for these populations. [src: enigma_sso_asv_ecology]
 
-Denitrification ranged from 1.9–7.7%, peaking at M5 with 7.7% and *Rhodanobacter* as the key genus. Iron oxidation peaked at U3 at 2.8%, with *Sideroxydans*; nitrification also peaked at U3 at 2.3%, with *Ca. Nitrosotalea*; iron reduction peaked at U1 at 2.3%, with *Anaeromyxobacter*; sulfur oxidation peaked at M4 at 1.9%, with *Arcobacter* and *Thiobacillus*; methanotrophy peaked at M4 at 1.9%, with *Ca. Methanoperedens*; and fermentation ranged from 2.0–5.3% and peaked at L9 at 5.3%, with *Spirochaeta* and *Paenisporosarcina*. [src: enigma_sso_asv_ecology]
+| Process | Peak well (share) | Genera | Interpretation |
+|---|---|---|---|
+| Denitrification | M5 (7.7%) | Rhodanobacter | Plume mixing zone, NO₃⁻ meets organic C [src: enigma_sso_asv_ecology] |
+| Iron oxidation | U3 (2.8%) | Sideroxydans | Plume entry, Fe²⁺ meets O₂ [src: enigma_sso_asv_ecology] |
+| Nitrification | U3 (2.3%) | Ca. Nitrosotalea | Plume entry, NH₄⁺ meets O₂ [src: enigma_sso_asv_ecology] |
+| Iron reduction | U1 (2.3%) | Anaeromyxobacter | Available Fe(III), suboxic [src: enigma_sso_asv_ecology] |
+| Sulfur oxidation | M4 (1.9%) | Arcobacter, Thiobacillus | Sulfide meets oxygen [src: enigma_sso_asv_ecology] |
+| Methanotrophy | M4 (1.9%) | Ca. Methanoperedens | Methane flux from deep zones [src: enigma_sso_asv_ecology] |
+| Fermentation | L9 (5.3%) | Spirochaeta, Paenisporosarcina | Terminal reduction, electron acceptors depleted [src: enigma_sso_asv_ecology] |
 
-M5, the central well, hosts the highest inferred denitrification potential (7.7% *Rhodanobacter*) and is interpreted as a plume mixing zone where nitrate-rich contaminated groundwater meets native organic carbon, while M6 is interpreted as an anaerobic dead zone with the lowest inferred iron oxidation, sulfur oxidation, and nitrification. The report places oxidative processes near U3, denitrification near M5, and fermentation near L9 along an inferred sequence of O₂ → NO₃⁻ → Fe(III) → SO₄²⁻ → fermentation. These environmental assignments are hypotheses based on taxonomy-to-trait inference and await geochemical validation. [src: enigma_sso_asv_ecology]
+- Inferred denitrification ranges from 1.9–7.7% (M5 peak), and inferred fermentation from 2.0–5.3% (L9 peak). [src: enigma_sso_asv_ecology]
+- The report links the central well M5's highest denitrification potential to nitrate-rich groundwater meeting native organic carbon. [src: enigma_sso_asv_ecology] It calls [[entities/rhodanobacter]] the hallmark denitrifier of the ORR contaminated subsurface, citing Green et al. 2012. [src: enigma_sso_asv_ecology]
+- The report states that Rhodanobacter denitrificans reaches 7.7% relative abundance at M5 and calls it the dominant denitrifier at ORR contaminated sites. [src: enigma_sso_asv_ecology] It cites Green et al. (2012) for Rhodanobacter accounting for up to 45% of 16S sequences in low-pH, high-nitrate wells, and reads 7.7% at M5 as moderate plume influence, below the most contaminated Area 2 wells but above background. [src: enigma_sso_asv_ecology]
+- M6 is consistently lowest for iron oxidation, sulfur oxidation and nitrification. The report calls it the anaerobic dead zone, where the plume core has consumed all terminal electron acceptors. [src: enigma_sso_asv_ecology] It adds that M6 lies downstream of M5, where denitrification used up nitrate and only fermentative metabolism persists. [src: enigma_sso_asv_ecology]
+- The report notes Anaeromyxobacter dehalogenans at 1.3% mean abundance in SSO sediments, and calls it a model ENIGMA organism for iron and uranium reduction in the ORR subsurface (Thomas et al. 2010). [src: enigma_sso_asv_ecology]
 
-The report ties the M5 result to prior Oak Ridge Reservation (ORR) literature: Green et al. (2012) showed that *Rhodanobacter* species dominate bacterial communities in the most contaminated zones of the ORR subsurface, accounting for up to 45% of 16S sequences in low-pH, high-nitrate wells. The report reads its 7.7% *Rhodanobacter* at M5 as consistent with moderate plume influence, lower than the most contaminated Area 2 wells but elevated above background; the 45% figure is cited literature, not a measurement from this project. [src: enigma_sso_asv_ecology]
+## Groundwater versus sediment
 
-Two report figures present this inference: a map of genus-inferred biogeochemical processes across the SSO grid, and a clustered heatmap of genus-level processes. [src: enigma_sso_asv_ecology]
+Groundwater and sediment communities at the same well differ substantially (median BC = 0.424). Across the 5 wells with both materials, within-well BC ranges from 0.364 to 0.450. [src: enigma_sso_asv_ecology] See [[concepts/attached-versus-planktonic-communities-in-groundwater-and-sediment]].
 
-Additional figures map all trait profiles onto the well grid, show key redox, fermentation and nitrogen functional gradients, and present a class-level trait clustermap. The report describes this as the first spatially explicit mapping of biogeochemical process distributions across the SSO 3×3 grid, inferred from 16S community composition at three taxonomic resolutions (phylum, class, genus); the processes were inferred, not directly measured. [src: enigma_sso_asv_ecology]
+| Genus | Process | Sediment % | Groundwater % | GW enrichment |
+|---|---|---|---|---|
+| Rhodanobacter | Denitrification | 1.23 | 3.62 | 2.9× [src: enigma_sso_asv_ecology] |
+| Gallionella | Iron oxidation | 0.01 | 0.14 | 8.9× [src: enigma_sso_asv_ecology] |
+| [[entities/sideroxydans]] | Iron oxidation | 0.01 | 0.06 | 7.0× [src: enigma_sso_asv_ecology] |
+| Geobacter | Iron reduction | 0.00 | 0.01 | 5.5× [src: enigma_sso_asv_ecology] |
+| Anaeromyxobacter | Iron/U reduction | 1.24 | 0.03 | 0.02× [src: enigma_sso_asv_ecology] |
+| Arcobacter | Sulfur oxidation | 0.54 | 0.00 | 0× [src: enigma_sso_asv_ecology] |
+| Ca. Methanoperedens | Methane oxidation | 0.42 | 0.00 | 0× [src: enigma_sso_asv_ecology] |
 
-### Groundwater versus sediment communities
+- The report reads groundwater enrichment of Rhodanobacter, Gallionella and Sideroxydans as organisms thriving in flowing, metal-rich plume water. [src: enigma_sso_asv_ecology] In its plume model, flowing water carries plume-adapted denitrifiers and iron oxidizers while sediment-attached anaerobes remain in biofilms. [src: enigma_sso_asv_ecology]
+- It reads depletion of sediment-attached anaerobes in groundwater as distinct attached and planktonic communities, not simple detachment. [src: enigma_sso_asv_ecology]
+- The report reads Anaeromyxobacter dehalogenans being 41× higher in sediment than groundwater as consistent with its biofilm-forming, surface-attached lifestyle. [src: enigma_sso_asv_ecology]
+- The report cites MRA 2025 work generating 77 sediment and 33 groundwater metagenomes from the ORR. It says its 16S findings give complementary amplicon-level evidence for distinct sediment and groundwater assemblages. [src: enigma_sso_asv_ecology]
+- Only 5 of 9 wells have groundwater ASV data (L7, L9, M4, M6, U2), so the critical wells M5 (denitrification hotspot) and U3 (plume entry) are missing. [src: enigma_sso_asv_ecology] The denitrification and iron oxidation hotspot interpretations are based on sediment, and the report says groundwater validation at these wells would substantially strengthen the plume model. [src: enigma_sso_asv_ecology]
 
-Groundwater and sediment communities collected at the same well differed substantially, with median Bray–Curtis dissimilarity = 0.424 and within-well values ranging from 0.364–0.450 across 5 wells. Groundwater was enriched in *Rhodanobacter* (sediment 1.23%, groundwater 3.62%, 2.9×), *Gallionella* (0.01%, 0.14%, 8.9×), and *Sideroxydans* (0.01%, 0.06%, 7.0×), while sediment was enriched in *Anaeromyxobacter* (1.24%, 0.03%, 0.02× in groundwater), *Arcobacter* (0.54%, 0.00%, 0×), and *Ca. Methanoperedens* (0.42%, 0.00%, 0×). *Geobacter* was 0.00% in sediment and 0.01% in groundwater, reported as 5.5× enriched in groundwater. [src: enigma_sso_asv_ecology]
+## Temporal stability of groundwater
 
-The report interprets groundwater enrichment in denitrifiers and iron oxidizers as a plume-associated planktonic assemblage, while sediment enrichment in anaerobic taxa indicates attached and planktonic communities are distinct rather than representing simple detachment. [src: enigma_sso_asv_ecology]
+Groundwater communities at 5 wells sampled 9 days apart (Sep 9 versus Sep 18, 2024) show short-term stability, and spatial identity dominates over date. [src: enigma_sso_asv_ecology] See [[concepts/temporal-stability-of-groundwater-communities]].
 
-In its discussion, the report describes *Anaeromyxobacter dehalogenans*, found throughout SSO sediments at 1.3% mean, as a model ENIGMA organism for iron and uranium reduction in the ORR subsurface (citing Thomas et al. 2010), and states that its 41× higher abundance in sediment than groundwater is consistent with a biofilm-forming, surface-attached lifestyle; the report does not reconcile these discussion values with the genus-level table above (sediment 1.24%, groundwater 0.03%). The report also compares its results with separate ORR work generating 77 sediment and 33 groundwater metagenomes (MRA 2025) on attached versus planktonic communities; those metagenomes are distinct data, and this project's 16S results provide only complementary amplicon-level evidence for the same pattern. [src: enigma_sso_asv_ecology]
+| Factor | R² | p | Report's reading |
+|---|---|---|---|
+| Well | 49.9% | 0.001 | Spatial identity dominates [src: enigma_sso_asv_ecology] |
+| Filter size | 10.1% | 0.001 | Free-living and particle-associated communities are distinct [src: enigma_sso_asv_ecology] |
+| Depth (SZ) | 2.5% | 0.430 | Minor SZ1 versus SZ2 effect [src: enigma_sso_asv_ecology] |
+| Date | 0.8% | 0.998 | No detectable temporal change [src: enigma_sso_asv_ecology] |
 
-A report figure compares phylum composition between groundwater and sediment samples at 5 wells. [src: enigma_sso_asv_ecology]
+- The variation hierarchy is temporal (median BC = 0.351) < filter (0.750) < spatial (0.917). The report says this confirms that spatial patterns are temporally stable at the 9-day scale. [src: enigma_sso_asv_ecology]
+- Mantel correlation between date-1 and date-2 distance matrices is ρ = 0.867 (p = 0.001), so which wells resemble each other is nearly identical across dates. [src: enigma_sso_asv_ecology]
+- The report says this stability strengthens the plume model, because the spatial patterns reflect persistent environmental structure rather than transient fluctuation. It reads the result as supporting persistent geochemical conditions rather than stochastic assembly, and cites Shi et al. 2021. [src: enigma_sso_asv_ecology]
 
-### Metabolic guild associations
+## Guild co-occurrence
 
-Across 9 wells, 65 annotated genera were assigned to 11 metabolic guilds. Guild co-occurrence analysis found nitrifier × iron oxidizer correlation ρ = +0.95 (both concentrated at U3 and interpreted as plume-entry chemolithotrophs), syntroph × fermenter ρ = +0.55, fermenter × predator (*Bdellovibrio*) ρ = +0.85 (interpreted as predators tracking prey biomass), denitrifier × syntroph ρ = −0.67, and sulfate reducer × aerobic heterotroph ρ = −0.75. These associations are interpreted as inferred functional coupling or spatial separation across the redox gradient, not as direct interaction measurements. [src: enigma_sso_asv_ecology]
+Assigning 65 annotated genera to 11 metabolic guilds reveals distinct functional assemblages at each well. [src: enigma_sso_asv_ecology] See [[concepts/metabolic-guild-co-occurrence-and-redox-driven-segregation]]. Guild correlations across the 9 wells:
 
-The report reads the syntroph × fermenter coupling (ρ = +0.55) through the thermodynamic interdependence described by McInerney et al. (2009), in which syntrophic fatty acid degradation requires fermentation products (H₂, acetate, formate) to be kept at low concentrations, and reads the denitrifier × syntroph mutual exclusion (ρ = −0.67) through the canonical redox zonation of contaminated aquifers (Chapelle 2001). These are theory-based interpretations; the correlations alone do not establish obligate partnerships or causal segregation by electron-acceptor availability. [src: enigma_sso_asv_ecology]
+- Nitrifiers and iron oxidizers co-occur strongly (ρ = +0.95), both concentrated at U3. [src: enigma_sso_asv_ecology] The report describes both as chemolithotrophs exploiting plume-borne NH₄⁺ and Fe²⁺. [src: enigma_sso_asv_ecology]
+- Syntrophs and fermenters co-occur (ρ = +0.55), read as anaerobic food web coupling. [src: enigma_sso_asv_ecology] Fermenters produce organic acids and H₂ that syntrophs consume in obligate partnerships with sulfate reducers or methanogens. [src: enigma_sso_asv_ecology] The report says syntrophic fatty acid degradation requires H₂, acetate and formate to stay at low concentrations (McInerney et al. 2009), creating obligate partnerships. [src: enigma_sso_asv_ecology]
+- Fermenters and Bdellovibrio predators co-occur (ρ = +0.85). The report reads this as predators tracking prey biomass. [src: enigma_sso_asv_ecology]
+- Denitrifiers and syntrophs show ρ = −0.67, read as mutual exclusion across the redox gradient. [src: enigma_sso_asv_ecology] Denitrifiers thrive where nitrate is available under oxidizing conditions, while syntrophs require strictly anaerobic conditions. [src: enigma_sso_asv_ecology] The report says this maps onto canonical redox zonation of contaminated aquifers (Chapelle 2001). [src: enigma_sso_asv_ecology]
+- Sulfate reducers and aerobic heterotrophs show ρ = −0.75, which the report calls redox separation at opposite ends of the electron acceptor hierarchy. [src: enigma_sso_asv_ecology]
+- The report says the nitrifier–iron oxidizer (ρ = +0.95) and denitrifier–syntroph (ρ = −0.67) correlations give a functional network that overlays the spatial redox gradient. [src: enigma_sso_asv_ecology]
 
-The report shows metabolic guild composition across wells as bar charts and summarizes the guild correlations in a guild co-occurrence matrix figure. [src: enigma_sso_asv_ecology]
+## The plume model
 
-### Groundwater temporal stability
+The report says all findings converge on one explanatory model: SSO spatial structure is governed by a contamination plume entering from the northeast and flowing southwest through the saturated zone. It places the SSO downhill and southwest of a source at Oak Ridge Reservation Area 3, which delivers high nitrate, low pH water with uranium, chromium and nickel. [src: enigma_sso_asv_ecology] The explanations it gives for each pattern are:
 
-Groundwater communities from 5 wells sampled 9 days apart, on September 9 and September 18, 2024, showed well identity explaining 49.9% of variance (p = 0.001), filter size explaining 10.1% (p = 0.001) and separating free-living from particle-associated fractions, depth within the saturated zone explaining 2.5%, a non-significant effect (p = 0.430), and date explaining 0.8%, with no detectable temporal change over the 9 days (p = 0.998). Median Bray–Curtis variation was 0.351 temporally, 0.750 between filter sizes, and 0.917 spatially. The date-1 versus date-2 distance matrices had Mantel ρ = 0.867 (p = 0.001), indicating that well-to-well similarity rankings were nearly unchanged over the 9-day interval. [src: enigma_sso_asv_ecology]
+- Plume entry near upper-east U3, with diagonal flow toward lower-west L7, creates the Column 3 corridor. [src: enigma_sso_asv_ecology]
+- East-west turnover exceeds uphill-downhill turnover because the plume edge runs laterally across the grid, so communities track contamination rather than topography. [src: enigma_sso_asv_ecology]
+- U3, M6 and L7 share composition because they intercept the flow path and share geochemical exposure despite different rows. [src: enigma_sso_asv_ecology]
+- Depth dominates well identity because the plume travels through SZ1/SZ2: deep samples are affected and shallow samples are background. [src: enigma_sso_asv_ecology]
+- M5 is the denitrification hotspot, and the report proposes it locates the precise mixing zone where plume nitrate meets background organic carbon. It calls this a prediction to be validated once SSO geochemistry is loaded into CORAL. [src: enigma_sso_asv_ecology]
 
-This result supports persistent spatial structure at the 9-day groundwater timescale, but it does not establish long-term stability or resolve sediment temporal dynamics. Sediment cores were collected once per well during February–March 2023, and groundwater was sampled in September 2024, creating an 18-month material-and-time offset. [src: enigma_sso_asv_ecology]
+### Testable predictions
 
-Two report figures support this section: one contrasts temporal and spatial groundwater variation, and the other shows spatial-pattern stability across the two sampling dates. [src: enigma_sso_asv_ecology]
+The report lists predictions that data not yet analysed could test:
 
-## Caveats and Testable Predictions
+- SSO nitrate concentration, pH and metal levels, once loaded into CORAL, should show a NE→SW gradient, with highest contamination at U3/M6 and lowest at M4/U1. [src: enigma_sso_asv_ecology]
+- Metals in nearby EU/ED wells (100WS/27WS bricks, 90–120 m NE of SSO) should confirm a plume approaching from the northeast, with concentrations decreasing toward the SSO. [src: enigma_sso_asv_ecology]
+- In pump test groundwater (Brick 460-462, wells L8/M5/U2), Rhodanobacter should be highest at M5 (mixing zone) and lower at L8 and U2. [src: enigma_sso_asv_ecology]
+- The 18 SSO isolate genomes from M6-C2 should encode anaerobic metabolisms (fermentation, sulfate reduction), consistent with M6's position in the plume core. [src: enigma_sso_asv_ecology]
 
-Direct SSO geochemistry is unavailable in the analyzed dataset: 221 geochemistry sample tubes are registered in CORAL, but metals, ion chromatography/total organic carbon, isotopes, ammonia, and nitrite measurements have not been loaded. Consequently, the proposed northeast-to-southwest plume, the M5 mixing-zone interpretation, the M6 plume-core interpretation, and the inferred redox ladder are environmental hypotheses based on community composition and trait inference. All environmental inferences come from community composition alone. Loading the measurements from the 221 registered geochemistry samples (metals, IC/TOC, isotopes, NH₃/NO₂) would allow direct correlation of community composition with measured environmental parameters, validating or refuting the plume model. [src: enigma_sso_asv_ecology]
+## Data and Methods
 
-Groundwater ASV coverage exists for only 5 of 9 wells—L7, L9, M4, M6, and U2—and excludes the critical inferred hotspot wells M5 and U3. The denitrification and iron-oxidation hotspot interpretations therefore rest on sediment data, and the report states that groundwater validation at these wells would substantially strengthen the plume model. Pump-test ASV data from Brick 460-462 for L8, M5, and U2 remains available for future extraction. The predicted groundwater pattern is that *Rhodanobacter* will be highest at M5 and lower at L8 and U2. [src: enigma_sso_asv_ecology]
+The data are 9 wells on a 3×3 grid, 23,458 ASVs (amplicon sequence variants) and 37 sediment core samples aggregated per well. The 16S ASV data, sample metadata and well coordinates come from the enigma_coral collection (sdt_sample, sdt_location, sdt_community, ddt_ndarray, and bricks ddt_brick0000457-459 and ddt_brick0000477-479). A comparison of groundwater and sediment communities at the same well is also reported. The temporal analysis uses groundwater from 5 wells on two dates in 2024. Tests include Mantel, Procrustes, PERMANOVA, Spearman correlation and Bray-Curtis dissimilarity. Functional calls come from multi-resolution functional inference at class and genus level. [src: enigma_sso_asv_ecology]
 
-Genus-level functional annotation covered only 21% of total reads, with 65 of 1,038 genera annotated; the report therefore treats process abundance estimates as lower bounds. Genus-level taxonomy covered 44% of sediment reads, species-level classification was approximately 0%, and 56% of reads remained outside the genus-level inference. Class-level traits had 78% coverage and showed consistent redox patterns, but the report recommends sensitivity analysis against the lower-coverage genus-level results. [src: enigma_sso_asv_ecology]
+## Caveats and Open Work
 
-Trait scores at phylum and class levels are consensus estimates rather than empirical measurements of the specific SSO populations, and functional assignments are based on literature-linked taxonomy rather than direct genomic evidence. Metagenomics at the same spatial resolution is proposed to test these assignments and capture the 56% of reads without genus-level classification. [src: enigma_sso_asv_ecology]
+- Distance-decay is significant (ρ = 0.323, p = 0.029), while the Procrustes grid correspondence (p = 0.080) and east-west alignment (p = 0.092) are marginal. [src: enigma_sso_asv_ecology]
+- Genus-level functional inference covers 21% of the data, so the process map rests on partial coverage. [src: enigma_sso_asv_ecology] The report puts this as 21% of total reads (65 of 1,038 genera), which makes process abundances lower bounds. [src: enigma_sso_asv_ecology]
+- Functional inference relies on literature-based trait assignments, and class-level trait scores are consensus estimates. [src: enigma_sso_asv_ecology]
+- Species-level classification is ~0%, and genus-level classification covers only 44% of sediment reads. [src: enigma_sso_asv_ecology]
+- The plume corridor, plume model and redox-ladder reading are the report's interpretations of the patterns. [src: enigma_sso_asv_ecology]
+- SSO geochemistry (221 sample tubes registered in CORAL) has not been loaded, so the plume model awaits geochemical confirmation. [src: enigma_sso_asv_ecology] The M5 mixing-zone prediction awaits the same validation. [src: enigma_sso_asv_ecology]
+- The largest-dissimilarity pair is given as U3–L9 in one place and U3–M4 in another. [src: enigma_sso_asv_ecology]
+- Sediment cores were collected once per well (Feb-Mar 2023), with no within-well temporal replication. [src: enigma_sso_asv_ecology] One core sampling event cannot show temporal plume dynamics or community response. [src: enigma_sso_asv_ecology]
+- Sediment cores (Feb-Mar 2023) and groundwater (Sep 2024) were collected 18 months apart, so seasonal or plume dynamics could confound the comparison. [src: enigma_sso_asv_ecology]
+- Groundwater ASV data exist for only 5 of 9 wells, missing M5 and U3. [src: enigma_sso_asv_ecology]
+- The temporal result covers only a 9-day window at 5 wells. Depth (p = 0.430) and date (p = 0.998) were not significant there. [src: enigma_sso_asv_ecology]
+- The zone counts in the depth description (VZ 33, VSZ 25, SZ1 54, SZ2 45) are given for 37 samples as the report writes them. [src: enigma_sso_asv_ecology]
 
-The sediment–groundwater comparison is confounded by the 18-month sampling offset (sediment cores Feb–Mar 2023, groundwater Sep 2024), sediment has no within-well temporal replication, and seasonal or plume dynamics could affect the comparison. The report also notes that the single sediment timepoint cannot assess temporal dynamics, while the 9-day groundwater result cannot establish stability across seasons or longer plume fluctuations. [src: enigma_sso_asv_ecology]
+The report proposes these next steps:
 
-The most direct resolving analyses are to load the 221 SSO geochemistry samples into CORAL; test whether nitrate, pH, and metal concentrations form the predicted northeast-to-southwest gradient, with highest contamination at U3/M6 and lowest at M4/U1; examine nearby EU/ED well metals from the 100WS/27WS bricks, 90–120 m NE of SSO, which are predicted to show metal concentrations decreasing toward the SSO if the plume approaches from the northeast; extract pump-test ASVs from Brick 460-462 as a third temporal snapshot (Mar 2024) from L8, M5 and U2 to test the M5 denitrification-hotspot prediction; analyze the 18 M6-C2 isolate genomes, which are predicted to encode anaerobic metabolisms (fermentation, sulfate reduction) consistent with M6's inferred plume-core position, a genomic check not reported here; perform weighted UniFrac using ASV sequences from Bricks 457/460/477, which the report suggests may be more sensitive to plume effects than Bray–Curtis on ASV counts, though this is not demonstrated; and repeat 16S profiling across seasons and plume dynamics to reveal whether community structure tracks plume fluctuations. All of these are predictions awaiting data, not confirmed results. [src: enigma_sso_asv_ecology]
-
-The SSO sediment and groundwater 16S ASV data, sample metadata and well coordinates were drawn from the `enigma_coral` collection ([[entities/enigma-coral]]), including the `sdt_sample`, `sdt_location`, `sdt_community`, `ddt_ndarray`, `ddt_brick0000457-459` and `ddt_brick0000477-479` tables. [src: enigma_sso_asv_ecology]
+- Load the 221 registered geochemistry samples (metals, IC/TOC, isotopes, NH₃/NO₂) into CORAL to correlate community composition directly with environmental measurements and validate or refute the plume model. [src: enigma_sso_asv_ecology]
+- Extract the pump test ASV data (Brick 460-462, wells L8/M5/U2) as a third temporal snapshot (Mar 2024) to test the M5 denitrification hotspot prediction and add temporal resolution. [src: enigma_sso_asv_ecology]
+- Use the 16S sequences in Bricks 457/460/477 for weighted UniFrac, which may be more sensitive to plume effects than Bray-Curtis on ASV counts. [src: enigma_sso_asv_ecology]
+- Run shotgun metagenomics at the same spatial resolution to confirm functional inferences now based on taxonomy-to-trait mapping and to capture the 56% of reads without genus-level classification. [src: enigma_sso_asv_ecology]
+- Repeat 16S profiling across seasons and plume dynamics to reveal whether community structure tracks plume fluctuations in real time. [src: enigma_sso_asv_ecology]
 
 ## Slots Into
 
-- [[concepts/ecotype-environment-gene-content]] — supports an environment-linked community-structure model in which hydrogeological zone, depth, spatial arrangement, and inferred plume exposure differentiate microbial assemblages. [src: enigma_sso_asv_ecology]
-- [[concepts/subsurface-bacillota-specialization]] — contributes depth-associated enrichment of Firmicutes and a subsurface redox-gradient interpretation, while emphasizing that the functional assignments are inferred rather than directly measured. [src: enigma_sso_asv_ecology]
-- [[concepts/environmental-resistome]] — provides a contamination-plume framework linking metal-rich groundwater, spatial microbial turnover, and plume-associated taxa, without direct resistome measurements. [src: enigma_sso_asv_ecology]
-- [[concepts/multi-omics-integration]] — identifies the missing geochemistry, metagenomics, isolate-genome, and phylogenetic community data needed to validate 16S-based functional inference. [src: enigma_sso_asv_ecology]
-- [[concepts/subsurface-hydrogeological-zonation]] — supplies the core evidence: zone explains more sediment variance than well identity, phyla are associated with depth, wells U3, M6 and L7 form a corridor, groundwater and sediment communities differ, and groundwater communities stay stable over 9 days. [src: enigma_sso_asv_ecology]
-- [[concepts/environment-embedding-geography]] — adds a meter-scale distance-decay result with only a marginal Procrustes fit to the physical grid. [src: enigma_sso_asv_ecology]
-- [[concepts/taxonomic-resolution-dependent-functional-inference]] — contrasts class-level (78% coverage) and genus-level (21% coverage) trait inference of the same processes. [src: enigma_sso_asv_ecology]
-- [[concepts/functional-marker-validation]] — genus-inferred process hotspots are taxonomy-to-trait assignments that still need geochemical and metagenomic validation. [src: enigma_sso_asv_ecology]
-- [[concepts/gene-cooccurrence-ecological-guilds]] — guild co-occurrence correlations across 9 wells are interpreted as functional coupling or redox separation, not demonstrated interactions. [src: enigma_sso_asv_ecology]
-- [[concepts/study-batch-confounding-of-environmental-associations]] — the 18-month offset between sediment and groundwater sampling confounds material type with time. [src: enigma_sso_asv_ecology]
-- [[concepts/callability-limited-comparative-inference]] — groundwater ASV data cover only 5 of 9 wells (L7, L9, M4, M6, U2) and miss the inferred hotspot wells M5 and U3, so the groundwater side cannot test the main plume-model inferences. [src: enigma_sso_asv_ecology]
+- [[concepts/meter-scale-spatial-structure-and-distance-decay-of-subsurface-communities]]: significant distance-decay over ~6 m, with no hillslope alignment, and plume structuring at sub-decameter resolution. [src: enigma_sso_asv_ecology]
+- [[concepts/depth-and-hydrogeological-zonation-of-subsurface-microbial-communities]]: hydrogeological zone explains 27.5% of variance, and well identity is not significant. [src: enigma_sso_asv_ecology]
+- [[concepts/taxonomy-based-functional-inference-of-biogeochemical-processes-and-the-redox-ladder]]: the report reads process peaks as following a redox ladder across wells, with annotation covering 21% of reads. [src: enigma_sso_asv_ecology]
+- [[concepts/attached-versus-planktonic-communities-in-groundwater-and-sediment]]: same-well groundwater and sediment differ (median BC = 0.424). [src: enigma_sso_asv_ecology]
+- [[concepts/metabolic-guild-co-occurrence-and-redox-driven-segregation]]: guild correlations from ρ = +0.95 to −0.75. [src: enigma_sso_asv_ecology]
+- [[concepts/geochemical-and-contamination-plume-control-of-subsurface-community-structure]]: the U3–M6–L7 corridor aligned with the plume path, with geochemical predictions still untested. [src: enigma_sso_asv_ecology]
+- [[concepts/temporal-stability-of-groundwater-communities]]: well R² = 49.9% against date R² = 0.8% over 9 days. [src: enigma_sso_asv_ecology]

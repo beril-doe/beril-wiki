@@ -1,553 +1,2361 @@
 ---
 type: "Summary"
-description: "Project report compiling four gut-microbiome ecotypes, rigor-controlled Tier-A pathobiont prioritization, pathway/BGC/metabolite/strain/serology mechanism analyses, three layers of phage evidence and per-patient hybrid phage-cocktail drafts for 23 UC Davis Crohn's disease patients."
+description: "Summary of the project Metagenome-Prioritized Phage Cocktails for Crohn's Disease and IBD."
 doc_type: "short"
 full_text: "sources/ibd_phage_targeting__REPORT.md"
 ---
 # Metagenome-Prioritized Phage Cocktails for Crohn's Disease and IBD
 
-## Overview
-
-This report closes five project pillars by combining four microbiome ecotypes, rigor-controlled pathobiont prioritization, pathway/BGC/metabolite/strain/serology analyses, three phage-evidence layers, and UC Davis per-patient cocktail design. Its central thesis is that Crohn's disease in joint species–metabolite space is dominated by one canonical correlation axis (r = 0.96), within which six actionable Tier-A pathobionts and two cross-corroborated mechanism narratives support state-dependent hybrid-cocktail design. The report's own closing statement of that thesis is that CD at the gut-microbiome level is a single principal-direction phenomenon (NB07d CC1 r = 0.96) within which 6 actionable Tier-A pathobionts and 2 cross-corroborated mechanism narratives — iron plus bile-acid 7α-dehydroxylation — define a state-dependent, hybrid-cocktail design framework with concrete per-patient drafts for 14 of 23 UC Davis CD patients. [src: ibd_phage_targeting]
+This report asks whether reproducible gut-microbiome ecotypes can be defined, UC Davis Crohn's disease (CD) patients placed on them, and ecotype-specific and per-patient pathobiont target lists derived for phage-cocktail design. Its main answer is that cohort-level cocktails will mismatch individual patients unless ecotype is known first. It declares all 5 pillars closed, with 31 notebooks in the final tally, after two adversarial reviews that caught 9 critical and 16 important methodological issues. Replication differs by ecotype. The E1 Tier-A list replicated in HMP2 at 88.2 % sign concordance, with 45 / 51 candidates CD-positive in both cohorts. The E3 Tier-A list of 40 candidates comes from a single study (HallAB_2017) and stays provisional, because HMP2 places only 10 of 130 subjects in E3 and cannot supply a second-study meta-analysis. Its iron and bile-acid mechanism lines rest on several analyses with stated limits, and its dosing rule rests on one patient. [src: ibd_phage_targeting]
 
 ## Key Findings
 
-### Ecotypes and patient stratification
+### Ecotypes are usable but not bit-reproducible
+The report trained four ecotypes on 8,489 curatedMetagenomicData samples and placed all 23 UC Davis patients on them. Leave-one-substudy-out testing gave mean ARI (adjusted Rand index) 0.113, which fails the report's stability threshold, so the "four reproducible ecotypes" framing must be qualified. Per-sample agreement between the two training methods at K = 4 is 48.9 %. The report separates framework stability from operational replication. Cluster boundaries can be shaky while cluster-specific findings hold. The E1 Tier-A list replicated in HMP2 at 88.2 % sign concordance, and HMP2-projected ecotypes stratified diagnosis (χ² = 15.61, p = 0.016). Clinical covariates alone did not assign ecotypes. The two classifiers agreed with metagenomic calls for 41 % and 36 % of UC Davis patients, so metagenomics remains required. [src: ibd_phage_targeting]
 
-Four ecotypes were selected from 8,489 curatedMetagenomicData MetaPhlAn3 samples (5,333 healthy controls and 3,156 IBD/other) using consensus K = 4 from the cross-method adjusted Rand index (ARI, a chance-corrected measure of agreement between two clusterings) between LDA and GMM, a criterion chosen because per-method fit measures (perplexity, BIC) monotonically prefer larger K. The ecotypes were E0 diverse-commensal (3,604 samples; 66.8 % of healthy controls), E1 Bacteroides2-transitional (2,601; dominant in CD/UC/T1D/T2D), E2 Prevotella copri enterotype (920; non-Western healthy), and E3 severe Bacteroides-expanded (1,364; IBD flare / CDI / donor 2708). The consensus framework had 48.9 % per-sample LDA/GMM agreement; K = 4 had cross-method ARI = 0.131, while K = 7 had ARI = 0.140, and the smallest-K-within-0.02-of-maximum parsimony rule selected K = 4. [src: ibd_phage_targeting]
+### Rigor repair changed which target claims stand
+The original within-ecotype analysis was substantially leakage-driven, with held-out-species Jaccard 0.230 for E1 and 0.064 for E3. The report retracted two of its three headline claims, including the C. scindens paradox resolution. Under a confound-free within-substudy design, five of the six engraftment pathobionts are CD-up. The report's four-criterion stopping rule had mixed results. The feature-leakage criterion failed for E1 and E3. The ecotype-specific Tier-A criterion was met, with 51 candidates in E1 and 40 in E3, although E3 had single-study support. The engraftment-pathobiont criterion was met at cohort level. The internal-stability criterion failed, with bootstrap ARI 0.16 against a threshold above 0.30. Ecotype-specific targeting survives a permutation test (observed Jaccard 0.104, empirical p = 0.000). E1 yields 51 Tier-A candidates from two sub-studies. E3 yields 40 candidates from one study and is provisional. NB05 scored 71 candidates and found 6 actionable targets. [src: ibd_phage_targeting]
 
-The two clustering methods ran on the same 8,489 MetaPhlAn3 samples drawn from `fact_taxon_abundance` across the CMD_HEALTHY and CMD_IBD cohorts, with LDA fit on pseudo-counts and GMM fit on CLR plus PCA-20, over K ∈ {2..8}; LDA held-out perplexity and GMM BIC decrease monotonically with K, as expected for flexible latent-factor models, so the discriminating signal is the cross-method ARI between LDA and GMM, which has a local maximum of 0.131 at K = 4 and a second peak of 0.140 at K = 7, and the parsimony rule — smallest K within 0.02 ARI of the maximum — selects K = 4, at which per-sample method agreement is 48.9 %. [src: ibd_phage_targeting]
+### Mechanism evidence converges on iron and bile acids, with nulls
+Iron/heme acquisition is the dominant CD-up pathway theme (OR 8.1, FDR 7e-6). Among actionable Tier-A species, only E. coli carries the iron-siderophore signature. The 44× odds ratio is partly inflated, and the strict interaction test was dropped. The report reads its paired sample-level correlations as direct confirmation of a CD bile-acid 7α-dehydroxylation deficit. Those paired data are 468 HMP2 samples with metabolomics and metagenomics. Bile-acid coupling cost replaced metabolic-coupling cost as the primary ecological annotation. Cross-feeding between a commensal anchor and pathobionts was not supported by paired data. Cohort-level metabolite clustering did not beat taxonomy (ARI 0.000 against 0.113). The serology hypothesis failed its strict threshold. One joint HMP2 axis (CC1) separates CD from non-IBD, and all 6 actionable species load CD-positive on it. This was a pilot, not a formal hypothesis test. [src: ibd_phage_targeting]
 
-Each ecotype is recorded with its sample count, its defining species at their mean per-ecotype abundances, and the share of each diagnosis group routed into it — these diagnosis percentages are the fraction of a diagnosis group assigned to that ecotype, not the diagnostic make-up within the ecotype: E0 diverse commensal, 3,604 samples, F. prausnitzii 6.8 %, R. bromii 4.5 %, B. uniformis 4.6 % and P. vulgatus 4.4 %, holding 66.8 % of healthy controls; E1 Bacteroides2 transitional, 2,601 samples, P. vulgatus 9.8 %, B. uniformis 7.2 % and Phocaeicola dorei 3.5 %, holding 48 % of CD, 58 % of UC, 100 % of T1D, 97 % of T2D and 67 % of nonIBD samples; E2 Prevotella copri enterotype, 920 samples, P. copri 28 % and F. prausnitzii 6 %, holding 16.9 % of healthy controls and approximately 0 % of disease samples (non-Western healthy); and E3 severe Bacteroides-expanded, 1,364 samples, P. vulgatus 14.2 % and B. fragilis 3.6 %, holding 50 % of CD, 40 % of UC, 67 % of IBD acute and 38 % of CDI samples, plus donor 2708. [src: ibd_phage_targeting]
+### Phage availability limits cocktail design
+Three evidence layers agree that E. coli has phage options and that H. hathewayi and F. plautii are gaps. Only 2 of the 5 E1 module species have direct lytic phage options, so a pure phage cocktail is not feasible for E1 and the report requires a hybrid. [src: ibd_phage_targeting] For E. coli, a 5-phage cocktail covers 94.7 % of 188 strains. Concrete drafts exist for 14 of 23 patients (61 %). Highest-scored species H. hathewayi and M. gnavus have the weakest phage availability. [src: ibd_phage_targeting]
 
-The report reads this as H1a directionally supported — at least 3 reproducible ecotypes — with E0, E1, E2 and E3 mapping recognizably onto the original Bacteroides / Prevotella / Ruminococcus enterotype framework (Arumugam 2011, Costea 2018) and with E1 and E3 reflecting the Bacteroides2 (Bact2) low-cell-count dysbiosis signature documented in CD by Vandeputte et al. 2017; both mappings are external frameworks invoked for interpretation rather than project measurements. [src: ibd_phage_targeting]
+## Thesis and executive summary of the phage-cocktail report
 
-All 26 Kuehl_WGS samples, from 23 unique UC Davis patients, were projected onto the four-ecotype embedding trained on the 8,489 curatedMetagenomicData samples via the synonymy layer, with 262 unique Kaiju-classified species normalized to 97 canonical species in the training feature space: E0 contained 7 samples (27 %), E1 11 samples (42 %), E2 0 samples, and E3 8 samples (31 %). The distribution differed from uniformity, χ²(3) = 10.0, p = 0.019. The executive summary describes the same result as all 23 patients projected, occupying E0 (27 %), E1 (42 %), and E3 (31 %) with zero in E2 — non-random and consistent with an active-disease Western cohort. A clinical-covariate classifier achieved macro one-vs-rest (OvR) AUC = 0.799 with {is_ibd, sex, age} and 0.810 with extended severity covariates — described in the executive summary as macro AUC 0.80 on pooled cross-validation — but agreement with metagenomic calls was only 41 % (9/22) and 36 % (8/22), respectively; the classifier collapses to 'IBD → E1' because is_ibd is the dominant feature and becomes constant on an all-CD test cohort, so metagenomics remained necessary for patient-level ecotype assignment in this all-CD cohort. The report records that OvR-AUC-versus-per-patient-agreement gap as a generalizable diagnostic for classifier-utility overstatement when a cohort-axis variable dominates the feature set. Training data in the extended classifier subset was also sparse for E0 and E2 — 3 and 11 samples in total, respectively, these being ecotype counts in that subset rather than case-control contrast counts — so the extended classifier is effectively an E1-versus-E3 binary in practice. [src: ibd_phage_targeting]
+The report asks whether reproducible ecotypes can be defined, UC Davis Crohn's disease (CD) patients assigned to them, and ecotype-specific and per-patient pathobiont target lists derived for phage-cocktail design. It reports that CD and ulcerative colitis microbiomes are heterogeneous, and that this heterogeneity partitions into reproducible ecotypes with distinct pathobiont signatures. Its main answer is that cohort-level cocktails will mismatch individual patients unless ecotype is known first. The report declares all 5 pillars closed. [src: ibd_phage_targeting] Limits are stated beside the results.
 
-The two clinical-covariate classifiers are specified as minimal, {is_ibd, sex, age} at n = 8,489 with macro OvR AUC = 0.799, and extended, adding {hbi_max, sccai_max, calp_max} on an n = 1,675 subset with macro AUC = 0.810; against the NB02 metagenomic calls the minimal classifier agreed on 41 % (9/22) and the extended on 36 % (8/22), with 12 of 22 patients disagreeing under both. The minimal classifier predicts E1 for 19 of 22 UC Davis patients, which the report attributes to its dominant learned rule: in the training cohort IBD samples split approximately 58 % E1, approximately 40 % E3, approximately 2 % E0 and approximately 0 % E2, so the rule "is_ibd = 1 → E1" collapses to the marginal mode on an all-CD cohort where is_ibd is constant, and the extended classifier's training subset of 702 E1, 959 E3, 3 E0 and 11 E2 is effectively an E1-versus-E3 binary problem whose severity markers do not separate the two reliably. [src: ibd_phage_targeting]
+### A single dominant axis in joint species–metabolite space
 
-The UC Davis ecotype distribution is non-random, χ²(3) versus uniform = 10.0, p = 0.019, with 73 % of samples in E1 or E3 and no E2 Prevotella-dominant patients — read as a Western, active-disease cohort and as directional support for H1b, patients distributing across multiple ecotypes rather than concentrating in one. Among repeat-sampled patients, 1112 projected to E3 at both timepoints, `p1`/`p1reseq` to E3 at both and `p2` to E1 at both, while patient 6967 flips between E1 and E3 between two samples, which the report calls the first direct observation of intra-patient ecosystem instability and ties to the Pillar-5 dosing-schedule question. Patient 1460 appears here at calprotectin 7,280 μg/g with an E1 call, which sits against the report's own quiescent-class listing of patient 1460 at calprotectin 7; the report does not reconcile the two figures. [src: ibd_phage_targeting]
+The report describes CD at the gut-microbiome level as a single principal-direction phenomenon in joint species–metabolite space, not a many-axis manifold. The dominant cross-modality structure in HMP2 metagenomics and metabolomics is a canonical correlation pair with r = 0.96. [src: ibd_phage_targeting] On this axis:
 
-Projecting the Kaiju-classified Kuehl profiles onto a MetaPhlAn3-trained embedding exposes an asymmetric robustness between the two ecotype methods: 54 % of Kuehl feature rows fall outside the training feature space, which LDA on pseudo-counts handles by treating absence as not-detected, whereas GMM on CLR plus PCA is fragile under the same sparsity and forces all 26 Kuehl samples into a single Gaussian (E3) at confidence > 0.97 — an artifact rather than biology, committed as a project-level finding — so LDA is the primary Kuehl projection call and GMM advisory. [src: ibd_phage_targeting]
+- All 6 actionable Tier-A core pathobionts load CD-positive: H. hathewayi, M. gnavus, E. coli, E. lenta, F. plautii and E. bolteae. [src: ibd_phage_targeting]
+- The commensals R. bromii, A. putredinis and L. eligens load CD-negative. [src: ibd_phage_targeting]
+- Urobilin and secondary bile acids load CD-negative. [src: ibd_phage_targeting]
+- Polyamines, long-chain PUFAs, fatty-acid amides described as ebf/ecf substrates, and E. coli-specific cadaverine load CD-positive. [src: ibd_phage_targeting]
 
-The ecotype framework showed real cross-study variance: leave-one-substudy-out (LOSO) ARI had mean 0.113 and range 0.000–0.282, while pathway-feature refitting gave ARI = 0.113 and 50.6 % overall agreement. Nevertheless, external replication in HMP_2019_ibdmdb — pulled live via curatedMetagenomicData v3.18 and explicitly not part of the cMD_IBD training set — included 1,627 samples from 130 subjects, 80.4 % of samples with projection confidence > 0.70, subject-level ecotype × diagnosis χ² = 15.61, p = 0.016, and 88.2 % sign concordance for the E1 Tier-A list (45/51 candidates). The report states in one sentence that this replication included every top-10 E1 candidate (M. gnavus, S. salivarius, S. thermophilus, E. innocuum, S. parasanguinis, E. asparagiformis, I. bartlettii, H. symbiosa, G. pamelaeae, E. ramosum) and in the next that two top-20 candidates failed to replicate — S. thermophilus on effect sign, possibly cohort-specific dairy exposure, and B. stercoris non-significant; the two statements about S. thermophilus contradict each other and the report does not reconcile them. The report's own framing is that the ecotype framework itself has real cross-study variance (LOSO ARI 0.113) while the operational Tier-A list is externally validated. Bootstrap 80 %-subsample ARI on this data was reported as 0.13–0.17, while LOSO ARI across 8 independent sub-studies was reported as 0.00–0.28 with mean 0.113, per-substudy variation the report says bootstrap masks; it credits NB04f and NB04g with showing real cross-study and cross-feature-basis ecotype variance and NB04h with showing the operational Tier-A list replicating at 88.2 % sign concordance on HMP2 with high projection confidence. The generalization it draws is that framework stability and operational-claim replication are distinct properties that need separate tests. Per-substudy alignment varies widely: LifeLinesDeep aligns well at ARI 0.21 and 85 % agreement and HansenLBS at 65 % agreement, while AsnicarF reaches 38 % and VilaAV 17 %, and because that substudy-to-substudy variance is real the report says its 'four reproducible ecotypes' framing must be qualified, noting that the NB01b consensus itself has only 48.9 % cross-method agreement. The pathway-feature comparison is separately quantified as ARI 0.113 between pathway-based K = 4 LDA and the taxon-based consensus ecotype on 3,145 CMD_IBD samples, with E1 most recoverable at 65.3 % agreement and E3 weakest at 30.7 %. [src: ibd_phage_targeting]
+A single composite axis stratifies CD from non-IBD subjects at cliff δ = +0.50 (p = 4×10⁻⁴). The report interprets its separate pathway, BGC, metabolomics, paired species–metabolite and co-occurrence module analyses as projections of this same axis. Two cross-corroborated 6-line narratives sit within it as orthogonal molecular sub-mechanisms. One is iron acquisition centred on E. coli AIEC (adherent-invasive Escherichia coli). The other is bile-acid 7α-dehydroxylation centred on F. plautii, E. lenta and E. bolteae. [src: ibd_phage_targeting]
 
-A systematic taxonomy synonymy layer covering 2,417 aliases mapped onto 1,848 canonical species, grounded in NCBI taxid with GTDB r214+ genus renames (Bacteroides → Phocaeicola and similar), is described as the project-wide reconciliation backbone and the tool that made both curatedMetagenomicData pooling and the Kaiju → MetaPhlAn3 projection tractable; it is committed as the artifact data/species_synonymy.tsv. [src: ibd_phage_targeting]
+### Phage targetability
 
-### Rigor-controlled target prioritization
+The framework stacks literature curation (NB12), experimental susceptibility (NB13) and in-vivo phageome data (NB14). [src: ibd_phage_targeting] Evidence differs by species:
 
-The report retracts the original NB04 within-ecotype interpretation of the C. scindens result, the original Jaccard framing, and the original 33-species Tier-A list — the retraction of NB04 claims 1 and 2, with the superseded original within-ecotype CD-versus-HC CLR differential-abundance output kept for audit. Under a confound-free within-IBD-substudy CD-versus-nonIBD meta-analysis, C. scindens was CD-up with pooled CLR-Δ (centered log-ratio difference, a compositionally aware effect size) = +1.18, FDR (false-discovery rate) = 1e-8, and 4/4 sign concordance across sub-studies; the earlier within-ecotype null call was attributed to a compound artifact of feature leakage — clustering samples on taxon abundances and then testing the same taxa within cluster — together with cMD substudy–diagnosis nesting, the two generalizable pitfalls the report records, and under a leave-one-species-out refit C. scindens is CD-up in both E1 and E3, so the report concludes there is no paradox to resolve. The corrected E1-versus-E3 top-30 Jaccard was 0.104 against a permutation-null mean of 0.785 ± 0.054 over 200 permutations, empirical p = 0.000, which the report treats as high-confidence support for ecotype-specific targeting; the earlier 'Jaccard = 0.14 supports H2b' framing was retracted because that value sat near the random-overlap baseline — approximately 0.10 for a top-30 of roughly 300 filtered species — with no null distribution attached. Compositional handling mattered more broadly: raw Mann-Whitney testing mis-directs 4+ of 8 protective species, and centered-log-ratio correction recovers them. [src: ibd_phage_targeting]
+- **E. coli:** A 5-phage AIEC cocktail (DIJ07_P2 + LF73_P1 + AL505_Ev3 + 55989_P2 + LF110_P2) covers 94.7 % of 188 PhageFoundry-tested strains, the measured value in the NB13 section. [src: ibd_phage_targeting] The report classes it as clinical-trial-stage, with EcoActive as precedent. [src: ibd_phage_targeting]
+- **E. lenta and E. bolteae:** Lytic-literature phages exist: PMBT5 and PMBT24. [src: ibd_phage_targeting]
+- **M. gnavus:** Only temperate phage evidence exists, from 6 phages. [src: ibd_phage_targeting]
+- **H. hathewayi and F. plautii:** Both are coverage-gap species [src: ibd_phage_targeting], with NB05 scores of 4.0 and 3.3. [src: ibd_phage_targeting]
 
-The starting observation behind that repair was a preliminary pooled Mann-Whitney differential-abundance call of Clostridium scindens as CD-enriched at log₂FC +2.67, contradicting its established role as a bile-acid-producing protective species at approximately 79 % prevalence in healthy individuals; three explanations were entertained — compositional artifact, strain heterogeneity, and ecotype mixing in the pooled analysis. [src: ibd_phage_targeting]
+INPHARED and IMG/VR external database queries remain the highest-priority follow-up. The report flags them and multi-cohort prospective validation as out-of-scope clinical-translation prerequisites. [src: ibd_phage_targeting]
 
-On the curated battery, compositional correction recovers a depletion signal for protective species that raw Mann-Whitney misses: F. prausnitzii, A. muciniphila, R. hominis, L. eligens and A. rectalis all move from non-significant under raw testing to CD-down under CLR, and Roseburia intestinalis shows an outright sign flip from raw CD-up to CLR CD-down, reproducing the C. scindens artifact pattern on a second species. The top reported pathobionts agree across methods — M. gnavus, reported in the source under the alias R. gnavus, together with E. bolteae, E. lenta and H. hathewayi, are CD-enriched under both raw and CLR testing. [src: ibd_phage_targeting]
+### Per-patient cocktails in the UC Davis cohort
 
-C. scindens itself remained CD-enriched under both methods — raw log₂FC +5.66 and CLR Δ +1.25 — so compositional correction alone was insufficient and the strain-heterogeneity and ecotype-mixing explanations stayed live at that stage. The report's reading is that pooled Mann-Whitney on relative abundance is systematically under-sensitive for protective-species depletion, an artifact of compositional bias plus pooled-cohort heterogeneity, and that C. scindens is not resolvable at that level; under the later confound-free within-IBD-substudy design C. scindens is CD-up, which it treats not as a paradox but as the expected behaviour of a species more prevalent in the IBD-cohort source studies than in the healthy-cohort source studies within curatedMetagenomicData. [src: ibd_phage_targeting]
+The framework profiles 23 UC Davis CD patients by ecotype, Montreal classification, calprotectin, medication and Kuehl_WGS Tier-A presence. Concrete cocktail drafts were produced for 14 of 23 patients (61 %). All 9 E1 patients carry the full Tier-A pathobiont module. A pure phage cocktail is not feasible for any E1 patient. The report proposes a 3-strategy hybrid [src: ibd_phage_targeting]:
 
-The retracted within-ecotype Tier-A list held 33 species, 18 from E1 and 15 from E3; held-out-species sensitivity gave Jaccard 0.230 for E1 and 0.064 for E3 against the > 0.5 leakage-bounded threshold, and when tested against an independent confound-free CD-versus-control contrast 14 of the 18 E1 candidates had negative within-substudy effects, making them ecotype markers rather than CD drivers. The replacement analysis ran as a staged rigor-repair pipeline — NB04b (bootstrap CIs, leakage-bound sensitivity, leave-one-out refit, Jaccard permutation null, ecotype stability), NB04c (confound-free within-IBD-substudy CD-versus-nonIBD meta plus LinDA in pure Python), NB04d (rigor-controlled stopping rule) and NB04e (within-ecotype × within-substudy CD-versus-nonIBD meta) — with the full arc recorded in `FAILURE_ANALYSIS.md` and the two generalizable pitfalls, curatedMetagenomicData substudy-nesting unidentifiability and feature leakage in cluster-stratified differential abundance, committed to `docs/pitfalls.md`. [src: ibd_phage_targeting]
+1. Direct phage targeting of E. coli AIEC, E. bolteae (PMBT24) and E. lenta (PMBT5). [src: ibd_phage_targeting]
+2. Alternative therapies: H. hathewayi GAG-degrading enzyme inhibitors and F. plautii bile-acid-binding co-therapy. [src: ibd_phage_targeting]
+3. Limited or engineered M. gnavus approaches: lytic-locked phage engineering or a biochemical glucorhamnan-synthesis target. [src: ibd_phage_targeting]
 
-The report quantifies both pitfalls and the design that answers them. curatedMetagenomicData pools samples across approximately 51 source studies. In the ecotype-assigned slice of 8,489 samples, 45 sub-studies have ≥ 10 HC samples and 5 have ≥ 10 CD samples, but zero have both — the healthy-cohort samples come from HC-only studies (LifeLinesDeep_2016, AsnicarF_2021, YachidaS_2019 and others) and the CD samples from IBD-cohort studies (HallAB_2017, VilaAV_2018, LiJ_2014, IjazUZ_2017, NielsenHB_2014) — so a pooled CD-versus-HC linear mixed-effects (LME) model with a substudy random effect is structurally unidentifiable because the random effect perfectly predicts diagnosis, empirically verified by `statsmodels.mixedlm` silently failing to converge on every battery species, and the confound-free alternative is the within-IBD-substudy CD-versus-nonIBD contrast, for which 4 cMD studies carry both groups at ≥ 10 CD and ≥ 10 nonIBD: HallAB_2017 89/73, LiJ_2014 76/10, IjazUZ_2017 56/38 and NielsenHB_2014 21/248, with CLR-Δ computed within each sub-study on samples processed the same way by the same group and combined by inverse-variance weighted meta-analysis. Clustering samples by taxon abundance and then running differential abundance on the same taxa within cluster is selection-on-outcome confounding, under which within-cluster effect sizes are mechanically inflated for cluster-defining taxa; it is detectable via held-out-species sensitivity (bound: Jaccard > 0.5 = leakage bounded) or a leave-one-species-out refit, and the NB04b measurements of E1 Jaccard 0.230 and E3 Jaccard 0.064 confirmed the original within-ecotype Tier-A list was substantially leakage-driven. The NB04e analysis form is credited with simultaneously eliminating feature leakage — the clustering axis and the differential-abundance axis are disjoint, with samples partitioned by ecotype and CLR-Δ computed across sub-studies within a partition — and eliminating study confounding, since a within-substudy contrast has no study-level variation; the design fails gracefully when substudy × ecotype × diagnosis cells are too small, reporting explicitly which ecotypes are meta-viable, single-study-only, or not viable. The report further records that bootstrap-stable within-ecotype differential abundance shares the feature-leakage bias with CLR-Mann-Whitney, because CLR-MW and LinDA — LinDA implemented in pure Python for this project — operate on the same ecotype-defined subsamples and therefore share the selection-on-outcome bias; only the within-substudy CD-versus-nonIBD contrast is an independent evidence source, which is why the Tier-A gating requires within-substudy concordance. [src: ibd_phage_targeting]
+F. plautii is present in 78 % of patients, including all 9 E1 patients. Its bile-acid-coupling cost is the dominant E1 design constraint. With its phage gap this is a double penalty, so the report deprioritizes it. E. coli is present in only 35 % of patients, much lower carriage than expected for an AIEC-canonical species. The NB13 5-phage cocktail is therefore potentially applicable to only about 8 of 23 patients, the E. coli-positive ones. This depends on AIEC strain resolution, since detectable E. coli is not confirmed AIEC, and on testing against patient isolates, since coverage was measured on PhageFoundry strains. [src: ibd_phage_targeting]
 
-Across the four IBD sub-studies (242 CD / 369 nonIBD pooled), the report's 14-species curated battery — whose displayed table lists fewer species rows than that label, an inconsistency it does not address — produces the canonical CD signature of pathobionts up and protective commensals down with strong sign concordance: Mediterraneibacter gnavus +5.13 (FDR reported as ~0, 4/4), Eggerthella lenta +2.30 (FDR 4e-9, 4/4), Escherichia coli +1.43 (2e-4, 3/4), Clostridium scindens +1.18 (1e-8, 4/4), Enterocloster bolteae +1.09 (3e-6, 4/4), Hungatella hathewayi +0.92 (5e-4, 3/4), Bilophila wadsworthia +0.07 (not significant, 3/4), Lachnospira eligens −1.01 (4e-3, 3/4), Roseburia intestinalis −1.14 (2e-3, 4/4), Akkermansia muciniphila −1.30 (3e-3, 3/4), Faecalibacterium prausnitzii −1.67 (9e-8, 4/4), Roseburia hominis −1.77 (4e-7, 4/4) and Coprococcus eutactus −3.09 (4e-15, 4/4); B. wadsworthia is the one battery species with no significant pooled effect despite its 3/4 sign concordance. [src: ibd_phage_targeting]
+### Longitudinal check and dosing rules
 
-That battery flatly contradicts NB04's within-ecotype calls for several species: NB04 called F. prausnitzii, R. hominis and L. eligens CD-up within both E1 and E3 — the original section's "Simpson's paradox" — where the confound-free analysis shows them CD-down, consistent with their classical protective-commensal role, and NB04's C. scindens "n.s." within both ecotypes is likewise contradicted. The report attributes those within-ecotype direction reversals to a compound artifact of feature leakage plus the pooled-cohort substudy × diagnosis confound, and notes that both compositional-bias-aware methods tried on the within-ecotype subsets — CLR-Mann-Whitney and LinDA — share the bias, so an evidence count assembled from within-ecotype methods alone does not resolve it. [src: ibd_phage_targeting]
+Patient 6967 is the only UC Davis patient with biological-replicate samples at multiple timepoints. This patient shows E1→E3 ecotype drift across 2 visits, with M. gnavus expanding 14×, from 0.53 to 7.45 reads. The cocktail Jaccard between visits is 0.60. H. hathewayi, M. gnavus and E. lenta are shared, which the report calls the universal Tier-1 trio. E. bolteae and F. plautii are included only in the visit-1 cocktail, described as E1-specific. Both species are present at both visits: E. bolteae rises from 0.25 to 0.54 and F. plautii from 0.84 to 1.62. Patient 1112 technical replicates give Tier-A Spearman ρ = 1.000, read as Kaiju reliability across resequencing replicates. [src: ibd_phage_targeting]
 
-The E1 Tier-A list contains 51 candidates from a meta-analysis across two sub-studies (HallAB_2017 and NielsenHB_2014; 82 CD / 280 nonIBD), reported as 100 % sign-concordant and led by M. gnavus (+4.85), S. salivarius (+3.26), S. thermophilus (+2.69), Erysipelatoclostridium innocuum (+2.65), S. parasanguinis (+2.44), and Enterocloster asparagiformis (+2.41) — classical CD pathobionts rather than the ecotype-marker commensals the earlier within-ecotype differential-abundance analysis produced. The E3 list of 40 candidates comes from the single study HallAB_2017 (22 CD / 31 nonIBD), is flagged as provisional pending replication, and is led by H. symbiosa (+4.64), M. gnavus (+4.46), B. coccoides (+4.22), R. faecis (+4.14), C. spiroforme (+4.11), S. salivarius (+4.04) and E. innocuum (+3.68), with F. plautii replicating at +2.26 (FDR 0.02). Blautia wexlerae does not replicate (+0.25, FDR 0.80), so the earlier "rock-solid E3 triad" that included B. wexlerae — a set that had rested on NB04c's cohort-level within-substudy evidence rather than the E3-restricted within-substudy evidence — loses that member under the stricter E3 × HallAB_2017 test. E3-specific replication requires a second cMD-IBD study that populates E3 with both CD and nonIBD samples at ≥ 10 each, the candidate being HMP2 once `PENDING_HMP2_RAW` is resolved, and is blocked until HMP2 raw data are ingested. The HMP2 projection cannot supply that second study: it places only 10 of 130 subjects in E3 against 106 in E1, so HMP2 cannot provide a second-substudy E3 Tier-A meta-analysis, and the 40 E3 candidates remain derived from HallAB_2017 alone. [src: ibd_phage_targeting]
+The 5 state-dependent dosing rules (Novel Contribution #24) include re-testing ecotype every 3-6 months. F. plautii inclusion is E1-specific and dropped on E1→E3. E. coli inclusion is E3-specific, subject to AIEC strain detection. The universal Tier-1 trio is the backbone for any active-disease CD patient. M. gnavus qPCR is proposed as a cheap ecotype-state proxy, where a 5-fold change triggers a full ecotype re-test. The workflow runs from ecotype assignment to an ecotype-specific cocktail, then 3-6 month follow-up with calprotectin, qPCR and a decision tree. NB17 adds a master table, a target decision matrix and a 4-phase roadmap. The project has 31 notebooks and 24 numbered Novel Contributions. [src: ibd_phage_targeting]
 
-E0 and E2 are the healthy-cohort ecotypes — E0 is 66.8 % of healthy controls and E2 is the P. copri enterotype, almost entirely non-Western healthy — and no IBD sub-study in curatedMetagenomicData populates them with nonIBD controls, so for those two ecotypes the confound-free CD-versus-nonIBD contrast is not computable. For the E0 patients, 27 % of the UC Davis cohort, the report therefore proposes drawing Tier-A targets either from cross-ecotype cohort-level evidence (the 5 engraftment-confirmed pathobionts) or from an ecotype-agnostic within-substudy CD-versus-nonIBD contrast — a conditional design proposal rather than a computed E0 target list. [src: ibd_phage_targeting]
+### Rigor repair and replication
 
-At report time HMP2 MetaPhlAn3 had not been ingested, recorded as PENDING_HMP2_RAW in lineage.yaml; the report projects that HMP2 reingestion would add a second IBD sub-study to the E3 stratification and so unblock Tier-A replication, expand curatedMetagenomicData plus HMP2 to about 11.5 K samples for a stability-improved ecotype refit, and enable HMP2 serology × ecotype integration — projected work rather than completed analysis. [src: ibd_phage_targeting]
+The original NB04 analysis was superseded by a seven-notebook pipeline after an adversarial review found 5 critical and 6 important issues that two standard reviews missed. NB04b–e did the rigor repair; NB04f–h tested leave-one-study-out stability, feature leakage and HMP_2019_ibdmdb external replication. The rigor-controlled E1 Tier-A set replicates at 88.2 % sign concordance on HMP2 (45 of 51 E1 Tier-A candidates), though the ecotype framework itself has real cross-study variance. E3 remains provisional because HMP2 has too few E3 subjects for a second-study meta-analysis. The generalizable pitfalls are cMD substudy-nesting and feature leakage in cluster-stratified differential abundance. [src: ibd_phage_targeting]
 
-Applying the A3–A6 criteria to 71 unique rigor-controlled candidates produced six actionable Tier-A targets with total score ≥ 2.5: Hungatella hathewayi (4.0, top-scoring), Mediterraneibacter gnavus (3.8), Escherichia coli (3.6), Eggerthella lenta (3.3), Flavonifractor plautii (3.3), and Enterocloster bolteae (2.8); the rigor-controlled set also contained 5 cross-ecotype engraftment-confirmed pathobionts, and 9 Tier-B candidates in the 2.2–2.4 range (including S. salivarius with Salivaricin MIBiG matches, E. asparagiformis, V. parvula, and S. parasanguinis) remain candidates subject to phage-availability promotion. Five of six donor-2708-engraftment pathobionts passed the confound-free CD-up test at FDR < 0.10 with ≥ 66 % sign concordance: M. gnavus (+5.13, FDR given in this table as 0, 4/4 sign concordance), E. lenta (+2.30, FDR 4e-9, 4/4), E. coli (+1.43, FDR 2e-4, 3/4), E. bolteae (+1.09, FDR 3e-6, 4/4), and H. hathewayi (+0.92, FDR 5e-4, 3/4); K. oxytoca was below the prevalence filter and was not tested, so 5 of 6 engraftment pathobionts pass the confound-free CD-up test. The M. gnavus FDR is written as 0 in this engraftment table and as ~0 in the 14-species battery table recorded above; both source formulations are kept as written rather than reconciled. The same table sets those confound-free effects against the retracted within-ecotype calls, which mostly ran the other way: M. gnavus E1 CD-down −2.7 and E3 CD-up +1.6; E. lenta E1 CD-down −2.4 and E3 CD-down −0.8; E. coli E1 CD-down −1.8 and E3 CD-down −0.9; E. bolteae E1 CD-down −1.6 and E3 non-significant +0.6; and H. hathewayi E1 CD-down −1.4 and E3 non-significant −0.1. [src: ibd_phage_targeting]
+## Ecotypes, Tier-A pathobiont targets and mechanism evidence
 
-The NB05 scoring table records each actionable species with its ecotype membership and evidence basis: Flavonifractor plautii ranked fifth at 3.3 with E1 | E3_prov membership on Kumbhari strain-competition evidence plus a BGC with CD-enriched CB-ORFs, and Enterocloster bolteae ranked sixth at 2.8 on engraftment with "no BGC hit in catalog", which that table flags as a potential blind spot rather than as demonstrated absence. That NB05 row contradicts the project's own BGC-repertoire result recorded below, which gives E. bolteae 18 BGCs (with zero iron and zero genotoxin MIBiG matches); both statements are kept as written and the report does not reconcile them. [src: ibd_phage_targeting]
+The report's central question was whether ecotype-specific and per-patient pathobiont target lists can be derived for rational phage-cocktail design. It reports a project-internal answer that is robust across pathway, BGC, metabolite, strain, serology, phage-evidence and per-patient longitudinal evidence streams. The completed project contains 31 notebooks across Pillars 1–5, and it underwent two adversarial reviews that caught 9 critical and 16 important methodological issues. All 5 pillars are declared closed; only out-of-scope Pillar-4-followup external-database queries remain. [src: ibd_phage_targeting]
 
-The nine sub-threshold Tier-B candidates scoring 2.2–2.4 are named as Enterocloster asparagiformis, Streptococcus salivarius, E. citroniae, E. clostridioformis, Blautia coccoides, Veillonella atypica, S. parasanguinis, Actinomyces oris and V. parvula; each carries BGC plus A4-pass plus A3 = 1–2 signals but lacks direct engraftment or strain-adaptation evidence, and the report notes that Pillar-4 phage-targetability scoring may promote any of them on B-tier phage-availability evidence. [src: ibd_phage_targeting]
+### Ecotypes
 
-CLR-Spearman-Louvain co-occurrence networks contained 3–7 modules per subnet, and every E1_all, E1_CD, E3_all, and E3_CD subnet placed 4–5 of the 6 actionable targets in one pathobiont module of 57–84 nodes; the report's own synthesis row states the same result as 5 of 6 actionable Tier-A species forming a single pathobiont module per subnet, which it reads as making multi-target cocktails appropriate. The modules contained 28,730, 15,354, 30,453, and 19,909 edges, respectively, across 6, 4, 3, and 7 modules. F. plautii and E. coli showed ecotype-specific module membership, which the report treats as relevant to per-patient cocktail specificity. The result supports multi-target ecological intervention, but the originally proposed A. caccae cross-feeding interpretation was later reframed as shared-environment co-occurrence after paired metabolomics testing, and the module-anchor commensals Butyricicoccus pullicaecorum, Anaerostipes caccae, and Lactococcus lactis (the last in E3) are offered only as possible functional-driver context, not as demonstrated drivers. [src: ibd_phage_targeting]
+The NB01b consensus K=4 framework stratifies 8,489 cMD samples, 1,627 HMP2 samples and 23 UC Davis patients into four clusters: E0 healthy-commensal, E1 Bact2-transitional, E2 Prevotella and E3 severe-Bacteroides. The report describes four operational IBD ecotypes from 8,489 cMD MetaPhlAn3 samples, with H1a directionally supported. These ecotypes carry real cross-study variance: NB04f leave-one-substudy-out testing gave mean ARI 0.113 (range 0.000–0.282), which fails the >0.30 stability threshold. The "four reproducible ecotypes" wording therefore needs that qualification. [src: ibd_phage_targeting]
 
-Those networks were built via CLR transform plus rank-based Pearson correlation (equivalent to Spearman rho), with per-edge Benjamini-Hochberg false-discovery-rate correction and edges retained only at |rho| > 0.3 and FDR < 0.05, followed by Louvain community detection (`networkx.community.louvain_communities`) weighted by |rho|; networkx 3.5's built-in Louvain was judged sufficient and FastSpar / SpiecEasi installation was held back as unnecessary for the H2d question given the module structure already visible at CLR-Spearman. [src: ibd_phage_targeting]
+The UC Davis H1b test gave χ² p=0.019. The framework also replicated externally on HMP2 (NB04h projection). HMP2 projection confidence had median maximum LDA posterior 0.861, with 80.4 % of samples above a maximum posterior of 0.70. Subject-level ecotype stratified CD, UC and nonIBD diagnosis with χ² = 15.61, p = 0.016. HMP2 also gave 88.2 % E1 Tier-A external replication. [src: ibd_phage_targeting]
 
-The four subnets rest on 2,601 samples (E1_all), 581 (E1_CD), 1,364 (E3_all) and 605 (E3_CD), with 318, 255, 296 and 252 nodes and 28,730, 15,354, 30,453 and 19,909 edges across 6, 4, 3 and 7 modules respectively. [src: ibd_phage_targeting]
+The H1c clinical-covariate classifier passed AUC 0.80 in cross-validation. It reached only 41 % agreement with metagenomics on UC Davis, so the report concludes that metagenomics remains required. [src: ibd_phage_targeting]
 
-The raw mean number of actionable candidates per module is 1.38 on E1_all plus E3_all, below the ≥ 2 bar stated in the plan, but the signal is not uniformly distributed across modules: in every subnet a single module contains 4–5 of the 6 actionable Tier-A candidates, the pattern the report reports in place of the per-module mean. [src: ibd_phage_targeting]
+The H3d-clust test failed. Taxonomic-feature ecotypes therefore remain the primary clinical-translation basis, because metabolite-feature ecotypes require external batch correction. [src: ibd_phage_targeting]
 
-The module structure is weaker in E3 than in E1: the two oral Actinomyces anchors of the E3_CD module couple only weakly with module pathobionts at about ρ = 0.17–0.19, which the report reads as consistent with E3 being characterized by inflammation-driven oral-gut ectopic colonization rather than by metabolic structure, so the module-anchor cocktail-design implication is E1-specific and may not transfer to E3 patients — 31 % of the UC Davis cohort — who may need a different module-anchor design framework. [src: ibd_phage_targeting]
+### Six Tier-A targets
 
-### Mechanism and multi-omics findings
+NB05 yields six actionable Tier-A targets. Their scores are in the table. The NB17 matrix adds ecotype membership, bile-acid (BA) cost, phage tier, UC Davis prevalence and priority. [src: ibd_phage_targeting]
 
-The H3 framework produced 5 SUPPORTED, 1 PARTIALLY SUPPORTED, 2 PARTIAL, and 1 NOT SUPPORTED verdicts; the report states that the two PARTIALs (H3e and H3a-new) reflect single-cohort data-scope structural caveats rather than biological refutation. The pathway contrast was a within-IBD-substudy CD-versus-nonIBD differential-abundance analysis: class-hierarchy pathway analysis identified 52 CD-up MetaCyc pathways at FDR < 0.10 and |effect| > 0.5 against a permutation-null mean of 0.077, together with 137 pathway–pathobiont attribution pairs at |ρ_meta| > 0.4 including heme biosynthesis (PWY-5920) paired with E. coli at ρ = 0.640, which the report calls its top attribution hit although the attribution table recorded below ranks the glyoxylate cycle (GLYOXYLATE-BYPASS) first at ρ_meta = 0.797 and places heme biosynthesis from glycine at rank 19 — a ranking conflict the report does not reconcile, with iron/heme acquisition enriched among the CD-up pathways at odds ratio (OR) = 8.11 and FDR = 7.4e-6, including 15 of 52 CD-up pathways; H. hathewayi had species-level enrichment for purine/pyrimidine recycling (OR = 4.86, FDR = 0.048) and TMA/choline (OR = 9.33, FDR = 0.048). The report grounds that TMA/choline enrichment in the canonical bacterial choline-degradation pathway, in which the CutC glycyl radical enzyme breaks down choline to TMA in human gut microbes (Timsina 2025, PMID 40853000) and the host converts TMA to TMAO with established cardiovascular and renal disease implications (Cheng 2025, PMID 39709651; Jiang 2024 on the phosphatidylcholine → TMA → TMAO axis) — external mechanism rather than project measurement. On that basis it reads H. hathewayi's CD-up phosphatidylcholine acyl editing together with its choline-degradation enrichment as making the species functionally a TMA-producer pathobiont in CD samples, contributing to the systemic-inflammation and cardiovascular-comorbidity axis documented in IBD patients — an inference from pathway-level findings, not a measurement of its TMA production. [src: ibd_phage_targeting]
+| Species | NB05 score | Ecotype membership | BA cost | Phage tier | UC Davis prevalence | Priority |
+|---|---|---|---|---|---|---|
+| H. hathewayi | 4.0 | E1+E3 | none | GAP | 83 % | Tier-1 phage GAP; INPHARED/IMG-VR query priority [src: ibd_phage_targeting] |
+| M. gnavus | 3.8 | E1+E3 | none | temperate-only | 91 % | Tier-1 limited; lytic-locked engineering or a biochemical glucorhamnan target [src: ibd_phage_targeting] |
+| E. coli | 3.6 | E3-specific | none | clinical-trial | 35 % | Tier-1 with strain resolution; NB13 5-phage cocktail; AIEC diagnostic required [src: ibd_phage_targeting] |
+| E. lenta | 3.3 | universal Tier-1 | moderate | lytic (PMBT5) | 70 % | Tier-2; PMBT5 with BA monitoring [src: ibd_phage_targeting] |
+| F. plautii | 3.3 | E1-specific | HIGHEST | GAP | 78 % | Tier-2 deprioritize; triple penalty; UDCA/BA-binding co-therapy [src: ibd_phage_targeting] |
+| E. bolteae | 2.8 | E1+E3 | moderate | lytic (PMBT24) | 83 % | Tier-2; PMBT24 with BA monitoring [src: ibd_phage_targeting] |
 
-That verdict was ontology-dependent on the same data: regex matching on pathway names (plan v1.7) gave a FAIL-degenerate result on clause (b) of the three-clause H3a falsifiability test, with clauses (a) and (c) passing, while the ModelSEEDDatabase MetaCyc class hierarchy (v1.8), covering 90 % of 575 HUMAnN3 pathways, gave H3a (b) SUPPORTED with iron/heme acquisition as the dominant CD-up theme (OR = 8.1, FDR 7e-6; 15 of 52 CD-up pathways) plus H. hathewayi purine/pyrimidine recycling (OR = 4.9) and TMA/choline (OR = 9.3) — same data, opposite verdict, driven by ontology choice, a lesson the report encodes as plan norm N17. The two ontologies differ in coverage as well as verdict: the regex-on-pathway-names scheme categorized 44 of 409 pathways into 7 themes, the curator-validated MetaCyc class hierarchy from ModelSEEDDatabase categorized 514 of 575 pathways into 12 themes, and the report attributes the opposite verdicts entirely to ontology choice rather than to any change in data or pipeline. [src: ibd_phage_targeting]
+The matrix shows that score alone does not set priority. H. hathewayi and F. plautii are the two Pillar-4 GAP species. They are not the two highest-scored species: by NB05 score the top pair is H. hathewayi (4.0) and M. gnavus (3.8). The report's own sentence calling H. hathewayi and F. plautii the two highest-scored is a slip that the ranked scores contradict. E. coli has the most complete phage precedent but is the rarest target in UC Davis, at 35 % carriage. M. gnavus is near-universal but has only temperate phage options. The report recommends deprioritizing F. plautii despite its NB05-actionable status. It converts "Tier-A score = phage target priority" into a multi-attribute decision framework. [src: ibd_phage_targeting] See [[entities/flavonifractor-plautii]], [[entities/mediterraneibacter-gnavus]], [[entities/eggerthella-lenta]] and [[entities/escherichia-coli]].
 
-NB07a's committed outputs record its analysis scope rather than its headline counts: `data/nb07a_pathway_meta.tsv` holds 409 pathways × meta statistics, `data/nb07a_pathway_pathobiont_pairs.tsv` holds 2,454 pathway × Tier-A-core species pairs with per-substudy plus meta ρ, and `data/nb07a_h3a_verdict.json` holds the formal H3a v1.7 verdict with all permutation-null statistics — the 2,454 tested pairs being a different denominator from the 137 pairs that passed |ρ_meta| > 0.4. [src: ibd_phage_targeting]
+### Mechanism narratives
 
-Within that attribution layer the report states that the top 25 pathway–pathobiont pairs are all Escherichia coli pathways: glyoxylate cycle (GLYOXYLATE-BYPASS) at rank 1 with ρ_meta = 0.797, PWY-6803 phosphatidylcholine acyl editing at rank 5 with 0.725, PWY-7385 1,3-propanediol biosynthesis at rank 6 with 0.707, allantoin degradation to glyoxylate at rank 12 with 0.685, 2-methylcitrate cycle I at rank 13 with 0.683, heme biosynthesis from glycine at rank 19 with 0.640 and L-arginine degradation II (AST pathway) at rank 25 with 0.617. The AIEC mechanistic labels attached to those rows — fat utilization in the fasting or inflamed gut, TMA precursor, eut/pdu virulence, purine recycling under inflammation, propionate detox, iron metabolism and amino-acid decarboxylation — are the report's interpretations of correlations, not measurements. [src: ibd_phage_targeting]
+The report builds two cross-corroborated 6-line mechanism narratives, each with six independent evidence streams. Iron acquisition in the E. coli AIEC subset has OR=8.1 for pathway evidence and OR=44 for BGC evidence. Bile-acid 7α-dehydroxylation rests on a substrate-product signature at paired-sample level for F. plautii, E. lenta and E. bolteae. Pillar 3 produced these two narratives, cross-cohort replication on 3 themes and a multi-omics joint factor pilot. [src: ibd_phage_targeting]
 
-The pair counts above |ρ_meta| > 0.4 are concentrated on one species: E. coli 105 pairs (76 % of total signal), H. hathewayi 16, M. gnavus 8, F. plautii 7, E. lenta 1 and E. bolteae 0. The report attributes E. coli's dominance to three factors — a highly specialized AIEC functional repertoire well matched to MetaCyc, higher relative-abundance variance, and E. coli genome content being especially well represented in HUMAnN3 relative to obligate anaerobes such as E. lenta and E. bolteae — and reads E. bolteae's zero pathway attribution despite actionable status as a signal that its CD-up evidence may sit at the BGC level or the Kumbhari strain-frequency level rather than the HUMAnN3-pathway level. [src: ibd_phage_targeting]
+All Pillar 3 narratives collapse into one multi-omics joint factor, NB07d CC1, with canonical r=0.96 and CD-vs-nonIBD cliff=+0.50. The report interprets this CCA result as confirmation that per-modality analyses converge on the same biology. Its final thesis calls Crohn's disease at the gut-microbiome level a single principal-direction phenomenon (NB07d CC1 r=0.96). Within it, 6 actionable Tier-A pathobionts and the 2 mechanism narratives define a state-dependent hybrid-cocktail design framework. That framework includes concrete per-patient drafts for 14 of 23 UC Davis CD patients. [src: ibd_phage_targeting]
 
-A separately named figure, `NB07a_H3a_falsifiability.png`, presents the H3a falsifiability test as a 2×2 panel: a top CD-up pathways forest plot, the count permutation null, MetaCyc category enrichment, and the pathway–pathobiont attribution null. [src: ibd_phage_targeting]
+NB09b replicated three metabolite signatures from HMP2 to Franzosa at ≥75% sign-concordance. Urobilin is CD-DOWN, read as loss of bilirubin-reducer commensals. Acyl-carnitines are CD-up. Long-chain PUFAs are CD-up and described as inflammatory eicosanoid precursors. [src: ibd_phage_targeting]
 
-Clause (b) of the three-clause H3a test failed in its v1.7 form because the test was structurally underpowered: only 3 of the 52 CD-up pathways landed in the 7 a-priori categories, so the top-3-concentration statistic is trivially 100 % under both the observed and the random-allocation null. The report's reading is that cMD pathway differential abundance at the unstratified MetaCyc level does not preferentially load on the classical IBD-themed categories (bile-acid 7α-dehydroxylation, mucin degradation, sulfidogenesis, TMA/TMAO, eut/pdu, polyamine, amino-acid decarboxylation) but instead captures broader bacterial-fitness-in-inflamed-gut themes — heme/iron, glyoxylate, fat metabolism, allantoin/purines — that were not in the prior-literature category set as constructed. [src: ibd_phage_targeting]
+The per-target cocktail-design profile distinguishes iron/AIEC-mediated from other CD specialization, bile-acid coupling cost, and species-abundance-mediated from strain-content-mediated mechanisms. The H3a-new shared-environment reframing sharpens the "metabolic-coupling cost" annotation into a more rigorous "bile-acid coupling cost" annotation. [src: ibd_phage_targeting]
 
-Two non-mutually-exclusive explanations are offered for that failure: category-set choice, where broadening to alternative-electron-acceptor metabolism, iron acquisition and fat-utilization-in-inflammation categories may recover the signal; and stratified-pathway resolution, where the unstratified level may be dominated by housekeeping pathways shared across many genera so that per-species stratification is the appropriate next test. With roughly 42K stratified pathway–species combinations (`PWY-XXX|g__species`) available to query directly and the clause-(c) attribution signal already strong, the report treats H3a (b) as best resolved as a follow-up question rather than as a current refutation. [src: ibd_phage_targeting]
+### Hypothesis verdicts and methods
 
-NB07b ran that follow-up, asking whether per-species CD-up pathways at the HUMAnN3 stratified-pathway level concentrate in the same 7 a-priori categories. The verdict was NOT SUPPORTED for all 6 Tier-A core species, and the report calls that verdict structural — the 7 a-priori categories are sparse in per-species pathway repertoires — rather than biological. [src: ibd_phage_targeting]
+All 8 H3 sub-hypotheses were tested with 12 notebooks. The verdict score is 5 SUPPORTED, 1 PARTIALLY SUPPORTED, 2 PARTIAL (single-cohort caveat) and 1 NOT SUPPORTED. [src: ibd_phage_targeting]
 
-The per-species counts behind that verdict are H. hathewayi 16 CD-up and 17 CD-down (underpowered: only 1 of 16 CD-up pathways in the 7-category set), M. gnavus 0 and 0 (untestable: background only 4 pathways in the 7-category set, no CD-up), E. coli 2 and 18 (underpowered: 0 of 2 CD-up in-theme), E. lenta 0 and 0 (untestable: background 3 pathways), F. plautii 0 and 2 (underpowered: 0 of 0 CD-up in-theme) and E. bolteae 1 and 3 (untestable: background 3 pathways). The F. plautii entry of 0 CD-up pathways contradicts the report's own bile-acid narrative recorded above, which counts F. plautii within-carrier CD-up pathways including F420-dependent bile-acid metabolism as one of the three lines supporting that axis; both statements are kept as written and the report does not reconcile them. [src: ibd_phage_targeting]
+Pillar 2 superseded NB04 with the rigor-repair notebooks NB04b+c+d+e. It added LOSO stability, pathway-feature refitting, HMP2 external replication, Tier-A scoring and per-ecotype co-occurrence networks. The NB04e within-IBD-substudy CD-vs-nonIBD meta-analysis design resolves the feature-leakage and substudy-confounding pitfalls of pooled-cohort differential abundance. [src: ibd_phage_targeting]
 
-Combining NB07a and NB07b, the report concludes that the 7 a-priori IBD-mechanism categories are too narrow to capture HUMAnN3 MetaCyc CD signal at either the unstratified or the species-resolved level, CD-associated pathways being dominated instead by biosynthesis and niche-shift signals; it is explicit that the refutation is real for the v1.7-stated category set but does not mean that no compositional themes exist, only that a broader, programmatically derived schema is needed. [src: ibd_phage_targeting]
+The report names these generalizable methodology contributions:
+- cMD substudy-nesting unidentifiability [src: ibd_phage_targeting]
+- feature leakage in cluster-stratified differential abundance [src: ibd_phage_targeting]
+- LOSO ARI as an honest stability metric [src: ibd_phage_targeting]
+- pool ≠ flux for pathway versus metabolite differential abundance [src: ibd_phage_targeting]
+- multi-line cross-corroboration as a portable rigor pattern [src: ibd_phage_targeting]
+- cohort batch dominating clustering for absolute-intensity multi-cohort modalities [src: ibd_phage_targeting]
 
-`NB07b_stratified_H3a_b.png` carries that re-test as a four-panel diagnostic: the per-species × category CD-up heatmap, total-versus-in-7-category bars, a top species-stratified pathways forest plot, and a per-species verdict panel. [src: ibd_phage_targeting]
+## Per-patient cocktail design, phage evidence and clinical-translation roadmap
 
-The stratified output is nonetheless informative per species. H. hathewayi had 33 passing pathways describing a coherent within-carrier biosynthesis-versus-degradation shift CD-versus-nonIBD: CD-up pentose phosphate pathway +1.18 (FDR 1.6e-5), glycolysis IV (plant cytosol) +0.94 (1.0e-3), chorismate biosynthesis I +0.86 (1.6e-6) and purine nucleobases degradation +0.89 (2.6e-4); CD-down pyrimidine deoxyribonucleosides salvage −1.51 (2.4e-7), 1,3-propanediol biosynthesis −1.27 (4.3e-6), lactose / galactose degradation −1.18 (7.0e-5) and O-antigen biosynthesis (GDP-mannose) −1.07 (3.4e-4). [src: ibd_phage_targeting]
+The report's final synthesis (NB17) consolidates Pillars 1–5 into three clinical-translation artifacts. The immediate phase of its roadmap delivered 23 patient cocktail drafts. The report also gives a phased roadmap with a 4-phase structure. Concrete cocktail drafts are reported for 14 of 23 patients (61 %), and a pure phage cocktail was not feasible for E1. [src: ibd_phage_targeting]
 
-The report's interpretation is that under CD H. hathewayi shifts to a biosynthetic / catabolic-stress state (pentose phosphate, anabolic amino-acid biosynthesis, purine salvage) and away from sugar utilization (lactose, galactose, propanediol, inositol), with the within-species propanediol-degradation CD-down read as consistent with niche partitioning in which E. coli may dominate that niche under CD — a possible explanation rather than a demonstrated interaction. [src: ibd_phage_targeting]
+### Per-patient cocktail design: what NB17 delivers
+NB17 consolidates Pillars 1–5 into three artifacts that make up the project's clinical-translation deliverable. One is a per-patient master table for all 23 UC Davis CD patients. It combines NB02 ecotype, Montreal classification, calprotectin, medication, Tier-A presence, design category, cocktail strategy and longitudinal status. Another is a target decision matrix for 6 actionable Tier-A targets across 5 attributes (NB05 score, ecotype membership, BA-coupling cost, mediation mode, phage tier), which maps each target to a final priority class. The report also lists a 4-phase clinical-translation roadmap. NB17 builds on the phage-evidence stack from NB12 (curated literature), NB13 (PhageFoundry susceptibility data) and NB14 (HMP2 in-vivo phageome data). INPHARED and IMG/VR external database queries remain future work in the near-term roadmap. [src: ibd_phage_targeting]
 
-E. coli had 20 passing pathways and shows a within-carrier CD-down per-pathway abundance, opposite to its cohort-level CD-up direction; the stratified counts above record 2 of those as CD-up and 18 as CD-down, and the CD-down members listed are CMP-legionaminate biosynthesis −0.95 (FDR 3.0e-5), L-1,2-propanediol degradation −0.81 (2.9e-4), allantoin degradation to glyoxylate −0.81 (1.8e-6), phospholipid remodeling (PE) −0.84 (7.3e-6), octane oxidation −0.72 (2.4e-5) and L-histidine degradation I −0.62 (2.8e-3). [src: ibd_phage_targeting]
+### Strategy assignments
+Concrete cocktail drafts cover 14 of 23 patients (61 %). Separately, 12 quiescent patients (calprotectin below 250 or unmeasured) get the same Tier-A panel as a "reserve for flare" rather than an active cocktail. [src: ibd_phage_targeting] The assignments are:
 
-The report does not treat that as contradicting the cohort-level direction: at cohort level E. coli relative abundance is CD-up so total pathway flux scales up, while within carriers the per-cell pathway repertoire is CD-down, which it reads as E. coli in CD samples showing less metabolic versatility per cell. Two non-mutually-exclusive interpretations are offered — CD's E. coli being an AIEC-specialized subset that has shed peripheral metabolic capabilities, or CD's E. coli facing metabolic competition from co-abundant Klebsiella and other Enterobacteriaceae so that per-cell read-mapping share is lower across pathways — and neither is resolved here. [src: ibd_phage_targeting]
+| Strategy | Patients | Content |
+|---|---|---|
+| Reserve for flare (category C) | 12 | No active cocktail; calprotectin monitoring plus M. gnavus qPCR [src: ibd_phage_targeting] |
+| E1 hybrid 3-strategy, no E. coli | 4 | PMBT24, PMBT5, alternatives for H. hathewayi, F. plautii and M. gnavus, and UDCA/BA-binding [src: ibd_phage_targeting] |
+| E0 limited (priority targets are GAP or temperate-only) | 4 | Limited cocktail; consider non-phage strategies [src: ibd_phage_targeting] |
+| E1 hybrid 3-strategy, full, with E. coli AIEC | 1 | NB13 5-phage E. coli cocktail, PMBT24, PMBT5, alternatives and UDCA [src: ibd_phage_targeting] |
+| E3 focused, with E. coli | 1 | NB13 5-phage E. coli cocktail, PMBT5 and alternatives [src: ibd_phage_targeting] |
+| State-dependent dosing | 1 | Patient 6967: the cocktail rebalances on E1↔E3 ecotype shifts [src: ibd_phage_targeting] |
 
-Deeper strain-level analysis on cMD raw reads was dropped under the plan's no-raw-reads scope, with the stated alternative a genome-content survey on `kbase_genomes` plus the Kumbhari `fact_strain_competition` table. [src: ibd_phage_targeting]
+### Design constraints
+A pure phage cocktail was not feasible for E1, which needs a 3-strategy hybrid. F. plautii bile-acid (BA) cost is the dominant E1 design constraint. E. coli occurred in only 35 % of the cohort. [src: ibd_phage_targeting] See [[entities/flavonifractor-plautii]] and [[concepts/ecotype-aware-per-patient-phage-cocktail-design-and-state-dependent-dosing]].
 
-The other four Tier-A core species — M. gnavus, E. lenta, F. plautii and E. bolteae — showed only small within-carrier shifts, at most 4 passing pathways each, so the report reads their CD signal as dominated by carriage prevalence rather than within-carrier metabolic shift and judges the pathway level the wrong resolution for them, pointing instead to BGC-level and Kumbhari strain-frequency evidence. [src: ibd_phage_targeting]
+### State-dependent dosing
+Patient 6967's longitudinal E1 ↔ E3 shift in NB02 is the central per-patient-stability test for whether dosing should be state-dependent. The report states that this drift was validated, with a 14× expansion of M. gnavus. It also states that 5 state-dependent dosing rules were established (Novel Contribution #24). The mid-term roadmap proposes expanded longitudinal sampling beyond patient 6967. [src: ibd_phage_targeting]
 
-The v1.7 clause-(b) FAIL is attributed to regex-on-pathway-names limitations: only 44 of 409 background pathways matched the 7 a-priori category patterns, and pathways such as PWY-5920 (superpathway of heme biosynthesis from glycine) were silently categorized as "0_other" because "heme" and "iron" were not in the regex set. The v1.8 re-test replaced the regex with structured MetaCyc class assignments taken from the ModelSEEDDatabase `MetaCyc_Pathways.tbl` provenance table and expanded to 12 IBD-relevant themes including iron/heme acquisition, fat metabolism / glyoxylate, anaerobic respiration, purine/pyrimidine recycling, and aromatic amino acid / chorismate / indole. That experience is encoded as plan norm N17: prefer ontology or class hierarchy over name-pattern regex for pathway, gene or metabolite categorization wherever feasible, with regex retained as a sensitivity check. [src: ibd_phage_targeting]
+### Phage evidence
+Pillar 4 used NB12, NB13 and NB14 to produce a 3-layer phage-evidence stack. NB13 yielded a 5-phage E. coli cocktail that covers 94.7 % of 188 PhageFoundry-tested E. coli strains. [src: ibd_phage_targeting] These strains are not explicitly annotated as AIEC versus commensal. [src: ibd_phage_targeting] The gut-anaerobe Tier-A phage-coverage gap was confirmed across all 3 evidence layers. [src: ibd_phage_targeting] The E0 patients' priority targets are phage gaps (GAP) or temperate-only, and non-phage strategies are considered for them. [src: ibd_phage_targeting] See [[concepts/phage-availability-for-gut-pathobionts-and-the-gut-anaerobe-phage-gap]].
 
-The v1.8 cohort-level H3a (b) verdict is SUPPORTED. The test was a per-theme Fisher's exact enrichment of CD-up × in-theme on the NB07a passing pathways across the 12 themes with BH-FDR across themes, a theme counting as supported at FDR < 0.10 and odds ratio > 1.5; iron/heme acquisition passed with a background of 32 of 409 pathways, 15 of 52 CD-up pathways (29 %) against 4.07 expected, odds ratio 8.11, p = 5.8e-7 and FDR = 7.4e-6. [src: ibd_phage_targeting]
+### Clinical-translation roadmap
+The roadmap has four phases. The immediate phase is already delivered: 23 patient cocktail drafts, F. plautii BA-cost annotation, 4-category stratification, and 5 state-dependent dosing rules plus a clinical workflow. [src: ibd_phage_targeting]
 
-Seven further themes did not meet that criterion, each at FDR = 1.0: anaerobic respiration (background 50, 8 CD-up, 6.36 expected, OR 1.36, p 0.29), mucin/glycan/host (83, 11, 10.55, OR 1.06, p 0.50), aromatic AA / chorismate / indole (22, 3, 2.80, OR 1.09, p 0.55), fat metabolism / glyoxylate (111, 13, 14.11, OR 0.88, p 0.70), amino-acid decarboxylation (62, 7, 7.88, OR 0.85, p 0.71), purine/pyrimidine recycling (78, 7, 9.92, OR 0.63, p 0.91) and polyamine/urea (90, 6, 11.44, OR 0.42, p 0.99). [src: ibd_phage_targeting]
+- **Near-term (6–12 months):** INPHARED and IMG/VR external database queries for three gut-anaerobe lytic-phage coverage gaps, an AIEC strain-resolution diagnostic, and M. gnavus qPCR validation. The roadmap's own wording is "3 GAP species". The report's target decision matrix assigns GAP to H. hathewayi and F. plautii and temperate-only to M. gnavus, so the three gaps are those two GAP species plus lytic alternatives for M. gnavus. [src: ibd_phage_targeting]
+- **Mid-term (12–24 months):** a targeted qPCR ecotype panel, a per-patient bile-acid panel, a multi-cohort serology meta-analysis, and expanded longitudinal sampling beyond patient 6967. [src: ibd_phage_targeting]
+- **Long-term (24+ months):** a hybrid 3-strategy cocktail clinical pilot, lytic-locked phage engineering for M. gnavus, and GAG-degrading enzyme inhibitor screening for H. hathewayi. [src: ibd_phage_targeting]
 
-Iron/heme acquisition is therefore the dominant CD-up biochemical theme at 8.1× over background — 29 % of CD-up pathways against 8 % expected — and its 15 CD-up members include heme biosynthesis (PWY-5920, ρ = 0.64 with E. coli in the attribution layer), heme degradation and siderophore-related pathways. The report states that this completely reverses the v1.7 clause-(b) FAIL verdict, driven entirely by category-schema choice and not by any change in the underlying data: the v1.7 regex matched "iron" / "heme" only via PWY-5920's descriptive name and dropped it into "0_other", whereas the v1.8 ModelSEED class hierarchy assigns PWY-5920 to `HEME-SYN`, `Heme-b-Biosynthesis`, `Cofactor-Biosynthesis` and `Tetrapyrrole-Biosynthesis`. [src: ibd_phage_targeting]
+## Ecotype framework stability, leakage and study confounding
 
-At species level the v1.8 test supported two themes for H. hathewayi out of its 16 CD-up pathways — purine/pyrimidine recycling at OR = 4.86, FDR = 0.048 (7 of 16) and TMA/choline at OR = 9.33, FDR = 0.048 (4 of 16) — while the other Tier-A core species had insufficient species-level CD-up pathway counts for per-theme power, M. gnavus, E. lenta and F. plautii having 0 CD-up pathways (the F. plautii zero being the same count its own bile-acid narrative contradicts) and E. coli and E. bolteae 1-2. [src: ibd_phage_targeting]
+The report's ecotype framework is more stable in its cluster-specific findings than in its cluster boundaries. Cluster boundaries vary across studies and feature bases, yet the NB04e E1 Tier-A result replicated on HMP2. Follow-up analyses found substantial feature leakage in the original NB04 within-ecotype result. They also addressed study confounding through a within-ecotype × within-substudy design. [src: ibd_phage_targeting]
 
-The iron reading is assembled from four named lines: the NB05 E. coli MIBiG matches to Yersiniabactin and Enterobactin, both iron siderophores, plus Colibactin from the same pks pathogenicity island; the top pathway–pathobiont attribution of heme biosynthesis to E. coli at ρ = 0.640; the v1.8 cohort finding that iron/heme is the dominant CD-up theme at OR = 8.11, FDR = 7e-6; and AIEC literature — Dalmasso 2021 on yersiniabactin, Prudent 2021 on LF82 IBC formation via yersiniabactin, Dogan 2014 on AIEC iron-pathway enrichment — all of which flag iron acquisition as a central AIEC fitness mechanism. [src: ibd_phage_targeting]
+### Framework stability versus operational replication
 
-The H. hathewayi themes are tied back to its own CD-up pathway list — pentose phosphate as a precursor for nucleotide biosynthesis, purine nucleobases degradation, and PWY-6803 phosphatidylcholine acyl editing — which the report calls exactly the building-block pathways of the two enriched themes, and it identifies H. hathewayi as a known TMA producer through CutC/D activity so that the choline-metabolism enrichment is mechanistically coherent. [src: ibd_phage_targeting]
+The report's four-ecotype IBD framework on 8.5 K samples reproduces published enterotype structure. It adds disease resolution between E1 (transitional) and E3 (severe Bacteroides-dominant) states. [src: ibd_phage_targeting]
 
-The methodological lesson recorded from this is that the v1.7 → v1.8 move is a major scientific reversal driven entirely by category-schema choice — "no compositional themes" (FAIL) becoming "iron/heme is the dominant theme" (SUPPORTED, OR 8.1, FDR 7e-6) on the same data and the same differential abundance — and that regex-on-pathway-names is a poor substitute for a curator-validated ontology or class hierarchy when one is available, the ModelSEEDDatabase MetaCyc class hierarchy covering 90 % of HUMAnN3 outputs and being proposed as the default for any pathway category-enrichment test. [src: ibd_phage_targeting]
+Bootstrap 80 %-subsample ARI (adjusted Rand index) in NB04b was 0.13–0.17. LOSO ARI across 8 independent sub-studies in NB04f was 0.00–0.28, with mean 0.113. The report says this reveals per-substudy variation that bootstrap masks. [src: ibd_phage_targeting]
 
-The NB07c coupling test followed from the co-occurrence result that 4–5 of the 6 actionable Tier-A pathobionts co-cluster in a single CD-specific module per ecotype, asking whether the non-pathobiont anchors of those modules show metabolic coupling with the pathobionts beside them. Its substrate was E1_CD module 0 (75 nodes), whose anchor commensals are Clostridiales bacterium 1_7_47FAA, Anaerostipes caccae — the only genuine butyrate producer among the module-anchor commensals — and Bacteroides nordii, alongside that subnet's 5 actionable Tier-A pathobionts H. hathewayi, F. plautii, E. bolteae, E. lenta and M. gnavus; and E3_CD module 1 (57 nodes), whose anchors are Actinomyces sp. oral-taxon-181 and Actinomyces sp. HMSC035G02, both oral-cavity ectopic colonizers, plus the lactate utilizer Lactonifactor longoviformis, alongside its 4 module pathobionts E. lenta, H. hathewayi, E. coli and M. gnavus. [src: ibd_phage_targeting]
+NB04f and NB04g show real cross-study and cross-feature-basis ecotype variance. NB04h still replicated the NB04e E1 Tier-A at 88.2 % sign concordance on HMP2, with high projection confidence. The 88.2 % figure is an E1 result, and this section does not report an HMP2 replication for E3. [src: ibd_phage_targeting]
 
-Per anchor–pathobiont pair the method was a within-IBD-substudy Spearman ρ across CMD_IBD samples, a Fisher z-meta across the 3 robust substudies ZellerG_2014, NielsenHB_2014 and IjazUZ_2017, and sign concordance, with an added iron-context layer computing triple correlations of anchor × pathobiont × iron pathway over the 15 v1.8 iron/heme pathways to test whether the iron theme is a community-wide signature or pathobiont-specific. [src: ibd_phage_targeting]
+The report concludes that framework stability and operational-claim replication are distinct properties that need separate tests. It describes the project as having "shaky cluster boundaries but robust cluster-specific findings", and says NB05 should operate on those findings. [src: ibd_phage_targeting]
 
-A. caccae showed what the report calls clean strong-positive coupling with all 5 E1_CD module pathobionts at sign concordance 1.0 across all 3 substudies, the meta values being E. bolteae +0.39 (strongest pair), H. hathewayi +0.33, M. gnavus +0.31, F. plautii +0.29 and E. lenta +0.08 (the weakest, so the strong-positive label does not hold for that pair), while B. nordii ran negative against M. gnavus (−0.21) and F. plautii (−0.20). [src: ibd_phage_targeting]
+In the Kaiju-to-MetaPhlAn3 projection, LDA is robust and CLR+GMM is fragile. [src: ibd_phage_targeting]
 
-The report read the A. caccae pattern as consistent with butyrate-producer cross-feeding embedded in the CD pathobiont module — pathobiont-released substrates such as M. gnavus glucorhamnan and mucin sugars, F. plautii bile-acid metabolites and H. hathewayi lactate feeding A. caccae's butyrogenic fermentation — while its own iron layer ruled against an iron-cross-feeding mechanism, A. caccae's mean correlation across the 15 iron pathways being +0.13 against E. coli's +0.45, so the coupling was judged substrate-, sugar- or lactate-mediated rather than iron-mediated; cross-feeding versus shared-environment disambiguation was deferred to the paired metabolite test, which later rejected cross-feeding. [src: ibd_phage_targeting]
+### Feature leakage
 
-The negative B. nordii coupling with M. gnavus and F. plautii is interpreted as niche competition for similar polysaccharide substrates, B. nordii being a generalist Bacteroides competing with the same mucin- and glycan-degrading pathobionts with CD selecting one over the other — an interpretation of the correlation sign rather than a measured competition. [src: ibd_phage_targeting]
+Clustering samples by taxon abundance and then running differential abundance (DA) on the same taxa within clusters is selection-on-outcome confounding. It mechanically inflates within-cluster effect sizes for cluster-defining taxa. The report proposes two ways to detect this leakage: held-out-species sensitivity, where Jaccard > 0.5 means leakage is bounded, or leave-one-species-out refitting. [src: ibd_phage_targeting]
 
-In E3_CD only Lactonifactor × E. lenta was called strong, at ρ_meta = +0.27; the two oral Actinomyces anchors coupled weakly at about ρ = 0.17–0.19 with M. gnavus and E. lenta, which the report reads as co-trafficked ectopic colonization under CD inflammation rather than metabolic partnership, so their module membership reflects shared inflammation-driven colonization. [src: ibd_phage_targeting]
+NB04b measured E1 Jaccard 0.230 and E3 Jaccard 0.064. The report says this confirmed that the original NB04 within-ecotype Tier-A was substantially leakage-driven. [src: ibd_phage_targeting]
 
-Mean correlation with the 15 iron pathways ranks the Tier-A core as E. coli +0.45, H. hathewayi +0.20, F. plautii +0.17, M. gnavus +0.16, E. bolteae +0.09 and E. lenta +0.03. Those 15 pathways include ENTBACSYN-PWY (enterobactin biosynthesis, E. coli-canonical), HEMESYN2-PWY (heme biosynthesis II) and 8 menaquinol-biosynthesis pathways, and E. coli's ρ = +0.45 is computed across 2,674 CMD_IBD samples, which the report reads as the iron-pathway signal being dominantly carried by E. coli while the other Tier-A core species show weak iron coupling consistent with other CD specializations — TMA/choline for H. hathewayi, bile-acid 7α-dehydroxylation for F. plautii, glucorhamnan/mucin for M. gnavus. [src: ibd_phage_targeting]
+### Study confounding
 
-The report therefore narrows its own v1.8 iron-theme interpretation from "all CD pathobionts have iron specialization" to the framing that CD's E. coli (AIEC subset) drives the iron-acquisition theme while the other Tier-A pathobionts have non-iron specializations, calling that coherent with E. coli being the only actionable Tier-A species carrying iron-siderophore MIBiG matches and with its within-carrier CD-down per-pathway pattern. [src: ibd_phage_targeting]
+In the ecotype-assigned curatedMetagenomicData slice, 45 sub-studies have ≥ 10 HC samples and 5 have ≥ 10 CD (Crohn's disease) samples, but zero have both. A pooled CD-versus-HC mixed-effects model with a substudy random effect is therefore structurally unidentifiable. `statsmodels.mixedlm` silently failed to converge on every battery species. The confound-free alternative is the within-IBD-substudy CD-versus-nonIBD contrast, and 4 curatedMetagenomicData studies carry both groups. [src: ibd_phage_targeting]
 
-The H3a-new verdict at this stage is PARTIALLY SUPPORTED: A. caccae × pathobiont coupling is clean in E1_CD with 4 strong-positive, sign-concordant pairs, while the E3_CD anchors lack metabolic-coupling structure because oral-gut co-trafficking dominates, and the cross-feeding-versus-shared-environment disambiguation was deferred to the metabolite-level test. [src: ibd_phage_targeting]
+NB04e's within-ecotype × within-substudy meta-analysis addresses both problems at once. The clustering axis and the DA axis are disjoint, which removes feature leakage. Within-substudy contrasts carry no study-level variation, which removes study confounding. The design has a limit. It fails when substudy × ecotype × diagnosis cells are too small, and it reports which ecotypes are meta-viable, single-study-only or not viable. [src: ibd_phage_targeting]
 
-The cocktail-design consequence drawn at this stage was a metabolic-coupling cost: a phage cocktail depleting M. gnavus, F. plautii, H. hathewayi and E. bolteae may incidentally reduce A. caccae abundance through loss of substrate, and because A. caccae is the only genuine butyrate producer among the module-anchor commensals and butyrate is anti-inflammatory, that incidental depletion could partially offset the cocktail's therapeutic benefit, so the report called for a per-target "metabolic-coupling cost" annotation naming which beneficial commensals depend on each target as a substrate source and what the predicted net inflammatory balance is. This was a hypothesis about an untested intervention; the later paired-metabolite result reframed the coupling as shared-environment co-occurrence and the annotation as a bile-acid coupling cost. [src: ibd_phage_targeting]
+### Review process
 
-NB08a was then posed as the genomic-content level of the same question, using `ref_bgc_catalog` (Elmassry 2025; 10,060 BGCs across 6,221 species-annotated entries) to ask whether Tier-A pathobiont genomes carry an over-represented iron-siderophore / genotoxin biosynthetic gene-cluster signature and whether that signature is uniformly distributed across the actionable Tier-A set or concentrated on E. coli. [src: ibd_phage_targeting]
+Two independent `/berdl-review` runs on the pre-repair NB04 concluded "no critical issues". An adversarial reviewer with explicit "find flaws" framing caught 5 critical and 6 important issues, all empirically confirmed by NB04b and NB04c. [src: ibd_phage_targeting]
 
-The iron-acquisition narrative was concentrated on E. coli across five evidence streams the report describes as independent: per-actionable MIBiG lookup; pathway × pathobiont attribution, with heme biosynthesis correlated with E. coli at ρ = 0.640; cohort pathway-class enrichment at OR = 8.1; sample-level co-variation, with E. coli at mean ρ = +0.45 with 15 iron pathways against mean ρ = 0.13 for A. caccae in the same sample-level species × pathway test; and genomic BGC (biosynthetic gene cluster) content at OR = 44.4 driven by E. coli's 54 iron BGCs. Within the actionable Tier-A core, E. coli alone carries the iron-plus-genotoxin MIBiG signature — 146 BGCs in total, of which 54 are iron and 25 genotoxin, with the iron set comprising 19 Yersiniabactin, 16 Enterobactin and 19 BGCs of class siderophore (some redundant per-strain assemblies) and the genotoxin set comprising 8 Colibactin, 15 Microcin B17 and 2 Microcin J25 — while E. lenta (41 BGCs), M. gnavus (58), E. bolteae (18), H. hathewayi (13), and F. plautii (10) each carry zero iron and zero genotoxin MIBiG matches. The report calls those five species MIBiG dark matter: they carry substantial BGC content but no MIBiG-annotated iron or genotoxin clusters, so the zeros record absent annotation rather than demonstrated absence of such clusters. The underlying BGC catalog, attributed to Elmassry 2025, holds 10,060 BGCs across 6,221 species-annotated entries, and within it E. coli alone among the six actionable Tier-A core species carries the canonical AIEC virulence biosynthetic-gene-cluster repertoire of 19 Yersiniabactin, 16 Enterobactin and 19 siderophore-class BGCs plus 8 Colibactin and 15 Microcin B17 BGCs. Of M. gnavus's 58 BGCs, 31 are lanthipeptides. In the same place the report states that these five MIBiG-dark species' read-level CB-ORFs are CD-versus-HC RPKM-enriched; that blanket statement contradicts its own read-level table reported below, in which E. lenta has 0 % CD-up and 54 % CD-down CB-ORFs, and the report does not reconcile the two. Its reading of the converging streams — described as five independent evidence streams across three distinct analytical granularities — is that iron is not just a host nutrient but a pathobiont-selective resource and that CD pathobionts have systematically over-invested in iron-acquisition machinery, meaning siderophores, heme uptake, and heme biosynthesis as a precursor for haem-containing iron-uptake and regulation systems; that is an interpretation of correlational and genomic-content evidence, not a measured selection experiment. [src: ibd_phage_targeting]
+### Methods the report proposes
 
-The narrowing of the iron theme to E. coli began as correlation-based evidence derived from species × pathway Spearman ρ across the curatedMetagenomicData IBD samples, and the report notes that 8 of the 15 iron pathways are menaquinol biosynthesis — canonical bacterial respiratory quinones, not strictly E. coli-specific — while the strongest signature pathways, ENTBACSYN-PWY and HEMESYN2-PWY, are E. coli-canonical. The direct genomic-content evidence that E. coli alone among the Tier-A core carries iron-siderophore MIBiG matches (54 BGCs against 0 for the other 5 actionable species) is therefore what the report treats as its fine-grained attribution path, because HUMAnN3 species-stratified per-pathway attribution from gene-family files requires raw reads and was dropped under plan v1.9. [src: ibd_phage_targeting]
+- Cross-method ARI as a K-selection criterion when per-method fit decreases monotonically with K. [src: ibd_phage_targeting]
+- The OvR-AUC versus per-patient agreement gap as a diagnostic of classifier-utility overstatement when a cohort-axis variable dominates features. [src: ibd_phage_targeting]
+- A project-wide synonymy layer as a reusable artifact for multi-cohort microbiome work. [src: ibd_phage_targeting]
 
-Fisher's exact tests of Tier-A core BGCs against background BGCs, with BH-FDR across four IBD-relevant themes, gave iron_siderophore 54/286 versus 51/9,774 (OR = 44.4, FDR = 6.5e-56), genotoxin_microcin 25/286 versus 4/9,774 (OR = 234.0, FDR = 3.3e-35), and NRPS_PKS_hybrid 32/286 versus 739/9,774 (OR = 1.54, FDR = 0.042) as supported, while bacteriocin_RiPP at 154/286 versus 5,217/9,774 (OR = 1.02, FDR = 0.90) sat at background rate. Within the Tier-A core, E. coli alone carries the iron-plus-genotoxin BGC signature, 5 of 6 Tier-A core species have CD-up CB-ORF rates above background, and the report states ebf/ecf RPKM is CD-up across 4 cohorts at p < 1e-31 — a blanket threshold for both families that does not hold for its own tabulated ebf meta p = 1.1e-31, an inconsistency it leaves unreconciled — which it records as replicating Elmassry 2025. The report argues that the iron-siderophore OR of 44.4 complements rather than restates the pathway-class iron OR of 8.1, because the two come from different evidence streams — pathway-cohort co-occurrence versus genomic gene-cluster content — and converge on iron acquisition as a CD pathobiont-defining genomic capability. Figure NB08a presents three panels: the Tier-A core BGC repertoire as a Grouped Class stacked bar, theme enrichment Fisher odds ratios with iron, genotoxin and NRPS-PKS supported, and ebf/ecf RPKM CD-vs-HC by cohort as boxplots. [src: ibd_phage_targeting]
+See also [[concepts/substudy-nesting-and-feature-leakage-in-pooled-cohort-microbiome-comparisons]] and [[concepts/cross-cohort-portability-and-batch-dominance-in-microbiome-and-metabolomic-stratification]].
 
-Two committed mechanism tables record the scope of these results without restating them: the per-species per-theme Fisher enrichment output notes 2 themes supported for H. hathewayi without identifying those themes in that row, and the Tier-A core BGC repertoire table holds one row for each of the 6 Tier-A core species with columns for BGC count, MIBiG compounds and grouped class. [src: ibd_phage_targeting]
+## Pathobiont mechanisms, bile-acid and iron axes, and metabolomic replication
 
-The H3c verdict is PARTIALLY SUPPORTED: localization of iron-plus-genotoxin BGCs to a minority of Tier-A pathobionts is confirmed (uniquely E. coli, 1 of 6), and the beyond-species-abundance claim is partially confirmed — read-level CB-ORF CD-versus-HC is independently CD-up enriched for 5 of 6 Tier-A core species, and ebf/ecf is independently CD-up at p < 1e-31 across 4 cohorts — but the strict species × BGC interaction-term test was not performed, because species-stratified per-sample BGC abundance was absent from the pre-computed mart slice. M. gnavus, E. lenta, E. bolteae, H. hathewayi, and F. plautii therefore remain BGC-mechanism dark, with design resting on Tier-A scoring, module membership, and within-carrier metabolic signatures rather than BGC presence, and ebf/ecf RPKM — which has no per-species attribution — is positioned as a sample-level treatment-response biomarker rather than a cocktail target-selection feature. [src: ibd_phage_targeting]
+The report found that pathobiont ecology in Crohn's disease (CD) runs along a few coherent axes: iron acquisition, bile-acid 7α-dehydroxylation, and a single joint species–metabolite direction in HMP2. Its first cross-feeding cost annotation did not survive paired testing. [src: ibd_phage_targeting]
 
-The read-level CB-ORF test matched Tier-A core species against a reference of 5,157 CB-ORFs: E. bolteae had 11 CB-ORFs matched with 9 (82 %) CD-up at FDR < 0.10, 0 CD-down and mean effect +2.81; F. plautii 5 with 2 (40 %) CD-up, 0 CD-down and +0.77; E. coli 51 with 14 (27 %) CD-up, 0 CD-down and +1.56; M. gnavus 19 with 5 (26 %) CD-up, 0 CD-down and +1.43; H. hathewayi 7 with 1 (14 %) CD-up, 0 CD-down and +0.52; and E. lenta 13 with 0 CD-up but 7 (54 %) CD-down and mean effect −0.28, against a background catalog of 5,052 CB-ORFs at 2.5 % CD-up and mean effect −0.18. Five of six Tier-A core species therefore have CD-up rates of 14–82 %, above the 2.5 % catalog background, and E. lenta is the exception with its CB-ORFs CD-down at 54 %. The report reads the E. lenta CD-down pattern as consistent with its per-pathway abundance being mostly carriage-prevalence-driven rather than within-carrier abundance-shifted, and as aligning with a drug-metabolism rather than BGC-encoded mechanism for Eggerthella. It ties that 54 % CD-down versus 0 % CD-up pattern to Koppel et al. 2018 (PMID 29760174), which established that Eggerthella's CD association is driven by drug-metabolism activity — cardiac glycoside reductase Cgr2 and arginine-2,3-aminomutase — rather than secondary-metabolite biosynthesis. Separately, E. coli's per-pathway abundance is CD-down within carriers, the opposite of its cohort-level CD-up direction, across allantoin degradation, propanediol degradation, octane oxidation, histidine degradation and phospholipid remodeling, which the report groups as alternative-electron-acceptor and niche-specialization pathways and reads as consistent with CD-associated E. coli being an AIEC-specialized subset that has invested in iron and adherent-invasion machinery at the cost of generalist metabolic capabilities — an interpretation of the within-carrier depletion, not a demonstrated trade-off. [src: ibd_phage_targeting]
+### Pathway categorization and iron acquisition
 
-The ebf/ecf cohort meta-analysis across 1,349 samples × 4 cohorts, by Mann-Whitney CD-versus-HC per cohort with Stouffer's z-meta, gave RPKM (ebf) meta z = 11.71, meta p = 1.1e-31 and RPKM (ecf) meta z = 11.97, meta p = 5.1e-33. All four cohorts — HMP2-IBDMDB, MetaHIT, LLDEEP-NLIBD and PRISM — showed CD > HC for both ebf and ecf with cliff-deltas 0.17–0.73, which the report treats as a clean replication of a previously reported immunoactive fatty-acid-amide BGC-family CD-up finding and as the largest single effect in the project so far. The report describes the ebf and ecf families as producing immunoactive fatty acid amide signaling lipids structurally similar to host endocannabinoids, originally implicated by Elmassry et al. as a CD-defining functional signature, and summarizes the 1,349-sample HMP2-IBDMDB / MetaHIT / LLDEEP / PRISM cohort architecture as giving meta z = 11.71 (ebf) and meta z = 11.97 (ecf), among the largest effects in the project; elsewhere it compresses both families into the blanket phrase "CD-up across 4 cohorts at p < 1e-31", a threshold that does not hold for the ebf meta p = 1.1e-31 recorded here, and it does not reconcile the two statements. [src: ibd_phage_targeting]
+On the same data and the same differential-abundance pipeline, a regex scheme on pathway names categorized 44/409 pathways in 7 themes and gave H3a (b) "FAIL — degenerate". A curator-validated MetaCyc class hierarchy from ModelSEEDDatabase categorized 514/575 pathways in 12 themes and gave "SUPPORTED", with iron/heme acquisition an 8.1× enriched dominant theme. The report describes AIEC (adherent-invasive Escherichia coli) iron acquisition as the dominant CD pathobiont specialization. It cites five independent evidence streams at three analytical granularities: literature-MIBiG lookup, sample-level pathway × species correlation, cohort-level pathway-class enrichment, sample-level pathway × species co-variation, and genomic biosynthetic gene cluster content. It frames this as a six-line convergence narrative: NB05, NB07a, NB07 v1.8, NB07c, NB08a and AIEC literature. [src: ibd_phage_targeting]
 
-The bile-acid 7α-dehydroxylation narrative identified F. plautii, E. lenta, and E. bolteae as active network members in 468 paired HMP2 samples. F. plautii correlated with cholate at ρ = −0.26 and lithocholate at ρ = +0.15; E. bolteae correlated with deoxycholate at ρ = +0.17 and lithocholate at ρ = +0.18; and E. lenta correlated with ketodeoxycholate at ρ = −0.14. The full bile-acid panel, in the source's column order of A. caccae, B. nordii, H. hathewayi, F. plautii, E. bolteae, E. lenta, M. gnavus and E. coli (significance marks omitted here), reports tauro-α/β-muricholate (primary tauro-conjugated) at −0.03, −0.15, 0.00, −0.04, −0.04, −0.11, +0.20, +0.06; cholate (primary unconjugated) at −0.13, −0.18, −0.10, −0.26, −0.10, −0.13, +0.11, −0.02; deoxycholate (secondary, from cholate) at −0.07, +0.05, −0.12, +0.06, +0.17, +0.03, −0.10, −0.05; lithocholate (secondary, from CDCA) at −0.05, +0.06, −0.12, +0.15, +0.18, +0.07, −0.20, −0.13; and ketodeoxycholate (secondary, oxidized) at −0.12, −0.15, −0.01, −0.19, −0.05, −0.14, +0.14, +0.24. [src: ibd_phage_targeting]
+### Co-clustering, cross-feeding and the revised cost annotation
 
-F. plautii, E. lenta, and E. bolteae — the canonical bile-acid 7α-dehydroxylating bacteria — show the predicted substrate-product signature of negative correlation with primary tauro-conjugated substrates and positive correlation with secondary unconjugated products (deoxycholate, lithocholate), which the report calls direct sample-level confirmation that the 7α-dehydroxylation network operates in HMP2 samples; the evidence is correlational, not an intervention. M. gnavus and E. coli show the opposite pattern — positive with primary tauro-bile acids and negative with secondary ones — and are not placed in the 7α-dehydroxylation network. The panel behind this reading is 468 paired HMP2 CSM* samples × 8 species × 583 metabolites by Spearman ρ with per-species FDR correction, within which E. coli dominates the cohort-level correlations (cadaverine +0.45, choline +0.25, tryptophan +0.25). The report positions this paired-correlation stream as independent of and stronger than the within-carrier F. plautii F420-dependent bile-acid pathway differential abundance — pathway abundance confirming the genomic capability, the paired correlation the active in-vivo enzymatic activity — a weighting of correlational evidence that does not by itself establish enzymatic causation. [src: ibd_phage_targeting]
+NB06 H2d showed pathobionts co-cluster in single CD-specific modules. NB07c found strong positive species-level coupling between non-pathobiont module anchors and the pathobiont set. The anchor named was Anaerostipes caccae, described as the only genuine butyrate producer, and the coupling was consistent with cross-feeding. The report first proposed a per-target ecological-cost annotation, because depleting pathobionts might incidentally remove anti-inflammatory commensals through loss of substrate. It then replaced this with bile-acid coupling cost as the primary Pillar 4 ecological annotation (NB09c §13). [src: ibd_phage_targeting]
 
-The pattern is converted into a bile-acid coupling cost for targeting these species, with F. plautii assigned the highest cost from its strong negative correlation with primary cholate (−0.26) plus positive correlation with secondary lithocholate (+0.15), on the prediction — not a measurement — that phage depletion would shift the bile-acid pool toward primary inflammatory forms. E. bolteae carries a moderate cost as a secondary 7α-dehydroxylation contributor (deoxycholate +0.17, lithocholate +0.18); E. lenta a moderate cost from a partial pattern (cholate −0.13, ketodeoxycholate −0.14) consistent with Eggerthellaceae bile-acid metabolism; and H. hathewayi, M. gnavus and E. coli a low bile-acid coupling cost, being outside the network in this dataset. Three distinct lines support the bile-acid axis: F. plautii within-carrier CD-up pathways including F420-dependent bile-acid metabolism, subject-level CD-up tauro-α/β-muricholate plus free taurine consistent with reduced microbial 7α-dehydroxylation in CD, and the paired sample-level substrate-product signature. [src: ibd_phage_targeting]
+The reason is a null result. NB09c's paired sample-level test did not identify a metabolic intermediate supporting cross-feeding: lactate had opposite signs for A. caccae and the pathobionts, and there were only 7 strict triangles in total. [src: ibd_phage_targeting]
 
-The project's first metabolomics analysis used precomputed HMP2 metabolomics plus curatedMetagenomicData HMP2 sample metadata rather than raw-FASTQ reprocessing: 468 of 546 metabolomics samples (86 %) matched HMP2 metagenomics samples directly by sample-ID code, covering 106 subjects (50 CD + 30 UC + 26 nonIBD), analysed one sample per subject at first-occurrence visit with UC excluded from the primary contrast. Of 592 named, HMDB-annotated metabolites out of 81,867 total peaks, 579 were testable (≥ 5 samples in each group), and 52 passed FDR < 0.10 with |cliff delta| > 0.20 — 50 CD-up and 2 CD-down. [src: ibd_phage_targeting]
+### Bile-acid 7α-dehydroxylation axis
 
-Across 11 IBD-relevant chemical-class themes, two were enriched: polyamines (5 of 9 CD-up; OR = 14.6, FDR = 0.008) and long-chain polyunsaturated fatty acids (PUFAs; 6 of 15 CD-up; OR = 7.9, FDR = 0.009). The tryptophan/indole, fatty-acid-amide, aromatic-amino-acid and oxidative themes each had 0 CD-up members on backgrounds the report marks only as small, with FDR = 1.0 and no odds ratio reported; tma_choline (2 of 29; OR = 0.78) and short_chain_fatty_acids (0 of 14) were likewise unsupported at FDR = 1.0. The CD-up polyamines were putrescine (cliff = +0.45, FDR = 0.08), N1-acetylspermine (+0.56, 0.06), N-acetylputrescine (+0.46, 0.06), anserine (+0.43, 0.08), and diacetylspermine (+0.43, 0.08); the named CD-up PUFAs were adrenate (C22:4, +0.55, FDR = 0.027), arachidonate (C20:4, +0.48, 0.05), docosapentaenoate (C22:5, +0.45, 0.06), docosahexaenoate (C22:6, +0.41, 0.08), and eicosapentaenoate (C20:5, +0.40, 0.09), spanning both n-6 and n-3 classes. Only the polyamine theme runs opposite to its pathway-level counterpart — the polyamine/urea pathway theme was CD-down at OR = 0.42 against the metabolite-level OR = 14.6 — whereas the related fat-metabolism/glyoxylate pathway theme was simply not Fisher-significant (OR = 0.88) rather than oppositely directed; the report's readings of those gaps (pool accumulation from increased catabolism and reduced microbial clearance without elevated biosynthetic flux for polyamines; impaired host uptake, dietary fat mobilization, or reduced microbial biohydrogenation for PUFAs) are offered as candidate explanations, not as measured flux. The H3d-DA verdict is SUPPORTED: 52 metabolites pass differential abundance and 2 themes pass Fisher enrichment, both falsifiability gates are met, and the report adds polyamines and long-chain PUFAs as two mechanism axes complementing the iron, bile-acid and TMA findings. Because no per-species attribution is available, the polyamine and PUFA elevations are positioned as sample-level CD biomarkers usable for clinical follow-up such as treatment-response monitoring, not as per-species cocktail-design targets. Across the modality as a whole, 52 of 579 named HMP2 metabolites passed differential abundance at subject level in 50 CD versus 26 nonIBD subjects, and the CD-up tauro-α/β-muricholate plus free taurine corroborate the F. plautii 7α-dehydroxylation deficit at metabolite level. The report's general statement on the polyamine inversion is that the metabolite pool reflects the difference between production and consumption rates plus dietary and host inputs, so pool and flux measurements are not interchangeable and both belong in the analysis when both are available; the polyamine metabolite class CD-up at OR = 14.6 is called the largest theme-level effect in the metabolomics analysis, against the CD-down pathway-level polyamine/urea biosynthesis theme at OR = 0.42. It also states that the CD-up PUFA signal is mechanistically connected to the fat-metabolism/glyoxylate theme, which was sub-threshold at pathway level (OR = 0.88) while theme-significant at metabolite level — a proposed connection rather than a measured one. [src: ibd_phage_targeting]
+NB09c identifies the bile-acid 7α-dehydroxylation network as the dominant per-target ecological-cost axis. F. plautii, E. lenta and E. bolteae carry active 7α-dehydroxylation activity in HMP2 paired samples. The report predicts that phage targeting of these species would shift the bile-acid pool toward inflammatory primary tauro-conjugated forms. It describes this as a second six-line convergence narrative: NB07b F420-pathway, NB09a tauro-muricholate, NB09c paired correlation, NB05 actionable status, Franzosa 2019, and Devlin/Fischbach mechanism literature. [src: ibd_phage_targeting] See [[concepts/bile-acid-7-dehydroxylation-deficit-and-the-ecological-cost-of-targeting-bile-acid-transforming-species]] and [[entities/flavonifractor-plautii]].
 
-Only 3 of 21 bile-acid-theme metabolites were CD-up (theme OR = 0.56, not significant): free taurine (cliff = +0.47) and tauro-α- and tauro-β-muricholate (+0.40). The report groups all three as tauro-conjugated forms, but free taurine is the conjugating amino acid rather than a conjugated bile acid, so that grouping is the report's own and should not be read as three bile-acid conjugates. The report reads the pattern as consistent with reduced microbial bile-acid 7α-dehydroxylation and as corroborating F. plautii's mechanistic role. Two of 22 acyl-carnitines were CD-up — C16 carnitine (+0.41, FDR = 0.08) and C18:1 carnitine (+0.39, 0.09) — while the acyl-carnitine theme itself was not enriched (OR = 1.06), attributed to a 22-carnitine background dominated by short- and medium-chain forms that do not shift. Nineteen lipid-class metabolites were CD-up (12 cholesteryl esters, 4 sphingomyelins, 1 ceramide, 2 TAGs), but the theme did not reach significance (OR = 1.64, FDR = 0.76), which the report attributes to dilution across a 163-metabolite background in which most lipid classes do not shift. It reads the CD-up tauro-α/β-muricholate plus free taurine as the metabolite-level confirmation of reduced microbial bile-acid 7α-dehydroxylation and as giving the actionable F. plautii phage target a metabolite-level pre-treatment biomarker. Elsewhere it describes the lipid-class signal as cholesteryl-ester C20:4, C20:5 and C18:2 elevation with "19 CEs CD-up", corroborating cholesteryl esters as the storage form of esterified PUFAs — a count that sits against its own breakdown of 19 CD-up lipid-class metabolites of which 12 are cholesteryl esters, and the report does not reconcile the two. [src: ibd_phage_targeting]
+Cohort-aggregate bile-acid differential abundance was weaker than the NB09c paired evidence, with primary concordance 57 % and secondary 40 %. The report treats these as different evidence streams, so one can be weaker without invalidating the other. [src: ibd_phage_targeting]
 
-No short-chain fatty acid (SCFA) was differentially abundant: 0 of 14 reached FDR < 0.10, including acetate, propionate, butyrate, valerate, and hexanoate. The report lists three non-exclusive explanations — untargeted LC-MS (liquid chromatography–mass spectrometry) under-samples volatile polar SCFAs that typically require GC-MS, the subject-averaged cohort contrast masks within-subject variation, or gross SCFA pool differences are smaller than within-subject variability — and treats the null as decisive only in the negative: the A. caccae × pathobiont butyrate cross-feeding hypothesis cannot be confirmed from cohort-level butyrate differential abundance. The report draws the metabolic-coupling-cost consequence that depleting A. caccae may not produce a measurable cohort-level butyrate change, while the within-sample paired test remains the right test for the cross-feeding causal claim. [src: ibd_phage_targeting]
+### Strain-adaptation null for Flavonifractor plautii
 
-Urobilin was CD-down (cliff = −0.38, FDR = 0.09), which the report interprets as reduced gut-bacterial bilirubin reduction consistent with loss of urobilinoid-producing commensals; the urobilin/porphyrin theme reached OR = 143 but FDR = 0.13 on a single CD-down member. Two mechanism axes were not resolvable in this modality: the iron/heme axis was not measured at all, because LC-MS under-samples siderophores, leaving metabolomics neutral on an axis corroborated instead by BGC content; and TMA/choline was only partially corroborated, with TMAO not theme-significant (tma_choline OR = 0.78) and support coming from the C16 and C18:1 carnitine elevations. Figure NB09a presents the HMP2 metabolomics CD-versus-nonIBD three-panel summary: a volcano of cliff_delta against −log10 FDR with key metabolites annotated, an 11-theme Fisher odds-ratio bar on which polyamines and PUFAs are supported, and the top 15 CD-up plus top 15 CD-down metabolites. [src: ibd_phage_targeting]
+NB10a found zero FDR<0.10 strain-adaptation genes among 3,245 F. plautii genes tested in Kumbhari. This held even though F. plautii has a confirmed species-level CD association and active 7α-dehydroxylation evidence. The report reads the null as showing that the CD association depends on how much F. plautii is present, not on which strain dominates. It hypothesizes that the activity is encoded by core bai-operon genes present in essentially all strains. It predicts that phage targeting of such species would predictably deplete the encoded activity, with no within-species gene-content escape route. [src: ibd_phage_targeting]
 
-Cross-cohort HMP2-to-FRANZOSA bridging produced 9 strict replications and theme-level sign concordance of 100 % for urobilin/porphyrin, 80 % for acyl-carnitines, and 75 % for long-chain PUFAs; polyamines had no m/z bridge. The replication cohort, FRANZOSA_2019, is an independent multi-site IBD metabolomics cohort of 220 participants × 88 CD + 76 UC + 56 Control, tested from precomputed metabolomics only under the no-raw-reads scope; a mouse ileal AKR/J tissue metabolomics dataset was dropped as not human IBD. The bridge itself, matching named HMP2 metabolites to Franzosa peaks within the same method at ±0.005 Da, mapped 122 of 592 named HMP2 metabolites to Franzosa peaks with 118 testable, and the three themes replicating at ≥ 75 % sign concordance were urobilin/porphyrin (100 %, n = 3, median Franzosa cliff −0.747, the strongest replicated effect), acyl-carnitines (80 %, n = 5, +0.531) and long-chain PUFAs (75 %, n = 12, +0.273). [src: ibd_phage_targeting]
+### Polyamines: pool versus flux
 
-The bridge was built on mass alone: Franzosa metabolite IDs follow a `[m/z]_[RT]` format with no compound-name annotations in the mart, so HMP2 named metabolites (carrying HMDB ID, m/z and RT) were matched to Franzosa peaks within method by m/z at ±0.005 Da tolerance, with retention time deliberately excluded as a matching constraint because the two runs used different gradients and columns. 122 of 592 named HMP2 metabolites matched a Franzosa peak, and 118 of those 122 passed the Franzosa CD-versus-Control differential-abundance filters. [src: ibd_phage_targeting]
+The polyamine/urea theme was CD-DOWN at pathway level (OR=0.42, biosynthesis flux). Polyamines as a metabolite class were CD-UP at OR=14.6, the largest theme-level effect in the metabolomics analysis. The report states that pool and flux measurements are not interchangeable. [src: ibd_phage_targeting]
 
-Per theme, the matched count, CD-up counts in each cohort, sign-concordant count and median Franzosa cliff were: urobilin/porphyrin 3 matched, 0 CD-up in HMP2 and 0 in Franzosa, 3 concordant (100 %), median cliff −0.747 (CD-down); acyl-carnitines 5, 4, 5, 4 (80 %), +0.531; long-chain PUFA 12, 12, 9, 9 (75 %), +0.273; aromatic AA metabolites 3, 3, 2, 2 (67 %), +0.181; primary bile acids 7, 5, 4, 4 (57 %), +0.252; lipid classes 21, 14, 4, 11 (52 %), −0.069; tryptophan/indole 2, 1, 0, 1 (50 %), −0.199; secondary bile acids 5, 3, 2, 2 (40 %), −0.159; and polyamines 0 matched, with no m/z match at all, which the report marks a methodological gap. [src: ibd_phage_targeting]
+### Metabolomic pooling and cross-cohort replication
 
-Across the 118 filtered matches, overall sign concordance was 64 % (76 of 118), three themes reached ≥ 75 %, and 9 strict cross-cohort replications passed the conjunction of FDR < 0.10, |cliff| > 0.20 and matching sign in both cohorts — which the report calls the strongest cross-cohort signal in its metabolomics analyses. [src: ibd_phage_targeting]
+Pooling HMP2 and Franzosa metabolomics on a 111-feature m/z bridge, then clustering with PCA plus K-means K=4, gave clusters that separated completely by cohort, not diagnosis. PC1 explained 79 % of variance and was essentially a cohort batch effect. Cross-cohort leave-one-study-out ARI (adjusted Rand index) was 0.000, well below the 0.113 taxonomic-ecotype baseline. [src: ibd_phage_targeting]
 
-Figure NB09b presents the cross-cohort cliff-δ scatter with themes colour-coded and key metabolites annotated, together with the per-theme sign-concordance bar chart on which urobilin, acyl-carnitines and long-chain PUFA are the themes at ≥ 75 % concordance. [src: ibd_phage_targeting]
+The report attributes the portability of taxonomic ecotypes to MetaPhlAn3 relative abundances being unitless and sum-to-1 per sample. Metabolite clustering needs explicit ComBat/SVA/RUV batch correction. Within-pooled bootstrap stability is misleading here, because it measures batch reproducibility, not biological reproducibility. [src: ibd_phage_targeting] See [[concepts/cross-cohort-portability-and-batch-dominance-in-microbiome-and-metabolomic-stratification]].
 
-Urobilin CD-down replicated in 3 of 3 matches (100 %) at a median Franzosa cliff of −0.747 — the largest cross-cohort effect size in the panel and, in the report's words, the strongest replicated metabolite-level finding in the project; the reading that it reflects loss of bilirubin-reducing commensals is a literature-anchored interpretation of a correlational contrast, not a measured activity. [src: ibd_phage_targeting]
+NB09b replication from HMP2 to FRANZOSA_2019 used an m/z bridge at ±0.005 Da. It established 9 strict and 3 theme-level replications. [src: ibd_phage_targeting] Three chemical-class themes passed the ≥75 % sign-concordance threshold:
 
-CD-up acyl-carnitines replicated in 4 of 5 matches (80 %) at a median Franzosa cliff of +0.531, with the C16 and C18:1 long-chain forms flagged CD-up in HMP2 independently elevated in Franzosa CD samples; the link to impaired β-oxidation in inflamed mucosa is mechanistic interpretation rather than measured flux. [src: ibd_phage_targeting]
+| Theme | Concordance | Direction |
+|---|---|---|
+| Urobilin/porphyrin | 100 % | CD-DOWN [src: ibd_phage_targeting] |
+| Acyl-carnitines | 80 % | CD-up [src: ibd_phage_targeting] |
+| Long-chain PUFAs | 75 % | CD-up [src: ibd_phage_targeting] |
 
-CD-up long-chain PUFAs replicated in 9 of 12 matches (75 %) at a median Franzosa cliff of +0.273, with adrenate, arachidonate, DHA and DPA replicating cleanly and eicosapentaenoate (EPA) showing the opposite sign in 1 of the 3 non-concordant cases; cohort-specific dietary fish-oil supplementation is offered only as a possible reason. [src: ibd_phage_targeting]
+The urobilin signal had a median Franzosa cliff of −0.747, the strongest replicated effect in the project. The report interprets it as loss of bilirubin-reducing commensals across cohorts. [src: ibd_phage_targeting]
 
-Bile-acid signals were weaker cross-cohort than within-cohort: primary bile acids replicated at 57 % (4/7) and secondary bile acids at 40 % (2/5). The report attributes this to bile-acid pool sizes being more susceptible to dietary and antibiotic confounding than within-cohort species × metabolite correlation, and explicitly does not treat it as invalidating the paired sample-level substrate-product signature. [src: ibd_phage_targeting]
+### Joint species–metabolite axis
 
-The polyamine bridge failed outright: m/z-only matching recovered none of the 9 polyamines that drove the OR = 14.6 theme enrichment, because polyamines are low-mass HILIC-positive (hydrophilic-interaction chromatography, positive mode) compounds — putrescine 89.11, spermidine 146.17, spermine 203.22 — whose m/z tolerance plus Franzosa method-library overlap yields no matches. The HMP2 polyamine OR = 14.6 therefore stands as a single-cohort finding, a methodological gap rather than a failed biological replication, until external Franzosa supplementary tables with compound-name annotations are used, which sits outside the project's no-raw-reads scope. Secondary bile acids, by contrast, did bridge but replicated at only 40 %, which the report reads as cohort-aggregate differential abundance being the weaker stream relative to the paired sample-level evidence. [src: ibd_phage_targeting]
+A single CCA canonical pair on HMP2 paired taxonomy and metabolomics (CC1) had r=0.96 and a CD-versus-nonIBD cliff of +0.50, p=4e-4. It recovered the separately developed iron, bile-acid, polyamine, PUFA and urobilin signatures in one joint axis. On this axis all 6 actionable Tier-A core species load CD-positive. Urobilin and secondary bile acids load CD-negative. Polyamines, PUFAs, fatty-acid amides, sphingolipids, cadaverine and N-acetylputrescine all load CD-positive. The report concludes that the CD-versus-nonIBD state in HMP2 is a single principal direction, not a many-axis manifold. It adopts CC1 as the operational definition of CD biology in HMP2 for cocktail design and clinical translation. [src: ibd_phage_targeting]
 
-The report's verdict is strong cross-cohort replication on 3 of 8 testable themes (urobilin, acyl-carnitines, long-chain PUFAs): 64 % overall sign concordance is moderately above the 50 % chance baseline and the 9 strict replications are firmly above chance, while polyamines could not be bridged and the bile-acid differential-abundance signal is partly cohort-specific. [src: ibd_phage_targeting]
+## Phage evidence stack and cocktail design for Crohn's patients
 
-The bile-acid network finding consequently rests on two distinguishable evidence streams: the paired sample-level species × metabolite correlations within HMP2 (F. plautii × cholate ρ = −0.26, × lithocholate ρ = +0.15), which are not a CD-versus-Control aggregate contrast, and the cohort-aggregate cross-cohort differential abundance, which replicates at 57 % for primary and 40 % for secondary bile acids. [src: ibd_phage_targeting]
+The report's phage evidence points to a hybrid cocktail for the E1 pathobiont module in Crohn's disease (CD) patients, not a phage-only one. Three evidence layers agree on which pathobionts have phage options, and the per-patient design for 23 UC Davis CD patients shows that only some targets of the E1 module can be hit by lytic phage. The report notes that pure phage cocktails can work for Enterobacteriaceae-dominated dysbiosis. The longitudinal dosing rule rests on one patient (n=1) and is a hypothesis for prospective validation. [src: ibd_phage_targeting]
 
-The report anchors its six-line bile-acid narrative on the paired sample-level evidence plus literature mechanism rather than on cross-cohort aggregate replication, judging the within-HMP2 paired correlations the more robust stream and the cohort-aggregate metabolite differential abundance to be dominated by batch effects. It records as a methodological note that cohort-aggregate cross-cohort differential abundance and within-cohort paired-sample correlation are different evidence streams, so one can be weaker without invalidating the other. [src: ibd_phage_targeting]
+### Three-layer phage evidence
 
-An earlier step had left a key disambiguation deferred, recorded as a PARTIAL H3a-new verdict on a coupling the report called clean in E1_CD in the same analysis where E. coli dominated iron-pathway co-variation: the A. caccae × pathobiont species-level coupling in E1_CD at +0.39 (E. bolteae), +0.33 (H. hathewayi), +0.31 (M. gnavus) and +0.29 (F. plautii) was consistent with either butyrogenic cross-feeding or shared-environment co-response to the same CD niche. The paired analysis that addressed it used 468 paired HMP2 samples carrying both metabolomics and curatedMetagenomicData MetaPhlAn3 metagenomics, under the project's no-raw-reads scope, and rejected cross-feeding across its 8 species × 583 named metabolites: only 7 strict triangles appeared, and lactate × A. caccae ran opposite in sign to lactate × pathobionts, so the coupling was reframed as shared-environment co-occurrence in healthy/normobiotic samples. Before that reframing the report had read the pattern as pathobionts co-clustering in single CD-specific modules with the non-pathobiont module anchor A. caccae — the only genuine butyrate producer among the anchors — strongly positively coupled to the pathobiont set, consistent with cross-feeding and mapping onto known gut circuits that pair A. caccae with M. gnavus as a mucin-glucorhamnan producer (Henke 2019), F. plautii as bile-acid 7α-dehydroxylating, H. hathewayi as a lactate/TMA producer and E. bolteae as a sugar fermenter; that circuit mapping was an interpretation of correlation, never a demonstrated exchange. [src: ibd_phage_targeting]
+The report built three independent phage-evidence layers: curated literature (NB12), experimental susceptibility from [[entities/phagefoundry]] (NB13; 96 phages × 188 E. coli strains × 17,672 pairs), and in-vivo phageome data from HMP2 (NB14; 630 samples). The layers converge per target. [[entities/escherichia-coli]] shows phage availability across layers, while Hungatella hathewayi and [[entities/flavonifractor-plautii]] are coverage gaps in all of them. The report treats literature curation, host-range data and in-vivo phageome observation as each necessary and none sufficient for any phage-cocktail design. [src: ibd_phage_targeting]
 
-Under strict criteria — anchor and pathobiont same sign, both |ρ| > 0.20, both FDR < 0.10 — only 7 cross-feeding triangles appeared across 8 species × 583 named HMP2 metabolites, with top candidates caffeine (B. nordii / F. plautii), linoleoylethanolamide (B. nordii / E. lenta; A. caccae / E. lenta), urobilin (A. caccae / E. lenta; B. nordii / E. lenta) and cholate (A. caccae / F. plautii; B. nordii / F. plautii). None of the 7 candidates is a butyrogenic cross-feeding intermediate; the report reads the pattern as shared-niche health-direction co-occurrence among mostly commensal species that together correlate negatively with primary cholate and positively with the CD-down metabolite urobilin, i.e. co-occurrence in healthy rather than CD-dysbiotic samples. [src: ibd_phage_targeting]
+### Per-patient cocktails and the E1 module
 
-The curated species × metabolite panel, in the source's column order of A. caccae, B. nordii, H. hathewayi, F. plautii, E. bolteae, E. lenta, M. gnavus and E. coli (significance marks omitted here), reports butyrate at +0.10, +0.13, −0.08, −0.02, −0.04, −0.05, −0.02, +0.04; lactate at +0.18, +0.10, +0.03, −0.23, −0.20, −0.07, +0.10, +0.24; choline at +0.04, +0.01, −0.07, −0.16, −0.15, −0.13, +0.11, +0.25; carnitine at −0.04, −0.02, −0.01, −0.18, −0.06, −0.04, +0.04, +0.19; putrescine at −0.04, −0.09, −0.07, −0.02, −0.15, −0.11, +0.13, +0.19; tryptophan at −0.09, −0.10, −0.10, −0.13, −0.10, −0.22, +0.14, +0.25; and cadaverine, marked an E. coli specialty, only for E. coli at +0.45. [src: ibd_phage_targeting]
+All 9 E1 patients among the 23 UC Davis CD patients carried the full 5-species Tier-A module: H. hathewayi, F. plautii, Enterocloster bolteae, Eggerthella lenta and Mediterraneibacter gnavus. Only 2 of the 5 have direct lytic phage options: E. lenta PMBT5 and E. bolteae PMBT24. E. coli AIEC (adherent-invasive Escherichia coli) is an additional option if present, but it is not one of the five module species. H. hathewayi and F. plautii remain phage-coverage gaps, so the report concludes that a pure phage cocktail covering the full E1 module is structurally infeasible. [src: ibd_phage_targeting]
 
-Butyrate × A. caccae at +0.10 is significant but very weak — consistent with A. caccae as a population-level butyrate producer, but weak partly for methodological reasons, since this analysis describes the HMP2 LC-MS run as undersampling SCFAs with only butyrate and propionate detected, a statement left unreconciled against the report's own cohort contrast in which 14 SCFAs including acetate, valerate and hexanoate were tested for differential abundance; the detection-versus-testing-scope discrepancy is the report's and it does not address it. The weakness is also attributed to the gut butyrate pool being dominated by other producers such as Faecalibacterium and Roseburia. The opposite-sign lactate pattern — A. caccae +0.18 against F. plautii −0.23 and E. bolteae −0.20 — is the strongest evidence against the cross-feeding hypothesis, placing A. caccae and the coupling-candidate pathobionts in different cohort-level metabolic niches; only 7 strict cross-feeding triangles emerged in the same paired test, so the report's preferred reading of the species-level coupling is shared-environment co-occurrence in healthy/normobiotic samples rather than cross-feeding. E. coli dominates the cohort-level correlation signal with choline +0.25, carnitine +0.19, tryptophan +0.25, putrescine +0.19 and cadaverine +0.45, the strongest correlation in the entire panel. A. caccae itself is literature-characterized as a butyrate producer that grows on lactate and acetate co-substrates and on host-mucin-derived sugars, and as a primary lactate utilizer in the colon (Schwiertz 2002, Duncan 2004) — external characterization rather than a project measurement. The report also records that the coupling is not iron-mediated, A. caccae's correlation with iron pathways being far below E. coli's, consistent with A. caccae being a fermentative butyrate producer rather than an iron-respiring organism. [src: ibd_phage_targeting]
+The report proposes a 3-strategy hybrid [src: ibd_phage_targeting]:
+- direct phage targeting where lytic phages exist;
+- alternative therapies, namely GAG-degrading enzyme inhibitors for H. hathewayi and BA-binding co-therapy for F. plautii;
+- lytic-locked phage engineering or a biochemical glucorhamnan-synthesis target for M. gnavus.
 
-The earlier H. hathewayi TMA/choline finding from cMD pathway-level analysis does not strongly replicate at HMP2 sample level: H. hathewayi × choline was ρ = −0.07 and non-significant while E. coli dominated, which narrows the signal to a combined Enterobacteriaceae-plus-Lachnospiraceae one rather than a specifically H. hathewayi one. The report offers as possible reasons H. hathewayi's lower prevalence in HMP2 (25 % of paired samples) than in the cMD studies that drove the earlier finding, and E. coli's high prevalence (50 %) and abundance variance dominating the cohort-correlation signal. [src: ibd_phage_targeting]
+More generally, the report names gut-anaerobe phage availability as the structural ceiling on cocktail completeness. Pure phage cocktails work for Enterobacteriaceae-dominated dysbiosis, such as the E. coli AIEC subset with high phage diversity (EcoActive precedent). The dominant anaerobic pathobionts (H. hathewayi, M. gnavus, F. plautii) need alternative or hybrid strategies. [src: ibd_phage_targeting]
 
-The cross-feeding hypothesis is therefore not supported by sample-level paired evidence, and shared environment is the more parsimonious explanation for the A. caccae × pathobiont coupling. This reframes the earlier cocktail-design note: the inference that depleting pathobionts would incidentally reduce A. caccae is less load-bearing than originally framed, because the substrate-product relationship is not detectable at sample level, so phage targeting of pathobionts is unlikely to substantially deplete A. caccae through metabolic coupling — an inference, not a tested depletion. The therapeutic implication originally drawn from the coupling — that depleting the pathobiont cluster may incidentally remove an anti-inflammatory butyrate producer through loss of substrate — was the ecological-cost consideration behind the rubric's Tier C ecological-durability criterion, and was intended as a per-target ecological-cost annotation sitting alongside the A3–A6 Tier-A scoring; it remains hypothetical rather than measured. Figure NB09c presents the curated 7-theme cross-feeding panel ρ heatmap across 8 species, showing the bile-acid 7α-dehydroxylation network, together with the top 25 cross-feeding-triangle candidates scatter on which only 7 strict triangles appear. [src: ibd_phage_targeting]
+### State-dependent dosing from one longitudinal patient
 
-The H3b strain-adaptation test was restricted to the Kumbhari/LSS-PRISM cohort, the only project data with strain-level resolution, and ran on precomputed tables under the no-raw-reads scope: a gene × species strain-inference table of 219,121 rows covering 59 species, cross-referenced with a strain-competition table of 15,520 strain × sample rows covering 100 UHGG genome IDs in 94 LSS-PRISM participants. Only F. plautii of the six actionable Tier-A core species appears in the 59-species panel — H. hathewayi, M. gnavus, E. lenta, E. bolteae and E. coli are absent because Kumbhari focused on commensal strain heterogeneity rather than pathobiont mechanism — so the test evaluates the methodology of strain-adaptation gene inference on 59 commensals, with only one actionable Tier-A species directly tested. [src: ibd_phage_targeting]
+Patient 6967 was the only multi-timepoint UC Davis CD patient with biological replicates. This patient drifted from E1 to E3 across 2 visits, with M. gnavus expanding 14× (0.53 → 7.45). Cocktail Jaccard between visits was 0.60, with 3 shared targets and 2 visit-1-only targets. Two resequencing replicates of the same biological sample from patient 1112 gave Tier-A Spearman ρ = 1.000, which the report uses to support Kaiju reliability for the longitudinal comparison. [src: ibd_phage_targeting]
 
-Kumbhari strain-adaptation analysis identified 23,579 FDR < 0.10 genes across 59 species, comprising 12,159 IBD-biased and 11,420 health-biased genes; the committed outputs record IBD-biased and health-biased gene counts for each of the 59 species and a functional classification of all 23,579 FDR-passing genes. IBD-biased genes were enriched for adaptation at 2.13 % against a 1.59 % background (OR = 1.38, p = 2.4e-6) and depleted for housekeeping at 2.81 % against 4.36 % (OR = 0.62, p = 6.4e-20), with 95.06 % unclassified against a 94.05 % background, so the strict housekeeping-domination falsifiability bound was rejected at p = 6.4e-20. [src: ibd_phage_targeting]
+From this trajectory the report derives these rules:
+- The Tier-1 trio of M. gnavus, H. hathewayi and E. lenta spans E1 and E3. It is the backbone that needs no re-evaluation on ecotype shift. [src: ibd_phage_targeting]
+- F. plautii inclusion is E1-specific and dropped on E1→E3. E. coli inclusion is E3-specific and subject to AIEC strain detection on E3→E1. [src: ibd_phage_targeting]
+- M. gnavus qPCR is a candidate cheap proxy for ecotype state. A 5-fold change in abundance would trigger a full ecotype retest. [src: ibd_phage_targeting]
 
-Within the classified IBD-biased adaptation genes, mucin/glycan utilization dominated with 94 genes, followed by two-component signaling (52), antibiotic resistance (35), membrane transport specialty (33), and virulence/secretion, bile acid and oxidative stress response (15 each). The recurring cross-species orthologs, each IBD-biased in 15–21 of the 59 species, were K03088 in 21 species (sigma factor RpoE/RpoS, environmental stress response), K01990 in 20 (ABC transporter ATP-binding protein), K06147 in 19 (ABC-2 type transport system), K02529 in 18 (LacI/GalR family transcriptional regulator), K07240 in 17 (TIM44-like protein), K03424 in 17 (TatD-related deoxyribonuclease), K08303 in 16 (SmpB, tmRNA-binding translation rescue) and K03466 in 15 (DNA topoisomerase); top gene symbols consistent across 9–10 species each were corC (Mg²⁺/Co²⁺ efflux), luxQ (autoinducer-2 quorum sensing), pglA and rfbC (capsule polysaccharide / LPS), bepC (efflux pump) and abgB (aminobenzoyl-glutamate utilization), a pattern dominated by transport, regulation, stress response and DNA repair. [src: ibd_phage_targeting]
+Separately, because ecotype is dynamic, the report recommends retesting ecotype every 3-6 months for active CD patients on phage cocktail therapy. The report gives no timing information between patient 6967's visits, so this interval is a clinical-convention default and not a timing rule derived from the trajectory. [src: ibd_phage_targeting]
 
-F. plautii had 0 strain-adaptation genes passing FDR < 0.10 in the Kumbhari cohort among 3,245 genes tested, an informative null the report reads as CD-association operating through species-level abundance rather than strain-level genomic adaptation; the supporting premise that the core bai-operon 7α-dehydroxylation genes are present in essentially all F. plautii strains is stated as a presumption rather than a measurement, and the design consequence drawn — that phage targeting of F. plautii would deplete bile-acid 7α-dehydroxylation activity proportionally to abundance reduction, with no strain-level escape route via gene-content selection — is an inference, not a measured phage intervention. The H3b verdict is SUPPORTED: the gene-content signal is biologically interpretable and statistically distinct from housekeeping artifact, and the shared cross-species IBD-adaptation set (sigma factor, ABC transport, quorum sensing, capsule LPS, efflux) is consistent with a real IBD-niche gene signature operating across multiple commensal species. Figure NB10a presents per-species IBD-biased and health-biased gene counts for the top 25 species, functional category × direction on a housekeeping-versus-adaptation log-scale bar, and an F. plautii top-genes panel that is empty — the informative null. [src: ibd_phage_targeting]
+The report states that n=1 limits statistical generalization. It calls the rule a hypothesis for prospective validation, not established clinical practice. [src: ibd_phage_targeting]
 
-The serology test (H3e) asked whether anti-microbial antibody titers correlate with Tier-A pathobiont abundance within IBD patients, across 67 subjects at three sites (CCHMC, Harvard, Emory), with site as a covariate and an effect threshold of |r| > 0.40 calibrated to n = 67 power 0.80 at α = 0.05; the single-cohort caveat was structural in the plan. Inputs were curatedMetagenomicData-fetched HMP2 MetaPhlAn3 abundances plus the mart's fact_serology table of 2,520 measurements across 12 assays, and all 67 serology subjects (E-prefix Emory, H-prefix Harvard, M-prefix MGH/CCHMC) matched a MetaPhlAn3 metagenomics profile. [src: ibd_phage_targeting]
+## Ecotype structure and compositional-analysis methods
 
-The test matrix crossed six EU-deduplicated serology axes — ANCA, ASCA, CBir1, IgA-ASCA, IgG-ASCA and OmpC — with eight species (the 6 actionable Tier-A core plus the 2 module-anchor commensals), giving 48 tests of partial Pearson r residualized on site dummy variables with Benjamini-Hochberg FDR correction. [src: ibd_phage_targeting]
+The report's K = 4 IBD (inflammatory bowel disease) ecotypes line up with the canonical gut enterotypes, and its K = 4 assignments show 48.9 % between-method agreement. The report also describes pooled-cohort confounding and compositional bias in raw relative-abundance tests, and it uses LinDA as a second-method check. The report states these points in its literature context, and it ties several to its own analyses. [src: ibd_phage_targeting]
 
-A cohort sanity check in 32 CD, 14 UC and 21 nonIBD subjects found the canonical IBD-serology patterns intact. [src: ibd_phage_targeting]
+### Ecotype structure
 
-Axis means ran ANCA 17.8 in CD versus 42.6 in UC, the canonical UC-elevated pANCA direction, while ASCA 0.28 versus 0.0, CBir1 29.0 versus 13.7, IgA ASCA 14.2 versus 1.2 and IgG ASCA 15.0 versus 3.6 were all CD-elevated as expected; OmpC at 9.3 versus 7.6 was recorded as only a partial match to the expected slight CD elevation. [src: ibd_phage_targeting]
+The K = 4 structure maps onto the Bacteroides, Prevotella and Ruminococcus clusters first described by Arumugam et al. (2011). E0 matches the diverse Ruminococcus-type and E2 matches the Prevotella-type. E1 and E3 are variations of the Bacteroides enterotype: E1 is the transitional state and E3 the severe state. [src: ibd_phage_targeting]
 
-The leading site-adjusted pairs, with raw ρ and FDR in parentheses, were ANCA × M. gnavus +0.31 (ρ = +0.24, FDR = 0.40; Harvard r = +0.456, p = 0.008, CCHMC r = −0.03 NS), OmpC × E. lenta +0.29 (+0.10, 0.40; CCHMC −0.02 NS, Harvard +0.14 NS), ANCA × H. hathewayi +0.23 (+0.16, 0.59; Harvard +0.345, p = 0.050, CCHMC +0.02 NS), IgA-ASCA × E. coli +0.23 (+0.22, 0.59; Harvard +0.30, p = 0.09, CCHMC +0.06 NS), CBir1 × E. bolteae +0.22 (+0.22, 0.59; CCHMC +0.381, p = 0.035, Harvard +0.04 NS) and ANCA × F. plautii +0.22 (+0.32, 0.59; CCHMC +0.443, p = 0.013, Harvard +0.25 NS) — the site-stratified columns being where the single-site |r| values come from. [src: ibd_phage_targeting]
+Holmes et al. (2012) introduced Dirichlet multinomial mixtures as the canonical ecotype-discovery method. The report says LDA on pseudo-counts gives equivalent assignments at this sample scale. It checked this by cross-method adjusted Rand index (ARI) against an independent CLR-based Gaussian mixture model. [src: ibd_phage_targeting]
 
-Serology did not meet the strict target-correlation threshold: across the 48 assay × species tests in 67 HMP2 subjects by site-adjusted partial Pearson r, no pair cleared the plan's |r| > 0.40 plus FDR < 0.10 thresholds, and the largest site-adjusted association was ANCA × M. gnavus at r = +0.31, FDR = 0.40. Associations were concentrated in 1 of 2 productive sites and diluted when cohort-aggregated — Harvard 33 subjects, CCHMC 31, Emory 3 — with single-site partial r reaching |r| ≈ 0.40–0.46 individually while the cohort pull toward null kept the plan's |r| > 0.40 plus FDR < 0.10 threshold unmet, so strict H3e is NOT SUPPORTED, the verdict recorded as PARTIAL but NOT SUPPORTED at that strict plan threshold; the site-stratified single-site Harvard partial r of +0.46 against that cohort-aggregation pull toward null is the shape of the result, and the single-cohort caveat was structural per the plan rather than an outcome of this analysis. All top pairs were positive, which the report reads as biologically plausible in direction — ANCA co-elevated with M. gnavus, H. hathewayi and F. plautii; CBir1 × E. bolteae coherent for an anti-flagellin antibody against a flagellated species; IgA-ASCA × E. coli at +0.23 as the most mucosal-immunity-relevant axis — all interpretations of correlations rather than demonstrated mechanisms. [src: ibd_phage_targeting]
+The K = 4 assignments show 48.9 % between-method agreement. The report reads this as consistent with a real microbiome continuum that it discretizes for operational purposes. [src: ibd_phage_targeting]
 
-The design implication is that serology is not yet a quantitative per-target prioritization signal in this cohort: the canonical CD-versus-UC axes (ANCA-UC, ASCA-CD, CBir1-CD) are intact, so serology can be used as a CD-versus-UC stratifier, but the |r| ≈ 0.31 cohort-level ceiling means a single subject's anti-M. gnavus ANCA titer cannot confidently predict that subject's M. gnavus abundance, and multi-cohort meta-analysis — out of project scope — is the structural next step. The H3e verdict is recorded as PARTIAL but NOT SUPPORTED at the strict plan threshold, the PARTIAL framing resting on the cohort sanity check reproducing canonical IBD-serology patterns, the plausible direction of all top pairs, productive sites reaching |r| ≈ 0.40–0.46 individually, and the acknowledged structural single-cohort caveat. Figure NB11 presents the site-adjusted partial Pearson r heatmap across 8 species × 6 serology axes and scatterplots of the top 10 assay × species pairs with FDR annotations. [src: ibd_phage_targeting]
+### Compositional-analysis methods
 
-A further test (H3d-clust) asked whether metabolite-derived clustering is more cross-cohort-stable than the taxonomic ecotype framework: if so, refitting ecotypes on metabolite features would give a more cross-cohort-portable framework for clinical translation. It used the m/z-bridge feature panel together with pooled HMP2 and FRANZOSA metabolomics under the no-raw-reads scope. [src: ibd_phage_targeting]
+Pooled multi-cohort differential abundance is heavily confounded by host age, diet and geography, according to Vujkovic-Cvijin et al. (2020). The report's H1c finding is a concrete instance. The is_ibd feature dominates classifier AUC but collapses on a single-cohort test. [src: ibd_phage_targeting]
 
-The method pooled 326 subjects (106 HMP2 × 220 Franzosa) on the 111 unique m/z-bridge metabolite features, standardized per metabolite, reduced to 15 principal-component-analysis (PCA) components, and fit K-means with K = 4, comparing against the taxonomic-ecotype leave-one-substudy-out ARI baseline of 0.113 and the bootstrap baseline of 0.16. K = 4 was the plan-imposed value matching the taxonomic framework; the report notes that the natural cluster count on this feature space might instead be K = 2, separating HMP2 from Franzosa. [src: ibd_phage_targeting]
+Raw Mann-Whitney tests on relative abundance are systematically biased by the sum-to-constant constraint, as Gloor et al. (2017), Lin & Peddada (2020) and Tsilimigras & Fodor (2016) establish. NB00 reproduces this compositional bias directly on a curated battery. The report uses LinDA (linear CLR regression with bias correction) as the second-method concordance check in NB04c §4. [src: ibd_phage_targeting]
 
-All four clusters came out cohort-pure despite mixed diagnoses within each: cluster 0 had 86 subjects, 100 % Franzosa (46 Control + 30 UC + 10 CD); cluster 1 had 58, 100 % HMP2 (29 CD + 23 UC + 6 nonIBD); cluster 2 had 134, 100 % Franzosa (78 CD + 46 UC + 10 Control); and cluster 3 had 48, 100 % HMP2 (21 CD + 7 UC + 20 nonIBD). [src: ibd_phage_targeting]
+## Pathobiont candidates, virulence gene clusters and phage-targeting rationale
 
-PC1 explained 79 % of total variance and separated HMP2 (PC1 ≈ +12) from Franzosa (PC1 ≈ −5) cleanly, while PCs 2–15 collectively explained about 10 % of variance and carried the diagnosis information; within each cohort the clusters did carry diagnosis information (cluster × diagnosis χ²(6) = 88.3, p = 7e-17), but cluster boundaries were mostly co-aligned with cohort boundaries. [src: ibd_phage_targeting]
+The report's literature context ties its E. coli candidate to known AIEC (adherent-invasive Escherichia coli) virulence biology and to a phage-targeting precedent. The other Tier-A core species are handled differently: their Crohn's disease (CD) associations are not captured by MIBiG-themed analysis. Escherichia coli is the one actionable Tier-A core species carrying the canonical AIEC biosynthetic gene cluster (BGC) repertoire. The other five core species sit in "MIBiG dark matter". [src: ibd_phage_targeting]
 
-The pooled HMP2-plus-Franzosa metabolite-feature K = 4 K-means on the m/z-bridge panel (326 subjects × 111 features) produced cluster structure that is cohort-driven rather than diagnosis-driven, with PC1 explaining 79 % of variance and separating HMP2 from Franzosa cleanly — the result the report records as the H3d-clust verdict NOT SUPPORTED. Cross-cohort leave-one-study-out ARI was 0.000 with HMP2 held out and 0.000 with Franzosa held out, mean 0.000, substantially lower than the taxonomic 0.113; the within-pooled bootstrap (80 % × 30) gave 0.937 against the taxonomic 0.16, but the report treats that 0.937 as misleading as a stability metric: it measures how reproducibly pooled K-means recovers the cohort-batch structure under subsampling, which is high because the batch effect is consistently visible in any subsample, and not whether the clustering is biologically informative. The methodological lesson drawn is that m/z-bridge metabolomics requires explicit batch correction (ComBat/SVA/RUV) for cross-cohort clustering, and that the taxonomic-feature ecotype framework at consensus K = 4 remains the project's primary ecotype basis for the Pillar 4–5 cocktail design. [src: ibd_phage_targeting]
+### AIEC virulence and the phage precedent
 
-Figure NB09d presents the PCA scatter coloured by metabolite K = 4 cluster, with PC1's 79 % variance recorded as cohort batch, the per-cluster diagnosis composition stacked bar given in the caption as χ² = 88, p = 7e-17, and the stability-metrics summary of cross-cohort LOSO ARI 0.000 against the taxonomic 0.113 baseline. [src: ibd_phage_targeting]
+The report ties its E. coli MIBiG hits to known AIEC determinants. AIEC drives ileal CD mucosal invasion. Yersiniabactin is the iron-capture siderophore AIEC LF82 uses to survive in macrophage phagolysosomes. Colibactin is a pks+ genotoxin implicated in AIEC-associated colorectal carcinogenesis. Enterobactin is another AIEC siderophore active in mucosal-associated IBD (inflammatory bowel disease) settings. IBD-specific E. coli genomic adaptations (Dubinsky 2022) independently confirm that the species is over-abundant in IBD, with disease-specific lineages. [src: ibd_phage_targeting] See also [[entities/escherichia-coli]] and [[concepts/iron-acquisition-as-an-aiec-specific-genomic-specialization-in-crohn-s-disease]].
 
-The H3d-clust verdict is NOT SUPPORTED: at cross-cohort LOSO ARI = 0.000 against the 0.113 taxonomic baseline, the metabolite-feature framework on the m/z-bridge panel does not achieve higher cross-cohort stability than the taxonomic framework. The verdict is scoped to raw m/z-bridge clustering without batch correction, since no batch correction was applied and the report expects ComBat, SVA or RUV would likely improve cross-cohort LOSO ARI substantially. [src: ibd_phage_targeting]
+E. coli alone among the 6 actionable Tier-A core species carries the canonical AIEC virulence BGC repertoire: 19 Yersiniabactin BGCs, 16 Enterobactin BGCs, 19 siderophore-class BGCs, 8 Colibactin BGCs and 15 Microcin B17 BGCs. The report uses the Elmassry 2025 BGC catalog (10,060 BGCs across 6,221 species-annotated entries) as genomic-content evidence. [src: ibd_phage_targeting]
 
-The methodological lesson the report records is that m/z-bridge metabolomics carries unaddressed batch effects that dominate cluster structure: MetaPhlAn3 relative-abundance values are unitless and compositionally constrained, and that constraint supplies a natural normalization that handles cohort differences, whereas metabolite features inherit absolute-intensity scale differences between LC-MS runs (different instruments, ionization tuning, solvent batches) and would require explicit batch correction — ComBat, SVA, RUV or quantile normalization — before clustering. Within-cohort metabolite-feature ecotypes might still be useful for single-laboratory clinical translation; the failure here is specifically the cross-cohort-portability question. [src: ibd_phage_targeting]
+Galtier 2017 (PMID 28130329) showed that AIEC-specific bacteriophages targeting CEACAM6-bound E. coli can reduce AIEC-associated intestinal mucosal signal in CD models. The report treats this as direct precedent for its Pillar-4 phage-targetability strategy and as validating E. coli (NB05 Tier-A #3, with 3 MIBiG virulence matches) as a feasible phage target. [src: ibd_phage_targeting]
 
-The taxonomic consensus K = 4 ecotype framework therefore remains the project's primary ecotype basis for the Pillar 4–5 cocktail design, with metabolite-feature ecotypes set aside as a clinical-translation basis because they would require external batch correction first. [src: ibd_phage_targeting]
+The report argues for multi-target cocktails rather than AIEC-only ones. NB06 found 5 of 6 actionable Tier-A candidates co-occurring in a single module, so the pathobiont module would likely re-equilibrate around a remaining hub if only one species were targeted. [src: ibd_phage_targeting] See [[concepts/ecotype-aware-per-patient-phage-cocktail-design-and-state-dependent-dosing]].
 
-A two-modality canonical correlation analysis (CCA) pilot on 106 paired HMP2 subjects produced four canonical correlations of 0.964, 0.928, 0.911, and 0.889. CC1 had r = 0.964 (quoted elsewhere in the report as r = 0.96), cliff CD-versus-nonIBD = +0.498 (quoted elsewhere as +0.50), and Mann-Whitney p = 4e-4; all six actionable Tier-A species loaded CD-positive, the ecotype-defining commensals R. bromii, A. putredinis, and L. eligens loaded CD-negative, urobilin and secondary bile acids loaded CD-negative, and polyamines, long-chain PUFAs, fatty-acid amides, sphingolipids, N-acetylputrescine and E. coli-specific cadaverine loaded CD-positive. The report interprets CC1 as a single dominant CD axis within which the iron-acquisition narrative centred on E. coli AIEC (adherent-invasive E. coli) and the bile-acid 7α-dehydroxylation narrative centred on F. plautii, E. lenta, and E. bolteae sit as orthogonal molecular sub-mechanisms, while noting that the analysis was a pilot and did not include the unavailable pathway modality. Its data scope was 106 paired HMP2 CSM* subjects × 130 species at ≥ 10 % prevalence (CLR-transformed) plus 582 named metabolites (log10 intensity, ≥ 30 % non-NaN coverage), with per-modality PCA to 30 components each feeding a CCA that returned 4 canonical pairs. [src: ibd_phage_targeting]
+Sheikh 2024 (PMID 38532703) showed that CD-patient microbiome transplanted into germ-free mice produces colitis with discontinued-pattern, proximal colonic localization, the hallmark CD phenotype. The report reads this as direct evidence that microbiome composition is causally sufficient to produce the disease phenotype, supporting the premise that a composition-modifying cocktail can have therapeutic effect. [src: ibd_phage_targeting]
 
-Only CC1 separated the diagnoses. CC1 had mean subject scores of +0.235 in CD, +0.123 in UC and −0.593 in nonIBD, with cliff CD-versus-nonIBD = +0.498 at Mann-Whitney p = 4e-4; CC2, despite a canonical r of 0.928, reached only cliff +0.092 at p = 0.51; CC3 (r = 0.911) cliff −0.146 at p = 0.30; and CC4 (r = 0.889) cliff −0.274 at p = 0.05, borderline at best. [src: ibd_phage_targeting]
+### Other pathobionts and the oral-gut axis
 
-The CC1 species loadings recapitulate the whole actionable Tier-A set on the CD-positive side — M. gnavus +0.195, E. coli +0.173, F. plautii +0.153, H. hathewayi +0.144, E. lenta +0.109, E. bolteae +0.103 — joined by the oral-gut Tier-B candidates V. parvula +0.194, A. intestini +0.161 and V. atypica +0.151, while the ecotype-defining commensals load negative: R. bromii −0.173, R. bicirculans −0.170, A. putredinis −0.169, plus L. eligens and B. intestinihominis. The report reads this as the pathobiont module structure independently rediscovered as a single principal direction in joint species–metabolite space, with CLR-Spearman-Louvain modules and CCA joint factors converging on the same biology. [src: ibd_phage_targeting]
+Ruminococcus gnavus produces an inflammatory glucorhamnan polysaccharide (Henke et al. 2019). Erysipelatoclostridium innocuum is a vancomycin-resistant CD-associated pathobiome correlated with creeping-fat and intestinal strictures (Le et al. 2025). [src: ibd_phage_targeting]
 
-On the metabolite side, the CD-direction negative (depleted) loadings were urobilin in 3 instances at a maximum of −0.143, glycodeoxycholate −0.113, caproate −0.113 and lithocholate −0.080. [src: ibd_phage_targeting]
+The NB05 Streptococcus salivarius Salivaricin MIBiG hits are lantibiotic bacteriocins whose proimmune activity regulates the oral microbiome (Barbour 2023). A growing literature documents oral-cavity species as ectopic colonizers of the IBD gut and argues for an "oral-gut axis" in disease pathogenesis. The top E1 Tier-A candidates S. salivarius, S. thermophilus and S. parasanguinis are all oral streptococci, and their within-substudy CD-enrichment is consistent with this framework. S. salivarius is reported as a salivary biomarker for orofacial granulomatosis co-occurring with CD (Goel 2019). The report says the leakage-contaminated NB04 analysis instead produced this expected biology as "commensal Simpson's paradox" noise. [src: ibd_phage_targeting] See [[entities/streptococcus-salivarius]].
 
-The CD-direction positive (elevated) loadings group into the project's mechanism axes: the fatty-acid amides linoleoyl ethanolamide twice (+0.110, +0.106) and palmitoylethanolamide +0.108, which the report ties to the CD-up ebf/ecf BGC family at p < 1e-31; sphingosine-isomer1/2 (+0.109, +0.105) and 7-methylguanine +0.121; the polyamines N-acetylputrescine +0.105, diacetylspermine +0.091, cadaverine +0.086 and putrescine +0.084, connecting to the polyamine OR = 14.6 enrichment and the cadaverine × E. coli ρ = +0.45; the long-chain PUFAs docosapentaenoate twice (+0.092, +0.091), adrenate +0.081 and arachidonate +0.048, connecting to the PUFA OR = 7.9 theme and its 75 % cross-cohort concordance; and the uremic-toxin marker ADMA/SDMA +0.099, which the report links to arginine catabolism alongside the TMA/choline axis. Together with the negative urobilin and bile-acid loadings on the same axis, the report reads these loadings as recapitulating all of its mechanism narratives — urobilin CD-down, polyamines, long-chain PUFAs, the ebf/ecf fatty-acid amides, cadaverine × E. coli, and bile-acid depletion — in a single joint axis. [src: ibd_phage_targeting]
+### Anaerostipes caccae and ecological cost
 
-Figure NB07d presents the joint factor space as a CC1 × CC2 sample scatter coloured by diagnosis (CD/UC/nonIBD) across the 106 subjects, with the CC1 top 15 species loadings — Tier-A core CD-positive against commensal CD-negative — and the CC1 top 15 metabolite loadings, urobilin CD-DOWN with polyamines, fatty-acid amides, sphingosine and ADMA CD-UP. [src: ibd_phage_targeting]
+A. caccae is a well-characterized butyrate producer that grows on lactate/acetate co-substrates and host-mucin-derived sugars, and Schwiertz 2002 and Duncan 2004 establish it as a primary lactate utilizer in the colon. [src: ibd_phage_targeting] The interim NB07c analysis found strong positive species-level coupling of A. caccae with M. gnavus, F. plautii, H. hathewayi and E. bolteae and read it as consistent with cross-feeding. [src: ibd_phage_targeting] The later NB09c paired sample-level analysis did not support that reading. It found only 7 strict triangles in total, and lactate had opposite signs for A. caccae and the pathobionts. [src: ibd_phage_targeting] The report therefore reframes the coupling as shared-environment co-occurrence in healthy/normobiotic samples, not evidence for cross-feeding circuits. [src: ibd_phage_targeting] The earlier NB07c note that the coupling was not iron-mediated (ρ(A. caccae × iron-pwy) ≪ ρ(E. coli × iron-pwy)) is not a cross-feeding result. [src: ibd_phage_targeting]
 
-The pilot is two-modality rather than three because the pathway modality was dropped under the data-scope constraint — HMP2 pathway abundance is not in the mart, whose fact_pathway_abundance contains only CMD_IBD_PATHWAYS, so the planned 3-modality MOFA+ fell back to 2-modality joint factor analysis using sklearn CCA on per-modality PC scores, mofapy2 being unavailable; adding pathways by reprocessing cohort-aligned subjects would give a three-modality MOFA (multi-omics factor analysis) but requires sample-level pairing that the available pathway slice does not have with HMP2 metabolomics. [src: ibd_phage_targeting]
+NB07c had warned that depleting the pathobiont cluster might incidentally reduce A. caccae, a butyrate producer with potential anti-inflammatory contribution. NB09c weakened that warning: the substrate–product relationship is not detectable at sample level, so phage targeting of pathobionts is unlikely to substantially deplete A. caccae through metabolic coupling. [src: ibd_phage_targeting] The report replaced metabolic-coupling cost with bile-acid coupling cost as the primary Pillar 4 ecological-cost annotation. [src: ibd_phage_targeting] See [[concepts/pathobiont-co-occurrence-modules-versus-cross-feeding-with-commensals]].
 
-CCA on PC scores captures the same canonical-correlation signal MOFA+ would in the two-modality case, but MOFA+ would additionally model modality-specific factors that load on only one modality; the four PCs used here are joint factors, and modality-specific structure remains in the per-modality PCA components. [src: ibd_phage_targeting]
+### MIBiG dark matter and the ebf/ecf signature
 
-Ecotype is implicit in the species-loading structure — E1-Bacteroides2-transitional and E3-Bacteroides-expanded species both load positive on CC1 while E0-commensal species load negative — so the diagnosis-associated axis may equally be an ecotype axis; regressing factor scores on ecotype plus diagnosis to test whether residual factor variance encodes ecotype-specific biology remains future work. [src: ibd_phage_targeting]
+The other 5 Tier-A core species are M. gnavus, E. lenta, E. bolteae, H. hathewayi and F. plautii. They carry significant non-MIBiG-annotated BGC content. Their CD-association mechanisms are not currently captured by MIBiG-themed BGC analysis. E. lenta has 41 BGCs. M. gnavus has 58 BGCs, of which 31 are lanthipeptides. [src: ibd_phage_targeting] In NB08a Test 3, the CB-ORFs of the other four species (all but E. lenta) are CD-vs-HC RPKM-enriched at the read level. Their CD-up CB-ORF rates exceed the 2.5 % catalog background, within a range of 14–82 % that covers five of the six core species. [src: ibd_phage_targeting]
 
-The analysis is explicitly pilot-scale and not a substitute for a full MOFA+ with three modalities and proper factor-relevance gating; that all four canonical correlations exceed 0.88 suggests the per-modality PCAs are over-aligned, where a proper MOFA+ would impose sparsity to gate factor count. [src: ibd_phage_targeting]
+E. lenta is the exception to that enrichment. Its CB-ORF pattern is 54 % CD-down vs 0 % CD-up. The report calls this consistent with Koppel et al. 2018 (PMID 29760174), which attributed Eggerthella's CD-association to drug-metabolism activity (cardiac glycoside reductase Cgr2 / arginine-2,3-aminomutase) rather than secondary-metabolite biosynthesis. It concludes that E. lenta's CD-association is functional via a non-BGC mechanism. [src: ibd_phage_targeting] See [[entities/eggerthella-lenta]].
 
-At n = 106 subjects the decomposition is modest for four factors, and the signal beyond CC1 in CC2, CC3 and CC4 is suggestive rather than strongly disease-discriminative. [src: ibd_phage_targeting]
+The ebf and ecf BGC families produce immunoactive fatty acid amide signaling lipids, similar in structure to host endocannabinoids, and Elmassry et al. implicated them as a CD-defining functional signature. The report found them CD-up across 4 cohorts at p<1e-31 (NB08a §11 Test 4), replicating the Elmassry 2025 headline finding. Its independent cMD-style reanalysis (1,349 samples × HMP2-IBDMDB / MetaHIT / LLDEEP / PRISM) gave meta z = 11.71 for ebf and z = 11.97 for ecf. With no per-species attribution available, ebf/ecf is a sample-level CD biomarker for treatment-response monitoring, not cocktail target selection. [src: ibd_phage_targeting]
 
-### Phage evidence and cocktail design
+### Dropped strain-resolution test
 
-The Pillar 4 design framework starts from a per-pathobiont phage-availability profile — Tier-B in the project's four-tier rubric — layered on top of the actionable Tier-A scoring and the Pillar-3 mechanism profile, with the foundational matrix built from ref_phage_biology, a 12-organism literature-curated synthesis drawn from the indicator-taxa literature review. [src: ibd_phage_targeting]
+Per plan v1.9, the cMD raw-reads strain-resolution test is dropped as not feasible. The report proposes instead a `kbase_genomes` survey of pks, Yersiniabactin and Enterobactin co-occurrence, cross-referenced with `fact_strain_competition` Kumbhari strain-frequency data. [src: ibd_phage_targeting]
 
-The Tier-B phage-availability score is a 0–3 ordinal scale: 0 = no known phages, 1 = temperate or limited, 2 = lytic literature, 3 = clinical trial or commercial cocktail. [src: ibd_phage_targeting]
+## Metabolic themes in Crohn's disease: iron, choline, bile acids, polyamines and PUFAs
 
-The report flags as critical that the two highest-scoring species on the Tier-A scale — H. hathewayi at 4.0 and M. gnavus at 3.8 — have the weakest phage availability, and that F. plautii additionally carries the highest bile-acid coupling cost, so its phage targeting may be deprioritized in favour of bile-acid-binding co-therapy. On that scale the two coverage gaps and the temperate-only case are: H. hathewayi, the highest Tier-A score at 4.0, phage score 0 with no known phages and low bile-acid coupling cost, making external-database querying (INPHARED plus IMG/VR) the priority; M. gnavus at 3.8 with phage score 1, its 6 known phages all temperate and low coupling cost, leaving lytic-locked engineering or a biochemical glucorhamnan-synthesis target; and F. plautii at 3.3 with phage score 0 and phage status recorded as unknown because it is absent from ref_phage_biology, combined with the highest bile-acid coupling cost, so phage targeting is deprioritized in favour of bile-acid monitoring or biochemical alternatives. [src: ibd_phage_targeting]
+The report's metabolic analyses point to five themes in Crohn's disease (CD): iron/heme acquisition, choline degradation to trimethylamine (TMA), a bile-acid 7α-dehydroxylation deficit, and CD-up polyamine and long-chain polyunsaturated fatty acid (PUFA) metabolite signatures. The evidence is statistical enrichment (odds ratios, OR, with FDR) plus paired-sample correlations. Several mechanistic readings are interpretations, not direct tests. [src: ibd_phage_targeting]
 
-The three species with usable lytic options are: E. coli (AIEC) at Tier-A 3.6 with phage score 3, lytic plus clinical and low coupling cost — the EcoActive cocktail of 7 lytic phages in clinical trials, plus the FimH-targeting HER259, making it the most advanced case; E. lenta at 3.3 with phage score 2 from lytic literature and moderate coupling cost, PMBT5 a characterized siphovirus against a non-BGC drug-metabolism mechanism; and E. bolteae at 2.8 with phage score 2 and moderate coupling cost, PMBT24 a virulent 99,962 bp Kielviridae phage, described as the best-characterized lytic phage among the gut-anaerobe Tier-A species. [src: ibd_phage_targeting]
+### Iron and heme acquisition
 
-The six actionable Tier-A species therefore stratify into four phage-availability classes: class 3 clinical (1 species, E. coli, with the EcoActive cocktail), class 2 lytic literature (2, E. lenta with PMBT5 and E. bolteae with PMBT24), class 1 temperate-limited (1, M. gnavus, with 6 temperate phages) and class 0 gap (2, H. hathewayi and F. plautii). [src: ibd_phage_targeting]
+Iron/heme acquisition was the dominant CD-up MetaCyc class-enriched theme (OR=8.1, FDR 7e-6) in the report's NB07 v1.8 analysis. The report calls this causally consistent with the wider IBD-iron literature. It cites work showing that dietary iron variably modulates microbiota assembly in colitis-resistant and colitis-susceptible mice. It also cites a review linking iron acquisition to virulence-factor expression in commensals that become pathobionts in IBD and colorectal cancer. The report states that oral iron supplementation can exacerbate disease activity in a subset of IBD patients. [src: ibd_phage_targeting]
 
-A per-pathobiont design matrix crosses Tier-A score, iron specialization, bile-acid-network role and mechanism class into a design recommendation, and places three species in a Tier-1 phage-target class. H. hathewayi, the highest score at 4.0, is listed with no iron specialization and as not in the bile-acid network, its mechanism read as species abundance plus a within-carrier metabolic shift (biosynthesis-up, sugar-down) from the within-carrier CD-versus-nonIBD meta-analysis, which allowed a single-substudy fallback where cells were too small — the same analysis that put E. coli's per-pathway abundance CD-down within carriers — so its low bile-acid cost makes broad targeting acceptable. M. gnavus at 3.8 is likewise listed with no iron specialization and no bile-acid-network role, with a species-abundance mechanism whose mucin-glucorhamnan production the report attributes to Henke 2019; the matrix annotates it as showing no Kumbhari strain-adaptation signal, which is inconsistent with the report's own strain-adaptation section recording M. gnavus as absent from the 59-species panel and therefore never tested — an unreconciled internal inconsistency, not a measured null. E. coli at 3.6 is a Tier-1 target with a strain-resolution requirement: its Yersiniabactin/Enterobactin/Colibactin content is the matrix's dominant iron specialization, within-carrier CD-down plus 54 iron MIBiG matches make the mechanism strain-content-mediated and specific to the AIEC subset, and the proposed targeting criterion is to select pks/Yersiniabactin/Enterobactin-positive strains specifically; it sits outside the bile-acid network at low bile-acid cost. [src: ibd_phage_targeting]
+The v1.8 analysis read the iron-theme enrichment and the Escherichia coli siderophore hits as systematic investment of CD pathobionts in iron acquisition (siderophores, heme uptake, heme biosynthesis). [src: ibd_phage_targeting] The later NB07c module analysis narrowed this. It replaced "all CD pathobionts have iron specialization" with the framing that CD's E. coli (AIEC subset) drives the iron-acquisition theme, while other Tier-A pathobionts have non-iron specializations. [src: ibd_phage_targeting] The NB08a genomic analysis confirmed the narrowing: E. coli alone among the actionable Tier-A species carries the iron+genotoxin biosynthetic gene-cluster signature. [src: ibd_phage_targeting] The other targets' mechanisms are non-iron: TMA/choline for H. hathewayi, bile-acid 7α-dehydroxylation for F. plautii, and glucorhamnan/mucin for M. gnavus. [src: ibd_phage_targeting]
 
-The three Tier-2 targets all carry bile-acid coupling costs. F. plautii at 3.3, listed with weak iron specialization, is an active 7α-dehydroxylator (ρ × cholate = −0.26, × lithocholate = +0.15), and the matrix reads its CD association as species-abundance-mediated on the strength of the strain-adaptation informative null — an interpretation of that null rather than a demonstrated exclusion of strain-content effects; it carries the highest bile-acid coupling cost on the prediction, untested here, that depletion would shift the bile-acid pool toward inflammatory primary tauro-conjugated forms, so the report suggests co-administering UDCA or a bile-acid-binding agent. E. bolteae at 2.8, with no iron specialization and a mixed mechanism, is an active 7α-dehydroxylator (× deoxycholate = +0.17, × lithocholate = +0.18) at moderate bile-acid cost. E. lenta at 3.3, with no iron specialization, is a partial 7α-dehydroxylator (× ketodeoxycholate = −0.14) at moderate cost whose primary CD association is a non-BGC drug-metabolism mechanism (Koppel 2018 Cgr2; CB-ORF CD-down 54 %), so it may not require strain resolution. [src: ibd_phage_targeting]
+The report proposes that per-patient iron-supplementation decisions consider ecotype-specific pathobiont iron-system expression. It also proposes that phages could deplete iron-system-enriched adherent-invasive E. coli (AIEC) while sparing iron-pathway-deficient commensals. [src: ibd_phage_targeting] See [[concepts/iron-acquisition-as-an-aiec-specific-genomic-specialization-in-crohn-s-disease]].
 
-Figure NB12, the Pillar-4 opener, presents the pathobiont × phage targetability matrix in two panels: a Tier-A × Tier-B scatter and a Pillar-5 priority bar. [src: ibd_phage_targeting]
+The NB07b analysis found E. coli per-pathway abundance lower in CD within carriers, although E. coli is elevated at cohort level. The depleted pathways were allantoin degradation, propanediol degradation, octane oxidation, histidine degradation and phospholipid remodeling. The report reads this as consistent with a CD-associated AIEC subset that invested in iron and adherent-invasion machinery at the cost of generalist metabolism. [src: ibd_phage_targeting] This is an interpretation. See [[entities/escherichia-coli]].
 
-The strategy tiers that follow are: direct phage targeting (Tier-1) for the E. coli AIEC subset with the EcoActive clinical-trial cocktail or the project's own NB13-derived five-phage cocktail of DIJ07_P2, LF73_P1, AL505_Ev3, 55989_P2 and LF110_P2, requiring a strain-resolution AIEC diagnostic by pks-island plus Yersiniabactin plus Enterobactin gene-presence detection; phage targeting with monitoring (Tier-2) for E. lenta (PMBT5) and E. bolteae (PMBT24) with bile-acid pool monitoring, and for M. gnavus if lytic-locked phage engineering succeeds; highest-priority external-database querying of INPHARED plus IMG/VR for H. hathewayi, falling back to GAG-degrading enzyme inhibitors if no phages are found; and lowest Pillar-5 priority for F. plautii on its highest bile-acid cost, with deprioritization or co-administration of UDCA or a bile-acid-binding agent considered instead. [src: ibd_phage_targeting]
+### Choline and TMA
 
-The three-layer phage evidence stack classified the six actionable targets into clinical-trial-stage E. coli (the EcoActive precedent), lytic-literature E. lenta (PMBT5) and E. bolteae (PMBT24), temperate-only M. gnavus (6 phages), and coverage gaps for H. hathewayi and F. plautii. PhageFoundry's phagefoundry_strain_modelling dataset, which the report calls the definitive E. coli AIEC phage-cocktail design dataset for this project, contained 96 phages, 188 E. coli strains, and 17,672 experimentally tested susceptibility pairs from the Gaborieau 2025-10-02 phage-prediction experiment reported at AUC = 0.88, with 3,929 susceptible and 13,743 resistant pairs and a 22 % susceptibility rate. Greedy minimum-set-cover design produced a five-phage cocktail—DIJ07_P2, LF73_P1, AL505_Ev3, 55989_P2, and LF110_P2—covering 94.7 % of the 188 strains; the report also describes this as approximately 95 % coverage, and pairs that greedy minimum-set-cover result with an AIEC phylogroup B2/D coverage of 65/94 phages. [src: ibd_phage_targeting]
+Hungatella hathewayi showed TMA/choline theme enrichment (OR=9.33, FDR=0.048). The report calls this consistent with the canonical bacterial choline-degradation pathway. It cites the CutC glycyl radical enzyme as breaking down choline to TMA in human gut microbes, with host conversion of TMA to TMAO carrying cardiovascular and renal disease implications. [src: ibd_phage_targeting] Together with CD-up phosphatidylcholine acyl editing, the v1.8 analysis suggested that H. hathewayi is functionally a TMA-producing pathobiont in CD samples, and it linked this to the systemic-inflammation and cardiovascular-comorbidity axis documented in IBD. [src: ibd_phage_targeting]
 
-The greedy ladder reads: DIJ07_P2 (Phapecoctavirus) alone covers 63.8 % of the 188 strains; adding LF73_P1 (Tequatrovirus) gives 81.4 %; four phages, adding AL505_Ev3 and 55989_P2, give 92.6 %; the five-phage row labelled as the ≥ 95 % coverage target reaches only 94.7 %, so that target is not met; and the eight-phage row labelled as the ≥ 99 % target, adding NIC06_P2, LF73_P4 and BCH953_P4, reaches only 98.4 %, so that target is likewise not met. [src: ibd_phage_targeting]
+This was an initial interpretation, and the later NB09c sample-level analysis qualifies it. In paired HMP2 samples the H. hathewayi–choline correlation was ρ=−0.07 (not significant), while E. coli dominated at +0.25. [src: ibd_phage_targeting] The report says the cMD pathway-level finding does not strongly replicate at HMP2 sample level. [src: ibd_phage_targeting] It narrows the signal to a combined Enterobacteriaceae + Lachnospiraceae signal, not one specific to H. hathewayi. [src: ibd_phage_targeting]
 
-The extended eight-phage design reached 98.4 % coverage. Of 94 phages with host-phylogroup information, 65 (69 %) were isolated against B2/D hosts, the phylogroups emphasized as AIEC-relevant, and the broadest-host-range B2/D phages include ones isolated against the canonical AIEC and UPEC reference strains LF82, LF73 and 536 — LF82_P8 (60.1 %, Mosigvirus), LF73_P1 (62.8 %), and 536_P7 / 536_P9. Twenty-six strains (14 %) were phage-resistant at ≤5 % susceptibility and are flagged as escape candidates whose clinical significance the report says needs cross-reference to AIEC pks-island annotation. HMP2 endogenous phageome analysis covered 630 samples and found Gokushovirus WZ-2015a CD-down in E1 with cliff δ = −0.358, FDR = 5e-7, n_CD = 231, and n_HC = 125; E. coli correlated with Podoviridae at ρ = +0.183 and Myoviridae at ρ = +0.125. [src: ibd_phage_targeting]
+### Bile-acid 7α-dehydroxylation
 
-Figure NB13 presents the PhageFoundry quantitative E. coli phage-cocktail design in three panels: phage host range, strain susceptibility, and the cocktail-coverage curve. [src: ibd_phage_targeting]
+In 468 paired CSM* HMP2 samples, Flavonifractor plautii, Eggerthella lenta and Enterocloster bolteae showed the predicted bile-acid substrate-product signature. [src: ibd_phage_targeting] The correlations were:
 
-The PhageFoundry collection is E. coli-rich but sparse for everything else: its 96 phages × 188 E. coli strains × 17,672 susceptibility pairs are what make a quantitative five-phage cocktail design possible for E. coli AIEC at all, a design the report labels as 95 % strain coverage on the tested panel — a rounded label distinct from the 94.7 % its set-cover table actually reaches — while the other 5 actionable Tier-A species are not present in phagefoundry_strain_modelling, so their phage availability rests on the ref_phage_biology literature curation alone. [src: ibd_phage_targeting]
+- F. plautii correlated negatively with the substrate cholate (ρ=−0.26). [src: ibd_phage_targeting]
+- E. bolteae correlated positively with lithocholate (ρ=+0.18). [src: ibd_phage_targeting]
+- F. plautii correlated positively with lithocholate (+0.15). [src: ibd_phage_targeting]
+- E. bolteae correlated positively with deoxycholate (+0.17). [src: ibd_phage_targeting]
 
-The PhageFoundry and HMP2 viromics evidence layers do not overlap at all: the unique E. coli phages observed in HMP2 fact_viromics — D108, EC6, ECML-117, Murica, slur16, vB_EcoM-VpaE1 and vB_EcoM_AYO145A, given here as seven, a count the report states elsewhere as 16 unique E. coli phages across the same sample-rows without reconciling the two — share no names with any PhageFoundry phage. The report treats the two datasets as complementary rather than overlapping, PhageFoundry being research and clinical isolates with experimental susceptibility while HMP2 viromics records natural phages observed in patient stool, and draws from the zero overlap that in-vivo gut delivery of the cocktail phages is not validated by the project's data and would require in-vivo testing. [src: ibd_phage_targeting]
+Mediterraneibacter gnavus and E. coli showed the opposite pattern. The report concluded they are not in the 7α-dehydroxylation network. [src: ibd_phage_targeting] See [[entities/mediterraneibacter-gnavus]].
 
-The project's own NB13 synthesis row records the PhageFoundry inputs as 96 phages × 188 strains × 17,672 susceptibility pairs, with a five-phage cocktail covering 95 % of E. coli strains and 69 % of phages in an AIEC-relevant phylogroup. The 96 phages are the dataset total, while the host-phylogroup analysis is computed over the 94 phages that carry host-phylogroup information — two distinct denominators the report keeps separate. The rounded 95 %, by contrast, differs from the 94.7 % the set-cover table actually reaches, so that percentage should be read as a hand-off label or coverage target rather than the measured result, and the report does not reconcile it. [src: ibd_phage_targeting]
+The report treats these NB09c correlations as direct sample-level confirmation of the canonical CD 7α-dehydroxylation deficit. It cites the bai operon mechanism in Clostridium scindens-like bacteria. It identifies F. plautii, E. lenta and E. bolteae as active species in the actionable Tier-A set. It regards this as independent of and stronger than the NB07b within-carrier F. plautii F420-bile-acid pathway differential abundance. In its words, pathway abundance shows genomic capability and the paired correlation shows active in vivo activity. [src: ibd_phage_targeting]
 
-The report attributes to Dogan 2014 and Dubinsky 2022 an approximate AIEC phylogroup distribution of B2 ~80 % and D ~20 %, and groups the PhageFoundry phages by isolation-host phylogroup: 50 phages isolated against B2 hosts, the primary AIEC phylogroup, at median 21.3 % and maximum 63.3 % host range; 15 against D hosts, the secondary AIEC phylogroup, at median 13.8 % and maximum 63.8 %; and 10 against predominantly commensal A hosts at median 16.5 % and maximum 39.4 % — those host ranges being measured across the tested 188-strain E. coli panel rather than within the isolation phylogroup. [src: ibd_phage_targeting]
+At the metabolite level, the report reads CD-up tauro-α/β-muricholate and free taurine as confirming reduced microbial 7α-dehydroxylation. [src: ibd_phage_targeting] The report's final decision does not take this as support for targeting F. plautii. Its target decision matrix classifies F. plautii as Tier-2 deprioritize, because of its highest bile-acid coupling cost and its phage-evidence gap. Pillar 5 Principle 2 calls it a "leave alone" target. [src: ibd_phage_targeting] The bile-acid evidence therefore supports deprioritizing F. plautii depletion and considering UDCA or bile-acid-binding co-therapy. [src: ibd_phage_targeting] See [[concepts/bile-acid-7-dehydroxylation-deficit-and-the-ecological-cost-of-targeting-bile-acid-transforming-species]] and [[entities/flavonifractor-plautii]].
 
-Direct phage observations corroborate the gut-anaerobe coverage gap from the observational rather than the literature-curation side: across 3,039 HMP2 fact_viromics sample-rows of patient stool, 16 unique E. coli phages and 13 unique Klebsiella phages were observed, with no observations at all of phages targeting H. hathewayi, M. gnavus, F. plautii, E. lenta or E. bolteae. [src: ibd_phage_targeting]
+### Polyamines and long-chain PUFAs
 
-A separate precomputed 22-virus CD-versus-nonIBD differential-abundance table (ref_viromics_cd_vs_nonibd) had as its top hit Gokushovirus WZ-2015a CD-down at log2FC = −2.7, FDR = 1e-11, a microvirus depleted in CD. [src: ibd_phage_targeting]
+Polyamines (Fisher OR=14.6, FDR 0.008) and long-chain PUFAs (OR=7.9, FDR 0.009) are the two CD-up theme-level metabolite signatures in HMP2 at the subject level (50 CD vs 26 nonIBD). [src: ibd_phage_targeting]
 
-The per-ecotype endogenous phageome analysis cross-referenced HMP2 fact_viromics — 3,039 sample-rows × 273 viruses on a VirMAP taxonomic profile — with the ecotype projections, yielding 630 of 648 viromics samples (97 %) with ecotype calls spanning CD, UC and healthy; the report's own per-ecotype breakdown of 27 (E0), 484 (E1), 55 (E2) and 50 (E3) does not add up to that stated 630 total, a discrepancy it does not address. [src: ibd_phage_targeting]
+The report describes polyamines (putrescine, spermine, spermidine, N-acetyl variants, anserine) as products of gut bacterial fermentation of arginine/ornithine and as established IBD biomarkers. It cautions that a higher metabolite pool is not evidence of higher biosynthetic flux. The pool can coexist with CD-down polyamine_urea pathways through greater substrate availability (dietary protein or mucin) and reduced microbial clearance. [src: ibd_phage_targeting] See [[concepts/metabolite-production-versus-utilization-discordance]].
 
-Across 85 per-virus CD-versus-nonIBD Mann-Whitney differential-abundance (DA) tests spanning the four ecotypes, three passed false-discovery rate (FDR) < 0.10: Gokushovirus WZ-2015a in E1 at cliff δ = −0.358 on 231 versus 125 samples, FDR = 5e-7; Gokushovirus WZ-2015a in E2 at −0.471 on 21 versus 20 samples, FDR = 0.056; and human feces pecovirus in E2 at −0.300 on the same 21 versus 20 samples, FDR = 0.056. Gokushovirus WZ-2015a is therefore the virus the report calls robustly CD-down across multiple ecotypes, strongest in E1; across the 3,039 HMP2 fact_viromics rows and the 630 ecotype-called samples (97 % ecotype-call coverage) that Microviridae depletion — E1 cliff = −0.358, FDR = 5e-7, n_CD = 231 versus n_HC = 125 — is recorded as consistent with Norman 2015 and Clooney 2019, and it independently rediscovers the precomputed ref_viromics_cd_vs_nonibd top hit (log2fc = −2.7, FDR = 1e-11). [src: ibd_phage_targeting]
+The report describes the PUFAs (arachidonate, adrenate, DHA, DPA, EPA) as an inflammatory eicosanoid precursor pool. Arachidonate is canonical for prostaglandin and leukotriene biosynthesis. In the NB09a lipid-class breakdown, 19 lipids were CD-up: 12 cholesteryl esters (including C20:4, C20:5 and C18:2), 4 sphingomyelins, 1 ceramide and 2 TAGs. The report says the cholesteryl-ester elevation corroborates a storage form of esterified PUFAs. [src: ibd_phage_targeting] The report connects the PUFA signal to the fat-metabolism/glyoxylate theme. That theme was sub-threshold at pathway level (OR=0.88) but significant at metabolite-theme level. [src: ibd_phage_targeting]
 
-Species × phage-family Spearman correlations on the 630 paired viromics and MetaPhlAn3 samples gave E. coli × Podoviridae ρ = +0.183 (p = 4e-6), H. hathewayi × Unknown ρ = −0.150 (p = 2e-4), M. gnavus × Unknown ρ = −0.134 (p = 7e-4), E. coli × Myoviridae ρ = +0.125 (p = 0.002) and E. bolteae × Myoviridae ρ = +0.119 (p = 0.003); the report gives the two E. coli values elsewhere as Podoviridae +0.18 and Myoviridae +0.13 and reads them as confirming in-vivo carriage of E. coli phages. [src: ibd_phage_targeting]
+## Ecotype framework reproducibility and Tier-A replication limits
 
-No correlation reached the report's strong-candidate threshold of |ρ| > 0.30, so it records no strong endogenous phage candidates targeting Tier-A pathobionts; its accompanying statement that all correlations are |ρ| ≤ 0.18 conflicts with its own tabulated +0.183 and is left unreconciled. The negative H. hathewayi and M. gnavus associations are with the "Unknown" family that captures 80 % of HMP2 viromics observations VirMAP could not classify, which limits per-family DA and correlation power and hides species-level signal behind family aggregation — the report judges per-virus DA more informative than per-family for IBD-relevant phages — so its reading of those negatives as pathobiont blooms displacing unclassified phages is an interpretation rather than a measurement. The report also contrasts this channel with species-level taxonomy, where within-substudy effect sizes routinely reach |CLR-Δ| > 1.0 while the phageome × ecotype × diagnosis effects are modest at its stated maximum |ρ| ≤ 0.18, and states that the three-layer phage-evidence convergence therefore rests on directional concordance rather than on effect-size matching across layers. [src: ibd_phage_targeting]
+The report finds that the IBD (inflammatory bowel disease) ecotype framework is usable but not bit-reproducible across studies. External replication of the operational E1 Tier-A is strong, while E3 Tier-A evidence remains provisional and rests on a single sub-study. The evidence is the report's own stability and replication analyses: leave-one-sub-study-out (LOSO) ARI (adjusted Rand index) across the top 8 sub-studies, an HMP2 external projection, and a pathway-feature refit. [src: ibd_phage_targeting]
 
-Per-ecotype phage-family abundance showed modest ecotype-specific variation: Anelloviridae E1-specific, Parvoviridae E2-elevated, and the Unknown family E2-dominant. [src: ibd_phage_targeting]
+### Cross-study stability of the ecotypes
 
-Figure NB14 presents the HMP2 endogenous phageome by ecotype and diagnosis in three panels: the ecotype × family abundance heatmap, the top 12 DA viruses, and the species × family ρ heatmap. [src: ibd_phage_targeting]
+Cross-study variance within cMD is substantial. Bootstrap ARI of 0.13–0.17 understated the instability; LOSO ARI across the top 8 sub-studies has mean 0.113 and range [0.000, 0.282]. Alignment varies by sub-study: LifeLinesDeep (0.21 / 85 % agreement) and HansenLBS (65 %) align well, while AsnicarF (38 %) and VilaAV (17 %) do not. Part of the variance comes from the comparison baseline, since the NB01b consensus has only 48.9 % cross-method agreement. The report still says sub-study variance is real and the "four reproducible ecotypes" framing must be qualified. [src: ibd_phage_targeting]
 
-Per-ecotype DA power is asymmetric — E1 contributes 231 CD samples while E0, E2 and E3 contribute 12-30 each — which limits within-ecotype detection in the smaller ecotypes; the report flags an E0 Gokushovirus cliff of −0.55 as biologically interesting but failing strict FDR < 0.10 on power. HMP2 viromics also carries no CRISPR-spacer-derived phage-host predictions, so discovering phages against Tier-A hosts would require an IMG/VR cross-reference. [src: ibd_phage_targeting]
+Ecotype calls are hard assignments of an underlying continuum. They should be treated as operational labels, not biology, and soft probabilities are kept in data/ecotype_assignments.tsv. [src: ibd_phage_targeting]
 
-The combined Pillar-4 verdict is that phage-therapy feasibility is high for E. coli, with clinical cocktail, experimental susceptibility and in-vivo phage correlation all aligned across the three evidence layers (curated literature from ref_phage_biology; experimental susceptibility from PhageFoundry strain_modelling, 96 phages, 188 E. coli strains and 17,672 pairs; and the in-vivo phageome from HMP2 fact_viromics, 630 samples), while for M. gnavus, H. hathewayi and F. plautii the gap is confirmed across all three layers — no clinical phages, no PhageFoundry coverage, and no HMP2 in-vivo Podoviridae/Myoviridae signal. [src: ibd_phage_targeting]
+### External projection and feature-basis checks
 
-Read target by target, the three layers agree: E. coli AIEC is the clinical-trial case (EcoActive) with a five-phage cocktail the matrix labels at 95 % strain coverage — the rounded label recorded above, against the 94.7 % the set-cover table reaches — plus 65/94 phages in an AIEC-relevant phylogroup and +0.18 Podoviridae / +0.13 Myoviridae endogenous correlation, which the report classes Tier-1 phage-feasible at high confidence with all three layers aligned; E. lenta has PMBT5 siphovirus literature but is not in the PhageFoundry collection and shows no detectable in-vivo correlation, giving Tier-2 phage-feasible with monitoring. The remaining rows of the same per-target table read: E. bolteae carries the virulent PMBT24 Kielviridae literature precedent, is not in the PhageFoundry collection, and shows a +0.12 Myoviridae correlation, classed Tier-2 phage-feasible with monitoring; M. gnavus has 6 temperate siphoviruses, is not in the PhageFoundry collection, and shows a weak in-vivo signal, classed limited and temperate-only with alternatives needed; H. hathewayi has no known phages, is not in the PhageFoundry collection, and has no detectable in-vivo phage correlation, classed GAP with external-database querying the priority; and F. plautii is absent from the literature curation and from the PhageFoundry collection with no detectable in-vivo phage correlation, classed GAP and carrying the highest bile-acid coupling cost, so alternatives are preferred. The report treats that per-target agreement as its Pillar-4 rigor signal, explicitly analogous to the five-line iron-acquisition narrative (Novel Contribution #14) and the two cross-corroborated narratives (#17): where one layer shows phage availability the other two tend to, and where one layer shows GAP the others confirm GAP. The inference is bounded, though — absence from an isolate collection and non-detection of a family-level correlation do not establish that no phage exists for a target. [src: ibd_phage_targeting]
+The HMP2 projection (NB04h) recovers non-random disease stratification (χ² p=0.016), and 80 % of samples have max posterior > 0.70. The operational E1 Tier-A replicates at 88.2 % sign concordance, so the framework is usable even though its boundaries are not bit-reproducible across studies. [src: ibd_phage_targeting]
 
-The phage evidence supports direct targeting for E. coli, monitored lytic-phage targeting for E. lenta and E. bolteae, limited or engineered targeting for M. gnavus, and non-phage alternatives or external database searches for H. hathewayi and F. plautii. The two phage-gap species carry Tier-A scores of 4.0 and 3.3, so the recommended INPHARED and IMG/VR queries for the three gut-anaerobe gaps remain the highest-priority follow-up rather than completed evidence, and the report emphasizes that the current phage evidence does not establish in-vivo efficacy of the PhageFoundry cocktail. [src: ibd_phage_targeting]
+Refitting on pathway features (NB04g) recovers ecotypes only partly: ARI is 0.113 between pathway-based K=4 LDA and the taxon-based consensus_ecotype on 3,145 CMD_IBD samples. Among the disease-dominant ecotypes, E1 is the more recoverable (65.3 % agreement) and E3 the weaker (30.7 %), which reinforces E3's provisional flag. The report reads this as mixed ecological and taxonomic structure, recoverable to some degree from a disjoint feature basis but not fully. [src: ibd_phage_targeting]
 
-Read back onto the ecotype strata, the report's per-ecotype cocktail-appropriateness note is that E0, 27 % of the UC Davis cohort, has minimal pathobiont burden and possibly does not need a cocktail at all; E1, 42 %, is the dominant CD ecotype for which a full Tier-1 cocktail — E. coli AIEC plus Tier-2 E. bolteae/E. lenta plus bile-acid monitoring — is appropriate; and E3, 31 %, is the severe Bacteroides-expanded stratum in which E. coli and M. gnavus are prominent and the cocktail plus its ecological-cost annotation is more critical because of the higher pathobiont burden. These are ecotype-level design readings rather than tested assignments, and the E1 reading sits beside the report's own translation projection that a pooled-cohort cocktail could instead be over-aggressive for E1 patients. [src: ibd_phage_targeting]
+### Limits on Tier-A replication
 
-### Per-patient framework and longitudinal validation
+E3 Tier-A rests on one sub-study. NB04e's E3 list of 40 candidates derives from HallAB_2017 only. NB04h's HMP2 projection places only 10 of 130 subjects in E3 versus 106 in E1, so HMP2 cannot supply a second-substudy E3 meta-analysis. E3 Tier-A stays provisional until a sub-study with enough E3 samples and both diagnosis groups is available. [src: ibd_phage_targeting]
 
-The proposed workflow begins with patient ecotype assignment by projection of stool MetaPhlAn3 profiles onto E0, E1 or E3 — E2 being absent in active CD — and then applies the per-ecotype Tier-A target list: E1_CD module 0 contains H. hathewayi, F. plautii, E. bolteae, E. lenta and M. gnavus, while E3_CD module 1 contains E. lenta, H. hathewayi, E. coli and M. gnavus, so F. plautii is E1-specific and E. coli is E3-specific. [src: ibd_phage_targeting]
+E0 and E2 have no viable Pillar 2 analysis in cMD. They are the healthy-cohort ecotypes: E0 is 66.8 % of HC, and E2 is the *P. copri* enterotype, almost entirely non-Western healthy. No IBD sub-study populates them with nonIBD controls, so the confound-free CD-vs-nonIBD contrast cannot be computed. If UC Davis has E0 patients (27 % of the cohort), their Tier-A must come from cross-ecotype cohort-level evidence (the 5 engraftment-confirmed pathobionts) or from ecotype-agnostic within-substudy CD-vs-nonIBD evidence. [src: ibd_phage_targeting]
 
-Among 23 UC Davis CD patients, with per-patient inputs comprising the NB02 ecotype call, demographics (Montreal, calprotectin, medication), Kuehl_WGS Kaiju Tier-A pathobiont presence at a ≥ 0.001 relative-abundance threshold, the Tier-A score, the mechanism profile and phage availability, M. gnavus was present in 21 (91 %), H. hathewayi in 19 (83 %), E. bolteae in 19 (83 %), F. plautii in 18 (78 %), E. lenta in 16 (70 %), and E. coli in 8 (35 %) — much lower carriage than expected for an AIEC-canonical species, so the five-phage cocktail is directly applicable to only about 8 of 23 patients, which the report extrapolates to roughly 35 % of the cohort even though E. coli detection alone does not establish AIEC strain status, while the near-universal carriage of H. hathewayi and M. gnavus makes their phage gap the dominant unmet need. The cohort contained 7 E0, 9 E1, 6 E3, and 1 mixed-ecotype patient. Fourteen of 23 patients (61 %) received concrete phage cocktail drafts — a pure phage cocktail being infeasible for E1, which requires a three-strategy hybrid and carries the F. plautii bile-acid-cost constraint as its dominant design limit — and all 9 E1 patients carried the full Tier-A pathobiont module, although the report also records 22 patients with a target-level cocktail profile before distinguishing concrete phage availability. [src: ibd_phage_targeting]
+The extended classifier has little within-ecotype disease-vs-HC training data for E0 (3 samples) and E2 (11 samples), so it is effectively an E1-vs-E3 binary. [src: ibd_phage_targeting]
 
-The per-ecotype summary gives, by ecotype, patient count, mean Tier-A targets per patient, patients with a cocktail profile and patients with concrete phage components: E0 7 patients, mean 1.71 targets, 7 cocktail profiles and 0 concrete phages, because its priority targets H. hathewayi and M. gnavus are a phage gap or temperate-only; E1 9, 4.89, 9 and 9, with the full Tier-A module and concrete cocktails; E3 6, 2.33, 5 and 4; and the single mixed-ecotype patient 6967 at 3.0, 1 and 1. The total row reads 23 patients, mean 4.39 targets, 22 with cocktails and 14 with concrete phage components; that reported total mean does not align with the per-ecotype means and counts above, and the report does not reconcile it. Fourteen of 23 patients therefore have concrete phage cocktail drafts — all 9 E1 patients receiving PMBT24 plus PMBT5 plus the AIEC five-phage cocktail if E. coli is present, 4 of 6 E3 patients, and the one mixed patient — while E0 patients lack concrete components entirely because their priority targets sit in the Pillar-4 gap or temperate-only classes. [src: ibd_phage_targeting]
+### Evidence independence in differential abundance
 
-Patients were sorted into priority classes. Class A, active disease with multiple targets — 3701 (calprotectin 8000), 1835 (3340), 5843 (2150) and 6434 (251, with 6 targets) — is the highest Pillar-5 priority and is assigned a full hybrid cocktail of phages plus alternatives for the gap species. Class C, quiescent disease — 1112 (41), 2708 (3), 1492 (9) and 1460 (7) — reserves the cocktail for flares with calprotectin monitoring. Class D, mixed ecotype with longitudinal drift, holds only patient 6967 (E1 ↔ E3), assigned state-dependent dosing and treated as the central per-patient stability test for Pillar 5. The active-versus-quiescent split uses a fecal-calprotectin threshold of 250 µg/g, which the report calls a clinical convention not validated against per-patient response data, noting that some patients at calprotectin 41–248 µg/g currently placed in the quiescent class may benefit from an active cocktail and that the threshold should be re-evaluated against clinical response in a pilot. [src: ibd_phage_targeting]
+The planned multi-method differential-abundance (DA) consensus required ≥ 2 / 3 agreement among ANCOM-BC, MaAsLin2 and LinDA, and the implemented consensus is partial. The report implemented LinDA in pure Python to avoid the R/rpy2 dependency. The NB04c bootstrap-CI and NB04e within-substudy-meta outputs are additional evidence streams, not drop-in ANCOM-BC or MaAsLin2 substitutes. A full three-method R-native consensus is a publication-grade follow-up. [src: ibd_phage_targeting]
 
-The per-class strategy draft assigns approximately 3 E1 patients with active calprotectin and E. coli present the full Tier-1 regimen (the NB13 five-phage E. coli cocktail plus PMBT24 plus PMBT5 plus alternatives for F. plautii, H. hathewayi and M. gnavus); approximately 5 active-calprotectin E1 patients without E. coli a Tier-2 regimen of PMBT24 plus PMBT5 plus alternatives; 1-2 quiescent E1 patients a cocktail reserved for flares with calprotectin monitoring; all 7 E0 patients a limited strategy with deprioritization considered, since their priority targets are a gap or temperate-only; approximately 3 E3 patients with E. coli the five-phage cocktail plus PMBT5 plus alternatives; and approximately 3 E3 patients without E. coli a limited E. lenta plus H. hathewayi strategy. These are conditional design recommendations, not patient-level validation, and none rests on a patient-specific AIEC strain diagnostic. [src: ibd_phage_targeting]
+CLR-MW (NB04) and LinDA (NB04c) use the same ecotype-defined subsamples and share selection-on-outcome bias, so bootstrap stability does not remove feature leakage. Only the within-substudy CD-vs-nonIBD contrast is an independent evidence source, which is why NB04d Tier-A gating requires within-substudy concordance. [src: ibd_phage_targeting]
 
-The final NB17 strategy distribution assigns 12 patients to reserve-for-flare with no active cocktail but calprotectin monitoring plus M. gnavus qPCR; 4 to an E1 hybrid three-strategy regimen without E. coli (PMBT24 plus PMBT5 plus alternatives for H. hathewayi, F. plautii and M. gnavus plus UDCA or a bile-acid-binding agent); 4 to an E0 limited cocktail whose priority targets are GAP, with non-phage strategies considered; 1 to the full E1 hybrid (the NB13 five-phage E. coli cocktail plus PMBT24 plus PMBT5 plus alternatives plus UDCA); 1 to an E3-focused regimen of the five-phage E. coli cocktail plus PMBT5 plus alternatives; and 1 to state-dependent dosing for patient 6967, whose cocktail rebalances on E1↔E3 ecotype shifts. The 12 quiescent patients — calprotectin below 250 or unmeasured — receive the same Tier-A panel reserved for flare rather than as an active cocktail. The E1-full row includes E. coli AIEC, which sits against the report's own state-dependent rule calling E. coli inclusion E3-specific, and the report does not reconcile the two. [src: ibd_phage_targeting]
+### Consequences for the cocktail drafts
 
-Figure NB15 presents the UC Davis per-patient cocktail draft as the Pillar-5 opener, in three panels: a 23-patient × Tier-A presence heatmap sorted by ecotype and calprotectin, a per-ecotype prescribing-rate bar recording M. gnavus 91 % and E. coli 35 %, and a calprotectin × number-of-targets scatter marking the four patient-design categories. [src: ibd_phage_targeting]
+Single-study E3 evidence plus marginal ecotype stability means the Tier-A list, particularly E3, is a set of hypotheses for experimental validation, not established targets. UC Davis cocktail drafts inherit this limitation, and the NB15+ notebooks should annotate per-candidate cross-cohort support. The UC Davis cohort has n = 23 patients, so generalizing the Pillar 5 per-patient drafts needs validation in external CD (Crohn's disease) cohorts. The Kaiju vs MetaPhlAn3 classifier mismatch (NB02) limits confidence in UC Davis ecotype calls, and LDA is more trustworthy than GMM here. [src: ibd_phage_targeting]
 
-All 9 E1 patients carried the full five-species E1 pathobiont module, but H. hathewayi and F. plautii were phage gaps and M. gnavus was temperate-only. The report states that only 3 of those 5 species have direct lytic phage options at present, while the examples it gives are E. lenta (PMBT5), E. bolteae (PMBT24) and E. coli AIEC if present — E. coli not being one of the five E1 module species, an internal inconsistency it does not reconcile. The report therefore concludes that a pure phage cocktail is structurally infeasible for E1 and requires a three-strategy hybrid: direct phage targeting where lytic options exist (E. coli AIEC, E. bolteae PMBT24, E. lenta PMBT5), alternatives such as H. hathewayi GAG-degrading enzyme inhibitors or F. plautii bile-acid co-therapy, and limited or engineered approaches for M. gnavus such as lytic-locked phage engineering or a biochemical glucorhamnan-synthesis target; the INPHARED and IMG/VR external-database queries that could close the two gaps are flagged as the highest-priority external-data extension before clinical translation but are out of scope under plan v1.9, which restricted the project to platform-internal data, so the hybrid structure reflects gut-anaerobe phage availability rather than a project limitation per se. F. plautii — present in 18 of 23 patients (78 %), including all nine E1 patients — is deprioritized despite its Tier-A score because it combines the highest bile-acid coupling cost with a phage gap, a double penalty the report calls the dominant E1 design constraint, so that the three-strategy hybrid requirement and the F. plautii bile-acid cost together sit inside a scheme of four patient-design categories — A active with many targets, B active with few targets, C quiescent, and D mixed-ecotype; because phage targeting is predicted to shift the bile-acid pool toward inflammatory primary tauro-conjugated forms, the proposed remedy is to deprioritize F. plautii from the cocktail or co-administer UDCA (ursodeoxycholic acid) or a bile-acid-binding agent — a design proposal, not a validated or patient-level tested regimen. [src: ibd_phage_targeting]
+### Proposed follow-up
 
-The report states that deprioritization two ways without reconciling them: the E1 design passage calls F. plautii's combination of highest bile-acid coupling cost and phage gap a double penalty, while the NB15 design principle calls it a triple penalty and treats F. plautii as a "leave alone" target despite its NB05 Tier-A score of 3.3 — present in 78 % of UC Davis patients, highest bile-acid coupling cost as an active 7α-dehydroxylator, and Pillar-4 phage GAP through absence from ref_phage_biology. The remedy proposed under the triple-penalty framing is to avoid F. plautii in the cocktail and instead use bile-acid-binding co-therapy (UDCA or cholestyramine) to maintain the secondary bile-acid pool that F. plautii's depletion would otherwise erode — a design proposal rather than a measured outcome. [src: ibd_phage_targeting]
+E3 replication still requires an additional cohort with enough E3 samples and both diagnosis groups, because the completed HMP2 projection places too few subjects in E3. [src: ibd_phage_targeting] Separately, the report proposes that adding HMP2 to cMD would expand the pool to ≈ 11.5 K samples for a stability-improved ecotype refit. [src: ibd_phage_targeting]
 
-A second NB15 design principle is that E. coli AIEC is over-emphasized in the Crohn's-disease literature relative to this cohort's prevalence: only 8 of 23 UC Davis patients carry detectable E. coli (35 %), against the canonical framing of AIEC as the prototypical CD pathobiont (Darfeuille-Michaud 2004), so the report estimates the NB13 five-phage cocktail to be directly applicable to about 35 % of patients while H. hathewayi at 83 % and M. gnavus at 91 % carry the unmet need. That applicability figure is the report's own conditional estimate rather than a measured coverage: detection of E. coli does not establish AIEC strain status, no patient-specific AIEC strain-resolution diagnostic was run, and no per-patient susceptibility or in-vivo delivery validation exists in this project's data. That same passage also calls both unmet-need species Pillar-4 GAP, which conflicts with the report's own availability table classifying M. gnavus as temperate-only and limited rather than a gap; the report does not reconcile the two labels. [src: ibd_phage_targeting]
+## Cross-feeding and iron-siderophore mechanism tests
 
-Patient 6967, the only multi-timepoint UC Davis CD patient with biological-replicate samples and the only one with documented E1↔E3 ecotype drift across two visits, shifted from E1 (projection confidence 0.64) to E3 (confidence 0.41). M. gnavus increased from 0.53 to 7.45 reads, a 14.0× expansion; H. hathewayi went from 0.27 to 0.36, a 1.3× change; E. lenta increased 3.1× (0.40 to 1.24), F. plautii 1.9× (0.84 to 1.62) and E. bolteae 2.1× (0.25 to 0.54), while E. coli remained 0.00 at both visits. The report calls the M. gnavus 14× expansion the dominant signature of the E1→E3 transition, with all other Tier-A pathobionts also expanding (1.3–3.1×) as general dysbiosis worsening, and the visit-to-visit cocktail Jaccard of 0.60 (3 shared components, 2 visit-1-only) as its design consequence — a single-patient observation rather than a cohort pattern. [src: ibd_phage_targeting]
+Paired sample-level metabolite-metagenomic data (NB09c) did not support the NB07c cross-feeding hypothesis. For iron, NB08a found that [[entities/escherichia-coli]] alone among actionable Tier-A core species carries iron-siderophore MIBiG matches. The report says this qualitative result is robust across comparator choices, but the 44× Fisher odds ratio (OR) is partly inflated, and the strict interaction test was dropped. [src: ibd_phage_targeting]
 
-At visit 1 the E1_CD module-0 list gave 5 priority targets, all 5 present, so the drafted cocktail was H. hathewayi, M. gnavus, E. bolteae, E. lenta and F. plautii; at visit 2 the E3_CD module-1 list gave 4 priority targets of which 3 were present, E. coli being absent — which the report reads as patient 6967 not being an AIEC carrier — so the draft became E. lenta, H. hathewayi and M. gnavus. H. hathewayi, M. gnavus and E. lenta were shared across both visits — the report's universal Tier-1 trio — while E. bolteae and F. plautii were visit-1-only, E1-specific targets that would be deprioritized on an E3 transition. The visit-level cocktail Jaccard was 0.60, which the report reads as moderate overlap implying non-trivial cocktail re-design rather than a complete rewrite. [src: ibd_phage_targeting]
+### Cross-feeding not supported
 
-Patient 6967 is the only multi-timepoint UC Davis CD patient with biological-replicate samples, while patient 1112 contributed two resequencing replicates of the same biological sample and was used as a Kaiju reliability validation rather than as a longitudinal comparison: H. hathewayi 0.445 versus 0.436 (2 %), M. gnavus 7.916 versus 7.792 (1.6 %), E. coli 0.000 versus 0.000, E. lenta 0.712 versus 0.642 (10 %), F. plautii 2.019 versus 1.994 (1.2 %) and E. bolteae 0.864 versus 0.862 (0.2 %), with Tier-A Spearman ρ = 1.000 at p < 0.001 — perfect rank concordance across resequencing replicates, which the report reads as Kaiju being reliable across such replicates and as establishing the technical-noise floor. [src: ibd_phage_targeting]
+NB09c yields only 7 strict cross-feeding triangles. Lactate × Anaerostipes caccae (+0.18) has the opposite sign to lactate × Flavonifractor plautii (-0.23) and lactate × Enterocloster bolteae (-0.20). That pattern is inconsistent with a lactate-mediated loop. See [[entities/flavonifractor-plautii]]. The report instead reads the NB07c species coupling as shared-environment co-occurrence in healthy or normobiotic samples. It infers that phage targeting of pathobionts is unlikely to substantially deplete A. caccae through metabolic coupling. [src: ibd_phage_targeting]
 
-Figure NB16 presents patient 6967's longitudinal trajectory together with the technical-replicate concordance and the cocktail-composition shift, in three panels: patient 6967's per-visit Tier-A abundance with the E1 → E3 transition and the M. gnavus 14× expansion highlighted, patient 1112's technical-replicate scatter at Spearman ρ = 1.000, and the cocktail-composition shift Venn whose visit-1 ∩ visit-2 intersection is the 3 universal Tier-1 species at Jaccard 0.60. [src: ibd_phage_targeting]
+The E3_CD module couples more weakly than E1_CD. The two oral Actinomyces anchors of E3_CD module 1 couple only weakly (~ρ=0.17–0.19) to module pathobionts. The report describes this as consistent with E3 being characterized by inflammation-driven oral-gut colonization rather than metabolic structure. It therefore treats the NB07c cocktail-design implication as E1-specific. It suggests that UC Davis E3 patients (6 of 23 patients, per the report's NB15 per-patient profile) may need a different module-anchor framework. [src: ibd_phage_targeting] See [[concepts/pathobiont-co-occurrence-modules-versus-cross-feeding-with-commensals]].
 
-The per-patient cocktail draft therefore covers the 23 UC Davis patients crossed with ecotype and Tier-A profile plus bile-acid coupling-cost annotations and medication harmonization, with patient 6967's longitudinal E1 ↔ E3 shift as the central per-patient stability test; the report presents the H3 framework plus the CC1 integrative pilot as giving this design layer a mechanistically grounded multi-attribute decision framework rather than a single-axis Tier-A score. The Pillar-5 hand-off is recorded as a complete clinical workflow of an initial visit, follow-up calprotectin and qPCR monitoring, and an ecotype-shift decision tree. [src: ibd_phage_targeting]
+### Iron theme narrowed to E. coli
 
-The proposed state-dependent workflow recommends ecotype reassessment every 3–6 months, retaining the universal Tier-1 trio of M. gnavus, H. hathewayi, and E. lenta — which the report says spans both E1 and E3 and therefore does not need re-evaluation on an ecotype shift — as the cocktail backbone, dropping F. plautii after E1→E3 transition, and considering E. coli targeting in E3 when an AIEC strain diagnostic is positive. A five-fold change in M. gnavus abundance measured by quantitative PCR (qPCR), motivated by the 14× M. gnavus expansion at patient 6967's E3 transition, is proposed as a cheap clinical proxy triggering full ecotype retesting in place of routine metagenomics, but the report explicitly labels this qPCR proxy and the dosing rules as hypotheses requiring prospective validation, with validation of the qPCR trigger requiring a prospective cohort carrying paired qPCR and metagenomics across timepoints. The Pillar-5 longitudinal verdict pairs the visit-to-visit cocktail Jaccard of 0.60 and the patient-1112 technical-replicate Spearman ρ = 1.000 with these five state-dependent dosing rules, which the report numbers as Novel Contribution #24. The re-test interval is specified for active CD patients on phage cocktail therapy; F. plautii inclusion is E1-specific, so an E1→E3 transition deprioritizes it — which the report says also reduces the bile-acid-coupling-cost concern, F. plautii being an E1_CD module-0 and not an E3_CD module-1 species — while E. coli inclusion is symmetrically E3-specific, so an E3→E1 transition deprioritizes E. coli subject to AIEC strain detection, E. coli sitting on the E3_CD module-1 priority list rather than the E1_CD one. [src: ibd_phage_targeting]
+The NB07c narrowing of the iron theme to E. coli is correlation-based. It uses species-by-pathway Spearman ρ across CMD_IBD samples. The v1.8 analysis found that 8 of 15 iron pathways are menaquinol biosynthesis, canonical bacterial respiratory quinones that are not strictly E. coli-specific. The strongest signature pathways, ENTBACSYN-PWY and HEMESYN2-PWY, are E. coli-canonical. [src: ibd_phage_targeting]
 
-### Project-level synthesis and translation implications
+NB08a adds direct genomic evidence. E. coli alone among actionable Tier-A core species carries iron-siderophore MIBiG matches, with 54 BGCs versus 0 for the other 5 actionable species. HUMAnN3 species-stratified pathway attribution needs raw reads, so it was dropped per plan v1.9. NB08a genomic BGC content is the fine-grained attribution route within the no-raw-reads scope. [src: ibd_phage_targeting] See [[concepts/iron-acquisition-as-an-aiec-specific-genomic-specialization-in-crohn-s-disease]].
 
-The report's closing narrative records 23 notebooks across Pillars 1–5 and two adversarial reviews that caught 9 critical plus 16 important methodological issues. Separately, it records that two runs of the project's routine review command on the pre-rigor-repair NB04 state concluded "no critical issues" while an adversarial reviewer — a general-purpose agent given explicit "find flaws" framing — caught 5 critical plus 6 important issues, all empirically confirmed by NB04b and NB04c; that count is distinct from the project-level tally of 9 critical plus 16 important issues, and the report does not combine them. [src: ibd_phage_targeting]
+### Limits of the NB08a test
 
-The committed artifacts carry the same record in machine-readable form: data/ecotype_assignments.tsv holds 8,489 rows, the K = 4 consensus ecotype per curatedMetagenomicData sample with the separate LDA and GMM calls and a methods_agree flag; data/nb04_tier_a_candidates.tsv retains the 33-row original within-ecotype Tier-A list as retracted and kept for audit; data/nb04c_lme.tsv is empty at 0 rows, which is itself the documentation that the pooled CD-versus-HC linear mixed-effects model is structurally unidentifiable; and the formal verdict files record the leave-one-substudy-out ecotype test as "study-dependent" at mean ARI 0.113, the pathway-ecotype-versus-taxon-ecotype comparison as PARTIAL at ARI 0.113, and the HMP2 external replication as PASS. [src: ibd_phage_targeting]
+- The strict H3c species-by-BGC interaction test in within-IBD-substudy regression is untested and was dropped per plan v1.9. [src: ibd_phage_targeting] It would need raw-read-dependent species-stratified per-sample BGC abundance. The report calls the drop a structural scope limitation, not a deferred follow-up. [src: ibd_phage_targeting] NB08a's main-effect-only design is the operational test. [src: ibd_phage_targeting]
+- Test 3 uses the ref_cborf_enrichment table, a CD-vs-HC main effect. The CB-ORF CD-up enrichment per Tier-A core species is consistent with H3c. It cannot distinguish species-by-BGC interaction from species and BGC main effects. [src: ibd_phage_targeting]
+- The Tier-A background comparator is the full catalog of 10,060 BGCs across all species, not a matched comparator. [src: ibd_phage_targeting]
+- The iron_siderophore Fisher OR of 44× is partly inflated by catalog-wide rarity of iron MIBiG matches (51 / 9,774 = 0.5 %). It should not be read as a precise effect size. [src: ibd_phage_targeting]
+- The report proposes a more conservative matched-niche comparator. It would combine gut Proteobacteria and CD-associated Firmicutes at similar genome-assembly depth. [src: ibd_phage_targeting]
+- The report states that the qualitative E. coli-only iron-siderophore signature among actionable Tier-A species is robust across comparator choices. [src: ibd_phage_targeting]
 
-The first two claimed deliverables are a reproducible four-ecotype framework at consensus K = 4 — stratifying 8,489 curatedMetagenomicData samples plus 1,627 HMP2 samples plus 23 UC Davis patients into E0 healthy-commensal, E1 Bact2-transitional, E2 Prevotella and E3 severe-Bacteroides, and externally replicated on HMP2 at 80 % projection confidence with disease-stratification χ²(2) = 15.6, p = 0.016, a summary form of the replication section's 80.4 % of samples at projection confidence > 0.70 and χ² = 15.61, p = 0.016 that the report does not reconcile — and a confound-free within-IBD-substudy CD-versus-nonIBD meta-analysis design credited with resolving both the feature-leakage and substudy-confounding pitfalls of pooled-cohort differential abundance, from which the six actionable Tier-A targets emerge: H. hathewayi (4.0), M. gnavus (3.8), E. coli (3.6), E. lenta (3.3), F. plautii (3.3) and E. bolteae (2.8). The report also claims the framework reproduces published enterotype structure on 8.5 K samples with disease-stratifying signal and improved disease resolution, separating E1 transitional from E3 severe within the Bacteroides-dominant space. The same closing list pairs the six actionable Tier-A species — H. hathewayi, M. gnavus, E. coli, E. lenta, F. plautii and E. bolteae — with HMP2 external replication of the E1 Tier-A list at 88.2 %. [src: ibd_phage_targeting]
+## Phage availability, cocktail design and clinical-translation prerequisites
 
-Two cross-corroborated six-line mechanism narratives are claimed: iron acquisition in the E. coli AIEC subset (OR = 8.1 pathway, OR = 44 BGC) and bile-acid 7α-dehydroxylation by F. plautii, E. lenta and E. bolteae through a paired-sample substrate-product signature, each described in this closing section as resting on six independent evidence streams — where the mechanism section above enumerates five streams for iron, a count the report leaves unreconciled. The report further states that all Pillar 3 narratives collapse into a single multi-omics joint factor (NB07d CC1, canonical r = 0.96, cliff CD-versus-nonIBD = +0.50), reading the canonical correlation result as an independent rediscovery confirming that the per-modality analyses converge on the same biology rather than measuring orthogonal phenomena. [src: ibd_phage_targeting]
+The report declares all 5 pillars closed and says its central science question is answered within plan v1.9 scope. This section covers what limits clinical use of the cocktail designs: phage availability for the target species, how far the cocktail and dosing results generalize, and which prerequisites remain. Most of the evidence comes from the report's own stated limitations. The dosing rule rests on one patient, and the cohort has 23 patients. [src: ibd_phage_targeting]
 
-The design-side deliverable is a per-target cocktail-design profile distinguishing iron/AIEC-mediated from other CD specialization mechanisms, bile-acid coupling cost, and species-abundance-mediated from strain-content-mediated mechanisms; the shared-environment reframing of H3a is credited with sharpening that profile's "metabolic-coupling cost" annotation into the more rigorous "bile-acid coupling cost" annotation. [src: ibd_phage_targeting]
+### Phage availability
 
-Also claimed are three cross-cohort-replicated metabolite signatures at ≥ 75 % HMP2-to-Franzosa sign concordance — urobilin CD-down, read as loss of bilirubin-reducer commensals; acyl-carnitines CD-up; and long-chain PUFAs CD-up as inflammatory eicosanoid precursors — and five generalizable methodology contributions beyond the project's specific findings, listed as cMD substudy-nesting unidentifiability, feature leakage in cluster-stratified differential abundance, LOSO ARI as an honest stability metric, pool ≠ flux for pathway-versus-metabolite differential abundance, multi-line cross-corroboration as a portable rigor pattern, and cohort-batch-dominates-clustering for absolute-intensity multi-cohort modalities. [src: ibd_phage_targeting]
+Three of six actionable Tier-A core species have no lytic phage in the KBase Data Lakehouse ref_phage_biology curation. H. hathewayi and F. plautii are gaps, and M. gnavus is temperate-only. Only E. coli appears in phagefoundry_strain_modelling. The other 5 actionable Tier-A species rely on ref_phage_biology literature curation alone. [src: ibd_phage_targeting] See [[concepts/phage-availability-for-gut-pathobionts-and-the-gut-anaerobe-phage-gap]] and [[entities/phagefoundry]].
 
-The same closing section is internally inconsistent about completion: it describes the H3 falsifiability framework as fully closed and the five pillars as delivered, while an interpretation paragraph immediately after lists the phage targetability matrix per Tier-A core (PhageFoundry plus external phage databases) combined with the per-target cocktail-design profile, and the per-ecotype and per-patient cocktail drafts for the 23 UC Davis patients, as what remains for Pillars 4–5; the report does not reconcile the two statements. [src: ibd_phage_targeting]
+The PhageFoundry collection holds 96 phages × 188 E. coli strains × 17,672 susceptibility pairs. The report calls this sufficient to design a 5-phage cocktail at 95 % strain coverage for E. coli AIEC (adherent-invasive Escherichia coli). That coverage figure applies to the 188 PhageFoundry-tested strains, not to UC Davis patient isolates. Patient applicability needs an AIEC strain-resolution diagnostic on stool isolates, which is queued in the NB17 near-term roadmap. [src: ibd_phage_targeting]
 
-Two translation consequences are drawn, both as design projections rather than tested outcomes. A cocktail designed against the pooled-cohort top-pathobiont list (R. gnavus, E. bolteae, E. coli, E. lenta, C. difficile, K. oxytoca, from the preliminary report's donor-2708 engraftment analysis) is projected to mismatch the ~27 % of UC Davis patients in E0, who may have near-healthy microbiomes and not need the cocktail at all, and to be possibly over-aggressive for the 42 % in E1, whose pathobiont burden differs from the severe E3 cluster. And because the clinical-covariate classifier cannot separate E1 from E3 without metagenomics — its nominal AUC passing the bar while the UC Davis translation fails — trial design needs stool metagenomics as a screening step unless a rapid qPCR panel on ecotype-defining species can be developed or the within-IBD signal can be boosted with better training data (HMP2 plus Franzosa medication metadata, pending HMP2 MetaPhlAn3 ingestion), neither of which is demonstrated here. [src: ibd_phage_targeting]
+Because of gut-anaerobe phage availability, the E1 patient cocktail draft is a hybrid 3-strategy framework, not a pure phage cocktail. The report calls this a structural property rather than a project limitation per se. [src: ibd_phage_targeting]
 
-### NB17 deliverables and the out-of-scope clinical-translation roadmap
+External queries of INPHARED (~25K phages) and IMG/VR (~3M UViGs) are the highest-priority external-data extension before clinical translation. They target the 3 coverage gaps: H. hathewayi, M. gnavus lytic alternatives and F. plautii. They are out of scope under plan v1.9, which is KBase Data Lakehouse-internal only. [src: ibd_phage_targeting]
 
-NB17 records three deliverables: a per-patient master table for the 23 UC Davis CD patients combining all per-pillar attributes plus design category plus cocktail strategy plus longitudinal status; a target decision matrix of 6 actionable Tier-A species × 5 attributes resolving to a final priority class; and a 4-phase clinical-translation roadmap spanning immediate, near, mid and long term. [src: ibd_phage_targeting]
+### Phageome signal limits
 
-The decision matrix resolves each actionable species to a final priority class across score, ecotype membership, bile-acid coupling cost, phage tier and UC Davis prevalence: H. hathewayi at 4.0, E1+E3, no bile-acid coupling cost, phage GAP, 83 % — a Tier-1 phage GAP making INPHARED/IMG-VR querying the priority; M. gnavus at 3.8, E1+E3, no bile-acid cost, temperate-only, 91 % — Tier-1 limited, needing lytic-locked engineering or a biochemical glucorhamnan target; E. coli at 3.6, E3-specific, no bile-acid cost, clinical-trial, 35 % — Tier-1 phage with strain resolution via the NB13 five-phage cocktail and a required AIEC diagnostic; E. lenta at 3.3, universal Tier-1 across ecotypes, moderate bile-acid cost, lytic (PMBT5), 70 % — Tier-2 phage with bile-acid monitoring; F. plautii at 3.3, E1-specific, highest bile-acid cost, phage GAP, 78 % — Tier-2 deprioritize on its triple penalty, with UDCA or bile-acid-binding co-therapy; and E. bolteae at 2.8, E1+E3, moderate bile-acid cost, lytic (PMBT24), 83 % — Tier-2 phage with bile-acid monitoring. [src: ibd_phage_targeting]
+HMP2 viromics has 80 % "Unknown" family classification, so most phage observations cannot be linked to a target host. The E. coli correlations with Podoviridae (+0.18) and Myoviridae (+0.13) cover only the classifiable 20 %. Better family resolution needs VirMAP/MARVEL re-runs with newer phage reference databases, which is out of scope. [src: ibd_phage_targeting]
 
-The matrix exposes the structural shape of the clinical-translation problem rather than resolving it: the two species the report's own wording calls highest-scoring (H. hathewayi and F. plautii, a ranking it contradicts elsewhere) are both Pillar-4 GAP, the species with the most complete phage precedent (E. coli) is the rarest in UC Davis at 35 % carriage, F. plautii should be deprioritized despite actionable status, and M. gnavus is near-universal but temperate-only. [src: ibd_phage_targeting]
+NB14 phageome associations with ecotype and diagnosis are modest (max |ρ|≤0.18). The report calls the endogenous phageome a noisier signal channel than species-level taxonomy, where NB04e effect sizes routinely reach |CLR-Δ|>1.0. The 3-layer phage-evidence convergence rests on directional concordance, not effect-size matching across layers. [src: ibd_phage_targeting]
 
-The project-outline summary compresses the phage deliverable to a concrete 5-phage E. coli AIEC cocktail at 95 % strain coverage with the gut-anaerobe Tier-A coverage gap confirmed across all 3 layers — the 95 % being the rounded label recorded above, against the 94.7 % the set-cover table reaches. The final per-pillar verdict reads all 5 pillars closed, 31 notebooks and 24 Novel Contributions, a notebook count that sits against the 23 notebooks the closing narrative records, and the report does not reconcile the two. [src: ibd_phage_targeting]
+### Cohort size and cocktail strategy
 
-The claim of completion is explicitly scoped: the report states that the project's central science question is fully answered within plan v1.9 scope (no raw reads), and flags the items in the NB17 clinical-translation roadmap as out-of-scope follow-ups required to bridge from "computational deliverables" to a "clinical pilot" rather than as work performed here. [src: ibd_phage_targeting]
+The 23-patient UC Davis cohort is small. Per-patient cocktail recommendations are exemplars or templates, not statistically robust per-patient validation, and generalization needs multi-center validation. See [[entities/uc-davis-kuehl-wgs-crohn-s-disease-cohort]]. The strategy distribution is 12 reserve / 4 E1 hybrid / 4 E0 limited / 1 E1 full / 1 E3 / 1 state-dependent. The report says to revisit it on a larger CD (Crohn's disease) cohort. [src: ibd_phage_targeting]
 
-The roadmap's phage-discovery item is driven by the coverage gap: its own wording calls H. hathewayi at 4.0 and F. plautii at 3.3 "the 2 highest-NB05-scored species" that are Pillar-4 GAP, plus M. gnavus temperate-only. That ranking is a disputed source claim rather than an established ordering, because the Tier-A scores the report retains elsewhere place M. gnavus at 3.8 and E. coli at 3.6 above F. plautii's 3.3, and the report does not reconcile the two; the gap itself stands, and the report names INPHARED (~25K phages) plus IMG/VR (~3M UViGs) as covering the gut-anaerobe phage-discovery space — external datasets proposed for follow-up, not queried in this project. [src: ibd_phage_targeting]
+The cohort has no per-patient AIEC strain-resolution diagnostic. Eight of 23 patients carry detectable E. coli by Kaiju. The 5-phage AIEC recommendation for them assumes AIEC-subset prevalence from Dogan 2014 / Dubinsky 2022. Per-patient AIEC genotyping (pks-island, Yersiniabactin, Enterobactin) is a near-term prerequisite. [src: ibd_phage_targeting]
 
-A second roadmap item is an AIEC strain-resolution diagnostic for the 8 of 23 E. coli-positive UC Davis patients, on the report's interpretation that the E. coli CD-association is strain-content-mediated (the AIEC subset). The NB13 five-phage cocktail's clinical applicability requires per-patient strain genotyping — pks-island plus Yersiniabactin plus Enterobactin gene-presence detection via PCR or amplicon panel — so applicability is conditional on a test not run here. [src: ibd_phage_targeting]
+The cohort also has no per-patient bile-acid measurements. The F. plautii bile-acid-coupling-cost annotation is therefore ecotype-level evidence from paired HMP2 samples, not patient-specific. Clinical translation requires per-patient bile-acid panels for monitoring and dosing. [src: ibd_phage_targeting] See [[entities/flavonifractor-plautii]].
 
-A third item is a cheaper follow-up assay: the 14× M. gnavus expansion in patient 6967's E3 transition suggests qPCR could substitute for full metagenomics in clinical follow-up, with validation requiring a prospective cohort carrying paired qPCR and metagenomics across timepoints. The proposed targeted ecotype panel is 4–6 species (F. prausnitzii, P. copri, P. vulgatus, B. fragilis, M. gnavus), proposed because H1c demonstrated that clinical-covariate-only assignment is not viable. [src: ibd_phage_targeting]
+### State-dependent dosing rule
 
-A fourth item is per-patient bile-acid measurement: the bile-acid coupling cost is currently ecotype-level (NB09c §13) rather than per-patient, so clinical translation requires per-patient bile-acid measurements. [src: ibd_phage_targeting]
+The dosing rule is n=1. Patient 6967 is the only multi-timepoint UC Davis patient with biological-replicate samples. The 5 dosing rules and the clinical workflow are mechanistically interpretable through ecotype biology and per-ecotype module structure. Prospective validation still needs expanded longitudinal sampling. [src: ibd_phage_targeting] See [[concepts/ecotype-aware-per-patient-phage-cocktail-design-and-state-dependent-dosing]].
 
-A fifth item is multi-cohort serology meta-analysis, which the report says would resolve what that future-directions line calls the cohort-aggregate versus site-stratified r = 0.46 versus +0.31 gap; those labels are inverted relative to the report's own NB11 results, where +0.46 is the Harvard site-specific partial r and +0.31 the site-adjusted cohort-level value, and the report does not reconcile the two labelings. [src: ibd_phage_targeting]
+- Patient 1112's technical-replicate Spearman ρ=1.000 validates the technical-noise floor for the longitudinal contrast. It is not a biological-replicate trajectory. [src: ibd_phage_targeting]
+- Timing between patient 6967's visits is unknown, as is the duration of the E1→E3 drift. The 3-6 month re-test interval is a clinical-convention default, not derived from data. [src: ibd_phage_targeting]
+- The M. gnavus qPCR proxy is a hypothesis, not an established assay. The 14× expansion at patient 6967's E3 transition suggests a 5-fold change might trigger full ecotype re-testing, but this comes from a single trajectory. [src: ibd_phage_targeting] Validation needs a prospective cohort with paired qPCR and metagenomics across timepoints. [src: ibd_phage_targeting] See [[entities/mediterraneibacter-gnavus]].
+- The generalizability of cocktail Jaccard 0.60 (NB16) is unknown. Whether 3-of-5 component overlap warrants clinically meaningful redesign depends on patient response heterogeneity, which is out of project scope. [src: ibd_phage_targeting]
+- NB17 splits active from quiescent design categories at calprotectin 250 μg/g. This is a clinical convention, not validated against per-patient response. [src: ibd_phage_targeting] Some patients at 41–248 μg/g, currently C_quiescent, may benefit from an active cocktail. The threshold should be re-evaluated against clinical response in a pilot. [src: ibd_phage_targeting]
 
-A sixth item is multi-patient longitudinal cohorts: the state-dependent dosing rule is derived from an n = 1 trajectory, and such cohorts would test whether ecotype drift is common, whether the M. gnavus 5× expansion is the right qPCR threshold, and whether the cocktail Jaccard of 0.60 generalizes. [src: ibd_phage_targeting]
+## Future directions and clinical-translation prerequisites
 
-A seventh item is additional cMD sub-studies with CD plus nonIBD samples that populate E3, of which only HallAB_2017 currently qualifies, so independent E3 Tier-A replication remains blocked on new qualifying data. [src: ibd_phage_targeting]
+The report treats its central science question as fully answered within plan v1.9 scope, which uses no raw reads. It flags the items below, from its NB17 clinical-translation roadmap, as out-of-scope follow-ups needed to move from computational deliverables to a clinical pilot. They are grouped by time horizon. The report words them as proposals, and some rest on a single patient (the 14× M. gnavus expansion, the n=1 dosing rule) or a single cohort (the HMP2 polyamine finding). [src: ibd_phage_targeting]
 
-The roadmap stages these follow-ups by horizon rather than reporting them as done: near-term (6–12 months) feasible external-data extensions — INPHARED plus IMG/VR queries for the 3 GAP species, an AIEC strain-resolution diagnostic, and M. gnavus qPCR validation; mid-term (12–24 months) additional cohort and assay generation — a targeted qPCR ecotype panel, a per-patient bile-acid panel, multi-cohort serology meta-analysis, and longitudinal sampling expanded beyond patient 6967; and long-term (24+ months) clinical-pilot territory — a hybrid three-strategy cocktail clinical pilot, lytic-locked phage engineering for M. gnavus, and GAG-degrading enzyme inhibitor screening for H. hathewayi. [src: ibd_phage_targeting]
+### Near-term (6–12 months): external-data extensions
 
-On the multi-omics side, NB07d ran 2-modality CCA on HMP2 because pathway data is not paired with HMP2 metabolomics, whereas the cMD_IBD pathway slice in the mart is paired with cMD_IBD species at sample level. The report proposes on that basis a "3-modality MOFA" on cMD_IBD subjects giving "species + pathway + (cMD_IBD-only) joint factors", but it names only two modalities — species and pathway — and leaves the putative third unspecified, so this is recorded as the report's own proposal rather than evidence that three paired modalities are available. [src: ibd_phage_targeting]
+The report's highest-priority extension is to query INPHARED and IMG/VR for the 3 gut-anaerobe phage-coverage gaps. INPHARED holds about 25K phages and IMG/VR about 3M UViGs. Both cover gut-anaerobe phage-discovery space that the internal ref_phage_biology literature curation in the KBase Data Lakehouse does not. [src: ibd_phage_targeting] See [[concepts/phage-availability-for-gut-pathobionts-and-the-gut-anaerobe-phage-gap]].
 
-On the metabolomics side, NB09d's finding that cohort batch dominates m/z-bridge clustering is recorded as Novel Contribution #19, and ComBat/SVA/RUV harmonization prior to PCA plus K-means is proposed to reveal whether metabolite-feature ecotypes are more cross-cohort-portable after batch correction — a test not run here. The same bridge fails on polyamines through the low-mass HILIC-positive gap, so the HMP2 polyamine OR = 14.6 stands as a single-cohort finding. [src: ibd_phage_targeting]
+The gaps affect top targets. H. hathewayi (NB05 score 4.0) and F. plautii (NB05 score 3.3) are both Pillar-4 gaps. M. gnavus is temperate-only. The report proposes that closing these gaps would turn the hybrid 3-strategy cocktail framework with non-phage alternatives into a pure-phage framework for at least some E1 patients. [src: ibd_phage_targeting]
 
-### Literature grounding and external context
+For E. coli, the report proposes an AIEC (adherent-invasive Escherichia coli) strain-resolution diagnostic for the 8/23 E. coli-positive UC Davis patients. It attributes the E. coli Crohn's disease (CD) association to strain content in an AIEC subset, citing the NB07b within-carrier signal and the NB08a iron and genotoxin biosynthetic gene clusters. The NB13 5-phage cocktail therefore needs per-patient genotyping for pks-island, Yersiniabactin and Enterobactin genes, by PCR or amplicon panel. [src: ibd_phage_targeting] See [[concepts/iron-acquisition-as-an-aiec-specific-genomic-specialization-in-crohn-s-disease]].
 
-The clustering choices are grounded in external method literature: LDA on pseudo-counts is reported to yield equivalent assignments at this sample scale (Ding & Schloss 2014), which the project says it confirmed by cross-method ARI against an independent CLR-based GMM, and the 48.9 % between-method agreement of the K = 4 assignments is read as consistent with a real microbiome continuum that the framework discretizes for operational purposes rather than as a defect. [src: ibd_phage_targeting]
+The 14× M. gnavus expansion in patient 6967's E3 transition suggests the hypothesis that qPCR could replace full metagenomics in clinical follow-up. Testing this needs a prospective cohort with paired qPCR and metagenomics across timepoints. [src: ibd_phage_targeting]
 
-For differential abundance the report cites Gloor et al. (2017), Lin & Peddada (2020) and Tsilimigras & Fodor (2016) as establishing that raw Mann-Whitney on relative abundance is systematically biased by the sum-to-constant constraint, and Zhou et al. (2022) for LinDA — linear CLR regression with bias correction — as the simple pure-Python-implementable second-method concordance check it uses; NB00 reproduces the compositional-bias result directly on a curated battery. [src: ibd_phage_targeting]
+### Mid-term (12–24 months): additional cohorts and assays
 
-The AIEC compound glosses are literature-anchored rather than project-measured: Yersiniabactin is the iron-capture siderophore AIEC LF82 uses to survive in macrophage phagolysosomes (Prudent 2021, Dalmasso 2021, Dogan 2014), Colibactin is the pks+ genotoxin implicated in AIEC-associated colorectal carcinogenesis (Veziant 2016), and Enterobactin is a further AIEC siderophore active in mucosal-associated IBD settings; what the project itself contributes alongside them is the E. coli MIBiG matches to Yersiniabactin and Enterobactin as siderophores. [src: ibd_phage_targeting]
+- **qPCR ecotype panel.** The report proposes 4–6 species (F. prausnitzii, P. copri, P. vulgatus, B. fragilis, M. gnavus) for rapid ecotype assignment without full metagenomics. [src: ibd_phage_targeting] H1c demonstrated that assignment from clinical covariates alone is not viable. [src: ibd_phage_targeting]
+- **Per-patient bile-acid panel.** The F. plautii bile-acid coupling cost is currently ecotype-level (NB09c §13), not per-patient. Clinical translation therefore needs per-patient bile-acid measurements. [src: ibd_phage_targeting]
+- **Serology meta-analysis.** H3e remains PARTIAL in NB11, and IBD anti-microbial antibody datasets outside HMP2 are not in the Data Lakehouse. [src: ibd_phage_targeting] A multi-cohort meta-analysis is proposed to resolve the gap between the cohort-aggregate +0.31 and the site-stratified +0.46 (NB11, ANCA × M. gnavus partial r). [src: ibd_phage_targeting]
+- **Longitudinal sampling.** The state-dependent dosing rule comes from an n=1 trajectory in patient 6967 and needs expanded sampling. [src: ibd_phage_targeting] Multi-patient longitudinal cohorts would test whether ecotype drift is common. [src: ibd_phage_targeting] They would also test whether the M. gnavus 5× expansion is the right qPCR threshold and whether cocktail Jaccard 0.60 generalizes. [src: ibd_phage_targeting]
+- **External cohorts.** Only HallAB_2017 currently qualifies among cMD sub-studies with CD and nonIBD that populate E3. [src: ibd_phage_targeting] The report also proposes non-Western IBD cohorts to test E2 Tier-A. [src: ibd_phage_targeting]
 
-The iron axis is given external causal context rather than project-internal causal evidence: Ellermann 2020 (PMID 31179826) demonstrated that dietary iron variably modulates intestinal microbiota assembly in colitis-resistant and colitis-susceptible mice — mouse-model evidence, not a uniform human effect — and the report notes that oral iron supplementation can exacerbate disease activity in a subset of IBD patients, not in all of them. Its therapeutic reading is that per-patient iron-supplementation decisions should account for ecotype-specific pathobiont iron-system expression and that phage targeting could specifically deplete the iron-system-enriched AIEC subset without affecting iron-pathway-deficient commensals — proposals, not demonstrated interventions. [src: ibd_phage_targeting]
+### Long-term (24+ months): clinical pilot territory
 
-Several CD-associated organisms carry literature glosses with no project measurement behind them: E. innocuum is documented as a vancomycin-resistant pathobiome in IBD with clinically consequential phenotypes — creeping-fat formation and intestinal strictures in CD, and reduced UC remission rates — with faecal microbiota transplantation under evaluation as an intervention (Le 2025, PMID 40074633); the NB05 S. salivarius Salivaricin MIBiG hits are lantibiotic bacteriocins whose proimmune activity regulates the oral microbiome (Barbour 2023); and S. salivarius is separately reported as a potential rather than established salivary biomarker for orofacial granulomatosis co-occurring with CD (Goel 2019). The project's own observation alongside these is that the top E1 Tier-A candidates S. salivarius, S. thermophilus and S. parasanguinis are all oral streptococci whose within-substudy CD-enrichment is consistent with that framework. [src: ibd_phage_targeting]
+The report proposes a clinical pilot of hybrid 3-strategy cocktails in the UC Davis CD cohort. It would be organized by ecotype, per-patient and state-dependent dosing, following the NB17 roadmap. For the NB13 5-phage cocktail, clinical applicability requires per-patient strain genotyping. If natural lytic M. gnavus phages remain unavailable after the INPHARED/IMG-VR query, it proposes lytic-locked phage engineering. For H. hathewayi it proposes GAG-degrading enzyme inhibitor screening as an alternative to phage, following ref_phage_biology therapeutic_targets. [src: ibd_phage_targeting]
 
-Two further readings of the E1 Tier-A list are interpretive rather than measured. The report groups ranks 6–10 — Enterocloster asparagiformis, Intestinibacter bartlettii, Hungatella symbiosa, Erysipelatoclostridium ramosum, together with the related clostridial reclassifications E. bolteae, E. clostridioformis and E. citroniae in the lower-ranked list — as Lachnospiraceae / Erysipelotrichaceae expansion species characteristic of the Bacteroides-2 dysbiosis subtype (Vandeputte 2017) that defines E1. And it flags Gordonibacter pamelaeae's CD-up signal in E1 as difficult to interpret as pathobiont activity, because the cited literature has it producing urolithins from dietary ellagitannins (Selma 2014, PMID 24744017) and increasing during microbiome recovery from a dysbiosis-inducing insult (Tierney 2023, PMID 36840551). [src: ibd_phage_targeting]
+### Methodology follow-ups
 
-Phage precedent and intervention context likewise come from outside the project: Galtier 2017 (PMID 28130329) demonstrated that AIEC-specific bacteriophages targeting CEACAM6-bound E. coli can reduce AIEC-associated intestinal mucosal signal in CD models, and Sheikh 2024 (PMID 38532703) showed that CD-patient microbiome transplanted into germ-free mice produces colitis with a discontinued-pattern, proximal colonic localization — background mechanistic context that carries no phage-efficacy bearing for this project's targets. Combining the AIEC-phage result with the NB06 finding that 5 of 6 actionable Tier-A candidates co-occur in a single module, the report argues for multi-target phage cocktails rather than monovalent AIEC-only treatment on the reasoning that the pathobiont module would likely re-equilibrate around a remaining hub if only one species were targeted — an inference, not a tested depletion. [src: ibd_phage_targeting]
+The report calls the NB04e within-substudy × within-ecotype confound-free meta design its most portable methodological contribution (Novel Contribution #8). It proposes a standalone methods paper for the wider cMD-style multi-cohort microbiome community. [src: ibd_phage_targeting]
 
-The clustering and enterotype references are Holmes, Harris and Quince (2012), "Dirichlet multinomial mixtures: generative models for microbial metagenomics", PLoS One 7(2):e30126, PMID 22319561, and Costea et al. (2018), "Enterotypes in the landscape of gut microbial community composition", Nat Microbiol 3(1):8–16, PMID 29255284. [src: ibd_phage_targeting]
+NB07d ran a 2-modality CCA on HMP2 because pathway data are not paired with HMP2 metabolomics. The cMD_IBD pathway slice in the mart is paired with cMD_IBD species at sample level. The report therefore proposes a 3-modality MOFA+ on cMD_IBD pathway-aligned subjects as an NB07d follow-up. [src: ibd_phage_targeting]
 
-The compositional-data references are Gloor et al. (2017), "Microbiome datasets are compositional: and this is not optional", Front Microbiol 8:2224, PMID 29187837, which identifies microbiome datasets as compositional; Lin and Peddada (2020), "Analysis of compositions of microbiomes with bias correction", Nat Commun 11(1):3514, PMID 32665548; and Tsilimigras and Fodor (2016), a review of the fundamentals, tools and challenges of compositional microbiome analysis, Ann Epidemiol 26(5):330–335, PMID 27255738. [src: ibd_phage_targeting]
+NB09d found that cohort batch dominates m/z-bridge clustering (Novel Contribution #19). The report proposes ComBat/SVA/RUV harmonization before PCA and K-means to test whether metabolite-feature ecotypes become more portable across cohorts after batch correction. [src: ibd_phage_targeting]
 
-Oral-microbiome context is carried by four citations with no project measurement behind them: Xiang et al. (2024) on the involvement of oral bacteria in inflammatory bowel disease (Gastroenterol Rep (Oxf) 12:goae076, PMID 39188957); Guo et al. (2024), reporting that oral pathobiont-derived metabolites promote IBD (Gut Microbes 16(1):2333463, PMID 38545880); Tanwar et al. (2023) on the periodontitis–inflammatory-bowel-disease link, challenges and outlook, which specifies no causal result (Cells 12, PMID 37645044); and Goel et al. (2019), proposing Streptococcus salivarius as a potential — not established — salivary biomarker for orofacial granulomatosis and Crohn's disease (Inflamm Bowel Dis, PMID 30796823). [src: ibd_phage_targeting]
+The NB09b m/z bridge fails on polyamines because of a low-mass HILIC-pos gap, so the HMP2 polyamine OR=14.6 (odds ratio) stands as a single-cohort finding. The report proposes that external Franzosa supplementary tables with compound-name annotations would close this gap. [src: ibd_phage_targeting]
 
-Two intervention-side citations are bibliographic rather than load-bearing: Le et al. (2025) is a pilot study of fecal microbiota transplantation for vancomycin-resistant Clostridium innocuum infection in inflammatory bowel disease evaluating safety and clinical and microbiota outcome, and the citation alone does not establish safety or efficacy (J Microbiol Immunol Infect, PMID 40074633); and Tierney et al. (2023) examines the capacity of a microbial synbiotic to rescue the in vitro metabolic activity of the gut microbiome following perturbation with alcohol or antibiotics, without a quantified effect in the citation (Appl Environ Microbiol 89(3):e01880-22, PMID 36840551). [src: ibd_phage_targeting]
+## Four reproducible IBD ecotypes and taxonomy harmonization
 
-The module-anchor commensals carry their own external literature: Geirnaert et al. (2015) report interindividual differences in response to treatment with butyrate-producing Butyricicoccus pullicaecorum 25-3T in an in vitro gut model (FEMS Microbiol Ecol 91(6):fiv054, PMID 25999470); Steppe et al. (2014) is a safety assessment of the same strain as a potential probiotic for patients with inflammatory bowel disease, with no safety outcome stated in the citation (Food Chem Toxicol 72:129–137, PMID 25007784); Jeraldo et al. (2016) reconstructed the genome of a novel butyrate-producing clostridial scavenger from metagenomic sequence data (Front Microbiol 7:783, PMID 27303377); and Selma et al. (2014) describe Gordonibacter urolithinfaciens as a urolithin-producing bacterium isolated from the human gut (Int J Syst Evol Microbiol 64:2346–2352, PMID 24744017). [src: ibd_phage_targeting]
+The report trained four IBD (inflammatory bowel disease) ecotypes on 8,489 curatedMetagenomicData MetaPhlAn3 samples (5,333 HC + 3,156 IBD/other) and projected all 23 UC Davis patients onto them through a taxonomy synonymy layer. K = 4 is the smallest K within 0.02 ARI of the cross-method maximum, and UC Davis patients fall into three ecotypes, never E2. The ecotypes were trained with two independent methods, LDA on pseudo-counts and GMM on CLR + PCA-20. Per-sample cross-method agreement is modest (48.9 % at K = 4). [src: ibd_phage_targeting]
 
-The AIEC and iron citations carry PMIDs and, in two cases, scopes the records themselves flag: Dalmasso et al. (2021) on the Yersiniabactin siderophore of Crohn's disease-associated adherent-invasive Escherichia coli (Int J Mol Sci 22(7):3512, PMID 33805299); Prudent et al. (2021), reporting that the Crohn's disease-related bacterial strain LF82 assembles biofilm-like communities to protect itself from phagolysosomal attack (Commun Biol 4(1), PMID 34035436) — a cited single-strain phenotype used as background; Dogan et al. (2014) on enrichment of propanediol-use, iron-use and M-cell-translocation pathways in inflammation-associated adherent-invasive E. coli (Inflamm Bowel Dis 21(1):92–111, PMID 25230163); Dubinsky et al. (2022) on disease-specific genomic adaptations in E. coli strains from patients with inflammatory bowel diseases (J Crohns Colitis 16(9):1484–1497, PMID 35560165); Veziant et al. (2016) on the association of colorectal cancer with pathogenic E. coli, a disease context distinct from Crohn's disease (World J Clin Oncol 7(3):293–302, PMID 27298769); and Buret et al. (2019), whose title raises rather than settles a possible role for iron in pathobiont release from dysbiotic gut microbiota biofilms in intestinal inflammatory diseases (J Biomed Sci 26(1):1, PMID 30602371). [src: ibd_phage_targeting]
+### Choosing K = 4
 
-The quaternary-amine and polyamine citations are recorded with their own limits: Timsina, Gora and Ferguson (2025), "Proteomic and metabolomic analysis reveals new insights into quaternary amine metabolism" (mSphere 10(2):e00421-25, PMID 40853000), an entry that gives no specific quantitative result; Cheng, Hung and Lin (2025) on the association of trimethylamine N-oxide and metabolites with kidney function decline in patients with chronic kidney disease, a context distinct from inflammatory bowel disease (Clin Nutr 44:18–25, PMID 39709651); Jiang et al. (2024), a mouse study reporting that polyphenols from hickory nut reduce the occurrence of atherosclerosis while improving intestinal microbiota and inhibiting trimethylamine N-oxide production (Phytomedicine 130:155349, PMID 38522315); and Pegg (2014), "Toxicity of polyamines and their metabolic products" (Pharmacol Res 84:80-89, PMID 24747196), cited as a review of polyamine biology plus IBD. [src: ibd_phage_targeting]
+LDA held-out perplexity and GMM BIC both fell monotonically with K, so neither picked K. Training covered K ∈ {2..8}. Cross-method adjusted Rand index (ARI) between LDA and GMM has a local maximum at K = 4 (0.131) and a second peak at K = 7 (0.140). A parsimony rule selects K = 4. The report regards H1a as directionally supported by ≥ 3 ecotypes. Its later leave-one-substudy-out test (section 5f) qualifies their reproducibility. Mean LOSO ARI is 0.113 (range 0.000–0.282), which fails the > 0.30 stability threshold, and the report labels the ecotypes study-dependent with real cross-study variance. [src: ibd_phage_targeting]
 
-Two butyrate-producer characterizations stand behind the module-anchor reading of A. caccae, both external rather than project measurements: Schwiertz et al. (2002) describe Anaerostipes caccae as a new saccharolytic, acetate-utilising, butyrate-producing bacterium from human faeces (Syst Appl Microbiol 25(1):46–51, PMID 12086188), and Duncan et al. (2004) report lactate-utilizing bacteria, isolated from human feces, that produce butyrate as a major fermentation product (Appl Environ Microbiol 70(10):5810–5817, PMID 15466518). [src: ibd_phage_targeting]
+### The four ecotypes
 
-The reference list also identifies Elmassry et al. (2025), "Diet, lifestyle, and the microbiome interaction reveals fatty acid amide functional signatures of inflammatory bowel disease" (Cell Host & Microbe 33(2):243–256, PMID 39837311), as the BGC catalog source and the origin of the ebf/ecf RPKM CD-versus-HC finding, which the report says NB08a §4 replicated independently; the citation entry itself carries no effect size. [src: ibd_phage_targeting]
+| Ecotype | n | Defining abundances | Diagnosis pattern |
+|---|---|---|---|
+| E0 diverse commensal | 3,604 | F. prausnitzii 6.8 %, R. bromii 4.5 %, B. uniformis 4.6 %, P. vulgatus 4.4 % | 66.8 % of HC [src: ibd_phage_targeting] |
+| E1 Bacteroides2 transitional | 2,601 | P. vulgatus 9.8 %, B. uniformis 7.2 %, Phocaeicola dorei 3.5 % | 48 % CD, 58 % UC, 100 % T1D, 97 % T2D, 67 % nonIBD [src: ibd_phage_targeting] |
+| E2 Prevotella copri enterotype | 920 | P. copri 28 %, F. prausnitzii 6 % | 16.9 % HC, ~0 % disease (non-Western healthy) [src: ibd_phage_targeting] |
+| E3 severe Bacteroides-expanded | 1,364 | P. vulgatus 14.2 %, B. fragilis 3.6 % | 50 % CD, 40 % UC, 67 % IBD acute, 38 % CDI, donor 2708 [src: ibd_phage_targeting] |
 
-Three further anchors are cited rather than measured here: Henke et al. (2019) report that Ruminococcus gnavus, a member of the human gut microbiome associated with Crohn's disease, produces an inflammatory polysaccharide (Proc Natl Acad Sci USA 116(26):12672–12677, PMID 31182571); Darfeuille-Michaud et al. (2004) report a high prevalence of adherent-invasive Escherichia coli associated with ileal mucosa in Crohn's disease (Gastroenterology 127(2):412–421, PMID 15300573); and Vujkovic-Cvijin et al. (2020) warn that host variables confound gut-microbiota studies of human disease (Nature 587(7834):448–454, PMID 33149306). [src: ibd_phage_targeting]
+The report maps the ecotypes recognizably onto the Bacteroides / Prevotella / Ruminococcus enterotype framework. It reads E1 and E3 as the Bacteroides2 low-cell-count dysbiosis signature documented in CD (Crohn's disease) by Vandeputte et al. 2017. [src: ibd_phage_targeting]
 
-Two specific reference entries are pointers rather than full citations: reference 11, the Elmassry et al. (2025) gut-microbiome BGC catalog in Cell Host & Microbe, is referenced through `ref_bgc_catalog` metadata with its full citation stated to live in `dim_studies` — the report does give a full Elmassry 2025 citation separately, as recorded just above — and reference 12, the Kumbhari et al. (2024) strain-frequency / IBD-adaptation source, comes from the `ref_kumbhari_s7_*` supplementary with its full citation likewise stated to live in `dim_studies`. [src: ibd_phage_targeting]
+### UC Davis placement
 
-The second compositional differential-abundance method is cited in full as Zhou, He, Chen and Zhang (2022), "LinDA: linear models for differential abundance analysis of microbiome compositional data", Genome Biology 23(1):95, PMID 35421994, used in NB04c §4 alongside CLR plus Mann-Whitney and implemented in pure NumPy for this project. [src: ibd_phage_targeting]
+All 26 Kuehl_WGS samples from 23 unique patients projected onto the K = 4 reference. Here 262 unique Kaiju-classified species normalized to 97 canonical species. See [[entities/uc-davis-kuehl-wgs-crohn-s-disease-cohort]]. Samples fell in E0 (7, 27 %), E1 (11, 42 %), E2 (0) and E3 (8, 31 %). The distribution differs from uniform (χ²(3) = 10.0, p = 0.019). The report calls UC Davis Western-looking, with 73 % in E1 or E3. It regards H1b as directionally supported, since patients spread across ecotypes. [src: ibd_phage_targeting]
 
-The metabolite-side narratives carry their own external anchors: Wang et al. (2018) on plasma polyamine signatures in patients with inflammatory bowel disease (Inflamm Bowel Dis 24(2):324–334, PMID 29361096), which the report describes as polyamine CD biomarker confirmation; Franzosa et al. (2019) on gut-microbiome structure and metabolic activity in inflammatory bowel disease (Nat Microbiol 4(2):293–305, PMID 30531976), which the report links through HMP2 metabolomics plus microbiome integration to a canonical bile-acid 7α-dehydroxylation deficit and polyamine and lipid signatures; Hall et al. (2024) identifying bilirubin reductase as a gut-bacterial enzyme that produces urobilinogen and connects intestinal microbiota to host bilirubin metabolism (Nature); Vital et al. (2018) on the diversity of bacteria exhibiting bilirubin-reducing activity in the human intestinal microbiota, the urobilinoid-producing commensals (Front Microbiol 9:486, PMID 29615976); and Devlin and Fischbach (2015) on a biosynthetic pathway for a prominent class of microbiota-derived bile acids (Nat Chem Biol 11(9):685–690, PMID 26412091), whose bai-operon 7α-dehydroxylation mechanism in Clostridium scindens-like bacteria the report takes as the anchor for its NB09c bile-acid network finding. [src: ibd_phage_targeting]
+Patient 1112 has two resequencing replicates of the same biological sample, and both are E3. That is technical-replicate concordance, not longitudinal stability. The p1/p1reseq pair is also E3 at both samples, and p2 is E1 at both. Patient 1460 (calprotectin 7 μg/g) is E1 and is classed as quiescent in the later per-patient profiling. Patient 6967 is the only multi-timepoint patient with biological replicates. This patient flips E1 ↔ E3 between two samples, which the report calls its first direct observation of intra-patient ecosystem instability, relevant to dosing schedules. [src: ibd_phage_targeting]
 
-The report's author list includes Adam Arkin (ORCID 0000-0002-4999-2931), U.C. Berkeley / Lawrence Berkeley National Laboratory. [src: ibd_phage_targeting]
+A classifier using HC/IBD status, sex and age reached macro AUC 0.80 in pooled cross-validation but agreed with the metagenomic projection for only 41 % of UC Davis patients. It collapses to "IBD → E1" because is_ibd dominates and is constant in the test cohort, so metagenomics remains required for patient-level assignment in an all-CD cohort. [src: ibd_phage_targeting]
 
-### Committed figure set
+### Classifier-mismatch asymmetry
 
-The committed figure set records the project's data basis: `NB00_cohort_summary.png` gives sample counts per study × data type and participants by diagnosis; `NB00_missingness_heatmap.png` the per-column null fraction per table; `NB00_ucdavis_cohort.png` UC Davis calprotectin by Montreal location and medication class; and `NB00_protective_species_paradox.png` raw log₂FC versus CLR Δ on 14 curated protective plus pathobiont species. [src: ibd_phage_targeting]
+LDA on pseudo-counts is robust to the Kaiju-versus-MetaPhlAn3 mismatch, treating absence as not-detected for the 54 % of Kuehl feature rows outside the training space. GMM on CLR + PCA is fragile: the same sparsity forces all 26 Kuehl samples into a single Gaussian (E3) at confidence > 0.97, an artifact, not biology. LDA is the primary projection call and GMM is advisory. [src: ibd_phage_targeting]
 
-`NB01b_K_selection.png` plots held-out perplexity, cross-method ARI and GMM BIC across K = 2..8; `NB01b_ecotype_species_heatmap.png` the top species × ecotype mean relative abundance; `NB01b_ecotype_by_diagnosis.png` the stacked ecotype distribution per diagnosis class; and `NB02_ucdavis_ecotype_assignment.png` the per-UC-Davis-patient ecotype call ordered by calprotectin, carried inline under the caption of UC Davis per-patient ecotype calls and reference comparison. [src: ibd_phage_targeting]
+### Taxonomy synonymy layer
 
-`NB02_ucdavis_ecotype_x_clinical.png` crosses UC Davis ecotype with Montreal location and with medication class, while the two proxy-classifier figures are `NB03_feature_importance.png`, giving classifier feature importance for the minimal versus extended covariate sets, and `NB03_h1c_auc.png`, plotting the one-vs-rest AUCs per ecotype against a 0.70 threshold. [src: ibd_phage_targeting]
+The layer maps 2,417 aliases to 1,848 canonical species, using ref_taxonomy_crosswalk NCBI taxid matching plus GTDB r214+ genus renames such as Bacteroides → Phocaeicola. NB00 found three divergent taxon-name formats in fact_taxon_abundance (CMD_IBD short names, CMD_HEALTHY full MetaPhlAn3 lineage, KUEHL_WGS Kaiju). A naive pivot splits one species into zero-overlap rows and produces log₂FC ≈ 28 artifacts. The layer was built once in NB01b and is joined by NB00, NB01, NB02, NB03 and every downstream notebook. The report calls data/species_synonymy.tsv the project-wide reconciliation backbone. It proposes the NCBI taxid plus GTDB-version-aware rename pattern as a generalizable BERIL convention. [src: ibd_phage_targeting] Related: [[concepts/taxonomic-synonymy-and-strain-name-collisions-in-cross-database-matching]].
 
-Two superseded NB04 figures are kept for audit: `NB04_h2c_paradox_resolution.png`, the 14-curated-species × pooled raw / pooled CLR / E1 CLR / E3 CLR heatmap, and `NB04_top_tier_a_per_ecotype.png`, the union of the top-15 within-ecotype Tier-A candidates; `NB04b_jaccard_null.png` shows the permutation null and observed Jaccard for H2b (200 perms; empirical p = 0.000). [src: ibd_phage_targeting]
+### Pooled-cohort statistics
 
-`NB04f_loso_stability.png` shows per-substudy leave-one-substudy-out ARI with per-sample agreement bars as honest cross-study variation; `NB04g_pathway_vs_taxon_ecotype.png` the pathway-ecotype × taxon-ecotype cross-table heatmap with per-ecotype agreement bars; and `NB04h_hmp2_external_replication.png` the HMP2 external replication as an ecotype × diagnosis stacked bar, a projection-confidence histogram and an E1 Tier-A effect scatter. [src: ibd_phage_targeting]
+In the pooled protective-species battery, raw Mann-Whitney on relative abundance mis-directed 4+ of 8 protective species, and CLR correction recovered them. The report retracts its original NB04 claim that within-ecotype stratification resolves the pooled-CLR CD↑ C. scindens result. It uses a within-IBD-substudy CD-vs-nonIBD meta-analysis instead, to control HC-study versus IBD-study nesting in cMD. [src: ibd_phage_targeting] See [[concepts/substudy-nesting-and-feature-leakage-in-pooled-cohort-microbiome-comparisons]].
 
-`NB05_tier_a_scored.png` presents the top-30 A3–A6 scoring matrix heatmap with a total-score bar chart marking the 2.5 actionable threshold, and `NB06_cooccurrence_networks.png` the per-subnet spring-layout networks for E1_all, E1_CD, E3_all and E3_CD with the actionable Tier-A species highlighted. [src: ibd_phage_targeting]
+### Why ecotypes matter for phage targeting
 
-Four figures carry the pathway-mechanism layer: `NB07a_pathway_DA_h3a.png`, the three-clause falsifiability dashboard of per-pathway CLR-Δ histogram, permutation null and top pathway-pathobiont attribution scatter; `NB07b_stratified_pathway_DA.png`, the per-Tier-A-core species stratified pathway effect heatmap with per-species CD-up and CD-down counts; `NB07_H3a_v18_class_enrichment.png`, the v1.8 cohort-level Fisher enrichment bar chart with iron/heme dominant plus the per-species per-theme heatmap; and `NB07c_anchor_pathobiont_coupling.png`, the anchor × pathobiont species ρ heatmap with E1_CD in the top half and E3_CD in the bottom half beside the mean iron-pathway co-variation per pathobiont. [src: ibd_phage_targeting]
+The report argues that if active CD patients separate into E0, E1 and E3, pathobiont targets differ by ecotype. The preliminary report's donor 2708 engraftment analysis gave a pooled top-pathobiont list: R. gnavus, E. bolteae, E. coli, E. lenta, C. difficile and K. oxytoca. A cocktail built on it would mismatch the 7 E0 patients, who may have near-healthy microbiomes. It may be over-aggressive for the 9 E1 patients. Per-ecotype cocktail design is the project's deliverable. [src: ibd_phage_targeting] See [[concepts/ecotype-aware-per-patient-phage-cocktail-design-and-state-dependent-dosing]].
 
-The figure index carries its own captions for the Pillar-4 and Pillar-5 figures, which stand alongside rather than replace the panel descriptions given in the prose above: `NB12_phage_targetability_matrix.png` as a per-Tier-A-core × phage-availability-score heatmap plus the 4-class stratification of clinical-trial, lytic-literature, temperate-only and GAP, with a therapeutic-targets cross-reference for alternative strategies; `NB13_phage_cocktail.png` — indexed separately from the `NB13_phagefoundry_cocktail.png` figure described above — as a 3-panel cumulative strain-coverage curve with the 5-phage cocktail at 94.7 %, the per-phage isolate-host phylogroup distribution with AIEC B2/D dominant, and the cocktail-composition strain-coverage heatmap; and `NB14_phageome_ecotype.png` as a 3-panel per-phage-family CD-vs-HC by ecotype with the E1 Gokushovirus result (cliff = −0.358, FDR = 5e-7) highlighted, the Tier-A pathobiont × phage-family endogenous correlation heatmap (E. coli × Podo/Myo +0.18/+0.13), and the family-classification gap of 80 % "Unknown". [src: ibd_phage_targeting]
+## Clinical covariates for ecotype assignment
 
-`NB17_synthesis.png` closes the set in three panels: a target decision-matrix heatmap whose index caption reads 6 actionable Tier-A × 4 attributes while the accompanying NB17 prose reads 6 actionable Tier-A × 5 attributes (NB05 score, ecotype membership, BA-coupling cost, mediation mode, phage tier), a disagreement in attribute count the report does not reconcile; a UC Davis per-patient cocktail-design map of 4 design categories × 7 cocktail strategies with the patient count in each cell; and a 4-phase clinical-translation roadmap timeline spanning immediate, near, mid and long term. [src: ibd_phage_targeting]
+Clinical covariates alone did not assign within-IBD (inflammatory bowel disease) ecotypes in this report. Two LightGBM classifiers trained on the pooled CMD cohort to predict the K = 4 consensus ecotype scored AUCs above the H1c threshold, but they agreed poorly with metagenomic calls in the UC Davis patients (22 patients). The report concludes that metagenomics remains required. [src: ibd_phage_targeting]
 
-The figure index also lists additional supporting files — `NB00_cohort_summary.png`, `NB00_missingness_heatmap.png` and `NB01_*.png` — with the legacy K = 8 fit preserved for methodology audit. [src: ibd_phage_targeting]
+### Classifier performance on paper
 
-## Caveats
+The minimal classifier uses is_ibd, sex and age. It has n = 8,489 and a macro one-vs-rest (OvR) AUC of 0.799. The extended classifier adds hbi_max, sccai_max and calp_max. It uses an n = 1,675 subset and reaches a macro AUC of 0.810. Both exceed the H1c threshold of 0.70, so H1c nominally passes. [src: ibd_phage_targeting]
 
-The ecotype framework is operationally useful but not uniformly reproducible: LOSO ARI averaged 0.113, the E3 Tier-A list came from a single eligible cMD study, E0 and E2 lacked viable within-ecotype CD-versus-nonIBD contrasts, and hard ecotype assignments discretize an underlying continuum (Costea 2018), with soft probabilities preserved in data/ecotype_assignments.tsv so the hard calls are to be treated as operational labels rather than biology. The report's own summary of this is that Pillar 2 cross-cohort replication is weak: single-study E3 evidence combined with marginal ecotype stability means the Tier-A list, particularly for E3, should be treated as hypotheses for further experimental validation rather than established targets, and the Pillar 5 UC Davis cocktail drafts inherit that limitation, with per-candidate cross-cohort support to be annotated explicitly. The UC Davis Kuehl projection onto the K = 4 framework accordingly used LDA as primary and GMM as advisory: the Kaiju-to-MetaPhlAn3 projection showed method asymmetry, with LDA more robust, whereas GMM assigned all 26 UC Davis samples to E3 with confidence >0.97 under sparse feature overlap, an interpretation judged artifactual. [src: ibd_phage_targeting]
+### Agreement with metagenomic calls in UC Davis
 
-The project used a partial multi-method differential-abundance consensus because LinDA was implemented in pure Python and ANCOM-BC/MaAsLin2 were not completed; the plan had called for ≥ 2 / 3 of {ANCOM-BC, MaAsLin2, LinDA} to agree, and the report calls the bootstrap-CI and within-substudy-meta outputs additional independent evidence streams that are not drop-in ANCOM-BC / MaAsLin2 substitutes, leaving a full three-method R-native consensus as a publication-grade follow-up. That independence framing sits against the report's own statement, recorded above, that bootstrap-stable within-ecotype differential abundance and LinDA run on the same ecotype-defined subsamples and so share the selection-on-outcome bias, leaving only the within-substudy CD-versus-nonIBD contrast as an independent evidence source; the report does not reconcile the two framings. The NB08a species × BGC interaction test was not performed — the analysis instead used the precomputed ref_cborf_enrichment table, which carries a CD-versus-HC main effect rather than a species × BGC interaction, so the per-species CB-ORF enrichment is consistent with H3c but cannot formally distinguish a species × BGC interaction from a species main effect plus a BGC main effect, and the interaction test was dropped under plan v1.9 as a structural project-scope limitation rather than a deferred follow-up. Its background comparator is the full BGC catalog of 10,060 BGCs across all species rather than a matched comparator, so the iron_siderophore Fisher OR of 44× is partly inflated by the catalog-wide rarity of iron MIBiG matches (51 / 9,774 = 0.5 %) and should not be treated as a precise effect size — a more conservative comparator would be a matched-niche pathobiont set of gut Proteobacteria plus CD-associated Firmicutes at similar genome-assembly depth — while the qualitative finding that E. coli alone among the actionable Tier-A core carries the iron-siderophore signature is described as robust across choice of comparator; raw-read strain-resolution analyses were dropped under the no-raw-reads scope; AIEC-specific targeting therefore depends on a proposed kbase_genomes pks plus iron-BGC genome-content query to identify Yersiniabactin/Enterobactin/Colibactin-positive strains rather than on strain resolution from curatedMetagenomicData raw reads; plan v1.9 dropped the raw-reads-based cMD strain-resolution test as not feasible, leaving a genome-content survey — a kbase_genomes pks plus Yersiniabactin plus Enterobactin co-occurrence query cross-referenced with the Kumbhari fact_strain_competition strain-frequency data — as the no-raw-reads alternative. [src: ibd_phage_targeting]
+The minimal classifier agrees with the NB02 metagenomic ecotype calls for 41 % of UC Davis patients (9/22). The extended classifier agrees for 36 % (8/22). Twelve of 22 patients disagree with the metagenomic call under both classifiers. The minimal classifier predicts E1 for 19/22 UC Davis patients. [src: ibd_phage_targeting]
 
-The strain-adaptation result rests on one cohort (Kumbhari/LSS-PRISM), whose cross-cohort sensitivity test was acknowledged-weak by design, and about 95 % of FDR-passing genes are unclassified by the gene-symbol regex of the curated 13-category classifier, so the functional-enrichment signal belongs to the category-classified subset rather than to the full gene set. The planned cross-cohort species-level sensitivity test on curatedMetagenomicData was specified as sensitivity-only and then dropped unexecuted because raw reads were unavailable. [src: ibd_phage_targeting]
+### Why the AUC overstates usefulness
 
-The serology analysis is structurally low-powered rather than conclusive: n = 67 across 3 unevenly distributed sites is, in the report's terms, structurally low-power for |r| > 0.40 detection at α = 0.05 with correction for 48 tests, and the plan acknowledged this test as weak by design. Subject-level aggregation discards the multiple serology and metagenomics visits each subject contributed, and while mixed-effects regression would have more power, unbalanced visit counts complicate interpretation; OmpC and ANCA also cross-react with related antigens beyond their named targets, so per-species attributions are correlative rather than exclusive. The single-cohort caveat is structural — there is no project-internal replication path, and multi-cohort meta-analysis would be needed to firm the signals up. [src: ibd_phage_targeting]
+In the training cohort, IBD samples split ~58 % E1 / ~40 % E3 / ~2 % E0 / ~0 % E2. The dominant learned rule is therefore "is_ibd = 1 → E1". UC Davis is an all-CD cohort, so is_ibd is constant. The rule then collapses to the marginal mode. [src: ibd_phage_targeting]
 
-The metabolomics ecotype clustering result is specifically limited by uncorrected batch effects: pooled HMP2 and FRANZOSA m/z-bridge clustering separated cohorts, with PC1 explaining 79 % of variance and cross-cohort LOSO ARI = 0.000, below the taxonomic baseline of 0.113. The 3-modality MOFA+ plan was reduced to a 2-modality CCA pilot because HMP2 pathway abundance was unavailable in the mart, and the polyamine signature remains single-cohort because no m/z bridge was found. The m/z-bridge feature space is also small at 111 unique features; the report notes that a larger feature space of 500-1000 metabolites with name annotations across cohorts might give different results, but that this requires external Franzosa supplementary annotations placed out of scope by the plan. [src: ibd_phage_targeting]
+The extended classifier's training subset is 702 E1 / 959 E3 / 3 E0 / 11 E2. This makes it effectively an E1-versus-E3 binary problem. Severity markers do not separate the two reliably. [src: ibd_phage_targeting]
 
-PhageFoundry coverage applies to its 188 tested E. coli strains, not UC Davis patient isolates — the report states that coverage as 95 % of the 188 PhageFoundry-tested strains, a rounded label distinct from the 94.7 % its set-cover table reaches, and per-patient applicability requires an AIEC strain-resolution diagnostic on UC Davis patient stool isolates, queued in the near-term roadmap — and the dataset lacks explicit AIEC-versus-commensal labels, burst-size measurements, titer data, and in-vivo delivery validation. Those 188 strains do include canonical AIEC strains named as phage isolation hosts — LF82, LF73, 536, NIC06 and BCH953 — but accurate AIEC coverage estimation would require cross-reference to literature isolate annotations, and the cocktail covers broad E. coli strain diversity without by itself distinguishing AIEC from commensal E. coli, so the report makes a strain-level diagnostic (per-patient pks-island / Yersiniabactin / Enterobactin gene-presence detection) a requirement before cocktail selection. The susceptibility matrix is also binary, with no titer or burst size, while real-world cocktail dosing depends on phage burst size plus receptor-binding kinetics plus gastric-passage survival — all out of project scope. HMP2 viromics had an 80 % family-classification Unknown fraction, so the Tier-A × phage-family correlations — given in that caveat as E. coli × Podoviridae +0.18 and × Myoviridae +0.13 — are restricted to the classifiable 20 %, and improving family resolution would require re-running VirMAP/MARVEL against newer phage reference databases, which the report places out of scope; endogenous phage correlations were modest: the report states a maximum absolute ρ ≤ 0.18, a bound inconsistent with its own tabulated E. coli × Podoviridae ρ = +0.183 and left unreconciled, so it should be read as the report's statement rather than an exact ceiling, with the substantive point being that no correlation reached its |ρ| > 0.30 strong-candidate threshold. The three gut-anaerobe coverage gaps — H. hathewayi, M. gnavus lytic alternatives and F. plautii — remain unresolved pending external-database queries of INPHARED (~25K phages) and IMG/VR (~3M UViGs), and those queries, multi-cohort prospective validation of the state-dependent dosing rule derived from the n = 1 patient 6967 trajectory, and a per-patient AIEC strain-resolution diagnostic are all flagged as required clinical-translation prerequisites in the NB17 roadmap's near-term tier, out of scope here rather than performed. [src: ibd_phage_targeting]
+The report revises its H1c interpretation. Clinical covariates distinguish healthy controls from IBD trivially, through is_ibd. They do not separate transitional E1 from severe E3 within IBD. [src: ibd_phage_targeting]
 
-The UC Davis per-patient framework is based on only 23 patients, so its outputs are exemplars and templates rather than statistically robust per-patient validation and generalization requires multi-center validation on external CD cohorts; it has no patient-specific bile-acid measurements — the bile-acid coupling cost is an ecotype-level, not a per-patient, quantity — no AIEC strain-resolution diagnostics, and it uses Kaiju-derived target presence, which the report flags as lower-confidence than the MetaPhlAn3-based curatedMetagenomicData analyses given the NB02 classifier-mismatch asymmetry. Patient 6967 is the only biological-replicate longitudinal trajectory, so the E1→E3 drift, cocktail Jaccard = 0.60, 3–6-month reassessment interval, five-fold qPCR trigger, and state-dependent dosing rules are hypotheses rather than clinically validated rules. There is also no patient-specific AIEC strain-resolution diagnostic for the 8 E. coli-positive patients, so the cocktail recommendation assumes an AIEC subset prevalence taken from Dogan 2014 and Dubinsky 2022, with per-patient AIEC genotyping (pks-island plus Yersiniabactin plus Enterobactin) recorded as a near-term clinical-translation prerequisite; and the F. plautii deprioritization is precautionary, based on the NB09c mechanism, with clinical validation requiring per-patient bile-acid panels. The cocktail-strategy distribution on this cohort — 12 reserve, 4 E1 hybrid, 4 E0 limited, 1 E1 full, 1 E3 and 1 state-dependent — is the operational stratification the report says should be revisited on a larger CD cohort. [src: ibd_phage_targeting]
+The report calls the gap between "AUC 0.80 on paper" and "41 % patient agreement in practice" a methodologically important finding. OvR-AUC on a pooled cohort with a strong cohort-axis feature overstates per-patient classifier usefulness. The analysis is in notebook NB03_clinical_ecotype_classifier.ipynb. [src: ibd_phage_targeting]
 
-The longitudinal and dosing conclusions rest on a single trajectory: patient 6967 is the only multi-timepoint patient with biological-replicate samples in the UC Davis cohort, so the ecotype-drift conclusions are based on an n = 1 longitudinal trajectory. Both ecotype calls are moderate-confidence (visit 1 = 0.64, visit 2 = 0.41), so the label shift could partly reflect classifier uncertainty, although the 14× M. gnavus and 3× E. lenta expansions are quantitative biological observations independent of the ecotype label. Patient 1112's technical-replicate Spearman ρ = 1.000 validates the technical-noise floor for this longitudinal contrast but is not itself a biological-replicate longitudinal trajectory, so patient 6967 remains the only such trajectory in the cohort. There is no timing information between the two visits, so the duration of the E1→E3 drift is unknown, which limits clinical-workflow timing recommendations, the 3-6 month re-test interval being a clinical convention default rather than a value derived from these data; the state-dependent dosing rule is theoretical and not yet validated in clinical practice; and the cocktail Jaccard of 0.60 is moderate, with whether a 3-of-5 component overlap implies clinically meaningful cocktail re-design depending on patient-response heterogeneity, which is out of project scope. [src: ibd_phage_targeting]
+### Consequence for trial screening
+
+A trial that screens patients into phage-cocktail arms by ecotype would ideally use routine data. H1c's nominal AUC passes that bar. The UC Davis translation shows the classifier cannot separate E1 from E3 without metagenomics. [src: ibd_phage_targeting]
+
+Trial design therefore needs stool metagenomics as a screening step. Two alternatives are named. One is a rapid qPCR panel on ecotype-defining species, which is follow-up scope. The other is better training data to boost the within-IBD signal. When this clinical-classifier analysis was written, that option was described as awaiting HMP2 MetaPhlAn3 ingestion and HMP2 + Franzosa medication metadata. Improving within-IBD classifier training therefore remains a possible extension. The report's later Pillar 2 strengthening work (section 5f, NB04h) did obtain HMP2 MetaPhlAn3 profiles for external replication, so HMP2 profiles are no longer unavailable for analysis. [src: ibd_phage_targeting]
+
+See also [[concepts/ecotype-aware-per-patient-phage-cocktail-design-and-state-dependent-dosing]] and [[entities/uc-davis-kuehl-wgs-crohn-s-disease-cohort]].
+
+## Ecotype-specific target sets and Tier-A candidates in E1 and E3
+
+The report asked whether Crohn's disease (CD) target sets differ between microbiome ecotypes, and which species are ecotype-specific Tier-A candidates in E1 and E3. A permutation test supports ecotype-specific targeting. E1 yields 51 Tier-A candidates from two sub-studies. E3 yields 40 candidates from a single study and stays provisional. [src: ibd_phage_targeting]
+
+### Ecotype-specific targeting (H2b)
+
+H2b is supported at high confidence. Under 200 random-label permutations, Jaccard(top-30 E1, top-30 E3) had a null mean of 0.785 ± 0.054. The observed Jaccard was 0.104, with empirical p = 0.000. The report replaced NB04's earlier Jaccard = 0.14 framing. That value was near the random-overlap baseline of about 0.10 for top-30 of about 300 filtered species, and it had no reference distribution. The conclusion survives, but the old statistic does not. [src: ibd_phage_targeting]
+
+### Design of the NB04e meta-analysis
+
+NB04e stratifies the within-substudy CD-versus-nonIBD contrast by ecotype before meta-analysis. This tests whether the canonical CD signature differs by ecotype. It also gives Tier-A lists that are structurally free of leakage. It uses the 4 IBD sub-studies that carry both CD and nonIBD: HallAB_2017, LiJ_2014, IjazUZ_2017 and NielsenHB_2014. [src: ibd_phage_targeting]
+
+Three substudy-by-ecotype cells meet the bar of at least 10 CD and at least 10 nonIBD samples [src: ibd_phage_targeting]:
+
+| Ecotype | Sub-study | CD | nonIBD |
+|---|---|---|---|
+| E1 | HallAB_2017 | 67 | 41 [src: ibd_phage_targeting] |
+| E1 | NielsenHB_2014 | 15 | 239 [src: ibd_phage_targeting] |
+| E3 | HallAB_2017 | 22 | 31 [src: ibd_phage_targeting] |
+
+E0 and E2 are not viable. They are healthy-cohort ecotypes with no nonIBD samples from IBD studies. E1 is meta-viable across two sub-studies, while E3 rests on HallAB_2017 alone. [src: ibd_phage_targeting]
+
+### E1 Tier-A (51 candidates)
+
+E1 Tier-A has 51 candidates from HallAB_2017 and NielsenHB_2014 (82 CD / 280 nonIBD). All are 100 % sign-concordant, with FDR < 0.10 and pooled CLR-Δ > 0.5. The report calls the list classical CD pathobionts. It says the list is not the ecotype-marker commensals that NB04's within-ecotype differential abundance spuriously produced. [src: ibd_phage_targeting] The top ten are:
+
+| Rank | Species | CLR-Δ | FDR |
+|---|---|---|---|
+| 1 | Mediterraneibacter gnavus | +4.85 | 2e-12 [src: ibd_phage_targeting] |
+| 2 | Streptococcus salivarius | +3.26 | 2e-9 [src: ibd_phage_targeting] |
+| 3 | Streptococcus thermophilus | +2.69 | 4e-6 [src: ibd_phage_targeting] |
+| 4 | Erysipelatoclostridium innocuum | +2.65 | 4e-7 [src: ibd_phage_targeting] |
+| 5 | Streptococcus parasanguinis | +2.44 | 2e-6 [src: ibd_phage_targeting] |
+| 6 | Enterocloster asparagiformis | +2.41 | 2e-9 [src: ibd_phage_targeting] |
+| 7 | Intestinibacter bartlettii | +2.36 | 3e-5 [src: ibd_phage_targeting] |
+| 8 | Hungatella symbiosa | +2.23 | 1e-5 [src: ibd_phage_targeting] |
+| 9 | Gordonibacter pamelaeae | +2.18 | 2e-5 [src: ibd_phage_targeting] |
+| 10 | Erysipelatoclostridium ramosum | +2.16 | 4e-6 [src: ibd_phage_targeting] |
+
+The full list is in data/nb04e_within_ecotype_meta.tsv. [src: ibd_phage_targeting]
+
+### Interpretation of E1 candidates
+
+These readings are the report's own interpretation of the E1 list.
+
+- **Oral streptococci.** S. salivarius, S. thermophilus and S. parasanguinis are oral-cavity species. The report reads their CD-stool enrichment as consistent with the oral-gut ectopic-colonization literature. [src: ibd_phage_targeting] It cites S. salivarius as a salivary biomarker for orofacial granulomatosis co-occurring with CD. [src: ibd_phage_targeting] See also [[entities/streptococcus-salivarius]].
+- **S. thermophilus caveat.** It occurs in anti-inflammatory multi-strain probiotics, so its species-level CD enrichment does not establish pathobiont status. NB05 uses strain-level literature and engraftment evidence to disambiguate it. [src: ibd_phage_targeting]
+- **E. innocuum.** The report describes it as a vancomycin-resistant IBD pathobiome. It is linked to creeping-fat formation and intestinal strictures in CD, and to reduced UC remission rates, with FMT under evaluation as an intervention. [src: ibd_phage_targeting] Among E1 Tier-A candidates, it has the strongest stand-alone clinical-association evidence independent of this project's data. [src: ibd_phage_targeting]
+- **Clostridial candidates.** E. asparagiformis, I. bartlettii, H. symbiosa, E. ramosum and the related E. bolteae, E. clostridioformis and E. citroniae belong to the Lachnospiraceae / Erysipelotrichaceae expansion of the Bacteroides-2 dysbiosis subtype that defines E1. [src: ibd_phage_targeting] The report reads their presence as underlying ecology, not ecotype-marker artifact. Within-substudy meta-analysis controls the selection-on-outcome pattern behind the original NB04 E1 list. [src: ibd_phage_targeting]
+- **G. pamelaeae.** It produces urolithins from dietary ellagitannins and increases during microbiome recovery from a dysbiosis-inducing insult. [src: ibd_phage_targeting] The report finds its CD enrichment difficult to interpret as pathobiont activity. At the NB04e stage it flagged the species for Tier-A-A4 protective-analog screening in NB05. [src: ibd_phage_targeting] That was an interim flag. NB05 scoring has since been completed, and its three A4 failures are Anaerostipes hadrus, Clostridium scindens and Roseburia faecis, not G. pamelaeae. [src: ibd_phage_targeting]
+
+### E3 Tier-A (provisional, 40 candidates)
+
+E3 Tier-A has 40 candidates from HallAB_2017 alone (22 CD / 31 nonIBD). [src: ibd_phage_targeting] The top candidates by CLR-Δ are:
+
+- H. symbiosa, +4.64 [src: ibd_phage_targeting]
+- M. gnavus, +4.46 [src: ibd_phage_targeting]
+- B. coccoides, +4.22 [src: ibd_phage_targeting]
+- R. faecis, +4.14 [src: ibd_phage_targeting]
+- C. spiroforme, +4.11 [src: ibd_phage_targeting]
+- S. salivarius, +4.04 [src: ibd_phage_targeting]
+- E. innocuum, +3.68 [src: ibd_phage_targeting]
+
+[[entities/flavonifractor-plautii]] replicates in E3 at +2.26 (FDR 0.02). [src: ibd_phage_targeting]
+
+Blautia wexlerae does not replicate in the stricter E3 × HallAB_2017 test (+0.25, FDR 0.80). It is removed from the NB04d "rock-solid" E3 set, which had relied on cohort-level rather than E3-restricted evidence. [src: ibd_phage_targeting]
+
+The E3 list needs replication in a second cMD-IBD study with both CD and nonIBD in E3. When NB04e was written, that replication was blocked pending ingestion of HMP2 raw data (PENDING_HMP2_RAW). [src: ibd_phage_targeting] NB04h later pulled HMP2 MetaPhlAn3 profiles directly from curatedMetagenomicData. [src: ibd_phage_targeting] Its projection places only 10 of 130 HMP2 subjects in E3, against 106 in E1, so HMP2 cannot provide a second-substudy E3 Tier-A meta-analysis. [src: ibd_phage_targeting] Replication therefore remains blocked by insufficient E3 samples with both diagnosis groups. The E3 list stays provisional until another sub-study supplies at least 10 CD and at least 10 nonIBD E3 samples. [src: ibd_phage_targeting]
+
+## Clostridium scindens paradox, compositional correction and the canonical CD signature
+
+The report asked whether the pooled-analysis call that *Clostridium scindens* is CD-enriched (CD = Crohn's disease) is a real signal or an artifact. In NB00, compositional correction alone did not remove the enrichment. A confound-free within-substudy meta-analysis shows *C. scindens* is CD↑, so the report retracts its earlier "paradox resolved by within-ecotype stratification" claim (H2c). The same meta-analysis recovers the canonical CD signature of pathobionts up and protective commensals down across four IBD (inflammatory bowel disease) sub-studies (242 CD / 369 nonIBD pooled). [src: ibd_phage_targeting]
+
+### The paradox and the compositional test
+
+The preliminary pooled Mann–Whitney analysis called *Clostridium scindens* CD-enriched at log₂FC +2.67. That conflicts with its described protective bile-acid-producing role and its ~79 % prevalence in healthy individuals. The report considered three explanations: compositional artifact, strain heterogeneity, and ecotype mixing in the pooled analysis. [src: ibd_phage_targeting]
+
+NB00 tested the first explanation. It ran a curated battery of 8 protective and 6 reported-pathobiont species under raw relative-abundance Mann–Whitney and under CLR-based Mann–Whitney. [src: ibd_phage_targeting]
+
+- Compositional correction recovered depletion for protective species that raw analysis missed. *F. prausnitzii*, *A. muciniphila*, *R. hominis*, *L. eligens* and *A. rectalis* flipped from nonsignificant (raw) to CD-depleted (CLR). [src: ibd_phage_targeting]
+- *Roseburia intestinalis* flipped from raw CD-enriched to CLR CD-depleted, so the proposed artifact pattern reproduced on a second species. [src: ibd_phage_targeting]
+- The top reported pathobionts *M. gnavus* (*R. gnavus*), *E. bolteae*, *E. lenta* and *H. hathewayi* were CD-enriched under both methods. [src: ibd_phage_targeting]
+- *C. scindens* stayed CD-enriched under both methods (raw log₂FC +5.66; CLR Δ +1.25). NB00 initially concluded that compositional correction alone could not resolve this, leaving strain heterogeneity and ecotype mixing as possible explanations. The later confound-free analysis (see the retraction below) established genuine CD enrichment. [src: ibd_phage_targeting]
+
+The report concludes that pooled relative-abundance Mann–Whitney is systematically under-sensitive for protective-species depletion, because of compositional bias plus pooled-cohort heterogeneity. [src: ibd_phage_targeting]
+
+### Retraction of the within-ecotype resolution
+
+The report first reported *C. scindens* as nonsignificant within ecotypes in NB04. It retracts this: in the NB04c within-IBD-substudy CD-vs-nonIBD meta-analysis, *C. scindens* is CD↑ with pooled CLR-Δ = +1.18, FDR = 1e-8 and 4/4 sign concordance across sub-studies. This result replaces the earlier H2c claim that within-ecotype stratification resolved the paradox. [src: ibd_phage_targeting]
+
+NB04's nonsignificant call came from feature leakage: samples were clustered on taxon abundance, then the same taxon was tested within cluster, which is selection-on-outcome confounding. With leave-one-species-out refitting, *C. scindens* is CD↑ within both E1 and E3 once it is excluded from the clustering input. NB04's nonsignificant *C. scindens* calls in both ecotypes are therefore contradicted. [src: ibd_phage_targeting]
+
+The report no longer treats the enrichment as a paradox. It attributes it to *C. scindens* being more prevalent in the cMD IBD-cohort source studies than in the healthy-cohort source studies. [src: ibd_phage_targeting]
+
+The report also attributes NB04's within-ecotype direction reversals to feature leakage combined with pooled-cohort substudy × diagnosis confounding. Both compositional-bias-aware methods tried on the within-ecotype subsets (CLR-MW and LinDA) share this bias. Agreement between within-ecotype methods alone therefore cannot resolve it. [src: ibd_phage_targeting] See [[concepts/substudy-nesting-and-feature-leakage-in-pooled-cohort-microbiome-comparisons]] and [[entities/clostridium-scindens]].
+
+### The canonical CD signature
+
+Across the four IBD sub-studies (242 CD / 369 nonIBD pooled), the 14-species curated battery gives the expected canonical signature, with strong sign concordance. [src: ibd_phage_targeting] The table below lists 13 of the 14 species; it is partial. Values are pooled CLR-Δ, FDR and sign concordance.
+
+| Species | CLR-Δ | FDR | Sign concordance |
+|---|---|---|---|
+| *Mediterraneibacter gnavus* | +5.13 | ~0 | 4/4 [src: ibd_phage_targeting] |
+| *Eggerthella lenta* | +2.30 | 4e-9 | 4/4 [src: ibd_phage_targeting] |
+| *Escherichia coli* | +1.43 | 2e-4 | 3/4 [src: ibd_phage_targeting] |
+| *Clostridium scindens* | +1.18 | 1e-8 | 4/4 [src: ibd_phage_targeting] |
+| *Enterocloster bolteae* | +1.09 | 3e-6 | 4/4 [src: ibd_phage_targeting] |
+| *Hungatella hathewayi* | +0.92 | 5e-4 | 3/4 [src: ibd_phage_targeting] |
+| *Bilophila wadsworthia* | +0.07 | n.s. | 3/4 [src: ibd_phage_targeting] |
+| *Lachnospira eligens* | −1.01 | 4e-3 | 3/4 [src: ibd_phage_targeting] |
+| *Roseburia intestinalis* | −1.14 | 2e-3 | 4/4 [src: ibd_phage_targeting] |
+| *Akkermansia muciniphila* | −1.30 | 3e-3 | 3/4 [src: ibd_phage_targeting] |
+| *Faecalibacterium prausnitzii* | −1.67 | 9e-8 | 4/4 [src: ibd_phage_targeting] |
+| *Roseburia hominis* | −1.77 | 4e-7 | 4/4 [src: ibd_phage_targeting] |
+| *Coprococcus eutactus* | −3.09 | 4e-15 | 4/4 [src: ibd_phage_targeting] |
+
+*Bilophila wadsworthia* is a null result: its pooled effect is near zero and not significant. [src: ibd_phage_targeting]
+
+The report also retracts NB04's calls that *F. prausnitzii*, *R. hominis* and *L. eligens* were CD↑ within both E1 and E3 (the "Simpson's paradox" of its original section 5). The confound-free analysis finds them CD↓, consistent with their classical protective-commensal role. [src: ibd_phage_targeting]
+
+## Engraftment-confirmed pathobionts as Crohn's disease drivers
+
+Under the report's confound-free contrast, five of the six donor-2708-engraftment pathobionts are enriched in Crohn's disease (CD), and the earlier within-ecotype reading is retracted. The evidence is one contrast, run within IBD substudies, with FDR < 0.10 and at least 66 % sign concordance as the pass criteria. [src: ibd_phage_targeting]
+
+### Five of six pathobionts pass the CD-up test
+
+Under the within-IBD-substudy contrast, which is not stratified by ecotype, five of the six pathobionts pass as CD↑. The effect sizes are below. [src: ibd_phage_targeting]
+
+| Species | Effect | Detail given |
+|---|---|---|
+| [[entities/mediterraneibacter-gnavus|M. gnavus]] | +5.13 | FDR 0, 4/4 [src: ibd_phage_targeting] |
+| [[entities/eggerthella-lenta|E. lenta]] | +2.30 | FDR 4e-9, 4/4 [src: ibd_phage_targeting] |
+| [[entities/escherichia-coli|E. coli]] | +1.43 | FDR 2e-4, 3/4 [src: ibd_phage_targeting] |
+| E. bolteae | +1.09 | FDR 3e-6, 4/4 [src: ibd_phage_targeting] |
+| H. hathewayi | +0.92 | FDR 5e-4, 3/4 [src: ibd_phage_targeting] |
+
+K. oxytoca is the sixth pathobiont. It fell below the prevalence filter, so the contrast did not test it. [src: ibd_phage_targeting]
+
+### Retraction of the within-ecotype reading
+
+The report states that, under the confound-free design, the classical engraftment pathobionts from donor 2708 → P1 → P2 are unambiguously CD-enriched. This is the opposite of what NB04's within-ecotype analysis suggested. The report replaced NB04's within-ecotype results with this result. The earlier results showed CD↓ in ecotype E1 for all five species, and mixed results in E3: [src: ibd_phage_targeting]
+
+- M. gnavus: E1 CD↓ −2.7, E3 CD↑ +1.6. [src: ibd_phage_targeting]
+- E. lenta: E1 CD↓ −2.4, E3 CD↓ −0.8. [src: ibd_phage_targeting]
+- E. coli: E1 CD↓ −1.8, E3 CD↓ −0.9. [src: ibd_phage_targeting]
+- E. bolteae: E1 CD↓ −1.6, E3 n.s. +0.6. [src: ibd_phage_targeting]
+- H. hathewayi: E1 CD↓ −1.4, E3 n.s. −0.1. [src: ibd_phage_targeting]
+
+The report also retracts the NB04 narrative that these pathobionts are ecotype markers and not CD drivers. It now calls them CD drivers under any analysis that controls for study confounding. It attributes the earlier sign reversal to the healthy-control (HC) samples in each ecotype coming from entirely different source studies than the CD samples in the same ecotype. [src: ibd_phage_targeting]
+
+## Confound-free within-substudy design, retraction of NB04 and the stopping rule
+
+The report replaced its original NB04 within-ecotype Crohn's disease (CD) vs healthy-control (HC) analysis with a within-substudy design and retracted two of that analysis's three headline claims. The replacement rests on counts from curatedMetagenomicData, a held-out-species leakage test and a four-criterion stopping rule. The stopping rule had mixed results: two criteria passed and two failed. [src: ibd_phage_targeting]
+
+### Retraction of the original NB04 analysis
+
+The original NB04 analysis (within-ecotype CD-vs-HC CLR Mann–Whitney, committed 2026-04-24 early) is superseded. The report retracts two of its three headline claims. One retracted claim is the NB04 Tier-A list of 33 species (18 in ecotype E1, 15 in E3). [src: ibd_phage_targeting]
+
+The report attributes the retraction to feature leakage. Held-out-species sensitivity Jaccard was E1 = 0.230 and E3 = 0.064, against a > 0.5 leakage-bounded threshold. In an independent confound-free CD-vs-control contrast, 14 of 18 E1 candidates had negative within-substudy effects. The report reads them as ecotype markers, not CD drivers. The report records two generalizable pitfalls from this repair in docs/pitfalls.md: cMD substudy-nesting unidentifiability and feature leakage in cluster-stratified differential abundance (DA). [src: ibd_phage_targeting] See [[concepts/substudy-nesting-and-feature-leakage-in-pooled-cohort-microbiome-comparisons]].
+
+### Why the pooled design fails
+
+[[entities/curatedmetagenomicdata]] (cMD) pools samples across ≈ 51 source studies. In the ecotype-assigned slice of 8,489 samples, 45 sub-studies have ≥ 10 HC and 5 have ≥ 10 CD. Zero sub-studies contain both HC and CD. Healthy samples come from HC-only studies such as LifeLinesDeep_2016, AsnicarF_2021 and YachidaS_2019. CD samples come from IBD-cohort studies: HallAB_2017, VilaAV_2018, LiJ_2014, IjazUZ_2017 and NielsenHB_2014. [src: ibd_phage_targeting]
+
+A pooled CD-vs-HC linear mixed-effects model with a substudy random effect is therefore structurally unidentifiable, because the random effect perfectly predicts diagnosis. The report verified empirically that `statsmodels.mixedlm` silently failed to converge on every battery species under this design. [src: ibd_phage_targeting]
+
+### The replacement design
+
+The identifiable contrast is CD vs nonIBD within IBD sub-studies. Four cMD studies have ≥ 10 CD and ≥ 10 nonIBD (CD/nonIBD counts):
+
+| Study | CD / nonIBD |
+|---|---|
+| HallAB_2017 | 89/73 [src: ibd_phage_targeting] |
+| LiJ_2014 | 76/10 [src: ibd_phage_targeting] |
+| IjazUZ_2017 | 56/38 [src: ibd_phage_targeting] |
+| NielsenHB_2014 | 21/248 [src: ibd_phage_targeting] |
+
+Within each sub-study, CLR-Δ is computed on samples processed the same way by the same group. Inverse-variance weighted meta-analysis then combines sub-studies into a cohort-level effect. Stratifying the contrast by ecotype before meta-analysis gives the ecotype-specific effect. The report asserts that this design has no feature-leakage self-reference, because ecotype partitions the samples and CLR-Δ is computed within each partition across sub-studies. [src: ibd_phage_targeting] See [[entities/clr-based-differential-abundance-analysis]].
+
+The rigor-repair pipeline has four steps. NB04b runs bootstrap CIs, leakage-bound sensitivity, leave-one-out (LOO) refit, a Jaccard permutation null and ecotype stability. NB04c is the confound-free within-IBD-substudy CD-vs-nonIBD meta-analysis with LinDA in pure Python. NB04d is the rigor-controlled stopping rule. NB04e is the within-ecotype × within-substudy CD-vs-nonIBD meta-analysis. NB04_within_ecotype_DA.ipynb is superseded by the notebooks NB04b_analytical_rigor_repair, NB04c_rigor_repair_completion, NB04d_stopping_rule and NB04e_option_A_viability. [src: ibd_phage_targeting]
+
+### Stopping rule
+
+Two criteria passed and two failed.
+
+| Criterion | Threshold | Result |
+|---|---|---|
+| 1. Feature-leakage bound (held-out-species Jaccard) | > 0.5 | 0.230 ✗ (E1), 0.064 ✗ (E3) [src: ibd_phage_targeting] |
+| 2. Ecotype-specific Tier-A (NB04e) | ≥ 3 | E1 51 ✓; E3 40 ✓ (single-study) [src: ibd_phage_targeting] |
+| 3. Engraftment pathobionts, confound-free contrast | ≥ 3 of 6 | 5/5 tested ✓ (cohort-level) [src: ibd_phage_targeting] |
+| 4. Ecotype stability (bootstrap ARI, adjusted Rand index) | > 0.30 | 0.16 ✗ [src: ibd_phage_targeting] |
+
+Criterion 1 fails in both ecotypes. The report concludes that NB04's original within-ecotype Tier-A cannot be trusted directly. It states that the NB04e meta-analysis is structurally immune to this leakage, because its clustering and DA axes are disjoint. [src: ibd_phage_targeting]
+
+Criterion 4 fails. The ecotype framework is marginally stable internally, with ARI 0.13–0.17 across 5 × 80 % subsamples. At this stage the report still treats the framework as usable for downstream stratification, because NB02 projection is deterministic once fit. It is not externally replicated and must be flagged. [src: ibd_phage_targeting]
+
+### Decision for NB05
+
+- **E1:** proceed with the 51-candidate meta-viable Tier-A. It has confound-free, multi-study support, with canonical-pathobiont enrichment at the top. [src: ibd_phage_targeting]
+- **E3:** proceed with caveat, using the 40-candidate single-study Tier-A. Replication is the first follow-up, and HMP2 ingestion is the unblock. [src: ibd_phage_targeting]
+- **Cross-ecotype:** the 5 engraftment-confirmed pathobionts are cross-ecotype candidates. [src: ibd_phage_targeting]
+
+## External HMP2 replication, NB05 phage target scoring and NB06 pathobiont modules
+
+The report's rigor-controlled input to NB05 phage target scoring was checked in an external cohort, scored down to 6 actionable targets, and placed in co-occurrence modules in NB06. External HMP2 (HMP_2019_ibdmdb) replication supports the Tier-A list at 88.2 % sign-concordance, with two named top-20 failures and a stated cross-study caveat on the ecotype framework itself. [src: ibd_phage_targeting]
+
+### Input set and top candidate
+
+The NB05 input is the deduplicated union of E1 meta-viable Tier-A (51), E3 provisional Tier-A (40) and 5 engraftment-confirmed cross-ecotype pathobionts, which gives 71 unique rigor-controlled candidates. [src: ibd_phage_targeting] M. gnavus is the top candidate across all three categories. [src: ibd_phage_targeting] See [[entities/mediterraneibacter-gnavus]].
+
+### External HMP2 replication
+
+The replication data, HMP_2019_ibdmdb, were pulled live using curatedMetagenomicData v3.18 and were not in the cMD_IBD training set. The analysis projected 1,627 samples from 130 subjects onto the K=4 LDA, and 80.4 % of samples had confidence > 0.70. At subject level, ecotype × {CD, UC, nonIBD} gave χ² = 15.61, p = 0.016, so ecotype stratifies disease in HMP2 at significance. [src: ibd_phage_targeting]
+
+E1 Tier-A replicated at 88.2 % sign-concordance, with 45 / 51 candidates CD↑ in both cohorts. The report's summary statement says this includes every top-10 candidate, and lists M. gnavus, S. salivarius, S. thermophilus, E. innocuum, S. parasanguinis, E. asparagiformis, I. bartlettii, H. symbiosa, G. pamelaeae and E. ramosum. [src: ibd_phage_targeting] That summary statement is a slip for S. thermophilus. The report also names two top-20 candidates that failed to replicate: S. thermophilus on effect sign, possibly from cohort-specific dairy exposure, and B. stercoris, which was not significant. S. thermophilus therefore failed sign replication in HMP2. [src: ibd_phage_targeting]
+
+The ecotype framework has real cross-study variance (NB04f LOSO ARI 0.113, where ARI is the adjusted Rand index), although the operational Tier-A is externally validated. [src: ibd_phage_targeting] See [[concepts/cross-cohort-portability-and-batch-dominance-in-microbiome-and-metabolomic-stratification]].
+
+### NB05 target scores
+
+Applying the A3–A6 criteria to the 71 unique rigor-controlled candidates gave 6 actionable targets with total_score ≥ 2.5. [src: ibd_phage_targeting]
+
+| Target | Score |
+|---|---|
+| Hungatella hathewayi (top-scoring) | 4.0 [src: ibd_phage_targeting] |
+| Mediterraneibacter gnavus | 3.8 [src: ibd_phage_targeting] |
+| Escherichia coli | 3.6 [src: ibd_phage_targeting] |
+| Eggerthella lenta | 3.3 [src: ibd_phage_targeting] |
+| Flavonifractor plautii | 3.3 [src: ibd_phage_targeting] |
+| Enterocloster bolteae | 2.8 [src: ibd_phage_targeting] |
+
+E. coli is associated with MIBiG Colibactin, Yersiniabactin and Enterobactin. Nine Tier-B candidates scored 2.2–2.4. They include S. salivarius (with Salivaricin MIBiG matches), E. asparagiformis, V. parvula and S. parasanguinis. They remain candidates subject to phage-availability promotion in Pillar 4. [src: ibd_phage_targeting]
+
+### NB06 pathobiont modules
+
+CLR+Spearman+Louvain networks on E1_all, E1_CD, E3_all and E3_CD produced 3–7 modules per subnet. In every subnet, 4–5 of the 6 actionable Tier-A candidates co-clustered into a single pathobiont module of 57–84 nodes. The report concludes that multi-target phage cocktails are ecologically appropriate for pathobiont-module members. [src: ibd_phage_targeting]
+
+F. plautii and E. coli show ecotype-specific module membership, relevant to per-patient cocktail specificity in Pillar 5. The report suggests that module-anchor commensals (Butyricicoccus pullicaecorum, Anaerostipes caccae and Lactococcus lactis in E3) may provide functional-driver context for Pillar 3. [src: ibd_phage_targeting]
+
+## Cross-study stability and pathway-feature refit of IBD ecotypes
+
+Three follow-up analyses (NB04f, NB04g, NB04h) tested the ecotype framework and Tier-A claims against cross-study generalization, residual feature leakage and external-cohort replication. This part covers the first two. Leave-one-substudy-out testing failed the report's stability threshold, so the "four reproducible ecotypes" framing needs qualifying. A refit on pathway features recovered the E1 ecotype partly and the others less well. [src: ibd_phage_targeting]
+
+### Leave-one-substudy-out stability (NB04f)
+
+NB04f held out each of the top 8 cMD sub-studies by sample count: LifeLinesDeep_2016, AsnicarF_2021, NielsenHB_2014, VilaAV_2018, LiJ_2014, HallAB_2017, YachidaS_2019 and HansenLBS_2018. For each, it refit K=4 LDA on the remaining samples and projected the held-out samples back. It then Hungarian-aligned the labels and computed the adjusted Rand index (ARI) against the NB01b consensus_ecotype. [src: ibd_phage_targeting]
+
+Mean ARI was 0.113 (range 0.000–0.282), which fails the > 0.30 "stable" threshold. The report calls this more honest than the bootstrap ARI of 0.13–0.17 that NB04b reported. Mean per-sample agreement was 55.0 % (range 16.9 %–85.5 %). The report concludes that the within-cMD ecotype framework is cross-study variable. [src: ibd_phage_targeting]
+
+Sub-studies differed widely:
+
+| Sub-study | Agreement with consensus |
+|---|---|
+| LifeLinesDeep | 85.5 % (ARI 0.21) [src: ibd_phage_targeting] |
+| HansenLBS | 65 % [src: ibd_phage_targeting] |
+| AsnicarF | 38 % [src: ibd_phage_targeting] |
+| VilaAV | 17 % [src: ibd_phage_targeting] |
+
+The report attributes part of the gap to the consensus itself. The NB01b LDA+GMM consensus had only 48.9 % cross-method agreement, so some of the gap is an LDA–consensus disagreement baseline. [src: ibd_phage_targeting]
+
+### Pathway-feature refit (NB04g)
+
+NB04g refit K=4 LDA on fact_pathway_abundance. It used 3,145 CMD_IBD samples and 2,000 top-variance HUMAnN3 pathways after prevalence and informative filtering. It compared the result with the taxon-based consensus_ecotype on the same samples. Agreement was ARI = 0.113 and 50.6 % per sample. [src: ibd_phage_targeting]
+
+Agreement varied by ecotype:
+
+| Ecotype | Agreement | n |
+|---|---|---|
+| E1 | 65.3 % | 1,839 [src: ibd_phage_targeting] |
+| E2 | 47.4 % | 19 [src: ibd_phage_targeting] |
+| E3 | 30.7 % | 1,244 [src: ibd_phage_targeting] |
+| E0 | 0 % | 43 [src: ibd_phage_targeting] |
+
+E0 is the healthy-dominant ecotype and is rare in the CMD_IBD pathway cohort. [src: ibd_phage_targeting]
+
+The report reads the E1 result as the meaningful one: the E1 taxon-ecotype is substantially recoverable from a disjoint pathway feature basis. It reads the ecotype structure as mixed ecological and taxonomic, not purely either. E3 is less recoverable, and together with NB04e's single-study E3 evidence this supports a provisional E3 Tier-A framing. [src: ibd_phage_targeting]
+
+The pathway refit is within-disease only. fact_pathway_abundance covers CMD_IBD and has no healthy-control pathway coverage. [src: ibd_phage_targeting]
+
+## External replication of ecotypes and Tier-A candidates in HMP2
+
+The report projected an independent cohort, HMP2, onto its ecotypes and asked whether the ecotypes stratify disease and whether the E1 Tier-A phage-target candidates replicate there. Both held: projected ecotypes stratified diagnosis (χ² = 15.61, p = 0.016), and 45 of 51 E1 Tier-A candidates (88.2 %) were sign-concordant. The report concludes the NB05 Tier-A list is validated and the cross-study-variable ecotype framework is externally usable. [src: ibd_phage_targeting]
+
+### Cohort and projection
+
+HMP2 profiles came from curatedMetagenomicData v3.18 (see [[entities/curatedmetagenomicdata]]). They comprised 1,627 samples, 130 subjects and 582 species, with 255/335 training-feature overlap after synonymy. HMP2 (`HMP_2019_ibdmdb`) was absent from the CMD_IBD training substudy list. It is therefore a held-out cohort that uses the same MetaPhlAn3 classifier namespace as the training data. The report states that this avoids the Kaiju–MetaPhlAn3 fragility that affects the UC Davis GMM projection. [src: ibd_phage_targeting]
+
+Projection confidence was high: the median maximum LDA posterior was 0.861, and 80.4 % of samples had a maximum posterior above 0.70. [src: ibd_phage_targeting]
+
+At subject level (n=130), HMP2 concentrated in E1 (106 subjects, 82 %), with E2 at 11, E3 at 10 and E0 at 3. The report notes that HMP2 skews more toward E1 than cMD, whose distribution is more balanced between E1 and E3. It suggests this likely reflects HMP2's recruitment of newly diagnosed or milder IBD rather than flare-dominated severe disease. [src: ibd_phage_targeting]
+
+Subject-level ecotype stratified CD (Crohn's disease), UC and nonIBD diagnosis (χ² = 15.61, p = 0.016). [src: ibd_phage_targeting]
+
+### Tier-A replication in E1
+
+The test compared CD with nonIBD CLR-Δ per species within HMP2-projected E1 samples (593 CD / 337 nonIBD) and cross-referenced the 51-candidate NB04e E1 Tier-A list. Of these, 45 / 51 (88.2 %) were sign-concordant, with both CD-positive. [src: ibd_phage_targeting]
+
+Top replicators, with HMP2 effect and FDR:
+
+| Species | Effect | FDR |
+|---|---|---|
+| M. gnavus | +1.08 | 3e-13 [src: ibd_phage_targeting] |
+| E. asparagiformis | +0.89 | 1e-21 [src: ibd_phage_targeting] |
+| H. symbiosa | +1.18 | 6e-22 [src: ibd_phage_targeting] |
+| E. innocuum | +0.28 | 4e-16 [src: ibd_phage_targeting] |
+| E. bolteae | +1.27 | 2e-18 [src: ibd_phage_targeting] |
+| E. clostridioformis | +1.04 | 2e-21 [src: ibd_phage_targeting] |
+
+See also [[entities/mediterraneibacter-gnavus]].
+
+### Failures to replicate
+
+Only 2 of the top 20 E1 Tier-A candidates failed: S. thermophilus and Bacteroides stercoris. S. thermophilus was sign-discordant, with a slightly negative HMP2 E1 effect. The report suggests this potentially reflects differential dairy exposure in HMP2 versus the HallAB/NielsenHB cohorts. B. stercoris was sign-discordant and not significant. [src: ibd_phage_targeting]
+
+### Caveats
+
+The report calls the ecotype-reproducibility caveat honestly stated but bounded: the framework varies across studies, yet remains externally usable. The dairy-exposure explanation for S. thermophilus and the milder-disease explanation for the E1 skew are the report's suggestions, not tested results. [src: ibd_phage_targeting]
+
+### Methods
+
+The workflow used notebooks NB04f, NB04g and NB04h. HMP2 was pulled with `pull_hmp2_metaphlan3.R` against curatedMetagenomicData v3.18. [src: ibd_phage_targeting]
+
+## NB05 Tier-A scoring and prioritized phage-target list
+
+NB05 scored 71 unique rigor-controlled IBD (inflammatory bowel disease) target candidates on four criteria (A3–A6) and found 6 actionable targets, with Hungatella hathewayi ranked first. For Enterocloster bolteae, the initial NB05 catalog lookup found no BGC hit and flagged this as a potential blind spot. The report's later NB08a section (BGC × pathobiont enrichment, H3c) supersedes that observation with a detected E. bolteae BGC repertoire. [src: ibd_phage_targeting]
+
+### Candidate set and scoring criteria
+
+Total Tier-A score is A3/5 + A4 + A5 + A6, with range 0–4 and an actionable threshold of 2.5. [src: ibd_phage_targeting]
+
+- **A3, literature and cohort CD (Crohn's disease) association (0–5).** It counts five independent signals: the confound-free meta-analysis, HMP2 external replication, the Kumbhari differential reference, UHGG-indexed IBD associations and curated phage-biology targets. [src: ibd_phage_targeting] The Kumbhari signal uses log₂FC > 0.5 and FDR < 0.10. [src: ibd_phage_targeting] A3 scores are 0 for 13 candidates, 1 for 22, 2 for 25, 3 for 5, 4 for 5 and 5 for 1. [src: ibd_phage_targeting]
+- **A4, protective-analog exclusion (0 or 1).** A candidate fails if its within-IBD-substudy CD-versus-nonIBD effect is negative or if it is on the curated protective-species list. [src: ibd_phage_targeting] That list holds F. prausnitzii, A. muciniphila, R. intestinalis, R. hominis, L. eligens, A. rectalis, C. scindens, C. eutactus, B. adolescentis and B. longum. [src: ibd_phage_targeting] Three candidates fail: Anaerostipes hadrus with a −0.32 confound-free effect [src: ibd_phage_targeting], Clostridium scindens because it is on the protective list [src: ibd_phage_targeting], and Roseburia faecis with a −2.74 effect. [src: ibd_phage_targeting]
+- **A5, engraftment or strain adaptation (0, 0.5 or 1).** The 5 donor-2708-engraftment pathobionts (M. gnavus, E. lenta, E. coli, E. bolteae, H. hathewayi) get 1.0. [src: ibd_phage_targeting] Kumbhari strain-competition disease dominance or an IBD-adapted-strain gene signal gets 0.5. [src: ibd_phage_targeting] Three candidates reach the 0.5 tier: A. hadrus, B. cellulosilyticus and F. plautii. [src: ibd_phage_targeting]
+- **A6, BGCs.** BGC counts come from ref_bgc_catalog, with synonymy-inverted matching so that pre-GTDB names such as "Ruminococcus gnavus" match canonical Mediterraneibacter gnavus. [src: ibd_phage_targeting] A candidate scores 1.0 if at least one BGC contains CD-enriched CB-ORFs (effect > 0.5 and FDR < 0.05 in ref_cborf_enrichment). [src: ibd_phage_targeting] Fourteen candidates score 1.0. [src: ibd_phage_targeting]
+
+The A6 examples below are the initial NB05 lookup counts used as scoring inputs. They are not the later genomic repertoire counts the report gives in its NB08a section (BGC × pathobiont enrichment, H3c). [src: ibd_phage_targeting]
+
+| Candidate | BGCs (NB05 lookup) | Detail |
+|---|---|---|
+| M. gnavus | 39 | 26 CD-enriched CB-ORFs, the largest count at NB05 scoring [src: ibd_phage_targeting] |
+| E. coli | 93 | MIBiG matches to Colibactin, Yersiniabactin, Enterobactin [src: ibd_phage_targeting] |
+| S. salivarius | 98 | Salivaricin 9, Salivaricin A, Cochonodin I [src: ibd_phage_targeting] |
+| S. parasanguinis | 51 | 11 CD-enriched [src: ibd_phage_targeting] |
+| H. hathewayi | 6 | 4 CD-enriched [src: ibd_phage_targeting] |
+
+### Actionable targets
+
+Six of the 71 scored candidates pass the 2.5 threshold. [src: ibd_phage_targeting] Candidates with their own pages: [[entities/mediterraneibacter-gnavus]], [[entities/escherichia-coli]], [[entities/eggerthella-lenta]], [[entities/flavonifractor-plautii]]. The BGC figures in the table are NB05 scoring inputs, not the later NB08a repertoire results. [src: ibd_phage_targeting]
+
+| Rank | Candidate | Total | Membership and support |
+|---|---|---|---|
+| 1 | Hungatella hathewayi | 4.0 | E1 and engraftment; all 5 A3 signals pass; at NB05 scoring, 6 BGCs with 4 CD-enriched CB-ORFs [src: ibd_phage_targeting] |
+| 2 | Mediterraneibacter gnavus | 3.8 | E1, E3_prov and engraftment; 4/5 A3; at NB05 scoring, 39 BGCs with 26 CD-enriched CB-ORFs, linked to the inflammatory glucorhamnan mechanism [src: ibd_phage_targeting] |
+| 3 | Escherichia coli | 3.6 | E1 and engraftment; at NB05 scoring, MIBiG matches to Colibactin, Yersiniabactin, Enterobactin [src: ibd_phage_targeting] |
+| 4 | Eggerthella lenta | 3.3 | E1 and engraftment; 4/5 A3 [src: ibd_phage_targeting] |
+| 5 | Flavonifractor plautii | 3.3 | E1 and E3_prov; Kumbhari strain competition and a BGC with CD-enriched CB-ORFs [src: ibd_phage_targeting] |
+| 6 | Enterocloster bolteae | 2.8 | E1 and engraftment; supported by engraftment, with no BGC hit in the initial NB05 catalog lookup [src: ibd_phage_targeting] |
+
+The no-hit result for E. bolteae was a gap in the initial NB05 catalog lookup, which NB05 flagged as a potential blind spot. The report's NB08a section supersedes it with a detected BGC repertoire for E. bolteae. [src: ibd_phage_targeting]
+
+### Tier-B candidates
+
+The sub-threshold Tier-B candidates score 2.2–2.4: Enterocloster asparagiformis, Streptococcus salivarius, E. citroniae, E. clostridioformis, Blautia coccoides, Veillonella atypica, S. parasanguinis, Actinomyces oris and V. parvula. They have BGC evidence, pass A4 and have A3 = 1–2 signals, but lack direct engraftment or strain-adaptation evidence. The report allows Pillar 4 phage-targetability scoring to promote any of them on B-tier phage-availability evidence. [src: ibd_phage_targeting]
+
+### Hand-off and status
+
+The scored TSV data/nb05_tier_a_scored.tsv is the authoritative hand-off to NB06 co-occurrence networks and Pillar 4 phage-target scoring. The report declares Pillar 2 fully closed after four steps: rigor-controlled Tier-A analysis, external replication on HMP2, prioritization of 6 actionable targets of 71, and mapping of a single pathobiont co-occurrence module. It treats the scored, module-assigned and hub-ranked Tier-A targets as the complete input package for phage-availability analysis (Pillar 4) and UC Davis per-patient cocktail drafts (Pillar 5). [src: ibd_phage_targeting]
+
+NB05 was run through run_nb05.py rather than nbconvert because of an environment-specific numpy.bool serialization issue when saving the notebook. The report regards the outputs pre-populated in the committed notebook as authoritative. [src: ibd_phage_targeting]
+
+## H3 falsifiability framework and sub-hypothesis verdicts
+
+The report tests its H3 falsifiability framework in twelve Pillar 3 notebooks. They span pathway, BGC, metabolite, strain and serology granularities, plus a multi-omics joint factor pilot. All 8 H3 sub-hypotheses received formal verdicts. The score is 5 SUPPORTED + 1 PARTIALLY SUPPORTED + 2 PARTIAL + 1 NOT SUPPORTED. The two PARTIAL verdicts have different causes. H3e's PARTIAL reflects a structural single-cohort caveat. H3a-new's PARTIAL rests on evidence: NB09c rejected cross-feeding, and the report reframed the coupling as shared-environment co-occurrence. [src: ibd_phage_targeting]
+
+### Verdict table
+
+| Sub-hypothesis | Notebook | Verdict | Key numbers |
+|---|---|---|---|
+| H3a (a): within-IBD-substudy CD-vs-nonIBD pathway differential abundance | NB07a | SUPPORTED | 52 CD-up MetaCyc pathways, perm-null mean 0.077 [src: ibd_phage_targeting] |
+| H3a (b): CD-up pathways concentrate in IBD-mechanism MetaCyc class themes | NB07_v1.8 | SUPPORTED | iron/heme dominant theme OR=8.1 (FDR 7e-6) [src: ibd_phage_targeting] |
+| H3a (c): pathway-pathobiont attribution recapitulates known mechanism biology | NB07a | SUPPORTED | 137 pairs at \|ρ_meta\|>0.4 [src: ibd_phage_targeting] |
+| H3a-new: module-anchor commensal × pathobiont metabolic coupling | NB07c + NB09c | PARTIAL, reframed as shared-environment | only 7 strict triangles [src: ibd_phage_targeting] |
+| H3b: Kumbhari strain-adaptation gene content separates disease- from health-adapted strains | NB10a | SUPPORTED | IBD-biased adaptation OR=1.38 (p=2.4e-6) [src: ibd_phage_targeting] |
+| H3c: BGC-encoded inflammatory mediators localize to a minority of Tier-A pathobionts | NB08a | PARTIALLY SUPPORTED | iron-siderophore OR=44, genotoxin OR=234 [src: ibd_phage_targeting] |
+| H3d-DA: CD-up metabolite signatures concentrate in IBD-relevant chemical classes | NB09a | SUPPORTED | polyamines OR=14.6, long-chain PUFAs OR=7.9 [src: ibd_phage_targeting] |
+| H3d-clust: metabolite clustering is more stable cross-cohort than taxonomy | NB09d | NOT SUPPORTED | cross-cohort LOSO ARI=0.000 [src: ibd_phage_targeting] |
+| H3e: antibody titers correlate with Tier-A pathobiont abundance | NB11 | PARTIAL | top \|r\|=0.31 (FDR 0.40) [src: ibd_phage_targeting] |
+
+### Supported sub-hypotheses
+
+Pathway-level and metabolite-level differential-abundance hypotheses held up. NB07a found 52 CD-up MetaCyc pathways against a permutation-null mean of 0.077. Iron/heme was the dominant theme, with OR=8.1 (FDR 7e-6). NB07a reported 137 pathway-pathobiont pairs at |ρ_meta|>0.4, including heme with [[entities/escherichia-coli|Escherichia coli]] at ρ=0.640. [src: ibd_phage_targeting]
+
+For H3b, NB10a reported IBD-biased adaptation enrichment of OR=1.38 (p=2.4e-6) and housekeeping depletion of OR=0.62 (p=6.4e-20). For H3d-DA, NB09a reported polyamines at OR=14.6 and long-chain PUFAs at OR=7.9, in 50 CD vs 26 nonIBD subjects. [src: ibd_phage_targeting]
+
+### Partial and unsupported sub-hypotheses
+
+H3c was only partially supported. The iron-siderophore (OR=44) and genotoxin (OR=234) signals were restricted to E. coli within the Tier-A core. [src: ibd_phage_targeting]
+
+For H3a-new, NB09c rejected cross-feeding. It found only 7 strict triangles, and lactate associations had opposite sign for A. caccae versus the pathobionts. The report therefore reframed the coupling as shared-environment. It concludes that paired sample-level metabolite-metagenomics can disambiguate cross-feeding from shared-environment effects. [src: ibd_phage_targeting] See [[concepts/pathobiont-co-occurrence-modules-versus-cross-feeding-with-commensals]].
+
+H3d-clust was NOT SUPPORTED. Cross-cohort LOSO ARI (adjusted Rand index) was 0.000, with cohort batch dominating, so taxonomy remains the primary ecotype framework. The report concludes that m/z-bridge metabolite-feature clustering requires batch correction. [src: ibd_phage_targeting] See [[concepts/cross-cohort-portability-and-batch-dominance-in-microbiome-and-metabolomic-stratification]].
+
+H3e received a PARTIAL verdict, with top |r|=0.31 at FDR 0.40. The report calls its single-cohort limitation structural under plan v1.7. [src: ibd_phage_targeting]
+
+### Supporting analyses
+
+NB09b provides a cross-cohort metabolomics bridge to FRANZOSA_2019. NB09d tests metabolite-feature ecotype stability. The NB07d multi-omics CCA pilot recapitulates the entire CD-vs-nonIBD signal in a single joint factor. [src: ibd_phage_targeting]
+
+## Cross-corroborated iron and bile-acid mechanism narratives
+
+The Pillar 3 closure synthesis reports two independent six-line cross-corroboration narratives, one on iron acquisition and one on bile-acid 7α-dehydroxylation. The report says each narrative demonstrates one biological claim across multiple analytical granularities. [src: ibd_phage_targeting] The first five lines of each narrative are listed notebook results, and the sixth line is literature. The bile-acid narrative includes a null result and several small correlations, which are noted below.
+
+### Iron and heme narrative centred on Escherichia coli
+
+The six lines point to [[entities/escherichia-coli]] as the carrier of iron biology in Crohn's disease (CD). They span a database match, sample-level and cohort-level pathway results, and genomic content. [src: ibd_phage_targeting]
+
+- Database match: NB05 §5g matches E. coli to Yersiniabactin, Enterobactin and Colibactin in MIBiG. [src: ibd_phage_targeting]
+- Sample-level pathway by species: NB07a §c associates heme biosynthesis with E. coli at ρ=0.640. [src: ibd_phage_targeting]
+- Cohort-level pathway class: NB07 v1.8 §9 finds the iron/heme MetaCyc-class theme dominant among CD-up pathways (OR=8.1, FDR 7e-6). [src: ibd_phage_targeting]
+- Species concentration: NB07c §2 finds iron-pathway covariation concentrated on E. coli, with mean ρ=0.45 versus 0.13 for A. caccae. [src: ibd_phage_targeting]
+- Genomic content: NB08a §2 finds iron-siderophore BGCs 44× enriched in the Tier-A core, driven entirely by E. coli's 54 iron MIBiG BGCs. [src: ibd_phage_targeting]
+- Literature: the report ties this to Dalmasso 2021 (yersiniabactin), Prudent 2021 (LF82 phagolysosomal survival), Dogan 2014 (adherent-invasive E. coli, AIEC, iron-pathway enrichment), Veziant 2016 (colibactin-CRC) and Dubinsky 2022 (IBD E. coli genomic adaptations). [src: ibd_phage_targeting]
+
+See [[concepts/iron-acquisition-as-an-aiec-specific-genomic-specialization-in-crohn-s-disease]] for the wider question.
+
+### Bile-acid 7α-dehydroxylation narrative
+
+The report names F. plautii, E. lenta and E. bolteae as active 7α-dehydroxylating species in the CD pathobiont module. [src: ibd_phage_targeting] Its lines combine tiering, a pathway result, a substrate-pool result, paired correlations and a null.
+
+- Tiering: NB05 places [[entities/flavonifractor-plautii]], [[entities/eggerthella-lenta]] and E. bolteae in actionable Tier-A. [src: ibd_phage_targeting]
+- Pathway: the stratified-pathway analysis (NB07b, "8. NB07b — Stratified-pathway DA per Tier-A-core species") gives F. plautii 0 CD-up and 2 CD-down pathways. The NB07 v1.8 H3a (b) retest also gives F. plautii 0 CD-up pathways. The narrative's pathway line therefore does not rest on a CD-up F420-bile-acid pathway in F. plautii. [src: ibd_phage_targeting]
+- Substrate pool: NB09a §12 finds tauro-α/β-muricholate and free taurine CD-up at subject level, which the report reads as substrate-pool elevation. [src: ibd_phage_targeting]
+- Paired substrate-product signatures (NB09c §13): F. plautii correlates with cholate at ρ=−0.26 and lithocholate at ρ=+0.15. [src: ibd_phage_targeting] E. bolteae correlates with deoxycholate at ρ=+0.17 and lithocholate at ρ=+0.18. [src: ibd_phage_targeting] E. lenta correlates with ketodeoxycholate at ρ=−0.14. [src: ibd_phage_targeting]
+- Null result: NB10a finds 0 FDR-passing strain-adaptation genes for F. plautii. The report reads this as a species-abundance-mediated mechanism, with no within-species escape route through gene-content selection. [src: ibd_phage_targeting]
+- Literature: Franzosa 2019 (canonical IBD bile-acid 7α-dehydroxylation deficit) and Devlin & Fischbach 2015 (bai operon mechanism in Clostridium scindens-like bacteria). [src: ibd_phage_targeting]
+
+See [[concepts/bile-acid-7-dehydroxylation-deficit-and-the-ecological-cost-of-targeting-bile-acid-transforming-species]] for the ecological cost of targeting these species.
+
+## Tier-A pathobiont profiles and phage-target design framework
+
+The report profiles six Tier-A pathobionts (species scored for phage targeting). It also sets out a design framework that turns those profiles into per-ecotype target lists and per-patient cocktails. The profiles come from a closure synthesis of two mechanism narratives. They give each species a Tier-A score, an iron-specialization call, a bile-acid-network status, a mediation mechanism and a phage priority tier. [src: ibd_phage_targeting]
+
+### Tier-A species profiles
+
+Hungatella hathewayi, Mediterraneibacter gnavus and Escherichia coli get Tier-1 priority, and Flavonifractor plautii, Enterocloster bolteae and Eggerthella lenta get Tier-2. The Tier-2 species are active or partial 7α-dehydroxylators, which carries a bile-acid coupling cost. [src: ibd_phage_targeting] See [[concepts/bile-acid-7-dehydroxylation-deficit-and-the-ecological-cost-of-targeting-bile-acid-transforming-species]] and [[concepts/pathobiont-target-prioritization-for-ibd-phage-therapy]].
+
+| Species | Tier-A score | Iron specialization | Bile-acid role | Mediation | Priority |
+|---|---|---|---|---|---|
+| Hungatella hathewayi | 4.0 | none | not in network | species abundance plus within-carrier biosynthesis-up/sugar-down shift | Tier-1, low bile-acid cost [src: ibd_phage_targeting] |
+| Mediterraneibacter gnavus | 3.8 | none | not in network | species abundance | Tier-1, low bile-acid cost [src: ibd_phage_targeting] |
+| Escherichia coli | 3.6 | dominant (Yersiniabactin/Enterobactin/Colibactin) | not in network | strain content, AIEC (adherent-invasive Escherichia coli) subset | Tier-1 with strain resolution, low bile-acid cost [src: ibd_phage_targeting] |
+| Flavonifractor plautii | 3.3 | weak | active 7α-dehydroxylator | species abundance | Tier-2, highest bile-acid cost [src: ibd_phage_targeting] |
+| Eggerthella lenta | 3.3 | none | partial 7α-dehydroxylator | drug metabolism | Tier-2, moderate bile-acid cost [src: ibd_phage_targeting] |
+| Enterocloster bolteae | 2.8 | none | active 7α-dehydroxylator | mixed | Tier-2, moderate bile-acid cost [src: ibd_phage_targeting] |
+
+### Species notes
+
+**H. hathewayi** has the highest score, and the report says broad targeting is acceptable. [src: ibd_phage_targeting]
+
+**[[entities/mediterraneibacter-gnavus|M. gnavus]]**: The report calls its mucin-degradation mechanism well characterized and describes it as a mucin-glucorhamnan producer per Henke 2019. The report labels its mechanism species-abundance-mediated. Notebook NB10a (the Kumbhari strain-adaptation gene predictor) did not test it, because M. gnavus is not in the Kumbhari panel; among the six Tier-A species only F. plautii was tested there. [src: ibd_phage_targeting]
+
+**[[entities/escherichia-coli|E. coli]]**: Its strain-content mediation rests on within-carrier Crohn's disease (CD)-down results in NB07b and 54 iron MIBiG clusters in NB08a. The report requires strain-resolved targeting of the pks/Yersiniabactin/Enterobactin-positive AIEC subset. [src: ibd_phage_targeting] See [[concepts/iron-acquisition-as-an-aiec-specific-genomic-specialization-in-crohn-s-disease]].
+
+**[[entities/flavonifractor-plautii|F. plautii]]**: Its 7α-dehydroxylator status rests on NB09c §13 correlations (ρ × cholate=−0.26, × lithocholate=+0.15). NB10a gives an informative null for its species-abundance mediation. The report says depletion shifts the bile-acid pool toward inflammatory primary tauro-conjugated forms. It suggests considering co-administered UDCA or a bile-acid-binding agent. [src: ibd_phage_targeting]
+
+**E. bolteae**: NB09c correlations are ×deoxycholate=+0.17 and ×lithocholate=+0.18. [src: ibd_phage_targeting]
+
+**[[entities/eggerthella-lenta|E. lenta]]**: Its partial 7α-dehydroxylation rests on NB09c ×ketodeoxycholate=−0.14. Its drug-metabolism mechanism involves Cgr2 (Koppel 2018), with NB08a CB-ORF CD-DOWN 54%. Because its primary CD association is non-BGC drug metabolism, the report suggests strain resolution may not be required. [src: ibd_phage_targeting]
+
+### Design framework
+
+1. **Ecotype assignment.** Stool MetaPhlAn3 data are projected onto the ecotypes (NB02-style) to give E0, E1 or E3. E2 is absent in active CD. [src: ibd_phage_targeting]
+2. **Per-ecotype target lists** (NB04e + NB06). The E1_CD module 0 list has H. hathewayi, F. plautii, E. bolteae, E. lenta and M. gnavus. [src: ibd_phage_targeting] The E3_CD module 1 list has E. lenta, H. hathewayi, E. coli and M. gnavus. [src: ibd_phage_targeting] F. plautii is E1-specific and E. coli is E3-specific. [src: ibd_phage_targeting]
+3. **Phage availability** (Pillar 4, NB12+). Availability was assessed through literature curation, E. coli susceptibility data in [[entities/phagefoundry|PhageFoundry]] and endogenous phageome evidence. PhageFoundry covers only E. coli among the six targets. Queries of external phage databases (INPHARED, IMG/VR) remain out-of-scope future work, so matching of all Tier-1 and Tier-2 candidates to phages is not complete. E. coli AIEC has direct phage-therapy precedent (Galtier 2017). [src: ibd_phage_targeting] See [[concepts/phage-availability-for-gut-pathobionts-and-the-gut-anaerobe-phage-gap]].
+4. **Per-patient cocktail draft** (Pillar 5, NB15+). It covers the 23 UC Davis patients, combining ecotype, Tier-A profile, bile-acid coupling cost annotations and medication harmonization. [src: ibd_phage_targeting] Patient 6967's longitudinal E1 ↔ E3 shift is the central per-patient stability test. [src: ibd_phage_targeting] See [[concepts/ecotype-aware-per-patient-phage-cocktail-design-and-state-dependent-dosing]] and [[entities/uc-davis-kuehl-wgs-crohn-s-disease-cohort]].
+
+The report states that the H3 framework and the CC1 integrative pilot give Pillar 5 a mechanistically grounded multi-attribute decision framework, not a single-axis Tier-A score. [src: ibd_phage_targeting]
+
+## Pathway differential abundance and pathobiont attribution in Crohn's disease
+
+NB07a, the first Pillar 3 notebook, tested differential abundance of MetaCyc pathways between Crohn's disease (CD) and non-IBD samples. It also correlated pathways with Tier-A pathobionts. It judged H3a v1.7 partially supported: 2 of 3 clauses passed, and clause (b) was structurally degenerate rather than a fundamental refutation. Pathway attribution was dominated by [[entities/escherichia-coli]]. One actionable species, E. bolteae, had 0 Tier-A pathway pairs above 0.4. [src: ibd_phage_targeting]
+
+### Design and inputs
+
+NB07a ran under RESEARCH_PLAN.md v1.7 norms, set after adversarial review. Its primary contrast was a within-IBD-substudy CD-vs-nonIBD meta-analysis on HUMAnN3 MetaCyc `fact_pathway_abundance`, restricted to CMD_IBD. For the pathway modality, 3 substudies were robust (HallAB_2017, IjazUZ_2017, NielsenHB_2014) and 1 was a boundary case (LiJ_2014, nonIBD = 10). This replaced the "4 meta-viable" framing that v1.6 had inherited from NB04e's taxonomic-modality counts. VilaAV_2018 was excluded (CD = 216, nonIBD = 0). A 10%-prevalence filter kept 409 of 575 unstratified MetaCyc pathways. [src: ibd_phage_targeting]
+
+### Differential abundance (clause a)
+
+Clause (a) passed. Pathways passing FDR < 0.10 with |effect| > 0.5 numbered 52 CD-up and 22 CD-down, 74 in either direction. The permutation-null mean for the CD-up count was 0.077 ± 0.87, with empirical p < 0.001. [src: ibd_phage_targeting]
+
+### Pathway–pathobiont attribution (clause c)
+
+Clause (c) passed with max |ρ_meta| = 0.797, against a null of 0.177 ± 0.019 (empirical p < 0.001). There were 137 pathway-pathobiont pairs with |ρ_meta| > 0.4, all 100% sign-concordant across the 3 robust substudies. The top 25 pairs were all E. coli pathways, and their biology recapitulated known adherent-invasive E. coli (AIEC) biology. [src: ibd_phage_targeting] Selected top pairs:
+
+| Rank | ρ_meta | Pathway | Context given |
+|---|---|---|---|
+| 1 | 0.797 | GLYOXYLATE-BYPASS | Fat utilization in fasting/inflamed gut; AIEC adaptation to bile-acid environment [src: ibd_phage_targeting] |
+| 5 | 0.725 | PWY-6803 phosphatidylcholine acyl editing | Trimethylamine (TMA) precursor pathway; links to NB05 H. hathewayi A6 [src: ibd_phage_targeting] |
+| 6 | 0.707 | PWY-7385 1,3-propanediol biosynthesis | eut/pdu pathway, a classical AIEC virulence factor [src: ibd_phage_targeting] |
+| 12 | 0.685 | Allantoin degradation to glyoxylate | Purine recycling under inflammation [src: ibd_phage_targeting] |
+| 13 | 0.683 | 2-methylcitrate cycle I | Propionate detoxification [src: ibd_phage_targeting] |
+| 19 | 0.640 | Heme biosynthesis from glycine | Iron metabolism; ties to NB05 E. coli Yersiniabactin MIBiG match [src: ibd_phage_targeting] |
+| 25 | 0.617 | L-arginine degradation II (AST pathway) | AA-decarboxylation, one of the 7 a-priori categories [src: ibd_phage_targeting] |
+
+### Which species carry the signal
+
+E. coli accounted for 105 pairs > 0.4, or 76% of total signal. The other Tier-A counts were H. hathewayi 16, M. gnavus 8, F. plautii 7, E. lenta 1 and E. bolteae 0. The report attributes E. coli's dominance to three factors: a specialized AIEC repertoire well matched to MetaCyc, higher relative-abundance variance, and better HUMAnN3 representation of its genome than of more obligate-anaerobe Tier-A members such as E. lenta and E. bolteae. [src: ibd_phage_targeting]
+
+E. bolteae had zero pathway attribution despite being NB05-actionable. The report hypothesizes that its CD-up signal lies at the BGC level (testable via NB08) or the Kumbhari strain-frequency level (NB10a `fact_strain_competition`) rather than the HUMAnN3-pathway level. [src: ibd_phage_targeting]
+
+### Outputs
+
+The notebook wrote 409 pathways with meta statistics, 2,454 pathway × Tier-A-core species pairs with per-substudy and meta ρ, and the formal H3a v1.7 verdict with all permutation-null statistics. [src: ibd_phage_targeting]
+
+## Category coherence of CD-up pathways (H3a clause b) and iron/heme convergence
+
+The report asked whether CD-up MetaCyc pathways concentrate in a set of seven a-priori IBD-mechanism categories (H3a clause b). Under the v1.7 regex categories the answer was a degenerate failure. The v1.8 retest used a MetaCyc class hierarchy and reversed that verdict. Iron/heme acquisition met the support criteria in the cohort-level test (Fisher's exact test, 12 themes). The report ties the reversal to the category schema, not to new data. [src: ibd_phage_targeting]
+
+### Earlier result: v1.7 regex categories (replaced)
+
+The NB07a clause (b) FAIL came from regex matching: only 44 / 409 background pathways matched the 7 a-priori MetaCyc categories. Only 3 of 52 CD-up pathways fell in those categories, so the test had about zero power, and the null also showed 100% top-3 concentration. The report replaced this verdict with the v1.8 result. At that stage the unstratified CMD_IBD signal did not preferentially load on bile-acid 7α-dehydroxylation, mucin degradation, sulfidogenesis, TMA/TMAO, eut/pdu, polyamine or AA-decarb. Instead it captured broader themes of heme/iron, glyoxylate, fat metabolism and allantoin/purines. [src: ibd_phage_targeting]
+
+NB07b re-tested clause (b) at species resolution, using HUMAnN3 stratified pathways of the form `PWY-XXX|g__species`, which give about 42K pathway-species combinations. It returned NOT SUPPORTED for all 6 Tier-A core species. The report called that verdict structural, because the categories are sparse in per-species repertoires, and not biological. The report replaced this with the v1.8 species-level result, in which *H. hathewayi* has two supported themes across 16 CD-up pathways. Under the v1.7 framing, the combined conclusion was that the 7 categories are too narrow to capture the CD signal at either level. The v1.8 cohort-level retest with 12 themes then supported clause (b). The report described CD-associated pathways as dominated by biosynthesis and niche-shift signals. [src: ibd_phage_targeting]
+
+The report framed these caveats at the time of the v1.7 result, before the v1.8 retest:
+- It treated clause (b) as a follow-up question, not a current refutation. [src: ibd_phage_targeting]
+- It suggested broadening the categories to alternative-electron-acceptor metabolism, iron acquisition and fat-utilization-in-inflammation. [src: ibd_phage_targeting]
+- It proposed that housekeeping pathways shared across genera may dominate the unstratified level, and that species stratification (NB07b) was the appropriate next test. [src: ibd_phage_targeting]
+- It limited the refutation to the v1.7 category set and called for a broader schema derived programmatically from MetaCyc taxonomy. [src: ibd_phage_targeting]
+
+### v1.8 retest with MetaCyc classes
+
+The report traced the v1.7 failure to regex-on-pathway-names limits. Pathways such as PWY-5920 (superpathway of heme biosynthesis from glycine) were silently labelled "0_other" because "heme" and "iron" were not in the regex set. The ModelSEED class hierarchy assigns PWY-5920 to HEME-SYN, Heme-b-Biosynthesis, Cofactor-Biosynthesis and Tetrapyrrole-Biosynthesis. v1.8 uses structured MetaCyc class assignments from ModelSEEDDatabase and expands to 12 IBD-relevant themes. Plan norm N17 now prefers class hierarchy over name-pattern regex, and keeps regex as a sensitivity check. [src: ibd_phage_targeting] See [[concepts/ontology-versus-name-pattern-categorization-in-pathway-enrichment-tests]] and [[entities/metacyc-pathway-class-hierarchy]].
+
+The cohort-level verdict was SUPPORTED. It used per-theme Fisher exact enrichment of CD-up pathways among the NB07a passing pathways, with BH-FDR across themes. A theme counted as supported if FDR < 0.10 and odds ratio (OR) > 1.5. [src: ibd_phage_targeting]
+
+Iron/heme acquisition met the criteria. Its background was 32 / 409 and CD-up 15 / 52 (29 %), against 4.07 expected, with OR 8.11, p 5.8e-7 and FDR 7.4e-6. The report calls it the dominant CD-up biochemical theme, at 8.1× over background and 29 % of CD-up pathways versus 8 % expected. Seven other themes were unsupported at the cohort level: [src: ibd_phage_targeting]
+
+| Theme | Background | CD-up | Expected | OR | p | FDR |
+|---|---|---|---|---|---|---|
+| Anaerobic respiration | 50 | 8 | 6.36 | 1.36 | 0.29 | 1.0 [src: ibd_phage_targeting] |
+| Mucin/glycan/host | 83 | 11 | 10.55 | 1.06 | 0.50 | 1.0 [src: ibd_phage_targeting] |
+| Aromatic AA/chorismate/indole | 22 | 3 | 2.80 | 1.09 | 0.55 | 1.0 [src: ibd_phage_targeting] |
+| Fat metabolism/glyoxylate | 111 | 13 | 14.11 | 0.88 | 0.70 | 1.0 [src: ibd_phage_targeting] |
+| AA decarboxylation | 62 | 7 | 7.88 | 0.85 | 0.71 | 1.0 [src: ibd_phage_targeting] |
+| Purine/pyrimidine recycling | 78 | 7 | 9.92 | 0.63 | 0.91 | 1.0 [src: ibd_phage_targeting] |
+| Polyamine/urea | 90 | 6 | 11.44 | 0.42 | 0.99 | 1.0 [src: ibd_phage_targeting] |
+
+### Iron/heme convergence
+
+The 15 CD-up iron/heme pathways include heme biosynthesis (PWY-5920), heme degradation and siderophore-related pathways. PWY-5920 has ρ = 0.64 with *E. coli* in NB07a. [src: ibd_phage_targeting] At the intermediate stage of the report (its section 9), it read its analyses and the adherent-invasive *E. coli* (AIEC) literature as a four-way convergence on iron biology as the dominant CD pathobiont specialization in this dataset. The report's later closure synthesis extends this to a longer iron-acquisition narrative, so the four-way tally is not its final state. [src: ibd_phage_targeting] Two of the strands are:
+- NB05 MIBiG matches for *E. coli* include the iron siderophores Yersiniabactin and Enterobactin, plus Colibactin from the same pks pathogenicity island. [src: ibd_phage_targeting]
+- Dalmasso 2021, Prudent 2021 and Dogan 2014 all flag iron acquisition as a central AIEC fitness mechanism. [src: ibd_phage_targeting]
+
+See [[concepts/iron-acquisition-as-an-aiec-specific-genomic-specialization-in-crohn-s-disease]] and [[entities/escherichia-coli]].
+
+### Method lesson
+
+The report says ModelSEEDDatabase provides a usable MetaCyc class hierarchy with 90 % coverage of HUMAnN3 outputs, and recommends it over regex as the default for pathway category-enrichment tests. [src: ibd_phage_targeting]
+
+## Species-resolved within-carrier pathway shifts in Tier-A core pathobionts
+
+Within carriers of each Tier-A core species, the report tested Crohn's disease (CD) versus nonIBD pathway shifts. Only Hungatella hathewayi and Escherichia coli showed large within-carrier shifts (33 and 20 passing pathways). The other four species had at most 4 passing pathways each. The 7-category re-test of hypothesis H3a (b) was underpowered or untestable for every species. [src: ibd_phage_targeting] The mechanistic readings below are the report's interpretations.
+
+### Per-species counts
+
+| Species | CD-up | CD-down | H3a (b) status |
+|---|---|---|---|
+| Hungatella hathewayi | 16 | 17 | underpowered; only 1 of 16 CD-up pathways in the 7-category set [src: ibd_phage_targeting] |
+| Mediterraneibacter gnavus | 0 | 0 | untestable; background had only 4 pathways in the 7-category set and no CD-up pathways [src: ibd_phage_targeting] |
+| Escherichia coli | 2 | 18 | underpowered; 0 of 2 CD-up in the 7-category set [src: ibd_phage_targeting] |
+| Eggerthella lenta | 0 | 0 | untestable; background had 3 pathways in the 7-category set [src: ibd_phage_targeting] |
+| Flavonifractor plautii | 0 | 2 | underpowered; 0 of 0 CD-up in the 7-category set [src: ibd_phage_targeting] |
+| Enterocloster bolteae | 1 | 3 | untestable; background had 3 pathways in the 7-category set [src: ibd_phage_targeting] |
+
+The NB07b output holds 621 species-pathway × meta rows, with per-species verdicts in a separate JSON file. [src: ibd_phage_targeting]
+
+### Hungatella hathewayi
+
+H. hathewayi showed a coherent within-carrier shift between biosynthesis and degradation in CD versus nonIBD, across 33 passing pathways. [src: ibd_phage_targeting] The effect sizes and FDRs of the leading pathways are below.
+
+| Direction | Pathway | Effect | FDR |
+|---|---|---|---|
+| CD-up | Pentose phosphate pathway | +1.18 | 1.6e-5 [src: ibd_phage_targeting] |
+| CD-up | Glycolysis IV (plant cytosol) | +0.94 | 1.0e-3 [src: ibd_phage_targeting] |
+| CD-up | Chorismate biosynthesis I | +0.86 | 1.6e-6 [src: ibd_phage_targeting] |
+| CD-up | Purine nucleobases degradation | +0.89 | 2.6e-4 [src: ibd_phage_targeting] |
+| CD-down | Pyrimidine deoxyribonucleosides salvage | −1.51 | 2.4e-7 [src: ibd_phage_targeting] |
+| CD-down | 1,3-Propanediol biosynthesis | −1.27 | 4.3e-6 [src: ibd_phage_targeting] |
+| CD-down | Lactose / galactose degradation | −1.18 | 7.0e-5 [src: ibd_phage_targeting] |
+| CD-down | O-antigen biosynthesis (GDP-mannose) | −1.07 | 3.4e-4 [src: ibd_phage_targeting] |
+
+The report interprets this as a shift toward a biosynthetic and catabolic-stress state and away from sugar utilization. It reads the CD-down propanediol-biosynthesis signal as consistent with niche partitioning, in which E. coli may dominate that niche under CD. That fits the cohort-level CD-up propanediol biosynthesis in E. coli from NB07a. [src: ibd_phage_targeting]
+
+The NB07 v1.8 species-level re-test supports two themes for H. hathewayi across its 16 CD-up pathways. Purine/pyrimidine recycling had OR=4.86 and FDR=0.048, with 7/16 CD-up pathways. TMA/choline had OR=9.33 and FDR=0.048, with 4/16 CD-up pathways. The report relates the NB07b CD-up pathways (pentose phosphate, purine nucleobase degradation, PWY-6803 phosphatidylcholine acyl editing) to these themes. It describes H. hathewayi as a known TMA producer with CutC/D activity and calls the choline-metabolism enrichment mechanistically coherent. [src: ibd_phage_targeting]
+
+### Escherichia coli
+
+[[entities/escherichia-coli|E. coli]] had 20 passing pathways. Its per-pathway abundance within carriers was CD-down, the opposite of its cohort-level CD-up direction. [src: ibd_phage_targeting]
+
+| Pathway (CD-down) | Effect | FDR |
+|---|---|---|
+| CMP-legionaminate biosynthesis | −0.95 | 3.0e-5 [src: ibd_phage_targeting] |
+| L-1,2-propanediol degradation | −0.81 | 2.9e-4 [src: ibd_phage_targeting] |
+| Allantoin degradation to glyoxylate | −0.81 | 1.8e-6 [src: ibd_phage_targeting] |
+| Phospholipid remodeling (PE) | −0.84 | 7.3e-6 [src: ibd_phage_targeting] |
+| Octane oxidation | −0.72 | 2.4e-5 [src: ibd_phage_targeting] |
+| L-histidine degradation I | −0.62 | 2.8e-3 [src: ibd_phage_targeting] |
+
+At cohort level, E. coli relative abundance is CD-up, so total pathway flux scales up. Within carriers, the report reads the per-cell pathway repertoire as CD-down, meaning less metabolic versatility per cell in CD samples. It offers two interpretations that are not mutually exclusive, and both align with the AIEC (adherent-invasive E. coli) narrative. The first is that CD E. coli are an AIEC-specialized subset that has shed peripheral metabolic capabilities. The report calls this consistent with its earlier Yersiniabactin and Colibactin findings and the Dubinsky 2022 IBD-specific lineage finding. The second is that CD E. coli face metabolic competition from co-abundant Klebsiella or other Enterobacteriaceae, which lowers their per-cell read-mapping share. Deeper strain-level analysis of raw reads was dropped under plan v1.9's no-raw-reads scope. The report discusses a genome-content survey using kbase_genomes and Kumbhari fact_strain_competition as a no-raw-reads alternative in its NB07b section (§8). [src: ibd_phage_targeting]
+
+### The other four core species
+
+[[entities/mediterraneibacter-gnavus|M. gnavus]], [[entities/eggerthella-lenta|E. lenta]], [[entities/flavonifractor-plautii|F. plautii]] and E. bolteae each had at most 4 passing pathways. Their CD signal is dominated by carriage prevalence, not within-carrier metabolic shift. In the v1.8 per-theme test, M. gnavus, E. lenta and F. plautii had 0 CD-up pathways, and E. coli and E. bolteae had 1-2, which is too few for per-theme power. The report concludes that pathway-level mechanism is the wrong resolution for these species. It names BGC-level analysis (NB08, executed) and Kumbhari strain-frequency analysis (NB10a), for species in fact_strain_competition, as no-raw-reads alternatives. [src: ibd_phage_targeting]
+
+The analysis was run in notebook NB07b_stratified_pathway_DA.ipynb via run_nb07b.py. [src: ibd_phage_targeting]
+
+## BGC-encoded iron and genotoxin mechanisms in Tier-A pathobionts
+
+The report asked whether Tier-A pathobiont genomes carry an over-represented iron-siderophore or genotoxin biosynthetic gene cluster (BGC) signature, and whether it is spread across actionable Tier-A species or concentrated in *E. coli*. The answer: the signature sits almost entirely in *E. coli*, and the report judges hypothesis H3c only partially supported. The evidence is a Fisher's exact test with Benjamini–Hochberg FDR across 4 themes, per-species BGC counts, read-level CB-ORF tests and a four-cohort meta-analysis. The strict species × BGC interaction test was not run. [src: ibd_phage_targeting]
+
+### Earlier evidence streams
+Earlier notebooks pointed to iron biology in CD. NB05 flagged Yersiniabactin, Enterobactin and Colibactin MIBiG matches in *Escherichia coli*. NB07 found iron/heme acquisition to be the dominant CD-up MetaCyc pathway-class theme (OR=8.1, FDR 7e-6). NB07c found sample-level iron-pathway co-variation concentrated on *E. coli*. NB08a tested genomic content using the Elmassry 2025 ref_bgc_catalog, which holds 10,060 BGCs across 6,221 species-annotated entries. [src: ibd_phage_targeting]
+
+### BGC theme enrichment
+Iron-siderophore and genotoxin/microcin BGCs are strongly enriched in the Tier-A core, with a weak NRPS-PKS signal and no bacteriocin signal. [src: ibd_phage_targeting] Each item gives Tier-A core count, background count, Fisher OR and FDR.
+
+- iron_siderophore: 54 / 286 versus 51 / 9,774, OR 44.4, FDR 6.5e-56. [src: ibd_phage_targeting]
+- genotoxin_microcin: 25 / 286 versus 4 / 9,774, OR 234.0, FDR 3.3e-35. [src: ibd_phage_targeting]
+- NRPS_PKS_hybrid: 32 / 286 versus 739 / 9,774, OR 1.54, FDR 0.042. [src: ibd_phage_targeting]
+- bacteriocin_RiPP: 154 / 286 versus 5,217 / 9,774, OR 1.02, FDR 0.90, at background rate. [src: ibd_phage_targeting]
+
+The report reads this as converging with the pathway-level OR of 8.1, from a different evidence stream, and concludes that iron acquisition is a CD pathobiont-defining genomic capability, not only a pathway-level cohort signal. [src: ibd_phage_targeting]
+
+### The signature is E. coli-specific
+Within actionable Tier-A core, *E. coli* alone carries the iron+genotoxin BGC signature. It has 146 BGCs, including 54 iron and 25 genotoxin MIBiG matches. The 54 iron BGCs are 19 Yersiniabactin, 16 Enterobactin and 19 of class siderophore, with some redundant per-strain assemblies. The 25 genotoxin BGCs are 8 Colibactin, 15 Microcin B17 and 2 Microcin J25. [src: ibd_phage_targeting] Five other species have no iron or genotoxin MIBiG matches:
+
+- *Eggerthella lenta*: 41 BGCs. [src: ibd_phage_targeting]
+- *Mediterraneibacter gnavus*: 58 BGCs. [src: ibd_phage_targeting]
+- *Enterocloster bolteae*: 18 BGCs. [src: ibd_phage_targeting]
+- *Hungatella hathewayi*: 13 BGCs. [src: ibd_phage_targeting]
+- *Flavonifractor plautii*: 10 BGCs. [src: ibd_phage_targeting]
+
+The report calls this the genomic-level confirmation that iron biology in CD pathobionts is essentially an *E. coli* (AIEC, adherent-invasive *E. coli*) phenomenon. It says the other Tier-A pathobionts have non-iron CD-association mechanisms. [src: ibd_phage_targeting]
+
+### Read-level CB-ORF enrichment
+Most Tier-A core species have more CD-up CB-ORFs than the catalog background, and *E. lenta* is the exception. The test used ref_cborf_enrichment, with 5,157 CB-ORFs. The background catalog has 5,052 matched CB-ORFs, a 2.5 % CD-up rate and mean effect -0.18. Five of 6 Tier-A core species exceed that rate (range 14–82 %). [src: ibd_phage_targeting] Per species, with CB-ORFs matched, CD-up at FDR<0.10, CD-down and mean effect:
+
+- *E. bolteae*: 11 matched, 9 (82 %) CD-up, 0 CD-down, mean +2.81. [src: ibd_phage_targeting]
+- *F. plautii*: 5 matched, 2 (40 %) CD-up, 0 CD-down, mean +0.77. [src: ibd_phage_targeting]
+- *E. coli*: 51 matched, 14 (27 %) CD-up, 0 CD-down, mean +1.56. [src: ibd_phage_targeting]
+- *M. gnavus*: 19 matched, 5 (26 %) CD-up, 0 CD-down, mean +1.43. [src: ibd_phage_targeting]
+- *H. hathewayi*: 7 matched, 1 (14 %) CD-up, 0 CD-down, mean +0.52. [src: ibd_phage_targeting]
+- *E. lenta*: 13 matched, 0 CD-up, 7 (54 %) CD-down, mean -0.28. [src: ibd_phage_targeting]
+
+The report links the *E. lenta* CD-down pattern to NB07b's finding that its per-pathway abundance is mostly carriage-prevalence-driven. It also links it to a drug-metabolism mechanism (cardiac glycoside inactivation) rather than BGC-encoded inflammatory mediators. [src: ibd_phage_targeting]
+
+### ebf/ecf cohort meta-analysis
+The ebf and ecf RPKM signals are higher in CD than in healthy controls (HC) across all cohorts. The test used ref_ebf_ecf_prevalence (1,349 samples × 4 cohorts), with Mann-Whitney tests per cohort and Stouffer's z-meta. The ebf meta z was 11.71 (p 1.1e-31). The ecf meta z was 11.97 (p 5.1e-33). HMP2-IBDMDB, MetaHIT, LLDEEP-NLIBD and PRISM all show CD > HC for both, with cliff-deltas 0.17–0.73. The report says the Elmassry 2025 immunoactive fatty acid amide BGC family CD-up finding replicates in its cohort-meta design, with the exact p-values above (ebf 1.1e-31, ecf 5.1e-33), and is the largest single effect in the project so far. [src: ibd_phage_targeting]
+
+### Verdict and design implications
+The report judges H3c partially supported. The strict species × BGC interaction-term test remains untested. It would need species-stratified per-sample BGC abundance, which the current pre-computed mart slice lacks. At the NB08a stage the report tallied five independent evidence streams converging on AIEC iron acquisition as a central CD-pathobiont specialization. They include heme–*E. coli* ρ=0.640 and sample-level *E. coli*–iron-pathway ρ=0.45. The completed tally in the Pillar 3 closure synthesis has six lines, because it adds the AIEC literature to the five notebook-derived streams. [src: ibd_phage_targeting] Its recommendations are:
+
+- Target Yersiniabactin/Enterobactin/Colibactin-positive AIEC strains in the *E. coli* cocktail component. [src: ibd_phage_targeting]
+- Design the *M. gnavus*, *E. lenta*, *E. bolteae*, *H. hathewayi* and *F. plautii* components from Tier-A scoring, NB06 module membership and NB07b within-carrier metabolic signatures, not BGC presence. [src: ibd_phage_targeting]
+- Use ebf/ecf RPKM as a sample-level CD biomarker for treatment-response monitoring, not cocktail target selection, because per-species attribution is unavailable. [src: ibd_phage_targeting]
+
+AIEC strain resolution from cMD raw reads is dropped under plan v1.9. The no-raw-reads alternative is a kbase_genomes *pks* plus iron-BGC genome-content query. [src: ibd_phage_targeting]
+
+## Strain-adaptation gene content in Kumbhari strains
+
+The H3b test asked whether strain-adaptation gene content separates disease-dominant from health-dominant Kumbhari strains through interpretable rather than housekeeping genes. The report assigns H3b a SUPPORTED verdict, based on one cohort (Kumbhari/LSS-PRISM) and 59 commensal species. Only one actionable Tier-A species, [[entities/flavonifractor-plautii|Flavonifractor plautii]], is directly tested. [src: ibd_phage_targeting]
+
+### Data and scope
+
+The test is restricted to the Kumbhari/LSS-PRISM cohort, the only project data with strain-level resolution. NB10a uses the precomputed ref_kumbhari_s7_gene_strain_inference table (219,121 gene × species rows; 59 species). It cross-references fact_strain_competition (15,520 strain × sample rows; 100 UHGG genome IDs in 94 LSS-PRISM participants). [src: ibd_phage_targeting] See also [[entities/kumbhari-strain-adaptation-gene-inference-dataset]].
+
+Only F. plautii from the actionable Tier-A core is in the 59-species panel. The other 5 (H. hathewayi, M. gnavus, E. lenta, E. bolteae, E. coli) are absent, because Kumbhari focused on commensal strain heterogeneity rather than pathobiont mechanism. H3b therefore evaluates the methodology of strain-adaptation gene inference on the 59 commensals. [src: ibd_phage_targeting]
+
+### Enrichment result
+
+The IBD-biased set is enriched for adaptation genes and depleted for housekeeping genes. The analysis found 23,579 FDR<0.10 strain-adaptation genes (12,159 IBD-biased and 11,420 health-biased across 59 species). [src: ibd_phage_targeting]
+
+- Adaptation (7 subcategories): 2.13 % of the IBD-biased set versus 1.59 % of background, Fisher OR 1.38, p 2.4e-6. [src: ibd_phage_targeting]
+- Housekeeping (6 subcategories): 2.81 % versus 4.36 % of background, Fisher OR 0.62, p 6.4e-20. [src: ibd_phage_targeting]
+- Unclassified: 95.06 % versus 94.05 % of background. [src: ibd_phage_targeting]
+
+The report calls this the canonical supported pattern. It rejects the strict housekeeping-domination bound at p=6.4e-20. This enrichment applies to the category-classified subset. 95 % of FDR-passing genes are unclassified by the gene-symbol regex, and the curated 13-category classifier captures only annotated roles. [src: ibd_phage_targeting]
+
+### Which adaptation genes
+
+Mucin/glycan utilization was the dominant IBD-adaptation theme, with 94 genes. The other IBD-biased adaptation subcategories were two-component signaling (52 genes), antibiotic resistance (35), membrane transport specialty (33), virulence/secretion (15), bile acid (15) and oxidative stress response (15). [src: ibd_phage_targeting]
+
+Several gene codes were IBD-biased across many species:
+
+- K03088, a sigma factor (RpoE/RpoS, environmental stress response): 21 species. [src: ibd_phage_targeting]
+- K01990, an ABC transporter ATP-binding protein: 20 species. [src: ibd_phage_targeting]
+- K06147, an ABC-2 type transport system: 19 species. [src: ibd_phage_targeting]
+- K02529, a LacI/GalR family transcriptional regulator: 18 species. [src: ibd_phage_targeting]
+- K07240, a TIM44-like protein: 17 species. [src: ibd_phage_targeting]
+- K03424, a TatD-related deoxyribonuclease: 17 species. [src: ibd_phage_targeting]
+- K08303, SmpB (tmRNA-binding, translation rescue): 16 species. [src: ibd_phage_targeting]
+- K03466, a DNA topoisomerase: 15 species. [src: ibd_phage_targeting]
+
+The report reads the cross-species pattern as dominated by transport, regulation, stress response and DNA repair, which it calls classic niche-adaptation signatures. Top gene symbols were corC (Mg²⁺/Co²⁺ efflux), luxQ (autoinducer-2 quorum sensing), pglA and rfbC (capsule polysaccharide/LPS), bepC (efflux pump) and abgB (aminobenzoyl-glutamate utilization). Each was consistent across 9-10 species. The report interprets the shared set as consistent with a biologically real IBD-niche signature across several commensal species. [src: ibd_phage_targeting]
+
+### Flavonifractor plautii null
+
+F. plautii had zero FDR<0.10 strain-adaptation genes among the 3,245 genes tested. The report contrasts this with its confirmed species-level CD (Crohn's disease) association and its NB09c bile-acid associations (ρ × cholate -0.26; ρ × lithocholate +0.15). It interprets the CD association as operating through species-level abundance, not strain-level genomic adaptation. Its reasoning is that core bai-operon genes for 7α-dehydroxylation are presumably present in essentially all F. plautii strains. On that view the CD signal reflects how much F. plautii is present, not which strain dominates. The report treats the null as independent corroboration of NB07b's small within-carrier pathway shifts and carriage-prevalence-dominated CD signal. [src: ibd_phage_targeting]
+
+From this the report infers that phage depletion of F. plautii would reduce bile-acid 7α-dehydroxylation activity in proportion to the abundance reduction. It sees no strain-level escape route through within-species gene-content selection. [src: ibd_phage_targeting] See [[concepts/bile-acid-7-dehydroxylation-deficit-and-the-ecological-cost-of-targeting-bile-acid-transforming-species]].
+
+### Limits
+
+- The result comes from one cohort, and the cross-cohort sensitivity test was acknowledged-weak. [src: ibd_phage_targeting]
+- NB10b, a species-level prevalence-weighted strain-feature analysis on cMD, was sensitivity-only. It was not executed because raw reads were unavailable. [src: ibd_phage_targeting]
+- The report considers H3b informative for validating methodology on commensals but not for direct extension to pathobiont mechanisms, since actionable Tier-A coverage is F. plautii only. [src: ibd_phage_targeting]
+
+## HMP2 metabolomics themes in Crohn's disease versus nonIBD
+
+NB09a is the report's first metabolomics analysis. It asks whether the metabolites that separate Crohn's disease (CD) from nonIBD in HMP2 agree with the iron, trimethylamine (TMA), fat, bile-acid and fatty-acid-amide themes from the earlier pathway and BGC analyses. It finds 52 differentially abundant metabolites and two supported themes, polyamines and long-chain PUFAs. Most other themes are null, and the cohort-level SCFA null limits the cross-feeding hypothesis. [src: ibd_phage_targeting]
+
+### Data and design
+
+NB09a uses precomputed HMP2 metabolomics from the KBase Data Lakehouse mart. Diagnosis labels come from cMD R-package metadata, with no raw-FASTQ reprocessing. 468 of 546 metabolomics samples (86 %) match cMD metagenomics samples by sample-ID code, covering 106 subjects (50 CD + 30 UC + 26 nonIBD). It uses one first-occurrence visit sample per subject and excludes UC from the primary contrast. Mann-Whitney tests, cliff_delta and BH-FDR were applied to 592 named (HMDB-annotated) metabolites out of 81,867 total, mostly unnamed, peaks. 579 were testable. Theme tests used Fisher's exact test across 11 IBD-relevant themes, with support defined as FDR < 0.10 and OR > 1.5. [src: ibd_phage_targeting]
+
+### Overall result
+
+52 metabolites pass FDR < 0.10 and |cliff_delta| > 0.20: 50 CD-up and 2 CD-down. The report declares H3d-DA supported, because 52 metabolites pass and 2 themes pass Fisher enrichment. It says polyamines and long-chain PUFAs are new mechanism axes that complement the iron, bile-acid and TMA findings. [src: ibd_phage_targeting]
+
+| Theme | Members | CD-up | OR | FDR | Supported |
+|---|---|---|---|---|---|
+| polyamines | 9 | 5 | 14.6 | 0.008 | yes [src: ibd_phage_targeting] |
+| long_chain_PUFA | 15 | 6 | 7.9 | 0.009 | yes [src: ibd_phage_targeting] |
+| acyl_carnitines | 22 | 2 | 1.06 | 1.0 | no [src: ibd_phage_targeting] |
+| bile_acids | 21 | 3 | 0.56 | 1.0 | no [src: ibd_phage_targeting] |
+| lipid_classes | 163 | 19 | 1.64 | 0.76 | no [src: ibd_phage_targeting] |
+| tma_choline | 29 | 2 | 0.78 | 1.0 | no [src: ibd_phage_targeting] |
+| urobilin_porphyrin | 5 | 1 (CD-down) | 143 | 0.13 | no [src: ibd_phage_targeting] |
+
+short_chain_fatty_acids has 0 CD-up among 14 and FDR 1.0, and the report notes that LC-MS undersamples SCFAs. The small tryptophan_indole, fatty_acid_amides, aromatic_AA and oxidative themes have 0 CD-up and FDR 1.0. All 3 CD-up bile acids are tauro/taurine forms. The urobilin_porphyrin result is attributed to n=1 being too small. [src: ibd_phage_targeting]
+
+### Polyamines
+
+Five of 9 polyamine-theme metabolites are CD-up: putrescine (cliff=+0.45, FDR=0.08), N1-acetylspermine (+0.56, 0.06), N-acetylputrescine (+0.46, 0.06), anserine (+0.43, 0.08) and diacetylspermine (+0.43, 0.08). The report calls polyamines an established IBD biomarker class (Pegg 2014; Wang 2018; Franzosa 2019). [src: ibd_phage_targeting]
+
+The earlier pathway-level polyamine theme was CD-DOWN (OR=0.42), while the metabolite level here is CD-UP (OR=14.6). The report proposes that pool accumulation can arise from more catabolism of dietary protein or mucin plus reduced microbial polyamine clearance, without higher biosynthesis flux. [src: ibd_phage_targeting]
+
+### Long-chain PUFAs and lipids
+
+Six of 15 long-chain PUFAs are CD-up. The report names five of them (the list is partial): adrenate C22:4 (cliff=+0.55, FDR=0.027), arachidonate C20:4 (+0.48, 0.05), docosapentaenoate C22:5 (+0.45, 0.06), docosahexaenoate C22:6 (+0.41, 0.08) and eicosapentaenoate C20:5 (+0.40, 0.09). The pattern covers n-6 (adrenate, arachidonate) and n-3 (DHA, DPA, EPA) classes. The report offers three possible explanations: impaired host fatty-acid uptake or β-oxidation, increased dietary fat mobilization, or reduced Lactobacillus/Roseburia PUFA biohydrogenation. The fat-metabolism/glyoxylate theme was not significant at pathway level (OR=0.88), but the PUFA pool is theme-significant, which the report calls new at the metabolite level. [src: ibd_phage_targeting]
+
+CD-up lipids are dominated by cholesteryl esters (CEs) of long-chain PUFAs: 12 CEs, 4 SMs, 1 ceramide and 2 TAGs. The report says CE-PUFA elevation mirrors free-PUFA elevation. It attributes the failed lipid-class test to a dilute 163-metabolite background. [src: ibd_phage_targeting]
+
+### Carnitines, TMA, iron and urobilin
+
+Two of 22 acyl-carnitines are CD-up: C16 carnitine (+0.41, FDR=0.08) and C18:1 carnitine (+0.39, 0.09). The report links them to fat metabolism and Hungatella hathewayi TMA/choline metabolism. It attributes the non-significant theme OR=1.06 to a background dominated by short/medium-chain forms. [src: ibd_phage_targeting]
+
+The NB09a convergence table calls the H. hathewayi TMA/choline pathway axis (OR=9.3) partially corroborated, with TMAO not theme-significant. This is an interim reading. The later paired HMP2 analysis (NB09c) did not strongly replicate the H. hathewayi-specific interpretation: H. hathewayi × choline was ρ=−0.07 (NS), and E. coli dominated. The report therefore narrows the signal to a combined Enterobacteriaceae + Lachnospiraceae signal, not specifically H. hathewayi. The pathway enrichment itself (OR=9.3) stands. [src: ibd_phage_targeting]
+
+For the [[entities/escherichia-coli]] iron/heme axis (pathway OR=8.1), siderophores were not adequately measured by LC-MS. The table calls metabolomics neutral and says BGC evidence corroborates the axis. [src: ibd_phage_targeting]
+
+Urobilin, a gut-bacterial bilirubin catabolite, is CD-DOWN (cliff=-0.38, FDR=0.09). The report reads this as consistent with dysbiosis or loss of urobilinoid-producing commensals. [src: ibd_phage_targeting]
+
+### SCFA null and cross-feeding
+
+0 of 14 SCFAs are differentially abundant. Acetate, propionate, butyrate, valerate and hexanoate do not reach FDR<0.10. The report offers three explanations: LC-MS undersampling, masking by the subject-averaged contrast, or small pool differences relative to within-subject variability. [src: ibd_phage_targeting]
+
+The Anaerostipes caccae × pathobiont cross-feeding hypothesis cannot be confirmed through cohort-level butyrate. The NB09a convergence table calls SCFA cross-feeding null at cohort level. It contrasts that null with the NB07c species-level A. caccae × E. bolteae correlation of ρ=+0.39 in E1_CD. The table listed the paired NB09c analysis as pending at that point. [src: ibd_phage_targeting]
+
+NB09c has since been completed. It used 468 paired HMP2 samples and found only 7 strict cross-feeding triangles. Lactate × A. caccae (+0.18) had the opposite sign to lactate × F. plautii (−0.23) and lactate × E. bolteae (−0.20). This is inconsistent with a lactate-mediated loop, so cross-feeding is not supported. The report reframes the NB07c coupling as shared-environment co-occurrence. [src: ibd_phage_targeting]
+
+### Limits on use
+
+The report proposes polyamine and PUFA elevations as sample-level CD biomarkers for treatment-response monitoring, not per-species cocktail targets, because per-species attribution is unavailable. [src: ibd_phage_targeting]
+
+## Cross-cohort replication and bile-acid 7α-dehydroxylation evidence
+
+The report asked whether HMP2 metabolomics signatures, including the bile-acid 7α-dehydroxylation deficit tied to [[entities/flavonifractor-plautii]], replicate in an independent cohort. In FRANZOSA_2019, three of eight testable themes replicate strongly: urobilin, acyl-carnitines and long-chain PUFAs. The bile-acid themes replicate weakly across cohorts (primary bile acids 57 % sign-concordant, secondary 40 %), and the polyamine theme could not be tested because no m/z matches were found. The report therefore rests its bile-acid narrative on paired sample-level evidence within HMP2. [src: ibd_phage_targeting]
+
+### HMP2 bile-acid signal in Crohn's disease (CD)
+
+Only 3 of the 21 HMP2 bile-acid-theme members are elevated in CD, and all three are tauro-conjugated or the conjugating amino acid: free taurine, tauro-α-muricholate and tauro-β-muricholate. Free taurine is CD-up at cliff=+0.47, and tauro-α/β-muricholate is CD-up at +0.40. [src: ibd_phage_targeting]
+
+The report reads this as consistent with reduced microbial bile-acid 7α-dehydroxylation in CD. It says primary tauro-conjugated bile acids accumulate when *F. plautii*, *C. scindens* or Eggerthellaceae dehydroxylation activity is impaired. [src: ibd_phage_targeting]
+
+The interim reading (NB09a) was that the elevation confirmed the mechanistic premise for *F. plautii* targeting, because the deficit appears at the metabolite-pool level and not only in pathway predictions. Its convergence table marked the *F. plautii* 7α-dehydroxylation as "CONFIRMED at metabolite level". That label rests on the metabolite-level evidence (CD-up tauro-α/β-muricholate and taurine). It does not rest on CD-up *F. plautii* pathways: the species-resolved re-test in NB07b found 0 CD-up and 2 CD-down pathways for *F. plautii*, so the table's pairing of CD-up F420-BA pathways with the metabolites is an internal slip in the report. [src: ibd_phage_targeting]
+
+This interim targeting implication did not survive to the end of the report. In the Pillar 5 closure capstone (NB17), the final target decision matrix classifies *F. plautii* as "Tier-2 deprioritize", with UDCA/BA-binding co-therapy. The closure synthesis calls it a leave-alone target, because depleting it would erode the secondary bile-acid pool. The bile-acid evidence therefore ultimately argues for deprioritizing *F. plautii* depletion, not for confirming its targeting premise. [src: ibd_phage_targeting]
+
+### Cross-cohort bridge to FRANZOSA_2019
+
+NB09b tests whether the HMP2 signatures replicate in FRANZOSA_2019. This independent multi-site IBD metabolomics cohort has 220 participants: 88 CD, 76 UC and 56 Control. In HMP2, polyamines are CD-up (OR=14.6, odds ratio), as are long-chain PUFAs (OR=7.9), and urobilin is CD-down. [src: ibd_phage_targeting]
+
+The bridge uses precomputed `fact_metabolomics` only, with no raw reads. DAVE_SAMP_METABOLOMICS was dropped because it holds mouse ileal AKR/J tissue, not human IBD data. Franzosa metabolite IDs use an [m/z]_[RT] format with no compound-name annotations in the mart. HMP2 named metabolites were matched to Franzosa peaks within method by m/z, with ±0.005 Da tolerance. Retention time was not used as a constraint, because the cohorts' runs use different gradients and columns. 122 of 592 named HMP2 metabolites matched a Franzosa peak, and 118 of those 122 passed Franzosa CD-vs-Control differential-abundance filters. [src: ibd_phage_targeting]
+
+Overall sign concordance is 64 % (76 of 118), which the report calls moderately above the 50 % chance baseline. It also reports 9 strict replications (FDR<0.10, |cliff|>0.20 and sign-match), calls them firmly above chance, and calls them the strongest cross-cohort signal in the project's metabolomics analyses. [src: ibd_phage_targeting]
+
+| Theme | Matched | CD-up HMP2 | CD-up Franzosa | Sign-concordant | Median Franzosa cliff |
+|---|---|---|---|---|---|
+| urobilin_porphyrin | 3 | 0 | 0 | 3 (100 %) | −0.747 (CD-DOWN) [src: ibd_phage_targeting] |
+| acyl_carnitines | 5 | 4 | 5 | 4 (80 %) | +0.531 [src: ibd_phage_targeting] |
+| long_chain_PUFA | 12 | 12 | 9 | 9 (75 %) | +0.273 [src: ibd_phage_targeting] |
+| aromatic_AA_metabolites | 3 | 3 | 2 | 2 (67 %) | +0.181 [src: ibd_phage_targeting] |
+| bile_acids_primary | 7 | 5 | 4 | 4 (57 %) | +0.252 [src: ibd_phage_targeting] |
+| lipid_classes | 21 | 14 | 4 | 11 (52 %) | −0.069 [src: ibd_phage_targeting] |
+| tryptophan_indole | 2 | 1 | 0 | 1 (50 %) | −0.199 [src: ibd_phage_targeting] |
+| bile_acids_secondary | 5 | 3 | 2 | 2 (40 %) | −0.159 [src: ibd_phage_targeting] |
+| polyamines | 0 | — | — | — | no m/z match [src: ibd_phage_targeting] |
+
+The report calls urobilin CD-down its strongest replicated metabolite-level finding, consistent with loss of bilirubin-reducing commensals in CD across both cohorts. The C16 and C18:1 long-chain acyl-carnitines flagged as CD-up in HMP2 are independently elevated in Franzosa CD samples. The report links them to a fat-metabolism/glyoxylate theme and impaired β-oxidation in inflamed mucosa. Among long-chain PUFAs, adrenate, arachidonate, DHA and DPA replicate cleanly, and the report calls eicosanoid-precursor pool elevation a robust cross-cohort signature. Eicosapentaenoate (EPA) shows the opposite sign in 1 of 3 non-concordant cases, possibly because of cohort-specific fish-oil supplementation. [src: ibd_phage_targeting]
+
+The m/z-only bridge recovered none of the 9 polyamines that drove the HMP2 OR=14.6 enrichment. Polyamines are low-mass HILIC-pos compounds (putrescine 89.11, spermidine 146.17, spermine 203.22), and the m/z tolerance and Franzosa method-library overlap yield no matches. The HMP2 polyamine OR=14.6 therefore stands as a single-cohort finding. Replication would need external Franzosa supplementary tables with compound-name annotations, outside the project's no-raw-reads scope. [src: ibd_phage_targeting]
+
+### Why the bile-acid case rests on paired samples
+
+The report judges the HMP2 paired-sample substrate-product signature for *F. plautii*, *E. lenta* and *E. bolteae* more robust than cohort-aggregate differential abundance. It notes that bile-acid pool sizes are more susceptible to dietary and antibiotic confounding than within-cohort species × metabolite correlation. [src: ibd_phage_targeting]
+
+In paired HMP2 metabolomics–metagenomics samples, *F. plautii* correlates with cholate at ρ = −0.26 and with lithocholate at +0.15. This is a species × metabolite correlation, not a CD-vs-Control aggregate result. The report reads the signature of active 7α-dehydroxylation as preserved within paired samples despite cross-cohort confounding of pool sizes. It anchors its six-line bile-acid narrative on paired sample-level evidence and literature mechanism, not on cohort-aggregate replication. It cautions that the two are different evidence streams, so weakness in one need not invalidate the other. [src: ibd_phage_targeting]
+
+See [[concepts/bile-acid-7-dehydroxylation-deficit-and-the-ecological-cost-of-targeting-bile-acid-transforming-species]] for the wider question.
+
+## Metabolite-derived ecotype stability and project implications
+
+NB09d tested whether clustering on metabolite features gives ecotypes that hold up across cohorts better than the taxonomic ecotypes. It did not: the hypothesis (H3d-clust) was not supported, and cross-cohort adjusted Rand index (ARI) fell to 0.000 against a taxonomic baseline of 0.113. The result is one analysis on a pooled set of 326 subjects, and the report limits it to raw clustering without batch correction. [src: ibd_phage_targeting]
+
+### Design
+
+NB09d tested H3d-clust: does metabolite-derived clustering achieve higher cross-cohort stability than the taxonomic-derived ecotype framework? It used the NB09b m/z-bridge feature panel and pooled HMP2 and Franzosa metabolomics, with no raw reads. The method pooled 326 subjects (106 HMP2 × 220 Franzosa) on 111 unique m/z-bridge metabolite features. It standardized each metabolite, ran PCA to 15 components, and applied K-means with K=4. The comparators were the NB04f taxonomic-ecotype leave-one-substudy-out (LOSO) ARI baseline (0.113) and the NB04b bootstrap baseline (0.16). [src: ibd_phage_targeting]
+
+### Clusters follow cohort, not diagnosis
+
+The clusters were driven by cohort rather than diagnosis. Each cluster was 100 % from one cohort. [src: ibd_phage_targeting]
+
+| Cluster | Subjects | Cohort | Composition |
+|---|---|---|---|
+| 0 | 86 | Franzosa 100 % | 46 Control + 30 UC + 10 CD [src: ibd_phage_targeting] |
+| 1 | 58 | HMP2 100 % | 29 CD + 23 UC + 6 nonIBD [src: ibd_phage_targeting] |
+| 2 | 134 | Franzosa 100 % | 78 CD + 46 UC + 10 Control [src: ibd_phage_targeting] |
+| 3 | 48 | HMP2 100 % | 21 CD + 7 UC + 20 nonIBD [src: ibd_phage_targeting] |
+
+PC1 explained 79 % of total variance and cleanly separated HMP2 (PC1 ≈ +12) from Franzosa (PC1 ≈ −5). PCs 2–15 together explained ~10 % of variance and carried the diagnosis information. Within each cohort, clusters did carry diagnosis information (cluster × diagnosis χ²(6)=88.3, p=7e-17), but cluster boundaries mostly aligned with cohort boundaries. [src: ibd_phage_targeting]
+
+### Stability results
+
+Holding out HMP2 gave a cross-cohort LOSO ARI of 0.000, and holding out Franzosa also gave 0.000. Both were substantially lower than the NB04f taxonomic value of 0.113. The mean cross-cohort LOSO ARI was 0.000. [src: ibd_phage_targeting]
+
+The within-pooled bootstrap (80 % × 30) gave an ARI of 0.937, against 0.16 for NB04b taxonomic. The report calls this figure misleading as a stability metric. It measures how reproducibly K-means recovers the cohort-batch structure under subsampling, and it does not show that the clustering is biologically informative. Verdict: H3d-clust is not supported. [src: ibd_phage_targeting]
+
+### Interpretation offered by the report
+
+The report concludes that m/z-bridge metabolomics has unaddressed batch effects that dominate cluster structure. It attributes the natural portability of the taxonomic ecotypes to MetaPhlAn3 relative abundances. These values are unitless and compositionally constrained, which gives a natural normalization of cohort differences. Metabolite clustering instead inherits absolute-intensity differences between LC-MS runs (instruments, ionization tuning, solvent batches). The report says it needs explicit batch correction (ComBat, SVA, RUV or quantile normalization) before clustering. Within-cohort metabolite ecotypes might still be useful for single-laboratory clinical translation. The failure concerns cross-cohort portability. [src: ibd_phage_targeting]
+
+### Implications for the project
+
+- The NB01b consensus K=4 taxonomic ecotypes remain the primary ecotype basis for Pillar 4–5 cocktail design. [src: ibd_phage_targeting] See [[concepts/ecotype-aware-per-patient-phage-cocktail-design-and-state-dependent-dosing]].
+- Refitting ecotypes on metabolite features is not a drop-in replacement in this project's data scope. It would need external batch-correction infrastructure. [src: ibd_phage_targeting]
+- The report treats the NB09c §13 within-HMP2 paired sample-level species–metabolite correlations as the more robust mechanism evidence. Cohort-aggregate cross-cohort metabolite differential abundance is dominated by batch effects (NB09b primary BAs 57 % concord; secondary BAs 40 %). [src: ibd_phage_targeting]
+- The report declares the H3 falsifiability framework fully closed. H3a (a/c), H3a (b) v1.8, H3a-new, H3b, H3c, H3d-DA, H3d-clust and H3e all have formal verdicts. [src: ibd_phage_targeting]
+
+For the wider question see [[concepts/cross-cohort-portability-and-batch-dominance-in-microbiome-and-metabolomic-stratification]].
+
+### Limits stated by the report
+
+- The m/z-bridge space is small, at 111 unique features. A larger space of 500-1000 name-annotated metabolites across cohorts might give different results. That would need external Franzosa supplementary annotations, which are outside plan v1.9 scope. [src: ibd_phage_targeting]
+- No batch correction was applied. The report expects ComBat, SVA or RUV would likely improve cross-cohort LOSO ARI substantially. The verdict covers raw m/z-bridge clustering without batch correction. [src: ibd_phage_targeting]
+- K=4 was imposed by the plan to match the taxonomic framework. The natural cluster count on this feature space might be K=2, separating HMP2 from Franzosa. [src: ibd_phage_targeting]
+
+### Outputs
+
+The cluster assignments (cohort, diagnosis and metabolite_cluster for the 326 pooled subjects) are in data/nb09d_metabolite_ecotype_assignments.tsv. The formal verdict (NOT SUPPORTED) is in data/nb09d_h3d_clust_verdict.json. [src: ibd_phage_targeting]
+
+## Pathobiont co-occurrence modules within Crohn's disease ecotypes
+
+The report asked whether Tier-A pathobionts form a coherent co-occurrence module within Crohn's disease (CD) ecotypes (the H2d test). The report's verdict is nominally PARTIAL but biologically SUPPORTED for the pathobiont module. The evidence is four ecotype-specific networks. The raw mean of actionable candidates per module missed the plan's bar, but one module in every network held most of the actionable candidates. [src: ibd_phage_targeting]
+
+### Network construction and size
+
+Four per-subnet correlation networks were built with a CLR transform and rank-based Pearson correlation (equal to Spearman rho). Edges carried per-edge BH-FDR correction and were kept at |rho| > 0.3 AND FDR < 0.05. Louvain community detection was weighted by |rho|. Networkx 3.5's built-in Louvain was sufficient. The report held back FastSpar / SpiecEasi installation as unnecessary for the H2d question, given the clear module structure at CLR-Spearman. The notebook NB06 was run through run_nb06.py with pre-populated committed outputs, as a workaround for the nbconvert numpy.bool issue. [src: ibd_phage_targeting]
+
+| Network | Samples | Nodes | Edges | Modules |
+|---|---|---|---|---|
+| E1_all | 2,601 | 318 | 28,730 | 6 [src: ibd_phage_targeting] |
+| E1_CD | 581 | 255 | 15,354 | 4 [src: ibd_phage_targeting] |
+| E3_all | 1,364 | 296 | 30,453 | 3 [src: ibd_phage_targeting] |
+| E3_CD | 605 | 252 | 19,909 | 7 [src: ibd_phage_targeting] |
+
+### The pathobiont module and the H2d verdict
+
+The raw mean actionable candidates per module on E1_all + E3_all was 1.38, below the plan's ≥ 2 bar, but the signal is not spread evenly across modules. In every subnet, a single module contained 4-5 of the 6 actionable Tier-A candidates. The report attributes the low mean to the other modules. It describes them as commensal, Prevotella, or diverse-healthy communities with 0 Tier-A hits by construction. The report therefore interprets Tier-A pathobionts as a single ecologically linked co-occurrence module within CD ecotypes. [src: ibd_phage_targeting]
+
+| Network | Pathobiont module | Size | Actionable members |
+|---|---|---|---|
+| E1_all | module 1 | 84 | E. lenta, E. bolteae, F. plautii, H. hathewayi, M. gnavus [src: ibd_phage_targeting] |
+| E1_CD | module 0 | 75 | same set as E1_all [src: ibd_phage_targeting] |
+| E3_all | module 1 | 76 | E. lenta, E. bolteae, E. coli, H. hathewayi, M. gnavus [src: ibd_phage_targeting] |
+| E3_CD | module 1 | 57 | E. lenta, E. coli, H. hathewayi, M. gnavus [src: ibd_phage_targeting] |
+
+### Implications for cocktails
+
+The report suggests that module members co-favour similar conditions, likely bile-acid dysregulation and low-oxygen inflammation. It therefore judges multi-target cocktails appropriate for them. It hypothesizes that a cocktail hitting 3+ of M. gnavus, E. lenta, E. bolteae, H. hathewayi and E. coli will have compounding effects through ecological coupling. [src: ibd_phage_targeting] See [[concepts/ecotype-aware-per-patient-phage-cocktail-design-and-state-dependent-dosing]].
+
+Two species differ between ecotypes:
+- [[entities/flavonifractor-plautii]] is in the main pathobiont module in E1 but in the generalist module in E3. [src: ibd_phage_targeting] The interim NB06 reading was that co-targeting is ecologically coherent for E1 patients, while F. plautii is less linked in E3 patients and might need a separate phage. [src: ibd_phage_targeting] The report's final target decision matrix (NB17) overrides that design implication. It classifies F. plautii as a phage GAP and a Tier-2 deprioritization target with UDCA/BA-binding co-therapy, because of a triple penalty. [src: ibd_phage_targeting]
+- [[entities/escherichia-coli]] is in the pathobiont module in E3 only, not E1. The report calls this consistent with AIEC (adherent-invasive Escherichia coli) being more characteristic of severe-Bacteroides-expanded E3 than transitional E1. [src: ibd_phage_targeting]
+
+### Commensal hubs and cross-feeding
+
+The top-degree non-Tier-A hubs in E1_all module 1 were Firmicutes bacterium CAG 110, Collinsella massiliensis and Phascolarctobacterium sp CAG 266. In E3_all module 1 they were Butyricicoccus pullicaecorum, Anaerostipes caccae and Lactococcus lactis. The report describes B. pullicaecorum as an extensively studied butyrate-producing Clostridial-cluster-IV IBD-probiotic candidate, with published safety data and an anti-inflammatory short-chain-fatty-acid profile. It describes A. caccae as another canonical butyrate producer. [src: ibd_phage_targeting]
+
+Both are top-degree hubs in the E3 pathobiont module, not in a separate healthy-commensal module. The report calls this biologically interesting. These butyrate producers are CD-depleted in most pooled analyses, yet they co-vary with pathobionts within the ecotype. At the NB06 stage the report proposed a metabolic-partner or cross-feeding interpretation, in which pathobiont-produced substrates support the commensal and the commensal's butyrate does not suppress the pathobiont in this context. That was an interim interpretation. [src: ibd_phage_targeting] The report's final interpretation is shared-environment co-occurrence, not cross-feeding. NB09c's paired sample-level test found only 7 strict triangles, and none of them was a butyrogenic cross-feeding intermediate. It also found lactate associations of opposite sign for A. caccae and the pathobionts. [src: ibd_phage_targeting] See [[concepts/pathobiont-co-occurrence-modules-versus-cross-feeding-with-commensals]]. The report still cautions against "preserve butyrate-producers" as a naive phage-targeting goal. These species may track with pathobionts, not against them. [src: ibd_phage_targeting]
+
+## Anaerostipes caccae and iron-pathway coupling with module pathobionts
+
+NB07c asked whether the non-pathobiont anchor commensals of Crohn's disease (CD)-specific co-occurrence modules are metabolically coupled to the pathobionts beside them. Anaerostipes caccae showed clean positive coupling with pathobionts in one ecotype module, and the iron-pathway signal turned out to belong mainly to Escherichia coli. A later analysis (NB09c) replaced the cross-feeding reading of the A. caccae result with a shared-environment reading. [src: ibd_phage_targeting]
+
+### Setting and method
+
+The earlier NB06 analysis found that 4–5 of 6 actionable Tier-A inflammatory bowel disease (IBD) pathobionts co-cluster in a single CD-specific module per ecotype. E1_CD module 0 has 75 nodes. Its anchor commensals are Clostridiales bacterium 1_7_47FAA, Anaerostipes caccae and Bacteroides nordii. It also holds 5 actionable Tier-A pathobionts: H. hathewayi, F. plautii, E. bolteae, E. lenta and M. gnavus. A. caccae is the only genuine butyrate-producer among the module-anchor commensals. E3_CD module 1 has 57 nodes. Its anchors are two oral Actinomyces (oral-taxon-181 and HMSC035G02, both oral ectopic colonizers) and the lactate utilizer Lactonifactor longoviformis. Four pathobionts sit in the module: E. lenta, H. hathewayi, E. coli and M. gnavus. [src: ibd_phage_targeting]
+
+For each anchor–pathobiont pair, NB07c computed Spearman ρ within IBD substudies. It combined three robust substudies (ZellerG_2014, NielsenHB_2014, IjazUZ_2017) by Fisher z-meta-analysis and checked sign concordance. An iron layer added triple correlations (anchor × pathobiont × iron pathway) over 15 iron/heme pathways, to tell a community-wide iron signature from a pathobiont-specific one. The 15 pathways include ENTBACSYN-PWY (enterobactin biosynthesis), HEMESYN2-PWY (heme biosynthesis II) and 8 menaquinol-biosynthesis pathways. [src: ibd_phage_targeting]
+
+### A. caccae coupling in E1_CD
+
+A. caccae coupled positively with all 5 module pathobionts, with sign concordance 1.0 across all 3 substudies. The meta-analytic ρ was +0.39 with E. bolteae (the strongest pair), +0.33 with H. hathewayi, +0.31 with M. gnavus, +0.29 with F. plautii and +0.08 with E. lenta (the weakest). [src: ibd_phage_targeting]
+
+B. nordii coupled negatively with M. gnavus (ρ_meta −0.21) and F. plautii (−0.20). The report reads this as niche competition for similar polysaccharide substrates, with CD selecting one side over the other. [src: ibd_phage_targeting]
+
+### Iron signal belongs mainly to E. coli
+
+Mean correlation with the 15 iron pathways was +0.13 for A. caccae, much weaker than +0.45 for [[entities/escherichia-coli|E. coli]]. NB07c concluded the A. caccae coupling was not iron-mediated and, at that stage, most likely substrate-, sugar- or lactate-mediated. That substrate reading was later superseded (see below): NB09c found sample-level evidence does not support cross-feeding and favors shared-environment co-occurrence. Other pathobionts had mean iron-pathway correlations of +0.20 (H. hathewayi), +0.17 (F. plautii), +0.16 (M. gnavus), +0.09 (E. bolteae) and +0.03 (E. lenta). [src: ibd_phage_targeting]
+
+The report reads the E. coli value (ρ = +0.45 across 2,674 CMD_IBD samples) as showing that E. coli dominantly carries the iron-pathway signal. Only E. coli among the actionable Tier-A species had NB05 iron-siderophore MIBiG matches (yersiniabactin and enterobactin). NB07c therefore narrowed the iron theme. In its framing, CD's E. coli (adherent-invasive E. coli, AIEC, subset) drives iron acquisition, and the other Tier-A pathobionts have non-iron specializations. [src: ibd_phage_targeting] See [[concepts/iron-acquisition-as-an-aiec-specific-genomic-specialization-in-crohn-s-disease]].
+
+NB07c listed those non-iron specializations as TMA/choline for H. hathewayi, bile-acid 7α-dehydroxylation for F. plautii and glucorhamnan/mucin for M. gnavus. NB09c later replaced the TMA/choline part: the signal is a combined Enterobacteriaceae and Lachnospiraceae signal, not one specific to H. hathewayi. [src: ibd_phage_targeting]
+
+### E3_CD anchors
+
+In E3_CD, only Lactonifactor × E. lenta coupling is strong (ρ_meta = +0.27). The two oral Actinomyces anchors couple weakly, at about ρ=0.17–0.19 with M. gnavus and E. lenta. The report interprets them as co-trafficked ectopic colonizers under CD inflammation. Their module membership reflects shared inflammation-driven colonization, not metabolic coupling. [src: ibd_phage_targeting]
+
+### Cross-feeding reading replaced
+
+NB07c first read the A. caccae pattern as butyrate-producer cross-feeding on pathobiont-released substrates, and judged H3a-new partially supported. The evidence was four strong, sign-concordant A. caccae pairs in E1_CD, and no metabolic-coupling structure among E3_CD anchors. NB07c deferred the separation of cross-feeding from shared-environment co-occurrence to metabolite corroboration in NB09c. NB09c replaced the earlier reading. Sample-level paired evidence does not support cross-feeding, and shared-environment co-occurrence is the more parsimonious explanation. [src: ibd_phage_targeting]
+
+### Consequences for cocktail design
+
+NB07c first warned that phage depletion of M. gnavus, F. plautii, H. hathewayi or E. bolteae might incidentally reduce A. caccae through substrate loss. It added that losing this anti-inflammatory butyrate-producer could partly offset the cocktail's benefit. NB09c replaced that warning. A substrate–product relationship is not detectable at sample level, so phage targeting of pathobionts is unlikely to substantially deplete A. caccae through metabolic coupling. NB07c's proposed "metabolic-coupling cost" annotation for Tier-A targets was likewise replaced. Bile-acid coupling cost is now the primary per-target ecological-cost annotation. [src: ibd_phage_targeting] See [[concepts/bile-acid-7-dehydroxylation-deficit-and-the-ecological-cost-of-targeting-bile-acid-transforming-species]] and [[concepts/pathobiont-co-occurrence-modules-versus-cross-feeding-with-commensals]].
+
+## Paired HMP2 metabolomics, bile-acid 7α-dehydroxylation network and coupling cost
+
+The paired HMP2 analysis (NB09c) asked whether sample-level metabolomics supports cross-feeding between a commensal anchor and pathobionts, and whether it shows a bile-acid 7α-dehydroxylation network. It found almost no support for cross-feeding and clear sample-level support for the bile-acid network. It rests on 468 paired CSM* HMP2 samples that have both metabolomics and cMD MetaPhlAn3 metagenomics, under plan v1.9's no-raw-reads scope. The bile-acid result became the report's primary per-target ecological-cost annotation. [src: ibd_phage_targeting]
+
+### Cross-feeding test: weak and mostly null
+
+The strict triangle test found only 7 triangles across 8 species × 583 named HMP2 metabolites. It required same-sign anchor–pathobiont correlations, both |ρ|>0.20 and both FDR<0.10. The top candidates were caffeine (B. nordii / F. plautii), linoleoylethanolamide (B. nordii / E. lenta; A. caccae / E. lenta), urobilin (A. caccae / E. lenta; B. nordii / E. lenta) and cholate (A. caccae / F. plautii; B. nordii / F. plautii). None of the 7 is a butyrogenic cross-feeding intermediate. The report reads the pattern as shared-niche health-direction co-occurrence. These commensal species correlate negatively with cholate and positively with urobilin (which NB09a found CD-DOWN), so they co-occur in healthy or normobiotic samples rather than CD-dysbiotic ones. [src: ibd_phage_targeting]
+
+Correlations (ρ) for each metabolite, in the order A. caccae, B. nordii, H. hathewayi, F. plautii, E. bolteae, E. lenta, M. gnavus, E. coli:
+
+| Metabolite | Values |
+|---|---|
+| butyrate | +0.10, +0.13, -0.08, -0.02, -0.04, -0.05, -0.02, +0.04 [src: ibd_phage_targeting] |
+| lactate | +0.18, +0.10, +0.03, -0.23, -0.20, -0.07, +0.10, +0.24 [src: ibd_phage_targeting] |
+| choline | +0.04, +0.01, -0.07, -0.16, -0.15, -0.13, +0.11, +0.25 [src: ibd_phage_targeting] |
+| carnitine | -0.04, -0.02, -0.01, -0.18, -0.06, -0.04, +0.04, +0.19 [src: ibd_phage_targeting] |
+| putrescine | -0.04, -0.09, -0.07, -0.02, -0.15, -0.11, +0.13, +0.19 [src: ibd_phage_targeting] |
+| tryptophan | -0.09, -0.10, -0.10, -0.13, -0.10, -0.22, +0.14, +0.25 [src: ibd_phage_targeting] |
+
+The butyrate–A. caccae association (+0.10) is significant but very weak. It is consistent with A. caccae producing butyrate at the population level. The report attributes the weak signal partly to HMP2 LC-MS undersampling of SCFAs, since only butyrate and propionate were detected. It attributes the rest to gut butyrate pools dominated by Faecalibacterium and Roseburia. The report calls the opposite-sign lactate associations of A. caccae versus F. plautii and E. bolteae its strongest evidence against cross-feeding. It reads them as different cohort-level metabolic niches. [src: ibd_phage_targeting]
+
+### E. coli dominates the TMA/choline signal
+
+[[entities/escherichia-coli]] dominated the cohort-level correlations. Its cadaverine correlation was +0.45, the strongest in the curated panel. The report links these to canonical E. coli / Enterobacteriaceae metabolism: lysine decarboxylase to cadaverine, arginine decarboxylase to putrescine, and choline and carnitine as substrates. [src: ibd_phage_targeting]
+
+The earlier v1.8 §9 H. hathewayi TMA/choline finding, from cMD pathway-level analysis, did not strongly replicate at HMP2 sample level. H. hathewayi × choline was ρ=−0.07 (not significant). The report narrows that finding to a combined Enterobacteriaceae + Lachnospiraceae signal, not one specific to H. hathewayi. It proposes that H. hathewayi prevalence is lower in HMP2 paired samples (25 %) than in the cMD studies, and that E. coli's high prevalence (50 %) and abundance variance dominate the sample-level signal. [src: ibd_phage_targeting]
+
+### Bile-acid 7α-dehydroxylation network
+
+F. plautii, E. lenta and E. bolteae show the predicted substrate-product signature. They correlate negatively with primary tauro-conjugated bile acids and positively with secondary unconjugated bile acids. The report calls this direct sample-level confirmation of the network in HMP2. M. gnavus and E. coli show the opposite pattern, so the report places them outside the network. [src: ibd_phage_targeting]
+
+Correlations (ρ), same species order as above:
+
+| Bile acid | Values |
+|---|---|
+| tauro-α/β-muricholate (primary, tauro) | -0.03, -0.15, 0.00, -0.04, -0.04, -0.11, +0.20, +0.06 [src: ibd_phage_targeting] |
+| cholate (primary, unconjugated) | -0.13, -0.18, -0.10, -0.26, -0.10, -0.13, +0.11, -0.02 [src: ibd_phage_targeting] |
+| deoxycholate (secondary) | -0.07, +0.05, -0.12, +0.06, +0.17, +0.03, -0.10, -0.05 [src: ibd_phage_targeting] |
+| lithocholate (secondary) | -0.05, +0.06, -0.12, +0.15, +0.18, +0.07, -0.20, -0.13 [src: ibd_phage_targeting] |
+| ketodeoxycholate (secondary, oxidized) | -0.12, -0.15, -0.01, -0.19, -0.05, -0.14, +0.14, +0.24 [src: ibd_phage_targeting] |
+
+### Six-line corroboration
+
+Other lines point the same way:
+- NB07b: F. plautii had no within-carrier CD-up pathways; the NB07b results table gives 0 CD-up and 2 CD-down pathways, and the NB07 v1.8 H3a (b) retest also gives 0 CD-up. [src: ibd_phage_targeting]
+- NB09a: subject-level CD-up tauro-α/β-muricholate and free taurine, consistent with reduced microbial 7α-dehydroxylation in CD (Crohn's disease). [src: ibd_phage_targeting]
+- NB05: F. plautii and E. lenta are actionable Tier-A pathobionts. [src: ibd_phage_targeting]
+- Literature: Franzosa 2019 and Devlin & Fischbach 2015 describe a bile-acid 7α-dehydroxylation deficit as a canonical IBD (inflammatory bowel disease) finding. [src: ibd_phage_targeting]
+
+The report calls this a second six-line cross-corroboration narrative alongside iron acquisition, and bile-acid biology a second mechanism axis with multi-line convergence. [src: ibd_phage_targeting]
+
+### Bile-acid coupling cost
+
+The report replaces "metabolic-coupling cost" with bile-acid coupling cost as the primary per-target ecological-cost annotation for the NB05 actionable Tier-A set. [src: ibd_phage_targeting] The costs are:
+- F. plautii: highest. Cholate is −0.26 and lithocholate +0.15, indicating 7α-dehydroxylation activity. Phage depletion is predicted to shift the bile-acid pool toward primary inflammatory forms. [src: ibd_phage_targeting]
+- E. bolteae: moderate. Deoxycholate +0.17 and lithocholate +0.18 indicate a secondary 7α-dehydroxylation contributor. [src: ibd_phage_targeting]
+- E. lenta: moderate. Cholate −0.13 and ketodeoxycholate −0.14 form a partial 7α-dehydroxylation pattern, consistent with Eggerthellaceae bile-acid metabolism. [src: ibd_phage_targeting]
+- H. hathewayi, M. gnavus and E. coli: low, because these species are not in the 7α-dehydroxylation network in this dataset. [src: ibd_phage_targeting]
+
+## Serology against Tier-A pathobionts
+
+The NB11 notebook asked whether anti-microbial antibody titers track Tier-A pathobiont abundance within IBD (inflammatory bowel disease) patients (hypothesis H3e). The strict H3e was not supported. The top observed |r| was 0.31 with FDR=0.40, and no assay-by-species pair cleared |r|>0.40 with FDR<0.10. The data come from one cohort of 67 subjects at 3 sites, and the report calls that design structurally low-power. [src: ibd_phage_targeting]
+
+### Hypothesis and design
+
+H3e (plan v1.7) predicted that antibody titers correlate with Tier-A pathobiont abundance in IBD patients. It used n=67 subjects across 3 sites (CCHMC/Harvard/Emory), site as a covariate, and an effect threshold |r|>0.40 calibrated to n=67 power 0.80 at α=0.05. NB11 used cMD-fetched HMP2 MetaPhlAn3 abundance and the mart table `fact_serology`, which holds 2,520 measurements across 12 assays. All 67 serology subjects matched cMD MetaPhlAn3 metagenomics. E-prefix subjects are Emory, H-prefix Harvard, and M-prefix MGH/CCHMC. The report crossed six EU-deduplicated serology axes (ANCA, ASCA, CBir1, IgA-ASCA, IgG-ASCA, OmpC) with 8 species, giving 48 tests. The 8 species were 6 actionable Tier-A core species and 2 NB07c module-anchor commensals. Tests used partial Pearson r residualized on site dummy variables, with BH-FDR. The run used run_nb11.py under plan v1.7 H3e and v1.9 no-raw-reads. [src: ibd_phage_targeting]
+
+### Cohort sanity check
+
+The six serology axes showed canonical IBD direction in n=32 CD (Crohn's disease) + 14 UC + 21 nonIBD subjects, except OmpC, which matched only partly. [src: ibd_phage_targeting] Mean values in CD and UC were:
+
+| Assay | CD | UC | Expected pattern |
+|---|---|---|---|
+| ANCA | 17.8 | 42.6 | UC-elevated pANCA [src: ibd_phage_targeting] |
+| ASCA | 0.28 | 0.0 | CD-elevated [src: ibd_phage_targeting] |
+| CBir1 | 29.0 | 13.7 | CD-elevated anti-flagellin [src: ibd_phage_targeting] |
+| IgA ASCA | 14.2 | 1.2 | CD-elevated [src: ibd_phage_targeting] |
+| IgG ASCA | 15.0 | 3.6 | CD-elevated [src: ibd_phage_targeting] |
+| OmpC | 9.3 | 7.6 | slight CD elevation, partial match [src: ibd_phage_targeting] |
+
+The report reads this as validation of standard immunology biology. [src: ibd_phage_targeting]
+
+### Top associations
+
+The report lists six pairs with partial r of +0.22 to +0.31 and FDR of 0.40 to 0.59. [src: ibd_phage_targeting] Site-stratified results follow for each.
+
+- ANCA × Mediterraneibacter gnavus: partial r=+0.31, raw ρ=+0.24, FDR=0.40. Harvard r=+0.456 (p=0.008); CCHMC r=−0.03 NS (not significant). [src: ibd_phage_targeting] See [[entities/mediterraneibacter-gnavus]].
+- OmpC × Eggerthella lenta: partial r=+0.29, raw ρ=+0.10, FDR=0.40. CCHMC r=−0.02 NS; Harvard r=+0.14 NS. [src: ibd_phage_targeting] See [[entities/eggerthella-lenta]].
+- ANCA × Hungatella hathewayi: partial r=+0.23, raw ρ=+0.16, FDR=0.59. Harvard r=+0.345 (p=0.050); CCHMC r=+0.02 NS. [src: ibd_phage_targeting]
+- IgA-ASCA × Escherichia coli: partial r=+0.23, raw ρ=+0.22, FDR=0.59. Harvard r=+0.30 (p=0.09); CCHMC r=+0.06 NS. [src: ibd_phage_targeting] See [[entities/escherichia-coli]].
+- CBir1 × Enterocloster bolteae: partial r=+0.22, raw ρ=+0.22, FDR=0.59. CCHMC r=+0.381 (p=0.035); Harvard r=+0.04 NS. [src: ibd_phage_targeting]
+- ANCA × Flavonifractor plautii: partial r=+0.22, raw ρ=+0.32, FDR=0.59. CCHMC r=+0.443 (p=0.013); Harvard r=+0.25 NS. [src: ibd_phage_targeting] See [[entities/flavonifractor-plautii]].
+
+Most associations concentrated in one of the two productive sites, Harvard or CCHMC, and diluted when the cohort was aggregated. The cohort has Harvard 33 + CCHMC 31 + Emory 3 subjects. Single-site partial r reached |r|≈0.40–0.46 individually. The pull toward null in the pooled cohort kept the strict |r|>0.40 + FDR<0.10 threshold from being met. [src: ibd_phage_targeting]
+
+### Interpretation (the report's proposals)
+
+The report offers these readings as interpretations of the associations above.
+
+- Positive ANCA links with M. gnavus, H. hathewayi and F. plautii are described as consistent with high-pathobiont-burden states triggering a broader anti-microbial humoral response. pANCA is canonically UC-associated. [src: ibd_phage_targeting]
+- CBir1 × E. bolteae is called mechanistically coherent, because CBir1 is anti-bacterial-flagellin and E. bolteae is flagellated. [src: ibd_phage_targeting]
+- IgA-ASCA × E. coli is called the most mucosal-immunity-relevant axis. IgA is the gut-immunity isotype, and the +0.23 correlation is described as consistent with E. coli outer-antigen recognition. [src: ibd_phage_targeting]
+
+### Verdict and implications
+
+The H3e verdict is PARTIAL, but NOT SUPPORTED at the strict plan threshold. For cocktail design, serology is not yet a quantitative target-prioritization signal at the per-target level in this cohort. The ceiling of |r|≈0.31 means a subject's anti-M. gnavus ANCA titer cannot confidently predict that subject's M. gnavus abundance. The CD-vs-UC axes are intact (ANCA-UC, ASCA-CD, CBir1-CD). Serology can therefore serve as a CD-vs-UC stratifier, but not as a per-target abundance predictor. [src: ibd_phage_targeting] See [[concepts/pathobiont-target-prioritization-for-ibd-phage-therapy]].
+
+### Limits
+
+- n=67 across 3 unevenly distributed sites is structurally low-power for |r|>0.40 detection at α=0.05 with 48-test correction. [src: ibd_phage_targeting]
+- Subject-level aggregation loses longitudinal information, because each subject contributed multiple serology and metagenomics visits. Mixed-effects regression would have more power, but unbalanced visit counts complicate interpretation. [src: ibd_phage_targeting]
+- OmpC and ANCA cross-react with related antigens beyond their named targets. Per-species attributions are therefore correlative rather than exclusive. [src: ibd_phage_targeting]
+- The single-cohort caveat is structural, with no project-internal replication path. [src: ibd_phage_targeting] Multi-cohort meta-analysis is the next step but is outside project scope. [src: ibd_phage_targeting]
+
+### Outputs
+
+The 48 tests, with partial Pearson r, raw Spearman ρ and BH-FDR, are in `data/nb11_serology_species_correlations.tsv`. Site-stratified results for the top 10 pairs are in `data/nb11_serology_site_stratified.tsv`. The formal verdict is in `data/nb11_h3e_verdict.json`. [src: ibd_phage_targeting]
+
+## Joint taxonomy–metabolomics axis separating Crohn's disease in HMP2
+
+The NB07d pilot asked whether one joint axis in paired HMP2 taxonomy and metabolomics data separates Crohn's disease (CD) from nonIBD. It found one: canonical component CC1 (r=0.964) separates CD from nonIBD (Mann–Whitney p = 4e-4), and CC2–CC4 do not clearly separate diagnoses. The evidence is one pilot on 106 paired subjects, and the report names limits on it. The report says NB07d is a multi-omics joint-factor pilot, not a formal H3 hypothesis test. [src: ibd_phage_targeting]
+
+### CC1 as a single CD-vs-nonIBD axis
+
+The report calls the pilot successful and names CC1 the unified CD-vs-nonIBD axis in joint species–metabolite space. CC1 had canonical r=0.964, mean CD +0.235, mean UC +0.123, mean nonIBD −0.593, a CD-vs-nonIBD Cliff effect of +0.498 and Mann–Whitney p = 4e-4. The report says CC1 separates CD from nonIBD by ~0.83 SD, with ulcerative colitis (UC) in between. It reads this as UC being a milder dysbiosis state on the same axis. [src: ibd_phage_targeting]
+
+The report states that CC1 jointly captures the species and metabolite signatures of all 8 H3 sub-hypotheses. It says CC1 recapitulates all Pillar 3 mechanism narratives. It also says CCA on jointly PCA-transformed modalities rediscovers the per-modality H3 signals independently. Its interpretation is that the dominant cross-modality structure is CD pathobiont-module dominance at the species level plus its metabolic consequences. The report adopts CC1 as its operational definition of CD biology in HMP2 for cocktail design. For ecotypes, E1-Bact2-transitional and E3-Bacteroides-expanded species loaded positively on CC1, and E0-commensal species loaded negatively. [src: ibd_phage_targeting]
+
+### The other canonical pairs
+
+All four canonical correlations were strong: r = 0.964, 0.928, 0.911 and 0.889. [src: ibd_phage_targeting] Only CC1 discriminated diagnosis clearly. The rest were null or borderline:
+
+| Factor | canon r | Mean CD | Mean UC | Mean nonIBD | Cliff CD-vs-nonIBD | MW p |
+|---|---|---|---|---|---|---|
+| CC2 | 0.928 | -0.017 | +0.130 | -0.117 | +0.092 | 0.51 [src: ibd_phage_targeting] |
+| CC3 | 0.911 | -0.030 | -0.166 | +0.250 | -0.146 | 0.30 [src: ibd_phage_targeting] |
+| CC4 | 0.889 | -0.152 | -0.082 | +0.387 | -0.274 | 0.05 [src: ibd_phage_targeting] |
+
+The report calls the CC2–CC4 signal suggestive but not strongly disease-discriminative. [src: ibd_phage_targeting]
+
+### Data and method
+
+The analysis used 106 paired HMP2 CSM* subjects from NB09c. Taxonomy was 130 species at ≥10% prevalence, CLR-transformed. Metabolomics was 582 named metabolites in log10 intensity with ≥30% non-NaN coverage. Each modality was reduced to 30 principal components, and CCA then gave 4 canonical pairs. The pilot used sklearn CCA on per-modality PC scores because mofapy2 was unavailable. The report states that CCA on PC scores captures the same canonical-correlation signal as MOFA+ in the two-modality case. [src: ibd_phage_targeting]
+
+### Caveats
+
+- Pathways are absent. The pathway-abundance table in the mart holds only CMD_IBD_PATHWAYS, and the project disallowed raw-read processing. [src: ibd_phage_targeting] Adding cMD_IBD pathways would need sample-level pairing, because the existing pathway slice is not paired with HMP2 metabolomics. [src: ibd_phage_targeting]
+- CCA cannot find modality-specific factors. MOFA+ would add ~5–10 unique factors per modality on top of the joint factors. [src: ibd_phage_targeting]
+- The pilot does not replace a full three-modality MOFA+ with factor-relevance gating. [src: ibd_phage_targeting]
+- All four canonical correlations exceed 0.88. The report says this suggests over-aligned per-modality PCAs and that a proper MOFA+ would impose sparsity to gate factor count. [src: ibd_phage_targeting]
+- The report considers n=106 modest for a 4-factor decomposition. [src: ibd_phage_targeting]
+- Proposed extension: regress factor scores on ecotype and diagnosis, to test whether residual factor variance encodes ecotype-specific biology. [src: ibd_phage_targeting]
+
+## Species and metabolite loadings on the Crohn's disease joint axis
+
+In the report's HMP2 joint species–metabolite analysis (NB07d), the first canonical-correlation axis, CC1, separates Crohn's disease (CD) from non-IBD. All 6 actionable Tier-A core species load CD-positive on it, and its metabolite loadings match several earlier CD findings from other notebooks. The report reads this as an independent rediscovery of the NB06 H2d pathobiont module structure. The loadings below come from the HMP2 NB07d pilot, and the report ties several metabolite groups to results from earlier notebooks. [src: ibd_phage_targeting]
+
+### Species loadings
+
+All 6 actionable Tier-A core species load in the CD direction on CC1. [src: ibd_phage_targeting] The values are:
+
+| Species | CC1 loading |
+|---|---|
+| M. gnavus | +0.195 [src: ibd_phage_targeting] |
+| E. coli | +0.173 [src: ibd_phage_targeting] |
+| F. plautii | +0.153 [src: ibd_phage_targeting] |
+| H. hathewayi | +0.144 [src: ibd_phage_targeting] |
+| E. lenta | +0.109 [src: ibd_phage_targeting] |
+| E. bolteae | +0.103 [src: ibd_phage_targeting] |
+
+The oral-gut Tier-B candidates also load positive: V. parvula +0.194, A. intestini +0.161 and V. atypica +0.151. [src: ibd_phage_targeting] See [[entities/mediterraneibacter-gnavus]], [[entities/escherichia-coli]], [[entities/flavonifractor-plautii]] and [[entities/eggerthella-lenta]].
+
+Negative loadings, the commensal direction, match the NB01b ecotype-defining commensals. These are R. bromii −0.173, R. bicirculans −0.170 and A. putredinis −0.169. L. eligens and B. intestinihominis [src: ibd_phage_targeting] also load negative.
+
+The report says two analytical approaches converge on the same biology: CLR plus Spearman plus Louvain modules, and CCA joint factors. [src: ibd_phage_targeting]
+
+### Metabolite loadings
+
+The report lists CC1 metabolite loadings that include urobilin CD-down, polyamines, PUFAs, cadaverine associated with E. coli, linoleoyl and palmitoyl ethanolamides, and secondary bile-acid depletion. [src: ibd_phage_targeting] Each group below is tied by the report to an earlier result.
+
+**CD-depleted (negative) loadings.** Urobilin had 3 instances, with a maximum of −0.143. Glycodeoxycholate was −0.113, lithocholate −0.080 and caproate −0.113. The report ties these to NB09b 100 % cross-cohort urobilin CD-down and NB09c bile-acid-pool depletion in CD. [src: ibd_phage_targeting]
+
+**Fatty-acid amides.** Linoleoyl ethanolamide loaded +0.110 and +0.106. Palmitoylethanolamide loaded +0.108. The report links these to the NB08a ebf/ecf biosynthetic-gene-cluster family, CD-up at p<1e-31 (Elmassry 2025). [src: ibd_phage_targeting]
+
+**Polyamines.** The loadings were N-acetylputrescine +0.105, diacetylspermine +0.091, cadaverine +0.086 and putrescine +0.084. The report links them to NB09a polyamine enrichment (odds ratio, OR=14.6) and to the NB09c cadaverine–E. coli association (ρ=+0.45). [src: ibd_phage_targeting]
+
+**Long-chain PUFAs.** Docosapentaenoate loaded +0.092 and +0.091, adrenate +0.081 and arachidonate +0.048. The report links these to NB09a enrichment (OR=7.9) and NB09b 75 % cross-cohort concordance. [src: ibd_phage_targeting]
+
+**Other positive loadings.** Sphingosine-isomer1/2 loaded +0.109 and +0.105, which the report links to CD-up lipid classes. 7-methylguanine loaded +0.121, linked to H. hathewayi purine recycling. ADMA/SDMA loaded +0.099. The report describes it as a uremic-toxin marker connected to arginine catabolism and trimethylamine (TMA)/choline. [src: ibd_phage_targeting]
+
+## Per-modality tests of the Crohn's disease mechanism hypotheses
+
+Across the metagenomic, strain-genomic, biosynthetic-gene-cluster, metabolomic and serological modalities, the report tests the Crohn's disease (CD) mechanism hypotheses H3a to H3e. H3a, H3b and H3d-DA are supported, H3c is partially supported, H3e is partial overall but not supported at the strict plan threshold, and H3d-clust is not supported. [src: ibd_phage_targeting] Limits are stated next to each result.
+
+### H3a: pathway differences and pathobiont attribution (NB07a, NB07c)
+
+NB07a supports H3a (a + c). Within-IBD-substudy CD-vs-nonIBD pathway differential abundance yields 52 CD-up MetaCyc pathways (FDR<0.10, |effect|>0.5), with permutation null mean 0.077. It also reports 137 pathway-pathobiont attribution pairs at |ρ_meta|>0.4. One of these hits is heme biosynthesis (PWY-5920) with [[entities/escherichia-coli|Escherichia coli]] at ρ=0.640. The report says this recapitulates adherent-invasive E. coli (AIEC) biology. [src: ibd_phage_targeting]
+
+The v1.7 regex-on-pathway-names test of H3a (b) gave FAIL-degenerate. The report replaced it with the v1.8 test, which uses the ModelSEEDDatabase MetaCyc class hierarchy (90 % coverage of 575 HUMAnN3 pathways). That test supports H3a (b). Its dominant CD-up theme is iron/heme acquisition (OR=8.1, FDR 7e-6; 15 of 52 CD-up pathways). It also finds Hungatella hathewayi purine/pyrimidine recycling (OR=4.9) and TMA/choline (OR=9.3) enrichment. The same data gave the opposite verdict under the other ontology, and the report encoded the lesson as plan norm N17. [src: ibd_phage_targeting] See [[concepts/ontology-versus-name-pattern-categorization-in-pathway-enrichment-tests]].
+
+NB07c found Anaerostipes caccae correlated with pathobionts in E1_CD, initially consistent with butyrogenic cross-feeding. Spearman ρ was +0.39 with Enterocloster bolteae, +0.33 with H. hathewayi, +0.31 with Mediterraneibacter gnavus and +0.29 with Flavonifractor plautii. NB09c paired-sample disambiguation rejected cross-feeding: only 7 strict triangles, and lactate associated with A. caccae with the opposite sign to pathobionts. The report reframes the coupling as shared-environment co-occurrence in healthy/normobiotic samples. [src: ibd_phage_targeting]
+
+### H3b: strain adaptation (NB10a)
+
+NB10a supports H3b. Across 23,579 FDR<0.10 Kumbhari strain-adaptation genes from 59 species, IBD-biased genes are 1.38× enriched for adaptation functions (mucin/glycan, two-component signaling, antibiotic resistance, virulence; OR=1.38, p=2.4e-6). They are 0.62× depleted for housekeeping (OR=0.62, p=6.4e-20), and the strict housekeeping-domination bound was rejected. F. plautii had 0 FDR-passing genes, which the report reads as confirming species-abundance-mediated CD association, corroborating NB07b. [src: ibd_phage_targeting]
+
+### H3c: biosynthetic gene clusters (NB08a)
+
+NB08a partially supports H3c. BGC-theme Fisher enrichments are iron_siderophore OR=44.4 (FDR 6e-56), genotoxin_microcin OR=234 (FDR 3e-35) and NRPS-PKS-hybrid OR=1.5 (FDR 0.04). E. coli alone among Tier-A core species carries the iron-plus-genotoxin signature. It has 54 iron MIBiG clusters (19 Yersiniabactin, 16 Enterobactin, 19 siderophore-class) and 25 genotoxin clusters, including 8 Colibactin and 15 Microcin B17. Five of 6 Tier-A core species have CD-up CB-ORF rates above background. ebf/ecf RPKM is CD-up across 4 cohorts at p<1e-31, replicating Elmassry 2025. [src: ibd_phage_targeting]
+
+### H3d: metabolomics (NB09a to NB09d)
+
+NB09a supports H3d-DA. 52 of 579 named HMP2 metabolites pass subject-level differential abundance (50 CD vs 26 nonIBD). Polyamines (OR=14.6) and long-chain PUFAs (OR=7.9) are Fisher-significant themes, with all listed members CD-up. Tauro-α/β-muricholate and free taurine are CD-up, which the report says corroborates the [[entities/flavonifractor-plautii|F. plautii]] 7α-dehydroxylation deficit. [src: ibd_phage_targeting]
+
+NB09c used Spearman ρ on 468 paired CSM* HMP2 samples × 8 species × 583 metabolites. F. plautii, E. lenta and E. bolteae show the predicted negative association with primary tauro-bile-acids and positive with secondary bile acids; M. gnavus and E. coli show the opposite pattern. E. coli dominates cohort-level correlations (cadaverine +0.45, choline +0.25, tryptophan +0.25). [src: ibd_phage_targeting]
+
+NB09b maps 122 of 592 named HMP2 metabolites to FRANZOSA_2019 peaks by m/z bridge (±0.005 Da), with 118 testable. Three themes replicate at ≥75 % sign-concordance, and there are 9 strict cross-cohort replications. [src: ibd_phage_targeting]
+
+| Theme | Sign-concordance | n | Median Franzosa cliff |
+|---|---|---|---|
+| Urobilin/porphyrin | 100 % | 3 | −0.747 (strongest) [src: ibd_phage_targeting] |
+| Acyl-carnitines | 80 % | 5 | +0.531 [src: ibd_phage_targeting] |
+| Long-chain PUFAs | 75 % | 12 | +0.273 [src: ibd_phage_targeting] |
+
+Cohort-aggregate bile-acid differential abundance is weaker than the NB09c paired evidence (primary 57 %, secondary 40 % sign-concordance). Polyamines cannot be bridged by m/z because of the low-mass HILIC-pos gap, so the HMP2 polyamine OR=14.6 stands as a single-cohort finding. [src: ibd_phage_targeting]
+
+NB09d does not support H3d-clust. K=4 K-means on pooled HMP2 and Franzosa data (326 subjects × 111 features) gives cohort-driven, not diagnosis-driven, clusters. PC1 explains 79 % of variance and cleanly separates the cohorts. Cross-cohort LOSO ARI (adjusted Rand index) is 0.000, far below the 0.113 taxonomic baseline from NB04f. The within-pooled bootstrap ARI of 0.937 is misleading, because it measures cohort-batch reproducibility rather than biology. The report's lesson is that m/z-bridge metabolomics needs explicit batch correction (ComBat/SVA/RUV) for cross-cohort clustering. The taxonomic-feature NB01b consensus K=4 ecotype framework remains the project's primary ecotype basis for Pillar 4–5 cocktail design. [src: ibd_phage_targeting]
+
+### H3e: serology (NB11)
+
+NB11 ran 48 assay × species tests across 67 HMP2 subjects with site-adjusted partial Pearson r. The overall H3e verdict is partial, but it is not supported at the strict plan threshold. The top pair is ANCA × [[entities/mediterraneibacter-gnavus|M. gnavus]] at +0.31 (FDR 0.40), and no pair clears |r|>0.40 with FDR<0.10. The cohort sanity check passes: ANCA-UC, ASCA-CD and CBir1-CD match the canonical direction. Site-stratified single-site r reaches +0.46 at Harvard, but cohort aggregation pulls toward null. The report treats the single-cohort caveat as structural. It concludes that serology is usable as a CD-vs-UC stratifier but not as a per-target abundance predictor. [src: ibd_phage_targeting]
+
+## Phage targetability and cocktail-design strategy for Tier-A pathobionts
+
+The report asks which of the 6 actionable Tier-A core pathobionts can be targeted with phage, and how that shapes cocktail design. Three notebooks (NB12, NB13, NB14) give a 3-layer evidence stack: curated literature, experimental susceptibility and in-vivo phageome. The 6 targets sort into 4 phage-availability classes and 3 cocktail-design strategies. The literature layer rests on a 12-organism curated synthesis. Several targets have thin or absent phage evidence. [src: ibd_phage_targeting]
+
+### Literature layer (NB12)
+
+NB12 scores phage availability on a 0-3 ordinal scale: 0 is no known phages, 1 temperate or limited, 2 lytic literature, and 3 clinical trial or commercial cocktail. The scores come from `ref_phage_biology`, a literature-curated synthesis covering 12 organisms. The Tier-B phage score is layered on the NB05 actionable Tier-A scoring and the Pillar-3 mechanism profile. Among the 6 actionable targets, the classes are: Class 3 clinical (E. coli, EcoActive); Class 2 lytic literature (E. lenta PMBT5, E. bolteae PMBT24); Class 1 temperate-limited (M. gnavus, 6 temperate phages); Class 0 gap (H. hathewayi, F. plautii). [src: ibd_phage_targeting]
+
+Per-target NB12 rows, given as NB05 score, phage score, lifestyle and bile-acid cost:
+
+| Species | NB05 score | Phage score | Lifestyle | Bile-acid cost | Claim |
+|---|---|---|---|---|---|
+| H. hathewayi | 4.0 | 0 | none | low | [src: ibd_phage_targeting] |
+| M. gnavus | 3.8 | 1 | temperate | low | [src: ibd_phage_targeting] |
+| E. coli (AIEC) | 3.6 | 3 | lytic + clinical | low | [src: ibd_phage_targeting] |
+| E. lenta | 3.3 | 2 | lytic literature | moderate | [src: ibd_phage_targeting] |
+| F. plautii | 3.3 | 0 | unknown (not in ref) | highest | [src: ibd_phage_targeting] |
+| E. bolteae | 2.8 | 2 | lytic literature | moderate | [src: ibd_phage_targeting] |
+
+For E. coli, the matrix lists the EcoActive cocktail (7 lytic phages, clinical trials) and HER259, which targets FimH. For E. lenta it notes the characterized siphovirus PMBT5 and a non-BGC drug-metabolism mechanism attributed to Koppel 2018. For E. bolteae it identifies PMBT24 as a virulent, 99,962 bp Kielviridae phage and the best-characterized lytic phage among gut-anaerobe Tier-A targets. [src: ibd_phage_targeting]
+
+The report flags a limit on the ranking. The 2 highest-NB05-scored species, H. hathewayi (4.0) and M. gnavus (3.8), have the weakest phage availability. [src: ibd_phage_targeting]
+
+### Convergence of the three layers
+
+The report treats agreement of three independent evidence types on the same per-target classification as the Pillar-4 rigor signal. [src: ibd_phage_targeting] Its closure synthesis gives these tiers:
+
+- **E. coli AIEC (Tier-1):** EcoActive clinical-trial precedent. In NB13, a greedy minimum-set-cover 5-phage cocktail covers 94.7 % of 188 E. coli strains tested in PhageFoundry. [src: ibd_phage_targeting] Separately, 65 of 94 collection phages (69 %) were isolated against B2/D phylogroup hosts, which the report describes as predominantly AIEC. This counts phages by isolation host and does not measure cocktail coverage. [src: ibd_phage_targeting] Endogenous correlations are +0.18 with Podoviridae and +0.13 with Myoviridae. All 3 layers align. [src: ibd_phage_targeting]
+- **E. lenta (Tier-2):** PMBT5 siphovirus literature. It is absent from the [[entities/phagefoundry|PhageFoundry]] collection and has no detectable in-vivo correlation. [src: ibd_phage_targeting]
+- **E. bolteae (Tier-2):** virulent Kielviridae phage PMBT24 and a +0.12 Myoviridae correlation. It is absent from PhageFoundry. [src: ibd_phage_targeting]
+- **M. gnavus (limited):** 6 temperate siphoviruses, absent from PhageFoundry, weak in-vivo signal. Alternatives are needed. [src: ibd_phage_targeting]
+- **H. hathewayi (gap):** no known phages, absent from PhageFoundry, no detectable in-vivo correlation. It is a priority for external-database queries. [src: ibd_phage_targeting]
+- **F. plautii (gap):** absent from literature curation and PhageFoundry, with no detectable in-vivo correlation. It also has the highest bile-acid-coupling cost, so the report prefers alternatives. [src: ibd_phage_targeting]
+
+### Cocktail-design strategies (Pillar 4 to Pillar 5 hand-off)
+
+The report defines 3 strategies for the 6 targets. [src: ibd_phage_targeting]
+
+1. **Direct phage targeting (Tier-1).** This covers the E. coli AIEC subset, using EcoActive or the 5-phage NB13-derived cocktail DIJ07_P2 + LF73_P1 + AL505_Ev3 + 55989_P2 + LF110_P2. [src: ibd_phage_targeting] Strain-resolution diagnosis is required, using pks-island, Yersiniabactin and Enterobactin gene presence per NB07b and NB08a. [src: ibd_phage_targeting] The coverage figure applies to the 188 PhageFoundry-tested strains, not to UC Davis patient isolates. [src: ibd_phage_targeting]
+2. **Phage targeting with monitoring (Tier-2).** This covers E. lenta with PMBT5 and E. bolteae with PMBT24, with bile-acid pool monitoring per NB09c §13. [src: ibd_phage_targeting] For [[entities/mediterraneibacter-gnavus|M. gnavus]], the report considers phage targeting possible if lytic-locked engineering succeeds. Current evidence is temperate-only, so engineering is one possible route, not the only one. [src: ibd_phage_targeting] If engineering fails, the report proposes biochemical glucorhamnan-synthesis inhibitors (Henke 2019). [src: ibd_phage_targeting]
+3. **Alternatives for phage gaps.** H. hathewayi is the highest priority for INPHARED and IMG/VR queries, with GAG-degrading enzyme inhibitors as the fallback if no phages are found. [src: ibd_phage_targeting] [[entities/flavonifractor-plautii|F. plautii]] gets the lowest Pillar-5 priority because of its highest bile-acid-coupling cost. The report suggests deprioritizing it in favor of co-administering UDCA or a bile-acid-binding agent. [src: ibd_phage_targeting]
+
+### Ecotype-specific use in the UC Davis cohort
+
+The report maps the strategies onto ecotypes in the UC Davis cohort:
+
+- **E0 (27 %):** minimal pathobiont burden, so it possibly needs no cocktail. [src: ibd_phage_targeting]
+- **E1 (42 %):** the dominant CD (Crohn's disease) ecotype. The report assigns it a hybrid 3-strategy cocktail that is conditional. The NB13 5-phage E. coli cocktail applies only if the patient is AIEC-positive. PMBT24 and PMBT5 cover Tier-2 E. bolteae and E. lenta, and alternatives cover H. hathewayi and F. plautii. [src: ibd_phage_targeting] For E1 patients with active calprotectin and E. coli present, the report lists alternatives for M. gnavus as well. [src: ibd_phage_targeting] Bile-acid monitoring accompanies the Tier-2 targets. [src: ibd_phage_targeting] The E. coli component is also limited by the lack of per-patient AIEC strain-resolution diagnostics in the current cohort. [src: ibd_phage_targeting]
+- **E3 (31 %):** severely Bacteroides-expanded, with prominent E. coli and M. gnavus. Cocktail and ecological-cost annotation are more critical because of the higher pathobiont burden. [src: ibd_phage_targeting]
+
+Patient 6967 drifts longitudinally between E1 and E3. The report calls this its first central per-patient stability test for Pillar 5 and says dosing may need to be ecotype-state-aware. [src: ibd_phage_targeting]
+
+### Outputs
+
+NB12 provides a per-pathobiont scoring matrix with NB05, phage and Pillar-5 class (`data/nb12_phage_targetability_matrix.tsv`). It also provides a formal verdict file with the Pillar-4/5 hand-off and limitations (`data/nb12_phage_targetability_verdict.json`). [src: ibd_phage_targeting]
+
+## Escherichia coli AIEC susceptibility data and 5-phage cocktail design
+
+The report's NB13 analysis designs an *Escherichia coli* (AIEC, adherent-invasive *E. coli*) phage cocktail from one experimentally tested susceptibility dataset. A greedy set-cover on that dataset gives a 5-phage cocktail covering 94.7 % of 188 strains. The results come from one dataset, PhageFoundry `phagefoundry_strain_modelling` in the KBase Data Lakehouse, which the report calls the definitive *E. coli* AIEC phage-cocktail design dataset for this project. [src: ibd_phage_targeting] See also [[entities/phagefoundry]] and [[entities/escherichia-coli]].
+
+### The susceptibility dataset
+
+The dataset covers 96 phages and 188 *E. coli* strains, with experimentally tested susceptibility for 17,672 pairs. Of these pairs, 3,929 are susceptible and 13,743 resistant, a 22 % susceptibility rate. NB13 takes this data from Gaborieau, 2025-10-02. [src: ibd_phage_targeting]
+
+### Cocktail design
+
+Greedy minimum-set-cover yields a 5-phage cocktail covering 94.7 % of the 188 strains. Its phages are DIJ07_P2, LF73_P1, AL505_Ev3, 55989_P2 and LF110_P2. The report describes this size as comparable to the EcoActive 7-phage clinical-trial cocktail. [src: ibd_phage_targeting]
+
+### AIEC relevance of the phages and escape candidates
+
+NB13 reports that 65 of 94 phages (69 %) were isolated against B2/D phylogroup hosts. The report describes these hosts as predominantly AIEC, citing Dogan 2014 and Dubinsky 2022. [src: ibd_phage_targeting]
+
+The top phages include isolates against LF82, LF73 and 536. The report's host-phylogroup analysis (section 20, NB13 PhageFoundry quantitative *E. coli* phage-cocktail design) treats these hosts differently. It identifies LF82 as the AIEC reference, and LF73 as a CD-associated AIEC strain. It identifies *E. coli* 536 as a UPEC/B2 archetype, not an AIEC reference. The executive-summary wording that calls all three canonical AIEC references is therefore imprecise. [src: ibd_phage_targeting]
+
+Some strains stay uncovered by most phages. NB13 flags 26 strains (14 %) that are phage-resistant at ≤5 % susceptibility as escape candidates. [src: ibd_phage_targeting]
+
+## In-vivo phageome evidence from HMP2 viromics
+
+The HMP2 viromics data give direct in-vivo phage observations from patient stool. They support depletion of a microvirus in Crohn's disease (CD) and show carriage of *E. coli* phages. They show no observed phages for several gut anaerobes. The in-vivo correlations are modest (|ρ|≤0.18), and 80 % of observations lack a family call. [src: ibd_phage_targeting]
+
+### Data scope
+
+HMP2 fact_viromics holds 3,039 sample-rows of direct phage observations in patient stool. NB14 analyzes 3,039 viromics rows across 630 samples that have NB04h ecotype calls, a 97 % overlap. The quantitative-augmentation data found during NB12 execution were deferred to NB13. NB12 ran as run_nb12.py under plan v1.7 NB12 and v1.9 no-raw-reads. Spark authentication on the KBase Data Lakehouse was restored mid-execution, and PhageFoundry quantitative analysis was promoted to NB13. [src: ibd_phage_targeting]
+
+### Microvirus depletion in CD
+
+The pre-computed table ref_viromics_cd_vs_nonibd holds CD-vs-nonIBD differential abundance for 22 viruses. Its top hit is the microvirus Gokushovirus WZ-2015a, depleted in CD with log2FC=-2.7 and FDR=1e-11. NB14 finds the same virus CD-DOWN across ecotypes. In ecotype E1 the cliff is -0.358 with FDR=5e-7 (n_CD=231 vs n_HC=125). The report calls this consistent with Norman 2015 and Clooney 2019 on Microviridae depletion. [src: ibd_phage_targeting]
+
+### Phage carriage by pathobionts and gaps
+
+The fact_viromics table contains observations of 7 unique *E. coli* phages, as counted in the NB13 HMP2 viromics overlap analysis. The NB12 section of the report gives 16 unique *E. coli* phages for the same table. The report does not reconcile the two counts. The table also contains 13 unique *Klebsiella* phages. [src: ibd_phage_targeting] In HMP2, *E. coli* correlates with Podoviridae (Spearman +0.18) and Myoviridae (+0.13). The report reads these as in-vivo endogenous phage carriage by T7-like and T4-like Caudovirales families. [src: ibd_phage_targeting] See [[entities/escherichia-coli]].
+
+The table has no observations of phages targeting H. hathewayi, M. gnavus, F. plautii, E. lenta or E. bolteae. The report says this confirms the gut-anaerobe phage coverage gap from the literature-curation side. [src: ibd_phage_targeting] See [[concepts/phage-availability-for-gut-pathobionts-and-the-gut-anaerobe-phage-gap]].
+
+H. hathewayi and M. gnavus correlate negatively with the dominant "Unknown" phage family. That family reflects a VirMAP family-classification gap covering 80 % of observations. [src: ibd_phage_targeting]
+
+### Limits
+
+All NB14 in-vivo correlations have |ρ|≤0.18. The report calls this a modest signal relative to the species-level CD axis. [src: ibd_phage_targeting]
+
+## Quantitative E. coli phage-cocktail design
+
+NB13 adds a strain-resolution, quantitative design layer for *Escherichia coli* phage cocktails. It uses the PhageFoundry `phagefoundry_strain_modelling` dataset in the KBase Data Lakehouse: 96 phages × 188 strains, 17,672 experimentally tested susceptibility pairs, AUC=0.88. Greedy set cover finds a 5-phage cocktail covering 94.7 % of strains. The data are binary susceptibility calls, and the report names limits on AIEC (adherent-invasive *E. coli*) relevance and on in-vivo use. [src: ibd_phage_targeting] See [[entities/phagefoundry]] and [[entities/escherichia-coli]].
+
+### Cocktail size versus strain coverage
+
+Across the matrix, 3,929 / 17,672 pairs were susceptible, a 22 % susceptibility rate. NB13 used greedy minimum-set-cover to find the smallest cocktail covering at least a target share of the 188 strains. [src: ibd_phage_targeting] Coverage rises quickly over the first few phages and then slowly:
+
+| Target | Phages | Achieved coverage | Phages added |
+|---|---|---|---|
+| ≥50 % | 1 | 63.8 % | DIJ07_P2 (Phapecoctavirus) [src: ibd_phage_targeting] |
+| ≥75 % | 2 | 81.4 % | + LF73_P1 (Tequatrovirus) [src: ibd_phage_targeting] |
+| ≥90 % | 4 | 92.6 % | + AL505_Ev3 + 55989_P2 [src: ibd_phage_targeting] |
+| ≥95 % | 5 | 94.7 % | + LF110_P2 [src: ibd_phage_targeting] |
+| ≥99 % | 8 | 98.4 % | + NIC06_P2 + LF73_P4 + BCH953_P4 [src: ibd_phage_targeting] |
+
+The report calls the single-phage breadth of DIJ07_P2 remarkable, since it alone lyses 63.8 % of strains. The report describes the 5-phage cocktail as comparable in size to the 7-phage EcoActive clinical-trial cocktail, both being 5-7 phages. The data files include the verdict JSON with compositions at 50/75/90/95/99 % coverage. [src: ibd_phage_targeting]
+
+### Host phylogroup and AIEC relevance
+
+The report cites AIEC strains as predominantly phylogroup B2 (~80 %) and D (~20 %). [src: ibd_phage_targeting] Phage host range by phylogroup of the isolation host:
+
+| Phylogroup | Phages | Median host range | Maximum | Label |
+|---|---|---|---|---|
+| B2 | 50 | 21.3 % | 63.3 % | primary AIEC [src: ibd_phage_targeting] |
+| D | 15 | 13.8 % | 63.8 % | secondary AIEC [src: ibd_phage_targeting] |
+| A | 10 | 16.5 % | 39.4 % | predominantly commensal [src: ibd_phage_targeting] |
+| B1 | 9 | 20.2 % | 50.5 % | predominantly commensal [src: ibd_phage_targeting] |
+| Other (C/0/G) | 10 | varied | varied | rare [src: ibd_phage_targeting] |
+
+The report states that 65 of 94 phages (69 %) were isolated against B2/D hosts and calls them strongly AIEC-relevant. Several broad-host-range B2/D phages came from canonical AIEC or related hosts. LF82_P8 (Mosigvirus, 60.1 %) was isolated against the AIEC reference LF82. LF73_P1 (62.8 %) has a host, LF73, that is a CD-associated AIEC strain. 536_P7 / 536_P9 come from *E. coli* 536, a UPEC/B2 archetype. [src: ibd_phage_targeting]
+
+### Relation to HMP2 viromics
+
+None of the 7 unique *E. coli* phages in HMP2 fact_viromics (D108, EC6, ECML-117, Murica, slur16, vB_EcoM-VpaE1, vB_EcoM_AYO145A) overlaps by name with PhageFoundry phages. The report treats the datasets as complementary. PhageFoundry holds research and clinical isolates with experimental susceptibility, and HMP2 holds natural phages seen in patient stool. It uses PhageFoundry as the primary source for cocktail design. [src: ibd_phage_targeting]
+
+### Recommended cocktails
+
+- Tier-1: 5 phages, stated 95 % strain coverage: DIJ07_P2 + LF73_P1 + AL505_Ev3 + 55989_P2 + LF110_P2. [src: ibd_phage_targeting] The achieved coverage for this set is 94.7 %. [src: ibd_phage_targeting]
+- Extended Tier-1+: 8 phages, stated 99 % coverage, adding NIC06_P2 + LF73_P4 + BCH953_P4. The report calls it comparable in size to EcoActive. [src: ibd_phage_targeting] The achieved coverage is 98.4 %. [src: ibd_phage_targeting]
+
+### Caveats
+
+- Broad coverage does not separate AIEC from commensal *E. coli*. The report requires per-patient pks-island / Yersiniabactin / Enterobactin gene-presence detection before cocktail selection. [src: ibd_phage_targeting]
+- PhageFoundry has no explicit AIEC-versus-commensal annotation. The 188 strains include LF82, LF73, 536, NIC06 and BCH953 as named isolation hosts, but accurate AIEC coverage needs a cross-reference to literature isolate annotations. [src: ibd_phage_targeting]
+- The susceptibility matrix is binary, with no titer or burst size. Dosing also depends on burst size, receptor binding kinetics and gastric passage survival, which the report puts out of project scope. [src: ibd_phage_targeting]
+- 26 strains (14 %) are phage-resistant at ≤5 % susceptibility. Their clinical significance needs a cross-reference to AIEC pks-island annotation. [src: ibd_phage_targeting]
+- Zero overlap with HMP2 viromics means the project's data do not validate in-vivo gut delivery. That would need in-vivo testing. [src: ibd_phage_targeting]
+
+## Endogenous phageome by ecotype and diagnosis
+
+NB14 asks what the HMP2 endogenous phageome shows when it is split by ecotype and diagnosis. It adds an in-vivo phage-community layer to the report's curated-literature (NB12) and experimental-susceptibility (NB13) layers. The main results are one robust Crohn's disease (CD)-depleted virus, Gokushovirus WZ-2015a, and no strong endogenous phage candidates against Tier-A pathobionts. Power is limited because 80 % of phages are unclassified at family level and the ecotypes differ in size. [src: ibd_phage_targeting]
+
+### Data
+
+HMP2 `fact_viromics` has 3,039 sample-rows × 273 viruses, profiled with VirMAP. Cross-referencing with NB04h ecotype projections gives 630 of 648 viromics samples (97 %) with ecotype calls. These samples number 27 (E0), 484 (E1), 55 (E2) and 50 (E3), and span CD, UC and healthy. The NB14 evidence layer is 630 samples × 21 families. [src: ibd_phage_targeting]
+
+### Differential abundance by ecotype
+
+The per-ecotype, per-virus CD-vs-nonIBD Mann-Whitney analysis ran 85 tests across 4 ecotypes. Three passed a strict FDR<0.10. [src: ibd_phage_targeting] Gokushovirus WZ-2015a is CD-depleted in two ecotypes:
+
+| Ecotype | Virus | Cliff δ | n_CD vs n_HC | FDR |
+|---|---|---|---|---|
+| E1 | Gokushovirus WZ-2015a | −0.358 | 231 vs 125 | 5e-7 [src: ibd_phage_targeting] |
+| E2 | Gokushovirus WZ-2015a | −0.471 | 21 vs 20 | 0.056 [src: ibd_phage_targeting] |
+| E2 | Human feces pecovirus | −0.300 | 21 vs 20 | 0.056 [src: ibd_phage_targeting] |
+
+The report calls Gokushovirus WZ-2015a robustly CD-down across multiple ecotypes, strongest in E1. It says this independently rediscovers the precomputed `ref_viromics_cd_vs_nonibd` top hit (log2fc=-2.7, FDR=1e-11). It describes Gokushovirus as a Microviridae member with single-stranded DNA and a ~5 kb genome. It says the Gokushovirinae include a canonical crassphage-like lineage infecting Bacteroides / Prevotella gut commensals. It reads the depletion as consistent with Norman 2015 / Clooney 2019 IBD-Microviridae depletion. [src: ibd_phage_targeting]
+
+A null result limits this. E0 Gokushovirus has cliff=-0.55 but does not pass FDR<0.10, which the report attributes to power. E1 has 231 CD samples, while E0, E2 and E3 have 12-30. [src: ibd_phage_targeting]
+
+The report also describes modest ecotype-specific family variation. Anelloviridae is E1-specific, Parvoviridae is E2-elevated, and the Unknown family is E2-dominant. [src: ibd_phage_targeting]
+
+### Pathobiont–phage-family correlations
+
+NB14 tested Tier-A pathobiont species against phage families by Spearman correlation in 630 paired viromics+metaphlan3 samples. The artifact records 126 such correlations. [src: ibd_phage_targeting] The top correlations are:
+
+| Species | Phage family | Spearman ρ | p |
+|---|---|---|---|
+| E. coli | Podoviridae | +0.183 | 4e-6 [src: ibd_phage_targeting] |
+| H. hathewayi | Unknown | -0.150 | 2e-4 [src: ibd_phage_targeting] |
+| M. gnavus | Unknown | -0.134 | 7e-4 [src: ibd_phage_targeting] |
+| E. coli | Myoviridae | +0.125 | 0.002 [src: ibd_phage_targeting] |
+| E. bolteae | Myoviridae | +0.119 | 0.003 [src: ibd_phage_targeting] |
+
+The maximum absolute correlation is 0.183 (E. coli × Podoviridae). The report finds no strong (|ρ|>0.30) endogenous phage candidates targeting Tier-A pathobionts. [src: ibd_phage_targeting]
+
+The report describes Podoviridae and Myoviridae as Caudovirales families that include T7-like and T4-like E. coli phages. It reads the positive E. coli correlations as plausible endogenous phage-host correlation, through commensal phage carriage or lysogenic-state co-occurrence. It reads the negative H. hathewayi and M. gnavus correlations as pathobiont blooms displacing unclassified phages, consistent with reduced phage diversity in CD dysbiosis. [src: ibd_phage_targeting] Both readings are the report's interpretations.
+
+### Combined three-layer phage evidence
+
+NB12 is the curated-literature layer. It classes E. coli AIEC (adherent-invasive E. coli) as clinical-trial-stage (EcoActive), M. gnavus as temperate-only, and H. hathewayi and F. plautii as phage gaps. NB13 is the PhageFoundry susceptibility layer, with 96 phages × 188 strains × 17,672 pairs. It reports that a 5-phage cocktail covers 94.7 % of the 188 PhageFoundry-tested E. coli strains and that 69 % of phages were isolated against AIEC-relevant B2/D phylogroup hosts. The report's combined verdict is that phage-therapy feasibility for [[entities/escherichia-coli]] is high, because the clinical cocktail, experimental susceptibility and in-vivo correlation all align. [src: ibd_phage_targeting]
+
+For M. gnavus, H. hathewayi and F. plautii, the report confirms the gap across all three layers. These species have no clinical phages, no PhageFoundry coverage and no HMP2 in-vivo Podoviridae/Myoviridae signal. External database queries (INPHARED + IMG/VR) for these 3 gut-anaerobe gaps remain a highest-priority follow-up before clinical translation. The report lists them among the prerequisites outside the completed project, and Pillar 5 cocktail drafts were already delivered. [src: ibd_phage_targeting]
+
+### Limits
+
+- VirMAP leaves 80 % of observations as "Unknown" family. The report calls this the methodological limit rather than biology, and says it limits per-family DA and correlation power. [src: ibd_phage_targeting]
+- Unknown-family aggregation hides species-level signal. Per-virus DA is more informative than per-family analysis for IBD-relevant phages. [src: ibd_phage_targeting]
+- HMP2 viromics has no CRISPR-spacer-derived phage-host predictions. Finding phages for Tier-A hosts would need an IMG/VR cross-reference. [src: ibd_phage_targeting]
+
+The analysis was run with `run_nb14.py`. [src: ibd_phage_targeting]
+
+## Per-patient phage cocktail drafts for the UC Davis Crohn's cohort
+
+NB15 builds per-patient phage cocktail drafts for all 23 UC Davis Crohn's disease (CD) patients, and NB16 separately tests longitudinal stability and a state-dependent dosing rule. Each patient profile combines ecotype, Montreal classification, calprotectin, medication and Kuehl_WGS Tier-A presence. Concrete phage drafts exist for 14 of 23 patients (61 %), and a pure phage cocktail is not feasible for any E1 patient. The report calls the 23-patient cohort small, so the drafts are exemplars or templates, not statistically robust per-patient validation. [src: ibd_phage_targeting] See also [[concepts/ecotype-aware-per-patient-phage-cocktail-design-and-state-dependent-dosing]] and [[entities/uc-davis-kuehl-wgs-crohn-s-disease-cohort]].
+
+### Inputs and target carriage
+
+NB15 draws on each patient's NB02 ecotype (E0/E1/E3/mixed), demographics (Montreal, calprotectin, medication), Kuehl_WGS Kaiju Tier-A pathobiont presence (≥0.001 relative abundance), NB05 Tier-A score, Pillar-3 mechanism profile and Pillar-4 phage availability. The drafts carry components and caveats for each patient. [src: ibd_phage_targeting]
+
+Carriage of the target species is near-universal for some species and low for [[entities/escherichia-coli]]:
+
+| Target | Patients | Prescribing rate |
+|---|---|---|
+| M. gnavus | 21 | 91 % [src: ibd_phage_targeting] |
+| H. hathewayi | 19 | 83 % [src: ibd_phage_targeting] |
+| E. bolteae | 19 | 83 % [src: ibd_phage_targeting] |
+| F. plautii | 18 | 78 % [src: ibd_phage_targeting] |
+| E. lenta | 16 | 70 % [src: ibd_phage_targeting] |
+| E. coli | 8 | 35 % [src: ibd_phage_targeting] |
+
+The report concludes that the NB13 5-phage AIEC (adherent-invasive E. coli) cocktail applies directly to about 35 % of the cohort. It also concludes that near-universal H. hathewayi and M. gnavus carriage makes their phage gap (NB12) the dominant unmet need. [src: ibd_phage_targeting]
+
+### Results by ecotype
+
+Concrete phage drafts depend strongly on ecotype. E0 patients get none, because their priority targets, H. hathewayi and M. gnavus, are phage gaps or temperate-only. All E1 patients get concrete cocktails. [src: ibd_phage_targeting]
+
+| Ecotype | Patients | Mean targets | With cocktails | With concrete phage |
+|---|---|---|---|---|
+| E0 | 7 | 1.71 | 7 | 0 [src: ibd_phage_targeting] |
+| E1 | 9 | 4.89 | 9 | 9 [src: ibd_phage_targeting] |
+| E3 | 6 | 2.33 | 5 | 4 [src: ibd_phage_targeting] |
+| Mixed (patient 6967) | 1 | 3.0 | 1 | 1 [src: ibd_phage_targeting] |
+| Total | 23 | 4.39 | 22 | 14 [src: ibd_phage_targeting] |
+
+The E1 concrete cocktails comprise PMBT24, PMBT5 and the AIEC 5-phage cocktail if E. coli is present. [src: ibd_phage_targeting]
+
+### Patient stratification
+
+NB15 sorts patients into four cocktail-design categories: Active+many-targets, Active+few-targets, Quiescent and Mixed-ecotype. [src: ibd_phage_targeting]
+- Active with multiple targets: patients 3701 (calprotectin 8000), 1835 (3340), 5843 (2150) and 6434 (251, with 6 targets). They receive the highest-priority full hybrid cocktail, with alternatives for gap species. [src: ibd_phage_targeting]
+- Active with few targets: E0 patients with limited pathobiont burden get a limited cocktail, and deprioritization is considered. [src: ibd_phage_targeting]
+- Quiescent: patients 1112 (41), 2708 (3), 1492 (9) and 1460 (7). The cocktail is reserved for flares, with calprotectin monitored. [src: ibd_phage_targeting]
+
+Recommendations by subgroup:
+- E1, active calprotectin, E. coli present (~3 patients): full Tier-1, meaning the NB13 5-phage E. coli cocktail, PMBT24, PMBT5 and alternatives for F. plautii, H. hathewayi and M. gnavus. [src: ibd_phage_targeting]
+- E1, active calprotectin, no E. coli (~5): Tier-2, meaning PMBT24, PMBT5 and alternatives. [src: ibd_phage_targeting]
+- E1, quiescent (1-2): reserve the cocktail for flares and monitor calprotectin. [src: ibd_phage_targeting]
+- E0 (7): limited cocktail, and deprioritization is considered, because priority targets are phage gaps or temperate-only. [src: ibd_phage_targeting]
+- E3 with E. coli (~3): NB13 5-phage E. coli cocktail, PMBT5 and alternatives. [src: ibd_phage_targeting]
+- E3 without E. coli (~3): limited cocktail targeting E. lenta and H. hathewayi only. [src: ibd_phage_targeting]
+
+### The E1 hybrid framework
+
+NB15 proposes a three-strategy hybrid for E1, because a pure phage cocktail is not feasible. [src: ibd_phage_targeting]
+- Direct phage: E. coli if present (NB13 5-phage), E. bolteae (PMBT24) and E. lenta (PMBT5). [src: ibd_phage_targeting]
+- Alternative: GAG-degrading enzyme inhibitors for H. hathewayi, and bile-acid-binding co-therapy or deprioritization for F. plautii. [src: ibd_phage_targeting]
+- Limited: M. gnavus phages are temperate-only, so the draft proposes lytic-locked engineering or a biochemical glucorhamnan-synthesis target. [src: ibd_phage_targeting]
+
+[[entities/flavonifractor-plautii]] bile-acid coupling cost is the dominant E1 design constraint. All 9 E1 patients carry it, and it is present in 78 % of patients (18/23). The report gives it the highest bile-acid coupling cost, as an active 7α-dehydroxylator. Phage targeting is said to shift the bile-acid pool toward inflammatory primary tauro-conjugated forms. The alternative is to deprioritize F. plautii and co-administer UDCA or a bile-acid-binding agent. F. plautii is also a Pillar-4 phage gap, absent from ref_phage_biology, which makes it a "leave alone" target. [src: ibd_phage_targeting] See [[concepts/bile-acid-7-dehydroxylation-deficit-and-the-ecological-cost-of-targeting-bile-acid-transforming-species]].
+
+Because three species lack phages and need non-phage strategies, the report ranks INPHARED and IMG/VR queries for new gut-anaerobe phages as the top Pillar-4 follow-up before clinical translation. [src: ibd_phage_targeting]
+
+### Caveats
+
+- The cohort is small, so the drafts are templates, not validated per-patient results. [src: ibd_phage_targeting]
+- Kuehl_WGS presence calls come from Kaiju, not MetaPhlAn3, so they are less confident than the CMD analyses. [src: ibd_phage_targeting]
+- No per-patient bile-acid measurements exist, so bile-acid cost is assigned at ecotype level. [src: ibd_phage_targeting]
+- The 8 E. coli-positive patients have no patient-specific AIEC strain-resolution diagnostic. Recommendations assume AIEC subset prevalence from Dogan 2014. [src: ibd_phage_targeting]
+- F. plautii deprioritization is precautionary and rests on mechanism. Clinical validation needs per-patient bile-acid panels. [src: ibd_phage_targeting]
+
+## Longitudinal ecotype drift and state-dependent dosing rules
+
+In the UC Davis Crohn's disease (CD) cohort, patient 6967 shows ecotype drift from E1 to E3 across 2 visits. This patient is the only multi-timepoint UC Davis CD patient with biological-replicate samples. The report also states five state-dependent dosing rules. [src: ibd_phage_targeting]
+
+### Longitudinal drift in patient 6967
+
+Patient 6967 is the only multi-timepoint UC Davis CD patient with biological-replicate samples. The patient shows E1→E3 ecotype drift across 2 visits. The dominant signature is a 14× expansion of Mediterraneibacter gnavus, from 0.53 to 7.45 reads. Other taxa also expand, and the report reads this as general dysbiosis worsening, with M. gnavus still dominant by fold-change: [src: ibd_phage_targeting]
+
+| Taxon | Fold expansion |
+|---|---|
+| Eggerthella lenta | 3.1× [src: ibd_phage_targeting] |
+| Flavonifractor plautii | 1.9× [src: ibd_phage_targeting] |
+| Enterocloster bolteae | 2.1× [src: ibd_phage_targeting] |
+| Hungatella hathewayi | 1.3× [src: ibd_phage_targeting] |
+
+Patient 1112 has 2 resequencing replicates of the same biological sample, not biological replicates. Their Spearman ρ is 1.000 (p < 0.001) on 6 Tier-A targets. The report treats this as validation of Kaiju reliability for the longitudinal contrast. [src: ibd_phage_targeting]
+
+### Cocktail change between visits
+
+At visit-1 E1, all 5 priority targets are present. At visit-2 E3, 3 priority targets are present. Escherichia coli is absent, and the report describes patient 6967 as not an adherent-invasive E. coli (AIEC) carrier. The cocktail Jaccard between the two visits is 0.60. The report reads this as moderate overlap: drift implies non-trivial cocktail redesign, but not a complete rewrite. The earlier NB15 profile recommended state-dependent dosing for this mixed-ecotype patient and called it the central per-patient stability test for Pillar 5. [src: ibd_phage_targeting]
+
+### State-dependent dosing rules (NB16)
+
+NB16 states five state-dependent dosing rules. [src: ibd_phage_targeting]
+
+- Re-test ecotype every 3-6 months for active CD patients on phage cocktail therapy. [src: ibd_phage_targeting]
+- Include F. plautii only for E1. [src: ibd_phage_targeting]
+- Include E. coli only for E3, subject to AIEC strain detection. [src: ibd_phage_targeting]
+- Use M. gnavus, H. hathewayi and E. lenta as a universal Tier-1 trio that spans both ecotypes. It is the cocktail backbone for any active-disease CD patient. [src: ibd_phage_targeting]
+- Use M. gnavus qPCR as a proposed, cheap proxy for ecotype state. Under this proposed monitoring strategy, a 5-fold change might trigger a full ecotype re-test, which could reduce routine metagenomics. This is a hypothesis, not a validated trigger. [src: ibd_phage_targeting]
+
+See also [[concepts/ecotype-aware-per-patient-phage-cocktail-design-and-state-dependent-dosing]], [[entities/mediterraneibacter-gnavus]] and [[entities/flavonifractor-plautii]].
+
+## Hybrid phage cocktail design and phage-gap targets per ecotype
+
+The report's Pillar 5 closes with 4 per-patient design principles as its clinical-translation deliverable. In the UC Davis cohort, a pure phage cocktail cannot cover the E1 pathobiont module, so the report recommends a hybrid of phages and non-phage alternatives. [src: ibd_phage_targeting] The per-ecotype patient counts and dosing rules in the table below are preliminary interim estimates (from NB15), not the final prescribing breakdown; the report's closing NB17 synthesis gives a final distribution and also places quiescent or unmeasured-calprotectin patients on reserve. See [[concepts/ecotype-aware-per-patient-phage-cocktail-design-and-state-dependent-dosing]] and [[concepts/phage-availability-for-gut-pathobionts-and-the-gut-anaerobe-phage-gap]].
+
+### Why the cocktail must be hybrid
+
+All 9 E1 patients carry the full 5-species Tier-A pathobiont module. The five module members are H. hathewayi, M. gnavus, E. bolteae, E. lenta and F. plautii. Only two of them, Enterocloster bolteae and Eggerthella lenta, have direct lytic phage options; Escherichia coli is an additional option when present. M. gnavus has temperate phages only, and Hungatella hathewayi and Flavonifractor plautii are phage-gap species. The report therefore says the cocktail must combine phages with non-phage alternatives. [src: ibd_phage_targeting]
+
+### Phage-gap targets
+
+**[[entities/flavonifractor-plautii]]: leave alone.** Despite its NB05 score of 3.3, the report recommends leaving F. plautii alone. It is present in 78 % of UC Davis patients. It has the highest bile-acid coupling cost, as an active 7α-dehydroxylator. It is also a phage gap, absent from ref_phage_biology. The report calls this a triple penalty. It advises avoiding F. plautii and using UDCA or cholestyramine co-therapy to maintain the secondary bile-acid pool that its depletion would erode. [src: ibd_phage_targeting] See [[concepts/bile-acid-7-dehydroxylation-deficit-and-the-ecological-cost-of-targeting-bile-acid-transforming-species]].
+
+**E. coli covers a minority.** Only 8 of 23 UC Davis patients carry detectable [[entities/escherichia-coli]] (35 %). The report contrasts this with the literature framing of adherent-invasive E. coli (AIEC) as the prototypical Crohn's disease (CD) pathobiont. The NB13 5-phage AIEC cocktail (DIJ07_P2, LF73_P1, AL505_Ev3, 55989_P2, LF110_P2) is potentially applicable to these E. coli-positive patients (35 %). This depends on patient-specific AIEC strain-resolution diagnostics, which the report lacks, and its coverage was measured on PhageFoundry strains, not UC Davis isolates. [src: ibd_phage_targeting]
+
+**Unmet need.** H. hathewayi (universal 83 %) is a phage gap, and [[entities/mediterraneibacter-gnavus]] (universal 91 %) lacks a direct lytic option despite known temperate phages. The report identifies both as the unmet need. It ranks INPHARED and IMG/VR queries for their lytic phages above further refinement of the E. coli cocktail as a clinical-translation priority. [src: ibd_phage_targeting]
+
+### Per-ecotype recommendations (preliminary NB15 estimates)
+
+| Group | Patients | Recommendation |
+|---|---|---|
+| E1, active calprotectin, E. coli present | ~3 | Full Tier-1 cocktail: NB13 5-phage E. coli + PMBT24 + PMBT5 + alternatives for F. plautii, H. hathewayi and M. gnavus [src: ibd_phage_targeting] |
+| E1, active calprotectin, no E. coli | ~5 | Tier-2 hybrid: PMBT24 + PMBT5 + alternatives, with co-administered UDCA/BA-binding for F. plautii [src: ibd_phage_targeting] |
+| E1, quiescent | 1-2 | Reserve the cocktail for flares; monitor calprotectin and ecotype state [src: ibd_phage_targeting] |
+| E0, any | 7 | Limited cocktail, since priority targets are phage-gap or temperate; consider non-cocktail strategies [src: ibd_phage_targeting] |
+| E3, E. coli present | ~3 | NB13 5-phage E. coli + PMBT5 + alternatives [src: ibd_phage_targeting] |
+| E3, no E. coli | ~3 | Limited cocktail, E. lenta and H. hathewayi only [src: ibd_phage_targeting] |
+| Mixed ecotype (patient 6967) | 1 | State-dependent dosing with per-visit cocktail rebalancing, per Principle 4 [src: ibd_phage_targeting] |
+
+## Patient 6967 ecotype drift, Kaiju reliability and state-dependent dosing workflow
+
+In the report's longitudinal test, UC Davis Crohn's disease (CD) patient 6967 shifted from ecotype E1 to E3 between two visits, with a 14.0× expansion of Mediterraneibacter gnavus as the dominant signature. The report builds a state-dependent dosing workflow from this one trajectory and states that the rule is theoretical and clinically unvalidated. A technical-replicate check on patient 1112 supports Kaiju reliability for the actionable Tier-A pathobionts. [src: ibd_phage_targeting]
+
+### Patient 6967 ecotype drift
+
+Patient 6967 is the only multi-timepoint UC Davis CD patient with documented E1↔E3 ecotype drift across 2 visits. Visit 1 was called E1 (confidence 0.64) and visit 2 E3 (confidence 0.41). The report describes E3 as severe-Bacteroides-expanded with M. gnavus as a dominant expansion axis, and E1 as Bact2-transitional with milder pathobiont burden. [src: ibd_phage_targeting]
+
+| Species | Visit 1 | Visit 2 | Fold change | Claim |
+|---|---:|---:|---:|---|
+| H. hathewayi | 0.27 | 0.36 | 1.3× | [src: ibd_phage_targeting] |
+| M. gnavus | 0.53 | 7.45 | 14.0× | [src: ibd_phage_targeting] |
+| E. coli | 0.00 | 0.00 | — | [src: ibd_phage_targeting] |
+| E. lenta | 0.40 | 1.24 | 3.1× | [src: ibd_phage_targeting] |
+| F. plautii | 0.84 | 1.62 | 1.9× | [src: ibd_phage_targeting] |
+| E. bolteae | 0.25 | 0.54 | 2.1× | [src: ibd_phage_targeting] |
+
+The report names the M. gnavus expansion the dominant signature of the transition. It reads the other expansions (1.3–3.1×) as general dysbiosis worsening. Because E. coli stayed absent, it concludes patient 6967 is not an AIEC (adherent-invasive Escherichia coli) carrier. [src: ibd_phage_targeting]
+
+The visit 1 (E1) cocktail has all 5 E1_CD module 0 priority targets: H. hathewayi, M. gnavus, E. bolteae, E. lenta and F. plautii. Visit 2 (E3) has 4 E3_CD module 1 priority targets, 3 present because E. coli is absent, giving E. lenta, H. hathewayi and M. gnavus. The shared three are the universal Tier-1 trio. E. bolteae and F. plautii are visit-1-only, E1-specific targets. The cocktail Jaccard is 0.60, which the report calls moderate overlap implying non-trivial redesign, not a complete rewrite. [src: ibd_phage_targeting]
+
+### Kaiju reliability
+
+Patient 1112 supplies 2 resequencing replicates of one biological sample for Kaiju validation. [src: ibd_phage_targeting]
+
+| Species | Reads_1112-1 | Reads_1112_reseq-1 | Difference | Claim |
+|---|---:|---:|---:|---|
+| H. hathewayi | 0.445 | 0.436 | 2 % | [src: ibd_phage_targeting] |
+| M. gnavus | 7.916 | 7.792 | 1.6 % | [src: ibd_phage_targeting] |
+| E. coli | 0.000 | 0.000 | — | [src: ibd_phage_targeting] |
+| E. lenta | 0.712 | 0.642 | 10 % | [src: ibd_phage_targeting] |
+| F. plautii | 2.019 | 1.994 | 1.2 % | [src: ibd_phage_targeting] |
+| E. bolteae | 0.864 | 0.862 | 0.2 % | [src: ibd_phage_targeting] |
+
+Rank concordance across the 6 Tier-A pathobionts was perfect, Spearman ρ = 1.000 (p < 0.001). The report concludes that Kaiju calls are highly reliable for actionable Tier-A pathobionts in UC Davis samples. [src: ibd_phage_targeting]
+
+### State-dependent dosing rules
+
+- **Universal backbone:** M. gnavus, H. hathewayi and E. lenta span both E1 and E3, need no re-evaluation on an ecotype shift, and form the backbone for any active-disease CD patient. [src: ibd_phage_targeting]
+- **F. plautii is E1-specific:** drop it on E1→E3. NB07c assigns it to E1_CD module 0, not E3_CD module 1, and dropping it also reduces the bile-acid coupling-cost concern (NB09c). [src: ibd_phage_targeting]
+- **E. coli is E3-specific:** drop it on E3→E1, subject to AIEC strain detection. It is in the E3_CD module 1 priority list, not E1_CD. [src: ibd_phage_targeting]
+
+The report recommends re-testing ecotype every 3-6 months for active CD patients on phage cocktail therapy, because patient 6967 shows ecotype is dynamic. It hypothesizes that M. gnavus qPCR could be a cheap proxy for ecotype shift, avoiding full metagenomics at every visit, with a 5-fold change possibly triggering full re-evaluation. [src: ibd_phage_targeting]
+
+### Proposed clinical workflow
+
+The workflow starts with stool metagenomics for ecotype assignment. [src: ibd_phage_targeting] Initial recommendations:
+- **E0:** limited cocktail, flare reserve. [src: ibd_phage_targeting]
+- **E1:** full hybrid 3-strategy cocktail: NB13 5-phage E. coli cocktail if AIEC-positive, PMBT24, PMBT5, and alternatives for H. hathewayi and F. plautii. [src: ibd_phage_targeting]
+- **E3:** focused cocktail with E. coli targeting if present, PMBT5 and alternatives. [src: ibd_phage_targeting]
+
+Follow-up every 3-6 months uses calprotectin for disease activity and M. gnavus qPCR as a cheap ecotype-state indicator. Repeat testing then leads to [src: ibd_phage_targeting]:
+- **E1 → E3:** drop F. plautii; consider adding an E. coli cocktail.
+- **E3 → E1:** add an F. plautii alternative; reassess E. coli targeting.
+- **Stable ecotype:** continue the current cocktail.
+
+### Caveats
+
+- Patient 6967 is the only multi-timepoint patient with biological replicate samples in the UC Davis cohort, so drift conclusions rest on an n=1 trajectory. [src: ibd_phage_targeting]
+- Confidences of 0.64 and 0.41 are moderate, so the shift could partly reflect classifier uncertainty. The report says the 14× M. gnavus and 3× E. lenta expansions are quantitative observations independent of the ecotype label. [src: ibd_phage_targeting]
+- No timing information exists between the 2 visits, so drift duration is unknown, limiting timing recommendations. [src: ibd_phage_targeting]
+- The dosing rule is theoretical and not yet validated in clinical practice. [src: ibd_phage_targeting]
+- Whether the 0.60 Jaccard and 3-of-5 overlap require clinically meaningful redesign depends on patient response heterogeneity, outside project scope. [src: ibd_phage_targeting]
+
+## Ecotype structure, cross-study stability and external replication
+
+The report builds K = 4 ecotypes from samples in the CMD data (the report's per-sample tables are labelled CMD), then tests them across studies, across feature types and in an outside cohort. Its answers are mixed. Leave-one-substudy-out testing labels the ecotypes study-dependent, a pathway-feature refit recovers them only partly, and the HMP2 external projection passes its replication test. [src: ibd_phage_targeting] The sample counts and statistics below come from the report's generated-data files and notebooks.
+
+### Ecotype assignment and projection
+
+The K = 4 consensus ecotype assignment file has 8,489 rows, one per CMD sample. It carries LDA and GMM calls plus a flag for whether the two methods agree. The K = 4 refit used cross-method ARI (adjusted Rand index) and parsimony. An earlier scan covered K = 2..8 on CMD MetaPhlAn3. The report preserves the legacy K = 8 fit figures as supporting files for methodology audit. [src: ibd_phage_targeting]
+
+UC Davis Kuehl samples were projected onto K = 4, with LDA as the primary call and GMM as advisory. The projection file has 26 rows, and the per-patient summary merges ecotype calls with clinical covariates in 23 rows. A classifier-only prediction file with 23 rows is used for agreement testing. The H1c classifier, in minimal and extended forms, comes with a UC Davis translation test. [src: ibd_phage_targeting]
+
+### Cross-study stability: study-dependent
+
+Leave-one-substudy-out (LOSO) testing across the top 8 cMD substudies found cross-study ecotype instability, with a mean LOSO ARI of 0.113. The formal verdict calls the ecotypes "study-dependent". The per-substudy ARI and agreement table has 8 rows. [src: ibd_phage_targeting]
+
+### Pathway-feature refit: partial recovery
+
+A K=4 LDA refit on HUMAnN3 pathway features in 3,145 CMD_IBD samples recovered the ecotypes only partly, with ARI 0.113 and E1 65 % agreement. The formal verdict is PARTIAL. The assignment file puts the pathway-ecotype label next to the taxon-ecotype label for each of the 3,145 samples. [src: ibd_phage_targeting]
+
+### External replication in HMP2
+
+HMP_2019_ibdmdb data were pulled with `pull_hmp2_metaphlan3.R` against curatedMetagenomicData v3.18. The 1,627 samples were projected onto the K=4 LDA, and E1 Tier-A taxa showed 88.2 % sign-concordance. The formal external replication verdict is PASS. [src: ibd_phage_targeting] The supporting files give:
+
+- per-sample ecotype with maximum posterior for 1,627 samples [src: ibd_phage_targeting];
+- per-subject ecotype mode with disease subtype for 130 subjects [src: ibd_phage_targeting];
+- within-E1 CD-vs-nonIBD CLR-Δ per species, 335 rows [src: ibd_phage_targeting];
+- NB04e E1 Tier-A taxa cross-referenced with the HMP2 E1 CD-vs-nonIBD results, 51 rows. [src: ibd_phage_targeting]
+
+## Tier-A pathobiont target identification, rigor repair and scoring
+
+This section covers how the report identified Tier-A pathobiont targets, repaired the analytical rigor of its first pass, and scored the candidates. The final NB05 scoring of 71 rigor-controlled candidates yields 6 actionable targets, and NB06 finds that 4–5 of the 6 form a single pathobiont module per subnet. The evidence here is a list of generated tables and notebook descriptions. Several earlier outputs were superseded or retracted and are kept only for audit. [src: ibd_phage_targeting]
+
+### Rigor repair: what was retracted and what replaced it
+
+The report's original within-ecotype Crohn's disease (CD) vs healthy-control (HC) analysis, NB04, was superseded and kept for audit. In the report's retraction box, claims 1 and 3 were retracted. Claim 2's statistic was replaced, and claim 2 survives with a permutation null. [src: ibd_phage_targeting] The original within-ecotype Tier-A table (33 rows) is marked retracted. The full within-ecotype CLR Mann-Whitney differential-abundance tables are marked superseded: 248 rows for E1 and 201 rows for E3, both at FDR < 0.1. The report replaced the retracted Tier-A table and the two superseded tables with the rigor-controlled Tier-A, a per-ecotype meta-analysis across eligible substudies (670 rows). It also replaced NB04 itself with NB04e, which supplies within-ecotype × within-substudy cell counts and differential abundance. [src: ibd_phage_targeting]
+
+The per-species protective battery verdict table (15 rows) is superseded and kept for audit. It gave verdicts across pooled raw, pooled CLR, E1 CLR and E3 CLR. A separate NB04b repair-stage table holds bootstrap confidence intervals for the 14-species battery across pooled, E1 and E3 (45 rows), which carry a TOST (equivalence test) verdict. The report notes that bootstrap-based within-ecotype analyses keep feature-leakage bias, so this table is not the independent corrective evidence. That evidence is the within-substudy contrast. [src: ibd_phage_targeting] A separate table holds the Raw-MW vs CLR-MW calls for the protective-species battery (14 rows). [src: ibd_phage_targeting]
+
+### Stages of the repair
+
+- NB00 audited the data. It profiled the mart, reconciled the dictionary, and ran a compositional differential-abundance proof of concept on the protective-species battery. [src: ibd_phage_targeting]
+- NB04b added bootstrap CIs, TOST equivalence verdicts, held-out-species leakage sensitivity, a leave-one-species-out refit, a Jaccard permutation null for H2b, and ecotype bootstrap stability. [src: ibd_phage_targeting] Its outputs include leave-one-out refit verdicts (26 rows) [src: ibd_phage_targeting], held-out sensitivity Jaccards that bound leakage (10 rows) [src: ibd_phage_targeting], and a bootstrap-refined Tier-A (33 rows, marked intermediate). [src: ibd_phage_targeting]
+- NB04c resolved substudies properly and ran a confound-free CD-vs-nonIBD meta-analysis within IBD substudies. It also implemented LinDA (a bias-corrected differential-abundance method) in pure Python, documented that mixed-effects modelling is unidentifiable, and refined Tier-A using three lines of evidence. [src: ibd_phage_targeting] The within-substudy tables hold per species × substudy bootstrap CIs (152 rows) [src: ibd_phage_targeting] and a cohort-level inverse-variance-weighted meta-analysis across 4 IBD substudies (38 rows). [src: ibd_phage_targeting] LinDA results cover 1,005 rows across pooled, E1 and E3. [src: ibd_phage_targeting] The refined Tier-A table (bootstrap, LinDA and within-substudy evidence) has 33 rows. [src: ibd_phage_targeting]
+- The pooled CD-vs-HC linear mixed-effects output is empty (0 rows). The report states this is because that model is structurally unidentifiable. [src: ibd_phage_targeting]
+- NB04d formalized a stopping rule for NB05 with 4 criteria, a per-ecotype verdict and an input candidate set. [src: ibd_phage_targeting]
+- NB04e checked whether the within-ecotype × within-substudy design (Option A) was viable. It produced per-cell differential abundance (1,005 rows) and a viability verdict. [src: ibd_phage_targeting] A pooled CLR table (321 rows) is kept for reference. [src: ibd_phage_targeting]
+
+### Scoring and actionable targets
+
+NB05 scored the Tier-A candidates on components A3–A6. The scored table (71 rows) includes the breakdowns, a total score and an actionable flag, and is the authoritative NB05 output. Six of the 71 are actionable for Pillar 4/5: *H. hathewayi*, *M. gnavus*, *E. coli*, *E. lenta*, *F. plautii* and *E. bolteae*. NB05 was run through `run_nb05.py`, which bypasses nbconvert because of an environment numpy.bool issue. [src: ibd_phage_targeting] See also [[entities/mediterraneibacter-gnavus]], [[entities/escherichia-coli]], [[entities/eggerthella-lenta]] and [[entities/flavonifractor-plautii]].
+
+### Co-occurrence networks
+
+NB06 tested H2d with CLR transformation, Spearman correlations and Louvain community detection. It ran on per-ecotype × CD/all subnets. Edges were kept at |rho| > 0.3 and FDR < 0.05. The outputs include a module summary of about 20 rows with actionable and tier-B content, top-3 hub species per module by degree (about 15 rows), and a verdict file with the H2d result. The finding is that 4–5 of the 6 actionable Tier-A species form a single pathobiont module per subnet: five in E1_all, E1_CD and E3_all, and four in E3_CD. The report states that multi-target cocktails are therefore appropriate. [src: ibd_phage_targeting] See [[concepts/pathobiont-co-occurrence-modules-versus-cross-feeding-with-commensals]].
+
+## Pathway, biosynthetic-cluster, strain-adaptation and serology evidence
+
+The report tested pathway, biosynthetic-gene-cluster (BGC), strain-adaptation and serology hypotheses for inflammatory bowel disease (IBD) pathobionts. Its formal verdicts are SUPPORTED for H3a (b) in v1.8 and for H3b, PARTIALLY SUPPORTED for H3c, PARTIAL for H3a-new and PARTIAL for H3e. [src: ibd_phage_targeting]
+
+### Pathway themes (H3a)
+
+An earlier within-IBD-substudy pathway differential-abundance test (v1.7) passed clauses a and c but gave a FAIL-degenerate verdict for clause b. The report replaced this with the v1.8 retest, which stands. That retest used the ModelSEED MetaCyc class hierarchy, a 12-theme IBD overlay, Fisher per-theme enrichment and BH-FDR. It found iron/heme to be the dominant Crohn's disease (CD)-up theme (OR=8.1, FDR 7e-6), and the formal v1.8 H3a (b) verdict is SUPPORTED. The per-species enrichment supports 2 themes for H. hathewayi. [src: ibd_phage_targeting]
+
+Stratified analysis per Tier-A core species used within-carrier CD-vs-nonIBD meta-analysis, with a single-substudy fallback. It found H. hathewayi biosynthesis up and sugar degradation down. E. coli pathways were CD-DOWN within carriers, which the report describes as adherent-invasive E. coli (AIEC) strain-level specialization. [src: ibd_phage_targeting] See [[entities/escherichia-coli]].
+
+### Anchor–pathobiont coupling (H3a-new)
+
+The H3a-new verdict is PARTIAL. The test used species-level Spearman coupling between CD-specific module-anchor commensals and pathobionts, plus an iron-pathway triple correlation. A. caccae × pathobiont coupling was clean in E1_CD, and E. coli dominated iron-pathway co-variation. The analysis covered 27 anchor–pathobiont pairs and 405 triples (27 pairs × 15 v1.8 iron pathways). [src: ibd_phage_targeting]
+
+### Biosynthetic gene clusters (H3c)
+
+The H3c genomic mechanism layer combined a pooled BGC theme enrichment (Tier-A core BGCs, 286, against background BGCs, 9,774), CB-ORF CD-up enrichment and an ebf/ecf cohort meta-analysis. The formal verdict is PARTIALLY SUPPORTED. [src: ibd_phage_targeting]
+
+- Iron-siderophore enrichment was OR=44, driven by E. coli only. [src: ibd_phage_targeting]
+- Genotoxin enrichment was OR=234. [src: ibd_phage_targeting]
+- Per-species iron + genotoxin MIBiG counts were 54+25 for E. coli and 0+0 for the other Tier-A core species. [src: ibd_phage_targeting]
+- The ebf/ecf meta-analysis used Stouffer's z over 4 cohorts, with p=1.1e-31 for ebf and p=5.1e-33 for ecf. [src: ibd_phage_targeting]
+- The CB-ORF CD-up rate was compared with a catalog background of 2.5 % at FDR<0.10. [src: ibd_phage_targeting]
+
+### Strain adaptation (H3b)
+
+The Kumbhari-based test covered 23,579 genes at FDR<0.10 across 59 species. It included a housekeeping-versus-adaptation falsifiability test. The verdict is SUPPORTED, with adaptation enrichment and housekeeping depletion. IBD-biased adaptation had OR=1.38 (p=2.4e-6), and housekeeping genes had OR=0.62 (p=6.4e-20). [src: ibd_phage_targeting]
+
+F. plautii had 0 FDR-passing genes, so its deep-dive file is empty. The report treats this as an informative null. It reads the null as confirming a species-abundance-mediated CD association and as corroborating the NB07b within-carrier analysis. [src: ibd_phage_targeting] See [[entities/flavonifractor-plautii]].
+
+Cross-species outputs list IBD-biased KEGG KOs and gene symbols sorted by n_species. [src: ibd_phage_targeting]
+
+### Serology (H3e)
+
+The test used HMP2 serology against Tier-A pathobionts, with site-adjusted partial Pearson correlations. It comprised 48 assay × species tests across 67 subjects × 3 sites. The cohort sanity check passed on canonical IBD-serology patterns. The verdict is PARTIAL. The top pair, ANCA × M. gnavus, was +0.31 (FDR 0.40), and no pair met the strict |r|>0.40 and FDR<0.10 threshold. Single-site r reached +0.46 at Harvard, but cohort aggregation pulls toward null. The report states that the single-cohort caveat is structural. A site-stratified table covers the top 10 pairs across 3 sites. [src: ibd_phage_targeting] See [[entities/mediterraneibacter-gnavus]].
+
+### Provenance
+
+The NB10a script was run under plan v1.7 H3b and v1.9 no-raw-reads. The NB07 v1.8 pathway-class table has 575 rows and serves as the audit trail for the v1.8 schema. [src: ibd_phage_targeting]
+
+The BGC outputs also include a 6-row per-species repertoire table and a 4-row theme-enrichment table. The cohort-level enrichment table has 12 rows. [src: ibd_phage_targeting]
+
+## Metabolomic signatures, cross-feeding and bile-acid coupling
+
+The report's metabolomic analyses support a Crohn's disease (CD) metabolite signature, with polyamines, long-chain PUFAs, acyl-carnitines and urobilin as the main themes. They do not support cross-feeding between commensals and pathobionts, and they identify a bile-acid 7α-dehydroxylation network. The evidence comes from several notebooks (NB07d, NB09a–NB09d) with stated limits, including the loss of polyamine bridging across cohorts and cohort batch dominance in metabolite clustering. [src: ibd_phage_targeting]
+
+### Within-cohort differential abundance (NB09a)
+NB09a compared HMP2 subject-level metabolomics for CD against nonIBD (50 vs 26 subjects) and ran Fisher enrichment over 11 themes. It supports H3d-DA with 52 metabolites and 2 themes: polyamines (OR=14.6) and PUFAs (OR=7.9). Tauro-muricholate confirms an [[entities/flavonifractor-plautii|F. plautii]] 7α-dehydroxylation deficit. The theme enrichment table has 22 rows (11 themes × CD-up and CD-down). [src: ibd_phage_targeting]
+
+### Cross-cohort replication (NB09b)
+NB09b bridges HMP2 to FRANZOSA_2019 (220 participants: 88 CD, 76 UC, 56 Control). It matched named HMP2 metabolites to Franzosa peaks by m/z within ±0.005 Da, using the same method, which gave 118 testable matched pairs. The concordance table lists 122 matched pairs. The report states strong replication (≥75 % sign concordance) on 3 themes. [src: ibd_phage_targeting]
+
+- Urobilin: 100 % concordance, CD-down, cliff delta −0.75. [src: ibd_phage_targeting]
+- Acyl-carnitines: 80 % concordance, CD-up, cliff delta +0.53. [src: ibd_phage_targeting]
+- Long-chain PUFAs: 75 % concordance, CD-up, cliff delta +0.27. [src: ibd_phage_targeting]
+
+Two limits apply. The polyamine theme cannot be bridged by m/z because of a low-mass HILIC-pos gap. Secondary bile acids replicate at only 40 %, and the report says cohort-aggregate differential abundance is weaker than the paired sample-level evidence from NB09c. [src: ibd_phage_targeting]
+
+### Cross-feeding not supported; bile-acid network identified
+NB09c used 468 paired CSM* samples, 8 species and 583 metabolites to disambiguate the NB07c cross-feeding signal. It does not support cross-feeding. It found only 7 strict triangles (same sign, |ρ|>0.20, FDR<0.10), and lactate associations had opposite signs between A. caccae and pathobionts. [src: ibd_phage_targeting]
+
+It does identify a bile-acid 7α-dehydroxylation network, but the species-level evidence differs by species and is not a uniform substrate-product signature. In the NB09c correlation table, [[entities/flavonifractor-plautii|F. plautii]] correlates negatively with cholate and positively with lithocholate. E. bolteae correlates positively with deoxycholate and lithocholate. [[entities/eggerthella-lenta|E. lenta]] shows only a partial pattern. The report's narrative summary states the full predicted signature (primary tauro-bile acids down, secondary bile acids up) for all three species; the correlation table does not bear that out. [src: ibd_phage_targeting] NB09c reframes the NB07c coupling as shared-environment co-occurrence. It introduces "bile-acid coupling cost" as the primary Pillar 4 annotation. See [[concepts/pathobiont-co-occurrence-modules-versus-cross-feeding-with-commensals]] and [[concepts/bile-acid-7-dehydroxylation-deficit-and-the-ecological-cost-of-targeting-bile-acid-transforming-species]]. The analysis builds on NB07c module-anchor × pathobiont coupling and NB09a annotations, without raw reads. [src: ibd_phage_targeting]
+
+### Metabolite ecotypes are cohort-driven (NB09d)
+H3d-clust is NOT SUPPORTED. NB09d pooled HMP2 and Franzosa (326 subjects × 111 m/z-bridge features) and ran PCA and K-means with K=4. Cross-cohort LOSO adjusted Rand index (ARI) was 0.000, far below the 0.113 taxonomic baseline from NB04f. Cluster structure follows cohort rather than diagnosis, and PC1 explains 79 % of variance and separates cohorts cleanly. The report concludes that m/z-bridge metabolomics needs explicit batch correction (ComBat/SVA/RUV) for cross-cohort clustering. Taxonomic features remain the primary ecotype basis. [src: ibd_phage_targeting] See [[concepts/cross-cohort-portability-and-batch-dominance-in-microbiome-and-metabolomic-stratification]].
+
+### Joint species–metabolite axis (NB07d)
+The NB07d pilot is a MOFA+-style joint analysis of 106 paired CSM* subjects with 130 species and 582 metabolites. It uses per-modality PCA followed by CCA to derive 4 canonical pairs. It covers taxonomy and metabolomics only, because pathways were not in the mart under the no-raw-reads constraint. The report calls the pilot successful: CC1 canonical r=0.96, and the CD-vs-nonIBD cliff is +0.50 (p=4e-4). All 6 actionable Tier-A core species load positively on CC1. Metabolite loadings recapitulate urobilin CD-down, polyamines, PUFAs, ebf/ecf fatty-acid amides, cadaverine × [[entities/escherichia-coli|E. coli]] and bile-acid depletion on a single axis. The report describes this as independent rediscovery of the NB06 H2d pathobiont module structure as a principal direction in joint species-metabolite space. [src: ibd_phage_targeting]
+
+### Outputs
+The species–metabolite correlation table holds 8 species × 583 metabolites with paired Spearman ρ and per-species FDR (4,664 rows). The panel gives a curated 7-theme direction-of-association profile. [src: ibd_phage_targeting]
+
+## Phage availability, cocktail design and per-patient clinical translation
+
+The report's last pillars turn target prioritization into phage availability, an E. coli cocktail design, an in-vivo phageome check and per-patient cocktail drafts for 23 UC Davis Crohn's disease (CD) patients. Its stated results are concrete cocktail drafts for 14 of 23 patients, a 5-phage E. coli cocktail, and a state-dependent dosing framework; the longitudinal evidence comes from one patient with two visits. [src: ibd_phage_targeting]
+
+### Phage availability and E. coli cocktail design
+
+The phage-targetability notebook (NB12) combines 6 actionable Tier-A core targets with literature curation of phage biology. It sorts phage availability into four classes: clinical-trial, lytic-literature, temperate-only and GAP. It also cross-references therapeutic targets for alternative strategies. [src: ibd_phage_targeting]
+
+NB13 designs an E. coli cocktail from [[entities/phagefoundry]] susceptibility data. The report gives the data as 96 phages × 188 strains and, separately, 17,672 susceptibility pairs (Gaborieau 2025). A greedy minimum-set-cover search yields a 5-phage cocktail of DIJ07_P2, LF73_P1, AL505_Ev3, 55989_P2 and LF110_P2. It covers 94.7 % of strains. [src: ibd_phage_targeting]
+
+### In-vivo phageome check
+
+NB14 examines HMP2 viromics: 3,039 rows, with 97 % ecotype-call coverage. Its differential-abundance output gives cliff δ and FDR (false discovery rate); the Spearman ρ values are separate correlations of E. coli with phage families. Gokushovirus WZ-2015a is lower in CD across ecotypes (E1 cliff=-0.358, FDR=5e-7, n_CD=231 vs n_HC=125). The report describes this as Microviridae depletion consistent with Norman 2015 and Clooney 2019. Endogenous correlations of E. coli with Podoviridae (+0.18) and with Myoviridae (+0.13) are reported as confirming in-vivo carriage. [src: ibd_phage_targeting]
+
+### Per-patient cocktail drafts
+
+NB15 builds drafts for 23 UC Davis CD patients from ecotype, Montreal classification, calprotectin, medication and Tier-A presence. It yields per-target prescribing rates and per-ecotype summaries for E0, E1, E3 and mixed. It sorts patients into 4 design categories: active+many, active+few, quiescent and mixed-ecotype. Concrete phage cocktails exist for 14 of 23 patients (61 %). [src: ibd_phage_targeting]
+
+A pure phage cocktail is not feasible for E1, which needs a 3-strategy hybrid. The report names the bile-acid cost of F. plautii as the dominant E1 design constraint. [src: ibd_phage_targeting] See [[entities/flavonifractor-plautii]].
+
+### Longitudinal case and dosing rules
+
+Patient 6967 is the only multi-timepoint UC Davis CD patient with biological replicates. The patient drifts from E1 to E3 across 2 visits. M. gnavus expands 14× (0.53 → 7.45) as the dominant signature. [src: ibd_phage_targeting]
+
+Between-visit cocktail Jaccard is 0.60. Three targets are shared: H. hathewayi, M. gnavus and E. lenta, the universal Tier-1 trio. Two are visit-1-only: E. bolteae and F. plautii. Technical replicates from patient 1112 show Tier-A Spearman ρ = 1.000, described as Kaiju reliability validation. [src: ibd_phage_targeting]
+
+The report derives 5 state-dependent dosing rules: [src: ibd_phage_targeting]
+- Re-test ecotype at 3-6 mo. [src: ibd_phage_targeting]
+- F. plautii targeting is E1-specific. [src: ibd_phage_targeting]
+- E. coli targeting is E3-specific. [src: ibd_phage_targeting]
+- The universal Tier-1 trio is the cocktail backbone. [src: ibd_phage_targeting]
+- M. gnavus qPCR is proposed as a cheap clinical proxy, and a 5-fold change is proposed as the trigger for full ecotype re-testing. These are proposals, not an established monitoring rule. [src: ibd_phage_targeting]
+
+NB16 packages these into a clinical workflow of an initial visit, follow-up calprotectin/qPCR and an ecotype-shift decision tree. [src: ibd_phage_targeting]
+
+### Synthesis
+
+NB17 produces a 23-patient master table (design category, cocktail strategy, longitudinal status), a decision matrix of 6 Tier-A targets × 5 attributes mapped to a final priority class, and a 4-phase roadmap (Immediate / Near / Mid / Long term). Its final verdict closes all 5 pillars, with 31 notebooks and 24 Novel Contributions. The thesis describes CD as a single principal-direction phenomenon (NB07d CC1 r=0.96). Within it, 6 actionable Tier-A pathobionts and 2 cross-corroborated mechanisms, iron and bile-acid 7α-dehydroxylation, define a state-dependent hybrid-cocktail framework with drafts for 14 of 23 patients. [src: ibd_phage_targeting]
+
+## Report authorship
+
+The report on metagenome-prioritized phage cocktails for Crohn's disease and inflammatory bowel disease (IBD) lists Adam Arkin as an author. He is affiliated with U.C. Berkeley / Lawrence Berkeley National Laboratory, and his ORCID is 0000-0002-4999-2931. [src: ibd_phage_targeting]
+
+## Data files, notebooks and scripts
+
+The script run_nb17.py integrates NB02, NB05, NB06, NB09c, NB10a, NB12, NB15 and NB16 evidence under the plan v1.9 no-raw-reads constraint. It produces data/nb17_patient_master_table.tsv, which covers 23 patients with master attributes, design category, cocktail strategy and longitudinal status. It also produces data/nb17_target_decision_matrix.tsv, which covers 6 actionable targets with 5 attributes and a final priority class. The third output, data/nb17_final_verdict.json, holds per-pillar verdicts, a 24 NC index, the clinical-translation roadmap and the thesis statement. [src: ibd_phage_targeting]
+
+Formal verdicts are stored as JSON, for example nb08a_h3c_verdict.json for H3c and nb09a_h3d_da_verdict.json, which records a SUPPORTED H3d-DA verdict. The nb08a_bgc_theme_enrichment.tsv table gives 4 themes with Fisher odds ratio (OR) and FDR, of which 3 are supported. The local CrohnsPhage star-schema mart (v10, schema v2.4) supplies the sample and participant metadata, taxonomy, severity markers and UC Davis demographics. [src: ibd_phage_targeting]
+
+## Caveats and Open Work
+
+- Pillar 2 replication differs by ecotype. E1 Tier-A replicates on HMP2: 45 / 51 candidates (88.2 %) are sign-concordant (both CD↑). [src: ibd_phage_targeting] E3 Tier-A stays provisional. Its 40 candidates come from HallAB_2017 only, and HMP2 places only 10 of 130 subjects in E3 (106 in E1), so HMP2 cannot supply a second-substudy E3 meta-analysis. [src: ibd_phage_targeting] The report therefore treats E3 Tier-A candidates as hypotheses for experimental validation rather than established targets, and the UC Davis cocktail drafts inherit this limitation for E3. [src: ibd_phage_targeting]
+- The dosing rule comes from patient 6967 alone (n=1), is theoretical, and is not clinically validated. [src: ibd_phage_targeting]
+- The 23-patient cohort supports exemplars or templates, not robust per-patient validation. [src: ibd_phage_targeting]
+- The report's own proposals are multi-cohort prospective validation of the dosing rule and per-patient AIEC (adherent-invasive E. coli) strain-resolution diagnostics. [src: ibd_phage_targeting] It also proposes expanded longitudinal sampling. [src: ibd_phage_targeting]
+- The HMP2 polyamine odds ratio (14.6) remains a single-cohort finding. [src: ibd_phage_targeting]
+- The metabolite-clustering null applies only to raw clustering without batch correction. [src: ibd_phage_targeting]
+- Remaining items are out-of-scope follow-ups needed for a clinical pilot. [src: ibd_phage_targeting]
 
 ## Slots Into
 
-- [[concepts/condition-specific-fitness]] — Ecotype-specific Tier-A targets, condition-dependent pathobiont modules, and state-dependent cocktail dosing connect microbial fitness to CD ecological states. [src: ibd_phage_targeting]
-- [[concepts/multi-omics-integration]] — The CCA pilot integrates taxonomy and metabolomics into CC1, with r = 0.964 and cliff CD-versus-nonIBD = +0.498, while exposing pathway–metabolite pool-versus-flux differences. [src: ibd_phage_targeting]
-- [[concepts/gene-function-acquisition-depth]] — Iron/heme pathway enrichment, E. coli BGC content, strain-adaptation genes, and bile-acid metabolic signatures distinguish species-abundance-mediated from strain-content-mediated mechanisms. [src: ibd_phage_targeting]
-- [[concepts/pangenome-integration]] — PhageFoundry strain susceptibility, AIEC phylogroup coverage, and the proposed pks/Yersiniabactin/Enterobactin diagnostic connect strain-level genome content to cocktail selection. [src: ibd_phage_targeting]
-- [[concepts/cross-tenant-data-bridging]] — The report demonstrates cross-cohort and cross-dataset integration across curatedMetagenomicData, HMP2, FRANZOSA, PhageFoundry, viromics, and UC Davis profiles, while documenting taxonomy synonymy and batch limitations. [src: ibd_phage_targeting]
-- [[concepts/phage-therapy-evidence-translation]] — The three-layer evidence stack, the five-phage cocktail at 94.7 % coverage (short of the ≥ 95 % target it was selected for, though the report also calls it approximately 95 %), the coverage gaps at Tier-A scores 4.0 and 3.3, and the out-of-scope prospective-validation prerequisites set the distance between database coverage and clinical claim. [src: ibd_phage_targeting]
-- [[concepts/ecotype-clustering-validity]] — K = 4 chosen by cross-method ARI, LOSO ARI = 0.113, the E1→E3 patient drift, and the 26-sample/23-patient projection basis test how far discrete ecotypes survive as strata. [src: ibd_phage_targeting]
-- [[concepts/cross-cohort-microbiome-portability]] — HMP_2019_ibdmdb replication (1,627 samples, χ² = 15.61, 45/51 sign concordance) alongside the single-study E3 list and the internally contradictory S. thermophilus replication statements. [src: ibd_phage_targeting]
-- [[concepts/competitive-exclusion-consortium-design]] — Six actionable targets from 71 candidates, the donor-2708 engraftment pathobionts, and the 57–84-node pathobiont module define multi-target intervention units. [src: ibd_phage_targeting]
-- [[concepts/species-cooccurrence-modules-as-intervention-units]] — Every subnet places 4–5 of 6 actionable targets in one module, with ecotype-specific membership for F. plautii and E. coli. [src: ibd_phage_targeting]
-- [[concepts/community-metabolic-interdependence]] — The SCFA null, the 7 strict cross-feeding triangles, and the opposite lactate associations withdraw support from the A. caccae cross-feeding interpretation. [src: ibd_phage_targeting]
-- [[concepts/metabolite-class-signatures-of-gut-inflammation]] — Polyamine (OR = 14.6) and long-chain PUFA (OR = 7.9) enrichment against unsupported themes including acyl-carnitines, bile acids, SCFAs, tma_choline and the zero-member tryptophan/indole, fatty-acid-amide, aromatic-amino-acid and oxidative themes define the CD metabolite-class signature here. [src: ibd_phage_targeting]
-- [[concepts/occurrence-versus-catabolic-activity]] — The polyamine metabolite pool inverts its pathway-level theme (OR 0.42 vs 14.6), and urobilin and tauro-form shifts index activity rather than presence. [src: ibd_phage_targeting]
-- [[concepts/callability-limited-comparative-inference]] — K. oxytoca below the prevalence filter, the untested species × BGC interaction, and the unmeasured iron/heme metabolite axis each bound what could be compared. [src: ibd_phage_targeting]
-- [[concepts/taxonomic-nomenclature-reconciliation]] — 2,417 aliases mapped to 1,848 canonical species via NCBI taxid and GTDB r214+ renames made pooling and projection possible. [src: ibd_phage_targeting]
-- [[concepts/compositional-robustness-of-differential-abundance-calls]] — Raw Mann-Whitney mis-directed 4+ of 8 protective species that CLR correction recovered. [src: ibd_phage_targeting]
-- [[concepts/adversarial-research-quality-assurance]] — Three self-retractions (C. scindens, the Jaccard framing, the 33-species list) and an unreconciled internal contradiction about S. thermophilus replication. [src: ibd_phage_targeting]
-- [[concepts/selection-on-outcome-leakage]] — Clustering on taxon abundances and then testing the same taxa within cluster, compounded by substudy–diagnosis nesting, produced the spurious C. scindens null. [src: ibd_phage_targeting]
-- [[concepts/classifier-database-compatibility-in-taxonomic-quantification]] — Kaiju-to-MetaPhlAn3 projection asymmetry and the ρ = 1.000 resequencing replicate bound classifier-driven target calls. [src: ibd_phage_targeting]
-- [[concepts/cross-condition-metabolic-comparability]] — 579 testable of 592 named metabolites, unmeasured siderophores, and LC-MS SCFA under-sampling limit which conditions can be compared. [src: ibd_phage_targeting]
-- [[concepts/ontology-and-category-schema-sensitivity]] — Acyl-carnitine and lipid-class themes stayed non-significant (OR 1.06, 1.64) because the chemical-class backgrounds diluted real member-level shifts. [src: ibd_phage_targeting]
-- [[concepts/taxonomic-resolution-dependent-functional-inference]] — ebf/ecf RPKM without per-species attribution can monitor response but cannot select targets. [src: ibd_phage_targeting]
-- [[concepts/pathobiont-biosynthetic-gene-cluster-repertoires]] — E. coli's 146 BGCs including 54 iron and 25 genotoxin against zeros in five co-targets anchor the BGC-repertoire contrast. [src: ibd_phage_targeting]
-- iron acquisition and pathobiont expansion — Five converging evidence streams place iron acquisition at the centre of the E. coli AIEC mechanism narrative. [src: ibd_phage_targeting]
-- [[concepts/gut-microbiome-ecotypes-as-patient-strata]] — Four ecotypes trained on 8,489 samples and projected onto 26 samples from 23 patients function as the stratification layer for cocktail design. [src: ibd_phage_targeting]
-- gut virome disease association — Gokushovirus WZ-2015a CD-down in E1 and modest E. coli–Podoviridae/Myoviridae correlations describe the endogenous phageome signal. [src: ibd_phage_targeting]
-- [[concepts/ecological-cost-of-microbiome-target-depletion]] — The bile-acid coupling cost of removing F. plautii, E. lenta, and E. bolteae is the explicit cost term in target selection. [src: ibd_phage_targeting]
-- [[concepts/proxy-assays-for-community-state-assignment]] — The clinical-covariate classifier's 41 % agreement and the proposed M. gnavus qPCR trigger are both proxies for metagenomic state calls. [src: ibd_phage_targeting]
-- [[concepts/adaptive-versus-housekeeping-functional-differentiation]] — IBD-biased strain genes were enriched for adaptation (OR = 1.38) and depleted for housekeeping (OR = 0.62) across 59 commensal species. [src: ibd_phage_targeting]
-- [[concepts/carriage-prevalence-versus-within-carrier-function]] — E. lenta's 54 % CD-down CB-ORFs are read as carriage-prevalence-driven rather than within-carrier abundance-shifted. [src: ibd_phage_targeting]
-- [[concepts/genomic-under-representation]] — Five Tier-A core species sit in MIBiG dark matter, carrying substantial BGC content with no annotated iron or genotoxin clusters. [src: ibd_phage_targeting]
-- [[concepts/confirmatory-exploratory-ecological-association-discordance]] — The serology H3e test fails its strict |r| > 0.40 plus FDR < 0.10 threshold while single sites reach |r| ≈ 0.40–0.46. [src: ibd_phage_targeting]
-- [[concepts/study-batch-confounding-of-environmental-associations]] — Serology associations concentrate in 1 of 2 productive sites and dilute on cohort aggregation. [src: ibd_phage_targeting]
-- [[concepts/functional-marker-validation]] — Serology serves as a CD-versus-UC stratifier but not a per-target abundance predictor, with OmpC/ANCA cross-reactivity blocking exclusive attribution. [src: ibd_phage_targeting]
-- [[concepts/pooled-run-pseudoreplication-and-metadata-label-noise]] — Subject-level aggregation of multi-visit serology and metagenomics discards longitudinal structure under unbalanced visit counts. [src: ibd_phage_targeting]
-- [[concepts/genome-wide-versus-locus-specific-ecological-adaptation]] — F. plautii's 0 FDR-passing strain-adaptation genes among 3,245 tested are read by the report as placing its CD association at species abundance rather than strain gene content, an interpretation of an informative null. [src: ibd_phage_targeting]
-- [[concepts/cultivation-collection-bias-in-ecological-genomics]] — 65 of 94 PhageFoundry phages were isolated against B2/D hosts, so the tested susceptibility matrix inherits the isolation collection's phylogroup skew. [src: ibd_phage_targeting]
-- [[concepts/evidence-triangulation-for-functional-annotation]] — The iron narrowing to E. coli moves from species × pathway correlation, where 8 of 15 iron pathways are non-specific menaquinol biosynthesis, to direct genomic BGC content, with the raw-read species-stratified attribution path dropped. [src: ibd_phage_targeting]
-- [[concepts/fitness-matched-null-models]] — The iron-siderophore OR of 44× rests on a full-catalog rather than matched-niche comparator, and per-species CB-ORF CD-up rates are read against a 2.5 % catalog background. [src: ibd_phage_targeting]
+- [[concepts/cross-cohort-portability-and-batch-dominance-in-microbiome-and-metabolomic-stratification]]: leave-one-substudy-out ARI 0.113 and metabolite-cluster ARI 0.000 show limited cross-cohort stability. [src: ibd_phage_targeting]
+- [[concepts/substudy-nesting-and-feature-leakage-in-pooled-cohort-microbiome-comparisons]]: leakage Jaccard 0.230 and 0.064 led to retracting the original within-ecotype result. [src: ibd_phage_targeting]
+- [[concepts/iron-acquisition-as-an-aiec-specific-genomic-specialization-in-crohn-s-disease]]: iron-siderophore signature sits in E. coli alone among actionable species. [src: ibd_phage_targeting]
+- [[concepts/bile-acid-7-dehydroxylation-deficit-and-the-ecological-cost-of-targeting-bile-acid-transforming-species]]: bile-acid coupling cost became the primary ecological annotation. [src: ibd_phage_targeting]
+- [[concepts/pathobiont-co-occurrence-modules-versus-cross-feeding-with-commensals]]: paired data did not support cross-feeding. [src: ibd_phage_targeting]
+- [[concepts/pathobiont-target-prioritization-for-ibd-phage-therapy]]: 71 candidates scored to 6 actionable targets. [src: ibd_phage_targeting]
+- [[concepts/phage-availability-for-gut-pathobionts-and-the-gut-anaerobe-phage-gap]]: H. hathewayi and F. plautii are phage gaps. [src: ibd_phage_targeting]
+- [[concepts/ecotype-aware-per-patient-phage-cocktail-design-and-state-dependent-dosing]]: 14 of 23 concrete drafts, hybrid required for E1. [src: ibd_phage_targeting]

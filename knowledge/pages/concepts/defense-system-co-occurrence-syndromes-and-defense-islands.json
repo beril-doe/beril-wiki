@@ -1,0 +1,103 @@
+{
+ "sections": {
+  "co-occurrence-beyond-a-phylum-preserving-null": {
+   "claims": {
+    "phage_defense_arsenal:n105": "edit",
+    "phage_defense_arsenal:n106": "edit",
+    "phage_defense_arsenal:n107": "edit",
+    "phage_defense_arsenal:n31": "edit",
+    "phage_defense_arsenal:n33": "edit",
+    "phage_defense_arsenal:n34": "edit",
+    "phage_defense_arsenal:n35": "edit",
+    "phage_defense_arsenal:n36": "edit",
+    "phage_defense_arsenal:n37": "edit",
+    "phage_defense_arsenal:n38": "edit",
+    "phage_defense_arsenal:n39": "edit",
+    "phage_defense_arsenal:n40": "edit",
+    "phage_defense_arsenal:n41": "edit",
+    "phage_defense_arsenal:n42": "edit",
+    "phage_defense_arsenal:n45": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "ecotype_functional_differentiation:n61": "edit",
+    "phage_defense_arsenal:n107": "edit",
+    "phage_defense_arsenal:n110": "edit",
+    "phage_defense_arsenal:n174": "edit",
+    "phage_defense_arsenal:n31": "edit",
+    "snipe_defense_system:n101": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "r-m-type-ii-gabija": {
+   "claims": {
+    "phage_defense_arsenal:n108": "edit",
+    "phage_defense_arsenal:n110": "edit",
+    "phage_defense_arsenal:n117": "edit",
+    "phage_defense_arsenal:n174": "edit",
+    "phage_defense_arsenal:n175": "edit",
+    "phage_defense_arsenal:n44": "edit",
+    "phage_defense_arsenal:n60": "edit",
+    "phage_defense_arsenal:n61": "edit",
+    "phage_defense_arsenal:n62": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "related-co-occurrence-outside-defense": {
+   "claims": {
+    "amr_strain_variation:n13": "edit",
+    "amr_strain_variation:n67": "edit",
+    "prophage_ecology:n80": "edit",
+    "prophage_ecology:n86": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "related-mentions-of-defense-islands-in-other-reports": {
+   "claims": {
+    "cog_analysis:n12": "edit",
+    "ecotype_functional_differentiation:n61": "edit",
+    "snipe_defense_system:n101": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "tensions": {
+   "claims": {
+    "phage_defense_arsenal:n31": "edit",
+    "phage_defense_arsenal:n42": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

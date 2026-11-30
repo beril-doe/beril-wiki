@@ -1,30 +1,47 @@
 ---
 type: "Gene_Or_Pathway"
-description: "CRISPR-Cas microbial defense-system gene category and anti-phage defense system"
-sources: ["summaries/gene_function_ecological_agora__REPORT.md", "summaries/phage_defense_arsenal__REPORT.md"]
+description: "Defense systems used as a positive HGT control, with a recent-to-ancient gain ratio of 24.5×."
+sources: ["summaries/discoveries.md", "summaries/gene_function_ecological_agora__REPORT.md", "summaries/phage_defense_arsenal__REPORT.md"]
+aliases: ["CRISPR", "class-I CRISPR-Cas"]
 ---
 # CRISPR-Cas
 
-## What this entity is
+CRISPR-Cas (also CRISPR, class-I CRISPR-Cas) is a set of defense systems. The gene_function_ecological_agora atlas uses it as a positive control for horizontal gene transfer (HGT), with a recent-to-ancient gain ratio of 24.5×. [src: discoveries, gene_function_ecological_agora] A second report, phage_defense_arsenal, warns that CRISPR prevalence depends heavily on the detection method. [src: phage_defense_arsenal] See [[concepts/horizontal-gene-transfer-inference-metrics-and-control-class-calibration]] for the calibration context.
 
-CRISPR-Cas is a microbial defense-system gene category associated with clustered regularly interspaced short palindromic repeats and CRISPR-associated proteins. [src: gene_function_ecological_agora]
+## Key facts
 
-- **Canonical name:** CRISPR-Cas. [src: gene_function_ecological_agora]
-- **Known aliases:** No additional aliases were reported in the source project. [src: gene_function_ecological_agora]
-- **Stable external identifier:** No stable external identifier was reported in the source project. [src: gene_function_ecological_agora]
+- The atlas reports a recent-to-ancient acquisition ratio (recent% / ancient%) of 24.5× for CRISPR-Cas, and describes it as an HGT-active signature. [src: discoveries, gene_function_ecological_agora]
+- Housekeeping classes sit near 1× in the atlas, which the report reads as vertical inheritance dominating. [src: gene_function_ecological_agora]
+- The ratio is computed as 58.7 / 2.4 = 24.5. [src: gene_function_ecological_agora]
+- Other class ratios from the same atlas: TCS HK (two-component system histidine kinase) 10.3×, β-lactamase 9.0×, ribosomal 6.2-6.3×, RNAP core (RNA polymerase) 6.4×, tRNA-synth 2.3×. [src: gene_function_ecological_agora]
 
-## Acquisition and defense-arsenal evidence
+## Gain-depth profile
 
-CRISPR-Cas showed the strongest recent-to-ancient acquisition-depth contrast among the function classes reported in the atlas, with 58.7% of Sankoff gain events classified as recent and 2.4% classified as ancient. [src: gene_function_ecological_agora] The resulting recent-to-ancient acquisition ratio for CRISPR-Cas was 24.5×. [src: gene_function_ecological_agora] These acquisition-depth results support using [[concepts/gene-function-acquisition-depth]] to compare the evolutionary-age signatures of defense, regulatory, metabolic, and housekeeping functions. [src: gene_function_ecological_agora]
+In the KEGG ortholog (KO) atlas built on GTDB, the pos_crispr_cas class has 20,898 gains. Their distribution is: recent (genus-level) 58.7%, older_recent 27.6%, mid 7.0%, older 4.3%, and ancient (phylum-or-above) 2.4%. The report calls this highly recent-skewed and consistent with documented HGT activity. It reads the skew as recent dispersal mainly through mobile-element-borne transfers. It says this aligns with Metcalf et al. 2014's documentation of cross-tree-of-life HGT of class-I CRISPR-Cas systems. [src: gene_function_ecological_agora] That mobile-element reading is the report's interpretation. See also [[concepts/mobile-genetic-element-context-of-horizontally-acquired-gene-families]].
 
-The CRISPR-Cas acquisition signature is also relevant to [[concepts/environmental-resistome]], where recent gene acquisition is used as a comparative signal across mobile and defense-associated functions. [src: gene_function_ecological_agora] In the pan-bacterial defense analysis, CRISPR-Cas was detected in 96.1% of species-level pangenomes, the highest reported prevalence among seven defense-system families. [src: phage_defense_arsenal] This **refines** the acquisition-depth result by showing that a broadly distributed defense category can also carry a strong recent-acquisition signature. [src: phage_defense_arsenal]
+In the family-rank heatmap, Cyanobacteriota and Actinomycetota show elevated Innovator-* fractions for AMR (antimicrobial resistance) and CRISPR-Cas. CRISPR-Cas (leaf consistency, LC, 0.29), AMR (0.11) and TCS HK (0.13) fall in the high-recent-gain, low-leaf-consistency quadrant. The report calls this the patchy HGT-active quadrant. [src: gene_function_ecological_agora]
 
-The reported 96% prevalence is method-dependent: EggNOG description matching gave 96%, whereas the specific Cas1 Pfam marker PF01867 gave approximately 55% on the same pangenome, a difference of approximately 40 percentage points. [src: phage_defense_arsenal] Thus, the new analysis **qualifies** cross-study comparisons of CRISPR-Cas prevalence, treating 96% as an upper bound rather than an unambiguous system-specific estimate. [src: phage_defense_arsenal]
+## Use as a positive control
 
-CRISPR-Cas had 27.4% core and 47.2% singleton gene-cluster fractions in the defense pangenome analysis, compared with a background of 46.8% core and 37.9% singleton clusters. [src: phage_defense_arsenal] This **supports** the existing interpretation of defense-associated functions as acquisition-relevant while indicating a weaker accessory-enrichment pattern for CRISPR-Cas than for several other systems. [src: phage_defense_arsenal] CRISPR-Cas × CBASS was the only one of 28 defense-system pairs without significant positive co-occurrence, with z = 0.21 and p_emp = 0.98. [src: phage_defense_arsenal]
+The report plans to add class-I CRISPR-Cas Pfam systems, together with cross-phylum β-lactamase families from the CARD bla group, as known-HGT positive controls. The KO control panel holds 6 CRISPR-Cas KOs. In the Phase 1A pilot, the AMR and CRISPR-Cas positive controls showed modest paralog inflation. [src: gene_function_ecological_agora] See [[concepts/paralog-expansion-and-gene-copy-number-constraint]].
 
-The project’s CRISPR-Cas result was generated within a GTDB-r214 atlas containing 18,989 species representatives and 17,073,194 Sankoff-parsimony gain events assigned to recipient-rank depth bins. [src: gene_function_ecological_agora]
+Other control measurements:
 
-## Source
+- At family rank, pos_crispr_cas has median consumer z −5.81, Δ vs neg_ribosomal +1.18, and one-sided MW p 1×10⁻⁸⁰. [src: gene_function_ecological_agora]
+- The class has median Sankoff/n_present of 17.0 in one table. [src: gene_function_ecological_agora] NB09b gives 2.04, with median n_present_leaves 1499, for the 6 KOs. [src: gene_function_ecological_agora] The report states both values. See [[entities/sankoff-parsimony]].
 
-The detailed acquisition-depth evidence is summarized in [[summaries/gene_function_ecological_agora__REPORT]]. [src: gene_function_ecological_agora] The pan-bacterial prevalence, detection-method comparison, and defense-syndrome evidence are summarized in [[summaries/phage_defense_arsenal__REPORT]]. [src: phage_defense_arsenal]
+### Effect-size test against negative controls (M18)
+
+CRISPR-Cas passes M18 against the tRNA-synthetase and RNA polymerase negative controls, but fails against the ribosomal negative control. Each comparison uses 6 CRISPR-Cas KOs. [src: gene_function_ecological_agora]
+
+- NB09c vs neg_trna_synth_strict: n_pos 6, n_neg 20, Cohen's d +3.558, 95% CI [+2.93, +21.53], one-sided MW p 4×10⁻⁶; passes. [src: gene_function_ecological_agora]
+- NB09c vs neg_rnap_core_strict: n_pos 6, n_neg 3, Cohen's d +1.905, 95% CI [+1.47, +11.88], one-sided MW p 0.012; passes. [src: gene_function_ecological_agora]
+- NB09c vs neg_ribosomal_strict: n_pos 6, n_neg 83, Cohen's d −0.919, 95% CI [−1.15, −0.66], one-sided MW p 0.71; fails. [src: gene_function_ecological_agora]
+
+In the full GTDB KO atlas M21 sanity rail, CRISPR-Cas passes again. Against neg_trna_synth_strict, n_pos is 6, n_neg is 21, d is 2.504 and the CI is [1.31, 16.16]. Against neg_rnap_core_strict, n_pos is 6, n_neg is 3, d is 1.905 and the CI is [1.55, 11.58]. [src: gene_function_ecological_agora]
+
+## Prevalence and detection method
+
+In the phage_defense_arsenal report, CRISPR-Cas prevalence was 96.1 % across all 27,626 pangenome species with at least one defense hit. The report puts the over-count at about 40 percentage points. Any comparison of CRISPR prevalence must therefore state its detection method. [src: phage_defense_arsenal] See [[concepts/domain-based-marker-detection-and-annotation-method-bias]].
+
+CRISPR-Cas is very rare in Mycobacterium and Streptomyces gene-content data. Among bacterial CRISPR-Cas gene clusters, the core percentage is 27.4 and the singleton percentage is 47.2, which the report classifies as mild accessory. [src: phage_defense_arsenal] See [[concepts/core-versus-accessory-partitioning-of-gene-functions-and-trait-genes]] and [[concepts/pan-bacterial-prevalence-phylum-distribution-and-mobility-of-anti-phage-defense-systems]].

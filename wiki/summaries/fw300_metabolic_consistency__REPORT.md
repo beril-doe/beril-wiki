@@ -1,120 +1,125 @@
 ---
 type: "Summary"
-description: "Cross-database consistency of Pseudomonas FW300-N2E3 metabolism across Web of Microbes exometabolomics, Fitness Browser gene fitness, BacDive species-level utilization and GapMind pathway predictions, with sample-size-aware grading of discordances."
+description: "Summary of the project Metabolic Consistency of Pseudomonas FW300-N2E3 Across Four KBase Data Lakehouse Databases."
 doc_type: "short"
 full_text: "sources/fw300_metabolic_consistency__REPORT.md"
 ---
 # Metabolic Consistency of Pseudomonas FW300-N2E3 Across Four KBase Data Lakehouse Databases
 
-## Overview
-
-This report integrates Web of Microbes (WoM) exometabolomics, Fitness Browser mutant-fitness data, BacDive species-level utilization phenotypes, and GapMind pathway predictions for *Pseudomonas* FW300-N2E3. It evaluates whether metabolite production, growth capability, species-level utilization, and pathway completeness agree across databases, while emphasizing sample-size-aware interpretation of discordances. [src: fw300_metabolic_consistency]
+This report asks whether the metabolites that Pseudomonas FW300-N2E3 produces in Web of Microbes (WoM) agree with three other sources: Fitness Browser (FB), BacDive and GapMind. Most testable metabolites agree, but the agreement is largely built into the comparison. Tryptophan is the one robust discordance. The evidence comes from one organism and a small set of cross-referenced metabolites. The report calls its work the first systematic single-organism cross-database metabolic consistency analysis spanning exometabolomics, mutant fitness, species phenotypes and pathway predictions. [src: fw300_metabolic_consistency]
 
 ## Key Findings
 
-### 1. High overall concordance
+### Overall concordance
 
-FW300-N2E3 produced or increased 58 WoM metabolites: 27 emerged and 31 increased. Of these, 21 could be cross-referenced against at least one other database. Among the 21 testable metabolites, 17/21 (81%) were fully concordant across all matched databases, 4/21 (19%) were partially concordant, and none were fully discordant. The mean concordance score was 0.94. The remaining 37 metabolites (64%) were observed only in WoM and were not tested in BacDive, not predicted by GapMind, and not used as Fitness Browser conditions for this organism. [src: fw300_metabolic_consistency]
+Of 58 metabolites produced or increased by FW300-N2E3 in WoM, 21 could be cross-referenced against at least one other database. Of these 21, 17 (81%) were fully concordant, 4 (19%) were partially concordant, and none were fully discordant. The mean concordance score was 0.94. Across all 41 individual metabolite-database comparisons, 37 were concordant (90.2%). [src: fw300_metabolic_consistency]
 
-Across 41 individual metabolite-database comparisons, 37 were concordant (90.2%). Fitness Browser comparisons were concordant for 21/21 (100%) metabolites and GapMind comparisons for 13/13 (100%); BacDive utilization was the variable component, with 3/7 (43%) matched metabolites utilized. A binomial test comparing the BacDive utilization rate for WoM-produced metabolites, 3/7 (43%), with the overall *P. fluorescens* baseline, 22/80 (27.5%), gave p = 0.40. This showed no significant difference, so the metabolites FW300-N2E3 produces are utilized at a rate consistent with the species norm. The report therefore describes the 94% concordance as largely structural, because Fitness Browser and GapMind are invariably concordant with WoM production. [src: fw300_metabolic_consistency]
+The report calls the 94% concordance largely structural. FB (21/21 = 100%) and GapMind (13/13 = 100%) always agree with WoM production. BacDive is the only variable component, with 3/7 = 43% of matched metabolites utilized. A binomial test found no significant difference between this rate and the overall *P. fluorescens* baseline of 22/80 = 27.5% (p = 0.40). [src: fw300_metabolic_consistency]
 
-Excluding two approximate Fitness Browser matches—Cytosine→Cytidine and Uracil→Uridine—reduced the testable set from 21 to 19 and changed mean concordance from 0.937 to 0.930. Both approximate matches were already fully concordant, so the sensitivity analysis produced a negligible change. [src: fw300_metabolic_consistency]
+Excluding two approximate FB matches reduced testable metabolites from 21 to 19. The two matches were Cytosine→Cytidine and Uracil→Uridine, base-to-nucleoside mappings flagged fb_match_quality=approximate. Mean concordance shifted from 0.937 to 0.930, a change the report calls negligible because both matches were fully concordant. The report's sensitivity analysis states that excluding them does not affect concordance results. [src: fw300_metabolic_consistency]
 
-![Concordance categories and cross-database coverage for 58 WoM-produced metabolites](figures/concordance_summary.png)
-*Figure: two-panel figure with a concordance-category pie chart and a cross-database coverage histogram for the 58 WoM-produced metabolites.* [src: fw300_metabolic_consistency]
+The report states that this integration of WoM exometabolomics with FB gene fitness is feasible and yields biologically meaningful insights. It also states that no published study has systematically compared the two, although both come from the same research program (ENIGMA/Arkin Lab). [src: fw300_metabolic_consistency]
 
-![Consistency heatmap across WoM, Fitness Browser, BacDive, and GapMind](figures/consistency_heatmap.png)
-*Figure: 58-row heatmap showing WoM, Fitness Browser, BacDive and GapMind signals per metabolite.* [src: fw300_metabolic_consistency]
+### Matching coverage
 
-### 2. Tryptophan overflow is the strongest discordance
+The comparison started with 58 WoM metabolites, 27 Emerged and 31 Increased. Manual curation identified 28 WoM–FB and 8 WoM–BacDive matches. [src: fw300_metabolic_consistency] The matches were:
 
-FW300-N2E3 increased tryptophan in its WoM exometabolome, had 231 genes with significant fitness effects when grown on tryptophan in Fitness Browser, and had a complete tryptophan biosynthesis pathway prediction from GapMind. In contrast, 0 out of 50 *P. fluorescens* strains in BacDive could utilize tryptophan as a carbon source, with high confidence based on n=50 and pct_positive=0.0 using per-strain consensus. The report calls this the most robust discordance in the dataset: the organism produces tryptophan and grows on it as a sole carbon source, but the species as a whole cannot catabolize it. It describes the pattern as consistent with tryptophan overflow metabolism serving a cross-feeding or signaling function rather than a catabolic one. Overflow, cross-feeding and signaling are interpretations, not directly measured functions. [src: fw300_metabolic_consistency]
+- 28/58 (48%) to FB carbon/nitrogen source conditions. [src: fw300_metabolic_consistency]
+- 8/58 (14%) to BacDive *P. fluorescens* utilization data. [src: fw300_metabolic_consistency]
+- 13/58 (22%) to GapMind pathway predictions. [src: fw300_metabolic_consistency]
 
-This production-plus-growth-but-no-species-level-catabolism pattern is consistent with the hypothesis that tryptophan overflow metabolism serves cross-feeding or signaling rather than catabolism. The report treats this as the most robust production-versus-utilization discordance, not as evidence that FW300-N2E3 itself cannot grow on tryptophan. [src: fw300_metabolic_consistency]
+Of 31 mapped FB conditions, 7 had no FW300-N2E3 experiments: 4-aminobutanoate, 5-oxo-proline, Betaine, Guanine, Nicotinamide, Sarcosine and trans-Aconitate. The downstream analysis uses only the 24 conditions with actual fitness data. [src: fw300_metabolic_consistency]
 
-### 3. GapMind predictions agree with experimental measurements
+The remaining 37 metabolites (64%) were observed only in WoM. They were not tested in BacDive, not predicted by GapMind, and not used as FB conditions for this organism. The report attributes the low matching rates to nomenclature differences and to scope differences. Many WoM metabolites, such as N-acetylated amino acids and nucleotide derivatives, have not been tested in FB, BacDive or GapMind. It cautions that further matches may exist but were missed because of nomenclature differences. [src: fw300_metabolic_consistency]
 
-All 13 metabolites mapped to GapMind—lactate, valine, alanine, arginine, aspartate, glutamic acid, glycine, phenylalanine, proline, trehalose, tryptophan, malate, and lysine—had complete pathway predictions for FW300-N2E3. All 13 also showed growth in Fitness Browser experiments. The report interprets this 13/13 agreement between computational pathway prediction and experimental measurement as validation of GapMind for this organism. This is a single-organism result. [src: fw300_metabolic_consistency]
+### Tryptophan: the robust discordance
 
-In its literature context, the report says this agreement aligns with Price et al. (2022), who reported high accuracy for GapMind pathway predictions when validated against fitness data. It also says GapMind 2024 (Price et al. 2024) further improved amino acid biosynthesis annotations. Both are external results, separate from the 13/13 agreement observed for FW300-N2E3. The report also claims that pangenome-level predictions in the KBase Data Lakehouse inherit this accuracy. That claim is an extrapolation, not a separate validation result. [src: fw300_metabolic_consistency]
+FW300-N2E3 increases tryptophan in its exometabolome (WoM action = I). It has 231 genes with significant fitness when grown on tryptophan in FB. GapMind predicts a complete tryptophan biosynthesis pathway. Yet 0 of 50 *P. fluorescens* strains in BacDive utilize tryptophan as a carbon source (high confidence, n=50, pct_positive=0.0, per-strain consensus). [src: fw300_metabolic_consistency]
 
-### 4. Produced metabolites have rich fitness landscapes
+The report calls this the most robust discordance in the dataset. The organism produces tryptophan and grows on it as a sole carbon source, but the species as a whole cannot catabolize it. The report interprets the pattern as overflow metabolism serving a cross-feeding or signaling function rather than a catabolic one. It frames this as a tryptophan overflow hypothesis, supported by converging evidence from four databases: produced (WoM), genetically important for growth (FB), complete biosynthetic pathway (GapMind) and universally non-utilizable at the species level (BacDive). [src: fw300_metabolic_consistency]
 
-Across 21 WoM metabolites with matching Fitness Browser experiments, FW300-N2E3 had significant effects for 601 unique genes and 4,764 total significant gene-condition hits, using |fit| > 1 and |t| > 4. The most genetically complex metabolisms were carnitine with 283 genes, alanine with 295 genes across D/L forms, arginine with 270 genes, and tryptophan with 231 genes. [src: fw300_metabolic_consistency]
+The 231 fitness genes are read as complex regulatory and transport machinery rather than simple catabolism, which fits a secretion or signaling role. The report interprets tryptophan secretion by a prototroph that cannot re-assimilate it as a hallmark of cross-feeding potential for auxotrophic community members. It cites Ramoneda et al. (2023), who found tryptophan auxotrophy particularly common across thousands of bacterial genomes. This would create niches for tryptophan-producing prototrophs like FW300-N2E3. The report says the tryptophan finding aligns with Fritts et al. (2021), who reviewed extracellular metabolism as a driver of microbial cross-feeding. It also cites Sibanyoni et al. (2025), who documented amino acid cross-feeding between Priestia megaterium and Pseudomonas fluorescens in the rhizosphere. Yousif et al. (2025) found obligate metabolite cross-feeding common in soil microbial communities, with amino acids as key exchanged currency. [src: fw300_metabolic_consistency] These ecological readings are interpretations, not measurements.
 
-![Number of significant fitness genes per WoM-produced metabolite](figures/fitness_hits_per_metabolite.png)
-*Figure: horizontal bar chart of significant fitness genes per WoM-produced metabolite, separating detrimental from beneficial effects.* [src: fw300_metabolic_consistency]
+### Reliability of the production-versus-utilization discordances
 
-A total of 231 genes were significant in 3 or more metabolite conditions, and the top 18 genes were significant in all 21 conditions. These broadly pleiotropic genes included homoserine O-acetyltransferase, ATP phosphoribosyltransferase, dihydroxy-acid dehydratase, isopropylmalate dehydrogenase, shikimate dehydrogenase, and imidazoleglycerol-phosphate dehydratase, representing methionine, histidine, branched-chain amino acid, leucine, aromatic amino acid, and histidine biosynthesis functions. The report interprets these as housekeeping fitness requirements rather than substrate-specific catabolism; the approximately 370 genes significant in only 1–2 conditions are treated as the more substrate-specific component. [src: fw300_metabolic_consistency]
+Four metabolites showed WoM production but BacDive non-utilization, and their reliability varies dramatically. BacDive counts use per-strain consensus, a majority vote among duplicate records per strain, applied before computing species-level utilization rates. Only tryptophan reaches high confidence as a genuine discordance. [src: fw300_metabolic_consistency]
 
-The 7 Emerged metabolites had a mean of 184.4 +/- 115.5 significant genes, with means of 221.0 detrimental and 21.0 beneficial effects. The 14 Increased metabolites had a mean of 163.5 +/- 74.1 significant genes, with means of 206.5 detrimental and 12.8 beneficial effects. Emerged metabolites, which were produced de novo, showed slightly more fitness-important genes than Increased metabolites, which were already present but amplified. The variance was high. Both groups had strong detrimental-to-beneficial ratios of approximately 10:1, indicating that most significant genes were required for growth on the substrates rather than inhibitory. [src: fw300_metabolic_consistency]
+| Metabolite | WoM action | BacDive counts | Confidence | Report's reading |
+|---|---|---|---|---|
+| tryptophan | Increased | 0+/50- | High (n=50) | Robust overflow/cross-feeding signal [src: fw300_metabolic_consistency] |
+| trehalose | Increased | 1+/5- | Moderate (n=6) | Strain-variable; likely osmoprotectant, not catabolic [src: fw300_metabolic_consistency] |
+| lysine | Emerged | 0+/3- | Moderate (n=3) | Consistent negative, but small sample [src: fw300_metabolic_consistency] |
+| glycine | Increased | 0+/1- | Low (n=1) | Single measurement, unreliable [src: fw300_metabolic_consistency] |
 
-### 5. BacDive discordances vary in evidentiary quality
+Trehalose utilization was strain-variable (1/6 positive), which suggests that trehalose metabolism varies across *P. fluorescens* isolates. The report reads trehalose production with low species-level catabolism as likely reflecting trehalose's documented osmoprotectant role in Pseudomonads. It cites Wang et al. (2020), who showed that Pseudomonas protegens, described as closely related to *P. fluorescens*, upregulates trehalose synthesis under osmotic stress. It also cites Harty et al. (2019), who demonstrated ethanol-stimulated trehalose production in Pseudomonas aeruginosa. The report hypothesizes that trehalose secretion during growth on R2A medium may reflect constitutive stress protection rather than metabolic overflow. The single-strain glycine measurement is insufficient to draw conclusions. [src: fw300_metabolic_consistency]
 
-Four metabolites showed WoM production but BacDive non-utilization. Tryptophan was Increased with 0+/50- BacDive utilization and high confidence at n=50; trehalose was Increased with 1+/5- and moderate confidence at n=6; lysine was Emerged with 0+/3- and moderate confidence at n=3; and glycine was Increased with 0+/1- and low confidence at n=1. [src: fw300_metabolic_consistency]
+The report's sample-size-based confidence scoring indicates that many BacDive discordances are data-limited, and only tryptophan (n=52) is said to have sufficient data for a confident conclusion. Using BacDive consensus without sample-size context can produce false discordance calls. BacDive compound coverage varies from 1 to 51 strains under per-strain consensus, and raw record counts can be higher because of duplicate entries per strain. BacDive aggregates across *P. fluorescens* strains, which under GTDB reclassification spans a broad clade (Pseudomonas_E fluorescens_E). Strain variation, such as trehalose at 1/6 positive, means the species consensus may not reflect FW300-N2E3's own capabilities. [src: fw300_metabolic_consistency]
 
-The report considers tryptophan the only high-confidence production-versus-utilization discordance. Trehalose (Increased; 1+/5-, moderate confidence at n=6) appears strain-variable, with 1/6 positive strains, suggesting that trehalose metabolism varies across *P. fluorescens* isolates, and is interpreted as more consistent with an osmoprotectant role than a carbon-source role. Lysine (Emerged; 0+/3-, n=3) has a consistent negative result but a small sample. Glycine (Increased; 0+/1-, n=1) has only one BacDive measurement, which the report grades as unreliable and insufficient for a conclusion. BacDive counts use per-strain consensus, applying majority vote among duplicate records per strain. [src: fw300_metabolic_consistency]
+The report's framing is that production, measured by exometabolomics, and utilization, measured by BacDive growth assays, test fundamentally different capabilities. A bacterium can produce a metabolite through overflow metabolism, biosynthetic byproduct release, or ecological secretion without being able to catabolize it for energy. FW300-N2E3 was isolated from groundwater at the Oak Ridge Field Research Center (ENIGMA SFA), where it exists in complex microbial communities. [src: fw300_metabolic_consistency]
 
-### 6. Three metabolites have four-way concordance
+### Full agreement across four databases
 
-Malate was Increased by WoM, supported growth involving 92 Fitness Browser genes, was utilized by 49/49 BacDive strains (100%), and had a complete GapMind pathway. Arginine was Increased, supported growth involving 270 Fitness Browser genes, was utilized by 40/48 BacDive strains (83%), and had a complete GapMind pathway. Valine Emerged, supported growth involving 160 Fitness Browser genes, was utilized by 1/1 BacDive strain, and had a complete GapMind pathway; its utilization result rests on a single strain. These three metabolites are the report's gold-standard cases of four-way consistency. [src: fw300_metabolic_consistency]
+Three metabolites achieved concordance across all four databases. [src: fw300_metabolic_consistency]
 
-## Cross-Database Coverage and Interpretation
+- Malate was Increased, supported FB growth (92 genes), was utilized in BacDive (49/49, 100%), and had a complete GapMind pathway. [src: fw300_metabolic_consistency]
+- Arginine was Increased, supported FB growth (270 genes), was utilized in BacDive (40/48, 83%), and had a complete GapMind pathway. [src: fw300_metabolic_consistency]
+- Valine Emerged, supported FB growth (160 genes), was utilized in BacDive (1/1), and had a complete GapMind pathway. [src: fw300_metabolic_consistency]
 
-Manual matching associated 28/58 WoM metabolites (48%) with Fitness Browser carbon or nitrogen source conditions, 8/58 (14%) with BacDive *P. fluorescens* utilization data, and 13/58 (22%) with GapMind pathway predictions. The low overlap reflects nomenclature differences and scope differences, including WoM compounds such as N-acetylated amino acids and nucleotide derivatives that were not tested in the other resources. [src: fw300_metabolic_consistency]
+The report treats these as the gold standard of cross-database consistency. The organism produces the metabolite and grows on it, the species utilizes it, and the pathway is computationally complete. [src: fw300_metabolic_consistency]
 
-Of 31 Fitness Browser conditions mapped in the crosswalk, 7—4-aminobutanoate, 5-oxo-proline, Betaine, Guanine, Nicotinamide, Sarcosine, and trans-Aconitate—returned no FW300-N2E3 fitness data because no experiments existed for those conditions. The downstream fitness analysis therefore used only the 24 conditions with actual data. [src: fw300_metabolic_consistency]
+## GapMind Agreement
 
-The report distinguishes metabolite production from utilization: exometabolomics can measure overflow metabolism, biosynthetic byproduct release, or active secretion for ecological purposes, whereas BacDive growth assays measure utilization as a growth capability. Therefore, production and non-utilization are not intrinsically contradictory. [src: fw300_metabolic_consistency]
+GapMind predicted complete pathways for every metabolite that could be mapped to one. These were lactate, valine, alanine, arginine, aspartate, glutamic acid, glycine, phenylalanine, proline, trehalose, tryptophan, malate and lysine. All 13 also showed growth in FB experiments. The report reads this perfect agreement as validating GapMind's utility for this organism. This is a single-organism result. The report says it aligns with Price et al. (2022), who reported high accuracy for GapMind predictions validated against fitness data. It adds that GapMind 2024 further improved amino acid biosynthesis annotations, and that pangenome-level predictions in the KBase Data Lakehouse inherit this accuracy. [src: fw300_metabolic_consistency]
 
-FW300-N2E3 was isolated from groundwater at the Oak Ridge Field Research Center in an ENIGMA SFA context. Citing Fritts et al. 2021 and Giri et al. 2021, the report proposes that tryptophan secretion by a prototroph unable to re-assimilate it is a hallmark of cross-feeding potential. On this view, the secreted tryptophan could supply essential amino acids to auxotrophic community members. The report also suggests that the 231 fitness-important genes for tryptophan growth point to complex regulatory and transport machinery rather than simple catabolism, which would fit a secretion or signaling role. Both proposals are inferences, not measurements of cross-feeding. The report identifies the pathway-level distinction between biosynthetic, catabolic, and regulatory fitness genes as unresolved because the planned NB04 analysis was deferred. [src: fw300_metabolic_consistency]
+## Fitness Gene Patterns
 
-The report interprets trehalose production with low species-level catabolism—1/6 BacDive strains positive—as potentially reflecting osmoprotection rather than metabolic overflow. It connects this interpretation to prior observations of trehalose synthesis under osmotic stress in *Pseudomonas protegens*, which is closely related to *P. fluorescens*, and of ethanol-stimulated trehalose production in *Pseudomonas aeruginosa*. The report further suggests the hypothesis that trehalose secretion during growth on R2A medium, the condition WoM measured, reflects a constitutive stress-protection strategy rather than metabolic overflow. These studies of other organisms provide context only. They do not directly test the mechanism in FW300-N2E3, so the osmoprotection explanation remains a hypothesis. [src: fw300_metabolic_consistency]
+Across the 21 WoM metabolites with matching FB experiments, FW300-N2E3 showed significant fitness effects (|fit| > 1, |t| > 4) for 601 unique genes. There were 4,764 total significant gene-condition hits. [src: fw300_metabolic_consistency] The most genetically complex metabolisms were:
 
-## Literature Context
+- carnitine, 283 genes [src: fw300_metabolic_consistency]
+- alanine, 295 genes across D/L forms [src: fw300_metabolic_consistency]
+- arginine, 270 genes [src: fw300_metabolic_consistency]
+- tryptophan, 231 genes [src: fw300_metabolic_consistency]
 
-The report cites Ramoneda et al. (2023), who mapped amino acid auxotrophies across thousands of bacterial genomes and found tryptophan auxotrophy to be particularly common. The report suggests this creates ecological niches for tryptophan-producing prototrophs like FW300-N2E3, but that niche is an extrapolation, not a measurement in this study. The report also cites Yousif et al. (2025), who found that obligate metabolite cross-feeding is common in soil microbial communities, with amino acids as key exchanged currency. Cross-feeding was not measured for FW300-N2E3. [src: fw300_metabolic_consistency]
+In FB, 231 genes were significant in 3 or more metabolite conditions. The top 18 genes, significant in all 21 conditions, are amino acid biosynthesis enzymes. Examples are homoserine O-acetyltransferase (methionine), ATP (adenosine triphosphate) phosphoribosyltransferase (histidine), dihydroxy-acid dehydratase (branched-chain amino acids), isopropylmalate dehydrogenase (leucine), shikimate dehydrogenase (aromatic amino acids) and imidazoleglycerol-phosphate dehydratase (histidine). They are significant because they are essential for histidine, leucine, methionine and aromatic amino acid biosynthesis, not substrate-specific catabolism. The report reads these as "housekeeping fitness", essential for growth on any minimal medium, rather than substrate-specific metabolism. The ~370 genes significant in only 1-2 conditions are the truly substrate-specific ones. Examples are carnitine-specific transporters, lactate dehydrogenases and trehalose-specific phosphotransferases. The report recommends separating housekeeping from substrate-specific components in future WoM–FB integration. [src: fw300_metabolic_consistency] See [[concepts/housekeeping-versus-substrate-specific-fitness-genes]].
 
-The report also aligns the tryptophan finding with two further studies. Fritts et al. (2021) reviewed extracellular metabolism as a driver of microbial cross-feeding. Sibanyoni et al. (2025) documented amino acid cross-feeding between *Priestia megaterium* and *P. fluorescens* in the rhizosphere. Neither study is a direct FW300-N2E3 measurement, so the cross-feeding interpretation remains a hypothesis. [src: fw300_metabolic_consistency]
+The report also compared Emerged metabolites (produced de novo) with Increased metabolites (already present but amplified). [src: fw300_metabolic_consistency]
 
-## Data Sources and Outputs
+| WoM action | N metabolites | Mean significant genes | Mean detrimental | Mean beneficial |
+|---|---|---|---|---|
+| Emerged (E) | 7 | 184.4 +/- 115.5 | 221.0 | 21.0 [src: fw300_metabolic_consistency] |
+| Increased (I) | 14 | 163.5 +/- 74.1 | 206.5 | 12.8 [src: fw300_metabolic_consistency] |
 
-- `kescience_webofmicrobes` (tables `observation`, `organism`, `compound`, `environment`, `project`) supplied the exometabolomic profile of FW300-N2E3. [src: fw300_metabolic_consistency]
-- `kescience_fitnessbrowser` (tables `genefitness`, `experiment`, `gene`, `seedannotation`) supplied gene fitness on carbon and nitrogen sources. [src: fw300_metabolic_consistency]
-- `kescience_bacdive` (tables `metabolite_utilization`, `strain`, `taxonomy`) supplied species-level metabolite utilization. [src: fw300_metabolic_consistency]
-- `kbase_ke_pangenome` (table `gapmind_pathways`) supplied pathway-completeness predictions. [src: fw300_metabolic_consistency]
+Emerged metabolites showed slightly more fitness-important genes than Increased ones, though with high variance. Both categories had detrimental:beneficial ratios of about 10:1. The report reads this as most fitness-significant genes being required for growth rather than inhibitory. [src: fw300_metabolic_consistency]
 
-Web of Microbes (WoM) is described in the report's cited reference as a curated microbial exometabolomics database for linking chemistry and microbes. The project outputs include a per-metabolite fitness summary (`data/wom_fb_summary.tsv`, 31 rows) and a full consistency matrix with concordance categories (`data/consistency_matrix.tsv`, 58 rows); the notebook `02_wom_fb_integration.ipynb` integrates WoM production with Fitness Browser gene fitness and identifies significant genes per metabolite. [src: fw300_metabolic_consistency]
+## Data and Methods
 
-## Caveats and Limitations
+The analysis draws on four KBase Data Lakehouse collections:
 
-- Only 21/58 WoM metabolites (36%) could be tested against any other database, and only 3 metabolites had four-way coverage. The untested 64% may contain additional discordances. [src: fw300_metabolic_consistency]
-- WoM exometabolomics was measured on R2A rich medium, whereas Fitness Browser fitness was measured on minimal medium with single carbon or nitrogen sources; condition-dependent metabolism limits direct comparison. [src: fw300_metabolic_consistency]
-- BacDive aggregates *P. fluorescens* strains and, under GTDB reclassification, spans a broad clade identified as *Pseudomonas_E fluorescens_E*. Per-strain consensus deduplication, a majority vote among duplicate records per strain, was applied before species-level utilization rates were computed. However, strain-level variation (e.g., trehalose: 1/6 positive) means the species consensus may not reflect FW300-N2E3's specific capabilities. [src: fw300_metabolic_consistency]
-- The report states in its literature-context discussion that only tryptophan, with n=52, has sufficient data for a confident conclusion, while its primary tryptophan result reports 0+/50- with n=50. This difference is retained rather than reconciled because the document gives both values. [src: fw300_metabolic_consistency]
-- Manual name matching identified 28 WoM–Fitness Browser and 8 WoM–BacDive matches; two Fitness Browser matches were approximate base-to-nucleoside mappings. Additional matches may have been missed because of nomenclature differences, although excluding the two approximate matches changed mean concordance only from 0.937 to 0.930. [src: fw300_metabolic_consistency]
-- Fitness Browser coverage includes pleiotropic housekeeping genes: the top 18 genes were significant across all 21 conditions because of amino acid biosynthesis requirements rather than substrate-specific catabolism. Separating housekeeping and substrate-specific signals is needed to sharpen WoM–Fitness Browser integration. [src: fw300_metabolic_consistency]
-- The planned NB04 pathway-level analysis, which would map fitness-important genes to specific GapMind pathway steps, was deferred. This limits mechanistic interpretation of the tryptophan overflow hypothesis. [src: fw300_metabolic_consistency]
-- BacDive compound coverage varies from 1 to 51 strains, and raw records can be higher because of duplicate entries per strain; sample size must therefore accompany consensus utilization values. [src: fw300_metabolic_consistency]
+- kescience_webofmicrobes (tables observation, organism, compound, environment, project) for the FW300-N2E3 exometabolomic profile. [src: fw300_metabolic_consistency]
+- kescience_fitnessbrowser (genefitness, experiment, gene, seedannotation) for gene fitness on C/N sources. [src: fw300_metabolic_consistency]
+- kescience_bacdive (metabolite_utilization, strain, taxonomy) for species-level metabolite utilization. [src: fw300_metabolic_consistency]
+- kbase_ke_pangenome (gapmind_pathways) for pathway completeness predictions. [src: fw300_metabolic_consistency]
 
-## Future Directions
+## Caveats and Open Work
 
-- **Pathway-level analysis (NB04)**: map fitness-important genes to specific GapMind pathway steps to determine whether tryptophan fitness genes are biosynthetic, catabolic or regulatory. The report leaves these roles unresolved; this mapping would distinguish overflow metabolism from active catabolism. [src: fw300_metabolic_consistency]
-- **Cross-species comparison**: repeat the analysis for other ENIGMA isolates with both WoM and Fitness Browser data, for example *Pseudomonas stutzeri* RCH2, to test whether the production-versus-utilization pattern is species-specific or general. RCH2 is a proposed candidate, not an organism tested here, so whether the pattern generalizes remains untested. [src: fw300_metabolic_consistency]
-- **Expanded BacDive matching**: use chemical identifiers (InChIKey, CHEBI) rather than name matching to increase the WoM–BacDive overlap beyond 8 metabolites. [src: fw300_metabolic_consistency]
-- **Community metabolic modeling**: use the tryptophan overflow finding to parameterize a community metabolic model predicting cross-feeding between FW300-N2E3 and known tryptophan auxotrophs in the Oak Ridge groundwater community. The report proposes these predictions; it does not report them. [src: fw300_metabolic_consistency]
-- **Condition-dependent exometabolomics**: compare WoM profiles across growth media to determine which metabolites are constitutively produced and which are medium-dependent. The report does not establish this. [src: fw300_metabolic_consistency]
+- Only 21 of 58 metabolites were testable, and 37 (64%) were seen only in WoM. [src: fw300_metabolic_consistency] Only 3 had four-way coverage, and the untested 64% may hold additional discordances. [src: fw300_metabolic_consistency]
+- The high concordance is largely structural, because FB and GapMind always agree with WoM production. [src: fw300_metabolic_consistency]
+- Only tryptophan is a high-confidence discordance. Lysine rests on n=3, and glycine on a single strain. [src: fw300_metabolic_consistency]
+- The two approximate FB matches are base-to-nucleoside mappings. Removing them changed the result negligibly. [src: fw300_metabolic_consistency]
+- WoM used R2A rich medium, whereas FB used minimal medium with single C/N sources, so some WoM metabolites may be produced only on rich media. [src: fw300_metabolic_consistency]
+- The planned NB04 mapping of fitness genes to GapMind pathway steps was deferred. It would strengthen the mechanistic reading of the tryptophan overflow hypothesis. [src: fw300_metabolic_consistency]
+
+The report proposes these next analyses:
+
+- Pathway-level analysis (NB04) to decide whether tryptophan fitness genes are biosynthetic, catabolic or regulatory, which would separate overflow metabolism from active catabolism. [src: fw300_metabolic_consistency]
+- Repeating the analysis in other ENIGMA isolates, such as Pseudomonas stutzeri RCH2, to test whether the production-versus-utilization pattern is species-specific or general. [src: fw300_metabolic_consistency]
+- Using InChIKey and CHEBI identifiers rather than name matching to expand WoM–BacDive overlap beyond 8 metabolites. [src: fw300_metabolic_consistency]
+- Parameterizing a community metabolic model with the tryptophan overflow finding to predict cross-feeding between FW300-N2E3 and known tryptophan auxotrophs in the Oak Ridge groundwater community. [src: fw300_metabolic_consistency]
+- Comparing WoM profiles across growth media to find which metabolites are constitutively produced and which are medium-dependent. [src: fw300_metabolic_consistency]
 
 ## Slots Into
 
-- [[concepts/multi-omics-integration]] — Cross-database integration of WoM exometabolomics, Fitness Browser gene fitness, BacDive phenotypes, and GapMind pathway predictions establishes a 94% mean concordance while exposing coverage and interpretation limits. [src: fw300_metabolic_consistency]
-- [[concepts/condition-specific-fitness]] — The 4,764 significant gene-condition hits, 601 unique genes, and separation of pleiotropic housekeeping from substrate-specific fitness effects extend interpretation of condition-dependent gene fitness. [src: fw300_metabolic_consistency]
-- [[concepts/metabolic-model-gapfilling]] — The 13/13 complete GapMind predictions concordant with Fitness Browser growth and WoM production provide organism-level evidence for pathway-gap assessment. [src: fw300_metabolic_consistency]
-- [[concepts/cross-tenant-data-bridging]] — The report demonstrates a cross-database metabolite crosswalk spanning four KBase Data Lakehouse collections and quantifies how nomenclature and scope constrain evidence joining. [src: fw300_metabolic_consistency]
-- [[concepts/cross-condition-metabolic-comparability]] — The 21/58 testable metabolites, the 0.94 mean concordance (largely structural) and the R2A versus minimal-medium contrast show how far cross-database metabolic comparison can reach. [src: fw300_metabolic_consistency]
-- [[concepts/sample-size-aware-phenotype-consensus]] — The high, moderate and low confidence grades for BacDive discordances (n=50, n=6, n=3, n=1) and the unreconciled n=50 versus n=52 tryptophan counts illustrate per-strain consensus with sample-size grading. [src: fw300_metabolic_consistency]
-- [[concepts/occurrence-versus-catabolic-activity]] — Exometabolomic production and growth-assay utilization measure different capabilities, as the tryptophan and trehalose cases show. [src: fw300_metabolic_consistency]
-- [[concepts/computational-pathway-prediction-validation]] — The 13/13 GapMind–Fitness Browser agreement and the four-way concordant cases are single-organism validation evidence. [src: fw300_metabolic_consistency]
-- [[concepts/community-metabolic-interdependence]] — The hypothesized tryptophan cross-feeding by an Oak Ridge groundwater prototroph is supported only by literature context. [src: fw300_metabolic_consistency]
-- [[concepts/biosynthetic-prototrophy-and-auxotrophy]] — The cited prevalence of tryptophan auxotrophy frames FW300-N2E3 as a candidate tryptophan-producing prototroph. [src: fw300_metabolic_consistency]
-- [[concepts/callability-limited-comparative-inference]] — With only 36% of metabolites testable and 3 with four-way coverage, discordances may be hidden in the untested 64%. [src: fw300_metabolic_consistency]
+- [[concepts/cross-database-concordance-of-metabolite-evidence]]: 17/21 testable metabolites were fully concordant, and the concordance is largely structural. [src: fw300_metabolic_consistency]
+- [[concepts/metabolite-production-versus-utilization-discordance]]: tryptophan is produced but not utilized by the species. [src: fw300_metabolic_consistency]
+- [[concepts/housekeeping-versus-substrate-specific-fitness-genes]]: the top 18 pleiotropic genes are amino acid biosynthesis enzymes, whereas about 370 genes are substrate-specific. [src: fw300_metabolic_consistency]
+- [[concepts/reliability-of-species-level-bacdive-consensus-phenotypes]]: BacDive confidence ranges from n=50 to n=1 across the four discordances. [src: fw300_metabolic_consistency]

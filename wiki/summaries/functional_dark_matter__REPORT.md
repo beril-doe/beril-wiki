@@ -1,366 +1,814 @@
 ---
 type: "Summary"
-description: "Summary of the functional_dark_matter project, which integrates fitness, essentiality, pangenome, environmental, pathway and reannotation evidence to prioritize experimentally actionable bacterial genes of unknown function across 48 Fitness Browser organisms."
+description: "Summary of the project Functional Dark Matter — Experimentally Prioritized Novel Genetic Systems."
 doc_type: "short"
 full_text: "sources/functional_dark_matter__REPORT.md"
 ---
 # Functional Dark Matter — Experimentally Prioritized Novel Genetic Systems
 
-## Overview
-
-This report integrates Fitness Browser fitness profiles, essentiality, pangenome links, fitness modules, gene domains, environmental metadata, GapMind pathway analysis, cross-organism concordance, synteny, co-fitness, and Bakta reannotation to prioritize experimentally actionable bacterial genes of unknown function. Across 48 organisms, it identifies 57,011 dark genes among 228,709 genes, ranks candidates through evidence-weighted and conservation-weighted routes, and converts gene-level evidence into organism-level experimental campaigns. [src: functional_dark_matter]
+This report asks how many bacterial genes are functionally dark, which of them have measurable phenotypes, and which should be tested first. It finds that 57,011 of 228,709 genes (24.9%) across 48 [[entities/fitness-browser]] (FB) organisms initially lacked functional annotation in the Fitness Browser, and that 17,344 of them have strong fitness effects or are essential. This is the initial Fitness Browser classification, not the report's final annotation state. It then scores and ranks these genes and proposes organisms and experiments. The census integrates four earlier projects with direct Fitness Browser queries. The lab–field and metagenome checks are modest, and the report says so. [src: functional_dark_matter]
 
 ## Key Findings
 
-### Scale and evidence coverage
+### Dark genes are common, and many have measurable phenotypes
+The census gives the scale of the problem: about one in four genes is dark, and 17,344 dark genes have strong fitness defects (|fit| ≥ 2 in at least one condition) or are essential. The report says the count of 57,011 likely overestimates the truly uncharacterized genes, because databases it did not check may annotate some of them. [src: functional_dark_matter] See [[concepts/census-and-evidence-depth-classification-of-functionally-dark-genes]].
 
-Of 228,709 genes across 48 Fitness Browser organisms, 57,011 (24.9%) lack functional annotation as hypothetical proteins, DUFs, or uncharacterized genes. Of these, 7,787 show strong fitness effects (|fitness| ≥ 2 in at least one condition) and 9,557 are essential because no viable transposon mutants were recovered; together, 17,344 genes have experimentally measurable phenotypes. Dark genes range from more than 35% to less than 15% of an organism’s genes, a pattern interpreted as annotation-depth variation rather than established differences in functional content. The report notes that its 24.9% dark-gene fraction aligns with published estimates of 25–40% hypothetical genes in typical bacterial genomes (Makarova et al. 2019). [src: functional_dark_matter] Two figures plot these data: the per-organism annotation breakdown (`fig01_annotation_breakdown.png`) and the fitness distributions of dark versus annotated genes (`fig02_fitness_distributions.png`). [src: functional_dark_matter]
+### Dark-gene phenotypes look real, but field support is modest
+Cross-organism concordance gives 65 ortholog groups with reproducible phenotypes. Dark groups were statistically indistinguishable from annotated ones (Mann-Whitney p=0.17). The report concludes the phenotypes are reproducible, not single-species artifacts. [src: functional_dark_matter] See [[concepts/cross-organism-fitness-concordance-of-dark-gene-orthologs]].
 
-Among the 57,011 dark genes, 39,532 (69.3%) have pangenome links, 12,686 are accessory, 511 are both accessory and strongly fitness-active, and 6,142 belong to independent-component-analysis (ICA) fitness modules, which group genes with coordinated fitness profiles. Stress conditions, including metals, oxidative stress, and osmotic stress, dominate strong dark-gene phenotypes, followed by carbon-source and nitrogen-source utilization. [src: functional_dark_matter] The report treats the 511 dark genes that are both accessory and strongly fitness-active as the prime candidates for biogeographic analysis. Dark-gene evidence coverage across pangenome, module, ortholog and essentiality dimensions is plotted in `fig03_dark_gene_coverage.png`, and the condition-class distribution for dark genes with strong phenotypes in `fig04_condition_classes.png`. The census behind these counts integrates four prior observatory projects (fitness_modules, essential_genome, conservation_vs_fitness, module_conservation) with direct Fitness Browser queries into a single table of every dark gene across all 48 organisms, because those projects answered different questions in different formats and no unified catalog existed. The census identifies 57,011 dark genes (24.9% of 228,709 total), of which 39,532 (69.3%) link to the pangenome, 6,142 (10.8%) belong to ICA fitness modules with function predictions, 7,787 (13.7%) show strong fitness effects (|fit| ≥ 2) and 9,557 (16.8%) are essential; the intersection of accessory dark genes with strong fitness is 511 genes. The report concludes that one quarter of bacterial genes remain dark but that the problem is tractable: 17,344 have measurable phenotypes (fitness or essentiality) and 39,532 connect to the pangenome. [src: functional_dark_matter]
+Field-facing tests are weaker. Within species, 10 of 137 clusters show environmental enrichment and 1 of 67 shows AlphaEarth embedding divergence. [src: functional_dark_matter] The lab–field concordance is 29/47 (61.7%). The one-sided binomial test against 0.5 is marginal (p = 0.072), while Fisher's combined probability gives p = 0.031. NMDC metagenome checks confirmed all 4 testable abiotic predictions and all 7 trait predictions. The report calls the abiotic confirmations independent, because the NMDC samples are separate from the pangenome-based carrier analysis. It also says compositional coupling inflates this signal, and the trait correlations show co-occurrence, not causal gene–phenotype links. [src: functional_dark_matter] See [[concepts/concordance-between-laboratory-fitness-phenotypes-and-field-environments-of-gene-carriers]] and [[concepts/compositional-coupling-in-metagenomic-validation-of-carrier-abundance]].
 
-### Metabolic gaps and pathway hypotheses
+### Function hypotheses are leads, ranked by converging evidence
+Pathway gaps, operon context and reannotation supply hypotheses. GapMind found 1,256 organism-pathway pairs, but these are organism-level co-occurrences. Operon predictions gained cross-species synteny and co-fitness checks, which gave 998 double-validated pairs. Bakta reclassified 33,105 (83.7%) of 39,532 pangenome-linked dark genes as not hypothetical. The report ranked 17,344 dark genes on 6 evidence axes. Its "high confidence" label means evidence convergence, not experimental proof. It judges H1 partially supported and H0 partially rejected, and it rejected H1b. Rankings stay highly correlated across weightings (ρ > 0.93), but specific top-50 lists are moderately sensitive (64% retention under conservation-dominant weighting). [src: functional_dark_matter]
 
-GapMind identified 1,256 organism–pathway pairs across 44 Fitness Browser-linked species in which nearly complete pathways had `steps_missing_low` scores and co-occurred with strongly fitness-active dark genes. The most frequent gaps were carbon-utilization pathways and one amino-acid pathway: fucose utilization in 32 organisms (examples: Marinobacter, *P. stutzeri* RCH2, *D. vulgaris*), rhamnose utilization in 31 (Marinobacter, *P. putida*, Phaeo), sorbitol utilization in 30 (*D. desulfuricans*, *D. vulgaris*, Miyama), myoinositol utilization in 28 (*P. putida*, *P. syringae*, WCS417), gluconate utilization in 26 (Marinobacter, *D. desulfuricans*), and asparagine biosynthesis in 24 organisms across diverse phyla. Marinobacter had 49 gapped pathways, while *Desulfovibrio desulfuricans* ME-23 and *Pseudomonas stutzeri* had 45 each. The report notes that these organisms also have the largest dark-gene complements and the most specific fitness phenotypes. From this it suggests the hypothesis, not an established assignment, that functionally dark genes may encode their missing steps. GapMind gap-filling candidates are plotted in `fig05_gapmind_gaps.png`. The underlying query covered 305M GapMind pathway rows, filtered to the 44 FB-linked species. The report frames a dark gene near a gap as a candidate for the missing enzyme, not a confirmed one. [src: functional_dark_matter]
+### Conservation shows the gaps are broad, not minor
+A full-pangenome analysis found that 55.9% of dark-gene ortholog groups are kingdom-level. The report reads this as a fundamental limit on understanding conserved biology. Its earlier eggNOG breadth classification, 99.9% "universal", could not separate candidates. [src: functional_dark_matter] See [[concepts/phylogenetic-breadth-and-pangenome-conservation-of-dark-genes]].
 
-These GapMind results are organism-level co-occurrences, not direct gene-to-enzyme assignments. Across the 1,256 organism–pathway pairs, supplementary domain matching identified 42,239 gene–pathway candidates across 3,186 unique dark genes, including 5,398 high-confidence EC-prefix matches, 4,687 medium-confidence Pfam-family matches, and 32,154 low-confidence keyword matches. The matching used curated pathway–enzyme mappings: EC prefixes, Pfam families and functional keywords. The resulting domain-compatible candidates narrow the search from all dark genes in a gapped organism to those with enzymatically plausible annotations. Compatibility does not validate enzymatic function. The analysis is plotted in `fig28_domain_matching.png`, which shows matches per pathway and organism, the confidence tiers, and fitness stratified by confidence tier. Confirming individual assignments requires EC matching, structure prediction, enzymology, or other experimental validation. [src: functional_dark_matter]
+### Experiments depend on organism choice and on essential genes
+Two covering-set routes each select 42 organisms from 28 genera and share 39. The report calls them complementary. Both draw only from the 48 FB organisms, 37 of which are Pseudomonadota. Adding 16 non-FB organisms gives a 50-organism set covering 98.7% of ortholog groups across 6 phyla, versus 41 organisms across 4 phyla for FB-only. The report flags the genus-level coverage estimate as an overestimate. Essential dark genes are 55% of the actionable dark matter but score poorly on fitness, so the report ranks them separately and proposes CRISPR interference. [src: functional_dark_matter] See [[concepts/organism-selection-and-taxonomic-coverage-bias-for-experimental-characterization-of-dark-genes]] and [[concepts/essential-genes-as-a-blind-spot-of-transposon-fitness-screens]].
 
-### Conserved phenotypes and phylogenetic breadth
+## Census of functionally dark genes in the Fitness Browser
 
-Cross-organism fitness concordance identified 65 ortholog groups present in at least three organisms whose dark-gene orthologs showed measurable effects under the same condition classes. The top concordant groups span carbon utilization, stress response and motility, and every listed top group had concordance of 1.00. [src: functional_dark_matter]
+The report's census asks how many genes in the [[entities/fitness-browser]] lack functional annotation and how many of those have measurable phenotypes. It finds that about one in four genes is dark and that 17,344 dark genes have a strong fitness effect or are essential. The counts come from a direct integration of Fitness Browser data with four earlier projects. [src: functional_dark_matter]
 
-Carbon-source groups:
-- OG11386: carbon source; concordance 1.00 across 8 organisms; DUF5064; in *P. putida*, *P. syringae* and *P. stutzeri* RCH2.
-- OG15006: carbon source; concordance 1.00 across 7 organisms; in *Ralstonia* spp.
-- OG14628: carbon source; concordance 1.00 across 5 organisms; in *Ralstonia* spp.
-- OG12530: carbon source; concordance 1.00 across 4 organisms; DUF2844; in *B. thailandensis* and *Burkholderia* sp. 376. [src: functional_dark_matter]
+### Size of the dark set
 
-Stress groups:
-- OG05812: stress; concordance 1.00 across 8 organisms; Peptidase_M50; in MR-1 and SB2B; module-predicted TIGR01730.
-- OG05815: stress; concordance 1.00 across 8 organisms; ParE_toxin; in *S. meliloti*.
-- OG03384: stress; concordance 1.00 across 6 organisms; Metallophos; module-predicted glutathione S-transferase. [src: functional_dark_matter]
+Across 48 Fitness Browser organisms (228,709 genes), 57,011 genes (24.9%) lacked functional annotation in the original Fitness Browser annotations, meaning they are labelled "hypothetical protein," DUF, or "uncharacterized". [src: functional_dark_matter] The census built one table of every dark gene across all 48 organisms. It integrated fitness_modules, essential_genome, conservation_vs_fitness and module_conservation with direct Fitness Browser queries. The report says this integration was needed because earlier projects answered different questions and stored results in different formats, so no unified catalog existed. [src: functional_dark_matter]
 
-Motility groups:
-- OG10428: motility; concordance 1.00 across 3 organisms; ThiS; in *S. meliloti*; max |fit| = 2.2.
-- OG10455: motility; concordance 1.00 across 3 organisms; MS_channel mechanosensitive-channel domains; in *S. meliloti*. [src: functional_dark_matter]
+Dark genes are not spread evenly. Some species have >35% hypothetical genes and others <15%. The report attributes this to differences in annotation depth rather than true functional content. [src: functional_dark_matter]
 
-The report gives three interpretations. It reads the carbon-source concordance as suggesting conserved but unannotated components of carbohydrate metabolism. It reads the motility concordance as suggesting unannotated parts of the chemotaxis machinery. It reads OG05812's Peptidase_M50 domain, from the site-2 protease family, as hinting at a conserved regulatory protease under stress. All three remain functional hypotheses. The cross-organism fitness-concordance heatmap is plotted in `fig06_concordance.png`. The concordance finding places the strongest concordance in carbon source genes (spanning 3–8 organisms) and motility genes. The report's hypothesis assessment, which tests the 65 ortholog groups present in 3+ Fitness Browser organisms and calls H1c supported, names only motility-related dark genes as showing the strongest cross-organism concordance, consistent with conserved but incompletely annotated chemotaxis machinery. The two passages differ in emphasis, and the chemotaxis reading is an interpretation. [src: functional_dark_matter]
+### Dark genes with measurable phenotypes
 
-Phylogenetic analysis mapped 30,756 dark-gene clusters across 27,690 species. The initial eggNOG ortholog-group breadth classification assigned 30,721 of 30,756 clusters (99.9%) to universal breadth, making it poorly discriminative. As used in NB05's s_pangenome score, it produced identical conservation scores. At this earlier Fitness Browser-only stage, species counts ranged from 1 to 33, with median 1 and mean 2.2. The report stated at that stage that species count (1–33) provides finer resolution than the coarse universal/clade-restricted classification. This 1–33 range is not the later full-pangenome range. A continuous species-count scoring variant (`min(n_species / 20, 1.0) × 0.5`) had Spearman ρ = 0.982 with the original ranking. Its top-50 overlap was 62% and its top-100 overlap was 58%, so the candidate lists change meaningfully; the variant is provided as a supplementary analysis. Breadth patterns range from clade-restricted (single phylum) to widespread (3+ phyla), and the report treats widespread unannotated families as the highest-priority unknowns. The breadth distribution and the species-count variant are plotted in `fig07_phylo_breadth.png` and `fig30_species_count_scoring.png`; the latter shows species-count score distributions, a rank comparison, rank changes and a top-20 table. [src: functional_dark_matter]
+Of the 57,011 dark genes, 17,344 have experimentally measurable phenotypes. These are either strong fitness defects (|fit| ≥ 2 in at least one condition) or essentiality (no viable transposon mutants). The report treats these as the experimentally actionable dark matter, with clear biological importance but unknown function. [src: functional_dark_matter]
 
-The report states that the coarse eggNOG breadth classification (99.9% "universal") and the sparse 48-organism Fitness Browser sampling (37/48 Proteobacteria) fail to meaningfully distinguish conservation patterns among dark genes. The report adds that the NB09 evidence-weighted approach relies on Fitness Browser data, which limits its conservation assessment to the 48 FB organisms. To address this, NB11 queried the full 27,690-species GTDB r214 pangenome. It exploded eggNOG annotations across 93.5M gene clusters and matched them against 11,774 dark-gene root ortholog groups. Ortholog-group identifier propagation then recovered an additional 5,206 dark genes (9.1%), by transferring assignments from genes with pangenome links to genes in the same 48-organism ortholog group that lacked them. Together these steps raised conservation coverage from 32,791 (57.5%) to 37,997 (66.6%) dark genes. Species counts ranged from 1 to 27,482, with median 135 and mean 2,128, replacing the previous 1-to-33 range from the FB-only analysis; phylum counts ranged from 1 to 142. Among 11,774 root ortholog groups, 55.9% were kingdom-level, 11.0% class-level, 10.5% family-level, 6.9% genus-level, 6.5% mobile, 4.8% phylum-level, 3.9% order-level, and 0.5% species-level. Each tier reflects the narrowest rank containing all member species. Mobile elements are detected through phylogenetic patchiness, meaning presence in distant phyla but few species per phylum. At the gene level, across 57,011 dark genes including 19,014 FB-only fallback assignments, the tiers were kingdom 51.4%, species 29.8%, genus 6.2%, class 4.0%, family 3.5%, mobile 1.9%, phylum 1.9% and order 1.3%. The report interprets the over-half share of pan-bacterial dark-gene ortholog groups as showing that functional dark matter is a fundamental limitation in understanding broadly conserved biology, not a minor annotation gap. The full-pangenome species-count distribution, compared with the old Fitness Browser-only distribution, and the phyla distribution are plotted in `fig38_pangenome_species_distribution.png`. [src: functional_dark_matter]
+- 7,787 dark genes (13.7%) show strong fitness effects (|fit| ≥ 2). [src: functional_dark_matter]
+- 9,557 dark genes (16.8%) are essential. [src: functional_dark_matter]
 
-The conservation-by-ignorance classification sorted dark genes into three tiers. 6.0% were strong testable hypotheses: a module prediction with EC number, high cross-organism concordance, a high-confidence GapMind match, or a named domain plus strong fitness. 52.5% were weak leads: a DUF-only domain, a bare module prediction, a medium/low GapMind match, strong fitness without annotation, or a named domain without fitness. 41.5% were true knowledge gaps, with zero functional evidence of any kind. A methods summary instead phrases these 6.0%, 52.5% and 41.5% shares as classifications of dark-gene ortholog groups, placing them alongside the ortholog-group taxonomic-tier percentages. The two denominators, dark genes and ortholog groups, should not be conflated. The highest-ranked knowledge gaps included COG0468 with 27,427 species across 142 phyla, COG0443 with 27,279 species, and COG0491 with 27,393 species. The importance score `conservation × ignorance` ranks all 11,774 dark-gene ortholog groups; the report defines it as "tier-adjusted conservation score + log₂-scaled species fraction × ignorance multiplier" in one passage. A methods passage gives the grouping explicitly as (tier-adjusted conservation + log₂-scaled species fraction) × ignorance multiplier. Kingdom-level true knowledge gaps score highest and species-specific strong hypotheses score lowest. The report's description of this score names three top-ranked groups: COG0468 (27,427 species, 142 phyla, true knowledge gap), COG0443 (27,279 species, true knowledge gap) and COG0172 (27,431 species, weak lead). A conservation-weighted covering set selected 42 organisms covering 95.6% of importance-weighted priority across 28,584 high-priority dark genes. It selected organisms by `sum(importance) × tractability × phylo_bonus`, where phylo_bonus penalizes genus-redundant selections. *Sinorhizobium meliloti* ranks first (1,630 genes, 195 kingdom-level gaps), followed by *P. putida* (1,043 genes, 172 kingdom gaps) and *S. oneidensis* MR-1 (805 genes, 105 kingdom gaps). The report lists *Bacteroides thetaiotaomicron* with 1,382 genes and 267 kingdom gaps, labels this the "highest raw count", and says it was deprioritized by 0.3 tractability. That label is inconsistent with its gene count, which is lower than the 1,630 genes listed for *S. meliloti*, though it would fit the kingdom-gap count; the report does not say which count it means. The first 10 organisms cover 31% of priority. Per-organism plans recommend three experiment types: CRISPRi (CRISPR interference) knockdown for essential genes in tractable organisms, condition-specific TnSeq for fitness-active genes, and broad phenotypic screens for true knowledge gaps. Top conditions come from fitness data or keyword inference. Six figures plot these outputs: the Fitness Browser organism phylum distribution, showing sparse taxonomic coverage (`fig32_organism_taxonomy.png`); conservation tier × hypothesis status stacked bars, absolute and normalized (`fig33_conservation_tiers.png`); a 2D heatmap of taxonomic tier × hypothesis status with counts and percentages (`fig34_classification_heatmap.png`); the top 25 true-knowledge-gap ortholog groups by pangenome species count (`fig35_top_knowledge_gaps.png`); conservation-weighted covering-set optimization, with cumulative coverage and marginal genes (`fig36_covering_set_curve.png`); and per-organism dark-gene coverage by conservation tier for the top 20 organisms (`fig37_experiment_plan_heatmap.png`). [src: functional_dark_matter]
+Stress conditions (metals, oxidative, osmotic) dominate among dark genes with strong fitness effects. Carbon source utilization and nitrogen source utilization follow. [src: functional_dark_matter]
 
-### Environmental and lab–field concordance
+### Pangenome and module links
 
-Within-species carrier-versus-non-carrier analyses tested 151 accessory dark-gene clusters across 31 species; 10 of 137 clusters with environmental-category tests showed significant enrichment at false discovery rate (FDR) < 0.05, and 1 of 67 showed significant AlphaEarth embedding divergence. A pre-registered lab–field mapping found 29 of 47 testable clusters concordant (61.7%); pH-associated genes had 100% concordance across 4 tests and nitrogen-source genes had 78% concordance across 9 tests. [src: functional_dark_matter] Six clusters reached FDR < 0.2, including:
-- *K. oxytoca* BWI76_RS15525 (carbon |fit| 2.3): 14.3% of carriers versus 2.5% of non-carriers were in the expected soil, freshwater or plant environments (odds ratio (OR) 6.6, FDR 0.069).
-- *K. oxytoca* BWI76_RS15535 (carbon |fit| 2.2): the same 14.3% versus 2.5% split (OR 6.6, FDR 0.069).
-- *P. putida* N2C3 AO356_12450 (carbon |fit| 2.1): 62.5% versus 0% (OR inf, FDR 0.093).
-- *P. putida* N2C3 AO356_11255 (nitrogen |fit| 3.4): 80.0% of carriers versus 8.3% of non-carriers were in the expected soil, freshwater or wastewater environments (OR 44.0, FDR 0.093).
-- *P. putida* N2C3 AO356_25185 (anaerobic |fit| 2.7): 55.6% versus 0% in the expected soil, freshwater or animal environments (OR inf, FDR 0.178).
-- *P. putida* N2C3 AO356_24150 (nitrogen |fit| 3.0): 55.6% versus 0% in the expected soil, freshwater or wastewater environments (OR inf, FDR 0.178).
-Three figures plot this analysis: carrier-species environmental distributions (`fig08_env_distribution.png`), carrier-versus-non-carrier test results (`fig09_carrier_tests.png`) and an AlphaEarth embedding UMAP (`fig10_embedding_umap.png`). The lab–field concordance matrix is plotted in `fig11_concordance_matrix.png`. The report's summary of this analysis adds that NMDC independent validation confirmed all 4 pre-registered predictions and that 76/105 abiotic correlations reached significance. It explicitly cautions that compositional coupling inflates the NMDC signal. It nonetheless argues that directional concordance across independent datasets supports the inference that lab fitness phenotypes reflect real ecological function. [src: functional_dark_matter]
+The report concludes that the problem is tractable: 17,344 dark genes have measurable phenotypes and 39,532 connect to the pangenome. The 39,532 are 69.3% of the 57,011 dark genes, linked through the conservation_vs_fitness project. Of these, 12,686 are accessory, which the report describes as environment-specific. Of the pangenome-linked dark genes, 511 are both accessory and strongly fitness-affecting. The report calls these the prime candidates for biogeographic analysis and the intersection that matters most for it. [src: functional_dark_matter]
 
-The 10 significant environmental-category clusters were:
-- *Pseudomonas putida*: PP_0025 (stress |fit| 4.8; human_clinical; odds ratio 27.5; FDR 7e-6), PP_3434 (nitrogen |fit| 3.1; human_clinical; odds ratio 28.6; FDR 7e-6), PP_0642 (nitrogen |fit| 2.8; human_clinical; odds ratio 11.6; FDR 0.001) and PP_3105 (stress |fit| 3.7; human_assoc; odds ratio inf; FDR 0.004).
-- *P. syringae* B728a: Psyr_0167 (in planta |fit| 4.6; plant_assoc; odds ratio 11.9; FDR 0.005) and Psyr_2830 (stress |fit| 3.4; plant_assoc; odds ratio 10.9; FDR 0.031).
-- *P. putida* N2C3: AO356_11255 (nitrogen |fit| 3.4; freshwater; odds ratio inf; FDR 0.031; module-predicted D-Ala-D-Ala carboxypeptidase).
-- Lower rather than higher carrier association with the category: *B. thetaiotaomicron* 354052 (stress |fit| 2.4; human_assoc; odds ratio 0.17; FDR 0.005), *B. thetaiotaomicron* 350920 (stress |fit| 2.2; human_assoc; odds ratio 0.37; FDR 0.031) and *K. oxytoca* BWI76_RS15640 (carbon |fit| 2.1; human_assoc; odds ratio 0.14; FDR 0.031; module-predicted phage-tail tape-measure protein). [src: functional_dark_matter]
+Separately, 6,142 dark genes (10.8%) belong to ICA fitness modules from the fitness_modules project. These modules give guilt-by-association function predictions. [src: functional_dark_matter]
 
-The report draws two patterns from these hits, both interpretations rather than established functions. *P. putida* stress and nitrogen dark genes are enriched in clinical or human-associated isolates, which suggests host-associated niche adaptation. *P. syringae* in-planta and stress dark genes are enriched in plant-associated genomes, consistent with their lab phenotypes. Elsewhere, in the lab–field mapping, the report singles out AO356_11255, the project's top candidate, as the clearest signal: 80% of carrier genomes versus only 8.3% of non-carriers come from soil/freshwater/wastewater environments (OR = 44, FDR = 0.093), matching its lab phenotype of strong nitrogen-utilization fitness. It also describes AO356_11255's carriers in two ways: as found exclusively in freshwater/soil environments, and as enriched in soil, freshwater, and wastewater environments relative to non-carriers. Under either description the carriers match the gene's nitrogen-utilization fitness phenotype. [src: functional_dark_matter]
+### Limits on the census
 
-The one-sided binomial test for 29/47 concordant clusters gave p = 0.072, with Wilson score 95% CI [0.474, 0.742], which includes 0.50, so the result is marginal, while Fisher’s combined probability across 47 individual tests gave p = 0.031; these statistical tests are summarized in `fig31_statistical_tests.png`, which presents a binomial null, a QQ plot, sign tests and a summary table. NMDC, the National Microbiome Data Collaborative dataset, independently mapped 5 of 6 carrier genera to 47 taxon columns across 6,365 metagenomic samples and confirmed all 4 testable pre-registered abiotic predictions: nitrogen-source carriers correlated with total nitrogen (ρ = +0.109, n = 1,231, FDR = 2.3e-4) and ammonium nitrogen (ρ = +0.231, n = 1,230, FDR = 8.0e-16), pH carriers correlated with pH (ρ = +0.157, n = 4,366, FDR = 7.4e-25), and anaerobic carriers correlated negatively with dissolved oxygen (ρ = -0.298, n = 272, FDR = 1.5e-6). The NMDC metagenomic samples are entirely separate from the pangenome-based carrier analysis, so the report treats these nitrogen, pH and oxygen associations as independent confirmations. [src: functional_dark_matter]
+- The count of 57,011 likely overestimates the truly uncharacterized genes. The report's later Bakta cross-check bears this out: of the 39,532 pangenome-linked dark genes, Bakta reclassifies 33,105 (83.7%) as not hypothetical, which is 58.1% of all dark genes. [src: functional_dark_matter]
+- Module-based function predictions (6,691 from fitness_modules) are guilt-by-association inferences, not direct experimental validation. [src: functional_dark_matter]
 
-Beyond these pre-registered predictions, 76 of 105 total Spearman correlation tests reached FDR < 0.05 (72.4%). The report attributes this high rate largely to confounding: the carrier genera (*Pseudomonas*, *Klebsiella*, *Bacteroides*) are among the most abundant and ubiquitous taxa in NMDC samples, so their abundance correlates broadly with many abiotic variables regardless of condition class. It therefore treats the 4/4 pre-registered prediction rate as the more meaningful metric, because it tests specific directional hypotheses. NMDC abiotic correlation results are plotted as a volcano plot in `fig12_nmdc_correlations.png`. [src: functional_dark_matter]
+## GapMind metabolic gaps and domain-compatible dark gene candidates
 
-The condition–environment mapping departed from the plan. The research plan specified 7 condition–environment mappings, including osmotic, temperature and oxidative stress, but the implementation used 6: stress (consolidating metal, osmotic and oxidative stress), carbon source, nitrogen source, pH, motility and anaerobic. The consolidation was needed because the Fitness Browser `expGroup` field uses a broad "stress" category rather than sub-categorizing stress types; motility and anaerobic were added because they emerged as prominent condition classes among dark genes with strong fitness effects. [src: functional_dark_matter]
+GapMind pathway analysis finds many nearly-complete metabolic pathways in species that also carry dark genes with strong fitness effects. The evidence is organism-level co-occurrence plus annotation-based domain matching. It does not assign any gene to a specific missing step. [src: functional_dark_matter]
 
-NMDC trait-feature analysis, using the same genus bridge against 76 functional-group columns across 6,365 samples, confirmed all 7 pre-registered trait-condition predictions at FDR < 10⁻²¹, including nitrogen-source carriers with nitrogen fixation (ρ = 0.60) and nitrate denitrification (ρ = 0.52), and carbon-source carriers with aerobic chemoheterotrophy (ρ = 0.73) and fermentation (ρ = 0.59), and anaerobic carriers with fermentation (ρ = 0.59) and iron respiration (ρ = 0.45). However, 441 of 449 exploratory tests also reached FDR < 0.05, and the report attributes this high rate largely to compositional coupling because abundant genera contribute to both carrier abundance and community trait scores, rather than to independent gene–phenotype validation. Separately, a binomial sign test on the 7/7 correct-direction pre-registered trait predictions gave p = 0.0078, which the report takes as showing that the directional hypotheses are significantly non-random. An NMDC trait–condition correlation heatmap covering the 7 pre-registered and the exploratory tests is plotted in `fig21_trait_correlations.png`. [src: functional_dark_matter]
+### Organism-pathway co-occurrence
 
-### Candidate prioritization and experimental design
+GapMind pathway gap-filling asks whether dark genes encode missing enzymatic steps in nearly-complete metabolic pathways. Across 44 Fitness Browser-linked species, the analysis found 1,256 organism-pathway pairs. Each pair has a nearly-complete pathway (scored `steps_missing_low`) in a species where dark genes with strong fitness effects co-occur. The query covered 305M GapMind pathway rows, filtered to those 44 species. [src: functional_dark_matter] See [[entities/gapmind]] and [[concepts/metabolic-pathway-gap-filling-by-unannotated-genes]] for background.
 
-A six-axis composite score combined fitness importance, cross-organism conservation, inference quality, pangenome distribution, biogeographic signal, and experimental tractability, with each dimension scaled 0–1. It ranked all 17,344 phenotype-bearing dark genes, translating diverse evidence types into a single prioritization. Its top-ranked genes are those where the most evidence converges and the experimental path is clearest. The report describes the six scored evidence axes as producing 100 ranked candidates with specific functional hypotheses and suggested experiments. These 17,344 are the strong-fitness and essential dark genes defined above taken together, not two separate populations. The top 100 candidates span 22 organisms, with Shewanella MR-1 contributing 25, *P. putida* N2C3 18, and Marinobacter 9; 82/100 have high-confidence functional hypotheses supported by at least 3 evidence types, and 85/100 have module-based predictions. Scores range from 0.624 to 0.715, and 97/100 have domain annotations. The report attributes MR-1's 25/100 top candidates to its deep condition coverage (121 conditions) rather than to inherent biology. It also describes MR-1's dominance of the top candidates (25/100) as consistent with MR-1's position as a model organism with extensive condition coverage and a large hypothetical-gene complement. [src: functional_dark_matter]
+Carbon source utilization pathways are the most frequently gapped. [src: functional_dark_matter] The report lists these pathways, with example organisms:
 
-The highest-ranked fitness-active candidate was *P. putida* N2C3 AO356_11255, with |fit| = 3.4 under nitrogen conditions, a D-alanyl-D-alanine carboxypeptidase prediction, an EamA domain, and a lab–field odds ratio of 44. The next candidates included MR-1 202463 with |fit| = 6.4 under stress and a YGGT domain, and the MR-1 K03306 paralog trio 199738, 203545, and 202450, with nitrogen-associated fitness effects of 5.5, 4.0, and 3.9 respectively. [src: functional_dark_matter]
+| Pathway | Type | Organisms | Examples |
+|---|---|---|---|
+| Fucose utilization | carbon | 32 | Marinobacter, P. stutzeri RCH2, D. vulgaris [src: functional_dark_matter] |
+| Rhamnose utilization | carbon | 31 | Marinobacter, P. putida, Phaeo [src: functional_dark_matter] |
+| Sorbitol utilization | carbon | 30 | D. desulfuricans, D. vulgaris, Miyama [src: functional_dark_matter] |
+| Myoinositol utilization | carbon | 28 | P. putida, P. syringae, WCS417 [src: functional_dark_matter] |
+| Gluconate utilization | carbon | 26 | Marinobacter, D. desulfuricans [src: functional_dark_matter] |
+| Asparagine biosynthesis | amino acid | 24 | across diverse phyla [src: functional_dark_matter] |
 
-The report's top-20 table follows; module assignments are predictions, not validated functions. The report reads three patterns in it. First, MR-1 genes 199738, 203545 and 202450 all carry K03306 module predictions with different domain architectures, suggesting paralogous members of a conserved nitrogen-responsive system. Second, MR-1 genes 202463 and 203247 both predict PF01145 under stress, pointing to a stress-responsive membrane protein family (YGGT/GBBH-like). Third, AO356_11255 is the only accessory gene in the top 10 and has the strongest biogeographic signal (lab-field OR = 44, NMDC nitrogen correlation). The two functional readings are hypotheses. Scoring-dimension distributions for all dark genes are plotted in `fig13_score_components.png`, a stacked-bar score breakdown of the top 20 candidates in `fig14_top20_dossiers.png`, and the top 100 candidates by organism and condition class in `fig15_organism_distribution.png`. Entries give rank, organism, locus, |fit|, condition, module prediction, domains, core or accessory status, and score: [src: functional_dark_matter]
-- 1: *P. putida* N2C3 AO356_11255; 3.4; nitrogen; D-Ala-D-Ala carboxypeptidase; EamA; accessory; 0.715.
-- 2: Shewanella MR-1 202463; 6.4; stress; PF01145; YGGT; core; 0.698.
-- 3: Shewanella MR-1 199738; 5.5; nitrogen; K03306; Gcw_chp, TIGR02001; core; 0.698.
-- 4: Shewanella MR-1 203545; 4.0; nitrogen; K03306; DUF4124; core; 0.694.
-- 5: Shewanella MR-1 202450; 3.9; nitrogen; K03306; Gly_transporter; core; 0.693.
-- 6: *P. putida* N2C3 AO356_18320; 3.8; motility; PF00460; MotY_N, OmpA; core; 0.689.
-- 7: *P. fluorescens* N1B4 Pf1N1B4_3696; 3.7; pH; PF00361; DUF3108; core; 0.687.
-- 8: Shewanella MR-1 201124; 5.0; nitrogen; PF01144; HgmA_N, HgmA_C; core; 0.685.
-- 9: *P. putida* N2C3 AO356_15270; 5.6; carbon; PF02589; LrgB; core; 0.685.
-- 10: Shewanella MR-1 203247; 4.6; stress; PF01145; GBBH-like_N; core; 0.685.
-- 11: Shewanella MR-1 203720; 4.5; nitrogen; no module prediction; Ser_hydrolase; core; 0.680.
-- 12: Marinobacter GFF2506; 3.4; stress; ArnT/PqaB; AsmA_2, DUF3971; core; 0.678.
-- 13: Shewanella MR-1 203026; 3.5; carbon; no module prediction; AFG1_ATPase; core; 0.677.
-- 14: Marinobacter GFF1827; 3.7; stress; PF01145; Bax1-I; core; 0.676.
-- 15: Shewanella MR-1 201809; 4.4; stress; no module prediction; PG_binding_3, Glyco_hydro_108; core; 0.674.
-- 16: Shewanella MR-1 201731; 4.0; motility; TIGR00254; ZapC; core; 0.674.
-- 17: Marinobacter GFF1367; 5.7; stress; PF00270; IMS; core; 0.672.
-- 18: Shewanella MR-1 202474; 7.1; carbon; PF00460; YggL_50S_bp; core; 0.672.
-- 19: *P. putida* N2C3 AO356_17245; 3.6; stress; K00763; Biotin_lipoyl, HlyD; core; 0.671.
-- 20: *P. putida* N2C3 AO356_08210; 4.0; stress; K03808; DUF3426, zinc_ribbon; core; 0.670.
+Three organisms have the most gapped pathways: Marinobacter (49), D. desulfuricans ME-23 (45) and P. stutzeri (45). The report notes that these organisms also have the largest dark gene complements and the most specific fitness phenotypes. It suggests their "missing steps" may be encoded by functionally dark genes. This is a suggestion, not a tested result. [src: functional_dark_matter]
 
-The report asked which organism × condition experiments would give the highest return for characterizing dark genes, given that RB-TnSeq (randomly barcoded transposon sequencing) libraries already exist for the Fitness Browser organisms. It ranked all organism–condition pairs by the number of top-500 dark-gene candidates they would address and then applied greedy set-cover optimization. This analysis found that 10 organism–condition experiments would address 242 of the top 500 dark genes, a share the report gives as 45.3%. The first three MR-1 experiments (stress, nitrogen source and carbon source) would address 111 top-500 candidates, which the report gives as 20.8%. These reported percentages do not match the stated top-500 denominator, and the report does not explain the difference, so the counts and percentages are reproduced here as reported. The table's intermediate cumulative percentages, such as 10.7% for the first 57 genes, likewise do not match a denominator of 500. The report lists the full 10-experiment sequence as MR-1 stress, MR-1 nitrogen source, MR-1 carbon source, *P. putida* N2C3 stress, *Sinorhizobium meliloti* carbon source, *S. meliloti* stress, *P. stutzeri* RCH2 stress, Marinobacter stress, *P. fluorescens* GW456-L13 carbon source, and *P. putida* carbon source. The report calls MR-1 the single highest-value organism for dark-gene characterization, attributing this to deep condition coverage (121 conditions historically), a large dark-gene complement (587 scored) and high fitness-effect magnitudes (142 genes with |fit| ≥ 4). All coverage figures are projections for experiments not yet run. [src: functional_dark_matter]
+### Domain-compatible candidates
 
-The proposed MR-1 screens are led by specific loci; the report's domain-level readings are hypotheses: [src: functional_dark_matter]
-- Stress (57 genes): 202463 (YGGT domain, |fit|=6.4), 203247 (GBBH-like_N, |fit|=4.6) and 203631 (|fit|=4.5), all carrying PF01145 module predictions that suggest, but do not establish, a stress-responsive membrane-protein family.
-- Nitrogen (31 genes): the K03306 paralog trio 199738 (Gcw_chp/TIGR02001, |fit|=5.5), 203545 (DUF4124, |fit|=4.0) and 202450 (Gly_transporter, |fit|=3.9); comparing single versus double mutants would test functional redundancy.
-- Carbon (23 genes): 202474 (YggL_50S_bp, |fit|=7.1) and 202608 (BcrAD_BadFG, |fit|=7.3), the highest fitness magnitudes in the entire top 100.
+To go beyond organism-level co-occurrence, the report used curated pathway-enzyme mappings. These combine EC prefixes, PFam families and functional keywords. They identify dark genes whose annotations are compatible with gapped pathways. Of the 1,256 organism-pathway pairs, domain matching gave 42,239 gene-pathway candidates across 3,186 unique dark genes. The report's hypothesis assessment puts the 3,186 genes among 57,011 dark genes. [src: functional_dark_matter]
 
-The second-highest-value organism is *P. putida* N2C3, with 48 genes in the top 500, where stress conditions alone would resolve 23 candidates. Its #1-ranked gene AO356_11255 (D-alanyl-D-alanine carboxypeptidase prediction, EamA domain, |fit|=3.4 under nitrogen) also has the strongest biogeographic signal (lab–field OR = 44 and an NMDC nitrogen correlation). [src: functional_dark_matter]
+The candidates split by confidence level:
 
-Cross-organism ortholog coverage amplifies the projected return: 101 ortholog groups in the top 500 span 2+ organisms, including: [src: functional_dark_matter]
-- OG03827: carbon source; 6 organisms (MR-1, Marinobacter, ANA3, PV4, *P. fluorescens* N1B4, *P. simiae* N2E2).
-- OG02907: nitrogen source; 6 organisms (MR-1, *E. coli* Keio, *K. oxytoca*, *P. putida*, *P. fluorescens* N1B4, *P. simiae* N2E3).
-- OG01383: pH; 5 organisms (MR-1, *S. meliloti*, *C. metallidurans*, *P. fluorescens* GW456-L13, *P. putida* N2C3).
-- OG03534: stress; 5 organisms (MR-1, ANA3, *Dinoroseobacter*, PV4, *Synechococcus*).
-- OG01997: stress; 4 organisms (MR-1, ANA3, *S. meliloti*, *P. putida* N2C3).
+- 5,398 high-confidence hits, from EC prefix matches. [src: functional_dark_matter]
+- 4,687 medium-confidence hits, from PFam family matches. [src: functional_dark_matter]
+- 32,154 low-confidence hits, from keyword matches. [src: functional_dark_matter]
 
-The report proposes that stress experiments in MR-1 and *P. putida* N2C3 alone would provide cross-organism concordance data for OG01997 and, combined with nitrogen experiments, would test OG02907 and OG01383 across multiple genetic backgrounds, calling this the most efficient path to identifying conserved dark-gene functions. This is an experimental projection, not a completed test, and the report does not explain how stress or nitrogen screens would test OG01383, which its own table assigns to pH. [src: functional_dark_matter]
+Most candidates are therefore low-confidence keyword matches. The report says these candidates narrow the search from all dark genes in a gapped organism to genes with enzymatically plausible annotations. It rates hypothesis H1e (pathway integration) as suggestive, with partial domain-level support. The report describes this matching as a partial answer to the co-occurrence limitation. [src: functional_dark_matter]
 
-Essential dark genes require a separate strategy because standard RB-TnSeq, randomly barcoded transposon sequencing, yields no viable knockout fitness profiles for them. The report states that, of the 17,344 scored dark genes, 9,557 (55%) are essential, so essential dark genes represent 55% of the experimentally actionable dark matter but are systematically missed by fitness-centric scoring, since they have zero rows in genefitness; the report notes that no essential genes appeared in the fitness-centric (NB05) top 100. A separate prioritization therefore ranked all 9,557 essential dark genes on 5 evidence dimensions that do not require fitness magnitudes, with these weights: gene neighbor context (0.25), cross-organism conservation (0.20), phylogenetic breadth (0.20), domain annotations (0.15) and CRISPRi tractability (0.20). Among 57,011 dark genes, 30,190 (52.9%) shared a predicted operon with an annotated gene under a same-strand, gap < 300 bp heuristic, which enables guilt-by-association functional hypotheses. A further 97.2% had at least one annotated neighbor within a five-gene window. The report cautions that this rate is expected for any gene given the 75% genome-wide annotation rate (P(≥1 annotated in 10 neighbors) > 99% by chance). More informatively, the mean annotated-neighbor fraction (63.6%) is below the 75% genome-wide baseline. The report reads this as dark genes co-localizing with other dark genes more than expected by chance, consistent with unannotated operonic clusters. It treats proximity-based hypotheses as leads for experimental testing, not validated assignments, noting that published operon predictors such as DOOR and ProOpDB incorporate signals beyond strand and gap distance. The report describes these NB07 operon predictions as a single-genome positional heuristic. [src: functional_dark_matter]
+### Caveats
 
-The highest-ranked essential candidates were *Escherichia coli* Keio 14796 with score 0.875 and a YbeY domain, MR-1 200382 with score 0.874 and RimP_N/DUF150_C domains, and *Klebsiella oxytoca* BWI76_RS08540 with score 0.865 and OmpA/TIGR02802 domains. The recommended approach is CRISPRi, CRISPR interference for transcriptional knockdown, including Mobile-CRISPRi for less-established organisms, followed by growth measurements under standard and stress conditions. The report's essential-candidate table annotates the top three as follows; each function is predicted, not established:
-- *E. coli* K-12 14796 (0.875, YbeY): conserved in 5+ phyla, synteny-confirmed operon, predicted ion transport.
-- MR-1 200382 (0.874): predicted ribosome assembly factor with a conserved neighborhood.
-- *K. oxytoca* BWI76_RS08540 (0.865): predicted cell division, conserved across Enterobacteriaceae.
-The report says these candidates score highest because several evidence lines converge: detectable domains, membership in widely conserved ortholog groups, conserved gene neighborhoods with annotated partners, and organisms amenable to CRISPRi. These are functional clues, not experimental confirmation. The top 50 essential candidates score 0.740–0.875, above the fitness-active top 100 (0.624–0.715), which the report attributes to stronger conservation and neighborhood signals. The two sets come from different scoring approaches. [src: functional_dark_matter]
+- The pairs are organism-level co-occurrences. Each pair is a species with a nearly-complete pathway and dark genes. No direct gene-to-gap enzymatic matching was performed. [src: functional_dark_matter]
+- Co-occurrence suggests dark genes could encode missing steps. Confirming this needs EC number matching, structure prediction or experimental validation. [src: functional_dark_matter]
+- Full confirmation of gene-to-step assignments requires AlphaFold structure prediction or experimental enzymology. [src: functional_dark_matter]
+- GapMind covers amino acid biosynthesis and carbon utilization but not all metabolic functions. [src: functional_dark_matter]
+- Dark genes with signaling, regulatory or structural roles are not captured. [src: functional_dark_matter]
 
-The top 50 essential candidates (scores 0.740–0.875) span 15 organisms. These 50 ranked candidates, amenable to CRISPRi knockdown experiments, come from the separate NB07 prioritization using gene neighbor analysis, phylogenetic breadth, cross-organism conservation, domain annotations and CRISPRi tractability. All of them have high-confidence functional hypotheses derived from neighbor (operon) context and domain annotations. Each includes a specific CRISPRi design: target organism, sgRNA target, growth condition, expected phenotype and validation strategy. These are proposed tests, not validated functional assignments. For example, the #1 candidate Keio:14796 (YbeY domain) is predicted to function in ion transport because it shares an operon with an annotated ion-transport gene. It could be tested by CRISPRi knockdown in *E. coli* Keio grown on varied carbon/nitrogen sources, monitoring OD600 for growth defects. Three figures plot this analysis: annotated-neighbor and operon-partner rates from the gene-neighbor analysis (`fig18_neighbor_analysis.png`), essential-dark-gene score distributions across the 5 dimensions (`fig19_essential_scores.png`) and the top 20 essential dark-gene candidates with their score breakdown (`fig20_essential_top20.png`). The ten highest-ranked essential candidates, each labelled high hypothesis confidence, are listed with score, domains and operon context: [src: functional_dark_matter]
-- 1: *E. coli* Keio 14796; 0.875; YbeY, TIGR00043; ion transport + NTP hydrolase.
-- 2: Shewanella MR-1 200382; 0.874; RimP_N, DUF150_C; tRNA-Met + NusA.
-- 3: *K. oxytoca* BWI76_RS08540; 0.865; OmpA, TIGR02802; TolB + CpoB (cell division).
-- 4: *P. putida* N2C3 AO356_29395; 0.838; Peptidase_M20; ABC transporter + peptidase.
-- 5: Shewanella MR-1 201473; 0.835; EarP, TIGR03837; EF-P + flavodoxin.
-- 6: *E. coli* Keio 14768; 0.833; DUF493; lipoate biosynthesis + PBP5.
-- 7: Shewanella MR-1 200359; 0.833; YbeY, TIGR00043; CorC + PhoH.
-- 8: *P. putida* PP_1910; 0.828; YceD; 50S ribosomal L32 + PlsX.
-- 9: *P. putida* PP_5002; 0.828; GBBH-like_N; HslVU protease + PhaC1.
-- 10: *E. coli* Keio 11474; 0.825; DUF4109; tRNA-Met + translation.
+## Cross-organism fitness concordance of dark gene ortholog groups
 
-Cross-species synteny tested 21,011 dark-gene–operon-partner pairs for neighborhood conservation across up to 47 Fitness Browser organisms; these were the pairs with ortholog groups assigned to both genes. It found 17,058 pairs conserved in at least one other organism and 10,150 conserved in at least 3 organisms. The report treats this as STRING-like evidence that the pairs are functionally linked, which supports but does not prove linkage. The median conservation score was 0.95, meaning that when orthologs of a dark gene and its operon partner co-occur in another genome, they almost always remain neighbors. Independent co-fitness analysis tested 32,075 non-essential operon pairs against the Fitness Browser cofit table (top-20 partners, 13.6M rows). It used tiered scores: mutual top-5 cofit (1.0), one-directional top-5 (0.75), mutual top-20 with cofit > 0.5 (0.50) and one-directional top-20 (0.25). It found 2,899 pairs with co-fitness evidence (rank ≤ 20), including 1,129 mutual top-5 pairs. Of these, 998 pairs were double-validated by both conserved synteny (>30%) and strong co-fitness (score ≥ 0.5); the report calls them its highest-confidence functional predictions, though they remain association-based. Incorporating this evidence improved scores for 10,757 fitness-active and 4,028 essential dark genes. Of the top 100 candidates, 85/100 had existing prior module-based predictions, and all of these agreed with the project's independent inference; the report presents this as orthogonal validation. A methods passage instead describes the synteny test as covering 21,011 pairs across 48 FB genomes. It argues that two genes sitting together in many species are unlikely to be associated by accident. [src: functional_dark_matter]
+The report found 65 dark gene ortholog groups (OG) present in 3+ Fitness Browser (FB) organisms with measurable cross-organism fitness concordance. Concordance means the orthologs show fitness effects under the same condition classes in different species. A matched comparison found no significant difference in concordance between dark and annotated genes, and the report reads this as support for the claim that dark-gene phenotypes are real and reproducible. [src: functional_dark_matter] The evidence is descriptive concordance scores plus two non-significant tests. See also [[concepts/cross-organism-fitness-concordance-of-dark-gene-orthologs]].
 
-The evidence-weighted experimental roadmap ranks MR-1 as the top organism with 61 candidates (47 fitness-active + 14 essential, 83 synteny-validated pairs, 31 cofit-validated pairs), followed by *P. putida* N2C3 (35 candidates) and *P. putida* (24 candidates). The report states that just 4 experiments now achieve 45% coverage of the top 300 candidates. This uses a different denominator from the earlier set-cover projection, in which 10 organism–condition experiments would address 242 of the top 500 dark genes (reported as 45.3%). The report does not reconcile the two figures, and both are projections for experiments not yet run. The evidence-weighted roadmap's coverage curve, organism heatmap and priority breakdown are plotted in `fig24_improved_experimental_roadmap.png`. A methods passage says that re-scoring all 17,344 fitness-active and 9,557 essential dark genes with synteny and co-fitness evidence produced 300 improved candidates (200 fitness-active + 100 essential). That phrasing treats all 17,344 as fitness-active and adds the 9,557 essentials separately, which conflicts with the census definition of the 17,344 as including the 9,557 essential genes. It also implies co-fitness evidence for essentials, which the report elsewhere says is unavailable. [src: functional_dark_matter]
+### What concordance shows
 
-The report cautions that its synteny analysis uses a 5-gene window within Fitness Browser organisms only (48 genomes). Tools such as STRING v12 and EFI-GNT analyze thousands of genomes and use more sophisticated scoring (gene fusion, shared phylogenetic profiles). Its conservation scores should therefore be treated as lower bounds, and true conservation rates are likely higher under broader taxonomic sampling. Co-fitness evidence is unavailable for essential genes: without viable mutants there are no fitness profiles and hence no co-fitness data. Cross-species synteny conservation (score distribution, tested versus conserved pairs and the top 15 pairs) is plotted in `fig22_conserved_neighborhoods.png`, and co-fitness validation (tier distribution, a synteny-versus-co-fitness scatter and the top 20 combined) in `fig23_cofit_validation.png`. A methods passage nonetheless says that, among the 32,075 tested pairs, co-fitness-confirmed operons provide the strongest functional inference for essential genes that lack direct fitness data. This conflicts with the stated non-essential scope of those pairs and with the unavailability of co-fitness for essential genes, and the report does not reconcile the two. [src: functional_dark_matter]
+The report concludes that concordance confirms reproducible dark-gene phenotypes rather than single-species artifacts. It also says these 65 groups have conserved phenotypes that no single organism could identify. The strongest concordance is in carbon-source genes (spanning 3–8 organisms) and motility genes (3 organisms each). The report reads these as conserved but unannotated carbohydrate-metabolism and chemotaxis components. In its hypothesis assessment it states that motility-related dark genes show the strongest concordance, consistent with incompletely annotated chemotaxis machinery. The report supports H1c (cross-organism concordance) for the 65 testable groups. [src: functional_dark_matter]
 
-The darkness spectrum assigned all 57,011 dark genes to tiers using 6 binary evidence flags: domain annotation, ortholog group, function prediction, co-fitness partner, fitness/essentiality phenotype and pangenome context. The tiers were T1 Void (4,273, 7.5%; no evidence of any kind), T2 Twilight (12,282, 21.5%; a single clue, domain or ortholog only), T3 Dusk (16,103, 28.2%; two converging hints), T4 Penumbra (22,500, 39.5%; substantial evidence and testable hypotheses, described elsewhere as 3–4 evidence lines) and T5 Dawn (1,853, 3.3%; 5–6 evidence lines, nearly characterized). The report proposes tier-specific follow-up: T5 Dawn genes need confirmation, T4 Penumbra genes need targeted experiments, and T1 Void genes need broad screens. Greedy weighted set-cover optimization, maximizing priority value × tractability × phylogenetic diversity over the 16,488 scored dark genes, selected 42 organisms from 28 genera to cover 95% of total priority value. MR-1 ranked first, contributing 587 genes, and 32 organisms sufficed for 80% coverage. Per-organism action plans classified 14,450 genes as hypothesis-bearing, with specific condition recommendations from fitness data, neighbor context or module predictions, and 2,038 as darkest and requiring broad phenotypic screens. They also flagged 8,900 essential genes for CRISPRi-based approaches. This covering set ranks MR-1 first, whereas the conservation-weighted covering set described above ranks *S. meliloti* first. The two optimize different gene sets: 16,488 scored dark genes versus 28,584 high-priority dark genes. The darkness tier distribution, evidence-flag combinations and composite score by tier are plotted in `fig25_darkness_spectrum.png`; set-cover diminishing returns, the per-organism tier breakdown and genus-diversity progression in `fig26_covering_set.png`; and the organism action-plan heatmap, condition recommendations and tractability versus gene count in `fig27_action_plan.png`. [src: functional_dark_matter]
+### Top ortholog groups
 
-### Reannotation and experimental coverage
+Each group below has a concordance of 1.00. [src: functional_dark_matter]
 
-Bakta v1.12.0 with DB v6.0 annotations for the 132.5M pangenome cluster representatives were cross-referenced against the 57,011-gene dark catalog. Bakta reclassified 33,105 of 39,532 pangenome-linked dark genes (83.7%) as not hypothetical. Its PSC/PSCC pipeline assigned them a product description where the Fitness Browser had only "hypothetical protein". These genes represent 58.1% of all dark genes. All 100 top candidates received Bakta product descriptions, including homogentisate 1,2-dioxygenase HmgA (MR-1 rank 8), cell division proteins ZapE/ZapC (MR-1 ranks 13/16), N-acetylglucosamine kinase (MR-1 rank 26) and BolA family iron metabolism protein IbaG (Keio rank 31). The report presents these annotations as independent validation of the experimental prioritization. It says the dark genes with the strongest fitness effects tend to be genes annotated in UniProt but not in the Fitness Browser's annotation vintage. 5 dark genes received AMRFinderPlus annotations: mercury-resistance transport (MerF in Marinobacter), a yersiniabactin transporter (YbtP in *K. oxytoca*), an acid-resistance protein (Asr in *K. oxytoca*), a heat-resistance membrane protein (HdeD-GI in *P. stutzeri*) and an S8-family peptidase (PV4). A further 6,427 genes remained hypothetical in both Fitness Browser and Bakta but gained UniRef50 links for 79.4%, UniParc/UniRef100 links for 69.1%, and RefSeq links for 62.4%. The report says these links provide cross-reference paths for literature mining even without a product description. [src: functional_dark_matter]
+| Group | Condition class | Organisms | Domain | Where found / notes |
+|---|---|---|---|---|
+| OG11386 | carbon source | 8 | DUF5064 | P. putida, P. syringae, P. stutzeri RCH2 [src: functional_dark_matter] |
+| OG15006 | carbon source | 7 | none listed | Ralstonia spp. [src: functional_dark_matter] |
+| OG05812 | stress | 8 | Peptidase_M50 | MR-1, SB2B; module-predicted TIGR01730 [src: functional_dark_matter] |
+| OG05815 | stress | 8 | ParE_toxin | S. meliloti [src: functional_dark_matter] |
+| OG14628 | carbon source | 5 | none listed | Ralstonia spp. [src: functional_dark_matter] |
+| OG12530 | carbon source | 4 | DUF2844 | B. thailandensis, Burkholderia sp. 376 [src: functional_dark_matter] |
+| OG03384 | stress | 6 | Metallophos | module-predicted glutathione S-transferase [src: functional_dark_matter] |
+| OG10428 | motility | 3 | ThiS | S. meliloti; max \|fit\| = 2.2 [src: functional_dark_matter] |
+| OG10455 | motility | 3 | MS_channel | S. meliloti; mechanosensitive channel domains [src: functional_dark_matter] |
 
-Adding `has_bakta_annotation` as a 7th evidence flag to the darkness spectrum changed the darkness tier of 18,019 genes. The largest shifts were from T4 Penumbra to T5 Dawn, as genes gained their final missing evidence line. The six-flag tier counts given above do not include this flag. Bakta, the annotation tool used for this reclassification, is the basis of two figures: `fig33_bakta_reclassification.png` shows a pie chart of annotated, dark and unlinked genes and a tier comparison of the original versus the with-Bakta spectrum, and `fig34_bakta_coverage_heatmap.png` shows Bakta annotation coverage (%) by Fitness Browser dark-gene class (hypothetical, DUF, uncharacterized, no annotation). [src: functional_dark_matter]
+The report says the Peptidase_M50 domain (site-2 protease family) in stress-concordant OG05812 hints at a conserved regulatory protease under stress. [src: functional_dark_matter]
 
-The Fitness Browser collection is taxonomically uneven: 37/48 organisms are Pseudomonadota, and the top 500 candidates include 417 from Gammaproteobacteria, 71 from Alphaproteobacteria, 17 from Deltaproteobacteria, 12 from Bacteroidetes, 10 from Betaproteobacteria, 5 from Firmicutes, 2 from Cyanobacteria, and 0 from Archaea; Actinobacteria and Epsilonproteobacteria have no organisms in the collection, so no gene count is reported for them. The report also describes the collection as heavily skewed toward Gammaproteobacteria, with 21/48 organisms and 78% of top-500 dark genes; that percentage does not agree with the 417 Gammaproteobacteria genes it reports for the top 500, and the report does not reconcile the two. An extended pool of 73 organisms, including 25 non-Fitness-Browser organisms, produced a 50-organism set covering 98.7% of ortholog groups across 6 phyla; the selected non-Fitness-Browser organisms included *Pseudomonas aeruginosa* PAO1, *Vibrio cholerae* N16961, *Burkholderia cenocepacia* K56-2, *Mycobacterium tuberculosis* H37Rv, and *Campylobacter jejuni*. A Spark query mapped genus-level ortholog-group membership for the 25 non-Fitness-Browser organisms across the full pangenome (24 genera, 53,970 genus-OG pairs in 2.9 min). The Fitness-Browser-only alternative was 41 organisms covering 100% of ortholog groups across 4 phyla. 16 non-Fitness-Browser organisms were selected, led by *P. aeruginosa* PAO1 (3,713 OGs, tractability 0.8), *V. cholerae* N16961 (1,049 OGs) and *B. cenocepacia* K56-2 (956 OGs). *M. tuberculosis* H37Rv ranked #6 (131 new OGs from Actinomycetota) and *C. jejuni* #48 (Campylobacterota). Coverage at N=5 organisms reached 57.7%, versus 38.1% for Fitness-Browser-only candidates (+19.6%). Bacillota organisms (*B. subtilis*, *S. aureus*) were not selected because their ortholog groups are subsets of coverage already provided by Pseudomonadota. The report adds that they remain valuable for studying genes in native Gram-positive genomic context. The extended covering-set comparison, covering Fitness Browser-only versus the 73-organism pool, marginal coverage, phylum diversity and kingdom-level gap coverage, is plotted in `fig39_extended_covering_set.png`. [src: functional_dark_matter]
+### Null control: dark versus annotated genes
 
-The report's taxon-coverage table gives, per taxon, the number of Fitness Browser organisms, top-500 dark genes and gap severity: [src: functional_dark_matter]
-- Gammaproteobacteria: 21 organisms; 417 genes; Saturated.
-- Betaproteobacteria: 8 organisms; 10 genes; Moderate.
-- Alphaproteobacteria: 5 organisms; 71 genes; Low.
-- Deltaproteobacteria: 5 organisms; 17 genes; Low.
-- Bacteroidetes: 5 organisms; 12 genes; Low.
-- Firmicutes: 1 organism; 5 genes; Critical.
-- Cyanobacteria: 1 organism; 2 genes; Moderate.
-- Archaea: 2 organisms; 0 genes; Severe.
-- Actinobacteria: 0 organisms; no gene count; Critical.
-- Epsilonproteobacteria: 0 organisms; no gene count; High.
+In a Mann-Whitney comparison of 65 dark and 490 annotated ortholog groups, dark genes reached concordance levels indistinguishable from annotated genes (p=0.17). The NB06 matched comparison, restricted to genes with orthologs in 3+ organisms, also found no significant difference: Mann-Whitney p=0.17 and KS p=1.0. Both groups have a median of 1.0, and the means are 0.976 for dark and 0.985 for annotated genes. The report reads this null as support for H1, that dark genes behave like real functional genes and not noise. [src: functional_dark_matter]
 
-Among the most widespread top-500 dark-gene clusters (present in 15+ pangenome species), the most common domain families include TauE (sulfonate export, 7 clusters), DUF444 (5 clusters), Cu-oxidase_4 (5 clusters), EamA (4 clusters, including the #1 candidate) and DUF484/DUF971/DUF934 (3+ clusters each). [src: functional_dark_matter]
+### Caveats
 
-To fill the phylogenetic gaps, the report proposes new RB-TnSeq (randomly barcoded transposon sequencing) libraries. Its first choice is *Bacillus subtilis* 168 (Firmicutes), the best-studied Gram-positive model with established RB-TnSeq protocols (Koo et al. 2017); it would fill the largest phylogenetic gap and enable Gram-positive versus Gram-negative comparisons for universal dark-gene families (DUF484, DUF971, EamA), since the existing Fitness Browser strain BFirm produced only 5 top-500 genes. Second is *Streptomyces coelicolor* A3(2), which would add the entirely missing Actinobacteria; its large genome (8.7 Mb, ~30% hypothetical) harbors many biosynthetic gene clusters where dark genes may encode novel enzymatic activities. Third is *Clostridium difficile* 630, an anaerobic Firmicute with established genetic tools and TnSeq (Dembek et al. 2015), which would allow anaerobic-phenotype dark genes, which showed strong NMDC dissolved-oxygen correlation, to be tested in a strict anaerobe. Fourth is *Mycobacterium smegmatis* mc²155, a fast-growing non-pathogenic mycobacterium widely used as a model for *M. tuberculosis*, with well-established Tn-seq. The report calls it the highest-impact Actinobacteria representative, with direct translational relevance. Fifth is *Campylobacter jejuni* NCTC 11168, which would add the missing Epsilonproteobacteria. TnSeq has been applied to it successfully (de Vries et al. 2017), and it is an important foodborne pathogen with unusual metabolic requirements. Sixth is *Lactobacillus plantarum* WCFS1, a plant-associated and gut-associated Firmicute with well-developed genetic tools. It would complement *B. subtilis* with a different ecological niche and allow carbon-source dark genes to be tested in a fermentative bacterium. Seventh is *Rhodobacter sphaeroides* 2.4.1, a photosynthetic alphaproteobacterium with diverse metabolism (phototrophy, aerobic/anaerobic respiration, nitrogen fixation). It would strengthen cross-organism concordance testing for the 71 top-500 Alphaproteobacteria genes, using an organism with a different metabolic strategy from *S. meliloti*. The report projects that the first two additions, *B. subtilis* and *S. coelicolor*, would fill the two largest phylogenetic gaps: Firmicutes depth and Actinobacteria absence. Together they would enable cross-phylum testing of the ~100 "universal" dark-gene families that currently can only be studied in Proteobacteria. These are proposals, not completed screens. [src: functional_dark_matter]
+Only the 65 groups present in 3+ FB organisms were testable, so H1c is supported only for them. The dark-versus-annotated comparison is a null result: it found no significant difference, which is not a demonstration that the groups are equal. [src: functional_dark_matter]
 
-### Experimental campaign: two prioritization routes
+## Within-species biogeographic enrichment of dark gene carriers
 
-The report distills the analysis into an experimental campaign with two complementary prioritization routes. One is optimized for genes with the strongest existing evidence, the other for maximizing discovery of completely unknown functions, and the report says both converge on a tractable set of organisms. Route A, evidence-weighted prioritization (NB05–NB09), scores each dark gene across 6 dimensions using data from the 48 Fitness Browser organisms: fitness importance 0.25, conservation 0.20, inference 0.20, pangenome 0.15, biogeographic 0.10 and tractability 0.10. It identifies genes where multiple evidence lines converge on a testable hypothesis, and is intended for targeted experiments. Route B, conservation-weighted prioritization (NB11, NB11b), queries the full 27,690-species GTDB r214 pangenome to measure the taxonomic breadth of each dark-gene ortholog group (species range 1–27,482). It classifies each group by taxonomic tier (kingdom through species) and hypothesis status (strong hypothesis, weak lead, true knowledge gap), then ranks by importance = conservation × ignorance. It is intended for discovery experiments on broadly conserved genes where the least is known. [src: functional_dark_matter]
+Within species, the report compared genomes that carry a dark gene cluster with genomes that lack it. It asked whether carriers come from environments that match the gene's lab phenotype. Ten clusters show significant environmental enrichment, but only one shows AlphaEarth embedding divergence. The report notes that sparse environmental metadata limits the power of these tests. [src: functional_dark_matter]
 
-In the report's route comparison, Route A's top organism is MR-1 (deep condition coverage, many converging evidence lines). Route B's is *S. meliloti* (1,630 OGs, 195 kingdom-level gaps). Each route selects 42 organisms (28 genera); Route A covers 95% of composite priority and Route B 95.6% of importance-weighted priority. The routes share 39 organisms but produce different orderings reflecting different experimental strategies. An extended tractable-organism list of 73 organisms (48 Fitness Browser plus 25 literature-curated from 3 additional phyla) provides a path to expand experimental coverage beyond the Proteobacteria-dominated Fitness Browser. Route A uniquely selects 3 (Dda3937, Ddia6719, Miya) and Route B uniquely selects 3 (Kang, Methanococcus_JJ, Methanococcus_S2). The comparison counts *S. meliloti*'s 1,630 as ortholog groups (OGs). A methods summary likewise labels *P. putida*'s 1,043 (172 kingdom gaps) and MR-1's 805 (105 kingdom gaps) as OGs. The conservation-weighted covering-set description above gives these counts as genes, and the report does not reconcile the unit. [src: functional_dark_matter]
-
-Route A's top fitness-active candidates are genes where fitness data, module co-regulation, domain annotations and biogeographic signals converge on testable functional hypotheses. The wider pool is the 17,344 of 57,011 dark genes across 48 bacteria with experimentally measurable phenotypes: strong fitness defects (|fit| ≥ 2 in at least one condition) or essentiality (no viable transposon mutants). The report says these genes are not computationally predicted to matter but demonstrably matter in the lab. The functional readings below are module- and domain-based hypotheses, not validated assignments. Entries give rank, locus, organism, score, predicted function, condition and rationale: [src: functional_dark_matter]
-- 1: AO356_11255; *P. putida* N2C3; 0.715; D-alanyl-D-alanine carboxypeptidase (EC 3.4.16.4); nitrogen (fit=3.4); module prediction + EamA domain + strongest biogeographic signal (lab-field OR=44) + NMDC nitrogen correlation.
-- 2: 202463; *S. oneidensis* MR-1; 0.698; stress-responsive membrane protein (PF01145); stress (fit=6.4); YGGT domain + co-regulated module. The report calls this the highest fitness magnitude among top candidates, although its top-20 table lists MR-1 202474 at |fit| 7.1; it does not say which candidate set the phrase refers to.
-- 3: 199738; *S. oneidensis* MR-1; 0.698; K03306 family (nitrogen metabolism); nitrogen (fit=5.5); part of a three-gene paralog family with 203545 and 202450, so comparing mutants would test functional redundancy.
-- 4: 203545; *S. oneidensis* MR-1; 0.694; K03306 family (DUF4124 domain); nitrogen (fit=4.0); a paralog of 199738 in the same module but with a different domain, which the report reads as suggesting subfunctionalization.
-- 5: 202450; *S. oneidensis* MR-1; 0.693; K03306 family (Gly_transporter domain); nitrogen (fit=3.9); the third K03306 paralog, whose glycine-transporter domain the report reads as suggesting a nitrogen/amino-acid link.
-
-Route B's top knowledge gaps are the most broadly conserved genes with zero functional evidence, where the report expects experimental characterization to produce the most novel biological insight. All three listed groups are kingdom-level true knowledge gaps spanning 142 phyla with importance 23.9. This table places COG0491 third, while the report's description of the importance score names COG0172 (weak lead) among three top-ranked groups. Entries give rank, group, species and the report's note: [src: functional_dark_matter]
-- 1: COG0468; 27,427 species; pan-bacterial, present in virtually all sequenced genomes.
-- 2: COG0443; 27,279 species; pan-bacterial, functionally uncharacterized.
-- 3: COG0491; 27,393 species; pan-bacterial, zero evidence across all inference layers.
-
-The report notes that these ortholog groups are among the most universally conserved genes in bacteria yet remain functionally uncharacterized. They are invisible to Route A because they may lack condition-specific fitness effects. The report suggests they may be essential under all conditions, producing no differential fitness signal; this is offered as a possible explanation, not a tested one. [src: functional_dark_matter]
-
-The report's Route A organism ranking places *Shewanella oneidensis* MR-1 first (587 genes, tractability 0.8). MR-1 was selected because it combines deep condition coverage (121 conditions historically), a large dark-gene complement spanning all tiers (172 T5 Dawn, 257 T4 Penumbra) and high genetic tractability. 544 of its dark genes have specific condition recommendations (stress, nitrogen, carbon), and 25/100 top fitness-active candidates reside in MR-1. This ranking puts *P. fluorescens* N1B4 second, whereas the evidence-weighted roadmap above puts *P. putida* N2C3 second by candidate count; the report does not reconcile the two orderings. The next four organisms are: [src: functional_dark_matter]
-- 2: *Pseudomonas fluorescens* N1B4 (624 genes, tractability 0.7), which contributes the most additional uncovered genes after MR-1, particularly in carbon/nitrogen source panels (215 genes) and membrane stress (77 genes).
-- 3: *Sinorhizobium meliloti* (570 genes, tractability 0.6), covering a distinct phylogenetic lineage (Alphaproteobacteria) with 316 T4 Penumbra and 90 T5 Dawn genes.
-- 4: *Escherichia coli* K-12 (Keio) (368 genes, tractability 0.9), the highest tractability, with 259 hypothesis-bearing genes immediately testable and 205 essential genes proposed for CRISPRi.
-- 5: *Klebsiella oxytoca* (396 genes, tractability 0.65), covering Enterobacteriaceae genes not in *E. coli*, including top essential candidate BWI76_RS08540 (score 0.865).
-
-The NB11 Route B selection uses a conservation-weighted set-cover algorithm that optimizes Σ(importance) × tractability × phylo_bonus. It selected 42 organisms covering 95.6% of total importance-weighted priority. The first 10 Route B organisms cover 31% of importance-weighted priority (9,014 genes across 10 genera). Its first five organisms, with counts given as ortholog groups (OGs), are: [src: functional_dark_matter]
-- 1: *S. meliloti* (1,630 OGs, 195 kingdom gaps, tractability 0.6), selected first because its dark genes span the most kingdom-level true knowledge gaps.
-- 2: *P. putida* (1,043 OGs, 172 kingdom gaps, tractability 0.8), combining high tractability with deep coverage of conserved unknowns.
-- 3: *S. oneidensis* MR-1 (805 OGs, 105 kingdom gaps, tractability 0.8), third here versus first in Route A because Route B weights conservation breadth over condition-specific evidence depth.
-- 4: *B. thetaiotaomicron* (1,382 OGs, 267 kingdom gaps, tractability 0.3), described as having the highest raw OG count of any organism but deprioritized by low tractability (0.3). The report calls it critical for non-Proteobacteria (Bacteroidota) coverage. The 'highest raw OG count' label conflicts with the 1,630 OGs listed for *S. meliloti*.
-- 5: *Klebsiella michiganensis* (568 OGs, 65 kingdom gaps, tractability 0.65), adding Enterobacteriaceae depth beyond *E. coli*.
-
-The report cautions that both covering sets draw only from the 48 Fitness Browser organisms, which are heavily biased. 37/48 are Pseudomonadota (Proteobacteria), with Bacteroidota (4), Cyanobacteriota (1) and Halobacteriota (2) the only other phyla represented. Bacillota (Firmicutes), Actinomycetota (Actinobacteria) and Campylobacterota have zero Fitness Browser representation. As a result, kingdom-level ortholog groups (55.9% of dark-gene ortholog groups, present across multiple phyla) cannot be experimentally addressed in their non-Proteobacterial hosts using Fitness Browser organisms alone. These phylum counts conflict with the report's taxon-coverage table, which lists 1 Firmicutes organism (the Fitness Browser strain BFirm) and 5 Bacteroidetes organisms; the report does not reconcile them. [src: functional_dark_matter]
-
-To address this gap, the report curated an extended tractable-organism list of 73 organisms: 48 Fitness Browser organisms plus 25 literature-curated organisms with published TnSeq or CRISPRi resources (`data/extended_tractable_organisms.tsv`). The 25 non-Fitness-Browser organisms fill specific phylogenetic gaps. The *C. difficile* strain listed here is R20291, whereas the proposed new RB-TnSeq library above is *C. difficile* 630; both are cited to Dembek et al. 2015. The additions are: [src: functional_dark_matter]
-- Bacillota (6): *B. subtilis* 168, *S. aureus* USA300, *S. pneumoniae* TIGR4, *C. difficile* R20291, *E. faecium* and *L. monocytogenes* EGD-e; TnSeq + CRISPRi; Koo et al. 2017, Bae et al. 2004, van Opijnen et al. 2009, Dembek et al. 2015.
-- Actinomycetota (2): *M. tuberculosis* H37Rv and *C. glutamicum* ATCC 13032; TnSeq + CRISPRi; DeJesus et al. 2017, Cleto et al. 2016.
-- Campylobacterota (2): *C. jejuni* NCTC 11168 and *H. pylori* 26695; TnSeq; Gao et al. 2014, Salama et al. 2004.
-- Pseudomonadota (15): *P. aeruginosa* PAO1, *Salmonella* 14028s, *V. cholerae* N16961, *A. baumannii* 17978 and 11 others; TnSeq/CRISPRi; Turner et al. 2015, Langridge et al. 2009, Chao et al. 2013.
+Biogeographic analysis was used to test whether lab phenotypes are ecologically relevant, that is, whether genomes carrying stress-responsive dark genes come from stressful environments. [src: functional_dark_matter] For the concept-level discussion, see [[concepts/concordance-between-laboratory-fitness-phenotypes-and-field-environments-of-gene-carriers]].
 
-An earlier, NB11b-stage passage presents incorporating these organisms into the Route B covering set as prospective. Doing so would enable experimental characterization of kingdom-level dark-gene ortholog groups in their native Gram-positive, Actinobacterial and Campylobacterial genomic contexts. It would require a Spark query mapping each non-Fitness-Browser organism's genome to dark-gene root ortholog groups via the pangenome, which the report calls a natural extension of the NB11b pipeline. The report elsewhere describes a Spark query of genus-level ortholog-group membership for the 25 non-Fitness-Browser organisms and an extended covering set built from it (see above). This passage does not by itself establish the final covering-set status. [src: functional_dark_matter]
+### Scope and overall result
 
-The action plan sorts the covering-set genes into three experiment classes, all proposals rather than completed tests. 14,450 hypothesis-bearing genes across all 42 organisms have at least one condition recommendation from fitness data, module co-regulation or gene-neighborhood context. For these the experiment is targeted RB-TnSeq or CRISPRi under the predicted condition. Examples are MR-1:202463 (YGGT domain, stress-responsive) under oxidative, osmotic and heat stress, and the K03306 paralog trio (199738/203545/202450) under nitrogen limitation with single and double mutant comparisons. For 2,038 darkest genes across all 42 organisms, the report finds no converging evidence to suggest a specific condition. These are T1 Void or T2 Twilight genes with detectable fitness phenotypes, and they call for a broad phenotypic screen: RB-TnSeq across a diverse condition panel (the standard Fitness Browser protocol of ~50-100 conditions). For *E. coli* K-12 alone, 109 genes fall in this category. The 8,900 essential genes in the covering set cannot be studied by transposon knockout. The recommended approach is CRISPRi knockdown (Mobile-CRISPRi for non-model organisms, Peters et al. 2019) with growth curves under standard and stress conditions. The top 50 essential candidates have specific CRISPRi experiment designs in NB07. [src: functional_dark_matter]
+Carrier versus non-carrier comparisons could test 151 accessory dark gene clusters across 31 species. Of these, 10 showed significant environmental category enrichment (FDR, false discovery rate, < 0.05) and 1 showed significant AlphaEarth embedding divergence. The report's methods overview gives the denominators as 10/137 clusters for environmental enrichment and 1/67 for embedding divergence. Those tests control for phylogeny. [src: functional_dark_matter] The report gives 151 clusters in one place and 137 in another. I do not reconcile them here.
 
-The report's targeted campaign (Route A) proposes three first experiments, none yet run:
-- An MR-1 stress screen: RB-TnSeq under 5 stress conditions (oxidative, osmotic, metal, heat, pH), addressing 161 hypothesis-bearing dark genes, including the #2 overall candidate 202463 (fit=6.4 under stress).
-- An MR-1 nitrogen screen: RB-TnSeq under nitrogen limitation and amino acid supplements, addressing the K03306 paralog family (3 genes, fits 3.9–5.5) and 74 total dark genes.
-- An *E. coli* K-12 CRISPRi screen: knockdown of the top 20 essential dark genes with growth curves, using the highest-tractability organism (0.9) and mature CRISPRi tools. The top target is Keio:14796 (YbeY domain, score 0.875).
-The 161 stress and 74 nitrogen counts differ from the 57 stress and 31 nitrogen top-500 genes given for the MR-1 set-cover screens above. They appear to count different gene sets, and the report does not reconcile them. [src: functional_dark_matter]
+The report counts this as support for hypothesis H1d (biogeographic pattern). The strongest within-species signals are in Pseudomonas and P. syringae. [src: functional_dark_matter]
 
-The report's discovery campaign (Route B) is meant for labs focused on novel function discovery rather than hypothesis testing. It starts with *S. meliloti* (195 kingdom-level gaps), *P. putida* (172 kingdom gaps) and MR-1 (105 kingdom gaps). It recommends broad phenotypic screens under diverse condition panels, because the target genes are true knowledge gaps without condition predictions. The report says this ordering maximizes the probability of uncovering completely new biology; that benefit is prospective, not demonstrated. [src: functional_dark_matter]
+### The ten enriched clusters
 
-### Hypothesis assessment
+"Universal" is the breadth label where the report gives one.
 
-The report assesses its central hypothesis H1 as partially supported and H0 as partially rejected. Dark genes with strong fitness effects are not randomly distributed but show non-random patterns across multiple evidence dimensions. Among these patterns, 6,142 dark genes co-regulate with annotated genes in independent-component-analysis (ICA) modules, and 85/100 top candidates have module-based function predictions. [src: functional_dark_matter]
+| Organism | Gene | Phenotype | \|fit\| | Carrier environment | Odds ratio | FDR | Notes |
+|---|---|---|---|---|---|---|---|
+| P. putida | PP_0025 | stress | 4.8 | human_clinical | 27.5 | 7e-6 | module prediction PF13193 [src: functional_dark_matter] |
+| P. putida | PP_3434 | nitrogen | 3.1 | human_clinical | 28.6 | 7e-6 | [src: functional_dark_matter] |
+| P. putida | PP_0642 | nitrogen | 2.8 | human_clinical | 11.6 | 0.001 | universal [src: functional_dark_matter] |
+| P. putida | PP_3105 | stress | 3.7 | human_assoc | inf | 0.004 | [src: functional_dark_matter] |
+| B. thetaiotaomicron | 354052 | stress | 2.4 | human_assoc | 0.17 | 0.005 | universal [src: functional_dark_matter] |
+| P. syringae B728a | Psyr_0167 | in planta | 4.6 | plant_assoc | 11.9 | 0.005 | universal [src: functional_dark_matter] |
+| B. thetaiotaomicron | 350920 | stress | 2.2 | human_assoc | 0.37 | 0.031 | universal [src: functional_dark_matter] |
+| P. putida N2C3 | AO356_11255 | nitrogen | 3.4 | freshwater | inf | 0.031 | universal; module prediction D-Ala-D-Ala carboxypeptidase [src: functional_dark_matter] |
+| K. oxytoca | BWI76_RS15640 | carbon | 2.1 | human_assoc | 0.14 | 0.031 | universal; module prediction Phage tail tape-measure [src: functional_dark_matter] |
+| P. syringae B728a | Psyr_2830 | stress | 3.4 | plant_assoc | 10.9 | 0.031 | universal [src: functional_dark_matter] |
 
-H1b, the conservation signal, was not supported. It predicted that stress-condition dark genes would be more accessory than carbon/nitrogen dark genes. A formal Fisher's exact test on n=7,491 dark genes (NB06) found a significant association in the opposite direction: stress-condition dark genes were 23.0% accessory versus 25.5% for carbon/nitrogen dark genes (OR=1.15, p=0.013), so the predicted direction was rejected. The report reads this as suggesting that the relationship between condition specificity and pangenome conservation is more complex than a simple stress=accessory, metabolism=core dichotomy. The formal test of stress versus carbon/nitrogen accessory rates is plotted in `fig16_h1b_test.png`. [src: functional_dark_matter]
+### Patterns
 
-A matched comparison of cross-organism concordance for 65 dark versus 490 annotated ortholog groups (NB06) found no significant difference (Mann-Whitney p=0.17, KS p=1.0). Dark genes with orthologs in 3+ organisms reached concordance levels indistinguishable from annotated genes (dark median=1.0, annotated median=1.0; dark mean=0.976, annotated mean=0.985). The report says this null control, in which dark genes achieve concordance indistinguishable from annotated genes, supports H1. Dark-versus-annotated concordance distributions are plotted in `fig17_concordance_comparison.png`. [src: functional_dark_matter]
+The report describes two patterns. P. putida dark genes with stress or nitrogen phenotypes are enriched in clinical isolates (human_clinical or human_associated). The report suggests this points to roles in host-associated niche adaptation, which is an interpretation and not a tested result. P. syringae dark genes with in-planta or stress phenotypes are enriched in plant-associated genomes, consistent with their lab phenotypes. [src: functional_dark_matter]
 
-For the environmental hypothesis, the report cites 10/137 clusters with significant environmental enrichment and an overall concordance rate of 61.7%, which it says exceeds the 50% chance level. The binomial test, however, is not significant at 0.05 (p = 0.072), although Fisher's combined p = 0.031 is. NMDC independent validation confirmed all 4 testable pre-registered predictions (nitrogen~nitrogen, pH~pH, anaerobic~dissolved oxygen). The strongest within-species signals are in *Pseudomonas* and *P. syringae*, and the NMDC correlations provide community-level corroboration across 6,365 metagenomic samples. [src: functional_dark_matter]
+The project's top-ranked candidate, P. putida N2C3 AO356_11255, shows the clearest lab-field signal. In the report's lab-field concordance results, 80.0% of carrier genomes come from soil, freshwater or wastewater environments, against 8.3% of non-carriers (OR = 44, FDR = 0.093). This matches its nitrogen utilization lab phenotype. [src: functional_dark_matter] The table above gives the within-species enrichment values for this gene (carrier environment freshwater, FDR 0.031). The 0.093 FDR comes from the lab-field concordance analysis. [src: functional_dark_matter]
 
-### Literature context
+Some odds ratios are below 1: 0.17 and 0.37 for the two B. thetaiotaomicron loci, and 0.14 for K. oxytoca. [src: functional_dark_matter]
 
-The report places its approach in a line of fitness-based function prediction. Deutschbauer et al. (2011) pioneered genome-wide fitness profiling for function prediction in Shewanella MR-1, using 121 conditions to propose functions for 40 previously hypothetical genes; this project extends that approach to 48 organisms and 7,552 conditions using the Fitness Browser resource (Price et al. 2018). The report also cites Vaccaro et al. (2016), who showed that fitness profiling in *Pseudomonas stutzeri* RCH2 could identify novel metal-resistance genes among hypotheticals, and says its own finding of stress-responsive dark genes in *Pseudomonas* species corroborates that pattern. [src: functional_dark_matter]
+### Caveats
 
-The report also positions its work against recent large-scale dark-proteome studies. It cites Pavlopoulos et al. (2023, *Nature*), who identified 106,198 novel protein families from 26,931 metagenomes, doubling the number of known protein families, and Zhang et al. (2025, *Nature Biotechnology*), whose FUGAsseM method predicts high-confidence functions for >443,000 protein families from microbial communities using metatranscriptomic coexpression. By contrast, the report asserts that every gene in its catalog has measured fitness phenotypes from controlled lab experiments and that the top candidates come with specific experimental protocols. That assertion is in tension with the report's own statement that essential dark genes have zero `genefitness` rows and no fitness magnitudes beyond the essentiality call; the report does not reconcile the two. Its first listed contribution is a unified dark-gene catalog (57,011 genes across 48 bacteria) integrating fitness, conservation, module, ortholog and domain data from 4 prior observatory projects, which had previously been fragmented across separate analyses. It also describes its lab–field concordance approach, testing whether lab fitness conditions predict the field environments of gene carriers, as, to the authors' knowledge, novel in its systematic application across multiple organisms and condition classes. [src: functional_dark_matter]
+AlphaEarth embeddings cover only 28% of genomes (83K/293K). NCBI isolation-source metadata is inconsistent. Both limit the power of the biogeographic tests. [src: functional_dark_matter]
 
-### Data sources and output files
+## Lab-field concordance of dark gene phenotypes
 
-The project drew on three source collections: [src: functional_dark_matter]
-- `kescience_fitnessbrowser` (tables `gene`, `genefitness`, `specificphenotype`, `experiment`, `cofit`, `ortholog`, `genedomain`, `seedannotation`, `organism`, `specog`): fitness phenotypes, gene descriptions, co-fitness, orthologs and domains.
-- `kbase_ke_pangenome` (tables `gene_cluster`, `gene`, `gene_genecluster_junction`, `genome`, `eggnog_mapper_annotations`, `gtdb_species_clade`, `gtdb_taxonomy_r214v1`, `gtdb_metadata`, `ncbi_env`, `alphaearth_embeddings_all_years`, `gapmind_pathways`): pangenome conservation, phylogenetic breadth, environmental metadata and pathway analysis.
-- `nmdc_arkin` (tables `taxonomy_features`, `abiotic_features`, `taxonomy_dim`, `trait_features`): independent environmental validation via a genus-level taxonomy bridge, and trait-condition concordance analysis.
+In the report's lab–field analysis, 29 of 47 testable dark gene clusters (61.7%) matched pre-registered predictions linking lab fitness conditions to field environments. The evidence is modest in strength. The binomial test against chance is marginal, the combined test is stronger, and equivalent null controls were not run. [src: functional_dark_matter] See [[concepts/concordance-between-laboratory-fitness-phenotypes-and-field-environments-of-gene-carriers]] for the wider concept.
 
-Key output files and their row counts: [src: functional_dark_matter]
-- `data/dark_genes_integrated.tsv`: 228,709 rows; full gene table with all cross-references (43 columns).
-- `data/dark_genes_only.tsv`: 57,011 rows; dark-gene subset with pangenome, module and ortholog links.
-- `data/gapmind_gap_candidates.tsv`: 1,256 rows; organism–pathway pairs with dark genes near metabolic gaps.
-- `data/gapmind_pathway_summary.tsv`: 80 rows; per-pathway completeness summary across 44 species.
-- `data/concordance_scores.tsv`: 65 rows; cross-organism fitness concordance per ortholog group.
-- `data/phylogenetic_breadth.tsv`: 30,756 rows; taxonomic breadth per gene cluster.
-- `data/biogeographic_profiles.tsv`: 31 rows; species-level environmental profiles.
-- `data/carrier_genome_map.tsv`: 8,139 rows; gene cluster to carrier genome mapping.
-- `data/carrier_noncarrier_tests.tsv`: 151 rows; within-species carrier vs non-carrier test results.
-- `data/lab_field_concordance.tsv`: 47 rows; pre-registered lab–field concordance test results.
-- `data/nmdc_validation.tsv`: 105 rows; NMDC abiotic correlation tests (7 score types × 15 abiotic variables).
-- `data/nmdc_trait_validation.tsv`: 456 rows; NMDC trait–condition correlation results (7 pre-registered + 449 exploratory).
-- `data/scoring_all_dark.tsv`: 17,344 rows; full scoring for all strong/essential dark genes.
-- `data/prioritized_candidates.tsv`: 100 rows; top 100 ranked candidates with hypotheses and experiments.
-- `data/h1b_test_results.tsv`: 1 row; H1b formal test results (Fisher's exact, chi-squared).
-- `data/annotated_control_concordance.tsv`: 490 rows; annotated ortholog-group concordance scores for the null comparison.
-- `data/gene_neighbor_context.tsv`: 57,011 rows; gene neighbor profiles for all dark genes (operon predictions, functional keywords).
-- `data/essential_dark_scored.tsv`: 9,557 rows; essential dark genes scored across 5 dimensions.
-- `data/essential_prioritized_candidates.tsv`: 50 rows; top 50 essential dark-gene candidates with CRISPRi experiments.
-- `data/scoring_sensitivity_nb05.tsv`: 6 rows; NB05 scoring sensitivity analysis (6 weight configurations).
-- `data/scoring_sensitivity_nb07.tsv`: 6 rows; NB07 scoring sensitivity analysis (6 weight configurations).
-- `data/conserved_neighborhoods.tsv`: 21,011 rows; per-pair cross-species synteny conservation scores.
-- `data/cofit_validated_operons.tsv`: 32,075 rows; per-pair co-fitness validation of operon predictions.
-- `data/improved_candidates.tsv`: 300 rows; re-scored top candidates (200 fitness-active + 100 essential) with synteny and co-fitness evidence.
-- `data/experimental_roadmap.tsv`: 30 rows; evidence-weighted organism experiment priorities.
-- `data/dark_gene_census_full.tsv`: 57,011 rows; full darkness-spectrum census with tier, evidence flags and composite score.
-- `data/minimum_covering_set.tsv`: 16,488 rows; gene-to-organism assignments from greedy weighted set cover.
-- `data/experimental_action_plan.tsv`: 42 rows; per-organism experiment recommendations (targeted vs broad screen).
-- `data/og_id_root_propagation.tsv`: 7,898 rows; OG_id → root_og propagation mapping (recovers 5,206 additional dark genes).
-- `data/dark_gene_classes.tsv`: 57,011 rows; per dark gene taxonomic_tier, hypothesis_status, importance_score and evidence_summary.
-- `data/og_importance_ranked.tsv`: 11,774 rows; all ortholog groups ranked by importance (conservation × ignorance).
-- `data/conservation_covering_set.tsv`: 42 rows; ordered organism list with cumulative coverage for high-importance ortholog groups.
-- `data/conservation_experiment_plans.tsv`: 42 rows; per-organism experimental plans with tier × hypothesis breakdowns.
-- `data/extended_tractable_organisms.tsv`: 73 rows; 48 Fitness Browser + 25 literature-curated organisms with TnSeq/CRISPRi tractability scores.
-- `data/non_fb_genus_og_coverage.tsv`: 53,970 rows; genus-level dark-gene ortholog-group coverage for 24 non-Fitness-Browser genera from the full pangenome query.
-- `data/extended_covering_set.tsv`: 50 rows; extended covering set from the 73-organism pool, with organism ordering, coverage and phylum breakdown.
-- `data/gapmind_domain_matched.tsv`: 42,239 rows; domain-compatible dark-gene candidates matched to gapped pathways by EC, Pfam or keyword (gene–pathway matches, not 42,239 distinct dark genes).
-- `data/robust_ranks_fitness.tsv`: 17,344 rows; per-gene rank ranges across 6 weight configurations (fitness-active).
-- `data/robust_ranks_essential.tsv`: 9,557 rows; per-gene rank ranges across 6 weight configurations (essential).
-- `data/scoring_species_count_variant.tsv`: 17,344 rows; species-count scoring variant with original vs adjusted ranks.
-- `data/og_pangenome_distribution.tsv`: 11,774 rows; per root_og species/phyla/class/order/family/genus counts from the full 27,690-species pangenome (species range 1–27,482).
-- `data/og_pangenome_distribution_fb_only.tsv`: 11,774 rows; backup of the original Fitness Browser-only distribution (species range 1–33).
-- Notebook `11b_extended_conservation.ipynb`: full-pangenome Spark query exploding eggNOG_OGs across 93.5M annotations, plus OG_id propagation for extended dark-gene coverage.
-- Notebook `11c_extended_covering_set.ipynb`: genus-level pangenome query for 25 non-Fitness-Browser organisms and an extended covering set with 73 candidates (50 selected, 6 phyla, 98.7% coverage); this 98.7% is ortholog-group coverage, not importance-weighted priority.
+### Overall concordance rate
 
-## Caveats and Limitations
+Genomes that carry a dark gene were enriched in the environments predicted by the gene's lab fitness phenotype in 29/47 (61.7%) testable clusters. The mapping from Fitness Browser (FB) condition classes to environment categories was pre-registered. The report states that this exceeds chance. It also presents the framework as a new way to connect lab fitness phenotypes to environmental biogeography through pangenome carrier analysis. [src: functional_dark_matter]
 
-Environmental metadata are sparse: AlphaEarth embeddings cover only 28% of genomes (83K/293K), and NCBI isolation-source metadata are inconsistent, limiting the power of biogeographic tests. NMDC validation is genus-level (mapping NMDC taxon columns to pangenome genera via ncbi_taxid) and may miss species-specific dark-gene signals, only 5 of 6 carrier genera were matched, and common genera such as *Pseudomonas*, *Klebsiella*, and *Bacteroides* may generate broad correlations with abiotic variables independent of specific dark-gene functions; the report says the high significance rate (76/105) likely reflects the dominance of such common genera in both datasets. [src: functional_dark_matter]
+Two statistical tests give different strengths of support:
+- A one-sided binomial test of 29/47 against p = 0.5 gave p = 0.072. The report calls this marginal, and the Wilson score 95% CI of [0.474, 0.742] includes 0.50. [src: functional_dark_matter]
+- Fisher's combined probability across all 47 individual Fisher's exact tests gave p = 0.031. The report says this is stronger aggregate evidence that the concordance is non-random. [src: functional_dark_matter]
 
-The 57,011 dark-gene count likely overestimates true functional darkness because annotations may exist in databases or releases not checked, such as UniProt, InterPro or recent NCBI updates. Module predictions, which cover 6,142 dark genes in the integrated census and are reported as 6,691 in a later project-specific accounting, are guilt-by-association inferences rather than direct experimental validation; the "high confidence" label in prioritization reflects evidence convergence, not experimental proof. [src: functional_dark_matter]
+By class, concordance was strongest for pH-related genes (100%, n=4) and nitrogen-source genes (78%, n=9). [src: functional_dark_matter]
 
-Fitness Browser condition coverage is uneven, and MR-1 has 121 historical conditions; organisms with deeper condition coverage can therefore produce more specific phenotypes and receive higher prioritization scores. The GapMind analysis is limited to amino-acid biosynthesis and carbon-utilization pathways, identifies organism-level co-occurrence rather than direct gene-to-step assignments, and does not address signaling, regulation, or structural functions comprehensively. Curated pathway–enzyme domain matching (EC prefix, Pfam family and keyword compatibility) partially addresses the gene-to-step gap, identifying 42,239 domain-compatible gene–pathway candidates including 5,398 high-confidence EC matches, but full gene-to-step validation would require AlphaFold structure prediction or experimental enzymology. [src: functional_dark_matter]
+### Individual clusters reaching FDR < 0.2
 
-Essential genes are penalized in fitness-centric scoring because they lack viable transposon mutants, no `genefitness` rows, and no differential fitness magnitudes; the separate essential-gene prioritization partly corrects this bias but relies on neighborhood and domain inference. None appear in the NB05 top 100 because dimension 1 (fitness importance) scores them at the essentiality bonus floor and dimension 6 (experimental tractability) penalizes them for being non-knockable. The neighborhood heuristic uses a five-gene window, same-strand orientation, and gaps of no more than 300 bp, whereas tools such as DOOR, STRING, and EFI-GNT use broader taxonomic and multimodal evidence. Cross-species synteny validation across 48 Fitness Browser genomes and co-fitness confirmation add to the positional heuristic, but the analysis still lacks gene-fusion detection, regulatory-element analysis and broad taxonomic sampling. [src: functional_dark_matter]
+Six clusters reached FDR < 0.2. [src: functional_dark_matter] Each row gives |fit|, the expected environments, the share of carriers and of non-carriers in those environments, the odds ratio (OR), and the FDR.
 
-The NMDC trait correlations are vulnerable to compositional coupling: 441/449 exploratory tests were significant despite only 7/7 pre-registered trait directions being the meaningful directional metric. A full sample-label permutation test remains future work requiring Spark access to raw per-sample matrices. Partial null approximations instead give a sign test of p = 0.0078 for the 7/7 pre-registered trait directions and p = 0.0625 for the 4/4 pre-registered abiotic directions, which the report says confirms non-random directionality; Fisher's combined probability across all 11 pre-registered tests of p ≈ 0; and an inflation factor of ~20× for exploratory tests (441/449 significant versus 22.5 expected), which quantifies the compositional coupling. The report adds that these NMDC correlations demonstrate ecological co-occurrence rather than causal gene–phenotype links. Likewise, the 29/47 lab–field concordance rate has a one-sided binomial p = 0.072, and equivalent annotated-accessory-gene controls were not run through the complete biogeographic pipeline. [src: functional_dark_matter]
+| Organism | Gene | Phenotype | \|fit\| | Expected environments | Carriers | Non-carriers | OR | FDR |
+|---|---|---|---|---|---|---|---|---|
+| K. oxytoca | BWI76_RS15525 | carbon | 2.3 | soil, freshwater, plant | 14.3% | 2.5% | 6.6 | 0.069 [src: functional_dark_matter] |
+| K. oxytoca | BWI76_RS15535 | carbon | 2.2 | soil, freshwater, plant | 14.3% | 2.5% | 6.6 | 0.069 [src: functional_dark_matter] |
+| P. putida N2C3 | AO356_12450 | carbon | 2.1 | soil, freshwater, plant | 62.5% | 0% | inf | 0.093 [src: functional_dark_matter] |
+| P. putida N2C3 | AO356_11255 | nitrogen | 3.4 | soil, freshwater, wastewater | 80.0% | 8.3% | 44.0 | 0.093 [src: functional_dark_matter] |
+| P. putida N2C3 | AO356_25185 | anaerobic | 2.7 | soil, freshwater, animal | 55.6% | 0% | inf | 0.178 [src: functional_dark_matter] |
+| P. putida N2C3 | AO356_24150 | nitrogen | 3.0 | soil, freshwater, wastewater | 55.6% | 0% | inf | 0.178 [src: functional_dark_matter] |
 
-The prioritization weights are expert-assigned and exact ranks are sensitive to them. Overall rank correlations remained ρ > 0.93 across six alternative configurations, but only 32/50 (64%) of the original fitness-active top 50 remained under conservation-dominant or drop-tractability settings, while essential-gene top-50 retention was 18/50 (36%) when tractability was dropped and 24/50 (48%) when neighbor context was dropped. Across all 6 fitness-active weight configurations, 18 genes remain in the top 50 and 35 in the top 100 regardless of weight choice; for essential genes, 6 remain always-top-50 and 19 always-top-100. The report calls these always-top candidates the most defensible targets for experimental follow-up. Robust rank indicators, namely rank-range distributions, a min/max rank scatter and always-top-50 candidates by organism, are plotted in `fig29_robust_ranks.png`. [src: functional_dark_matter]
+AO356_11255 is the project's top candidate and shows the clearest signal. Its strong nitrogen-utilization fitness matches the soil, freshwater and wastewater origin of its carrier genomes. [src: functional_dark_matter] See [[entities/pseudomonas-putida]].
 
-The Fitness Browser’s 77% Pseudomonadota composition (37/48 organisms) limits cross-phylum inference. The extended covering set, which incorporates 25 non-Fitness-Browser organisms from Bacillota, Actinomycetota and Campylobacterota, improves coverage from 4 to 6 phyla, but non-Fitness-Browser ortholog-group coverage is estimated at the genus level and may overestimate individual-organism coverage; these organisms also lack Fitness Browser condition profiles and therefore support broad screens rather than condition-specific experiments. Bacillota organisms (*B. subtilis*, *S. aureus*) were not selected by the covering-set algorithm because their ortholog groups are subsets of coverage provided by Pseudomonadota, despite their value for studying genes in native Gram-positive contexts. [src: functional_dark_matter]
+### Condition–environment mappings
 
-## Future Directions
+The research plan specified 7 condition–environment mappings, including osmotic, temperature and oxidative stress. The implementation used 6 mappings: stress (consolidating metal, osmotic and oxidative), carbon source, nitrogen source, pH, motility and anaerobic. Stress was consolidated because the FB `expGroup` field records broad stress and does not subdivide it. Motility and anaerobic classes were added because they were prominent among dark genes with strong fitness effects. [src: functional_dark_matter]
 
-The report proposes a dual-route experimental campaign, none of it yet run. Route A (NB09, evidence-weighted) identifies 42 organisms covering 95% of composite priority and would start with MR-1 stress/nitrogen screens and *E. coli* CRISPRi for targeted hypothesis testing. Route B (NB11, conservation-weighted) identifies 42 organisms covering 95.6% of importance-weighted priority and would start with *S. meliloti*, *P. putida* and MR-1 broad phenotypic screens for novel function discovery. The two routes share 39 organisms; the report calls them complementary, with Route A producing mechanistic insights for genes with hypotheses and Route B discovering functions for broadly conserved true knowledge gaps. These priority percentages use different denominators from the 98.7% ortholog-group coverage of the extended covering set. [src: functional_dark_matter]
+### Interpretation
 
-For targeted validation, the report says the top 5 fitness-active candidates (4 in MR-1, 1 in *P. putida* N2C3) are immediately testable via RB-TnSeq under their predicted condition classes. The specific targets are AO356_11255 (D-alanyl-D-alanine carboxypeptidase prediction, EamA domain), to be tested under nitrogen limitation; MR-1 202463 (YGGT domain, T5 Dawn, composite score 0.698), to be tested under multiple stress conditions; and the MR-1 K03306 paralog family 199738/203545/202450, to be tested under nitrogen limitation with single/double mutant comparisons. The functional labels are predictions to be tested. [src: functional_dark_matter]
+The report reads the 61.7% concordance, together with 4/4 confirmed predictions from the NMDC data, as showing that genes important under stress in the lab tend to come from organisms found in stressful environments. It concludes that this validates fitness data as a proxy for ecological function. It also says the NMDC signal is inflated by compositional coupling, and it rests the inference on directional concordance across independent datasets. [src: functional_dark_matter] See [[concepts/compositional-coupling-in-metagenomic-validation-of-carrier-abundance]].
 
-For CRISPRi validation of essential dark genes, the top 50 essential candidates (NB07) include specific CRISPRi experiment designs. The highest-priority targets are Keio:14796 (YbeY domain, score 0.875, predicted ion transport), MR-1:200382 (RimP_N/DUF150_C, score 0.874, predicted ribosome assembly) and Koxy:BWI76_RS08540 (OmpA/TIGR02802, score 0.865, predicted cell division). The covering set assigns 8,900 essential genes to specific organisms for CRISPRi-based approaches. [src: functional_dark_matter]
+### Limits
 
-The report proposes AlphaFold2 structure prediction for the top 100 candidates and especially the 1,853 T5 Dawn genes (nearly characterized), saying it could confirm functional hypotheses and distinguish between DUF families. It says the 4,273 T1 Void genes, which lack all evidence, would particularly benefit from structure-based function prediction as the only remaining computational inference strategy; such predictions would remain computational, not experimental validation. [src: functional_dark_matter]
+Equivalent null controls were not run for the biogeographic and lab–field concordance analyses. A full null comparison with annotated accessory genes through the same biogeographic pipeline would further strengthen rejection of the null hypothesis (H0). It requires Spark carrier-genome queries. [src: functional_dark_matter]
 
-The NMDC dataset includes proteomics (346K observations) and metabolomics (3.1M observations) that were not used in this project. The report proposes correlating dark-gene carrier abundance with metabolite or protein profiles as potentially more direct functional evidence than abiotic correlations alone; this is a proposed integration, not a reported result. [src: functional_dark_matter]
+## NMDC independent validation of abiotic and trait predictions
 
-The report's future-directions list describes expanding the covering set beyond Fitness Browser organisms as still pending: the current covering sets draw only from 48 Fitness Browser organisms, which are 77% Pseudomonadota, and the extended tractable-organism list (`data/extended_tractable_organisms.tsv`) curates 25 additional organisms with published TnSeq/CRISPRi resources from Bacillota (6), Actinomycetota (2), Campylobacterota (2) and additional Pseudomonadota (15). Incorporating them into Route B's conservation-weighted covering set would enable experimental characterization of kingdom-level OGs (55.9% of dark gene OGs) in their native Gram-positive, Actinobacterial and Campylobacterial contexts, and the passage says this requires a pangenome Spark query mapping each organism's genes to dark-gene root_ogs, an extension of the NB11b pipeline. This conflicts with the report's own output inventory, which lists the genus-level query and an extended covering set (`11c_extended_covering_set.ipynb`, `data/extended_covering_set.tsv`); the report does not reconcile the two. [src: functional_dark_matter]
+The report tested its lab-field concordance result against independent NMDC metagenomes. All 4 testable pre-registered abiotic predictions and all 7 pre-registered trait predictions were confirmed. The report treats the abiotic confirmations as independent, but it says compositional coupling inflates the broader signal. [src: functional_dark_matter] The pre-registered directional tests are the strongest evidence here. See [[concepts/compositional-coupling-in-metagenomic-validation-of-carrier-abundance]] and [[concepts/concordance-between-laboratory-fitness-phenotypes-and-field-environments-of-gene-carriers]].
 
-The report also proposes publishing the darkness-spectrum census (`dark_gene_census_full.tsv`) and the experimental action plan as a community resource for bacterial functional genomics, so other labs could target specific organisms, tiers or condition classes; publication is proposed, not reported as completed. [src: functional_dark_matter]
+### Taxonomy bridge
+
+The validation used a two-tier taxonomy bridge, gtdb_metadata ncbi_taxid with a taxonomy_dim fallback. It mapped 5 of 6 dark-gene carrier genera to 47 NMDC taxon columns across 6,365 metagenomic samples. The mapping works at genus level and may miss species-specific dark-gene signals. [src: functional_dark_matter]
+
+### Abiotic predictions
+
+All 4 testable pre-registered predictions were confirmed. The report calls these independent because the NMDC samples are entirely separate from the pangenome-based carrier analysis. [src: functional_dark_matter] Each correlation was in the expected direction:
+
+| Carrier class | NMDC variable | Spearman rho | n | FDR |
+|---|---|---|---|---|
+| nitrogen source | total nitrogen content | +0.109 | 1,231 | 2.3e-4 [src: functional_dark_matter] |
+| nitrogen source | ammonium nitrogen | +0.231 | 1,230 | 8.0e-16 [src: functional_dark_matter] |
+| pH | pH | +0.157 | 4,366 | 7.4e-25 [src: functional_dark_matter] |
+| anaerobic | dissolved oxygen | -0.298 | 272 | 1.5e-6 [src: functional_dark_matter] |
+
+Beyond these, 76 of 105 total Spearman tests reached FDR < 0.05 (72.4%). The report attributes this high rate likely to confounding. The carrier genera (Pseudomonas, Klebsiella, Bacteroides) are abundant and ubiquitous, so they correlate broadly with abiotic variables whatever the condition class. It calls the 4/4 pre-registered rate the more meaningful metric, because it tests specific directional hypotheses. A further limit is that only 5 of 6 carrier genera matched, and common genera dominate both datasets. [src: functional_dark_matter]
+
+### Trait-condition predictions
+
+Using the same genus bridge, the report correlated carrier-genus abundance with community functional trait scores from NMDC trait_features (76 functional_group columns across 6,365 samples). All 7 pre-registered predictions were confirmed at FDR < 10⁻²¹. [src: functional_dark_matter] The quotes name six of the correlations (the list is partial):
+
+- Nitrogen-source carriers correlated with nitrogen_fixation (ρ=0.60) [src: functional_dark_matter] and nitrate_denitrification (ρ=0.52). [src: functional_dark_matter]
+- Carbon-source carriers correlated with aerobic_chemoheterotrophy (ρ=0.73) [src: functional_dark_matter] and fermentation (ρ=0.59). [src: functional_dark_matter]
+- Anaerobic carriers correlated with fermentation (ρ=0.59) [src: functional_dark_matter] and iron_respiration (ρ=0.45). [src: functional_dark_matter]
+
+An additional 441/449 exploratory tests reached FDR < 0.05. The report says these correlations likely reflect compositional coupling, not independent gene-phenotype validation. Genera abundant in a sample contribute to both carrier abundance and community trait scores. They show ecological co-occurrence, not causal gene-phenotype links. [src: functional_dark_matter]
+
+### Null approximations
+
+The report's NB10 analysis gives partial null approximations:
+- A sign test on 7/7 correct trait directions gives p = 0.0078, supporting non-random directional hypotheses. [src: functional_dark_matter]
+- A sign test on 4/4 abiotic directions gives p = 0.0625. [src: functional_dark_matter]
+- Fisher's combined probability across all 11 pre-registered tests gives p ≈ 0. [src: functional_dark_matter]
+- An inflation factor of ~20× for the exploratory tests (441/449 significant vs. 22.5 expected) quantifies the compositional coupling. [src: functional_dark_matter]
+
+### Overall reading
+
+The report says the NMDC correlations provide community-level corroboration across 6,365 metagenomic samples. It says they independently validate the lab-field concordance, with 4/4 pre-registered predictions confirmed. It also states that, although compositional coupling inflates the signal, the directional concordance across independent datasets supports the inference that lab fitness phenotypes reflect real ecological function. [src: functional_dark_matter]
+
+### Caveats and open work
+
+- The 4/4 abiotic sign test (p = 0.0625) is not below 0.05. [src: functional_dark_matter]
+- A full NMDC permutation test that shuffles sample labels remains future work. It needs Spark access to raw per-sample matrices. [src: functional_dark_matter]
+- The report did not use NMDC proteomics (346K observations) or metabolomics (3.1M observations). [src: functional_dark_matter] It proposes correlating carrier abundance with metabolite or protein profiles, which could give more direct functional evidence than abiotic correlations alone. [src: functional_dark_matter]
+- Genus-level mapping may miss species-specific signals. [src: functional_dark_matter]
+
+## Top 100 prioritized fitness-active dark gene candidates
+
+The report scored 17,344 dark genes on 6 evidence axes (fitness importance, cross-organism conservation, functional inference quality, pangenome distribution, biogeographic signal and experimental tractability) and ranked them. Its "high confidence" label reflects evidence convergence, not experimental proof. [src: functional_dark_matter]
+
+### Scoring and composition of the top 100
+
+The composite score used 6 weighted dimensions, each scored 0–1. The top 100 candidates have scores of 0.624–0.715 and come from 22 organisms. Shewanella MR-1 contributes 25 candidates, Pseudomonas putida N2C3 contributes 18 and Marinobacter contributes 9. [src: functional_dark_matter]
+
+Of the top 100, 82 have high-confidence functional hypotheses supported by 3+ evidence types. Also, 85 have module-based function predictions and 97 have domain annotations. The report says 82% have testable functional hypotheses with specific experimental protocols. [src: functional_dark_matter]
+
+The report cross-checked the top 100 against Paramvir Dehal's prior module-based predictions. Existing predictions covered 85 of the 100, and all agreed with the report's independent inference, which the report calls strong orthogonal validation. The report says that convergence of fitness phenotype, conservation, co-regulation, domain structure, gene neighborhood and cross-organism concordance picks out dark genes that are both important and interpretable. [src: functional_dark_matter]
+
+### The top 20
+
+| Rank | Organism | Gene | \|fit\| (condition) | Module prediction | Domains | Status | Score |
+|---|---|---|---|---|---|---|---|
+| 1 | P. putida N2C3 | AO356_11255 | 3.4 (nitrogen) | D-Ala-D-Ala carboxypeptidase | EamA | accessory | 0.715 [src: functional_dark_matter] |
+| 2 | Shewanella MR-1 | 202463 | 6.4 (stress) | PF01145 | YGGT | core | 0.698 [src: functional_dark_matter] |
+| 3 | Shewanella MR-1 | 199738 | 5.5 (nitrogen) | K03306 | Gcw_chp, TIGR02001 | core | 0.698 [src: functional_dark_matter] |
+| 4 | Shewanella MR-1 | 203545 | 4.0 (nitrogen) | K03306 | DUF4124 | core | 0.694 [src: functional_dark_matter] |
+| 5 | Shewanella MR-1 | 202450 | 3.9 (nitrogen) | K03306 | Gly_transporter | core | 0.693 [src: functional_dark_matter] |
+| 6 | P. putida N2C3 | AO356_18320 | 3.8 (motility) | PF00460 | MotY_N, OmpA | core | 0.689 [src: functional_dark_matter] |
+| 7 | P. fluorescens N1B4 | Pf1N1B4_3696 | 3.7 (pH) | PF00361 | DUF3108 | core | 0.687 [src: functional_dark_matter] |
+| 8 | Shewanella MR-1 | 201124 | 5.0 (nitrogen) | PF01144 | HgmA_N, HgmA_C | core | 0.685 [src: functional_dark_matter] |
+| 9 | P. putida N2C3 | AO356_15270 | 5.6 (carbon) | PF02589 | LrgB | core | 0.685 [src: functional_dark_matter] |
+| 10 | Shewanella MR-1 | 203247 | 4.6 (stress) | PF01145 | GBBH-like_N | core | 0.685 [src: functional_dark_matter] |
+| 11 | Shewanella MR-1 | 203720 | 4.5 (nitrogen) | none | Ser_hydrolase | core | 0.680 [src: functional_dark_matter] |
+| 12 | Marinobacter | GFF2506 | 3.4 (stress) | ArnT/PqaB | AsmA_2, DUF3971 | core | 0.678 [src: functional_dark_matter] |
+| 13 | Shewanella MR-1 | 203026 | 3.5 (carbon) | none | AFG1_ATPase | core | 0.677 [src: functional_dark_matter] |
+| 14 | Marinobacter | GFF1827 | 3.7 (stress) | PF01145 | Bax1-I | core | 0.676 [src: functional_dark_matter] |
+| 15 | Shewanella MR-1 | 201809 | 4.4 (stress) | none | PG_binding_3, Glyco_hydro_108 | core | 0.674 [src: functional_dark_matter] |
+| 16 | Shewanella MR-1 | 201731 | 4.0 (motility) | TIGR00254 | ZapC | core | 0.674 [src: functional_dark_matter] |
+| 17 | Marinobacter | GFF1367 | 5.7 (stress) | PF00270 | IMS | core | 0.672 [src: functional_dark_matter] |
+| 18 | Shewanella MR-1 | 202474 | 7.1 (carbon) | PF00460 | YggL_50S_bp | core | 0.672 [src: functional_dark_matter] |
+| 19 | P. putida N2C3 | AO356_17245 | 3.6 (stress) | K00763 | Biotin_lipoyl, HlyD | core | 0.671 [src: functional_dark_matter] |
+| 20 | P. putida N2C3 | AO356_08210 | 4.0 (stress) | K03808 | DUF3426, zinc_ribbon | core | 0.670 [src: functional_dark_matter] |
+
+### Patterns among the leaders
+
+Three patterns stand out in the top 10. [src: functional_dark_matter]
+
+- MR-1 genes 199738, 203545 and 202450 all carry K03306 module predictions with different domain architectures. The report reads them as paralogous members of a conserved nitrogen-responsive system. [src: functional_dark_matter]
+- MR-1 genes 202463 and 203247 both predict PF01145 under stress. The report reads this as a stress-responsive membrane protein family (YGGT/GBBH-like). [src: functional_dark_matter]
+- AO356_11255 is the only accessory gene in the top 10. It has the strongest biogeographic signal, with lab-field OR = 44 (odds ratio) and an NMDC nitrogen correlation. [src: functional_dark_matter]
+
+The report's candidate table adds a hypothesis for each leader:
+
+- AO356_11255 is hypothesized to be a D-alanyl-D-alanine carboxypeptidase (EC 3.4.16.4), supported by a module prediction, the EamA domain and the biogeographic signal. [src: functional_dark_matter]
+- Gene 202463 is hypothesized to be a stress-responsive membrane protein. Its |fit| is 6.4 under stress, and it has a YGGT domain and a co-regulated module. [src: functional_dark_matter]
+- Gene 199738 is hypothesized to belong to the K03306 family (nitrogen metabolism). Comparing its mutants with those of paralogs 203545 and 202450 would test functional redundancy. [src: functional_dark_matter]
+- Gene 203545 shares a module with 199738 but has a different domain, which suggests subfunctionalization. [src: functional_dark_matter]
+- Gene 202450 is the third K03306 paralog, and its glycine transporter domain suggests a nitrogen/amino acid link. [src: functional_dark_matter]
+
+### Caveats
+
+MR-1's 25 of 100 top candidates reflect its deep condition coverage (121 conditions), which the report treats as a consequence of coverage rather than inherent biology. More generally, not all 48 Fitness Browser organisms were tested under the same conditions. Organisms with more conditions produce more specific phenotypes, so the scoring is biased toward them. The "high confidence" label reflects evidence convergence, not experimental proof. [src: functional_dark_matter]
+
+## Hypothesis tests and robustness of dark gene rankings to scoring weights
+
+The report tested its main hypotheses about dark genes and checked how far its gene rankings depend on arbitrary scoring weights. It judges H1 partially supported and H0 partially rejected, because dark genes with strong fitness effects show non-random patterns across several evidence dimensions. [src: functional_dark_matter] One sub-hypothesis (H1b) was rejected. Rankings are stable in overall order but less stable in their specific top lists, so only some candidates are robust.
+
+### H1a: functional coherence
+
+The report calls H1a supported. 6,142 dark genes co-regulate with annotated genes in ICA modules. The report also states that 85/100 top candidates have module-based function predictions. It identifies the guilt-by-association approach from the `fitness_modules` project as its single strongest inference layer. [src: functional_dark_matter] See [[concepts/function-prediction-for-uncharacterized-genes-by-guilt-by-association-and-ortholog-transfer]].
+
+### H1b: stress genes and accessory status
+
+H1b predicted that stress-condition dark genes would be more accessory than carbon/nitrogen genes. Fisher's exact test (n=7,491 dark genes) rejected this. The effect ran the opposite way: 23.0% of stress genes were accessory, against 25.5% of carbon/nitrogen genes (OR=1.15, p=0.013). The report reads this as showing that condition specificity and pangenome conservation are related in a more complex way than a simple stress=accessory, metabolism=core model. [src: functional_dark_matter] See [[concepts/phylogenetic-breadth-and-pangenome-conservation-of-dark-genes]].
+
+### Robustness to scoring weights
+
+Overall rankings are robust to weights, but specific top lists are only moderately so. Rank correlations stayed high (ρ > 0.93) across 6 alternative weight configurations. The report's limitations section gives the same result for the NB05 and NB07 sensitivity analyses. Both prioritization frameworks use arbitrary expert-assigned weights. Top-50 lists are moderately sensitive, with 64% retention under conservation-dominant weighting. The report advises treating rankings as approximate and focusing on genes that stay in the top tier across weight schemes. [src: functional_dark_matter]
+
+| Analysis | Configuration | Original top-50 retained |
+|---|---|---|
+| NB05 (fitness-active) | conservation-dominant | 32/50 (64%) [src: functional_dark_matter] |
+| NB05 (fitness-active) | drop tractability | 32/50 (64%) [src: functional_dark_matter] |
+| NB07 (essential) | drop tractability | 18/50 (36%) [src: functional_dark_matter] |
+| NB07 (essential) | drop neighbor context | 24/50 (48%) [src: functional_dark_matter] |
+
+The reported retention rates are for NB05 (fitness-active) and NB07 (essential), respectively. [src: functional_dark_matter] See [[concepts/essential-genes-as-a-blind-spot-of-transposon-fitness-screens]].
+
+### Always-top candidates
+
+Some genes stay at the top whatever the weights. Across all 6 fitness-active weight configurations in NB10, 18 genes remain in the top 50 and 35 remain in the top 100. For essential genes, 6 are always in the top 50 and 19 always in the top 100. The report calls these "always-top" candidates the most defensible targets for experimental follow-up. [src: functional_dark_matter]
+
+## Essential dark genes and CRISPRi-oriented prioritization
+
+The report found that essential dark genes, those with no viable transposon mutants, make up 55% of the experimentally actionable dark matter but score poorly in its fitness-centric framework. It therefore ranked them separately using evidence that does not depend on fitness data. It proposed CRISPRi knockdown as an experimental path that transposon mutagenesis cannot provide. The rankings and functional hypotheses are leads from genomic proximity, not validated assignments. [src: functional_dark_matter] See also [[concepts/essential-genes-as-a-blind-spot-of-transposon-fitness-screens]].
+
+### Why essential dark genes need their own ranking
+
+Of the 17,344 scored dark genes, 9,557 (55%) are essential. They are invisible to standard RB-TnSeq, because no viable mutants exist and they have zero rows in genefitness. The report calls them the majority (55%) of phenotype-bearing dark genes and says fitness-based scoring systematically misses them. [src: functional_dark_matter]
+
+None of them appear in the NB05 top 100. With no fitness rows, fitness importance sits at the essentiality bonus floor. The experimental tractability dimension also penalizes them as non-knockable. The report therefore scored them separately, so that they are not penalized for fitness data they structurally cannot have. This separate scoring is NB07. [src: functional_dark_matter]
+
+### The five-dimension scoring
+
+NB07 ranked all 9,557 essential dark genes on five dimensions that do not need fitness magnitudes. The weights are gene neighbor context (0.25), cross-organism conservation (0.20), phylogenetic breadth (0.20), domain annotations (0.15) and CRISPRi tractability (0.20). [src: functional_dark_matter]
+
+The top 50 candidates score 0.740–0.875 and span 15 organisms. These scores exceed the fitness-active top 100 scores of 0.624–0.715. The report attributes this to stronger conservation and neighborhood signals. [src: functional_dark_matter]
+
+### Gene neighborhood evidence and its limits
+
+Of 57,011 dark genes, 30,190 (52.9%) share a predicted operon with an annotated gene, using the same strand and a gap under 300 bp. This supports guilt-by-association hypotheses. [src: functional_dark_matter] See [[concepts/function-prediction-for-uncharacterized-genes-by-guilt-by-association-and-ortholog-transfer]].
+
+In the same set, 97.2% have an annotated gene within a 5-gene window. The report notes this rate is expected for any gene given the 75% genome-wide annotation rate, with P(≥1 annotated in 10 neighbors) > 99% by chance. [src: functional_dark_matter]
+
+The report calls the mean annotated neighbor fraction of 63.6% more informative. It is below the 75% baseline, which the report reads as dark genes co-localizing with other dark genes, consistent with unannotated operonic clusters. [src: functional_dark_matter]
+
+Proximity gives leads for experimental testing, not validated assignments. Published operon predictors (DOOR, ProOpDB) use signals beyond strand and gap distance. [src: functional_dark_matter]
+
+### Top candidates
+
+All top-50 candidates have high-confidence functional hypotheses derived from operon context. The report attributes their high scores to converging evidence. They have detectable domains and belong to widely conserved ortholog groups. They sit in conserved neighborhoods with annotated partners. They are in organisms amenable to CRISPRi. [src: functional_dark_matter]
+
+The top ten in the NB07 table:
+
+| Rank | Organism | Locus | Score | Domains | Operon context |
+|---|---|---|---|---|---|
+| 1 | E. coli Keio | 14796 | 0.875 | YbeY, TIGR00043 | ion transport + NTP hydrolase [src: functional_dark_matter] |
+| 2 | Shewanella MR-1 | 200382 | 0.874 | RimP_N, DUF150_C | tRNA-Met + NusA [src: functional_dark_matter] |
+| 3 | K. oxytoca | BWI76_RS08540 | 0.865 | OmpA, TIGR02802 | TolB + CpoB (cell division) [src: functional_dark_matter] |
+| 4 | P. putida N2C3 | AO356_29395 | 0.838 | Peptidase_M20 | ABC transporter + peptidase [src: functional_dark_matter] |
+| 5 | Shewanella MR-1 | 201473 | 0.835 | EarP, TIGR03837 | EF-P + flavodoxin [src: functional_dark_matter] |
+| 6 | E. coli Keio | 14768 | 0.833 | DUF493 | lipoate biosynthesis + PBP5 [src: functional_dark_matter] |
+| 7 | Shewanella MR-1 | 200359 | 0.833 | YbeY, TIGR00043 | CorC + PhoH [src: functional_dark_matter] |
+| 8 | P. putida | PP_1910 | 0.828 | YceD | 50S ribosomal L32 + PlsX [src: functional_dark_matter] |
+| 9 | P. putida | PP_5002 | 0.828 | GBBH-like_N | HslVU protease + PhaC1 [src: functional_dark_matter] |
+| 10 | E. coli Keio | 11474 | 0.825 | DUF4109 | tRNA-Met + translation [src: functional_dark_matter] |
+
+Each of these was assigned high hypothesis confidence in the table. [src: functional_dark_matter] A second table in the report gives the same top three with predicted roles:
+
+- **E. coli K-12 gene 14796:** conserved in 5+ phyla, in a synteny-confirmed operon, and predicted to mediate ion transport. [src: functional_dark_matter]
+- **S. oneidensis MR-1 gene 200382:** predicted to be a ribosome assembly factor in a conserved neighborhood. [src: functional_dark_matter] See [[entities/shewanella-oneidensis-mr-1]].
+- **K. oxytoca gene BWI76_RS08540:** predicted to act in cell division and conserved across Enterobacteriaceae. [src: functional_dark_matter]
+
+The report names these three as its highest-priority CRISPRi targets. [src: functional_dark_matter]
+
+### CRISPRi designs
+
+The report proposes CRISPRi knockdown for essential dark genes that lack viable knockouts, using neighborhood context, cross-species conservation and domain structure. [src: functional_dark_matter] See [[entities/crispr-interference-knockdown]].
+
+Each top candidate carries a design with target organism, sgRNA target, growth condition, expected phenotype and validation strategy. For the #1 candidate, Keio:14796, the report predicts ion transport from its operon with an annotated ion transport gene. It proposes CRISPRi knockdown in E. coli Keio on varied carbon and nitrogen sources, monitoring OD600 for growth defects. [src: functional_dark_matter]
+
+The covering set assigns 8,900 essential genes to specific organisms for CRISPRi-based approaches. [src: functional_dark_matter] See [[entities/greedy-weighted-set-cover-organism-selection]].
+
+## Gene neighborhood synteny and co-fitness validation of operon predictions
+
+Operon predictions in this report began as a single-genome positional heuristic. The report added two independent checks: cross-species synteny and co-fitness. Together they give 998 "double-validated" pairs. The synteny analysis uses only Fitness Browser (FB) organisms (48 genomes), and the report treats its conservation scores as lower bounds. [src: functional_dark_matter]
+
+### Why validation was added
+
+The earlier operon predictions (NB07) used a single-genome positional heuristic: a 5-gene window, same strand, and a gap of at most 300 bp. The next step (NB08) added two layers. Cross-species synteny asks whether the dark-gene/annotated-gene neighborhood is conserved across organisms. Co-fitness validation asks whether predicted operon partners have correlated fitness profiles across conditions. The report states that a pair seen together in 10 species is unlikely to be an accident. [src: functional_dark_matter] See [[concepts/function-prediction-for-uncharacterized-genes-by-guilt-by-association-and-ortholog-transfer]] for the wider inference framework.
+
+### Synteny results
+
+Most testable pairs have conserved neighborhoods, and conservation is nearly always intact when both orthologs are present. The test covered 21,011 dark gene–operon partner pairs. These are pairs with ortholog groups assigned to both genes, across up to 47 FB organisms. Of these, 17,058 pairs show conserved neighborhoods in at least one other organism. Of these, 10,150 pairs are conserved in ≥3 organisms, which the report calls STRING-like evidence of functional linkage. The median conservation score is 0.95. The report reads this to mean that when orthologs of a dark gene and its operon partner co-occur in another genome, they almost always remain neighbors. [src: functional_dark_matter]
+
+### Co-fitness results
+
+The co-fitness test used 32,075 non-essential operon pairs and the FB cofit table (top-20 partners, 13.6M rows). [src: functional_dark_matter] Scoring is tiered:
+
+| Evidence | Score |
+|---|---|
+| Mutual top-5 cofit | 1.0 [src: functional_dark_matter] |
+| One-directional top-5 | 0.75 [src: functional_dark_matter] |
+| Mutual top-20 with cofit > 0.5 | 0.50 [src: functional_dark_matter] |
+| One-directional top-20 | 0.25 [src: functional_dark_matter] |
+
+In total, 2,899 pairs show co-fitness evidence at rank ≤ 20. Of these, 1,129 are mutual top-5 cofit pairs, which the report calls the strongest possible co-expression signal from the FB. The report states that co-fitness-confirmed operons give the strongest functional inference for essential genes that lack direct fitness data. This sits awkwardly with a limit the report states: co-fitness is unavailable for essential genes, because with no viable mutants there are no fitness profiles. [src: functional_dark_matter] See [[concepts/essential-genes-as-a-blind-spot-of-transposon-fitness-screens]].
+
+### Combined evidence and re-ranking
+
+The report identifies 998 pairs as "double-validated", with both conserved synteny (>30%) and strong co-fitness (score ≥ 0.5). It calls these its highest-confidence functional predictions. It describes genes with conserved neighborhoods and correlated partner fitness as having the strongest guilt-by-association evidence. [src: functional_dark_matter]
+
+Adding this evidence improved scores for 10,757 fitness-active dark genes and 4,028 essential dark genes. Some candidates rose significantly in rank. The report states that re-scoring all 17,344 phenotype-bearing dark genes, which include 9,557 essential genes, produced 300 improved candidates (200 fitness-active and 100 essential) with evidence-weighted experimental recommendations. [src: functional_dark_matter]
+
+The evidence-weighted roadmap ranks [[entities/shewanella-oneidensis-mr-1|MR-1]] first, with 61 candidates (47 fitness-active and 14 essential), 83 synteny-validated pairs and 31 cofit-validated pairs. *P. putida* N2C3 follows with 35 candidates. *P. putida* follows with 24 candidates. Four experiments now achieve 45% coverage of the top 300 candidates. [src: functional_dark_matter]
+
+### Limits
+
+The synteny analysis uses a 5-gene window and FB organisms only (48 genomes). The report contrasts this with STRING v12 and EFI-GNT, which analyze thousands of genomes and use more sophisticated scoring, including gene fusion and shared phylogenetic profiles. STRING v12 combines genomic neighborhood, gene fusion, phylogenetic co-occurrence, co-expression and text mining across >14,000 organisms. EFI-GNT provides interactive genome neighborhood diagrams across all sequenced genomes with SSN-guided filtering. DOOR v2.0 uses intergenic distance, neighborhood conservation, phylogenetic distance and experimentally validated training sets across thousands of genomes. [src: functional_dark_matter]
+
+NB08 therefore still falls short of industry-standard tools. The report says its analysis lacks gene-fusion detection, regulatory-element analysis and broad taxonomic sampling that would improve prediction accuracy. It says its conservation scores should be treated as lower bounds, because true conservation rates are likely higher with broader taxonomic sampling. [src: functional_dark_matter]
+
+## Darkness spectrum tiers and Bakta reannotation of dark genes
+
+The report classifies all 57,011 dark genes into five darkness tiers and cross-references them against Bakta annotations of pangenome cluster representatives. Most dark genes carry some evidence, and Bakta gives product descriptions to most of the dark genes that have pangenome links. These are counts from a census and a database cross-reference. See [[concepts/census-and-evidence-depth-classification-of-functionally-dark-genes]] and [[entities/bakta]]. [src: functional_dark_matter]
+
+### Darkness spectrum tiers
+
+The tiers come from 6 binary evidence flags: domain annotation, ortholog group, function prediction, co-fitness partner, fitness/essentiality phenotype, and pangenome context. The spectrum classifies all 57,011 dark genes by evidence depth. Only 7.5% of dark genes are truly unknown, and the report concludes that most need targeted experiments rather than broad screens. It also reports that 92.5% of dark genes have at least some evidence and 39.5% have 3–4 converging evidence lines. [src: functional_dark_matter]
+
+| Tier | Name | Genes | Share | Meaning |
+|---|---|---:|---:|---|
+| T1 | Void | 4,273 | 7.5% | no evidence of any kind [src: functional_dark_matter] |
+| T2 | Twilight | 12,282 | 21.5% | single clue (domain or ortholog only) [src: functional_dark_matter] |
+| T3 | Dusk | 16,103 | 28.2% | two converging hints [src: functional_dark_matter] |
+| T4 | Penumbra | 22,500 | 39.5% | substantial evidence, testable hypotheses; 3–4 evidence lines [src: functional_dark_matter] |
+| T5 | Dawn | 1,853 | 3.3% | 5–6 evidence lines, nearly characterized [src: functional_dark_matter] |
+
+The report proposes this as a resource-allocation framework: T5 Dawn genes need confirmation, T4 Penumbra genes need targeted experiments, and T1 Void genes need broad screens. It claims the framework is absent from prior metagenomic surveys, which typically treat uncharacterized proteins as a single class. [src: functional_dark_matter]
+
+### Bakta reannotation
+
+The report cross-referenced Bakta v1.12.0 (DB v6.0) annotations for 132.5M pangenome cluster representatives against the 57,011-gene catalog. Of 39,532 dark genes with pangenome links, Bakta's PSC/PSCC pipeline reclassifies 33,105 (83.7%) as not hypothetical, assigning product descriptions where the Fitness Browser (FB) had only "hypothetical protein." This represents 58.1% of all dark genes. [src: functional_dark_matter]
+
+All 100 top prioritized candidates gain Bakta product descriptions. [src: functional_dark_matter] Examples:
+- Homogentisate 1,2-dioxygenase HmgA (MR-1 rank 8). [src: functional_dark_matter]
+- Cell division proteins ZapE/ZapC (MR-1 ranks 13/16). [src: functional_dark_matter]
+- N-acetylglucosamine kinase (MR-1 rank 26). [src: functional_dark_matter]
+- BolA family iron metabolism protein IbaG (Keio rank 31). [src: functional_dark_matter]
+
+The report interprets these annotations as independent validation of the experimental prioritization, which is an interpretation and not a measurement. Its explanation is that the dark genes with the strongest fitness effects tend to be annotated in UniProt but absent from the Fitness Browser's annotation vintage. [src: functional_dark_matter]
+
+Bakta's AMRFinderPlus assigns AMR annotations to 5 dark genes. [src: functional_dark_matter] They are:
+- MerF mercury resistance transport in Marinobacter. [src: functional_dark_matter]
+- YbtP yersiniabactin transporter in *K. oxytoca*. [src: functional_dark_matter]
+- Asr acid resistance protein in *K. oxytoca*. [src: functional_dark_matter]
+- HdeD-GI heat resistance membrane protein in *P. stutzeri*. [src: functional_dark_matter]
+- An S8 family peptidase in PV4. [src: functional_dark_matter]
+
+Among the 6,427 genes that remain hypothetical in both FB and Bakta, 79.4% gain UniRef50 links, 69.1% gain UniParc/UniRef100 links, and 62.4% gain RefSeq links. The report says these links give cross-reference paths for literature mining even without a product description. [src: functional_dark_matter]
+
+Adding `has_bakta_annotation` as a 7th evidence flag changes the darkness tier of 18,019 genes. The largest shifts are from T4 Penumbra to T5 Dawn, as genes gain their final missing evidence line. The tier counts in the table above use the 6-flag scheme. [src: functional_dark_matter]
+
+### Caveats and proposed next steps
+
+The 83.7% figure covers only the 39,532 dark genes with pangenome links. Across all dark genes the reclassified share is 58.1%. The T1 Void genes lack all evidence. The report says they would particularly benefit from structure-based function prediction, the only remaining computational inference strategy. It proposes AlphaFold2 structure predictions for the top 100 candidates and especially the 1,853 T5 Dawn genes, which could confirm functional hypotheses and distinguish DUF families. It also proposes publishing the census (`dark_gene_census_full.tsv`) and the experimental action plan as a community resource, so that other labs can target organisms, tiers, or condition classes that match their expertise. [src: functional_dark_matter]
+
+## Pangenome-scale conservation, phylogenetic breadth and hypothesis classes
+
+It prioritizes widespread families because they are conserved yet unannotated, and it ranks ortholog groups by a conservation × ignorance score. Its early eggNOG-based breadth classification could not separate candidates. A later analysis over the full 27,690-species GTDB r214 pangenome showed that over half of dark-gene ortholog groups (OG) are conserved across the kingdom. The evidence is computational. It comes from a Spark query that matches eggNOG_OGs annotations across 93.5M gene clusters to dark gene root OGs. [src: functional_dark_matter] See also [[concepts/phylogenetic-breadth-and-pangenome-conservation-of-dark-genes]].
+
+### Early breadth analysis (Fitness Browser scale)
+
+The early analysis mapped 30,756 dark gene clusters using conservation coverage limited to the Fitness Browser organisms. It did not cover the full 27,690-species pangenome, which the later NB11 query addressed. [src: functional_dark_matter] Some clusters are clade-restricted to a single phylum, and others are widespread across 3+ phyla. The report treats widespread families as the highest-priority unknowns, since they are conserved yet unannotated. [src: functional_dark_matter]
+
+This classification turned out to be coarse. 99.9% of dark gene clusters (30,721 of 30,756) map to "universal" breadth, meaning root-level eggNOG OGs present across domains of life, so it does not discriminate among candidates. The species-count metric counts pangenome species sharing the same root OG. It ranged from 1 to 33 species per OG (median=1, mean=2.2). The report first said this gave finer resolution than the universal/clade-restricted split. [src: functional_dark_matter]
+
+A supplementary scoring replaced binary breadth with the continuous metric min(n_species / 20, 1.0) × 0.5. Rankings stayed highly correlated with the original (Spearman ρ = 0.982). The top lists differed meaningfully: top-50 overlap was 62% and top-100 overlap was 58%. [src: functional_dark_matter]
+
+### Pangenome-scale conservation (NB11/NB11b)
+
+The report states that the coarse eggNOG breadth classification and the sparse, Proteobacteria-heavy 48-organism Fitness Browser (FB) sampling (37/48 Proteobacteria) fail to distinguish conservation among dark genes. The earlier evidence-weighted approach (NB09) limited conservation assessment to the 48 FB organisms. NB11 therefore queried the full 27,690-species GTDB r214 pangenome. NB11b used a Spark query to explode eggNOG_OGs annotations across 93.5M gene clusters. It matched the entries against 11,774 dark gene root OGs. [src: functional_dark_matter]
+
+OG_id propagation recovered an additional 5,206 dark genes (9.1%). It transfers root_og assignments within the same 48-organism ortholog group. Together the two steps raised pangenome conservation coverage from 32,791 (57.5%) to 37,997 (66.6%) dark genes. [src: functional_dark_matter]
+
+The report replaced the earlier 1-to-33 species range with a full-pangenome range of 1 to 27,482 species (median 135, mean 2,128). Phylum counts ranged from 1 to 142. The earlier species-count result is superseded. [src: functional_dark_matter]
+
+The 11,774 root OGs fall into 8 taxonomic tiers, based on the narrowest rank containing all member species. [src: functional_dark_matter] Shares of OGs by tier:
+
+- kingdom 55.9% [src: functional_dark_matter]
+- class 11.0% [src: functional_dark_matter]
+- family 10.5% [src: functional_dark_matter]
+- genus 6.9% [src: functional_dark_matter]
+- mobile 6.5% [src: functional_dark_matter]
+- phylum 4.8% [src: functional_dark_matter]
+- order 3.9% [src: functional_dark_matter]
+- species 0.5% [src: functional_dark_matter]
+
+Mobile elements are detected by phylogenetic patchiness, meaning presence in distant phyla but few species per phylum. At the gene level, across 57,011 dark genes including 19,014 FB-only fallback assignments, the tiers differ: kingdom 51.4%, species 29.8%, genus 6.2%, class 4.0%, family 3.5%, mobile 1.9%, phylum 1.9%, order 1.3%. [src: functional_dark_matter]
+
+The report concludes that over half of dark-gene OGs are pan-bacterial, spanning multiple phyla and thousands of species. It reads this as a fundamental limitation in understanding conserved biology, not a minor annotation gap. It also interprets broad conservation as likely fundamental and clade-restricted genes as likely niche-specific. This is an interpretation, not a measured result. [src: functional_dark_matter]
+
+### Hypothesis classes and prioritization
+
+Each dark gene OG is classified into one of three hypothesis status tiers. At the gene level, each dark gene is classified independently. [src: functional_dark_matter]
+
+- **Strong testable hypothesis (6.0%):** a module prediction with an EC number, high cross-organism concordance, a high-confidence GapMind match, or a named domain plus strong fitness. [src: functional_dark_matter]
+- **Weak lead (52.5%):** a DUF-only domain, a bare module prediction, medium/low GapMind, strong fitness without annotation, or a named domain without fitness. [src: functional_dark_matter]
+- **True knowledge gap (41.5%):** zero functional evidence of any kind. [src: functional_dark_matter]
+
+The importance score, conservation × ignorance, is (tier-adjusted conservation + log₂-scaled species fraction) × an ignorance multiplier. It ranks all 11,774 dark-gene OGs. Kingdom-level true knowledge gaps score highest and species-specific strong hypotheses score lowest. [src: functional_dark_matter]
+
+COG0468 and COG0443 are among the top-ranked OGs and are true knowledge gaps. COG0172 is a weak lead. [src: functional_dark_matter] The Route B ranking gives:
+
+- Rank 1: COG0468, 27,427 species, 142 phyla, kingdom tier, true knowledge gap, importance 23.9. [src: functional_dark_matter]
+- Rank 2: COG0443, 27,279 species, 142 phyla, kingdom tier, true knowledge gap, importance 23.9. [src: functional_dark_matter]
+- Rank 3: COG0491, 27,393 species, 142 phyla, kingdom tier, true knowledge gap with zero evidence across all inference layers, importance 23.9. [src: functional_dark_matter]
+
+The report suggests these top Route B gaps are invisible to Route A. It reasons that they may be essential under all conditions and so produce no differential fitness signal. This is a suggestion, not a tested result. [src: functional_dark_matter]
+
+## Organism selection by evidence-weighted and conservation-weighted covering sets
+
+The report builds two greedy weighted set-cover selections of organisms for follow-up of dark genes. Route A weights experimental evidence and Route B weights pangenome conservation. In the original analyses, which use only the Fitness Browser organisms, each selects 42 organisms from 28 genera. They share 39 organisms but order them differently, so the choice of first experiments depends on the route. The figures come from the report's own optimization runs, and the report presents them as complementary, not as competing answers. [src: functional_dark_matter]
+
+### Route A: evidence-weighted covering set
+
+Route A scores each dark gene on 6 dimensions, using data from the 48 Fitness Browser organisms. The weights are fitness importance 0.25, conservation 0.20, inference 0.20, pangenome 0.15, biogeographic 0.10 and tractability 0.10. A greedy weighted set-cover algorithm optimizes composite priority score × tractability × phylogenetic diversity. It selects 42 organisms from 28 genera that cover 95% of total priority value across the 16,488 scored dark genes. MR-1 ranks first and contributes 587 genes. Thirty-two organisms suffice for 80% coverage. Each gene is assigned to exactly one organism for follow-up. The report recommends this route for targeted experiments, where convergent evidence gives a testable hypothesis and predicted conditions. [src: functional_dark_matter]
+
+The report gives these reasons for the top five Route A picks:
+
+1. *Shewanella oneidensis* MR-1 has 587 genes and tractability 0.8. It combines 121 historical conditions with 172 T5 Dawn and 257 T4 Penumbra genes. [src: functional_dark_matter] It has 544 dark genes with specific stress, nitrogen or carbon condition recommendations. It holds 25 of the 100 top fitness-active candidates. [src: functional_dark_matter] See [[entities/shewanella-oneidensis-mr-1]].
+2. *Pseudomonas fluorescens* N1B4 has 624 genes and tractability 0.7. It adds the most uncovered genes after MR-1, notably carbon/nitrogen source panels (215 genes) and membrane stress (77 genes). [src: functional_dark_matter]
+3. *Sinorhizobium meliloti* has 570 genes and tractability 0.6. It covers Alphaproteobacteria, with 316 T4 Penumbra and 90 T5 Dawn genes. [src: functional_dark_matter]
+4. *Escherichia coli* K-12 (Keio) has 368 genes and the highest tractability, 0.9. It has 259 immediately testable hypothesis-bearing genes and 205 essential genes suited to CRISPRi knockdown. [src: functional_dark_matter]
+5. *Klebsiella oxytoca* has 396 genes and tractability 0.65. It covers Enterobacteriaceae genes absent from *E. coli*, including BWI76_RS08540 (score 0.865), the third-ranked essential candidate. [src: functional_dark_matter]
+
+The report's suggested starting points for Route A are MR-1 stress and nitrogen screens and *E. coli* CRISPRi. [src: functional_dark_matter]
+
+### Route B: conservation-weighted covering set
+
+Route B queries the full 27,690-species GTDB r214 pangenome. It measures the taxonomic breadth of each dark-gene ortholog group (OG) over a species range of 1–27,482. It then classifies each group by taxonomic tier and hypothesis status (strong hypothesis, weak lead or true knowledge gap). It ranks importance as conservation × ignorance. Organisms are selected by sum(importance) × tractability × phylo_bonus, where phylo_bonus penalizes genus-redundant selections. [src: functional_dark_matter]
+
+The original Route B analysis, restricted to Fitness Browser organisms, selects 42 organisms from 28 genera. It covers 95.6% of total importance-weighted priority across 28,584 high-priority dark genes. The first 10 organisms cover 31% of priority. This is 9,014 genes across 10 genera. The report later extends this selection to a larger organism pool, and the figures in this section describe the original analysis, not that extension. The report recommends Route B for discovery experiments on broadly conserved genes about which least is known. It describes the set as an alternative ordering that complements the evidence-weighted one. [src: functional_dark_matter]
+
+The report gives these reasons for the top five picks in the original Route B analysis:
+
+1. *Sinorhizobium meliloti* has 1,630 OGs, 195 kingdom gaps and tractability 0.6. The weighted optimization selects it first. A kingdom gap is a broadly conserved gene with zero functional evidence. [src: functional_dark_matter]
+2. *Pseudomonas putida* has 1,043 OGs, 172 kingdom gaps and tractability 0.8. It pairs high tractability with deep coverage of conserved unknowns. [src: functional_dark_matter] See [[entities/pseudomonas-putida]].
+3. *S. oneidensis* MR-1 has 805 OGs, 105 kingdom gaps and tractability 0.8. [src: functional_dark_matter] It is third here but first in Route A, because Route B weights conservation breadth over condition-specific evidence depth. [src: functional_dark_matter]
+4. *Bacteroides thetaiotaomicron* has 1,382 OGs, 267 kingdom gaps and tractability 0.3. It has the most kingdom gaps of the five, but not the highest raw OG count, which belongs to *S. meliloti*. Low tractability deprioritizes it. The report calls it critical for non-Proteobacteria coverage (Bacteroidota). [src: functional_dark_matter]
+5. *Klebsiella michiganensis* has 568 OGs, 65 kingdom gaps and tractability 0.65. It adds Enterobacteriaceae depth beyond *E. coli*. [src: functional_dark_matter] See [[entities/klebsiella-michiganensis]].
+
+The report suggests starting Route B with broad phenotypic screens in *S. meliloti*, *P. putida* and MR-1. [src: functional_dark_matter]
+
+### Comparing the routes
+
+In the original analyses, the routes agree on set size and genus count. They differ in the first organism chosen and in the experiments they favor. The overlap is 39 organisms. Route A alone selects Dda3937, Ddia6719 and Miya. Route B alone selects Kang, Methanococcus_JJ and Methanococcus_S2. [src: functional_dark_matter]
+
+The report names MR-1 as Route A's top organism, for deep condition coverage and many converging evidence lines. It names *S. meliloti* as top organism in the original Route B, with 1,630 OGs and 195 kingdom-level gaps. Route A optimizes Σ(composite_score) × tractability × phylo_diversity. Route B optimizes Σ(importance) × tractability × phylo_bonus. The report gives Route A's key strength as condition-specific experimental protocols and testable hypotheses. It gives Route B's as identifying broadly conserved true knowledge gaps invisible to evidence-based scoring. It recommends targeted RB-TnSeq under predicted conditions for Route A. It recommends broad phenotypic screens for fundamentally unknown genes for Route B. [src: functional_dark_matter]
+
+The report summarizes the pairing this way. Route A yields mechanistic insight for genes with hypotheses. Route B discovers functions for broadly conserved true knowledge gaps. [src: functional_dark_matter]
+
+### Per-organism experimental plans
+
+The per-organism plans recommend approaches by tier × hypothesis status. They recommend CRISPRi knockdown for essential genes in tractable organisms. They recommend condition-specific TnSeq for fitness-active genes. They recommend a broad phenotypic screen for true knowledge gaps. Their top conditions are derived from fitness data or keyword inference. [src: functional_dark_matter]
+
+## Experimental roadmap and strategy for testing dark genes
+
+The report's experimental roadmap says which organism and condition experiments would test the most dark genes. It ranks organism-condition pairs and applies greedy set-cover optimization. It also splits the dark genes into those with a hypothesis, those that need broad screens, and essential genes that need CRISPR interference (CRISPRi). [src: functional_dark_matter] The evidence is a computational prioritization. The roadmap itself is not an experimental result.
+
+### Greedy set-cover roadmap (Finding 9)
+
+The report states that 10 random barcode transposon sequencing (RB-TnSeq) experiments cover 45% of the top 500 dark genes. It asks which organism-by-condition experiments would return the most, given that RB-TnSeq libraries already exist for the Fitness Browser organisms. Priority 1 is Shewanella MR-1 under stress, which addresses 57 dark genes, or 10.7% of the top 500. [src: functional_dark_matter]
+
+Three MR-1 experiments (stress, nitrogen, carbon) would cover 111 top-500 candidates (20.8%). The report therefore calls MR-1 the single highest-value organism. It attributes this to 121 conditions historically, 587 scored dark genes, and 142 genes with |fit| ≥ 4. *P. putida* N2C3 ranks second, with 48 genes in the top 500. Stress conditions alone would resolve 23 candidates. [src: functional_dark_matter]
+
+MR-1 targets by condition:
+- **Stress (57 genes):** 202463 (YGGT domain, |fit|=6.4), 203247 (GBBH-like_N, |fit|=4.6) and 203631 (|fit|=4.5) lead. All three carry PF01145 module predictions, which suggests a stress-responsive membrane protein family. [src: functional_dark_matter]
+- **Nitrogen (31 genes):** The K03306 paralog trio leads: 199738 (|fit|=5.5), 203545 (|fit|=4.0) and 202450 (|fit|=3.9). Comparing single and double mutants would test functional redundancy. [src: functional_dark_matter]
+- **Carbon (23 genes):** 202474 (|fit|=7.1) and 202608 (|fit|=7.3) lead. These have the highest fitness magnitudes in the entire top-100. [src: functional_dark_matter]
+
+### Cross-organism ortholog leverage
+
+The top 500 contain 101 ortholog groups that span 2 or more organisms. [src: functional_dark_matter] The widest groups are listed below.
+
+| Ortholog group | Associated condition | Organisms |
+|---|---|---|
+| OG03827 | carbon source | 6: MR-1, Marinobacter, ANA3, PV4, P. fluorescens N1B4, P. simiae N2E2 [src: functional_dark_matter] |
+| OG02907 | nitrogen source | 6: MR-1, E. coli Keio, K. oxytoca, P. putida, P. fluorescens N1B4, P. simiae N2E3 [src: functional_dark_matter] |
+| OG01383 | pH | 5: MR-1, S. meliloti, C. metallidurans, P. fluorescens GW456-L13, P. putida N2C3 [src: functional_dark_matter] |
+| OG03534 | stress | 5: MR-1, ANA3, Dinoroseobacter, PV4, Synechococcus [src: functional_dark_matter] |
+| OG01997 | stress | 4: MR-1, ANA3, S. meliloti, P. putida N2C3 [src: functional_dark_matter] |
+
+The report proposes that stress experiments in MR-1 and *P. putida* N2C3 would give cross-organism concordance data for OG01997. Adding nitrogen experiments would test OG02907 across several genetic backgrounds. OG01383 is the pH-associated group, not a second nitrogen target. The report's own concluding prose in Finding 9 names OG01383 with the nitrogen experiments, which conflicts with its ortholog table. [src: functional_dark_matter]
+
+### Action plan by gene class
+
+The action plan classifies 14,450 dark genes as hypothesis-bearing. These carry condition recommendations from fitness data, module prediction or neighbor context. It classifies 2,038 as darkest, needing broad phenotypic screens. It flags 8,900 essential genes for CRISPRi. [src: functional_dark_matter]
+
+- **Hypothesis-bearing genes** span all 42 organisms. The experiment is targeted RB-TnSeq or CRISPRi under the predicted condition. [src: functional_dark_matter] MR-1:202463 should be tested under oxidative, osmotic and heat stress. The K03306 paralog trio (199738/203545/202450) should be tested under nitrogen limitation with single and double mutant comparisons. [src: functional_dark_matter]
+- **Darkest genes** are T1 Void or T2 Twilight genes. They have detectable fitness phenotypes but no converging evidence for a specific condition. [src: functional_dark_matter] The report recommends RB-TnSeq across the standard Fitness Browser panel of ~50-100 conditions. *E. coli* K-12 has 109 genes in this category. [src: functional_dark_matter]
+- **Essential genes** cannot be studied by transposon knockout. [src: functional_dark_matter] The report recommends CRISPRi knockdown with growth curves under standard and stress conditions. It suggests Mobile-CRISPRi for non-model organisms. NB07 holds specific designs for the top 50 essential candidates. [src: functional_dark_matter]
+
+### Proposed campaigns
+
+Route A is hypothesis testing. It has three proposed experiments:
+1. An MR-1 stress screen with RB-TnSeq under 5 stress conditions (oxidative, osmotic, metal, heat, pH). It addresses 161 hypothesis-bearing dark genes, including the #2 overall candidate 202463 (fit=6.4 under stress). [src: functional_dark_matter]
+2. An MR-1 nitrogen screen under nitrogen limitation and amino acid supplements. It addresses 74 total dark genes, including the K03306 paralog family (3 genes, fits 3.9–5.5). [src: functional_dark_matter]
+3. *E. coli* K-12 CRISPRi, which knocks down the top 20 essential dark genes. It uses the highest-tractability organism (0.9) and mature tools. The top target is Keio:14796 (YbeY domain, score 0.875). [src: functional_dark_matter]
+
+Route B is novel function discovery. In the report's FB-only Route B ordering, it starts with *S. meliloti* (195 kingdom-level gaps), *P. putida* (172) and MR-1 (105). This is the earlier, Fitness Browser-only ordering, not the final order of the expanded conservation campaign described under Finding 14 and Step 9 (NB11, NB11b) of the report, which this section does not cover. The report argues the FB-only ordering maximizes the chance of finding completely new biology. It recommends broad screens because these targets are true knowledge gaps without condition predictions. [src: functional_dark_matter]
+
+The report calls the routes complementary. Route A gives mechanistic insight where there are hypotheses, and Route B finds functions where there are none. The full plans are in data/experimental_action_plan.tsv (Route A) and data/conservation_experiment_plans.tsv (Route B). [src: functional_dark_matter]
+
+### Where to start
+
+The report recommends starting Route A with MR-1 stress and nitrogen screens plus *E. coli* CRISPRi. For Route B, the FB-only ordering recommends broad screens in *S. meliloti*, *P. putida* and MR-1. The top 5 fitness-active candidates (4 in MR-1, 1 in *P. putida* N2C3) are described as immediately testable by RB-TnSeq under their predicted condition classes. [src: functional_dark_matter] The named targets are:
+- *P. putida* N2C3 AO356_11255, a predicted D-alanyl-D-alanine carboxypeptidase with an EamA domain, to be tested under nitrogen limitation. [src: functional_dark_matter]
+- MR-1 202463, a YGGT-domain T5 Dawn candidate with composite score 0.698, to be tested under multiple stress conditions. [src: functional_dark_matter]
+- The MR-1 K03306 paralog family, to be tested under nitrogen limitation with single and double mutant comparison. [src: functional_dark_matter]
+
+See also [[entities/shewanella-oneidensis-mr-1]] and [[concepts/essential-genes-as-a-blind-spot-of-transposon-fitness-screens]].
+
+## Taxonomic gaps in Fitness Browser coverage and priority new organisms
+
+The report finds that [[entities/fitness-browser]] (FB) coverage is heavily skewed toward Gammaproteobacteria. It proposes seven new organisms, numbered by priority, for random barcode transposon sequencing (RB-TnSeq) library construction to fill the gaps. [src: functional_dark_matter] The organism ranking is the report's own proposal.
+
+### Where Fitness Browser coverage is thin
+
+The collection has 21 of 48 organisms in Gammaproteobacteria, and that class holds 78% of the top-500 dark genes. The report grades each group's gap severity as follows. [src: functional_dark_matter]
+
+| Group | FB organisms | Top-500 genes | Gap severity |
+|---|---|---|---|
+| Gammaproteobacteria | 21 | 417 | Saturated [src: functional_dark_matter] |
+| Betaproteobacteria | 8 | 10 | Moderate [src: functional_dark_matter] |
+| Alphaproteobacteria | 5 | 71 | Low [src: functional_dark_matter] |
+| Deltaproteobacteria | 5 | 17 | Low [src: functional_dark_matter] |
+| Bacteroidetes | 5 | 12 | Low [src: functional_dark_matter] |
+| Firmicutes | 1 | 5 | Critical [src: functional_dark_matter] |
+| Cyanobacteria | 1 | 2 | Moderate [src: functional_dark_matter] |
+| Archaea | 2 | 0 | Severe [src: functional_dark_matter] |
+| Actinobacteria | 0 | none given | Critical [src: functional_dark_matter] |
+| Epsilonproteobacteria | 0 | none given | High [src: functional_dark_matter] |
+
+A phylum-level view agrees. 37 of the 48 organisms are Pseudomonadota. Bacteroidota (4), Cyanobacteriota (1) and Halobacteriota (2) are the only other phyla represented. Bacillota (Firmicutes), Actinomycetota (Actinobacteria) and Campylobacterota have zero FB representation. The report gives the Pseudomonadota share as 77%. [src: functional_dark_matter]
+
+This limits the dark-gene covering sets, which draw only from the 48 FB organisms. Kingdom-level ortholog groups (OGs) make up 55.9% of dark gene OGs and occur across multiple phyla. They cannot be tested experimentally in their non-Proteobacterial hosts using FB organisms alone. [src: functional_dark_matter]
+
+### Widespread dark domain families
+
+Among the most widespread top-500 dark gene clusters, those present in 15+ pangenome species, the report lists these common domain families:
+- TauE, a sulfonate exporter, in 7 clusters. [src: functional_dark_matter]
+- DUF444 and Cu-oxidase_4, each in 5 clusters. [src: functional_dark_matter]
+- EamA in 4 clusters, including the #1 candidate. [src: functional_dark_matter]
+- DUF484, DUF971 and DUF934, each in 3+ clusters. [src: functional_dark_matter]
+
+The report notes that these families span phyla not in the FB. It proposes that adding organisms from the missing phyla would allow cross-phylum concordance testing of these unknowns. [src: functional_dark_matter]
+
+### Proposed new organisms
+
+The report prioritizes candidates by phylogenetic gap filled, laboratory tractability, overlap with widespread dark gene families, and environmental or biomedical relevance. [src: functional_dark_matter]
+
+1. **Bacillus subtilis 168 (Firmicutes).** It has established RB-TnSeq protocols and would allow Gram-positive versus Gram-negative comparisons of DUF484, DUF971 and EamA. [src: functional_dark_matter] The existing FB Firmicutes strain BFirm produced only 5 top-500 genes. The report suggests a purpose-built library with broader condition screening could greatly expand this. [src: functional_dark_matter]
+2. **Streptomyces coelicolor A3(2) (Actinobacteria).** It is a genetically tractable model that would add an entirely missing phylum. [src: functional_dark_matter] Its genome is 8.7 Mb with ~30% hypothetical genes. It has many biosynthetic gene clusters where dark genes may encode novel enzymatic activities. [src: functional_dark_matter]
+3. **Clostridium difficile 630 (Firmicutes, Clostridia).** This strict anaerobe would test anaerobic-phenotype dark genes that showed strong NMDC dissolved oxygen correlation. [src: functional_dark_matter] Genetic tools and transposon sequencing (TnSeq) are established for it. [src: functional_dark_matter]
+4. **Mycobacterium smegmatis mc²155 (Actinobacteria).** It is a fast-growing non-pathogenic model for Mycobacterium tuberculosis, and Tn-seq is established in it. [src: functional_dark_matter]
+5. **Campylobacter jejuni NCTC 11168 (Epsilonproteobacteria).** It would add the missing Epsilonproteobacteria. TnSeq has been applied successfully, and this foodborne pathogen has unusual metabolic requirements. [src: functional_dark_matter]
+6. **Lactobacillus plantarum WCFS1 (Firmicutes, Bacilli).** It is a plant- and gut-associated fermentative bacterium with genetic tools, suited to testing carbon-source dark genes. [src: functional_dark_matter]
+7. **Rhodobacter sphaeroides 2.4.1 (Alphaproteobacteria).** It would strengthen concordance testing of the 71 top-500 Alphaproteobacteria genes, using a metabolic strategy different from Sinorhizobium meliloti. [src: functional_dark_matter] The report describes it as photosynthetic, capable of phototrophy, aerobic/anaerobic respiration and nitrogen fixation. [src: functional_dark_matter]
+
+The report proposes that the first two additions, B. subtilis and S. coelicolor, would fill the Firmicutes depth and Actinobacteria absence gaps. Together they would enable cross-phylum testing of ~100 universal dark gene families that can currently be studied only in Proteobacteria. [src: functional_dark_matter] This is a proposal, not a tested result.
+
+## Extended covering set with literature-curated tractable organisms
+
+The report asked whether the Fitness Browser (FB) covering set, which is dominated by Proteobacteria, could be widened with literature-curated organisms that have published TnSeq or CRISPRi resources. Adding 25 such organisms raises phylum coverage from 4 to 6 and changes which organisms the set cover picks. The evidence is a computed set-cover result with genus-level approximations, which the report flags as overestimating coverage. [src: functional_dark_matter]
+
+### The extended organism list
+
+The report curated 73 organisms: 48 FB organisms plus 25 literature-curated organisms with published TnSeq or CRISPRi resources, listed in data/extended_tractable_organisms.tsv. The list aims to correct the Proteobacteria-heavy FB sampling. [src: functional_dark_matter] The 25 additions by phylum are:
+
+| Phylum | Count | Examples | Resources |
+|---|---|---|---|
+| Bacillota | 6 | B. subtilis 168, S. aureus USA300, S. pneumoniae TIGR4, C. difficile R20291, E. faecium, L. monocytogenes EGD-e | TnSeq + CRISPRi [src: functional_dark_matter] |
+| Actinomycetota | 2 | M. tuberculosis H37Rv, C. glutamicum ATCC 13032 | TnSeq + CRISPRi [src: functional_dark_matter] |
+| Campylobacterota | 2 | C. jejuni NCTC 11168, H. pylori 26695 | TnSeq [src: functional_dark_matter] |
+| Pseudomonadota | 15 | P. aeruginosa PAO1, Salmonella 14028s, V. cholerae N16961, A. baumannii 17978, plus 11 others | TnSeq/CRISPRi [src: functional_dark_matter] |
+
+### Extended covering set result
+
+A Spark query mapped genus-level ortholog-group (OG) membership for the 25 organisms across the pangenome (NB11c). It covered 24 genera and 53,970 genus-OG pairs and took 2.9 min. [src: functional_dark_matter]
+
+With all 73 candidates, the conservation-weighted covering set has 50 organisms covering 98.7% of OGs across 6 phyla. The FB-only set has 41 organisms covering 100% across 4 phyla. The extended set selects 16 non-FB organisms. At N=5 organisms, coverage reaches 57.7%, against 38.1% for FB-only selection, a reported +19.6%. [src: functional_dark_matter]
+
+Selected non-FB organisms include:
+- P. aeruginosa PAO1, ranked #1, with 3,713 OGs and tractability 0.8. [src: functional_dark_matter]
+- V. cholerae N16961, with 1,049 OGs. [src: functional_dark_matter]
+- B. cenocepacia K56-2, with 956 OGs. [src: functional_dark_matter]
+- M. tuberculosis H37Rv, ranked #6, adding 131 new OGs from Actinomycetota. [src: functional_dark_matter]
+- C. jejuni, ranked #48, representing Campylobacterota. [src: functional_dark_matter]
+
+The Bacillota organisms B. subtilis and S. aureus were not selected, because their OGs are subsets of coverage that Pseudomonadota already provides. The report notes they remain valuable for studying genes in native Gram-positive genomic context. [src: functional_dark_matter]
+
+### Use in Route B
+
+The extension itself is complete: the conservation-weighted covering set was computed with all 73 candidates, using the genus-level OG mapping above. [src: functional_dark_matter] The report proposes using the added organisms in Route B. This would allow experimental characterization of kingdom-level dark gene OGs, which are 55.9% of dark gene OGs, in native Gram-positive, Actinobacterial and Campylobacterial contexts. [src: functional_dark_matter] See [[concepts/organism-selection-and-taxonomic-coverage-bias-for-experimental-characterization-of-dark-genes]] and [[entities/greedy-weighted-set-cover-organism-selection]] for the wider context.
+
+### Limits
+
+- Non-FB OG coverage is estimated at genus level, meaning any species in the genus has the OG. This overestimates coverage for an individual organism. [src: functional_dark_matter]
+- Non-FB organisms lack FB condition profiling. Their dark genes can be assigned only to broad phenotypic screens, not condition-specific experiments. [src: functional_dark_matter]
+- The extended set only partly addresses the taxonomic bias. [src: functional_dark_matter]
+
+## Literature context and novel contribution of the dark gene prioritization
+
+The report places its dark gene prioritization against prior work on hypothetical genes, fitness-based function prediction, metagenomic protein families and multi-evidence ranking. The comparisons are the report's own, drawn from published papers it cites. Its "Novel Contribution" part lists six contributions; this section covers two of them, a unified catalog and a multi-axis prioritization. [src: functional_dark_matter]
+
+### Agreement with prior estimates and prior fitness studies
+
+The report's 24.9% dark gene fraction aligns with published estimates of 25–40% hypothetical genes in typical bacterial genomes, which it attributes to Makarova et al. (2019). [src: functional_dark_matter]
+
+Deutschbauer et al. (2011) pioneered genome-wide fitness profiling for function prediction in Shewanella MR-1. They used 121 conditions to propose functions for 40 previously hypothetical genes. The report extends this approach to 48 organisms and 7,552 conditions, using the Fitness Browser resource attributed to Price et al. (2018). The report notes that Shewanella MR-1 accounts for 25/100 of its top candidates. It calls this consistent with MR-1's extensive condition coverage and large hypothetical gene complement. [src: functional_dark_matter] See [[entities/shewanella-oneidensis-mr-1]] and [[entities/fitness-browser]].
+
+Vaccaro et al. (2016) showed that fitness profiling in Pseudomonas stutzeri RCH2 could identify novel metal resistance genes among hypothetical genes. The report's stress-responsive dark genes in Pseudomonas species corroborate this pattern. [src: functional_dark_matter]
+
+### Complementarity with metagenomic and single-organism methods
+
+Pavlopoulos et al. (2023) identified 106,198 novel protein families from 26,931 metagenomes, doubling the number of known protein families. Zhang et al. (2025) developed FUGAsseM, which predicts high-confidence functions for >443,000 protein families from microbial communities using metatranscriptomic coexpression. The report calls its approach complementary to these computational predictions at metagenomic scale. Every gene in its catalog has measured fitness phenotypes from controlled lab experiments. The top candidates come with specific experimental protocols. [src: functional_dark_matter]
+
+Alam et al. (2011) prioritized orphan proteins in Streptomyces coelicolor using phylogenomics and gene expression. This showed that multi-evidence integration can rank unknowns in a single organism. The report extends this to 48 organisms with 6 evidence dimensions. It adds a set-cover organism selection step that turns gene-level priorities into a concrete experimental campaign. [src: functional_dark_matter] See [[entities/greedy-weighted-set-cover-organism-selection]].
+
+### Novel contributions
+
+Of the six contributions the report enumerates, two are covered here. The first is a unified dark gene catalog of 57,011 genes across 48 bacteria. It integrates fitness, conservation, module, ortholog and domain data from 4 prior observatory projects that were previously fragmented across separate analyses. The second is a multi-dimensional prioritization that combines 6 scored evidence axes. It produces 100 ranked candidates with specific functional hypotheses and suggested experiments, which the report calls directly actionable for the Arkin Lab and collaborators. [src: functional_dark_matter]
+
+The report also claims, to its knowledge, that its lab-field concordance approach is novel. The approach tests whether lab fitness conditions predict the field environments of gene carriers. The novelty is in applying it systematically across multiple organisms and condition classes. [src: functional_dark_matter] See [[concepts/concordance-between-laboratory-fitness-phenotypes-and-field-environments-of-gene-carriers]].
+
+## Notebooks and derived data files by analysis step
+
+Key derived tables, by step:
+
+- **Catalog:** `data/dark_genes_integrated.tsv` has 228,709 rows, covering all genes with cross-references. `data/dark_genes_only.tsv` is the 57,011 dark-gene subset. [src: functional_dark_matter]
+- **Inference layers and field tests:** `data/phylogenetic_breadth.tsv` has 30,756 clusters with taxonomic breadth. `data/lab_field_concordance.tsv` holds 47 pre-registered concordance tests. `data/nmdc_validation.tsv` holds 105 NMDC abiotic correlations. [src: functional_dark_matter]
+- **Prioritization:** `data/scoring_all_dark.tsv` holds 17,344 fully scored dark genes. `data/prioritized_candidates.tsv` holds the top 100 candidates. `data/essential_prioritized_candidates.tsv` holds the top 50 essential candidates with CRISPRi experiment designs. [src: functional_dark_matter]
+- **Robustness:** `data/scoring_sensitivity_nb05.tsv` and `data/scoring_sensitivity_nb07.tsv` hold the weight-sensitivity analyses. `data/robust_ranks_fitness.tsv` and `data/robust_ranks_essential.tsv` hold full per-gene rank ranges. [src: functional_dark_matter]
+- **Synthesis:** `data/dark_gene_census_full.tsv` holds 57,011 genes with darkness tier and evidence flags. `data/minimum_covering_set.tsv` holds 16,488 gene-to-organism assignments. `data/experimental_action_plan.tsv` holds 42 organism action plans. [src: functional_dark_matter]
+- **Conservation:** `data/extended_covering_set.tsv` is the 50-organism extended covering set. [src: functional_dark_matter]
+- **Supplementary:** `data/scoring_species_count_variant.tsv` holds the species-count scoring variant. [src: functional_dark_matter]
+
+## Data sources, generated data files and notebook listing
+
+The report draws on three KBase Data Lakehouse collections: `kescience_fitnessbrowser` for fitness phenotypes, gene descriptions, co-fitness, orthologs and domains; `kbase_ke_pangenome` for pangenome conservation, phylogenetic breadth, environmental metadata and pathway analysis; and `nmdc_arkin` for independent environmental validation through a genus-level taxonomy bridge and trait-condition concordance analysis. [src: functional_dark_matter]
+
+It provides tab-separated data tables and numbered notebooks (01 to 12, including 11b and 11c). Key outputs include:
+
+- `data/dark_genes_integrated.tsv`, the full gene table with 228,709 rows and 43 columns of cross-references. [src: functional_dark_matter]
+- `data/dark_genes_only.tsv`, the dark-gene subset with 57,011 rows. [src: functional_dark_matter]
+- `data/prioritized_candidates.tsv`, the top 100 ranked candidates with hypotheses and experiments. [src: functional_dark_matter]
+- `data/essential_prioritized_candidates.tsv`, the top 50 essential dark gene candidates with CRISPRi experiments. [src: functional_dark_matter]
+- `data/improved_candidates.tsv`, 300 re-scored candidates with synteny and co-fitness evidence. [src: functional_dark_matter]
+- `data/minimum_covering_set.tsv`, the gene-to-organism assignments from greedy weighted set cover. [src: functional_dark_matter]
+- `data/extended_covering_set.tsv`, the extended covering set drawn from a 73-organism pool. [src: functional_dark_matter]
+
+Notebook 01 builds the unified dark-gene table. Notebook 09 covers the darkness spectrum census, minimum covering set optimization and per-organism experimental action plans. Notebook 11c builds the extended covering set of 50 selected organisms from 73 candidates, covering 6 phyla at 98.7% coverage. [src: functional_dark_matter]
+
+## Caveats and Open Work
+
+- Sparse environmental metadata limits the biogeographic tests: AlphaEarth embeddings cover only 28% of genomes (83K/293K). [src: functional_dark_matter]
+- Equivalent null controls were not run for the biogeographic and lab–field analyses. [src: functional_dark_matter]
+- The NMDC signal is inflated by compositional coupling. [src: functional_dark_matter] The high abiotic correlation rate likely reflects abundant, ubiquitous carrier genera. [src: functional_dark_matter]
+- Organisms tested under more conditions, such as MR-1 with 121, are biased toward higher scores. [src: functional_dark_matter]
+- Synteny uses a 5-gene window within the 48 FB genomes, and conservation scores are lower bounds. [src: functional_dark_matter] Fusion detection and regulatory-element analysis are missing. [src: functional_dark_matter]
+- GapMind results are not gene-to-step assignments. Full validation would need AlphaFold structure prediction or experimental enzymology. [src: functional_dark_matter]
+- Proposed next step: structure-based function prediction for the 4,273 T1 Void genes, which lack all evidence. [src: functional_dark_matter]
 
 ## Slots Into
 
-- [[concepts/gene-essentiality]] — essential dark genes, neighborhood-based inference, CRISPRi prioritization, and the 9,557-gene essentiality analysis. [src: functional_dark_matter]
-- [[concepts/condition-specific-fitness]] — strong fitness phenotypes, condition classes, cross-organism concordance, and targeted RB-TnSeq experiments.
-- [[concepts/pangenome-integration]] — pangenome links, full GTDB r214 conservation, ortholog-group propagation, taxonomic tiers, and covering-set optimization.
-- [[concepts/metabolic-model-gapfilling]] — GapMind pathway gaps and domain-compatible candidate gene–pathway matches.
-- [[concepts/environment-embedding-geography]] — carrier-versus-non-carrier environmental enrichment, AlphaEarth divergence, and lab–field concordance.
-- [[concepts/multi-omics-integration]] — NMDC abiotic and trait-feature validation and proposed proteomic and metabolomic follow-up.
-- [[concepts/cofitness-network-architecture]] — fitness modules, co-fitness validation, conserved neighborhoods, and double-validated operon predictions.
-- [[concepts/cross-tenant-data-bridging]] — integration of Fitness Browser, pangenome, GTDB, GapMind, NMDC, and Bakta evidence into one catalog.
-- [[concepts/experimental-prioritization-of-functional-dark-matter]] — dark-gene census, candidate scoring, the experimental roadmap, and the evidence-weighted (Route A) versus conservation-weighted (Route B) organism selections.
-- [[concepts/research-attention-inequality]] — uneven dark-gene fractions across organisms, attributed to differences in annotation depth.
-- [[concepts/structural-annotation-gap]] — annotation-depth variation that inflates the hypothetical-gene fraction.
-- [[concepts/computational-pathway-prediction-validation]] — GapMind gaps are organism-level co-occurrences that need EC, structural or experimental confirmation.
-- [[concepts/biosynthetic-prototrophy-and-auxotrophy]] — asparagine-biosynthesis gaps across diverse phyla.
-- [[concepts/evidence-triangulation-for-functional-annotation]] — tiered EC, Pfam and keyword domain matching for gap candidates.
-- [[concepts/cross-species-fitness-transferability]] — ortholog groups whose fitness phenotypes agree across species.
-- [[concepts/comparative-conservation-metric-calibration]] — the coarse eggNOG breadth classes versus species-count scoring.
-- [[concepts/ontology-and-category-schema-sensitivity]] — almost every cluster falls into the universal breadth category.
-- [[concepts/confirmatory-exploratory-ecological-association-discordance]] — few carrier enrichments, and pre-registered versus exploratory tests.
-- [[concepts/lab-field-fitness-concordance]] — pre-registered lab–field concordance and carrier environmental enrichment.
-- [[concepts/fitness-condition-coverage-prioritization-bias]] — stress-dominated phenotypes and MR-1's deep condition coverage driving its projected value.
-- [[concepts/pathway-versus-reaction-evidence-resolution]] — GapMind gaps resolved only at organism level, not gene-to-step.
-- [[concepts/genetic-perturbation-coverage-bias]] — taxon-coverage gaps in the Fitness Browser collection and proposed new RB-TnSeq libraries.
-- [[concepts/genomic-under-representation]] — absent Actinobacteria and Epsilonproteobacteria and sparse Archaea and Firmicutes coverage.
-- [[concepts/core-gene-annotation-paradox]] — widespread dark-gene domain families such as TauE, DUF444 and EamA, and the kingdom-level dominance of dark-gene ortholog groups.
-- [[concepts/genomic-dispersal-functional-coupling]] — dark genes co-localize with other dark genes, and dark-gene–operon-partner neighborhoods are conserved across organisms.
-- [[concepts/two-speed-bacterial-genome]] — the rejected H1b prediction that stress-condition dark genes are more accessory than carbon/nitrogen dark genes.
-- [[concepts/fitness-matched-null-models]] — dark and annotated genes show statistically indistinguishable cross-organism concordance.
-- [[concepts/sampling-depth-and-downsampling-effects]] — ortholog-group species-count ranges widen sharply when moving from Fitness Browser-only to full-pangenome sampling.
-- [[concepts/transposon-callability-bias]] — essential dark genes have no genefitness rows, so fitness-centric scoring cannot rank them.
-- [[concepts/selection-on-outcome-leakage]] — shared genera feed both carrier abundance and community trait scores in the NMDC analysis.
-- [[concepts/taxonomic-resolution-dependent-functional-inference]] — genus-level NMDC validation may miss species-specific dark-gene signals.
-- [[concepts/cultivation-collection-bias-in-ecological-genomics]] — sparse AlphaEarth coverage and inconsistent isolation-source metadata limit biogeographic tests.
+- [[concepts/census-and-evidence-depth-classification-of-functionally-dark-genes]]: 57,011 dark genes, with 17,344 having strong fitness or essentiality. [src: functional_dark_matter]
+- [[concepts/cross-organism-fitness-concordance-of-dark-gene-orthologs]]: 65 concordant ortholog groups, with no difference from annotated groups (p=0.17). [src: functional_dark_matter]
+- [[concepts/concordance-between-laboratory-fitness-phenotypes-and-field-environments-of-gene-carriers]]: 29/47 concordance with a marginal binomial test. [src: functional_dark_matter]
+- [[concepts/compositional-coupling-in-metagenomic-validation-of-carrier-abundance]]: the report says coupling inflates the NMDC signal. [src: functional_dark_matter]
+- [[concepts/phylogenetic-breadth-and-pangenome-conservation-of-dark-genes]]: 55.9% of dark-gene ortholog groups are kingdom-level. [src: functional_dark_matter]
+- [[concepts/organism-selection-and-taxonomic-coverage-bias-for-experimental-characterization-of-dark-genes]]: the covering sets and the Proteobacteria-heavy FB. [src: functional_dark_matter]
+- [[concepts/essential-genes-as-a-blind-spot-of-transposon-fitness-screens]]: essential dark genes are 55% of the actionable set. [src: functional_dark_matter]
+- [[concepts/metabolic-pathway-gap-filling-by-unannotated-genes]]: GapMind co-occurrence without gene-to-step assignment. [src: functional_dark_matter]

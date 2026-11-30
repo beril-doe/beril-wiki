@@ -1,0 +1,677 @@
+{
+ "merged": {
+  "concepts/guilt-by-association-inference-of-dark-gene-function-from-modules-operons-synteny-and-co-fitness": "concepts/function-prediction-for-uncharacterized-genes-by-guilt-by-association-and-ortholog-transfer",
+  "concepts/conservation-of-cofitness-modules-in-the-core-genome": "concepts/conservation-of-cofitness-modules-across-genomes-and-organisms",
+  "concepts/core-gene-prevalence-ceiling-on-co-occurrence-signal": "concepts/co-fitness-as-a-predictor-of-gene-co-inheritance-in-pangenomes",
+  "concepts/condition-specific-gene-importance-across-carbon-sources": "concepts/condition-specific-fitness-correlation-across-carbon-sources",
+  "concepts/defense-and-mobile-element-gene-content-as-drivers-of-ecotype-differences": "concepts/functional-differentiation-of-gene-content-ecotypes-across-cog-categories",
+  "concepts/function-specific-burden-of-core-genes": "concepts/costly-but-conserved-genes-laboratory-burden-versus-conservation",
+  "concepts/validating-metal-tolerance-predictions-against-culture-collection-metadata": "concepts/isolation-environment-validation-of-genome-predicted-metal-tolerance",
+  "concepts/environmental-structuring-of-antimicrobial-resistance-gene-content": "concepts/environmental-and-clinical-distribution-of-antimicrobial-resistance",
+  "concepts/gut-microbiome-ecotype-stability-and-cross-study-reproducibility": "concepts/cross-cohort-portability-and-batch-dominance-in-microbiome-and-metabolomic-stratification",
+  "concepts/taxonomy-bridging-between-metagenomic-classifiers-and-reference-pangenomes": "concepts/genus-level-taxonomy-bridging-to-pangenome-clades-and-its-coverage-limits",
+  "concepts/latent-metabolic-capability-versus-fitness-dependency": "concepts/metabolic-capability-versus-fitness-dependency",
+  "concepts/nadh-flux-rate-versus-nadh-yield-as-determinant-of-complex-i-dependence": "concepts/substrate-dependent-complex-i-requirement-and-ndh-2-compensation",
+  "concepts/ndh-2-compensation-for-complex-i-loss-across-species": "concepts/substrate-dependent-complex-i-requirement-and-ndh-2-compensation"
+ },
+ "distinct": [
+  {
+   "pages": [
+    "concepts/accessory-gene-content-enrichment-in-subsurface-lineages-relative-to-soil-congeners",
+    "concepts/phylum-level-confounding-of-habitat-specific-anaerobic-gene-content"
+   ],
+   "why": "K1 tests per-orthogroup enrichment within one phylum; K2 asks whether anaerobic-marker enrichment survives control for phylum composition."
+  },
+  {
+   "pages": [
+    "concepts/adsorption-receptors-versus-defense-systems-as-determinants-of-phage-host-range",
+    "concepts/pan-bacterial-prevalence-phylum-distribution-and-mobility-of-anti-phage-defense-systems"
+   ],
+   "why": "K1 tests whether receptors or defense systems limit phage infection using infection data; K2 covers only how common and mobile defense families are across pangenomes."
+  },
+  {
+   "pages": [
+    "concepts/alternative-routes-to-tolerating-lipid-a-or-lps-loss-across-gram-negatives",
+    "concepts/peptidoglycan-remodeling-and-tol-pal-engagement-after-outer-membrane-lps-loss"
+   ],
+   "why": "K1 compares cross-species substitution routes (sphingolipid, capsule, acylation) that allow survival without LPS, while K2 covers peptidoglycan and Tol-Pal changes in Caulobacter."
+  },
+  {
+   "pages": [
+    "concepts/annotation-coverage-bias-in-chemical-class-callability",
+    "concepts/confounding-of-compound-source-with-chemical-class"
+   ],
+   "why": "K1 tests whether chemical class or properties predict genome-callable catabolism, while K2 tests whether compound source can be separated from class."
+  },
+  {
+   "pages": [
+    "concepts/antibiotic-dependent-fitness-flip-of-resistance-genes",
+    "concepts/essentiality-and-annotation-caveats-in-transposon-based-resistance-gene-fitness-analysis"
+   ],
+   "why": "K1 asks whether resistance gene knockouts cost more under antibiotics; K2 covers measurement limits of the RB-TnSeq data, such as essential-gene censoring, keyword AMR calls and polar effects."
+  },
+  {
+   "pages": [
+    "concepts/antibiotic-dependent-fitness-flip-of-resistance-genes",
+    "concepts/fitness-cost-of-antimicrobial-resistance-genes"
+   ],
+   "why": "K3 covers baseline lab fitness cost of AMR genes by mechanism, origin and core status; K1 covers the change under antibiotic exposure, which K3 leaves untested."
+  },
+  {
+   "pages": [
+    "concepts/antibiotic-dependent-fitness-flip-of-resistance-genes",
+    "concepts/metal-resistance-genes-within-amr-catalogs"
+   ],
+   "why": "K1 is about antibiotic-conditional fitness effects of resistance knockouts; K4 is about how much metal resistance genes contribute to AMR catalog counts."
+  },
+  {
+   "pages": [
+    "concepts/attached-versus-planktonic-communities-in-groundwater-and-sediment",
+    "concepts/temporal-stability-of-groundwater-communities"
+   ],
+   "why": "K1 compares sediment-attached with groundwater communities, while K2 asks how stable groundwater communities are over time."
+  },
+  {
+   "pages": [
+    "concepts/carbon-pathway-profiles-as-predictors-of-environment-and-lifestyle",
+    "concepts/host-adaptation-pathway-loss-in-pseudomonas-carbon-catabolism"
+   ],
+   "why": "K1 tests whether carbon pathway profiles predict isolation environment and lifestyle, while K2 covers which pathways are lost or kept between the P. aeruginosa and P. fluorescens/putida lineages."
+  },
+  {
+   "pages": [
+    "concepts/census-and-evidence-depth-classification-of-functionally-dark-genes",
+    "concepts/condition-specific-fitness-of-dark-genes"
+   ],
+   "why": "K1 counts dark genes and grades how much residual evidence each carries, while K2 asks in which experimental conditions dark genes show strong fitness effects."
+  },
+  {
+   "pages": [
+    "concepts/census-and-evidence-depth-classification-of-functionally-dark-genes",
+    "concepts/phylogenetic-breadth-and-pangenome-conservation-of-dark-genes"
+   ],
+   "why": "K1 classifies dark genes by evidence depth and scoring, while K3 asks how widely dark gene families are distributed across species and phyla and how pangenome conservation changes prioritization."
+  },
+  {
+   "pages": [
+    "concepts/census-and-evidence-depth-classification-of-functionally-dark-genes",
+    "concepts/reannotation-lag-versus-genuinely-unannotatable-dark-genes"
+   ],
+   "why": "K1 grades the evidence tiers of dark genes and ranks them for follow-up, while K4 measures how many are resolved by newer annotation pipelines versus resisting them, including archaeal and database-coverage bias."
+  },
+  {
+   "pages": [
+    "concepts/co-contamination-and-multiple-testing-confounding-in-metal-function-associations",
+    "concepts/co-occurrence-network-structure-and-metal-tolerance-guilds"
+   ],
+   "why": "K1 covers statistical confounding of metal-COG associations and db-RDA variance; K2 covers co-occurrence partner counts of metal-gene-rich genera."
+  },
+  {
+   "pages": [
+    "concepts/co-fitness-as-a-predictor-of-gene-co-inheritance-in-pangenomes",
+    "concepts/phylogenetic-confounding-of-gene-co-occurrence"
+   ],
+   "why": "K1 measures whether co-fitness predicts co-occurrence, while K3 covers how shared ancestry inflates co-occurrence and limits separating coupling from phylogeny."
+  },
+  {
+   "pages": [
+    "concepts/co-occurrence-of-plant-growth-promoting-genes-and-trait-guilds",
+    "concepts/environmental-enrichment-of-plant-growth-promoting-genes-in-soil-and-rhizosphere"
+   ],
+   "why": "K1 covers co-occurrence of PGP genes with each other across species; K2 covers enrichment of PGP genes in soil/rhizosphere versus other environments."
+  },
+  {
+   "pages": [
+    "concepts/compartment-specific-functional-differentiation-of-plant-associated-bacteria",
+    "concepts/dual-nature-plant-associated-bacteria-and-the-validity-of-marker-based-cohorts"
+   ],
+   "why": "K1 measures how much functional profiles differ between plant compartments; K2 measures how often a species carries both growth-promoting and pathogenic markers."
+  },
+  {
+   "pages": [
+    "concepts/compartment-specific-functional-differentiation-of-plant-associated-bacteria",
+    "concepts/functional-characterization-of-plant-enriched-gene-families"
+   ],
+   "why": "K1 is a community-level comparison of functional profiles across compartments; K3 asks what individual plant-enriched orthologous groups do and whether they are dark."
+  },
+  {
+   "pages": [
+    "concepts/compartment-specific-functional-differentiation-of-plant-associated-bacteria",
+    "concepts/isolation-metadata-versus-metagenomic-cross-validation-of-plant-associated-taxa"
+   ],
+   "why": "K1 decomposes functional variance among compartments within the pangenome data; K4 compares pangenome plant classification with an independent MGnify metagenomic catalogue."
+  },
+  {
+   "pages": [
+    "concepts/complexity-hypothesis-regulatory-versus-metabolic-gene-transfer-asymmetry",
+    "concepts/horizontal-gene-transfer-inference-metrics-and-control-class-calibration"
+   ],
+   "why": "K1 tests whether regulatory genes transfer less than metabolic genes; K2 covers which metric detects acquisition and how control classes were built and failed."
+  },
+  {
+   "pages": [
+    "concepts/concordance-between-cross-genus-predictive-genes-and-within-strain-gene-fitness",
+    "concepts/training-set-size-and-the-shift-from-genome-scale-to-gene-specific-predictive-features"
+   ],
+   "why": "K1 tests whether predictive genes match within-strain RB-TnSeq fitness effects, while K2 covers how training-set size shifts learned features from genome-size proxies to specific genes."
+  },
+  {
+   "pages": [
+    "concepts/concordance-between-laboratory-fitness-phenotypes-and-field-environments-of-gene-carriers",
+    "concepts/cross-organism-fitness-concordance-of-dark-gene-orthologs"
+   ],
+   "why": "K1 compares a gene's lab fitness condition with its carriers' field environments, while K2 compares fitness conditions of orthologs across bacteria in the lab."
+  },
+  {
+   "pages": [
+    "concepts/condition-specific-fitness-of-dark-genes",
+    "concepts/guilt-by-association-inference-of-dark-gene-function-from-modules-operons-synteny-and-co-fitness"
+   ],
+   "why": "K2 reports the conditions in which dark genes show fitness phenotypes, while the merged function-inference page covers using modules, operons, synteny and orthologs to assign function."
+  },
+  {
+   "pages": [
+    "concepts/condition-specific-fitness-of-dark-genes",
+    "concepts/horizontal-gene-transfer-and-mobile-elements-as-a-source-of-novel-and-dark-genes"
+   ],
+   "why": "K2 covers the conditions of fitness effects of dark genes, while K6 asks whether novel and dark genes come from mobile elements and horizontal transfer using proxies like GC deviation and COG categories."
+  },
+  {
+   "pages": [
+    "concepts/condition-specific-fitness-of-dark-genes",
+    "concepts/organism-selection-and-taxonomic-coverage-bias-for-experimental-characterization-of-dark-genes"
+   ],
+   "why": "K2 covers which conditions give dark genes phenotypes, while K7 covers choosing organisms by set-cover and taxonomic coverage bias of the Fitness Browser."
+  },
+  {
+   "pages": [
+    "concepts/condition-specific-fitness-of-dark-genes",
+    "concepts/phylogenetic-breadth-and-pangenome-conservation-of-dark-genes"
+   ],
+   "why": "K2 covers condition-specific fitness phenotypes of dark genes, while K3 covers their phylogenetic breadth and pangenome conservation."
+  },
+  {
+   "pages": [
+    "concepts/condition-specific-fitness-of-dark-genes",
+    "concepts/reannotation-lag-versus-genuinely-unannotatable-dark-genes"
+   ],
+   "why": "K2 covers condition-specific fitness phenotypes of dark genes, while K4 covers the share of hypothetical genes resolved by reannotation versus remaining unannotated."
+  },
+  {
+   "pages": [
+    "concepts/condition-specific-gene-importance-across-carbon-sources",
+    "concepts/continuous-versus-discrete-structure-of-condition-dependent-gene-essentiality"
+   ],
+   "why": "K2 covers pairwise correlation and overlap of growth defects between specific carbon sources, while K3 asks whether gene requirements form discrete modules or a continuum and how many independent dimensions a condition panel gives."
+  },
+  {
+   "pages": [
+    "concepts/condition-specific-gene-phenotypes-and-functional-annotation-yield",
+    "concepts/continuous-versus-discrete-structure-of-condition-dependent-gene-essentiality"
+   ],
+   "why": "K4 covers whether condition-concentrated genes recover known pathways and add annotation value, while K3 covers the discrete-versus-continuous structure and dimensionality of essentiality across conditions."
+  },
+  {
+   "pages": [
+    "concepts/conserved-metal-phenotype-gene-families-and-novel-metal-tolerance-candidates",
+    "concepts/metal-specific-versus-pleiotropic-stress-gene-classification"
+   ],
+   "why": "K1 covers conserved ortholog families and unannotated candidates across organisms, while K2 covers the split of metal-important genes into specificity classes by sick rate."
+  },
+  {
+   "pages": [
+    "concepts/conserved-metal-phenotype-gene-families-and-novel-metal-tolerance-candidates",
+    "concepts/metal-tolerance-determinants-and-shared-stress-confounding"
+   ],
+   "why": "K1 covers cross-species ortholog families and novel candidates, while K3 covers specific versus shared-stress tolerance genes and BacDive phenotype validation."
+  },
+  {
+   "pages": [
+    "concepts/conserved-multi-metal-tolerance-gene-families",
+    "concepts/isolation-environment-validation-of-genome-predicted-metal-tolerance"
+   ],
+   "why": "K1 covers which ortholog groups are shared across metals and their functions for engineering tolerance, whereas K2 tests whether genome-predicted tolerance scores track isolation environment."
+  },
+  {
+   "pages": [
+    "concepts/conserved-multi-metal-tolerance-gene-families",
+    "concepts/pangenome-scale-prediction-of-metal-tolerance-from-gene-content"
+   ],
+   "why": "K1 catalogues conserved multi-metal tolerance gene families and their functions, whereas K3 asks whether gene-repertoire signatures predict tolerance across species, including normalization for bioleaching taxa."
+  },
+  {
+   "pages": [
+    "concepts/conserved-multi-metal-tolerance-gene-families",
+    "concepts/validating-metal-tolerance-predictions-against-culture-collection-metadata"
+   ],
+   "why": "K1 covers the conserved cross-resistance gene families themselves, whereas K4 covers the statistical and metadata limits (small samples, collection bias, taxonomy matching) on validating predictions against isolate records."
+  },
+  {
+   "pages": [
+    "concepts/constitutive-versus-inducible-gene-classes-in-niche-breadth-associations",
+    "concepts/environmental-drivers-of-genus-niche-breadth-and-metal-gene-density"
+   ],
+   "why": "K1 compares gene categories (cofactor biosynthesis versus resistance, regulatory, non-metal transport) as constitutive or inducible classes; K2 relates metal-gene density to geochemical, climatic and soil axes."
+  },
+  {
+   "pages": [
+    "concepts/constitutive-versus-inducible-gene-classes-in-niche-breadth-associations",
+    "concepts/metal-gene-density-and-ecological-niche-breadth"
+   ],
+   "why": "K1 covers which gene categories do or do not track niche breadth, including true-negative controls; K3 covers whether metal-gene density itself predicts niche breadth."
+  },
+  {
+   "pages": [
+    "concepts/constitutive-versus-inducible-gene-classes-in-niche-breadth-associations",
+    "concepts/robustness-and-replication-of-niche-breadth-associations"
+   ],
+   "why": "K1 explains the pattern of positive versus null associations across gene classes; K4 tests whether genus-level associations survive permutation, filters and replication."
+  },
+  {
+   "pages": [
+    "concepts/core-gene-prevalence-ceiling-on-co-occurrence-signal",
+    "concepts/phylogenetic-confounding-of-gene-co-occurrence"
+   ],
+   "why": "K2 covers lost presence/absence variance in near-universal core genes, whereas K3 covers inflation of co-occurrence by shared ancestry."
+  },
+  {
+   "pages": [
+    "concepts/core-genome-enrichment-of-metal-stress-fitness-genes",
+    "concepts/metal-specific-versus-pleiotropic-stress-gene-classification"
+   ],
+   "why": "K4 measures core-genome enrichment of metal fitness genes, while K2 defines and validates the specificity classes without addressing conservation."
+  },
+  {
+   "pages": [
+    "concepts/counter-ion-confounding-in-metal-fitness-assays",
+    "concepts/shared-metal-and-osmotic-stress-fitness-determinants"
+   ],
+   "why": "K1 tests whether the salt's anion (e.g. chloride) causes metal fitness effects; K2 measures how much metal fitness overlaps with NaCl stress and why."
+  },
+  {
+   "pages": [
+    "concepts/cross-cohort-portability-and-batch-dominance-in-microbiome-and-metabolomic-stratification",
+    "concepts/substudy-nesting-and-feature-leakage-in-pooled-cohort-microbiome-comparisons"
+   ],
+   "why": "K3 covers substudy nesting and feature leakage within pooled designs; K1 covers stability and transfer of results across cohorts, methods and batches."
+  },
+  {
+   "pages": [
+    "concepts/cultivation-bias-in-genome-collections-versus-uncultivated-lineages",
+    "concepts/porewater-bias-as-a-general-signature-of-cultivation-based-subsurface-collections"
+   ],
+   "why": "K1 covers KO-level function gaps between cultured genomes and MAGs, while K2 asks whether the porewater-bias signature generalizes across lithologies."
+  },
+  {
+   "pages": [
+    "concepts/cultivation-bias-toward-porewater-versus-rock-attached-subsurface-communities",
+    "concepts/iron-and-sulfate-reduction-signatures-in-clay-subsurface-porewater-versus-rock-attached-communities"
+   ],
+   "why": "K1 tests whether cultured genomes are biased toward porewater or rock-attached communities against published profiles; K2 compares corrected iron- and sulfate-reduction prevalence among clay and soil cohorts."
+  },
+  {
+   "pages": [
+    "concepts/defense-system-burden-scaling-with-prophage-load-anti-phage-arms-race",
+    "concepts/defense-system-co-occurrence-syndromes-and-defense-islands"
+   ],
+   "why": "K1 tests whether defense-system count per species scales with prophage load; K2 tests whether specific defense systems co-occur with each other beyond a phylum-preserving null."
+  },
+  {
+   "pages": [
+    "concepts/defense-system-burden-scaling-with-prophage-load-anti-phage-arms-race",
+    "concepts/environmental-niche-association-of-defense-system-carriers"
+   ],
+   "why": "K1 tests defense burden against prophage load across phyla; K3 compares environmental embeddings of defense carriers with non-carriers."
+  },
+  {
+   "pages": [
+    "concepts/defense-system-co-occurrence-syndromes-and-defense-islands",
+    "concepts/environmental-niche-association-of-defense-system-carriers"
+   ],
+   "why": "K2 measures pairwise co-occurrence among defense systems against a permutation null; K3 asks whether carriers differ in environmental niche from non-carriers."
+  },
+  {
+   "pages": [
+    "concepts/depth-and-hydrogeological-zonation-of-subsurface-microbial-communities",
+    "concepts/meter-scale-spatial-structure-and-distance-decay-of-subsurface-communities"
+   ],
+   "why": "K1 covers vertical structure, meaning how vadose versus saturated depth zones partition community composition and phyla, while K2 covers horizontal meter-scale distance-decay and directional turnover among wells on the grid."
+  },
+  {
+   "pages": [
+    "concepts/dual-nature-plant-associated-bacteria-and-the-validity-of-marker-based-cohorts",
+    "concepts/isolation-metadata-versus-metagenomic-cross-validation-of-plant-associated-taxa"
+   ],
+   "why": "K2 covers the dual-nature rate and marker-cohort validity against controls; K4 covers agreement between isolation-metadata and metagenome-derived plant-associated taxa."
+  },
+  {
+   "pages": [
+    "concepts/engraftability-and-lung-adaptation-of-candidate-commensals",
+    "concepts/pathogen-metabolic-adaptation-in-the-lung-and-stability-of-competition-targets"
+   ],
+   "why": "K1 asks whether candidate commensals persist in the airway, while K2 asks whether Pseudomonas aeruginosa amino acid catabolism is conserved across lung and CF variants."
+  },
+  {
+   "pages": [
+    "concepts/entity-class-depth-and-data-volume-of-a-biological-data-platform",
+    "concepts/funding-agency-and-topic-coverage-of-a-shared-data-platform"
+   ],
+   "why": "K1 counts rows per biological entity class and how they are defined; K2 covers how tables spread across funding agencies, tenants and topics."
+  },
+  {
+   "pages": [
+    "concepts/environmental-and-clinical-distribution-of-antimicrobial-resistance",
+    "concepts/within-species-variation-of-antimicrobial-resistance-gene-content"
+   ],
+   "why": "K1 compares AMR gene load across species by environment; K3 covers how AMR gene prevalence is spread across strains within a species (fixed, variable, rare)."
+  },
+  {
+   "pages": [
+    "concepts/environmental-biome-enrichment-of-mobile-cazy-gene-content",
+    "concepts/metal-resistance-co-occurrence-with-mobile-gene-transfer-hubs"
+   ],
+   "why": "K1 covers biome-level enrichment of T4SS-CAZy co-occurrence and its robustness; K2 covers metal resistance gene counts in GT2 neighbourhood genomes."
+  },
+  {
+   "pages": [
+    "concepts/environmental-drivers-of-genus-niche-breadth-and-metal-gene-density",
+    "concepts/metal-gene-density-and-ecological-niche-breadth"
+   ],
+   "why": "K2 covers environmental predictors (bedrock chemistry, latitude, pH, organic matter) of niche breadth and gene content; K3 covers the direct density-versus-niche-breadth association."
+  },
+  {
+   "pages": [
+    "concepts/environmental-drivers-of-genus-niche-breadth-and-metal-gene-density",
+    "concepts/robustness-and-replication-of-niche-breadth-associations"
+   ],
+   "why": "K2 asks which environmental axes drive niche breadth and metal-gene density; K4 asks whether niche-breadth associations are robust to statistical and sampling artefacts."
+  },
+  {
+   "pages": [
+    "concepts/environmental-drivers-of-genus-niche-breadth-and-metal-gene-density",
+    "concepts/validity-of-curated-metal-gene-annotation"
+   ],
+   "why": "K2 is about environmental drivers of niche breadth and metal-gene density; K5 is about whether curated KO and HMM lists validly annotate metal genes."
+  },
+  {
+   "pages": [
+    "concepts/environmental-enrichment-of-plant-growth-promoting-genes-in-soil-and-rhizosphere",
+    "concepts/mobile-elements-and-horizontal-transfer-of-plant-interaction-genes"
+   ],
+   "why": "K2 covers environmental enrichment of plant-interaction genes; K3 covers their mobility and horizontal transfer via transposase and mobilome evidence."
+  },
+  {
+   "pages": [
+    "concepts/environmental-specificity-of-prophage-terminase-lineages",
+    "concepts/environmental-structuring-of-prophage-gene-modules-beyond-host-phylogeny"
+   ],
+   "why": "K1 tests environment specificity of terminase-defined prophage lineages, while K2 tests environment enrichment of functional gene modules after controlling host phylogeny and genome size."
+  },
+  {
+   "pages": [
+    "concepts/environmental-structuring-of-antimicrobial-resistance-gene-content",
+    "concepts/within-species-variation-of-antimicrobial-resistance-gene-content"
+   ],
+   "why": "K2 covers environment as a predictor of AMR cluster counts between species; K3 covers strain-level prevalence classes within a species, which K2 does not."
+  },
+  {
+   "pages": [
+    "concepts/environmental-structuring-of-prophage-gene-modules-beyond-host-phylogeny",
+    "concepts/prophage-anti-defense-genes-and-host-phage-arms-races"
+   ],
+   "why": "K2 covers environment structuring across all prophage modules, whereas K3 covers only anti-defense genes, their scattered genomic placement and the arms-race interpretation."
+  },
+  {
+   "pages": [
+    "concepts/environmental-variability-and-storage-polymer-pathway-enrichment-feast-famine-hypothesis",
+    "concepts/horizontal-transfer-of-storage-pathway-genes-inferred-from-pangenome-core-accessory-status"
+   ],
+   "why": "K1 tests whether PHB prevalence tracks environmental variability across habitats, while K2 infers horizontal transfer of phaC from pangenome core/accessory status."
+  },
+  {
+   "pages": [
+    "concepts/essentiality-and-annotation-caveats-in-transposon-based-resistance-gene-fitness-analysis",
+    "concepts/fitness-cost-of-antimicrobial-resistance-genes"
+   ],
+   "why": "K3 reports the size and pattern of AMR fitness costs; K2 covers only the methodological caveats limiting such estimates, like censoring, annotation tiers and relative fitness."
+  },
+  {
+   "pages": [
+    "concepts/field-only-accessory-gene-content-absent-from-cultured-pangenomes",
+    "concepts/habitat-and-soil-chemistry-structuring-of-metagenomic-functional-gene-content"
+   ],
+   "why": "K1 compares MAG accessory KOs with the cultured pangenome of the same genus, while K2 tests how functional profiles split by habitat and soil pH."
+  },
+  {
+   "pages": [
+    "concepts/functional-annotation-of-amr-genes-and-mechanism-classification",
+    "concepts/metal-resistance-genes-within-amr-catalogs"
+   ],
+   "why": "K5 covers how AMR genes are annotated and classified, with COG, keyword classes and CARD; K4 covers the quantitative contribution of metal resistance genes to AMR counts."
+  },
+  {
+   "pages": [
+    "concepts/functional-composition-of-antimicrobial-resistance-cofitness-support-networks",
+    "concepts/organism-specific-versus-mechanism-specific-wiring-of-amr-support-networks"
+   ],
+   "why": "K1 covers which functional categories populate AMR cofitness networks (GO enrichment), while K2 covers whether organism or mechanism shapes partner overlap (Jaccard) and compensation."
+  },
+  {
+   "pages": [
+    "concepts/functional-gene-responses-to-soil-warming",
+    "concepts/soil-metabolite-richness-under-warming-and-substrate-depletion"
+   ],
+   "why": "K1 covers KO-level gene and transcript responses to warming; K2 covers detected ChEBI metabolite richness and identity and substrate-depletion models."
+  },
+  {
+   "pages": [
+    "concepts/functional-gene-responses-to-soil-warming",
+    "concepts/warming-response-of-soil-microbial-community-composition"
+   ],
+   "why": "K1 covers functional gene content and expression (KO profiles, carbon-cycling genes); K3 covers taxonomic composition shifts (phylum and genus abundance) by horizon."
+  },
+  {
+   "pages": [
+    "concepts/fungal-community-responses-to-lignin-and-labile-carbon",
+    "concepts/labile-carbon-effects-on-lignin-degrading-community-structure"
+   ],
+   "why": "K1 covers which fungal taxa dominate under lignin versus lignin-plus-labile carbon, while K2 covers the bacterial copiotroph shift and lower diversity and evenness."
+  },
+  {
+   "pages": [
+    "concepts/genome-encoded-metal-resistance-repertoire-versus-phenotype-as-predictor-of-metal-tolerance",
+    "concepts/metabolic-versatility-oxygen-tolerance-and-metal-tolerance"
+   ],
+   "why": "K1 compares how well gene counts, taxonomy and phenotypes predict metal-tolerance scores; K2 tests specific metabolic hypotheses (anaerobiosis, versatility, H2S)."
+  },
+  {
+   "pages": [
+    "concepts/genome-encoded-metal-resistance-repertoire-versus-phenotype-as-predictor-of-metal-tolerance",
+    "concepts/phylogenetic-confounding-of-phenotype-metal-tolerance-associations"
+   ],
+   "why": "K1 asks how much variance gene counts, taxonomy and phenotypes explain in global models; K3 asks whether phenotype associations persist within taxonomic classes."
+  },
+  {
+   "pages": [
+    "concepts/genus-level-aggregation-tree-choice-and-trait-distribution-assumptions-in-phylogenetic-comparative-analyses",
+    "concepts/statistical-power-and-database-coverage-gap-for-archaeal-trait-analyses"
+   ],
+   "why": "K1 covers general modelling choices in phylogenetic comparative tests (tree, genus pruning, count distribution), while K2 covers archaeal power and database coverage limits."
+  },
+  {
+   "pages": [
+    "concepts/genus-level-amplicon-resolution-and-rare-taxon-limits-in-matching-reference-organisms-to-field-data",
+    "concepts/representativeness-of-reference-genome-collections-for-environmental-field-isolates"
+   ],
+   "why": "K1 covers genus-level 16S resolution and rarity limits when matching reference organisms to field data; K2 covers clinical bias in genome collections and transfer learning."
+  },
+  {
+   "pages": [
+    "concepts/geochemical-and-contamination-plume-control-of-subsurface-community-structure",
+    "concepts/meter-scale-spatial-structure-and-distance-decay-of-subsurface-communities"
+   ],
+   "why": "K3 asks which geochemical and contamination-plume drivers explain community patterns, including uranium correlations at Oak Ridge sites, while K2 asks only how community similarity decays with distance and direction on the small SSO grid."
+  },
+  {
+   "pages": [
+    "concepts/horizontal-gene-transfer-and-mobile-elements-as-a-source-of-novel-and-dark-genes",
+    "concepts/reannotation-lag-versus-genuinely-unannotatable-dark-genes"
+   ],
+   "why": "K6 asks about the evolutionary origin of novel dark genes through mobile elements and horizontal transfer, while K4 asks how many hypothetical genes are resolved by newer annotation pipelines."
+  },
+  {
+   "pages": [
+    "concepts/iron-and-sulfate-reduction-signatures-in-clay-subsurface-porewater-versus-rock-attached-communities",
+    "concepts/reliability-of-kegg-ortholog-markers-for-multi-heme-cytochrome-iron-reduction"
+   ],
+   "why": "K3 covers marker-calling methodology (misidentified KEGG orthologs and the multi-heme detector replacing them); K2 covers the cohort prevalence comparisons made with the corrected markers."
+  },
+  {
+   "pages": [
+    "concepts/mechanisms-and-confounders-of-copy-number-variation-in-pangenomes",
+    "concepts/paralog-expansion-and-gene-copy-number-constraint"
+   ],
+   "why": "K1 covers mechanisms and technical confounders of multi-copy rates, while K2 covers the copy-number pattern itself plus a GTDB-scale UniRef50 test of histidine kinase expansion."
+  },
+  {
+   "pages": [
+    "concepts/metabolic-competition-versus-direct-antagonism-in-pathogen-inhibition",
+    "concepts/pathogen-metabolic-adaptation-in-the-lung-and-stability-of-competition-targets"
+   ],
+   "why": "K3 measures how much commensal inhibition of PA14 comes from metabolic overlap versus direct antagonism, while K2 covers pathogen pathway conservation and expression."
+  },
+  {
+   "pages": [
+    "concepts/metabolic-model-prediction-of-growth-defects-among-dispensable-genes",
+    "concepts/pangenome-conservation-of-metabolic-model-discordant-genes"
+   ],
+   "why": "K1 covers whether FBA predicts quantitative growth defects among dispensable genes; K2 covers whether pangenome core status relates to FBA-experiment discordance."
+  },
+  {
+   "pages": [
+    "concepts/metabolic-versatility-oxygen-tolerance-and-metal-tolerance",
+    "concepts/phylogenetic-confounding-of-phenotype-metal-tolerance-associations"
+   ],
+   "why": "K2 tests metabolic and oxygen hypotheses for metal tolerance; K3 covers phylogenetic confounding of Gram, urease and catalase associations, including Simpson's-paradox reversals."
+  },
+  {
+   "pages": [
+    "concepts/metal-fitness-breadth-and-magnitude-across-metals-and-organisms",
+    "concepts/metal-responsive-ica-fitness-modules"
+   ],
+   "why": "K1 counts experiments, organisms and genes with metal fitness effects, while K2 covers metal-responsive ICA modules and their thresholds and conservation."
+  },
+  {
+   "pages": [
+    "concepts/metal-fitness-breadth-and-magnitude-across-metals-and-organisms",
+    "concepts/universal-positivity-and-chemistry-specific-magnitude-of-metal-cross-resistance"
+   ],
+   "why": "K1 measures breadth and magnitude of metal fitness effects, while K3 asks whether fitness effects of different metals correlate across organisms."
+  },
+  {
+   "pages": [
+    "concepts/metal-gene-density-and-ecological-niche-breadth",
+    "concepts/robustness-and-replication-of-niche-breadth-associations"
+   ],
+   "why": "K3 gives the primary estimate and direction of metal-gene density versus niche breadth; K4 is the cross-report battery of robustness and replication checks on niche-breadth associations."
+  },
+  {
+   "pages": [
+    "concepts/metal-gene-density-and-ecological-niche-breadth",
+    "concepts/validity-of-curated-metal-gene-annotation"
+   ],
+   "why": "K3 asks whether metal-gene density predicts habitat breadth, a statistical-ecological result; K5 asks whether the curated gene lists used to measure it are valid annotations."
+  },
+  {
+   "pages": [
+    "concepts/metal-resistance-repertoire-breadth-and-ecological-niche-breadth",
+    "concepts/robustness-and-replication-of-niche-breadth-associations"
+   ],
+   "why": "K6 asks whether broader metal-resistance repertoires go with broader niches and in which causal direction; K4 covers robustness and replication checks, which K6 leaves out."
+  },
+  {
+   "pages": [
+    "concepts/modular-architecture-and-co-occurrence-of-prophage-genes",
+    "concepts/prophage-anti-defense-genes-and-host-phage-arms-races"
+   ],
+   "why": "K4 asks whether prophage modules co-occur as linked backbone units, while K3 asks about anti-defense genes' environmental enrichment and arms-race meaning."
+  },
+  {
+   "pages": [
+    "concepts/organism-selection-and-taxonomic-coverage-bias-for-experimental-characterization-of-dark-genes",
+    "concepts/reannotation-lag-versus-genuinely-unannotatable-dark-genes"
+   ],
+   "why": "K7 covers organism selection and taxonomic coverage bias for experimental characterization, while K4 covers reannotation lag versus genuinely unannotatable genes."
+  },
+  {
+   "pages": [
+    "concepts/phylogenetic-breadth-and-pangenome-conservation-of-dark-genes",
+    "concepts/reannotation-lag-versus-genuinely-unannotatable-dark-genes"
+   ],
+   "why": "K3 covers phylogenetic breadth and pangenome conservation of dark gene families, while K4 covers whether annotation pipelines resolve hypothetical genes and the properties of those that resist."
+  },
+  {
+   "pages": [
+    "concepts/phylum-level-confounding-of-habitat-specific-anaerobic-gene-content",
+    "concepts/small-cohort-and-phylogenetic-confounding-in-lineage-level-comparisons"
+   ],
+   "why": "K2 tests phylum-composition confounding of anaerobic markers; K3 covers power, genus clumping and cohort-construction limits."
+  },
+  {
+   "pages": [
+    "concepts/predictability-of-binary-growth-phenotypes-from-gene-content",
+    "concepts/predictability-of-continuous-growth-kinetics-from-gene-content"
+   ],
+   "why": "K1 covers predicting binary growth or no growth on substrates from gene content, while K2 covers predicting continuous growth rate, lag and yield."
+  },
+  {
+   "pages": [
+    "concepts/prophage-density-and-amr-repertoire-breadth-across-species",
+    "concepts/prophage-proximity-and-amr-gene-conservation"
+   ],
+   "why": "K1 is the species-level correlation of prophage density with AMR repertoire breadth; K2 is the gene-level test of whether AMR genes near prophage markers are more often accessory."
+  },
+  {
+   "pages": [
+    "concepts/resource-darkness-of-compound-catabolism",
+    "concepts/taxonomic-distribution-of-aromatic-compound-catabolism"
+   ],
+   "why": "K1 covers how many carbon compounds lack any linkable utilization determinant and how to prioritize them, while K2 covers how aromatic degraders cluster across clades."
+  },
+  {
+   "pages": [
+    "concepts/small-sample-limits-in-community-amplicon-statistics",
+    "concepts/taxonomic-resolution-and-reference-database-limits-in-amplicon-profiling"
+   ],
+   "why": "K1 covers statistical power limits on testing community differences (n=3 floors, replicate variability); K2 covers taxonomic assignment limits from clustering and reference databases."
+  },
+  {
+   "pages": [
+    "concepts/soil-metabolite-richness-under-warming-and-substrate-depletion",
+    "concepts/warming-response-of-soil-microbial-community-composition"
+   ],
+   "why": "K2 covers metabolite richness and identity, a chemical measurement; K3 covers read-based taxonomic community composition, a different quantity and kind of evidence."
+  },
+  {
+   "pages": [
+    "concepts/sources-and-prevalence-of-eukaryotic-contamination-in-prokaryote-targeted-metagenomes",
+    "concepts/within-study-environmental-drivers-of-eukaryotic-dna-in-soil-metagenomes"
+   ],
+   "why": "K1 covers prevalence and sources of eukaryotic reads across NMDC runs; K2 covers vegetation and geography drivers within one batch-controlled soil study."
+  },
+  {
+   "pages": [
+    "concepts/species-level-conservation-of-metabolic-pathways-across-pangenomes",
+    "concepts/within-species-metabolic-ecotypes-from-pathway-variation"
+   ],
+   "why": "K1 measures how conserved pathways are across a species' genomes, while K2 asks how pathway variation clusters genomes into ecotypes and tracks environment."
+  },
+  {
+   "pages": [
+    "concepts/study-and-batch-confounding-of-cross-collection-metadata-correlates",
+    "concepts/unmeasured-wet-lab-metadata-as-a-limit-on-contamination-correlates"
+   ],
+   "why": "K1 tests whether metadata associations survive holding out study/batch; K2 covers which wet-lab fields are unrecorded and so cannot be tested."
+  }
+ ]
+}

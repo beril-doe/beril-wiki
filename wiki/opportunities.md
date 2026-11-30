@@ -3,2102 +3,2427 @@
 Concrete next analyses this corpus makes possible — every concept page's
 Open Directions, gathered in one place. Follow a link for the evidence.
 
-## [[concepts/active-learning-experiment-selection|Active-Learning Selection of Next Experiments from Model Error and Uncertainty]]
-
-- **H6 retrospective subsampling:** using held-out current ENIGMA growth data, add labeled condition–strain pairs in active-learning-ranked order and in random order, and compare accuracy gained per labeled pair. This would show whether the error × uncertainty × field-relevance ranking beats random selection at all. The report names this as the next validation step [src: genotype_to_phenotype_enigma].
-- **Isolating the field-relevance term:** repeat the same subsampling with the field-relevance weight removed, so the score uses error and uncertainty only. This would show whether doubling the weight for Oak Ridge-relevant conditions explains why organic acids rank above lower-AUC antibiotic and metal conditions. The report defines the weighting but does not test its separate effect [src: genotype_to_phenotype_enigma].
-- **Genus-level held-out test:** hold out [[entities/prescottella]] and [[entities/microbacterium]] observations and test whether adding them improves cross-genus generalization more than adding other genera. This would test the report's expectation that these genera are the most informative [src: genotype_to_phenotype_enigma].
-
-## [[concepts/adaptive-versus-housekeeping-functional-differentiation|Adaptive Functions Differentiate More Strongly Than Housekeeping Functions Among Gene-Content Ecotypes]]
-
-- Use the 1,820 genome-to-ecotype assignments and core-genome phylogenies with phylogenetically controlled models, confidence intervals, or bootstrap resampling to test whether the 2.13x adaptive-versus-housekeeping mean-effect-size ratio and the small effects remain stable after accounting for shared ancestry. [src: ecotype_functional_differentiation]
-- Extend the analysis from the 15-species sample to all 456 eligible species, modeling effect size against genome count and testing whether the 79.8% versus 68.8% significance-rate contrast persists across genome-count bins and phylogenetic groups. [src: ecotype_functional_differentiation]
-- Combine ecotype assignments with habitat metadata, alternative environmental distances, and multivariate association methods to test whether specific COG shifts predict environmental differences rather than lineage structure. [src: ecotype_functional_differentiation, ecotype_analysis]
-- Analyze the 62% of unannotated gene clusters with AlphaFold or domain analysis and test whether their inclusion changes the adaptive-versus-housekeeping effect-size contrast. [src: ecotype_functional_differentiation]
-- Recluster the same gene-content data with HDBSCAN and compare category-level significance and effect sizes with KMeans to test dependence on spherical-cluster assumptions and the selected value of k. [src: ecotype_functional_differentiation]
-- Separate mobile-element and defense categories in the broader COG comparison and test whether the +10.88% COG L and +2.83% COG V novelty enrichments predict within-species ecotype differentiation. [src: cog_analysis]
-- Overlay ecotype-specific COG shifts with condition-resolved fitness measurements, controlling for transposon coverage, to test whether larger adaptive-category effects contain more costly conserved or condition-dependent trade-off genes and whether adaptive and housekeeping categories differ in fitness-effect breadth. [src: ecotype_functional_differentiation, core_gene_tradeoffs, fitness_effects_conservation]
-- Re-score the 23,579 FDR<0.10 gut strain-adaptation genes under the COG scheme used here, and the 1,820 ecotype-assigned genomes under the adaptation/housekeeping subcategories used there, to test whether the OR = 1.38 / OR = 0.62 pattern and the 2.13x mean-effect-size ratio survive a change of ontology rather than reflecting scheme-specific category boundaries. [src: ecotype_functional_differentiation, ibd_phage_targeting]
-- Repeat the single-cohort gut enrichment test on an independent cohort, since the planned cross-cohort sensitivity notebook was not executed, to close the gap over whether the adaptation-enrichment / housekeeping-depletion pattern is cohort-portable. [src: ibd_phage_targeting]
-- Compute per-COG-category core fractions for the 1,820 ecotype-assigned genomes and compare them with the 64.6% beneficial and 45.2% pathogenic core fractions, closing the gap over whether the categories with the largest ecotype effect sizes are the accessory-leaning ones. [src: ecotype_functional_differentiation, plant_microbiome_ecotypes]
-
-## [[concepts/adversarial-research-quality-assurance|Adversarial Validation of Computational Biology Claims]]
-
-- Use the 9 adversarial review rounds and their identified failure classes to build a blinded checklist study, then measure which checks most often overturn a claim. [src: discoveries]
-- Re-audit load-bearing citations against PubMed metadata and DOI records, then quantify the fraction of claims affected by PMID hijacking or hallucinated author lists. [src: discoveries]
-- Reconstruct the M1–M26 revision history with a hypothesis-family map, then test whether each correction belongs to a pre-registered family or a post-hoc metric family. [src: discoveries]
-- Execute representative KBase Data Lakehouse analyses from lineage files and schema dictionaries, then measure how often stale catalogs, sentinel codes, or incomplete joins change the result. [src: discoveries]
-- Benchmark cached CSV-based Spark workflows against direct `toPandas()` execution on joins involving the 2.5B-row UniProt identifier table, then identify reproducible thresholds for kernel failure and runtime degradation. [src: discoveries]
-- Re-test each pre-registered threshold against its own background rate — beginning with the ≥10% lipid-A threshold and the hypergeometric alternative adopted in its place — then record which pre-registered verdicts change. [src: caulobacter_fur_lipida_loss]
-- Re-derive every KEGG Orthology marker set used for iron reduction by KO biological identity rather than by eggNOG-mapper similarity threshold, then report which prior subsurface comparisons retain significance after correction. [src: bacillota_b_subsurface_accessory, clay_confined_subsurface]
-- Regenerate committed tables after each allowlist correction, starting with the R02107 exclusion, and recount callable compounds so that corrected rules and published numbers agree. [src: enigma_carbon_census_1]
-- Audit narrative figures against their own source tables across projects — the single-predictor R² ordering, the 38.4% match rate, the 314-row universe file against the 334-genome cohort table, and the substrate and pair counts — then report how often a headline claim depends on the inconsistent number. [src: bacdive_phenotype_metal_tolerance, bacillota_b_subsurface_accessory, cf_formulation_design]
-- Re-adjudicate the four pre-registered functional-atlas hypotheses under both the original absolute-zero criterion and M12's relative criterion once its threshold X has actually been calibrated from Phase 2 data, then report which verdicts depend on which criterion. [src: gene_function_ecological_agora]
-- Build the M20 independent paralog holdout from Pfam clans and KO orthogroups and re-validate the producer null outside the `natural_expansion` selection, then report whether the paralog-expansion signal survives a non-circular null. [src: gene_function_ecological_agora]
-- Reconcile the functional atlas's confirmed-hypothesis counts against its final verdict table, listing which pre-registered hypotheses are confirmed under the criteria as written. [src: gene_function_ecological_agora]
-- Verify every reviewer-supplied citation against PubMed before acting on a review finding, then report the fraction of adversarial findings that rest on an unverifiable reference. [src: gene_function_ecological_agora]
-- Recompute phage-cocktail coverage directly from the 188-strain susceptibility matrix and report achieved coverage rather than target labels, resolving the 96- versus 94-phage denominators at the same time. [src: ibd_phage_targeting]
-- Re-derive the per-ecotype viromics sample inventory and the per-patient target totals from `fact_viromics`, then state whether the subgroup counts match the reported 630-sample total. [src: ibd_phage_targeting]
-- Recount dark versus callable compounds after the reclassification and the allowlist fix, then publish one headline count per category. [src: enigma_carbon_census_1]
-- Audit every permutation-based effect size in the corpus for the denominator error documented here — standard deviation of permutation means versus raw pair-level standard deviation — then report which reported effects shrink by more than an order of magnitude. [src: plant_microbiome_ecotypes]
-- Re-run the complementarity test at reaction level or on substrate-specific sets rather than at the 80-pathway GapMind level, then report whether the small redundancy effect survives finer resolution. [src: plant_microbiome_ecotypes]
-- Re-derive the E1 phage-coverage count from the strain-level availability table rather than from the per-patient narrative, then state which of the five Tier-A module members have direct lytic options. [src: ibd_phage_targeting]
-- Run the full three-method R-native ANCOM-BC / MaAsLin2 / LinDA consensus the plan specified, outside the ecotype-defined subsamples that bootstrap and LinDA share, and report whether the within-substudy candidate set changes. [src: ibd_phage_targeting]
-- Re-test the NB08a iron-siderophore enrichment against a matched-niche pathobiont comparator at similar genome-assembly depth, then report the odds ratio under that background rather than against the full catalog. [src: ibd_phage_targeting]
-- Add dtype and schema assertions for the recorded silent-failure patterns — object-dtype boolean flags, suffix-only p-column selection, copied feature frames, reused test variables and non-existent score categories — then measure how many committed analyses change their numbers. [src: pitfalls]
-- Extend the synthetic-data ordering test to the other phylogeny-aware models in the corpus, then report which fitted results depend on input row order. [src: microbeatlas_metal_ecology]
-- Populate phylogenetic-tree distances for the 47 uncovered candidate species and re-run the within-species subclade scan, then report the H7 effect across the full 65-species candidate set. [src: plant_microbiome_ecotypes]
-
-## [[concepts/analysis-provenance-and-reproducible-outputs|Committed Artifacts Are Not Provenance: Code History and Retained Outputs Are]]
-
-- Audit cited notebooks against git history. For every notebook name cited in project REPORTs and READMEs, check whether `git log` shows committed history. This would establish whether the outputs-only gap documented for NB08/NB09/NB10 is isolated or recurrent [src: pitfalls].
-- Flag committed notebooks that lack outputs. Scan committed `.ipynb` files for notebooks that have execution metadata but zero cell outputs, and treat the hits only as candidates for investigation. The scan alone cannot show which executor or options were used, or why the outputs are missing. Attributing any case to the `--inplace` failure would need execution logs or a controlled rerun of that notebook [src: pitfalls].
-- Compare the two recommended alternatives. Run the same notebooks with `--output` to a separate file and as logged standalone scripts. This would confirm that both alternatives retain outputs in this environment [src: pitfalls].
-
-## [[concepts/antimicrobial-resistance-fitness-cost|Fitness costs and conditional benefits of antimicrobial-resistance genes]]
-
-- Use isogenic strains with direct growth-rate or competition assays to test whether the **+0.086** knockout-class contrast corresponds to an absolute cost of intact AMR genes rather than only a relative perturbation shift. [src: amr_fitness_cost]
-- Use organism-stratified models on Cup4G11 (**77** AMR genes) and BFirm (**50** AMR genes) to test mechanism effects while controlling for genetic background. [src: amr_fitness_cost]
-- Use matched genomes from the **25** lab-adapted organisms, comparative genomics, and fitness association analysis to ask whether specific compensatory mutations explain the residual **+0.086** shift. [src: amr_fitness_cost]
-- Reconstruct newly acquired and compensated AMR genotypes in isogenic strains and measure growth and competition fitness to distinguish original from post-compensation costs. [src: amr_fitness_cost]
-- Model insertion position and operon context, using gene-neighborhood information to test how much of the measured AMR phenotype could arise from polar effects on downstream genes. [src: amr_fitness_cost]
-- Incorporate the approximately **4.6%** putatively essential AMR genes through targeted essentiality assays or alternative perturbations to test whether their exclusion makes **+0.086** a lower bound. [src: amr_fitness_cost]
-- Reanalyze the **801** non-antibiotic per-gene fitness records with matched metal, osmotic, and carbon-limitation conditions to ask whether the baseline contrast changes across stress environments. [src: amr_fitness_cost]
-- Subclassify efflux pumps into narrow-spectrum drug pumps and general RND systems such as AcrAB-TolC, then test whether constitutively expressed systems have lower baseline costs and whether breadth predicts antibiotic-dependent importance using condition-matched assays. [src: amr_fitness_cost]
-- Replace averages across non-antibiotic experiments with condition-specific analyses of metal, osmotic, and carbon-limitation stresses to test whether baseline cost changes by environment. [src: amr_fitness_cost]
-- Cross-reference the **144** metal-resistance genes with the metal fitness atlas and matched metal-stress measurements to test whether genes costly under standard conditions are protective under metal stress. [src: amr_fitness_cost]
-- Expand GTDB sampling beyond the median of **9** genomes per Fitness Browser species and recompute the **≥95%** core/accessory labels to ask whether the cost null result persists with deeper pangenomes. [src: amr_fitness_cost]
-- Use the 1,517 resistance-island records to map islands to plasmids, chromosomes, integrons, and insertion sequences, then test whether physical linkage predicts antibiotic-conditioned fitness or persistence beyond cofitness and prevalence effects. [src: amr_strain_variation]
-- Use mean-fitness-matched permutations, including random non-AMR genes in the **−0.05 to +0.05** range, to test whether AMR-neighborhood structure exceeds what is expected from fitness level alone. [src: amr_cofitness_networks]
-- Recompute cofitness separately for antibiotic-treatment and standard-growth conditions, and repeat network-size–cost analyses at |r| > 0.4 and |r| > 0.5. [src: amr_cofitness_networks]
-- Quantify variance in AMR fitness costs and use power analysis or a hierarchical model to ask whether the null result reflects insufficient variation across genes, mechanisms, or organisms. [src: amr_cofitness_networks]
-- Compare cofitness network breadth with direct regulatory evidence and Pfam-domain enrichment to test whether broad networks reflect shared cofitness, co-regulation, or common functional architecture. [src: amr_cofitness_networks]
-- Within organisms with dense AMR and cofitness data, test network breadth, mechanism, and core/accessory status jointly under matched conditions; directly measure flagellar-knockout fitness to distinguish shared dispensability from co-regulation. [src: amr_fitness_cost] [src: amr_cofitness_networks]
-- Test whether the AMR ecotypes identified in **190/974** species predict condition-specific fitness, virulence profiles, or metabolic variation after controlling for clinical and sampling bias. [src: amr_strain_variation]
-- Extend the analysis from **25** Fitness Browser organisms to all **293K** KBase Data Lakehouse genomes by predicting AMR cost from gene-cluster conservation patterns and testing whether the laboratory-derived relationship generalizes across the broader genome collection. [src: amr_fitness_cost]
-- Reanalyze AMR genes against the all-gene conservation framework, stratifying by core, auxiliary, and singleton status, fitness breadth, and antibiotic condition, to test whether the AMR-specific null differs from the broader core-gene fitness gradient. [src: fitness_effects_conservation]
-- Combine environment-AMR profiles from the environmental-resistome analysis with per-gene fitness-cost estimates to test whether AMR genes enriched in clinical settings are costlier (recent acquisition) or cheaper (strong selection). [src: amr_environmental_resistome]
-- Use the full Fitness Browser-pangenome link table to test AMR fitness costs specifically under antibiotic stress conditions rather than standard lab media alone, closing the gap left by the atlas's standard-media median comparison. [src: amr_pangenome_atlas]
-- Revisit the untested H3 hypothesis as fitness browser coverage expands, testing whether prophage-proximal AMR genes have distinct fitness costs once organism overlap with GTDB pangenome species is sufficient. [src: prophage_amr_comobilization]
-
-A reported positive or negative transposon fitness contrast should state its perturbation, reference population, condition set, and scale before being called a biological cost or benefit. [src: amr_fitness_cost] For this dataset, the most defensible wording is that AMR knockouts showed a positive relative shift against the non-AMR knockout background under non-antibiotic conditions, while AMR genes often became more important under antibiotic exposure. [src: amr_fitness_cost] The all-gene conservation analysis **refines** this interpretation by showing that conservation can accompany both broad and conditional fitness effects, without establishing that the AMR-specific baseline cost differs by conservation class. [src: fitness_effects_conservation] Within-species atlas data further indicate that the ecological and lineage distribution of AMR repertoires is heterogeneous, but do not convert prevalence or co-inheritance into a direct fitness estimate. [src: amr_strain_variation] The source reports and their detailed evidence are available in [[summaries/amr_fitness_cost__REPORT]], [[summaries/amr_cofitness_networks__REPORT]], [[summaries/amr_strain_variation__REPORT]], and [[summaries/fitness_effects_conservation__REPORT]]. [src: amr_fitness_cost] [src: amr_cofitness_networks] [src: amr_strain_variation] [src: fitness_effects_conservation]
-
-## [[concepts/biosynthetic-prototrophy-and-auxotrophy|Biosynthetic Prototrophy, Auxotrophy, and Nutrient Dependence]]
-
-- Inspect lower-confidence GapMind predictions and records with a steps_missing status for *D. vulgaris* to determine whether the serine gap reflects a near-complete pathway rather than a true absence. [src: essential_metabolome]
-- Test *D. vulgaris* growth on serine-free minimal medium and matched serine-supplemented medium to distinguish physiological auxotrophy from a computational detection gap. [src: essential_metabolome]
-- Expand organism-to-genome mapping across the remaining 38 organisms and rerun GapMind to test whether the 17-of-18 amino-acid completeness pattern persists across broader phylogenetic coverage. [src: essential_metabolome]
-- Combine GapMind with [[entities/eggnog]] EC-to-[[entities/kegg]] pathway analysis to test whether independent annotation pipelines recover the same serine and carbon-source capacities. [src: essential_metabolome]
-- Link essential-gene calls directly to pathway membership and assay organisms in defined media to test whether predicted pathway completeness corresponds to condition-specific biosynthetic essentiality. [src: essential_metabolome]
-- Independently calibrate the condition-specific importance threshold against known essentials from essential_metabolome before interpreting Latent Capability reclassification as biological confirmation. [src: pathway_capability_dependency]
-- Stratify pathway gaps by phylogeny and ecology after expanding the sample to test whether nutrient dependence is associated with lineage or environment. [src: essential_metabolome]
-- Test whether accessory-dependent amino-acid pathways predict measured metabolite exchange in defined microbial communities rather than inferring sharing from gene-content differences alone. [src: pathway_capability_dependency]
-- Reanalyze the 48-organism capability dataset with direct GapMind gene assignments and matched condition-specific fitness assays to determine whether the carbon-versus-amino-acid latent-fraction contrast reflects biology or SEED-proxy and laboratory-condition biases. [src: metabolic_capability_dependency]
-- Use condition-matched fitness assays and pangenome conservation to test whether costly-and-conserved biosynthetic genes retain fitness in defined nutrient-limited media, rather than inferring natural purifying selection from rich-medium measurements. [src: conservation_fitness_synthesis]
-
-## [[concepts/biosynthetic-self-sufficiency-and-cultivation|Cultured genomes do not necessarily capture extreme biosynthetic self-sufficiency]]
-
-- Add Mont Terri, Olkiluoto, MX-80 bentonite, and Oak Ridge deep-subsurface MAGs, then compare GapMind and eggNOG amino-acid pathway completeness with the cultured cohort to test whether uncultured lineages contain more extreme self-sufficiency. [src: clay_confined_subsurface]
-- Recalculate self-sufficiency from all standard amino-acid-biosynthesis EC numbers in eggNOG and compare the result with the 18-pathway GapMind score to determine whether the apparent deficit is a metric ceiling or a biological difference. [src: clay_confined_subsurface]
-- Resolve Bacillota_B differences at genus level and repeat quality-filtered, phylum-stratified comparisons to test whether cohort composition explains the deep-versus-baseline pattern. [src: clay_confined_subsurface]
-- Compare BRC-3 and BIC-A1 isolation sources directly, using genome completeness and pathway-level biosynthetic profiles, to test whether borehole source contributes to the observed cultivation bias. [src: clay_confined_subsurface]
-- Decompose the 547 enriched Bacillota_B OGs into amino-acid biosynthesis and other functional classes, then compare those annotations with pathway-level completeness to test whether genome expansion reflects biosynthetic self-sufficiency or primarily anaerobic persistence functions. [src: bacillota_b_subsurface_accessory]
-- Calibrate condition-specific pathway-importance thresholds against independently defined essentials, then test whether apparent Latent Capability reclassification predicts biosynthetic capacity in uncultured subsurface genomes. [src: pathway_capability_dependency]
-- Combine subsurface MAG pathway profiles with conservation and laboratory-fitness annotations to test whether candidate self-sufficient lineages carry costly-and-conserved biosynthetic functions or the costly-and-dispensable signature identified across bacteria. [src: conservation_fitness_synthesis]
-- Replace SEED-proxy pathway membership with direct GapMind per-step gene assignments, then test whether the latent-capability association with pangenome openness persists without proxy-mapping exclusions. [src: metabolic_capability_dependency]
-- Compare the environmental pathway profiles of subsurface MAGs with the condition-specific fitness classes from the Fitness Browser to test whether candidate self-sufficient lineages retain pathways that are latent in laboratory conditions but important under stress or nutrient limitation. [src: metabolic_capability_dependency]
-
-## [[concepts/callability-limited-comparative-inference|Unequal evidence callability can make ecological contrasts untestable]]
-
-- Apply targeted PaperBLAST and abstract-level PubMed mining to the 74 organism-dark compounds, especially the 29 fully orphan compounds, asking how many are reclassified beyond the title-only screen. [src: enigma_carbon_census_1]
-- Apply MIBiG and biosynthetic-literature searches to Tyramine, guanidineacetic acid, cinnamic acid, caffeic acid, palmitic acid, and farnesol, asking whether biosynthetic evidence distinguishes catabolism-unknown from genuinely unlinked compounds. [src: enigma_carbon_census_1]
-- Re-run the census with complementary annotation pipelines and explicit provenance tracking, asking whether the 29 fully orphan compounds remain chemically unrepresented or become linkable through alternative databases. [src: enigma_carbon_census_1]
-- Regenerate committed tables after removing R02107 from the carbon allowlist, asking whether xanthine changes callable-set composition or downstream class comparisons. [src: enigma_carbon_census_1]
-- Recompute callable status under alternative catabolic-direction filters and compare dark sets, asking how much the 74-compound frontier depends on reaction-selection rules. [src: enigma_carbon_census_1]
-- Compare callable and dark sets with calibrated, multiple-testing-corrected physicochemical models using a larger compound collection, asking whether Complexity, MolecularWeight, HeavyAtomCount, TPSA, and hydrogen-bond donors predict annotation status independently of chemical class. [src: enigma_carbon_census_1]
-- Test the 74 dark compounds in targeted enrichment and measured-fitness experiments, beginning with the 29 fully orphan and 6 biosynthesis-known/catabolism-unknown compounds, asking which resource-defined gaps correspond to realized utilization. [src: enigma_carbon_census_1]
-- Re-run the groundwater-versus-necromass comparison after promoting dark compounds through targeted searches, matching compounds by chemical class and evidence tier to ask whether the source contrast remains. [src: enigma_carbon_census_1]
-- Combine periphyton enrichment with compound-resolved growth assays, genome sequencing, pathway reconstruction, and metatranscriptomic or metaproteomic assays, asking whether the Burkholderiales/Comamonadaceae reservoir actually transforms prioritized compounds. [src: enigma_carbon_census_1]
-- Apply study-aware mixed models or sample-level permutations to NMDC and SSO metadata, accounting for study structure, compositionality, zero-inflated abundance data, and sample-level environment labels, asking whether source-associated occurrence differences persist. [src: enigma_carbon_census_1]
-- Integrate chemical identity, reaction evidence, measured fitness, taxonomy, and environmental metadata through provenance-aware joins to ask which missing evidence layer most often blocks conversion from dark to callable status. [src: enigma_carbon_census_1]
-- Recompute the ecotype environment-versus-gene-content comparison with matched genome counts and explicit NaN diagnostics, asking whether unequal species-level callability changes the Environmental-versus-Human-associated contrast. [src: ecotype_env_reanalysis]
-- Directly compare full-genome extraction with diversity-maximizing downsampling under identical species, distance, and correlation procedures, asking what produces the 27x difference in median partial correlation. [src: ecotype_env_reanalysis]
-- Repeat the ecotype analysis using functional subsets such as transport and secondary-metabolism genes, structured ENVO terms, and genome count as a covariate, asking whether whole-genome distances mask environment-specific functional signals. [src: ecotype_env_reanalysis]
-- Directly test the authors' stated direction of NaN-exclusion bias, for example by recovering NaN species with alternative correlation estimators. The question is whether the Environmental-versus-Human-associated null holds once the 30 excluded species are included. [src: ecotype_env_reanalysis]
-- Re-run the AMR environment–ecotype tests using NCBI keyword classifier labels at genome level, asking whether more than 2 species become chi-squared-testable. [src: amr_strain_variation]
-- Add pure iron-limitation RB-TnSeq experiments for Caulobacter, asking whether the descoped H2 iron arm shows phenotypes for Fur-released genes. [src: caulobacter_fur_lipida_loss]
-- Repair the NMDC abiotic_features parsing for the Harvard Forest samples, asking whether soil temperature, pH or nitrogen differ beyond the +5°C treatment label. [src: harvard_forest_warming]
-- Acquire per-study extraction-kit, host-depletion and size-fraction protocols, asking whether these wet-lab levers explain eukaryotic admixture beyond the factors NMDC records. [src: euk_in_prok_correlates]
-- Assign T3SS status to the 291 intermediate PROTECT genomes using Pfam-domain profiles, asking whether the PAO1-like majority persists once annotation gaps are closed. [src: cf_formulation_design]
-- Obtain species-stratified per-sample BGC abundance from raw functional-profiling outputs as new work outside the completed project's scope, since the strict species × BGC interaction test was dropped there as a structural scope limitation rather than a deferred follow-up, asking whether such a test supports H3c. [src: ibd_phage_targeting]
-- Add a second cMD-IBD sub-study that populates E3 with ≥ 10 CD and ≥ 10 nonIBD samples, asking whether the 40 HallAB_2017-only E3 candidates replicate outside one study. [src: ibd_phage_targeting]
-- Find or assemble a cohort in which single sub-studies contain both CD and HC samples, asking whether the pooled CD-versus-HC comparison that was structurally unidentifiable in cMD becomes estimable. [src: ibd_phage_targeting]
-- Extend the archaeal MicrobeAtlas-AMR join toward the n ≥ 702 the power analysis requires for 80 % power at α = 0.05, including uncultured lineages such as Thaumarchaeota and Woesearchaeota, asking whether the +0.0145 metal-type direction becomes resolvable. [src: microbeatlas_metal_ecology]
-- Pair the 33 Freshwater NMDC samples with metabolomics, asking whether the soil-only H1 correlation extends to freshwater communities. [src: nmdc_community_metabolic_ecology]
-- Recover abiotic features for the 174-sample NMDC matrix, asking whether partial correlations controlling for pH, temperature and total organic carbon preserve the H1 and H2 results. [src: nmdc_community_metabolic_ecology]
-- Populate phylogenetic-tree distance pairs for the 47 plant-associated species currently absent from the tree, asking whether within-species phylogenetic tests change once coverage rises above 18/65. [src: plant_microbiome_ecotypes]
-- Re-run genus-level occurrence contrasts with species-aggregating taxonomy joins, asking how many apparent absences like the 0/68 Planet Microbe result are query artifacts rather than coverage limits. [src: pitfalls]
-- Acquire *Klebsiella* fitness or TnSeq data for ManYZ-carrying strains, asking whether *E. coli* K-12 ManXYZ phenotypes transfer across genera. [src: snipe_defense_system]
-- Measure growth phenotypes for NDH-2 perturbations, asking whether NDH-2 compensates on glucose as the respiratory-wiring prediction states. [src: respiratory_chain_wiring]
-- Re-test the field uranium associations of low-abundance taxa such as *Desulfovibrio* with a deeper or targeted assay, asking whether the 34 %-of-sites detection floor, not the ecology, produced the unreliable correlation. [src: lab_field_ecology]
-
-## [[concepts/capability-versus-kinetic-predictability|Genomic Capability Is More Predictable Than Continuous Growth Kinetics]]
-
-- Use GenBank nucleotide sequences — the files sit on the CGCMS server and were not accessible from JupyterHub — to compute codon usage bias (gRodon S-value or ENC) from CDS sequences and test whether ribosomal efficiency explains the µmax variation KO presence cannot, closing the gap left by the current bulk-feature regressions. [src: genotype_to_phenotype_enigma]
-- Pair any codon-usage-bias feature with GC-content controls, or restrict it to within-species or GC-matched comparisons, and test directly whether the 31–73% GC spread rather than growth optimization drives the observed CUB variation. [src: cf_formulation_design, pitfalls]
-- Regress continuous flux values against measured deletion-mutant growth rate by linear or rank regression, instead of using binary essentiality classes, to test whether a quantitative flux–rate relationship exists where the per-condition correlations were weak and sign-inconsistent. [src: adp1_triple_essentiality]
-- Add fitted kinetic parameters (µ_max, lag, carrying capacity, area under the curve) to competition-prediction models on cohorts larger than the 29 isolates with all three assay types, and test whether the R² = 0.311 gain survives cross-validation given the CV R² = 0.145 ± 0.142 seen for the metabolic-overlap model. [src: cf_formulation_design]
-- Expand condition canonicalization from normalized names to ChEBI-ID-based matching and test whether increasing the estimated 42 molecular matches to 60–80 improves capability-model training coverage. [src: genotype_to_phenotype_enigma]
-- Collect hundreds of genomes per condition and compare KO × condition models with pathway-level models to test whether the observed shift from genome-scale proxies to substrate-specific predictors persists at larger sample sizes. [src: genotype_to_phenotype_enigma]
-- Perform retrospective subsampling that compares the 50 active-learning-ranked additions with random selection, testing whether the proposed design reduces false positives and false negatives more efficiently. [src: genotype_to_phenotype_enigma]
-- Fit hierarchical or mechanistic kinetic models using growth-curve time series, expression or proteomic measurements, and genomic features to test whether adding regulatory and enzyme-abundance information resolves the negative cross-genus R² values. [src: genotype_to_phenotype_enigma]
-- Calibrate the pathway-dependency importance score against independently established essentials, then test whether condition-specific capability labels predict growth and kinetic outcomes without the median-threshold circularity. [src: pathway_capability_dependency]
-- Extend pathway-level capability models across the 2,810-species GTDB set and test whether pangenome openness and metabolic ecotype structure improve transfer to held-out genera, while separately evaluating continuous kinetics. [src: pathway_capability_dependency]
-- Replace SEED-proxy pathway membership with direct GapMind per-step gene assignments and test whether improved annotation precision changes capability-versus-dependency classification and downstream growth prediction. [src: metabolic_capability_dependency]
-- Reanalyze the 22-clade latent-capability/open-pangenome association with explicit organism-to-clade linkage and independent fitness calibration, testing whether the association improves prediction beyond pathway completeness and whether it transfers to kinetic phenotypes. [src: metabolic_capability_dependency]
-- Cross-reference species carrying the pqqC + acdS + hcnC combination with commercially used inoculant strains to test whether this genomic signature predicts measured inoculant efficacy. [src: pgp_pangenome_ecology]
-
-## [[concepts/carriage-prevalence-versus-within-carrier-function|Decomposing Species-Level Disease Association into Carriage, Within-Carrier Function, and Strain Content]]
-
-- For the Tier-A species whose CD signal is carriage-prevalence-dominated, extend the strain-frequency arm that the report scopes to the species present in `fact_strain_competition`, and read it against the BGC-level analysis the report already executed, to establish whether their association has any within-genome correlate at all [src: ibd_phage_targeting].
-- Separate the two readings of *E. coli*'s within-carrier CD-down direction by pairing within-carrier pathway abundance with both strain-level AIEC marker calls and co-abundant Enterobacteriaceae load in the same samples; at present specialization and competition for read-mapping share are not distinguished [src: ibd_phage_targeting].
-- Convert the *F. plautii* strain null into a positive statement by checking whether *bai*-operon genes are near-fixed across the strains actually detected, which is the specific premise the report assumes rather than measures [src: ibd_phage_targeting].
-- Report, for each species, a power estimate for the strain-content test alongside the null, so that "abundance-mediated, not strain-mediated" can be distinguished from "underpowered at this gene count and cohort size" [src: ibd_phage_targeting].
-- Ask whether the biosynthesis-versus-degradation shift seen within *H. hathewayi* carriers reproduces in an independent cohort, which would separate reproducible within-carrier reprogramming from cohort-specific structure and would feed patient-stratification arguments in [[concepts/gut-microbiome-ecotypes-as-patient-strata]] [src: ibd_phage_targeting].
-
-## [[concepts/chromosomal-and-integrative-gene-transfer|Chromosomal and Integrative Routes of Horizontal Gene Transfer]]
-
-- Use the unfiltered Spark data for a synteny-threshold permutation test to determine whether the ≤10 kb T4SS–CAZy co-occurrence exceeds a distance-matched null expectation. [src: t4ss_cazy_environmental_hgt]
-- BLAST Node_4915 against NCBI nr to test whether its 8-phylum distribution and maximum divergence of 4.843 are consistent with homologous transfer rather than annotation or tree-reconstruction artifacts. [src: t4ss_cazy_environmental_hgt]
-- Compare GT2–T4SS neighborhoods with housekeeping-gene neighborhoods as a null baseline to test whether the observed cross-phylum signal is specific to GT2-associated loci. [src: t4ss_cazy_environmental_hgt]
-- Apply the proposed biome-enrichment factorization, θ = OR(T4SS-CAZy) / [OR(T4SS) × OR(CAZy)], to test whether co-occurrence reflects an interaction beyond the independent distributions of T4SS and CAZy genes. [src: t4ss_cazy_environmental_hgt]
-- Combine ICEfinder calls, IME annotations, contig context, and long-read or closed-genome validation to determine whether the observed GT2 neighborhoods are chromosomal, integrative, or plasmid-associated. [src: t4ss_cazy_environmental_hgt]
-- Partition the COG L-enriched novel-gene signal by mobile-element subtype and compare it with T4SS/IME calls across the 32-species dataset to test whether mobile novelty is specifically coupled to chromosomal or integrative machinery. [src: cog_analysis]
-- Link costly-plus-dispensable genes to contig context, ICEfinder/IME calls, and T4SS neighborhoods to test whether their mobile-element enrichment is specifically associated with chromosomal or integrative routes rather than mobile elements generally. [src: costly_dispensable_genes]
-- Add non-metal stress controls and normalize metal experiments by concentration relative to MIC to test whether GT2-neighborhood resistance breadth reflects metal-specific transfer or a shared-stress fitness program. [src: metal_cross_resistance]
-- Carry out the deferred temporal analysis — estimating AMR gene gain/loss rates from phylogenetic tree distances — to test whether acquired resistance genes are gained faster than they are lost, the quantity neither the atlas nor the strain-variation analysis reports. [src: amr_pangenome_atlas]
-- Pair the non-core AMR phylogenetic-signal set (median r = 0.222; paired t-test n = 489) with contig-level ICEfinder and IME calls to test whether high-signal resistance genes sit in chromosomal or integrative contexts rather than on plasmids. [src: amr_strain_variation, t4ss_cazy_environmental_hgt]
-- Add synteny analysis to bakta-based MGE-machinery scans so that cargo genes carried on ICEs, including Bacteroidota PUL, become callable, closing the gap that currently prevents ICE-mediated transfer from being detected. [src: gene_function_ecological_agora]
-- Make per-CDS sequence available alongside the queryable schemas so composition-based donor inference can split the joint *Innovator-Exchange* label into broker and open donors at deep taxonomic ranks. [src: gene_function_ecological_agora]
-
-## [[concepts/circularity-in-metabolic-model-validation|Gapfilled Models Can Make Their Own Validation Circular]]
-
-- Reconstruct the 38 false-negative cases with gapseq and compare growth predictions and knockout outcomes to test whether reducing the 330 false positives changes the circularity of validation. [src: annotation_gap_discovery]
-- Experimentally test the 44 high-confidence assignments, prioritizing rxn02185 and rxn03436 across 9 organisms, using targeted gene knockouts or CRISPRi and matched carbon-source growth assays. [src: annotation_gap_discovery]
-- Hold out carbon sources or fitness experiments during model repair, then evaluate the 23 GPR-linked candidates against the withheld data to ask whether candidate-dependent growth generalizes beyond the evidence used for gapfilling. [src: annotation_gap_discovery]
-- Stratify the 121,519 ADP1-explorer growth predictions by the number of gapfilled reactions each requires. Then compare their accuracy with the predictions that need none, to measure how much apparent accuracy depends on gapfilling. [src: acinetobacter_adp1_explorer]
-- Compare model predictions before and after removal of each candidate reaction and pair the simulations with direct mutant fitness measurements to determine whether loss of predicted growth reflects biological gene requirement or a gapfilling dependency. [src: annotation_gap_discovery]
-
-## [[concepts/classifier-database-compatibility-in-taxonomic-quantification|Classifier database compatibility limits cross-study taxonomic quantification]]
-
-- Reclassify the same raw reads with matched, eukaryote-aware Kraken2, Centrifuge, and GOTTCHA2 databases, then use paired agreement analyses to determine which environmental contrasts persist after database scope is harmonized. [src: euk_in_prok_correlates]
-- Build a study-held-out benchmark using the 9 NMDC studies and GroupKFold, with classifier identity and reference-database version as recorded covariates, to test whether environmental prediction improves after measurement compatibility is controlled. [src: euk_in_prok_correlates]
-- Compare classifier-derived eukaryotic fractions with targeted plastid, fungal, and protist markers in the 1,186-run NEON subset, using within-study models to ask whether the GOTTCHA2 signal tracks distinct biological sources or database-specific detection. [src: euk_in_prok_correlates]
-- Reconstruct pooled-run metadata from all contributing biosamples rather than the representative `MIN(biosample_id)` record, then test whether metadata-label uncertainty changes the within-study vegetation and geography associations. [src: euk_in_prok_correlates]
-- In the 172-species ecotype subset, compare direct environmental metadata and alternative embedding distances with classifier-compatible taxonomic measures, then test whether specific COG categories recover environmental effects missed by whole-genome similarity. [src: ecotype_analysis]
-- Compare downsampled and full-genome gene-cluster extraction on the same species, controlling genome count and missingness, to identify the source of the 27x partial-correlation discrepancy before comparing absolute environmental effects. [src: ecotype_env_reanalysis]
-- Recompute the Kuehl–training feature overlap with explicit denominators (Kuehl features, training species, abundance-weighted) to reconcile the reported 54 % and 70 % figures. Then re-classify HMP2 with Kaiju and rerun LDA and GMM projection to test whether the GMM E3 artifact is attributable to classifier namespace rather than cohort. [src: ibd_phage_targeting, discoveries]
-- Correlate per-sample CWM with covered-read fraction in the metal-ecology samples, as the report recommends. Separately, search the raw OTU taxonomy for *Citrobacter* and *Thermodesulfovibrio* under alternative SILVA genus names to test whether their non-detection reflects naming mismatches or detection limits. [src: microbeatlas_metal_ecology]
-- Re-score community completeness under alternative tiebreaks for the ~1,352 genus-proxy-ambiguous Centrifuge taxa to test sensitivity directly rather than relying on the ~6.5% abundance bound. [src: nmdc_community_metabolic_ecology]
-- Re-assign the lignin-enrichment ITS reads against UNITE when available and compare genus- and finer-level calls with the NCBI ITS_RefSeq_Fungi assignments to estimate how many rare or novel taxa the substitute reference missed. [src: lignin_community_enrichment]
-
-## [[concepts/cofitness-network-architecture|Cofitness Network Architecture, Organism Specificity, and Shared Dispensability]]
-
-- Recompute AMR and non-AMR permutations matched on mean fitness, including the −0.05 to +0.05 range, and test whether flagellar and amino-acid enrichment persists; recompute truly-dark neighborhood enrichment with insertion-density and mean-fitness controls. [src: amr_cofitness_networks; truly_dark_genes]
-- Test whether phage-defense, secondary-metabolite, and other condition-specific gene classes reproduce AMR-like flagellar/biosynthesis cofitness neighborhoods, which would mark the signal as a general lab-dispensability feature rather than AMR-specific. [src: amr_cofitness_networks]
-- Use the high Methanococcus cofitness signals (r > 0.97) to map operonic structure and generate functional predictions for archaeal-specific truly dark hypothetical proteins. [src: truly_dark_genes]
-- Partition fitness matrices into antibiotic-exposure and standard-growth conditions; compare direct transcription-factor targets and expression responses with cofitness edges; measure mean fitness for flagellar knockouts and other conditionally dispensable genes. [src: amr_cofitness_networks]
-- Recalculate networks at |r| > 0.4 and |r| > 0.5, using coordinate-based operon exclusion rather than matrix row position, and test whether organism-specificity and enrichment remain stable. [src: amr_cofitness_networks]
-- Apply Pfam enrichment, replace the row-index operon heuristic with genomic coordinates, and reassess extra-operon network sizes. [src: amr_cofitness_networks]
-- Apply PADLOC MacSyFinder-style multi-PFam and gene-order rules to Retron, DISARM, and Gabija; compare Cas1-specific, EggNOG, and context-refined CRISPR-Cas calls; test whether defense-pair enrichment survives stricter calls. [src: phage_defense_arsenal]
-- Fit the defense–prophage relationship with a GTDB-tree phylogenetic mixed-effects model and refit the negative-binomial model with estimated dispersion. [src: phage_defense_arsenal]
-- Experimentally compare R-M Type II-only and R-M Type II-plus-Gabija species in matched phage-challenge assays; expand defense analysis beyond seven systems and cross-reference syndromes with isolation-source metadata or AlphaEarth embeddings. [src: phage_defense_arsenal]
-- Reanalyze ICA with |weight| >= 0.3, a 50-gene cap, and a 40% component cap across organisms matched for experiment count. [src: fitness_modules]
-- Experimentally test module-only, family-backed, and truly-dark top-100 predictions under module-informed conditions without treating them as exact KO assignments; prioritize PV4/5210953 motility, ANA3/7026383 nitrogen limitation, DvH/206658 stress, and Methanococcus_S2/MMP_RS06570 fluoride-efflux-associated tests. [src: fitness_modules; truly_dark_genes]
-- Extend pangenome linkage to the 17,479 unlinked dark genes; test whether the estimated approximately 2,841 additional truly dark genes and their 2,208 estimated strong-phenotype subset are enriched in dark islands, mobile elements, or ICA modules. [src: truly_dark_genes]
-- Use AlphaFold2 or ESMFold followed by Foldseek for the top 100 candidates, test growth under predicted conditions, apply mobile-CRISPRi, and distinguish polar effects from gene-autonomous phenotypes. [src: truly_dark_genes]
-- Restrict cofitness–co-inheritance analyses to auxiliary-only pairs below 95% prevalence, build module co-transfer networks, and expand to species with >30% auxiliary genes. [src: cofitness_coinheritance]
-- Recover raw genefitness data for Ralstonia UW163 and Ralstonia GMI1000 and add a well-populated far phylogenetic stratum. [src: cofitness_coinheritance]
-- Map resistance islands to plasmids, chromosomes, integron boundaries, and insertion sequences, then stratify by island context and AMR ecotype. [src: amr_strain_variation]
-- Test the ADP1 NADH-flux hypothesis by deleting NDH-2 across quinate, acetate, succinate, glucose, and lactate, then add benzoate, catechol, vanillate, iron limitation, and respiratory inhibitors. [src: aromatic_catabolism_network]
-- Validate ACIAD3137 and ACIAD2176 by interaction or co-purification assays and compare Complex I retention across aromatic degraders. [src: aromatic_catabolism_network]
-- Measure the complete 10-pair formulation matrix, repeat assays with PAO1 and 3–5 mucoid clinical PA isolates, and test structured biofilms. [src: cf_formulation_design]
-- Classify 5,526 costly-and-dispensable genes as mobile, recently acquired, or undergoing loss, and test whether module membership distinguishes transient accessory architecture. [src: conservation_fitness_synthesis]
-- Use AlphaEarth data to test whether environmental variability predicts core trade-offs; identify universally essential families; and test whether 48 accessory modules retain their co-inheritance advantage after phylogenetic and prevalence matching. [src: conservation_fitness_synthesis]
-- Match metal and NaCl profiles on mean fitness and conservation, apply formal COG, KEGG, and Pfam enrichment, and use choline chloride or KCl controls with matched CuCl₂/CuSO₄, ZnCl₂/ZnSO₄, and CoCl₂/CoSO₄ experiments. [src: counter_ion_effects]
-- Apply ICA to metal–NaCl matrices to test whether shared-stress modules explain condition-specific architecture. [src: counter_ion_effects]
-- Hold ortholog scope and Pfam coverage constant when testing whether process-level module predictions replicate across 32 organisms. [src: discoveries]
-- Test whether the 1.29× core enrichment and 17.8% trade-off rate persist after matching prevalence, mean fitness, organism, condition, and experimental coverage. [src: discoveries]
-- Characterize 7,084 orphan essentials for mobile-element association, recent acquisition, rapid evolution, and missed divergent orthology; test the 1,382 module-transfer predictions by CRISPRi under module-informed conditions and link variable essentiality to pathway completeness. [src: essential_genome]
-- Expand Fitness Browser taxonomic coverage and compare universal essential families with the Database of Essential Genes. [src: essential_genome]
-- Test the 57,011 dark-gene spectrum using CRISPRi for essential candidates, RB-TnSeq or targeted deletion for non-essential candidates, and matched conditions across organisms; ask whether module, synteny, and cofitness evidence predicts reproducible phenotypes. [src: functional_dark_matter]
-- Reanalyze the 1,256 GapMind gaps with direct EC and structure-based matching, then experimentally test the highest-confidence gene–pathway assignments rather than treating organism-level co-occurrence as assignment. [src: functional_dark_matter]
-- Repeat lab–field validation with compositional-control permutations, annotated-accessory controls, genome-level AlphaEarth coverage, and sample-label permutation tests; determine whether the 29/47 concordance and NMDC directions remain gene-specific. [src: functional_dark_matter]
-- Extend conservation and covering-set analyses beyond the Pseudomonadota-heavy Fitness Browser, then test whether the 42-organism set remains optimal after adding condition coverage and phylum balance. [src: functional_dark_matter]
-- Recompute Producer × Participation classifications across matched taxonomic ranks and report leaf_consistency alongside module conservation to test whether apparently conserved architecture is uniform within clades. [src: gene_function_ecological_agora]
-- Cross-validate the 17,073,194 Sankoff gain events with DTLOR or another reconciliation method, bootstrap individual acquisition-depth estimates, and test whether recent-to-ancient ratios persist after controlling for annotation density. [src: gene_function_ecological_agora]
-- Obtain per-CDS sequence data and perform composition-based confirmation and full DTL reconciliation for M26 donor labels; test whether donor inference changes Open-Innovator classifications. [src: gene_function_ecological_agora]
-- Repeat PSII, mycolic-acid, and PUL neighborhood scans with memory-scalable joins, and test whether the 10.91% PSII MGE-neighbor fraction remains distinct from the 10.6% Poisson baseline. [src: gene_function_ecological_agora]
-- Expand Cyanobacteriia phenotype coverage beyond n = 4 and test whether AlphaEarth environmental clusters predict function-class architecture after phylogenetic and sampling controls. [src: gene_function_ecological_agora]
-- Repeat metal cross-resistance with non-metal stress controls, normalize fitness by concentration relative to MIC, and use PGLS or independent contrasts to test whether positive directionality persists after phylogenetic correction. [src: metal_cross_resistance]
-- Apply ICA to metal-condition matrices and compare universal-stress, metal-shared, and metal-specific modules after matching organisms for experiment count. [src: metal_cross_resistance]
-- Map cross-resistance gene signatures with KEGG/PFAM across 27K species and test whether the 318 conserved ortholog groups predict metal-associated environments at pangenome scale rather than at the underpowered species scale. [src: metal_cross_resistance]
-- Use AlphaFold-based structural analysis to test whether metal-shared proteins have convergent binding or stress-response features, and experimentally validate the strongest shared-versus-specific candidates. [src: metal_cross_resistance]
-- Reanalyze module conservation after matching organisms for pangenome availability and experiment count, and test whether the 86.0% versus 81.5% core difference persists under alternative ICA thresholds and module-size caps. [src: module_conservation]
-- Test whether the 38 accessory module families retain apparent co-inheritance or niche-specific signatures after controlling for phylogeny, prevalence, genome size, and annotation coverage; distinguish horizontal transfer from other causes of low core fraction. [src: module_conservation]
-- Use CRISPRi or other perturbations to determine whether essential genes form condition-specific modules invisible to transposon-based ICA. [src: module_conservation]
-
-## [[concepts/community-metabolic-interdependence|Community Metabolic Interdependence and Black Queen Predictions]]
-
-- Reanalyze the NMDC metabolomics samples with study-stratified correlations and leave-one-study-out validation to test whether the 11/13 directional pattern persists after reducing the influence of `nmdc:sty-11-r2h77870`, which contributed 125/131 samples (95%). [src: discoveries]
-- Replace substring metabolite matching with identifier-validated KEGG or equivalent mappings, then retest leucine, isoleucine, and the previously untestable cysteine, histidine, and lysine pathways to determine whether the Black Queen pattern is mapping-sensitive. [src: discoveries]
-- Combine sample-level metabolite abundances with genome-resolved pathway presence and condition-specific fitness measurements to test whether negative metabolite associations identify producers, consumers, or both. [src: discoveries]
-- Test the tyrosine outlier using independent cohorts and targeted metabolomics to distinguish a real anti-Black-Queen relationship from cohort, annotation, or measurement effects. [src: discoveries]
-- Compare pathway presence, pathway completeness, and measured metabolite pools across the 7 Fitness Browser organisms and 23 GapMind pathways to ask when Latent Capabilities become realized community dependencies. [src: discoveries]
-- Add pH, temperature, and total organic carbon to partial-correlation or mixed-effects models, and pair metabolomics with metatranscriptomics, to separate abiotic confounding and genomic potential from expressed biosynthetic activity. [src: nmdc_community_metabolic_ecology]
-- Obtain metabolomics for the 33 Freshwater samples and resolve the 61 Unknown-ecosystem samples through NMDC environmental annotations to test whether the Black Queen pattern generalizes beyond the predominantly soil H1 cohort; the freshwater and soil pathway-completeness profiles are described as strikingly different, which is what makes the aquatic-versus-terrestrial comparison the direct test. [src: nmdc_community_metabolic_ecology]
-- Replicate the H1 amino-acid analysis across additional NMDC studies with paired taxonomy and metabolomics, since the current H1 dataset is effectively single-study, and include pH, temperature and total organic carbon in a partial-correlation or mixed-effects model once NMDC abiotic data is populated for the metabolomics-overlap samples, to test whether the leucine and arginine signals generalise beyond the current cohort or are confounded. [src: nmdc_community_metabolic_ecology]
-- Reconcile the 7-organism condition-specific result with the 48-organism threshold analysis by applying matched pathway definitions and condition-stratified fitness models, testing whether latent capabilities remain neutral or become important under community-relevant media. [src: metabolic_capability_dependency]
-- Link clade-level pangenome openness to genome-resolved metabolite production and consumption, testing whether the ρ = 0.69 association reflects actual exchange networks rather than shared phylogeny or sampling structure. [src: metabolic_capability_dependency]
-- Replace pathway-level conservation with per-gene dN/dS or gene presence/absence across a phylogeny, directly testing the Black Queen prediction of progressive gene loss that the pathway-completeness measure cannot address. [src: metabolic_capability_dependency]
-- Identify lineages with recent gene-loss events (singletons or auxiliary genes in the pangenome) in pathways classified as latent and verify that these represent actual deletion events in the phylogeny, closing the gap between a latent classification and a demonstrated loss. [src: metabolic_capability_dependency]
-- Test whether organisms with higher latent fractions are more likely to encode public-goods pathways or to co-occur with cross-feeding partners in community datasets, turning the clade-level openness association into a testable community-composition prediction. [src: metabolic_capability_dependency]
-- Validate the pathway-openness and ecotype-openness associations with phylogenetically independent models and genome-resolved metabolite production or consumption, testing whether accessory-dependent amino-acid pathways correspond to realized exchange. [src: pathway_capability_dependency]
-- Re-run the plant-associated complementarity permutation at a finer metabolic resolution than the 80 GapMind pathway categories, and revisit the core-level completeness threshold that scored 0% across all compartments, to test whether the small redundancy effect survives once the stated resolution caveat is removed. [src: plant_microbiome_ecotypes]
-- Extend annotation-gap reaction detection from single genomes to microbial communities — proposed in the source as a possible application rather than reported as a finding — to test whether annotation gap reactions mediate identifiable cross-feeding interactions. [src: annotation_gap_discovery]
-- Measure short-chain fatty acids by gas-chromatography–mass spectrometry in paired gut metagenomic and metabolomic samples to test only the measurement question the cohort-level null leaves open — whether LC-MS undersampling of volatile, polar compounds or small pool differences explains the absence of SCFA differential abundance — since the source states that this cohort-level null cannot confirm or exclude the cross-feeding causal claim, for which the within-sample paired test remains the right design. [src: ibd_phage_targeting]
-- Parameterize a community metabolic model from the FW300-N2E3 tryptophan overflow result and test its predicted exchanges against measured tryptophan pools and auxotroph abundances in the Oak Ridge groundwater community, closing the gap between an inferred secretion phenotype and demonstrated exchange. [src: fw300_metabolic_consistency]
-- Score per-genome ORF integrity and completeness (CheckM2) for the ~897 xoxF genomes with no detected PQQ, separating assembly fragmentation and pseudogenization from genuine community PQQ acquisition before any such genome is counted as evidence of cofactor cross-feeding. [src: lanthanide_methylotrophy_atlas]
-- Measure bile acids per patient rather than per ecotype in the gut cohort, converting the ecotype-level bile-acid coupling cost into the per-patient estimate that cocktail design would need. [src: ibd_phage_targeting]
-- Re-test the E1-specific anchor-coupling result in E3 patients with an E3-appropriate module-anchor framework, to establish whether the absent metabolic-coupling structure there is real or a power limitation. [src: ibd_phage_targeting]
-
-## [[concepts/comparative-conservation-metric-calibration|Calibrating Conservation Metrics for Unknown Bacterial Genes]]
-
-- Recalculate the same dark-gene rankings with matched reference sets and identical ortholog-group definitions, then test whether the 62% top-50 and 58% top-100 overlap values improve when database breadth is held constant. [src: functional_dark_matter]
-- Compare kingdom-, phylum-, class-, family-, genus-, and species-level conservation scores against independent fitness measurements to test which taxonomic resolution best predicts experimentally measurable phenotypes. [src: functional_dark_matter]
-- Use bootstrap resampling of species and phyla in the 93.5M gene-cluster reference to quantify confidence intervals for conservation ranks and identify candidates whose priority is database-sensitive. [src: functional_dark_matter]
-- Re-run the 42-organism covering-set optimization under alternative conservation metrics and compare coverage of the 28,584 high-priority dark genes, asking whether the selected experimental panel is robust to metric choice. [src: functional_dark_matter]
-- Test whether conservation-weighted candidates outperform fitness-only candidates in CRISPRi or RB-TnSeq follow-up, separating broad conservation from experimentally validated functional importance. [src: functional_dark_matter]
-- Recompute essential-core enrichment across matched clade sizes and coverage thresholds, then compare binary essentiality and continuous fitness effects to determine whether the 1.56 median odds ratio is stable across reference designs. [src: conservation_vs_fitness]
-- Test whether conservation-weighted candidates with strong condition-specific or beneficial deletion effects replicate across underrepresented ecological conditions, separating genuine conditional importance from laboratory and transposon-coverage bias. [src: fitness_effects_conservation]
-- Characterize the 5,526 costly-and-dispensable genes and the 48 accessory co-regulated modules, then test whether mobile-element status, recent acquisition, or gene loss explains their departure from conservation-based expectations. [src: conservation_fitness_synthesis]
-- Compare the 1,116 fitness modules with taxonomic conservation tiers and ecological metadata to test whether module-level conservation predicts reproducible phenotypes better than gene-level breadth. [src: conservation_fitness_synthesis]
-- Reanalyze the 25,271 trade-off genes and the 28,017 Costly + Conserved genes across ecologically relevant conditions, testing whether category-specific burden differences replicate outside experimentally convenient Fitness Browser conditions. [src: core_gene_tradeoffs]
-- Test the 90% identity matching threshold and alternative orthology methods on rapidly evolving genes, asking whether apparent conservation–burden relationships change when homology-search negative evidence is strengthened. [src: core_gene_tradeoffs]
-- Recompute AMR within-species prevalence associations with variance-aware statistics instead of Jaccard-based Mantel r, testing whether the weaker core-gene signal persists once the variance suppression from the >=95% prevalence definition is removed. [src: amr_strain_variation]
-- Rescore the conservation × ignorance ranking with truly dark and annotation-lag genes separated, restricted to the 32 Fitness Browser organisms with BBH ortholog coverage, testing whether truly dark genes, with their 18.0% essential fraction, are under-ranked by breadth-based conservation. [src: truly_dark_genes, functional_dark_matter]
-
-## [[concepts/competitive-exclusion-consortium-design|Designing Protective Microbial Consortia Requires Joint Optimization of Inhibition, Coverage, Safety, and Engraftability]]
-
-- Measure the complete 10-pair interaction matrix for the five-species core with RFU-based competition assays and substrate-resolved co-cultures, including spatially structured co-cultures, to determine whether effects are additive, synergistic, or antagonistic and whether observed edges predict the k=3 and k=5 formulation outcomes. [src: cf_formulation_design]
-- Repeat the complete pairwise matrix and candidate formulations in structured biofilm models, asking whether planktonic synergy scores predict biofilm inhibition of *P. aeruginosa*. [src: cf_formulation_design]
-- Repeat inhibition and carbon-utilization assays with PAO1 and 3–5 mucoid clinical PA isolates, then test the k=2 and k=3 formulations in mixed-species biofilm models to determine whether planktonic inhibition predicts biofilm biomass reduction or PA exclusion. [src: cf_formulation_design]
-- Separate per-substrate co-culture effects from endpoint carbon-utilization measurements by generating substrate-resolved co-culture data, asking whether competition is additive, synergistic, or antagonistic on the 22 tested substrates. [src: cf_formulation_design]
-- Test biofilm models using mucins, lipids, iron, polyamines, xylitol, myoinositol, xylose, arabinose, and other genomically nominated sugar alcohols and pentoses; compare planktonic and biofilm phenotypes to quantify which condition-specific fitness measurements transfer. [src: cf_formulation_design]
-- Expand the isolate-by-isolate interaction design beyond the 3 A × 3 B combinations and use a hierarchical model to test whether interaction effects are species-level, isolate-specific, or condition-specific. [src: cf_formulation_design]
-- Track formulation species by strain-resolved metagenomics and metatranscriptomics during biofilm growth or an airway-relevant model, and administer the k=2 and k=3 formulations in an in vivo engraftment model, to test whether inferred engraftability predicts actual establishment and activity. [src: cf_formulation_design]
-- Administer barcoded or otherwise strain-resolvable candidate organisms in an airway-relevant model, then use longitudinal quantitative metagenomics to test whether the prevalence × log(activity ratio) score predicts recovery, persistence, and dose-normalized abundance. [src: cf_formulation_design]
-- Measure candidate abundance and transcription before administration and at multiple post-administration time points in cystic-fibrosis airway samples to distinguish transient detection from sustained engraftment. [src: cf_formulation_design]
-- Generate additional lung genomes and strain-resolved metagenomes for *N. mucosa*, *R. dentocariosa*, *S. salivarius*, *G. sanguinis*, and *M. luteus* to test whether genomic lung adaptation improves prediction beyond prevalence and transcriptional activity. [src: cf_formulation_design]
-- Compare proxy scores with measured engraftment using mixed-effects or survival models incorporating dose, sampling time, patient, formulation, and airway environment, thereby testing whether the score predicts establishment independently of these factors. [src: cf_formulation_design]
-- Expand the matched isolate cohort and use held-out validation to determine whether genus-level residuals predict direct antagonism after controlling for metabolic overlap, growth kinetics, and phylogenetic relatedness. [src: cf_formulation_design]
-- Combine metabolite profiling, transcriptomics, and targeted inhibition assays for *S. salivarius* ASMA-737, *G. sanguinis* ASMA-3044, and *N. mucosa* ASMA-3643 to identify mechanisms underlying their +74.1%, +62.2%, and +57.2% positive residuals. [src: cf_formulation_design]
-- Experimentally test xylitol, myoinositol, xylose, and arabinose supplementation with the candidate commensals and PA, asking whether predicted pathway gaps create selective commensal growth without increasing PA growth. [src: cf_formulation_design]
-- Recompute the multi-objective ranking with uncertainty intervals for inhibition, coverage, safety, and measured engraftment, asking whether the recommended formulation remains optimal when inferred objectives are replaced by direct measurements. [src: cf_formulation_design]
-- Test the species-targeted prebiotic pairing directly — xylitol with *S. salivarius*, xylose, arabinose, or fucose with *N. mucosa* and *G. sanguinis* — and compare a multi-prebiotic cocktail against single substrates, asking whether per-species pathway completeness predicts selective commensal growth. [src: cf_formulation_design]
-- Screen oral and respiratory Actinobacteria with broad carbon utilization, including *Kocuria*, *Dermacoccus*, and other Micrococcaceae with respiratory isolation records, against the PA14 carbon utilization panel to test whether a lung-adapted replacement for *M. luteus* can preserve 100% niche coverage. [src: cf_formulation_design]
-- Measure formulation inhibition against PA in an exacerbation-like quiescent state, in which 170 of 207 measured pathways are downregulated, to determine whether the proposed increase in vulnerability to competitive exclusion is real. [src: cf_formulation_design]
-
-## [[concepts/composite-functional-annotation|Composite Functional Categories Can Represent Multifunctional Genes]]
-
-- Reanalyze the 32-species dataset using alternative COG and [[entities/eggnog]] annotation versions, then test whether the LV enrichment remains +0.34% and 76% consistent. [src: cog_analysis]
-- Compare composite assignments with gene-neighborhood, domain, and experimental-function evidence to test whether LV genes represent linked mobile-and-defense modules rather than annotation artifacts. [src: cog_analysis]
-- Expand the taxonomic sample beyond the 32 analyzed species and test whether composite-category enrichment is conserved across additional phyla or varies by lineage. [src: cog_analysis]
-- Stratify composite-category distributions by environmental metadata to test whether multifunctional mobile-and-defense annotations vary by habitat. [src: cog_analysis]
-- Map composite COG assignments such as LV and EGP onto KO pathway-overlap status. Then test whether composite-COG genes are enriched among mixed-category KOs with elevated Innovator-Exchange rates, which would link the two multi-category signals. [src: cog_analysis, gene_function_ecological_agora]
-- Extend the architecture census beyond the Mixed-top-50 subset (median 46 architectures/KO) to the whole mixed category, to test whether architectural promiscuity holds outside the highest-Innovator-Exchange selection. Then validate the result against AlphaFold confidence scores or domain-shuffling evidence, which the report names as a future direction but left out of scope. [src: gene_function_ecological_agora]
-
-## [[concepts/composite-resistance-score-limitations|Limits of Composite Resistance Scores for Mechanistic Inference]]
-
-- Match BacDive strains to GTDB genomes using GCA accessions and repeat the phenotype-to-score analysis to test whether species-name matching limited mechanistic resolution; reconcile the 37,368/5,647 and 42,227/6,426 bridge totals first. [src: bacdive_phenotype_metal_tolerance] [src: bacdive_metal_validation]
-- Replace the composite score with per-metal scores and use PGLS (phylogenetic generalized least squares) or phylogenetic PCA to test whether catalase predicts copper, urease predicts nickel, and H₂S production predicts zinc, copper, or cadmium tolerance after removing phylogenetic signal. [src: bacdive_phenotype_metal_tolerance]
-- Assemble urease-positive and urease-negative organisms within the same taxonomic classes, ideally Gammaproteobacteria where the pangenome-scale urease effect is near zero, and apply [[entities/tnseq]] or [[entities/crispri]] under nickel and other metals to test nickel-specific mechanisms rather than general composite tolerance. [src: bacdive_phenotype_metal_tolerance]
-- Experimentally test the H₂S hypothesis with balanced positive and negative controls under zinc, copper, and cadmium exposure to determine whether the observed d = -0.867 was a small-sample artifact. [src: bacdive_phenotype_metal_tolerance]
-- Compare composite-score predictions with direct Fitness Browser growth or fitness measurements across matched organisms and metals, and integrate ENIGMA CORAL community data from the Oak Ridge metal-contaminated site, to determine which resistance-gene features predict measured tolerance rather than a derived genome-based score. [src: bacdive_phenotype_metal_tolerance] [src: bacdive_metal_validation]
-- Reanalyze a common strain-level BacDive/Fitness Browser bridge with per-metal scores, metal-dose normalization, and non-metal stress controls to determine whether the positive cross-metal layer is general stress rather than metal-specific resistance. [src: metal_cross_resistance]
-- Resolve the 40.7% locusId-related gene attrition, validate classifications against the Fitness Browser's `specificphenotype` annotations, and repeat module analysis with precomputed z-scored activities to test whether candidate metal-specific modules were missed by scale and callability effects. [src: metal_specificity]
-- Refit the atlas using concentration-relative-to-MIC normalization, phylogenetic independent contrasts, and genes important for metals but not other stresses; test whether regulatory or expression features outperform presence-only repertoire scores for direct per-metal fitness. [src: metal_fitness_atlas]
-- Functionally annotate the 149 conserved atlas candidates with PaperBLAST, InterPro, and structural prediction, then test the strongest candidates under matched metal and non-metal conditions to distinguish general stress from metal-specific mechanisms. [src: metal_fitness_atlas]
-- Re-test the host-associated versus environmental contrast within Pseudomonadota, with total annotated-cluster count as a covariate. This would show whether the d=+0.14 host-associated excess reflects residual metabolic-complexity confounding of `metal_score_norm`. [src: bacdive_metal_validation]
-- Replace the count-based atlas score with the proposed per-species hypergeometric enrichment test that controls for total functional annotation content. Then test whether bioleaching genera become enriched as a group, beyond their high individual percentiles. [src: metal_fitness_atlas]
-- Build RB-TnSeq libraries for *Acidithiobacillus ferrooxidans* under Fe, Cu, Co, Ni, and Zn. Separately, run the Co, Ni, Cu, Zn, Al, Cr, U panel on *P. putida*. Together these would test whether normalized and repertoire-score ranks predict measured metal fitness. [src: metal_fitness_atlas]
-- Formally validate the MicrobeAtlas metal-type assignments with AMRFinderPlus, expand the metal-type vocabulary, and test genetic co-resistance groupings (e.g., Cu-Zn versus Hg-As). This would distinguish a distributed breadth signal from a near-threshold result. [src: microbeatlas_metal_ecology]
-
-## [[concepts/compositional-robustness-of-differential-abundance-calls|Compositional Transformation and Design Stratification Reverse Abundance Contrasts]]
-
-- Obtain a second cMD-IBD sub-study that populates E3 with ≥ 10 CD and ≥ 10 nonIBD samples and re-run the E3 × within-substudy test, to convert the 40 provisional E3 candidates into replicated calls or retire them [src: ibd_phage_targeting].
-- Re-test the former E3 triad under the stricter design on new data, since *F. plautii* replicates at +2.26 (FDR 0.02) while *B. wexlerae* does not (+0.25, FDR 0.80), to establish which of the digest's three candidates survive at all [src: ibd_phage_targeting].
-- Rebuild ecotypes on a functional (pathway / KEGG) feature matrix to break taxonomic-feature leakage and re-run within-ecotype DA, to test whether the E1 and E3 candidate lists are stable to the feature space used for clustering [src: discoveries].
-- Run the combined UC-vs-HC + CD-vs-HC IBD-vs-control contrast proposed for power, and compare its call list against the design-controlled E1 and E3 Tier-A lists to see whether broader contrasts recover candidates or only add noise [src: discoveries].
-- Extend the raw-vs-CLR-vs-LinDA comparison beyond the 14-species curated battery of `NB00_protective_species_paradox.png` to the full species table, to measure how often sign flips occur outside hand-picked examples [src: ibd_phage_targeting].
-- Separate strain heterogeneity from cohort composition for *C. scindens* with strain-level profiling inside single substudies, the explanation that compositional correction could not exclude and that the persistent within-substudy enrichment leaves open [src: ibd_phage_targeting].
-
-## [[concepts/computational-pathway-prediction-validation|Pathway-completeness predictions gain support from matched growth phenotypes]]
-
-- Map the 601 unique significant Fitness Browser genes and 4,764 total significant gene-condition hits onto individual GapMind pathway steps using the deferred NB04 analysis, and ask whether the 13/13 pathway–growth agreement is explained by pathway-specific genes rather than shared housekeeping requirements. [src: fw300_metabolic_consistency]
-- Repeat the GapMind–Fitness Browser comparison for other ENIGMA isolates, including *Pseudomonas stutzeri* RCH2, and ask whether the observed 13/13 agreement generalizes across organisms. [src: fw300_metabolic_consistency]
-- Compare complete GapMind predictions with growth across multiple media and single-substrate conditions, and ask how often pathway completeness remains predictive when environmental context changes. [src: fw300_metabolic_consistency]
-- Integrate WoM metabolite profiles with GapMind predictions and community metabolic modeling to test whether predicted biosynthetic capacity explains tryptophan secretion and potential cross-feeding in the Oak Ridge groundwater community. [src: fw300_metabolic_consistency]
-- Validate condition-specific capability/dependency calls against an independent essentiality set such as essential_metabolome, and test whether the 24 Incomplete but Important pairs are explained by annotation gaps, alternate pathways, or salvage routes. [src: pathway_capability_dependency]
-- Test the apparent DvH serine auxotrophy on serine-free defined medium, ask whether *D. vulgaris* serine auxotrophy is already documented experimentally, inspect lower-confidence GapMind steps_missing calls, and determine whether the gap reflects a divergent or unannotated pathway. [src: essential_metabolome]
-- Expand organism-to-genome mapping beyond the 7-organism pilot, run [[entities/eggnog]] EC-to-[[entities/kegg]] pathway analysis for all 45 Fitness Browser organisms including [[entities/escherichia-coli]], and map essential genes directly to pathways rather than relying on GapMind, to test whether pathway gaps cluster by phylogeny or ecology. [src: essential_metabolome]
-- Use direct GapMind per-step gene assignments, matched multi-condition growth assays, and phylogenetically corrected comparisons to test whether latent complete pathways reflect true ecological capability, annotation artifacts, or unmeasured environmental dependence. [src: metabolic_capability_dependency]
-- Run the specified CF growth assay — the 5 core formulation species plus PA14 on xylitol, myoinositol, xylose, arabinose, fucose, and rhamnose as sole carbon sources — and ask whether the predicted commensal-versus-PA selectivity survives measurement. [src: cf_formulation_design]
-- Apply a finer-grained self-sufficiency metric, such as presence of all standard amino-acid biosynthesis EC numbers in [[entities/eggnog]], as a sensitivity check on pathway-completeness-based self-sufficiency calls. [src: clay_confined_subsurface]
-- Resolve the 104 GapMind-gapfill pathway pairings into per-pathway agreement counts, and ask how much of the partial corroboration is explained by reactions lying outside GapMind’s coverage of ~80 carbon and amino acid pathways. [src: annotation_gap_discovery]
-- Run the proposed 50-experiment panel (fumaric acid, melibionic acid, nitrate, etc. × Prescottella/Microbacterium) and ask whether measured growth matches pathway-completeness and transfer-model predictions on the conditions where both are available. [src: genotype_to_phenotype_enigma]
-- Extend prediction beyond GapMind's 62 carbon pathways to aromatic degradation KEGG modules (toluene, benzoate, naphthalene) and cross-reference the resulting predictions with RB-TnSeq fitness data, to test whether carbon-pathway predictions hold where the predictor currently has no coverage. [src: pseudomonas_carbon_ecology]
-- Pair GapMind completeness with transcriptomic data from the same communities, and ask whether expressed biosynthesis predicts metabolite pools better than gene presence does. [src: nmdc_community_metabolic_ecology]
-- Re-test the trp–ipdC association with a model that handles ipdC's rarity across phyla, since quasi-complete separation blocked the phylum + soil model, and include phenylalanine and tyrosine pathway completeness to settle whether the signal reflects aromatic-amino-acid regulation or tryptophan-specific biosynthesis. [src: pgp_pangenome_ecology]
-- Calibrate the composite importance threshold against an independent validation set of known essentials and re-run the capability/dependency classification using direct GapMind per-step gene assignments in place of the SEED proxy and the KEGG best-hit mapping, then ask how many of the 24 Incomplete but Important and 66 Latent Capability calls survive. [src: metabolic_capability_dependency, pathway_capability_dependency]
-
-## [[concepts/condition-dependent-gene-tradeoffs|Condition-Dependent Gene Fitness Trade-Offs]]
-
-- Use the Fitness Browser condition matrix together with environmental metadata and condition-specific fitness models to test whether genes classified as Costly + Conserved become beneficial or less costly under ecologically relevant conditions, addressing the gap between laboratory burden and natural selection. [src: core_gene_tradeoffs]
-- Reanalyze the 25,271 trade-off genes with functional-category stratification and phylogenetically controlled models to determine whether the 1.29-fold core enrichment is driven by particular lineages or pathways. [src: core_gene_tradeoffs]
-- Compare the 28,017 Costly + Conserved genes with direct field or host-associated fitness measurements to test whether their conservation is consistent with purifying selection rather than condition sampling or annotation bias. [src: core_gene_tradeoffs]
-- Repeat conservation mapping with similarity thresholds below and above 90% identity, followed by targeted homology searches, to quantify how rapidly evolving genes affect the trade-off classification. [src: core_gene_tradeoffs]
-- Test whether the -1 and 1 fitness cutoffs alter the number and functional composition of trade-off genes by applying preregistered alternative thresholds to the same per-gene measurements. [src: core_gene_tradeoffs]
-- Stratify the 4,450 ephemeral-niche genes by functional category and assay coverage, then test with phylogenetically controlled models whether their core enrichment reflects genuine conditional importance or differential detectability. [src: fitness_effects_conservation]
-- Compare the positive and negative fitness tails of core and auxiliary genes across matched conditions to determine whether the apparent core-gene trade-off architecture persists after controlling for gene length, transposon callability, and condition count. [src: fitness_effects_conservation]
-- Test the 48 accessory co-regulated modules against module-family breadth and environmental-condition coverage to determine whether their flexible-genome architecture reflects genuine accessory coordination or sampling and callability bias. [src: conservation_fitness_synthesis]
-- Extend the linked essentiality analysis from binary essentiality to condition-specific fitness and ortholog-family effects, while correcting for transposon callability and pangenome clade size, to test whether essential-auxiliary genes compensate for missing core functions. [src: conservation_vs_fitness]
-- Replicate the field-versus-lab comparison across organisms with Fitness Browser and environmental metadata, using quantitative gene-cluster prevalence and callability-adjusted models to test whether the weak condition-class effect and accessory resistance signal generalize beyond *D. vulgaris*. [src: field_vs_lab_fitness]
-- Connect per-organism counts of core trade-off genes to AlphaEarth environmental data to test whether organisms from more variable environments have more trade-off genes in their core. The synthesis leaves this question open. [src: conservation_fitness_synthesis]
-- Expand class-matched antibiotic testing beyond the 157 gene-antibiotic pairs. First resolve whether the N = 797 any-antibiotic test counts genes or gene-antibiotic pairs. Then test whether the non-significant class-matched flip (p = 0.14) reflects low power or the absence of a class-specific trade-off. [src: amr_fitness_cost]
-- For the 66 Latent Capability pathway-organism pairs, relate the number of condition types in which each pathway is fitness-important to its retention across pangenomes. This would test the hypothesis that condition breadth constrains pathway gene loss. [src: pathway_capability_dependency]
-
-## [[concepts/condition-space-dimensionality|Condition-space dimensionality separates general sensitivity from substrate-specific requirements]]
-
-- Measure the same deletion collection across an expanded condition panel and use PCA or independent component analysis (ICA), a method that separates statistically independent signal sources, to test whether the approximately 5-dimensional structure remains stable or increases with substrate diversity and whether additional pathway-specific modules emerge. [src: adp1_deletion_phenotypes]
-- Recompute mean and median pairwise condition correlations on one matched gene set from the deletion collection to test whether the reported r = 0.44 and r = 0.25 summaries differ because of statistic choice or gene filtering. [src: acinetobacter_adp1_explorer, adp1_deletion_phenotypes]
-- Replicate the single-timepoint growth measurements with technical replicates and time-course assays, quantify measurement error, and test whether condition-specificity scores ≥ 1.0 and the 24-gene quinate module with mean quinate z-score -7.28 exceed measurement noise. [src: adp1_deletion_phenotypes]
-- Map the 625 condition-specific genes onto pathway annotations and compare their loadings across conditions to determine which metabolic modules define the additional axes beyond general sensitivity. [src: adp1_deletion_phenotypes]
-- Test the hypothesis that quinate and protocatechuate catabolism impose distinctive respiratory-chain demands by measuring respiratory Complex I mutants, including the 51-gene quinate-specific set, under quinate, glucose, and related aromatic substrates. [src: adp1_deletion_phenotypes]
-- Reanalyze the 24-gene quinate module with additional aromatic substrates to test whether it is specific to quinate or represents a broader aromatic-catabolism axis. [src: adp1_deletion_phenotypes]
-- Compare matched ADP1 single-gene deletions and chemical perturbations across the same 8 carbon sources using identical growth measurements, hierarchical clustering, silhouette, and FDR procedures to test whether chemical perturbations produce more discrete modules than the deletion collection. [src: adp1_deletion_phenotypes]
-- Integrate deletion phenotypes with RB-TnSeq, or random barcode transposon sequencing, measurements under matched conditions and compare condition-specificity scores to test whether perturbation modality changes the apparent continuity of fitness effects. [src: adp1_deletion_phenotypes]
-- Compare ADP1 and *E. coli* using matched perturbation types, condition panels, and clustering metrics to ask whether organismal metabolic interconnectedness or perturbation modality better explains the difference between continuous and discrete architectures. [src: adp1_deletion_phenotypes]
-- Measure experimental media composition, add trace aromatic compounds to FBA media definitions, and rerun condition-specific flux simulations to test whether the aromatic FBA-discordance pattern and the positive glucarate correlation are caused by missing substrates or incorrect environmental constraints. [src: adp1_triple_essentiality]
-- Construct an ADP1 NDH-2 deletion mutant and measure NADH/NAD⁺ ratios, growth, and respiratory-chain phenotypes on quinate, glucose, acetate, lactate, and urea to test whether flux rate and capacity explain the condition-specific Complex I pattern. [src: respiratory_chain_wiring]
-- Reanalyze quinate-versus-succinate proteomics and characterize ACIAD3522 to distinguish passive flux-based respiratory wiring from transcriptional regulation and to determine whether ACIAD3522 has a respiratory function. [src: respiratory_chain_wiring]
-- Expand KO-based K03885 and K00330–K00343 searches across the planned 27K-species comparison and perform pangenome co-occurrence analysis to test whether NDH-2/Complex I relationships generalize beyond ADP1. [src: respiratory_chain_wiring]
-- Perform condition-matched TnSeq and complete-knockout experiments, including domain- and insertion-position analysis, to determine whether continuous fitness effects and condition-space dimensions differ systematically between perturbation modalities. [src: adp1_triple_essentiality]
-- Validate the 66 Latent Capability reclassifications against an independent essentiality set and condition-specific held-out data, testing whether pathway requirements recur across environmental axes without median-threshold inflation. [src: pathway_capability_dependency]
-- Extend the ADP1 condition-space analysis to matched species with GapMind and Fitness Browser data, testing whether pathway variation and metabolic ecotype structure predict the number and stability of experimentally observed fitness dimensions after controlling for genome count and phylogeny. [src: pathway_capability_dependency]
-- Recompute the 1,695 capability–dependency classifications using direct GapMind per-step gene assignments rather than SEED-proxy pathway membership, and test whether the 15.8% latent fraction and the carbon-versus-amino-acid contrast persist. [src: metabolic_capability_dependency]
-- Test the 22-clade latent-rate/open-pangenome association with pathway-specific gene-loss trajectories, matched fitness conditions, and phylogenetic correction to determine whether genome openness predicts individual latent pathways or only aggregate capability profiles. [src: metabolic_capability_dependency]
-- Recluster the 10 metabolic-ecotype species using finer environmental metadata, phylogenetic correction, and gene-level rather than pathway-level features to distinguish genuine environmental dimensions from isolation-source and annotation confounding. [src: metabolic_capability_dependency]
-
-[[summaries/adp1_triple_essentiality__REPORT]] provides the detailed concordance analysis underlying the integrated evidence. [[summaries/respiratory_chain_wiring__REPORT]] provides the detailed respiratory-chain analysis. [[summaries/pathway_capability_dependency__REPORT]] provides the detailed capability–dependency and comparative pangenome analysis. [[summaries/metabolic_capability_dependency__REPORT]] provides the new 48-organism capability–dependency, pangenome-openness, and metabolic-ecotype analysis.
-
-## [[concepts/condition-specific-fitness|Condition-Specific Mutant Fitness]]
-
-- Use the 8-carbon-source mutant-fitness matrix with pathway enrichment to test weak urea correlations, and compare ADP1 profiles with comparable organisms. [src: acinetobacter_adp1_explorer]
-- Add measured trace aromatic compounds to condition-specific FBA media; construct an ADP1 NDH-2 deletion mutant and measure NADH/NAD⁺ ratios and growth on quinate, glucose, acetate, lactate, and urea. [src: adp1_triple_essentiality; respiratory_chain_wiring]
-- Directly map GapMind per-step genes to Fitness Browser fitness and essentiality, test whether the 15.8% latent fraction persists under independent thresholds, and extend the comparison beyond the 7 organisms with matching genomes. [src: metabolic_capability_dependency; pathway_capability_dependency]
-- Test the untested prediction that organisms in nutrient-rich environments disproportionately lose carbon-pathway genes, using pangenome presence/absence with the latent/active classification, and re-derive the 7-organism reclassification with condition-independent rather than median-based importance thresholds. [src: metabolic_capability_dependency; pathway_capability_dependency]
-- Test variable-pathway–openness relationships with full phylogenetic independent contrasts and matched genome-count sampling within the 18 genera. [src: pathway_capability_dependency]
-- Test whether accessory-dependent leucine, valine, arginine, lysine, and threonine pathways predict measured metabolite exchange rather than genomic potential; obtain paired metabolomics for the 33 Freshwater samples and metatranscriptomics for expressed pathway completeness. [src: pathway_capability_dependency; nmdc_community_metabolic_ecology]
-- Test metal cross-resistance with non-metal controls, MIC-relative dose normalization, and PGLS or independent contrasts; recompute metal-specificity fractions across 1–20% sick-rate thresholds. [src: metal_cross_resistance; metal_specificity]
-- Match Fitness Browser organisms to ENIGMA CORAL genomes at species or strain level, and fit multivariate models to Oak Ridge samples while controlling for pH, redox, and carbon sources. [src: lab_field_ecology]
-- Reanalyze the lignin experiment with DADA2 ASVs, larger replication, UNITE-based ITS taxonomy, phylogenetic diversity, and strain-resolved functional assays. [src: lignin_community_enrichment]
-- Use plant-associated genome sets to test whether compartment markers predict matched condition-specific fitness with genus-blocked validation and transcriptomics; expand phylogenetic coverage and apply sparse PGLMMs. [src: plant_microbiome_ecotypes]
-- Test SNIPE–ManXYZ coupling directly with matched strains, ManXYZ fitness assays on D-mannose and D-glucosamine, and phage challenge. [src: snipe_defense_system]
-- For truly dark genes, extend pangenome linkage to the 17,479 unlinked genes; use AlphaFold2 or ESMFold and Foldseek for the top 100 candidates; test PV4/5210953 on motility, ANA3/7026383 under nitrogen limitation, and selected candidates with mobile-CRISPRi; characterize dark islands and perform a Methanococcus-focused analysis using cofitness signals reported as r > 0.97. [src: truly_dark_genes]
-- Reanalyze dark-gene condition distributions in a matched matrix controlling for gene length, insertion density, organism, and polar effects, and test whether cofitness-module predictions improve experimental prioritization. [src: truly_dark_genes]
-- Replicate the single-timepoint ADP1 growth ratios to estimate technical noise, then recompute condition-specificity scores and tier assignments. [src: adp1_deletion_phenotypes]
-- Compute AMR-gene cofitness separately under antibiotic-stress and standard-growth experiments. [src: amr_cofitness_networks]
-
-The detailed analyses are available in [[summaries/adp1_deletion_phenotypes__REPORT]], [[summaries/adp1_triple_essentiality__REPORT]], [[summaries/aromatic_catabolism_network__REPORT]], [[summaries/conservation_fitness_synthesis__REPORT]], [[summaries/core_gene_tradeoffs__REPORT]], [[summaries/costly_dispensable_genes__REPORT]], [[summaries/counter_ion_effects__REPORT]], [[summaries/essential_genome__REPORT]], [[summaries/essential_metabolome__REPORT]], [[summaries/field_vs_lab_fitness__REPORT]], [[summaries/fitness_effects_conservation__REPORT]], [[summaries/fitness_modules__REPORT]], [[summaries/functional_dark_matter__REPORT]], [[summaries/fw300_metabolic_consistency__REPORT]], [[summaries/genotype_to_phenotype_enigma__REPORT]], [[summaries/ibd_phage_targeting__REPORT]], [[summaries/lab_field_ecology__REPORT]], [[summaries/lignin_community_enrichment__REPORT]], [[summaries/metabolic_capability_dependency__REPORT]], [[summaries/metal_cross_resistance__REPORT]], [[summaries/metal_fitness_atlas__REPORT]], [[summaries/metal_specificity__REPORT]], [[summaries/nmdc_community_metabolic_ecology__REPORT]], [[summaries/pathway_capability_dependency__REPORT]], [[summaries/plant_microbiome_ecotypes__REPORT]], [[summaries/respiratory_chain_wiring__REPORT]], [[summaries/snipe_defense_system__REPORT]], and [[summaries/truly_dark_genes__REPORT]].
-
-## [[concepts/confirmatory-exploratory-ecological-association-discordance|Confirmatory Nulls and Exploratory Signals in Ecological Association Testing]]
-
-- Replace broad COG-fraction proxies with curated metal-stress gene sets and pathway-level summaries, then test whether the confirmatory contamination association remains null at finer functional resolution. [src: enigma_contamination_functional_potential]
-- Add species- or strain-level ENIGMA or metagenomic data and repeat the confirmatory and coverage-adjusted models to test whether genus-level aggregation masks adaptation. [src: enigma_contamination_functional_potential]
-- Fit models including depth, location cluster, sampling date, and compositional controls, using mixed-effects or hierarchical structure, to determine whether the exploratory defense association persists beyond coarse `location_prefix` adjustment. [src: enigma_contamination_functional_potential]
-- Investigate the 862 unmapped genera and expand the genus-to-clade bridge to test whether missing coverage changes the direction or magnitude of the contamination–functional association. [src: enigma_contamination_functional_potential]
-- Reanalyze the 212 sample-fraction rows with preregistered fraction-stratified and pooled contrasts to determine whether the pooled exploratory signal can be reproduced across the `0.2_micron_filter` and `10_micron_filter` fractions. [src: enigma_contamination_functional_potential]
-- Compare downsampled and full-genome ecotype extraction under a shared genome set, then add genome count as a covariate, to determine whether the 27x partial-correlation discrepancy is methodological or reflects sampling power. [src: ecotype_env_reanalysis]
-- Repeat the ecotype association using functional subsets and structured ENVO terms to test whether whole-genome Jaccard distances or coarse environmental categories mask environment-linked gene-content signals. [src: ecotype_env_reanalysis]
-- Recompute the original, reanalysis, and new ecotype correlations on a shared genome set with matched embedding coverage and nonlinear distance-based methods, then test COG categories including V-Defense and L-Mobile to determine whether environmental effects are localized to functional subsets. [src: ecotype_analysis]
-- Compare openness with auxiliary fraction, Heap's law alpha, and pangenome fluidity on the same species and genome set, then test openness-by-lifestyle interactions and L-Mobile/V-Defense subsets to determine whether the null is specific to the single openness metric or extends to functional pangenome structure. [src: pangenome_openness]
-- Match Fitness Browser metal-tolerance scores to species- or strain-resolved Oak Ridge metagenomic observations and fit multivariate models controlling for pH, redox, carbon sources, and sampling date to test whether the suggestive aggregate relationship and bidirectional genus signals persist. [src: lab_field_ecology]
-- Test the underpowered H₂S–chalcophilic-metal hypothesis (d = -0.87) experimentally with sulfate-reducing bacteria under zinc/copper challenge, to determine whether the non-significant BacDive association reflects the small sample of 8 negative controls rather than the absence of an effect. [src: bacdive_phenotype_metal_tolerance]
-- Replace the ENIGMA carbon-census per-sample rank test with a study-aware mixed model or a sample permutation that respects study structure, to determine whether the exploratory environmental enrichment ranking yields defensible, calibrated enrichment statistics. [src: enigma_carbon_census_1]
-- Re-derive the functional-dark-matter denominator of testable clusters (151 versus 137), then rerun the NMDC carrier–trait correlations against compositionally controlled nulls, to separate genuine gene–condition concordance from compositional coupling. [src: functional_dark_matter]
-- Apply FDR correction to the AMR pangenome atlas per-gene and per-phylum tests, to identify which hypothesis-generating signals survive multiple-testing control. [src: amr_pangenome_atlas]
-- Run the full sample-label permutation test on raw NMDC per-sample matrices (requires Spark access) to measure how much of the 441/449 exploratory significance and the 7/7 pre-registered trait correlations survives once compositional coupling is broken. [src: functional_dark_matter]
-- Test leaf_consistency against null distributions with multiple-testing correction to determine whether the descriptive focal-versus-atlas differences in Figure S7 (mycolic 0.15, PSII 0.88, PUL 0.41) are significant departures. [src: gene_function_ecological_agora]
-- Add serology-matched cohorts and fit site-as-random-effect models for the 48 assay × species pairs to test whether the single-site |r|≈0.40–0.46 associations reproduce or reflect site-specific structure. [src: ibd_phage_targeting]
-- Increase omics replication beyond n=11+11, or test pre-specified carbon-cycling KO and ChEBI sets, to determine whether the nominal Harvard Forest warming signals survive FDR. [src: harvard_forest_warming]
-- Refit the MicrobeAtlas metal-types PGLS on random 379-genus subsamples of the full 606-genus set, without the strict ≥5% prevalence filter, to test whether the strict-filter p = 0.092 reflects reduced n, as the report proposes, or the smaller β under stricter filtering. [src: microbeatlas_metal_ecology]
-- Correlate per-sample Track B CWM with per-sample covered-read fraction, as the report recommends, and add a pairwise plume-well versus non-plume-well contrast, to test whether the FW215/FW216 ranking survives the 16.8% read-coverage limitation. [src: microbeatlas_metal_ecology]
-- Assemble REE-impacted genomes from additional independent bioprojects beyond the single-bioproject n=37 anchor, then retest xoxF enrichment under the plan-v3 FDR threshold, to determine whether the descriptive 3.5-fold elevation is inferentially supported. [src: lanthanide_methylotrophy_atlas]
-- Run the proposed partial correlation model and the pending ρ < 0.05 effect-size audit across the 2,355 COG–metal associations, to estimate how many associations survive dependence-aware correction with non-trivial effect sizes. [src: soil_metal_functional_genomics]
-- Compare spatially blocked and random cross-validation folds, with and without high-leverage test samples, to determine whether the negative CV R² in the soil-frontier models is a modelling failure or a biological null. [src: soil_frontier_genomics]
-- Rerun the plant-marker within-genus permutation test with more than 200 permutations and correction across the 15 markers, to resolve whether the marginal T3SS signal survives. [src: plant_microbiome_ecotypes]
-
-## [[concepts/contaminant-selection-of-subsurface-communities|Contaminant Gradients Select Subsurface Community Composition]]
-
-- Proposal: replace the median split with a continuous-gradient ordination. One option is db-RDA (distance-based redundancy analysis, which partitions community dissimilarity among environmental predictors), using uranium, pH and other metal concentrations as joint predictors on the project's Oak Ridge groundwater 16S amplicon sites. This would test whether uranium explains composition beyond pH and co-occurring metals. The gap exists because the reported composition result is a median split [src: lab_field_ecology].
-- Proposal: model *Rhodanobacter* relative abundance against pH, uranium and metal concentrations, including their interactions, across Oak Ridge wells. This would test whether the selective-inhibition mechanism from Carlson et al. (2019) predicts abundance in this corpus's data, because the report cites that mechanism from the literature rather than testing it [src: lab_field_ecology].
-- Proposal: fit a model that includes both hydrogeological zone and contaminant terms. This would test whether the enrichment of rare-biosphere taxa and subsurface specialists at contaminated sites persists within zones, separating contaminant selection from [[concepts/subsurface-hydrogeological-zonation]] [src: lab_field_ecology].
-
-## [[concepts/core-gene-annotation-paradox|Conserved Core Genes Can Remain Structurally and Functionally Uncharacterized]]
-
-- Join the 415,603 low-MSA core clusters to [[entities/kescience-fitnessbrowser]] measurements and use condition-specific fitness analysis to ask whether structurally isolated core proteins have essential or condition-dependent phenotypes. [src: alphafold_msa_annotation]
-- Recompute MSA depth and InterPro-family richness after stratifying the 38,051,842 bridged pairs by pangenome class and organismal lineage, using Spearman correlations and balanced taxon sampling to ask whether the ρ = 0.7563 relationship is consistent across taxa. [src: alphafold_msa_annotation]
-- Compare representative-sequence MSA depths with member-level sequence diversity for the 415,603 low-MSA core clusters, using within-cluster pangenome sequence analysis to ask whether representatives conceal deeper or shallower support among cluster members. [src: alphafold_msa_annotation]
-- Prioritize the 286,439 hypothetical low-MSA core clusters for structure prediction and experimental characterization, using the 137 EC-annotated and 346 KEGG-mapped clusters as annotated comparators to ask which structural features predict recoverable function. [src: alphafold_msa_annotation]
-- Extend the bridge analysis to the 70.7% of clusters without AlphaFold MSA depth, using alternative sequence-similarity and domain resources to ask whether the unbridged population contains a larger conserved annotation gap. [src: alphafold_msa_annotation]
-- Intersect low-MSA core clusters with the 28,017 Costly + Conserved genes and test their fitness across ecologically relevant conditions, asking whether shallow sequence representation predicts condition-dependent burden or essentiality. [src: core_gene_tradeoffs]
-- Test whether low-MSA core clusters are overrepresented in the 38 accessory module families, and whether module membership or module-family breadth predicts annotation recovery after controlling for pangenome class. [src: module_conservation]
-- Intersect the low-MSA core set with the 5,526 costly-and-dispensable genes and test mobile-element, acquisition, and gene-loss hypotheses using genomic-context and phylogenetic analyses. [src: conservation_fitness_synthesis]
-- Intersect low-MSA core clusters with the fitness-effect categories from the 43-bacterium dataset and test whether shallow MSA representation predicts condition-specific burden, benefit, or apparent neutrality after controlling for transposon coverage. [src: fitness_effects_conservation]
-- Map the 415K paradox clusters onto the [[entities/gtdb]] phylogeny, as the report proposes, to identify which bacterial phyla and families carry the highest densities of conserved-yet-novel proteins. The report does not give phylum- or family-level densities. [src: alphafold_msa_annotation]
-- Test COG0468, COG0443 and COG0491 against essentiality calls rather than condition-specific fitness, asking whether Route A misses them because they are essential across conditions. [src: functional_dark_matter]
-- Compare annotation status among essential-core, essential-auxiliary and essential-unmapped genes against the low-MSA core set, asking whether the 44.7% hypothetical essential-unmapped category overlaps with shallow-MSA proteins. [src: conservation_vs_fitness]
-
-## [[concepts/core-genome-burden-paradox|The Core-Genome Burden Paradox]]
-
-- Use the 5,526 costly-and-dispensable genes, mobile-element annotations, and comparative-genomic analyses to test whether these genes are enriched for mobile elements, recent acquisitions, or signatures of gene loss. [src: conservation_fitness_synthesis]
-- Combine core-versus-accessory status, laboratory fitness measurements, and AlphaEarth environmental data with statistical tests to ask whether organisms from more variable environments contain more trade-off genes in their core genomes. [src: conservation_fitness_synthesis]
-- Analyze the 43-organism conservation and fitness dataset with cross-species comparative methods to identify gene families that are universally essential across all 43 organisms. [src: conservation_fitness_synthesis]
-- Reanalyze the 48 accessory modules containing exclusively flexible-genome co-regulated functions with module-level fitness and conservation data to determine whether they represent coherent adaptive programs. [src: conservation_fitness_synthesis]
-- Pair RB-TnSeq measurements with fitness assays in soil, biofilm, and host-associated conditions to test whether laboratory-burdensome conserved genes become beneficial in natural-environment proxies. [src: conservation_fitness_synthesis]
-- Stratify the 25,271 trade-off genes and the functional-category burden differences by assay condition and organism to test whether the Cell Wall reversal and the larger RNA-metabolism excess persist after condition coverage and phylogenetic structure are controlled. [src: core_gene_tradeoffs]
-- Test whether the 4,450 ephemeral-niche genes remain enriched in core genomes after controlling for the number and type of conditions assayed, and whether singleton neutrality tracks transposon callability. [src: fitness_effects_conservation]
-- Reanalyze the 33-organism essentiality–pangenome linkage with harmonized organism inclusion, pangenome clade size, coverage thresholds, and essentiality definitions to determine how much the 86.1% versus 81.2% association depends on dataset composition. [src: conservation_vs_fitness]
-
-## [[concepts/costly-dispensable-gene-loss|Evolutionary loss of costly, non-conserved genes]]
-
-- Reanalyze gene presence as a continuous fraction of pangenome genomes, rather than a binary core/accessory label, and test whether increasing laboratory burden predicts decreasing prevalence after controlling for organism and gene length. [src: costly_dispensable_genes]
-- Reanalyze Fitness Browser measurements with replicate-level models and a continuous burden score rather than the max_fit > 1 rule to test whether MGE-associated genes retain a fitness deficit after reducing single-experiment noise. [src: costly_dispensable_genes]
-- Re-link genes using lower-identity and profile-based homology searches, sequence-similarity-sensitive methods, and manual synteny checks to determine how many apparent costly+dispensable, orphan, and singleton assignments were missed or misclassified by the 90% identity DIAMOND threshold. [src: costly_dispensable_genes]
-- Longitudinally test whether costly+dispensable genes are lost, retained, or pseudogenized along closely related strain phylogenies, while comparing them with the more prevalent Costly + Conserved trade-off class. [src: costly_dispensable_genes, core_gene_tradeoffs]
-- Compare long-read assemblies, element-boundary calls, gene neighborhoods, mobile-element annotation, and phylogeny for *Pseudomonas stutzeri* RCH2 and related strains to distinguish recent invasion from strain-specific genomic expansion. [src: costly_dispensable_genes]
-- Measure the 14.1% condition-specific subset across community, host-associated, environmental, and other conditions not represented in the laboratory dataset using targeted competition assays to ask whether context-specific benefits explain persistence. [src: costly_dispensable_genes]
-- Integrate MGE annotation, ortholog prevalence, and phylogeny across a larger organism set to test whether the observed burden is general or concentrated in particular lineages. [src: costly_dispensable_genes]
-- Stratify the cost–conservation relationship by functional category and condition, especially Cell Wall versus Protein, Motility, and RNA Metabolism genes, using existing Fitness Browser measurements to test whether the +6.2, +7.8, +12.9, and -14.1 percentage-point differences persist after controlling for assay coverage and gene length. [src: core_gene_tradeoffs]
-- Characterize the 48 accessory fitness modules containing co-regulated functions exclusively in the flexible genome, testing whether their prevalence and laboratory burden predict persistence or loss across related strains. [src: conservation_fitness_synthesis]
-- Reanalyze MGE-associated genes jointly by fitness-effect breadth, conservation class, and condition-specific phenotype to test whether broad or ephemeral fitness effects explain the apparent persistence of burdensome accessory genes. [src: fitness_effects_conservation]
-- Test whether the weak fitness–conservation gradient persists after restricting analyses to well-covered genes and adding epistasis-aware, non-rich-media assays, particularly for singleton and condition-specific genes. [src: fitness_effects_conservation]
-- Reanalyze the 3,683 essential-auxiliary genes and 1,259 essential-unmapped genes using continuous pangenome prevalence, identifier-resolved orthology, and condition-specific fitness assays to test whether poorly annotated essential genes are retained, replaced, or lost through distinct evolutionary routes. [src: conservation_vs_fitness]
-- Extend the essentiality comparison beyond binary calls by correlating mean fitness effects with pangenome prevalence and testing whether genes with fitness < -2 under stress conditions show a different cost–conservation relationship. [src: conservation_vs_fitness]
-- Map singleton and auxiliary genes in latent carbon-utilization pathways and in amino acid biosynthesis pathways (24.3% vs 6.5% latent) onto strain phylogenies, and test whether they are real deletion events. Ask whether carbon-pathway loss is concentrated in nutrient-rich lineages, as the evolutionary-lag and Black Queen predictions propose. Use gene-level erosion rather than pathway completeness, because pathway-level conservation did not separate latent from active pathways. [src: metabolic_capability_dependency]
-
-## [[concepts/credential-and-tenant-access-lifecycle|Credential Expiry and Tenant Membership Are Analysis-Session Failure Modes]]
-
-- Log access failures with timestamps across long-running project notebooks, recording authentication failures (401/403 responses) separately from tenant-nonmembership authorization failures (error 20040). Estimate how often reruns or partial outputs trace to an expired credential, to missing group membership or to code faults. This would close the gap left by the digest, which gives no frequency for either failure mode [src: pitfalls].
-- Run the same long query workload two ways: as `.env`-based CLI runs, and as JupyterHub runs that explicitly re-read the synced session file before each call. This would test whether reading from the 30-second-synced file removes mid-run 401/403 failures in practice [src: pitfalls].
-- Add a pre-flight step that calls `get_group_sql_warehouse(tenant_name)` for every tenant a project touches, and record the result in project provenance. Later audits could then tell a missing-membership failure apart from an empty-result query [src: pitfalls].
-
-## [[concepts/cross-cohort-microbiome-portability|Cross-Cohort Portability of Microbiome Classifiers and Metabolomics]]
-
-- Re-run the metabolomics comparison with ComBat, SVA, RUV, and quantile normalization on the same 122 m/z-bridge metabolites, then test whether cohort separation and LOSO ARI decline without erasing diagnosis-associated structure. [src: discoveries]
-- Evaluate external-cohort calibration using the pooled classifier on the UC Davis cohort, testing whether recalibration and a non-constant `is_ibd` design improve the 41% agreement and reduce the 19/22 E1 assignments. [src: discoveries]
-- Harmonize MetaPhlAn3 and Kaiju species namespaces, quantify the effect of restoring the training species that Kuehl did not detect, and test whether projected ecotype proportions remain stable across feature spaces. [src: discoveries]
-- Reproduce the *C. scindens* and Tier-A candidate analyses with within-substudy CLR effects, leakage-free splits, and independent cohort replication to determine which biomarkers retain sign and effect size. [src: discoveries]
-- Compare curator-validated MetaCyc hierarchy assignments against regex categories in held-out cohorts, asking whether iron/heme acquisition remains associated with IBD when pathway definitions are fixed before testing. [src: discoveries]
-- Extend [[concepts/multi-omics-integration]] by linking strain-level genomic content, metabolite measurements, and abundance across cohorts, while testing whether species-abundance-mediated and strain-content-mediated signals transfer differently. [src: discoveries]
-- Re-ingest current Web of Microbes or Northen laboratory data with consumption measurements, then test whether metabolite-production and consumption features transfer across laboratories when compound mappings are restricted to high-confidence identities. [src: webofmicrobes_explorer]
-- Benchmark COG and [[entities/eggnog]] annotation versions across cohorts, measuring whether harmonized functional namespaces and explicit unassigned-gene handling change classifier stability. [src: cog_analysis]
-- Test plant-compartment classifiers with taxonomically balanced resampling, InterProScan/bakta harmonization, and held-out host or metagenomic cohorts to determine whether the refined R² = 0.071 signal transfers beyond the original metadata and database boundaries. [src: plant_microbiome_ecotypes]
-- Re-run metabolite-feature clustering on the 326-subject × 111-feature panel after batch correction and without the plan-imposed K=4, asking whether the 0.000 cross-cohort LOSO ARI rises toward the 0.113 taxonomic baseline or whether a natural K=2 HMP2-versus-Franzosa split persists. [src: ibd_phage_targeting]
-- Bridge the 9 polyamines by compound-name annotation rather than m/z alone, testing whether the single-cohort OR = 14.6 polyamine enrichment replicates in Franzosa. [src: ibd_phage_targeting]
-- Populate E3 with both CD and nonIBD samples from a second curatedMetagenomicData IBD study, so the 40 provisional E3 Tier-A candidates can reach the replication status already shown for 45 of 51 E1 candidates. [src: ibd_phage_targeting]
-- Extend the single-cohort strain-gene (Kumbhari/LSS-PRISM) and H3e analyses to a multi-cohort meta design, converting their PARTIAL verdicts from data-scope limits into actual portability tests. [src: ibd_phage_targeting]
-- Re-test the ebf/ecf cohort-meta result (4 cohorts; meta z = 11.71 and z = 11.97) in cohorts processed with a different gene-abundance pipeline, isolating whether its transfer owes to the feature type or to the meta-analytic design. [src: ibd_phage_targeting]
-- Replace the structurally unidentifiable pooled CD-versus-HC contrast with the within-study CD-versus-nonIBD design across HallAB_2017, LiJ_2014, IjazUZ_2017 and NielsenHB_2014 (aggregate 242 CD / 369 nonIBD), combined by inverse-variance weighted meta-analysis, and report how the resulting effect sizes differ from the pooled estimates they replace. [src: pitfalls]
-- Model what makes a receiving study align with the consensus ecotypes by regressing per-substudy LOSO ARI and per-sample agreement — spanning LifeLinesDeep at 85.5 % to VilaAV at 17 % — on processing vintage, sequencing depth and cohort composition, and subtract the LDA-versus-consensus baseline disagreement (48.9 % cross-method agreement) so that study-driven instability is separated from method-driven instability. [src: ibd_phage_targeting]
-
-## [[concepts/cross-condition-metabolic-comparability|Metabolic evidence is condition-dependent across assays and databases]]
-
-- Map the 601 unique Fitness Browser genes and 4,764 significant gene-condition hits to GapMind pathway steps using the deferred NB04 analysis, and test whether genes associated with FW300-N2E3 tryptophan production are biosynthetic, catabolic, or regulatory. [src: fw300_metabolic_consistency]
-- Repeat the four-database comparison for additional ENIGMA isolates, including [[entities/pseudomonas-stutzeri-rch2]], and test whether concordance and production-versus-utilization patterns are isolate-specific or reproducible. [src: fw300_metabolic_consistency]
-- Expand Web-of-Microbes–BacDive matching with InChIKey or CHEBI identifiers, and test whether identifier-based joining increases the 8/58 BacDive match count without conflating biologically distinct compounds. [src: fw300_metabolic_consistency]
-- Repeat Web-of-Microbes profiling across growth media to determine whether tryptophan and trehalose production is constitutive or medium-dependent. [src: fw300_metabolic_consistency]
-- Build a community metabolic model for the Oak Ridge groundwater community to test whether FW300-N2E3 tryptophan release can support predicted auxotrophic recipients. [src: fw300_metabolic_consistency]
-- Apply direct GapMind gene-step assignments and matched-condition fitness assays across the 48-organism panel to test whether latent classifications reflect ecological inactivity or missing laboratory conditions. [src: metabolic_capability_dependency]
-- Recalibrate condition-specific importance thresholds against independently known essentials, then test whether the 66 Latent Capability pairs remain conditionally important without median-threshold circularity. [src: pathway_capability_dependency]
-- Extend matched capability–dependency comparisons beyond the 7 model organisms and compute phylogenetically independent relationships between pathway variation, pangenome openness, and metabolic ecotype counts. [src: pathway_capability_dependency]
-- Test the apparent *D. vulgaris* serine auxotrophy on serine-free minimal medium, inspect lower-confidence GapMind steps-missing calls, and expand organism-to-genome mapping beyond the 7-organism pilot. [src: essential_metabolome]
-- Combine GapMind with eggNOG EC-to-KEGG pathway analysis and direct essential-gene mapping to determine whether conserved pathway completeness predicts condition-specific dependency across remaining mapped organisms. [src: essential_metabolome]
-- Obtain a current Web of Microbes or GNPS2/Northen laboratory dataset with consumption measurements, then repeat production-versus-use comparisons under explicitly matched media and organisms. [src: webofmicrobes_explorer]
-- Build a pathway-to-metabolite lookup table for Web of Microbes internal pathway identifiers and manually curate the 107 formula-only ModelSEED candidate sets before testing whether compound-resolution improvements alter concordance. [src: webofmicrobes_explorer]
-
-## [[concepts/cross-species-fitness-transferability|Ortholog-transferred fitness phenotypes are constrained by organism-specific network architecture]]
-
-- Measure Complex I and NDH-2 deletion fitness directly in ADP1 on quinate, glucose, acetate, and succinate to test whether the phenotype tracks aromatic catabolism or NADH-generating substrate load. [src: aromatic_catabolism_network]
-- Search the ADP1 genome for NDH-2 and combine deletion experiments with respiratory-capacity measurements to determine whether alternative NADH dehydrogenase activity explains the glucose and lactate results. [src: aromatic_catabolism_network]
-- Stratify the [[entities/kescience-fitnessbrowser]] ortholog-transferred data by organism and respiratory-chain architecture, then compare effect sizes across architectures to quantify transferability. [src: aromatic_catabolism_network]
-- Expand comparative pangenome analysis across aromatic-degrading species to test whether Complex I retention and NDH-2 presence predict transferred fitness phenotypes. [src: aromatic_catabolism_network]
-- Rebuild the ADP1 FBA model with PQQ biosynthesis, iron homeostasis, and respiratory-chain capacity constraints, then test whether architecture-aware constraints reduce the gap between predicted 0% essentiality and the observed defects in 10/13 Complex I subunits. [src: aromatic_catabolism_network]
-- Reanalyze transferred fitness alongside pathway completeness and condition-specific fitness across organisms with matched GapMind and Fitness Browser data to test whether architecture-aware transfer predicts Active Dependency, Latent Capability, or Incomplete but Important classifications. [src: pathway_capability_dependency]
-- Use KO-based K03885 and K00330–K00343 searches across the planned 27K-species comparison, then test whether NDH-2 presence predicts Complex I fitness only within matched respiratory architectures. [src: respiratory_chain_wiring]
-- Re-report the NDH-2 cohort explicitly so that the 5-of-14 validated-NDH-2 count and the stated 4 organisms without NDH-2 refer to the same filtered organism set before any compensation test is repeated. [src: respiratory_chain_wiring]
-- Measure NADH/NAD⁺ ratios and respiratory-chain protein abundances across ADP1 carbon sources to distinguish the proposed flux-capacity mechanism from transcriptional regulation. [src: respiratory_chain_wiring]
-- Use direct GapMind per-step gene assignments and matched fitness assays across multiple organisms to test whether architecture-aware ortholog transfer predicts latent versus active pathway dependency; this addresses the current SEED-proxy mapping limitation and the 4.7%–21.1% threshold sensitivity range. [src: metabolic_capability_dependency]
-- Re-extract BBH orthologs for every organism in any planned cross-organism fitness comparison before estimating conservation, since the 5-organism versus 32-organism contrast moved family-backed predictions from 31 (4%) to 493 (56%); this closes the gap between measured and real transferability. [src: discoveries]
-- Benchmark module-transfer predictions for the 3,912 orthology-covered hypothetical essential genes against direct assays, and design a non-orthology approach for the 4,385 orphans this method cannot reach. [src: essential_genome]
-- Run the proposed MR-1 and *P. putida* N2C3 stress screens, with nitrogen experiments added, to obtain cross-organism concordance data for OG01997 and to test OG02907 and OG01383 across genetic backgrounds; the proposal covers those groups rather than all 65 concordant dark-gene groups, its outcome would be condition-class concordance rather than guaranteed molecular-function assignment, and the unexplained OG01383 pH assignment would need resolving. [src: functional_dark_matter]
-- Test whether the per-organism deviations from the metal cross-resistance consensus map — mean r = 0.41 with only 2/28 organisms individually significant — are predicted by transporter and efflux gene content in the same fitness dataset. [src: metal_cross_resistance]
-- Compute cofitness GO-term Jaccard similarity for matched resistance mechanisms in further organism pairs to test whether the 0.375 within-organism versus 0.207 across-organism gap holds beyond the sampled organisms. [src: amr_cofitness_networks]
-- Perform the sphingolipid-pathway transfer into *A. baumannii* under colistin selection to test the predicted neutral-to-modestly-protective effect and the predicted increase in resistant escapers. [src: caulobacter_fur_lipida_loss]
-- Measure SNIPE fitness in an Enterobacterales host carrying genome-wide fitness data to test whether the archaeal minimum fitness of -1.16 on formate/acetate reflects a conserved conditional role. [src: snipe_defense_system]
-
-## [[concepts/cross-tenant-data-bridging|Schema-Level Bridges and Validated Cross-Tenant Data Integration]]
-
-- Combine README files, research plans, notebook source, and query logs, then ask how many additional project–tenant and project–bridge uses are recovered beyond the documented baseline of 51 of 66 multi-tenant projects; preserve the original README-derived counts and deduplicate evidence at project–tenant–dataset and project–bridge levels. [src: berdl_data_atlas]
-- Build a provenance-aware project–dataset graph and audit notebook and query artifacts for the 36 documented kbase × kescience projects, asking whether their pangenome-by-fitness joins are reproducible and whether additional join keys beyond `genome_id` and `ncbi_taxon_id` were used. [src: berdl_data_atlas]
-- Execute UC2–UC5 on the live cluster with provenance, authority, currency, identifier, overlap, representative-record, duplicate, and evidence checks; compare validated value-space overlap with the README-derived finding of zero realized use, asking whether the bridges are unused, undocumented, or merely unvalidated. Use UC2's 11, UC3's 11, UC4's 10, and UC5's 9 candidate keys to test their proposed prophage, fitness, pathogen, biogeochemical, species-pangenome, and ENVO analyses. [src: berdl_data_atlas]
-- Add authority, tenant, scale, provenance, and `max(committed_at)` to inventory; compare `nmdc.metadata` and `nmdc.ncbi_biosamples` with upstream counts and repair NMDC schema, skill, documentation, aliases, and user copies. [src: nmdc_context_audit]
-- Build a live-catalog harness for dotted/underscore namespaces, canonical identifiers, data types, plausible row counts, join overlap, provenance, and biological representative records; use Spark-native workflows, parquet checkpoints, explicit casts, and finalization logs. [src: pitfalls]
-- For prophage ecology, validate eggNOG calls with geNomad or VIBRANT, quantify false positives and domesticated remnants, repeat NMDC burden inference against directly detected prophages, and test whether pH and other abiotic correlations persist within study and genus. [src: prophage_ecology]
-- Test whether human-associated tail, head, and anti-defense enrichment reflects phage exposure or counter-defense by integrating direct phage detection, host range, and matched environmental metadata; characterize whether TerL specialists persist after finer taxonomy and sampling controls. [src: prophage_ecology]
-- Combine NMDC metabolomics, proteomics, and lipidomics with UC4/UC5 and prophage-module bridges, preserving the distinction between occurrence, activity, and mechanism. [src: berdl_data_atlas, prophage_ecology]
-- Ingest UC1 residue-level pLDDT and structural features and test them across the 55,454-gene cohort; restrict fitness-to-pangenome analyses to auxiliary-only pairs below 95% prevalence. [src: berdl_data_atlas, cofitness_coinheritance]
-- Link the 129,823 PaperBLAST VIMSS cross-references to Fitness Browser values, stratify by organism and family literature coverage, and distinguish missing PMC coverage from missing biology. [src: paperblast_explorer]
-- Reproduce ecotype analyses with downsampled and full-genome extraction, genome-count covariates, structured ENVO terms, study-aware validation, and within-substudy contrasts. [src: ecotype_env_reanalysis, pitfalls]
-- Apply GTDB-Tk-verified identifiers, quantify the 12 collision-derived mismatches, and retest environmental profiles; compare GTDB and KBase assignments through `genome_id` and `ncbi_taxon_id`. [src: genotype_to_phenotype_enigma, berdl_data_atlas]
-- Pair environmental occurrence with compound-specific enrichment and measured fitness; expand WoM–BacDive matching with InChIKey or CHEBI identifiers and test tryptophan cross-feeding. [src: enigma_carbon_census_1, fw300_metabolic_consistency]
-- Use exact-name ModelSEED links separately from formula-only candidate sets, manually curate the 900 formula-expanded molecules, and quantify how compound ambiguity changes pathway and fitness conclusions. [src: webofmicrobes_explorer]
-- Obtain the current GNPS2 or Northen laboratory WoM dataset, determine whether consumption actions are available, and repeat the production–utilization–fitness analysis with versioned provenance. [src: webofmicrobes_explorer]
-- Test whether `E/(E+I)` metabolic novelty associates with pangenome openness or accessory gene content, using strain-to-genome mappings and species-level rather than genus-only joins. [src: webofmicrobes_explorer]
-- Apply GroupKFold by study and within-study contrasts to NMDC eukaryotic-fraction models, harmonize classifier databases, and test replication outside NEON soil. [src: euk_in_prok_correlates]
-- Extend field-versus-lab analyses to organisms with both environmental and gene-level fitness data; quantify gene-cluster prevalence and acquisition history for metal and antibiotic resistance. [src: field_vs_lab_fitness]
-- Query INPHARED and IMG/VR for phages targeting *H. hathewayi*, *F. plautii*, and *M. gnavus*, validating host range against patient isolates. [src: ibd_phage_targeting]
-- Reproduce the reduced IBD Tier-A list with held-out-feature clustering, leave-one-species-out refitting, study-aware validation, and within-substudy contrasts. [src: pitfalls]
-- Extend the validated UC1 cohort with per-residue pLDDT and structural-feature data from PDB files, because `kescience_alphafold.alphafold_entries` lacks those fields, then test whether structure-derived variables explain condition-specific fitness patterns beyond the existing gene-level join. [src: berdl_data_atlas]
-- Add GCA accession matching to the BacDive–pangenome species-name bridge and measure whether the proposed 10–30% species recovery materializes beyond the current 38.4% match. [src: bacdive_phenotype_metal_tolerance]
-- Resolve the 862 unmapped ENIGMA genera, then compare functional conclusions across strict, relaxed, and species-proxy modes to quantify how bridge resolution changes contamination–function inferences. [src: enigma_contamination_functional_potential]
-- Report AlphaFold bridge coverage against a single stated denominator, and test whether clusters lacking non-UPI UniProt accessions are enriched in poorly characterised organisms. [src: alphafold_msa_annotation]
-- Complete sample-to-location name resolution for CORAL bricks 10/80, then link `coral_strain_locations.tsv` well coordinates to per-well uranium, nitrate, and metal concentrations to test whether acid-tolerant Cluster B strains come from more contaminated wells locally. [src: genotype_to_phenotype_enigma]
-- Rerun defense-marker and control-domain detection on `interproscan_domains` with version-stripped Bakta accessions, and quantify how many zero-hit calls from `eggnog_mapper_annotations.PFAMs` or `bakta_pfam_domains` were artifacts of identifier format or table scope. [src: phage_defense_arsenal, pitfalls, gene_function_ecological_agora]
-- Run the deferred plant-ecotype sensitivity analysis to test whether the 62 unmatched NMDC genera change the H3 complementarity and redundancy conclusions, and report MGnify mapped counts per biome separately from catalog composition. [src: plant_microbiome_ecotypes]
-- Build a GapMind pathway-to-substrate/product metabolite lookup, retry the blocked WoM ↔ GapMind bridge, and then test whether production predicts gene fitness for `pseudo3_N2E3` and `pseudo13_GW456_L13`. [src: webofmicrobes_explorer]
-- Audit Fitness Browser-derived analyses for locusId type and tag-format mismatches (e.g. Dyella79 aaseqs tags, integer-versus-string Metal Atlas locusIds), and re-include DvH and Btheta where they were silently skipped. [src: pitfalls]
-
-## [[concepts/cultivation-collection-bias-in-ecological-genomics|Cultivation and collection bias constrain ecological genomic inference]]
-
-- Match BacDive GCA accessions directly to pangenome genome_ids through `kbase_ke_pangenome.genome`, then test whether recovered strains change the contamination effect estimates and the 56.6% unmatched fraction. [src: bacdive_metal_validation]
-- Integrate ENIGMA CORAL community data from the Oak Ridge metal-contaminated site and compare community-level metal-tolerance profiles with BacDive isolation-source predictions to test whether the culture-collection signal generalizes to field communities. [src: bacdive_metal_validation]
-- Stratify matched BacDive strains by metal-tolerance gene families and contamination environment, using metals with sufficient representation including iron and manganese, to test whether specific functions predict specific environments. [src: bacdive_metal_validation]
-- Expand BacDive phenotype extraction beyond the `metabolite_utilization` table to include MIC and growth-inhibition data, then test whether independently measured tolerance agrees with genome-derived scores. [src: bacdive_metal_validation]
-- Reanalyze contamination effects within taxonomic strata and after genome-size normalization, using the small Bacillota and Bacteroidota groups to determine whether their null results reflect biology or limited power. [src: bacdive_metal_validation]
-- Build multi-primer, multi-region occurrence datasets and perform species-per-genus rarefaction to test whether the metal-type/niche-breadth association persists after detection probability and pangenome coverage are jointly equalized. [src: microbeatlas_metal_ecology]
-- For community-level validation, relate covered-read fraction to weighted metal-diversity scores and compare genus-level predictions with independent metal measurements across sites. [src: microbeatlas_metal_ecology]
-- Recalculate environmental–gene-content associations using direct environmental metadata and alternative embedding distances, then test COG functional subsets and ecotype-cluster gene content to determine whether environmental effects are masked by incomplete AlphaEarth coverage or whole-genome aggregation. [src: ecotype_analysis]
-- Compare downsampled and full-genome extraction on the same species, controlling for genome count, to resolve the 27x partial-correlation discrepancy; repeat the test with structured ENVO terms and functional subsets. [src: ecotype_env_reanalysis]
-- Expand plant-associated phylogenetic-tree coverage beyond 18 of 65 candidate species and repeat within-species host/subclade tests, while matching collection metadata to genome identifiers, to determine whether apparent host specialization generalizes beyond the currently testable lineages. [src: plant_microbiome_ecotypes]
-- Compare pangenome-derived plant association with MGnify detection after genus-level rarefaction and matched taxonomic coverage, then test whether compartment effects persist when genome-rich species and uneven environmental sampling are controlled. [src: plant_microbiome_ecotypes]
-- Validate plant-associated beneficial and pathogenic marker sets with transcriptomics or experiments, and test whether continuous scores outperform categorical labels under matched genome-size and taxonomic controls. [src: plant_microbiome_ecotypes]
-- Ingest deep-subsurface metagenome-assembled genomes from Mont Terri, Olkiluoto, MX-80 bentonite, and Oak Ridge into the pangenome and re-run the full H1/H2/H3 framework on the expanded cohort — including the H1 amino-acid biosynthetic pathway-completeness analysis, not the respiratory SR/IR marker survey alone — to test whether the self-sufficiency signal (H1) emerges once the rock-attached / uncultivated lineages are present. [src: clay_confined_subsurface]
-- Apply the SR/IR marker-versus-rock-attached-null binomial diagnostic to other cultured environmental cohorts, to measure which habitat fraction a collection represents before using it for ecological inference. [src: discoveries]
-- Curate environmental metadata for the AMR species panel instead of relying on the approximate NCBI keyword and BacDive classifiers, then re-run the within-species environment–ecotype tests that only 2 species currently support. [src: amr_strain_variation]
-- Re-test environment–gene-content associations restricted to genomes with `env_broad_scale` and `lat_lon` present, and compare against the AlphaEarth-embedded subset, to separate metadata-coverage effects from biological signal. [src: gene_function_ecological_agora]
-- Compare the CF collection's isolate frequencies with patient-metagenome detection for the same species, to test whether deliberate pathogen oversampling distorts consortium candidate ranking. [src: cf_formulation_design]
-- Query MGnify's per-sample taxa-coverage matrices instead of the 28%-coverage categorical biome labels, and test whether finer-grained biome assignment recovers environment effects lost at the 18-category resolution. [src: gene_function_ecological_agora]
-- Expand archaeal genus coverage beyond the 48 cultured-lineage genera to include Thaumarchaeota and Woesearchaeota, then re-run the metal-type PGLS to test whether the positive but underpowered +0.0145 coefficient resolves. [src: microbeatlas_metal_ecology]
-- Target isolation and sequencing at alkaline soils, where frontier areas average pH 6.74 against 5.94 for mapped areas, and test whether the discovery frontier closes or the pH gap persists. [src: soil_frontier_genomics]
-- Compare the environment composition of embedded versus unembedded genomes within one project's genome set, to settle whether the AlphaEarth subset over-represents clinical or environmental isolates. [src: snipe_defense_system, env_embedding_explorer]
-
-## [[concepts/data-landscape-ownership-and-coverage-bias|Agency and Tenant Ownership Shape Biological Data Coverage]]
-
-- Re-audit all 66 BERIL projects using README files, notebooks, research plans, and workflow metadata to test whether the observed tenant breadth remains a lower bound and whether underused owners contribute more realized data sources than reported. [src: berdl_data_atlas]
-- Recompute agency and tenant concentration after deduplicating shared records across refdata, KBase, ENIGMA, and genome-depot layers to determine how much of the apparent ownership imbalance reflects duplicated inventory. [src: berdl_data_atlas]
-- Execute UC2–UC5 with value-space validation for their proposed join keys to test whether ownership-separated datasets provide usable biological coverage rather than only schema-level bridges. [src: berdl_data_atlas]
-- Compare topic-level scientific conclusions with and without tenant or agency-stratified sampling to measure whether dominant owners alter observed associations, taxonomic coverage, or phenotype distributions. [src: berdl_data_atlas]
-- Verify the evaluation and lambda agency mappings against program documentation and assess whether correcting the 4 affected tables changes agency concentration estimates. [src: berdl_data_atlas]
-- Recalculate coverage and cross-tenant bridge rates after live catalog discovery, explicit identifier reconciliation, and filtering of missing environmental metadata to distinguish ownership effects from namespace, metadata, and join failures. [src: pitfalls]
-- Re-run the atlas's tenant and agency share tallies after reclassifying the six NMDC provenance classes (e.g. `kbase.nmdc_neon` as NSF NEON, `nmdc.ncbi_biosamples` as NCBI) to measure how much catalog-prefix grouping shifts ownership shares. [src: nmdc_context_audit, berdl_data_atlas]
-- Recompute agency coverage with PhageFoundry explicitly mapped to DOE BRaVE to settle whether the Defense / HHS mono-topic attribution survives in any reported figure. [src: berdl_data_atlas]
-- Build an organism-by-resource presence matrix (Fitness Browser, GapMind, ENIGMA CORAL, Web of Microbes) for model organisms such as ADP1, *E. coli* K-12 and DvH to locate systematic organism-level gaps hidden by table-level inventory breadth. [src: acinetobacter_adp1_explorer, essential_metabolome, field_vs_lab_fitness, webofmicrobes_explorer]
-
-## [[concepts/driver-side-result-collection-limits|Single-Driver Result Collection as a Recurring Failure Point in Documented Genome-Scale Analyses]]
-
-- Test whether `spark.driver.maxResultSize` can be set at Spark Connect session creation on the KBase Data Lakehouse. This would settle the configuration question above and show whether batching or staging is the only way past the cap [src: pitfalls].
-- Rerun the Bacteroidota PUL neighborhood with the BETWEEN filter pushed into Spark, collecting only per-feature aggregates. This would show whether push-down removes the driver-memory failure at full scale, where the source reports only the failure [src: pitfalls].
-- Benchmark Parquet staging against direct `pyarrow.parquet.read_table` reads on the same 1B-row join cross-walk. This would measure wall-time and memory for both reported cap workarounds, which have no timings in the source [src: pitfalls].
-- Apply join-and-aggregate reformulations like the donor-inference identity to other explode-heavy steps, and compare them with larger-driver runs. This would test whether algebraic rewriting generalizes beyond the single Stage 2b case [src: pitfalls].
-- Profile where wall-time and failures occur across a set of large analyses, covering distributed execution as well as driver collection. This would test whether driver collection is in fact the most common scaling limit, which the current single-case pitfalls cannot establish [src: pitfalls].
-
-Related: [[concepts/join-strategy-and-table-partitioning-cost]], [[concepts/vectorization-versus-row-wise-iteration]], [[concepts/silent-failure-modes-in-distributed-queries]], [[entities/spark-sql]], [[summaries/pitfalls]].
-
-## [[concepts/dual-nature-plant-associated-bacteria|Most Plant-Associated Species Carry Both Beneficial and Pathogenic Genomic Signatures]]
-
-- Within the dual-nature cohort of [[summaries/plant_microbiome_ecotypes__REPORT]], test whether the beneficial and pathogenic marker sets co-occur on the same mobile elements or in the core genome, to ask whether dual-nature status reflects accessory-gene mixing or shared core functions [src: plant_microbiome_ecotypes].
-- Compare cohort assignments against curated host-interaction phenotypes (where available) for plant-associated species, to measure how often a dual-nature genomic call corresponds to an observed beneficial or pathogenic lifestyle [src: plant_microbiome_ecotypes].
-- Re-run cohort assignment under stricter or weighted marker thresholds to test whether the dual-nature majority among plant-associated species is robust to marker-definition choices [src: plant_microbiome_ecotypes].
-
-## [[concepts/ec-less-reaction-annotation|EC-Less Reactions Are a Distinct Annotation-Resolution Barrier]]
-
-- Use the 50 EC-less reactions, a subset of the 201 gapfilled enzymatic reaction-organism pairs, to compare alternative stoichiometric gapfilling solutions with gapseq reconstructions, asking which reactions remain stable across reconstruction methods. [src: annotation_gap_discovery]
-- Combine sequence profiles, structure-based searches, and targeted biochemical assays for the unresolved EC-less reaction-organism pairs, asking whether enzyme families can be assigned without an existing EC identifier. [src: annotation_gap_discovery]
-- Reanalyze the 50 EC-less reactions with the 23 available gene-protein-reaction (GPR; the rule linking genes to the reactions their products catalyze) insertions and targeted gene-knockout or CRISPRi experiments, asking whether phenotype changes distinguish competing candidate genes without relying on circular model growth requirements. [src: annotation_gap_discovery]
-- Expand the EC-less analysis from the 14-organism dataset to all 48 Fitness Browser organisms, asking whether the 16% EC-less resolution rate is reproduced across broader phylogenetic and annotation coverage. [src: annotation_gap_discovery]
-- Integrate the 104 GapMind-gapfill pathway pairings with reaction-level annotation and additional pathway databases, asking whether step-level evidence can recover EC-less functions outside the approximately 80 pathways covered by GapMind. [src: annotation_gap_discovery]
-- Run DeepEC and CLEAN on candidate genes for the 50 EC-less gapfilled reactions. Map their predictions through the eggNOG `KEGG_Reaction` bridge to `reaction.abbreviation`. This would test whether enzyme prediction recovers reaction links that are missing because the KBase Data Lakehouse has no EC-to-reaction mapping and some reactions have no external ID. [src: annotation_gap_discovery, pitfalls]
-- Join the unresolved EC-less candidates to AlphaFold MSA depth and InterPro domain counts, asking whether low structural-sequence representation predicts failure of EC-independent functional assignment without conflating that proxy with biochemical validation. [src: alphafold_msa_annotation]
-- Extend the pathway test beyond the 7 mapped organisms and validate the apparent *D. vulgaris* serine gap on serine-free defined medium, asking whether improved coverage and experiment distinguish a true auxotrophy from a missed or divergent pathway. [src: essential_metabolome]
-
-## [[concepts/ecological-cost-of-microbiome-target-depletion|Depleting a Target Taxon Carries Measurable Ecological Costs]]
-
-- Test the depletion prediction directly rather than by correlation: in a gnotobiotic or *ex vivo* community, remove an active dehydroxylator (*F. plautii*, *E. lenta* or *E. bolteae*) and measure whether the bile-acid pool shifts toward primary tauro-conjugated forms, closing the gap between a substrate–product correlation and a causal ecological cost [src: ibd_phage_targeting].
-- Rank the three annotation axes against each other by scoring the same candidate target list on iron/AIEC mechanism, bile-acid coupling and species-abundance-versus-strain-content mediation, and checking whether they reorder targets concordantly or pull in different directions — the digest requires all three but does not say which binds [src: discoveries].
-- Resolve the AIEC-subset question at strain resolution: stratify the *E. coli* signal into AIEC and non-AIEC strain content within the same cohort to establish whether species-level depletion is warranted, which is the choice the mechanism axis is meant to decide [src: discoveries].
-- Measure whether depleting a taxon outside the network (*M. gnavus* or *E. coli*) perturbs the bile-acid pool indirectly, since the opposite-sign correlations establish only that these taxa lack the direct substrate–product signature [src: ibd_phage_targeting].
-- Replicate the reported 468 paired CSM* correlations in an independent cohort; that specific quantitative support comes from a single paired metagenome–metabolome comparison, even though the project frames its bile-acid result as a multi-line convergence narrative [src: ibd_phage_targeting].
-
-## [[concepts/ecological-memory|Ecological memory preserves community differences across changing environments]]
-
-- Increase replication to n>=5 per group and repeat the Round-1/Round-2 factorial design to test whether the history effect and the ~0.50 memory index remain stable. [src: lignin_community_enrichment]
-- Use DADA2 amplicon sequence variants, phylogenetic diversity, and UniFrac distances on the existing 16S data to determine whether ecological memory persists beyond 97% OTU definitions. [src: lignin_community_enrichment]
-- Cross-reference persistent Pseudomonas, Acinetobacter, and Comamonas lineages with [[entities/kbase-ke-pangenome|kbase_ke_pangenome]] and test whether retained gene-content differences explain the L-versus-LC legacy. [src: lignin_community_enrichment]
-- Infer or measure beta-ketoadipate and protocatechuate pathway content in the retained bacterial taxa to test whether functional lignin-associated capacity predicts persistence across passages. [src: lignin_community_enrichment]
-- Add intermediate passage time points and fit community trajectories to distinguish rapid restructuring from gradual historical persistence. [src: lignin_community_enrichment]
-- Increase ITS sequencing depth, use UNITE-based taxonomy, and repeat the history experiment to test whether the absent fungal memory signal reflects biology or poor replicate structure. [src: lignin_community_enrichment]
-
-## [[concepts/ecotype-clustering-validity|Cluster assumptions and weak separation limit inference about bacterial gene-content ecotypes]]
-
-- Recluster the 1,820 genome assignments with HDBSCAN and compare cluster membership, silhouette scores, and cluster number with the KMeans results to test whether ecotype structure is robust to cluster geometry and density assumptions. [src: ecotype_functional_differentiation]
-- Add within-species core-genome trees to the 12 successful species and use phylogenetically controlled association tests to ask whether COG differentiation remains after accounting for clade structure. [src: ecotype_functional_differentiation]
-- Scale the same PCA/KMeans and HDBSCAN comparison from the 15-species sample to all 456 eligible species to test whether weak separation and functional differentiation generalize across genome-count bins and phylogenetic diversity. [src: ecotype_functional_differentiation]
-- Reanalyze the 62% of gene clusters lacking COG annotations with AlphaFold or domain analysis to ask whether unannotated genes improve separation or reveal adaptive functions hidden by annotation coverage. [src: ecotype_functional_differentiation]
-- Join ecotype assignments to habitat metadata and test with phylogenetically controlled models whether the inferred groups predict environments rather than only gene-content or lineage structure. [src: ecotype_functional_differentiation]
-- For the 172 species with correlation results, replace or supplement AlphaEarth distances with direct environmental metadata and test nonlinear, phylogenetically controlled associations to determine whether the weak environmental signal reflects measurement limitations or genuinely weak habitat structuring. [src: ecotype_analysis]
-- Compare downsampled and full-genome extraction on the same species, controlling genome count and genome set, to resolve the 27x partial-correlation discrepancy; then repeat the environmental comparison with genome count as a covariate. [src: ecotype_env_reanalysis]
-- Replace majority-vote labels with structured ENVO terms from env_broad_scale and test functional subsets such as transport and secondary metabolism to determine whether whole-genome distances mask habitat-associated gene-content signals. [src: ecotype_env_reanalysis]
-- Partition prophage and other accessory modules from whole-genome gene-content distances, then compare KMeans, HDBSCAN, and phylogenetically controlled environmental associations to test whether module-level environmental structure produces reproducible ecotypes or continuous gradients. [src: prophage_ecology]
-- Validate the prophage-module signal with dedicated prophage detection and genome-level rather than taxonomy-bridged metagenomic measurements to determine whether environmental associations persist after annotation and genus-conservation biases are removed. [src: prophage_ecology]
-- Apply phylogenetically controlled compartment and host-association models to the plant-marker panel, testing whether the R² = 0.060 location effect persists after balancing dominant taxa and expanding tree coverage. [src: plant_microbiome_ecotypes]
-- Compare marker-defined, accessory-gene, and whole-genome clusters in the 5 plant-associated species with corrected subclade associations, including *Xanthomonas campestris* and *Xanthomonas vasicola*, to test whether host structure is discrete or continuous. [src: plant_microbiome_ecotypes]
-- Recluster the 12 gene-content species with a second model family, such as a Gaussian mixture on CLR-transformed data, and select k by cross-method adjusted Rand index rather than silhouette alone, to test whether the reported partitions survive a cross-method agreement criterion. [src: ecotype_functional_differentiation, discoveries]
-- Apply leave-one-study-out and bootstrap resampling to the same gene-content clusters, as was done for gut community ecotypes, to measure whether the structure is reproducible across independent genome collections or only within one pooled set. [src: ecotype_functional_differentiation, ibd_phage_targeting]
-- Repeat the m/z-bridge metabolite clustering after ComBat, SVA, or RUV batch correction and ask whether cross-cohort LOSO ARI rises above the taxonomic 0.113 baseline, which would separate a batch artifact from a genuine absence of metabolite-defined ecotypes. [src: ibd_phage_targeting]
-- Regress multi-omic factor scores on ecotype plus diagnosis to test whether residual factor variance encodes ecotype-specific biology rather than disease status alone. [src: ibd_phage_targeting]
-- Cluster AMR profiles and auxiliary gene content on one matched species set using the same embedding and algorithm, to determine whether the difference between the reported silhouette values of 0.620 and 0.215 reflects the feature space or the clustering method. [src: amr_strain_variation, ecotype_functional_differentiation]
-- Test whether the 53-genome minor metabolic subpopulation of lung *Pseudomonas aeruginosa* is recovered under resampling and alternative clustering, and whether its missing TCA-cycle intermediates predict measured metabolite dependence rather than inferred competitive vulnerability. [src: cf_formulation_design]
-- Define plant-associated subclades from accessory-gene presence/absence profiles instead of the current core-phylogeny method, and compare gene-content trees against species trees to identify HGT-driven incongruences; both remain outstanding because they require larger gene-cluster-by-genome data pulls than that project executed. [src: plant_microbiome_ecotypes]
-- Analyze within-species pathway variation in *Pseudomonas fluorescens* and *Pseudomonas putida*, which are isolated from multiple environments, to test whether metabolic ecotypes — subpopulations adapted to different niches — exist within those species; the analysis is proposed rather than performed. [src: pseudomonas_carbon_ecology]
-- Recut the 225-species pathway dendrograms at several distance thresholds and compare the resulting ecotype counts with silhouette-selected and density-based partitions, to establish how much of the reported median of 4 metabolic ecotypes is set by the 50%-of-maximum-distance cut rule. [src: pathway_capability_dependency]
-
-## [[concepts/ecotype-environment-gene-content|Environmental Context and Functional Gene-Content Differentiation]]
-
-- Recompute downsampled and full-genome environmental correlations with identical procedures to determine the 27x discrepancy in absolute values. [src: ecotype_env_reanalysis]
-- Test openness against auxiliary fraction, Heap’s law alpha, and pangenome fluidity, stratified by gene function and lifestyle. [src: pangenome_openness]
-- Reconcile latent capability (ρ = 0.69, p = 0.0004), variable pathway count (partial rho=0.530, p=2.83e-203), and environment/phylogeny effect sizes using matched species and hierarchical models. [src: metabolic_capability_dependency; pathway_capability_dependency; pangenome_openness]
-- Test whether PGP enrichment persists with structured environment metadata, genome-size and sampling controls, broader annotations, and functionally validated gene clusters. [src: pgp_pangenome_ecology]
-- Overlay core-genome phylogenies on the 12 functional ecotype assignments and scale to all 456 eligible species, comparing KMeans with HDBSCAN. [src: ecotype_functional_differentiation]
-- Pair GapMind gene assignments with Fitness Browser experiments across matched media; calibrate condition-specific thresholds against known essentials. [src: metabolic_capability_dependency; pathway_capability_dependency]
-- Add pH, temperature, total organic carbon, study random effects, taxonomic controls, Freshwater metabolomics, and metatranscriptomics to the NMDC analysis. [src: nmdc_community_metabolic_ecology]
-- Reanalyze MicrobeAtlas with finer habitat categories, HGT burden, genome size, species count, site contamination metadata, species-level aggregation, and alternative phylogenetic models. [src: microbeatlas_metal_ecology]
-- Repeat Harvard Forest sampling across dates and horizons with direct DNA/RNA, quantitative temperature, pH, nitrogen, NOM metadata, and TPM-based transcript quantification. [src: harvard_forest_warming]
-- Expand plant-associated phylogenetic-tree coverage and test host-specific subclades with accessory-gene and gene-content trees, especially for the 47/65 candidate species lacking tree data. [src: plant_microbiome_ecotypes]
-- Rebuild ecotype analyses with held-out-feature clustering, leave-one-feature-out refitting, and independent within-substudy contrasts; quantify how candidate lists change under leakage-resistant designs. [src: pitfalls]
-- Validate prophage annotations with geNomad or VIBRANT, distinguish complete prophages from domesticated remnants, and repeat module–environment tests with matched species, genome-size controls, and structured ENVO metadata. [src: prophage_ecology]
-- Test whether the prophage pH association persists after controlling for host taxonomy, genome size, sampling source, and environmental covariates, and determine whether pH predicts prophage expression or induction rather than annotation burden. [src: prophage_ecology]
-- Compare module-level environmental associations with TerL lineages, host-defense genes, and contig-resolved prophage boundaries to test whether modular exchange or whole-lineage adaptation explains the signal. [src: prophage_ecology]
-- Expand co-localization tests beyond 15 species and use long-read or closed genomes to determine whether anti-defense genes occupy defense islands separate from prophage backbones. [src: prophage_ecology]
-- Cross-validate taxonomy-based NMDC prophage burden with sample-level prophage detection and metatranscriptomics before interpreting abiotic correlations mechanistically. [src: prophage_ecology]
-- Re-run environment and pangenome analyses after live schema discovery, explicit type casting, NCBI-taxid/GTDB-version-aware synonym reconciliation, and genome_id-based joins; quantify the biological conclusions lost to ambiguous names or zero-as-missing metadata. [src: pitfalls]
-- Stratify AlphaEarth analyses by coordinate quality and environment category, filter NaN embeddings, and test whether the geographic gradient persists after excluding human-associated samples. [src: pitfalls]
-- Extend the *Pseudomonas* analysis with aromatic degradation modules, PGLS or phylogenetic logistic regression, and within-species analyses of *P. fluorescens* and *P. putida* to separate environmental effects from subgenus structure. [src: pseudomonas_carbon_ecology]
-- Use the full 789K genome-pathway matrix and matched RB-TnSeq data to test whether carbon-pathway profiles predict condition-specific fitness within *Pseudomonas* lineages. [src: pseudomonas_carbon_ecology]
-- Rerun the soil-metal associations with partial-correlation models, including COG ~ Cr | Cu + Zn + Pb, to distinguish metal-specific signals from multi-metal contamination. [src: soil_metal_functional_genomics]
-- Report unconditional metal-only db-RDA R² alongside the conditional R² = 0.799, audit Spearman rho effect sizes, and test residuals with Moran’s I and SEVM if spatial autocorrelation is significant. [src: soil_metal_functional_genomics]
-- Repeat copper genome–soil matching at 5 km and 20 km, classify significant COGs as resistance, stress, membrane, energy, or unknown, and test whether the copper-associated energetic trade-off persists. [src: soil_metal_functional_genomics]
-- Rerun the soil-metal models from the kescience_mgnify and kbase_ke_pangenome Spark tables with dependence-aware FDR or other procedures that account for correlated metal predictors and COG tests. [src: soil_metal_functional_genomics]
-- Supplement NCBI isolation source with trait databases such as BacDive and GTDB environmental labels to improve resolution of the ecotype–environment association test, the test that returned non-significant results for the marine species. [src: metabolic_capability_dependency]
-- Link AMR ecotypes to virulence factor profiles and metabolic pathway variation, the cross-project integration the AMR strain-variation project proposes, to test whether the visible environmental structuring in *K. pneumoniae*, *S. aureus*, and *S. enterica* becomes statistically supported once metadata resolution and power allow. [src: amr_strain_variation]
-- Recompute the lung-versus-non-lung *P. aeruginosa* pathway contrasts with source-stratified sampling and paired growth data, to test whether the seven FDR-significant carbon source losses reflect adaptation rather than clinical sampling structure. [src: cf_formulation_design]
-
-## [[concepts/environment-embedding-geography|Geographic and environmental structure in microbial genomic patterns]]
-
-- Compare keyword isolation_source with env_broad_scale for the 34,800 and 76,295 covered genomes using confusion matrices, category-specific embedding distances, and alternative ENVO mappings; determine which schema preserves ecological separation with fewer ambiguous assignments. [src: env_embedding_explorer]
-- Reclassify the 30,469 Suspicious cluster and 2,708 Low precision coordinates using isolation_source homogeneity, species composition, coordinate precision, and field-site evidence; test the 0.41-to-0.82 distance pattern after reclassification. [src: env_embedding_explorer]
-- Reweight or downsample Human clinical, Human gut, Human other, Soil, Marine, Freshwater, Extreme, and Plant categories, then repeat geographic-distance and gene-content analyses. [src: env_embedding_explorer]
-- Directly compare full-genome extraction with diversity-maximized downsampling, including genome count as a covariate, to resolve the 27× partial-correlation discrepancy; repeat environmental-only analyses and test whether median association exceeds 0.0025. [src: ecotype_env_reanalysis; env_embedding_explorer]
-- Use the 13,381-genome metadata set with direct environmental metadata and alternative environmental embedding distances to test whether non-AlphaEarth representations improve gene-content associations after accounting for phylogenetic distance. [src: ecotype_analysis]
-- Combine direct environmental metadata with embedding distances and partial-correlation or nonlinear distance-based methods to determine whether coarse descriptors or linear modeling hide environmental effects. [src: ecotype_analysis]
-- Stratify the 172-species result by host-associated versus environmental lifestyle, replace collection coordinates with host, tissue, body-site, or other organism-proximal metadata where available, and test whether the environmental effect changes. [src: ecotype_analysis]
-- Partition gene clusters into COG functional categories, including V-Defense and L-Mobile, and test whether category-specific associations with environment exceed the whole-genome signal. [src: ecotype_analysis]
-- For species with identified ecotype clusters, compare gene content between clusters using organism-proximal environmental metadata to determine whether ecotype- or locus-level associations are missed by collection-site coordinates. [src: ecotype_analysis]
-- Refit ecotypes with held-out-feature clustering, leave-one-species-out refitting, pathway/EC-number clustering, and independent validation; test whether E1 and E3 Jaccard values remain below 0.3 and whether the independent list remains at 3 candidates. [src: pitfalls]
-- Re-run UMAP and DBSCAN across alternative `n_neighbors`, `min_dist`, and `eps` values and test whether environment-dominated clusters persist in the original 64-dimensional space. [src: env_embedding_explorer]
-- Correlate A00–A63 with latitude, temperature, precipitation, NDVI, and land cover; analyze the 3,838 NaN-containing records. [src: env_embedding_explorer]
-- Re-test environmental associations with GroupKFold by study, within-study contrasts, pooled versus single-biosample NMDC runs, and carrier-versus-non-carrier controls. [src: euk_in_prok_correlates; functional_dark_matter]
-- Reconcile ENIGMA and global profiles using GTDB-validated identifiers, ChEBI-ID condition canonicalization, and study/site-blocked validation. [src: genotype_to_phenotype_enigma; pitfalls]
-- Reanalyze Harvard Forest with horizon-matched DNA, RNA, and metabolite contrasts, restored temperature, pH, and nitrogen covariates, and multi-site comparisons. [src: harvard_forest_warming]
-- Match Oak Ridge assemblies to Fitness Browser organisms at species or strain level and test uranium-specific fitness while controlling for pH, redox, carbon, and date. [src: lab_field_ecology]
-- Reanalyze xoxF/mxaF with phylogeny-aware models, ORF-integrity checks, Bakta validation, and expanded REE-AMD sampling. [src: lanthanide_methylotrophy_atlas]
-- Complete the metal-resistance map, normalize hotspots by log(n_MAGs), check sample-accession prefixes, and stratify the 30.8% coordinate gap. [src: metal_resistance_global_biogeography]
-- Reanalyze MicrobeAtlas with finer environments, phylogenetic mixed models, sampling-effort covariates, covered-read fractions, contamination metadata, and accession-prefix controls. [src: microbeatlas_metal_ecology]
-- For PHB, map PF00561/PF07167, reconstruct a phaC tree, and apply phylogenetic logistic regression to distinguish transfer, lineage, genome-size, and environmental effects. [src: phb_granule_ecology]
-- Extend plant analyses with phylogenetic GLMMs, broader tree coverage, genome-size matching, independent metagenomes/transcriptomes, and reaction-level complementarity after recovering the 62/322 lost genera. [src: plant_microbiome_ecotypes]
-- Test prophage effects with geNomad or VIBRANT, intact-versus-domesticated classification, lineage and genome-size controls, and assembly-level validation of the NMDC bridge; resolve module-versus-lineage effects with TerL trees, host phylogeny, and defense-island analyses. [src: prophage_ecology]
-- Extend Pseudomonas profiling with aromatic-degradation modules and PGLS or phylogenetic logistic regression; test within-species ecotypes in P. fluorescens and P. putida against [[entities/kescience-fitnessbrowser]]. [src: pseudomonas_carbon_ecology]
-- Test SNIPE using PF13250/DUF4041 plus PF13455 rather than PF01541; quantify DUF4041-only false positives, search divergent homologues, and compare coverage- and phylogeny-matched species. [src: snipe_defense_system]
-- Test whether SNIPE predicts A19 and other AlphaEarth dimensions, pH, temperature, precipitation, land cover, or NMDC ecosystem metadata after controlling for lineage, genome size, sampling effort, and coordinate quality; determine whether the effect generalizes beyond n=1,069 and n=13,977. [src: snipe_defense_system]
-- Test the proposed SNIPE–ManYZ trade-off experimentally in Klebsiella using strain-specific mutant libraries or curated Tn-Seq data; current co-occurrence evidence cannot establish mechanism. [src: snipe_defense_system]
-- Decompose soil negative R² using spatial blocking, train/test distribution-shift diagnostics, fold-level MSE leverage checks, and outlier sensitivity analyses. [src: soil_frontier_genomics]
-- Recompute GDI after uniform 16S rarefaction, report richness and completeness separately, bootstrap biome-level 95% CIs, and control the +0.8 pH gap for sample number per pH bin. [src: soil_frontier_genomics]
-- Rerun soil-metal models as COG ~ Cr | Cu + Zn + Pb, report rho distributions and unconditional db-RDA R², assess dependence-aware FDR and effect sizes, and test copper proximity at 5 km, 10 km, and 20 km with Moran’s I and SEVM. [src: soil_metal_functional_genomics]
-- Classify significant metal-associated COGs into resistance, stress, membrane, energy, and unknown categories and compare soil, marine, and wastewater models to distinguish metal-specific from generic multi-metal contamination. [src: soil_metal_functional_genomics]
-- Build a provenance audit that discovers live KBase Data Lakehouse namespaces and schemas, validates tenant and identifier mappings, uses genome_id and sample_id bridge keys, and records missingness before environmental joins. [src: pitfalls]
-- Run the coverage-restricted embedding niche analysis on the 1,457 AlphaEarth-covered xoxF genomes against matched non-carriers to test whether lanthanide methylotrophy tracks environmental context beyond categorical biomes. [src: lanthanide_methylotrophy_atlas]
-- Test the ENIGMA pH partition directly by measuring pH-dependent growth of Cluster A and Cluster B strains and asking whether cluster-distinguishing genomic features predict pH tolerance under genus-blocked validation. [src: genotype_to_phenotype_enigma]
-- Execute the unrun correlation of metabolic ecotypes with AlphaEarth niche breadth on the embedded subset, reporting sample size and coverage bias explicitly. [src: pathway_capability_dependency]
-- Resolve the 61 "Unknown" NMDC ecosystem samples with NMDC ENVO annotations or study-level metadata and re-run the habitat comparison to test whether finer soil-subtype structure emerges. [src: nmdc_community_metabolic_ecology]
-- Map PHB+ and PHB− species across all 64 AlphaEarth dimensions, and repeat the prophage module-count and PHB niche-breadth partial correlations with identical genome-size and phylogenetic controls to explain their divergent post-control behaviour. [src: phb_granule_ecology, prophage_ecology]
-- Re-run the agora recent-gain cluster contrast with phylogenetic and genome-size controls to test whether mixed-biome clusters 5 and 8 genuinely carry higher recent-gain density than cluster 6. [src: gene_function_ecological_agora]
-
-## [[concepts/environmental-distribution-of-lanthanide-methylotrophy|Habitat Enrichment of Lanthanide Methylotrophy Does Not Track Rare-Earth-Rich Environments]]
-
-- Gather more REE-impacted genomes or MAGs and re-run the Fisher test. This would show whether the descriptive 3.51 odds ratio, now based on n=37, clears the FDR threshold. [src: lanthanide_methylotrophy_atlas]
-- Re-run the habitat enrichment with "mining" split into REE-bearing and other ore types, using BioSample isolation-source text. This tests whether pooling diverse mine environments masks an REE-specific signal. [src: lanthanide_methylotrophy_atlas]
-- Compare the REE-AMD MAGs with non-REE acid-mine-drainage MAGs for xoxF, lanmodulin and the stress-gene profile. This would separate an acid/metal-stress effect from an REE effect. [src: lanthanide_methylotrophy_atlas]
-- Extend the within-phylum check beyond Acidobacteriota to other xoxF-carrying phyla. This tests whether the soil/sediment and marine enrichments reflect habitat or the taxonomic makeup of methylotroph-rich lineages. [src: lanthanide_methylotrophy_atlas]
-- Search the REE-AMD MAGs with structure- or motif-based methods for lanthanide-binding proteins that lack KEGG/RefSeq homologs. This would address the annotation-bounded detection limit. [src: lanthanide_methylotrophy_atlas]
-
-## [[concepts/environmental-resistome|Environmental structuring of the bacterial resistome]]
-
-- Map the 83,008 AMRFinderPlus hits to CARD ARO terms; separate classical antibiotic-resistance genes from mercury-, arsenic-, and other stress-response genes; and repeat mechanism counts, core fractions, environmental contrasts, the 30.3% versus 46.8% core comparison, and the 2.2x auxiliary-genome enrichment. [src: amr_pangenome_atlas]
-- Re-annotate the 15,550 mechanism-unassigned clusters with broader homology, profile-HMM, and structure-based searches; compare independent resistance resources; quantify false-negative rates by environment and mechanism; and test whether the 18.7% unassigned fraction changes mechanism effect sizes. [src: amr_environmental_resistome]
-- Validate singleton calls with homology, domain, and synteny analyses, asking whether the 55.4% singleton rate among sparsely annotated one-source clusters represents artifacts or genuine resistance. [src: amr_pangenome_atlas]
-- Use the 280,337 genomes with NCBI environment metadata and a scalable per-genome AMR-by-environment contingency analysis, such as the originally planned Fisher’s exact test, to determine whether AMR enrichment remains after conditioning on species. [src: amr_environmental_resistome]
-- Use the 823 species in the multi-environment subset and hierarchical or mixed-effects models to separate within-species environment effects from between-species clinical representation, asking whether the 72.9-versus-16.4 mean AMR-cluster contrast persists within species. [src: amr_environmental_resistome]
-- Use deeply sampled species including [[entities/klebsiella-pneumoniae]], [[entities/staphylococcus-aureus]], and [[entities/salmonella-enterica]], with genome-level environment labels and accessory-cluster matrices, to test whether the reported 99%, 99%, and 99% accessory fractions are concentrated in particular environments. [src: amr_environmental_resistome]
-- Reanalyze the 190 species with at least 2 AMR ecotypes using curated isolation_source labels, phylogeny, and genome-level AMR matrices to test whether ecotypes correspond to environments after lineage composition is controlled. [src: amr_strain_variation]
-- Subsample deeply represented species and species with >500 genomes, repeat ANI–AMR Mantel analyses, and use phylogeny-aware models to separate lineage inheritance from repeated acquisition and loss. [src: amr_strain_variation]
-- Infer AMR gene gain and loss rates from species phylogenies and gene-family distributions; test whether low-core AMR families show turnover rates consistent with repeated acquisition and loss. [src: amr_pangenome_atlas]
-- Test co-localization of accessory AMR genes with genomic islands, insertion sequences, and integrons, and determine whether the least-conserved AMR genes are physically associated with mobility features. [src: amr_pangenome_atlas]
-- Curate collection dates and isolation_source metadata, then apply temporal regression and adequately powered within-species association tests to distinguish AMR change through time from sampling composition. [src: amr_strain_variation]
-- Use the 1,305 genome-by-AMR matrices and genomic-context mapping to test whether the 1,517 resistance islands reside on plasmids, chromosomes, integron boundaries, or insertion sequences, and whether physical context predicts persistence across lineages. [src: amr_strain_variation]
-- Extend Fitness Browser linking beyond 100% DIAMOND identity and measure fitness under antibiotic stress; test whether closely related acquired variants and mobile clinical resistance genes incur costs missed under current laboratory and sequence-matching filters. [src: amr_pangenome_atlas]
-- Combine AMR ecotype assignments with virulence-factor profiles and metabolic pathway variation to test whether resistance-defined lineages also differ in pathogenicity-associated or ecological functions, and whether co-inheritance patterns predict future AMR gene co-acquisition. [src: amr_strain_variation]
-- Reanalyze AMR repertoires with resistance databases beyond AMRFinderPlus and replace keyword-based mechanism labels with CARD ARO mappings to quantify effects on rare, variable, fixed, core-fraction, and ecotype estimates. [src: amr_strain_variation, amr_pangenome_atlas]
-- Reanalyze the 172 ecotype-analysis species using direct environmental metadata and alternative embedding distances, then test COG functional subsets rather than whole-genome gene content. [src: ecotype_analysis]
-- Harmonize core/accessory thresholds, mechanism annotations, genome sampling, the 21% versus 7.0% efflux estimates, and all denominator differences; test whether the clinical 68% versus soil 43% accessory contrast persists under matched sampling. [src: discoveries, amr_environmental_resistome, amr_fitness_cost]
-- Compare catalog-defined gradients against [[entities/nmdc]] and [[entities/mgnify]] environmental metagenomes after CARD ARO harmonization and metadata-stratified modeling. Ask whether accessory AMR genes seen in isolate genomes are also prevalent in community DNA (proposed by the atlas, not yet tested), and whether the intrinsic/acquired genomic-compartment pattern persists in community-level environmental resistomes rather than only in genome databases. [src: amr_pangenome_atlas, amr_strain_variation]
-- Map resistance islands to plasmids, chromosomes, integrons, ICEs, and insertion sequences, then test whether mechanism composition predicts persistence or acquisition after controlling for phylogeny. [src: amr_strain_variation, discoveries]
-- Match BacDive accessions directly to pangenome genome_ids, expand MIC and growth-inhibition extraction, and apply PGLS or phylogenetic PCA; resolve the metal-isolation tension with matched metadata, KEGG/PFAM signatures, concentration-normalized fitness, non-metal stress controls, and independent validation. [src: bacdive_metal_validation, bacdive_phenotype_metal_tolerance, metal_cross_resistance, metal_specificity]
-- Fit partial-correlation models such as COG ~ Cr | Cu + Zn + Pb, classify COGs into resistance, stress, membrane, energy, and unknown categories, report conditional and unconditional db-RDA R², and test Moran’s I and spatial residuals. [src: soil_metal_functional_genomics]
-- Validate global biogeography with sample-accession checks, prevalence normalization by log(n_MAGs), biome-specific missingness tests, and sampling-effort correction; reanalyze MicrobeAtlas with finer habitats, alternative phylogenetic or mixed models, primer-detection correction, rarefaction, and experimental validation. [src: metal_resistance_global_biogeography, microbeatlas_metal_ecology]
-- Replace broad ENIGMA COG-fraction proxies with curated metal-stress gene sets while controlling for abundance, depth, location, date, and compositional structure; load registered SSO geochemistry samples into CORAL and repeat AMR profiling. [src: enigma_contamination_functional_potential, enigma_sso_asv_ecology]
-- Apply field/lab fitness–conservation analyses to additional organisms while controlling for gene length and essential-gene exclusion. [src: field_vs_lab_fitness]
-- Execute value-space-validated NMDC–PROTECT and ENIGMA–PhageFoundry bridges and harmonize pangenome, AlphaEarth, BacDive, and environmental identifiers. [src: berdl_data_atlas]
-- Test whether PGP soil-enrichment signals and AMR mechanism profiles persist after matched phylum, genome-size, sampling-effort, and environment-label controls; analyze pqqC–acdS and hcnA–hcnC neighborhoods and phylogenies. [src: pgp_pangenome_ecology]
-- Reanalyze genomes from [[entities/klebsiella-pneumoniae]], [[entities/acinetobacter-baumannii]], [[entities/pseudomonas-aeruginosa]], and [[entities/escherichia-coli]] with dedicated prophage predictors, scaffold-based distances, exhaustive sampling, and explicit plasmid/ICE controls; apply geNomad or PHASTER and test whether density associations persist after controlling for pangenome openness, genome count, phylogeny, plasmids, and ICEs. [src: prophage_amr_comobilization]
-- Run the pending T4SS–CAZy synteny-threshold permutation test, validate Node_4915 by BLAST against NCBI nr, establish a housekeeping-gene null, calculate θ = OR(T4SS-CAZy) / [OR(T4SS) × OR(CAZy)], and perform experimental transfer assays with base-pair-resolution neighborhoods. [src: t4ss_cazy_environmental_hgt]
-- For species sampled across decades, such as [[entities/staphylococcus-aureus]] and [[entities/klebsiella-pneumoniae]], test whether the accessory AMR fraction has increased over time; no temporal increase has been established. [src: amr_environmental_resistome]
-- Combine environment-AMR profiles with [[summaries/amr_fitness_cost__REPORT]] to test whether clinically enriched AMR genes are costlier because they were recently acquired, or cheaper because they have been under strong selection; this remains untested. [src: amr_environmental_resistome]
-- Use nmdc_arkin metagenome taxonomic profiles to infer community-level AMR load from pangenome-derived species AMR profiles, validating the species-level findings in real environmental communities; this validation is proposed, not completed. [src: amr_environmental_resistome]
-- Test whether accessory AMR clusters in clinical species are preferentially associated with plasmids, transposons, or integrative elements; this is proposed, not reported. [src: amr_environmental_resistome]
-
-See the project summaries: [[summaries/amr_environmental_resistome__REPORT]], [[summaries/amr_fitness_cost__REPORT]], [[summaries/amr_pangenome_atlas__REPORT]], [[summaries/amr_strain_variation__REPORT]], [[summaries/bacdive_metal_validation__REPORT]], [[summaries/bacdive_phenotype_metal_tolerance__REPORT]], [[summaries/berdl_data_atlas__REPORT]], [[summaries/discoveries]], [[summaries/ecotype_analysis__REPORT]], [[summaries/enigma_contamination_functional_potential__REPORT]], [[summaries/enigma_sso_asv_ecology__REPORT]], [[summaries/field_vs_lab_fitness__REPORT]], [[summaries/gene_function_ecological_agora__REPORT]], [[summaries/metal_cross_resistance__REPORT]], [[summaries/metal_resistance_global_biogeography__REPORT]], [[summaries/metal_specificity__REPORT]], [[summaries/microbeatlas_metal_ecology__REPORT]], [[summaries/pgp_pangenome_ecology__REPORT]], [[summaries/prophage_amr_comobilization__REPORT]], [[summaries/soil_metal_functional_genomics__REPORT]], and [[summaries/t4ss_cazy_environmental_hgt__REPORT]].
-
-## [[concepts/essentiality-assay-discordance|Why transposon fitness and complete-knockout essentiality disagree]]
-
-- Perform condition-matched RB-TnSeq and complete-knockout experiments, then test whether discordance remains after aligning media and growth conditions. [src: adp1_triple_essentiality]
-- Analyze insertion positions, gene domains, read-through transcription, and truncated-protein potential for the 211 knockout-essential/RB-TnSeq-dispensable genes to test the proposed partial-function mechanisms. [src: adp1_triple_essentiality]
-- Compare continuous fitness, essentiality fraction, knockout calls, and growth rates with a preregistered threshold-selection and multiple-testing procedure to determine which representation generalizes across conditions. [src: adp1_triple_essentiality]
-- Fit combined FBA-plus-fitness-plus-proteomics models and evaluate whether multi-omic predictors improve knockout-essentiality classification over any single assay. [src: adp1_triple_essentiality]
-- Stratify the condition-matched comparison by core, auxiliary, and singleton status, while testing insertion coverage, to determine whether the weak conservation gradient reflects biological buffering or measurement bias. [src: fitness_effects_conservation]
-- Test the 28,017 Costly + Conserved genes in ecologically matched environments and with complete knockouts to distinguish natural selection for conditionally valuable functions from assay-specific burden. [src: core_gene_tradeoffs]
-- Test whether the 1,116 conserved fitness modules remain coordinated in condition-matched complete-knockout experiments, distinguishing module-level biology from insertion-specific effects. [src: conservation_fitness_synthesis]
-- Extend the 33-organism linkage from binary essentiality to fitness < -2 under stress conditions, and test whether conditionally important genes have distinct core, auxiliary, and unmapped conservation patterns. [src: conservation_vs_fitness]
-- Reanalyze the 3,683 essential-auxiliary genes with ortholog data and complete knockouts to determine whether they compensate for missing core functions or reflect insertion-specific measurement artifacts. [src: conservation_vs_fitness]
-- Construct an NDH-2 deletion mutant in ADP1 and measure Complex I essentiality on glucose by complete knockout, testing the untested conditional-essentiality prediction. [src: respiratory_chain_wiring]
-
-## [[concepts/eukaryotic-dna-admixture-in-prokaryotic-metagenomes|Eukaryotic and Plastid DNA Admixture in Prokaryotic Metagenomes]]
-
-- **Extend the within-study design beyond soil:** test, in the aquatic and plant-associated studies, whether the vegetation/geography effect seen within soil generalizes, and whether the split between algal plastid and root fungal sources holds within batch-controlled cohorts. This would close the gap between cross-habitat contrasts and study or batch effects [src: euk_in_prok_correlates].
-- **Separate matrix from extraction protocol:** NMDC does not populate DNA-extraction kit, host-depletion or library-prep fields, so extraction kit currently remains an unmeasured residual. The first step is to get per-study wet-lab protocols from the original study records or publications, or to use a collection that records them. Eukaryotic fraction can then be modelled on habitat and kit jointly, to test the matrix-plus-kit driver cited from Sobolev et al. against the habitat-only reading [src: euk_in_prok_correlates].
-- **Classifier dependence:** re-estimate plastid share on a subset of runs with a second read classifier and reference database. This would check whether the median 100% plastid share among detectable runs reflects the biology or the GOTTCHA2 reference database [src: euk_in_prok_correlates].
-
-## [[concepts/evidence-triangulation-for-functional-annotation|Evidence Triangulation Improves Functional Annotation Beyond Any Single Signal]]
-
-- Use the 44 high-confidence assignments and targeted gene-knockout or CRISPRi experiments to ask which integrated candidates produce reproducible reaction- or carbon-source-specific phenotypes; prioritize rxn02185 and rxn03436 across 9 organisms and ask whether transferability predicts cross-organism phenotype confirmation. [src: annotation_gap_discovery]
-- Reconstruct the 38 false-negative cases with gapseq and compare the resulting reaction sets with default ModelSEED gapfilling, including false-positive FBA rates, to ask whether alternative gapfilling reduces the 330 baseline false positives without lowering recovery of growth-positive conditions. [src: annotation_gap_discovery]
-- Characterize the 50 EC-less reactions with stoichiometric analysis, sequence, structure, pathway, phenotype evidence, profile comparison, and experimental assays to ask which dark reactions can acquire testable enzyme-function hypotheses and whether improved representation raises the 16% resolution rate. [src: annotation_gap_discovery]
-- Extend the pipeline from 14 organisms to all 48 Fitness Browser organisms, stratify resolution by phylogenetic clade, annotation quality, and experiment count, and test whether the 47.8% rate and the low *B. thetaiotaomicron* resolution transfer beyond the Proteobacteria-heavy dataset. [src: annotation_gap_discovery]
-- Integrate the 104 GapMind-gapfill pathway pairings with step-level pathway annotations to ask whether reaction-level concordance improves when pathway-level `not_present` or `steps_missing` calls are mapped to individual steps. [src: annotation_gap_discovery]
-- Apply independent-component analysis (ICA), a method for decomposing correlated fitness profiles into latent components, to the 71 expanded fitness profiles and compare the resulting modules with candidate gene-reaction assignments to ask whether module-level evidence resolves currently unresolved pairs. [src: annotation_gap_discovery]
-- Compare organisms with matched numbers of carbon-source experiments and matched annotation quality, using existing fitness and pangenome records, to ask whether resolution differences remain after data-coverage effects are controlled. [src: annotation_gap_discovery]
-- Test whether annotation resolution varies with auxiliary fraction, Heap's law alpha, or pangenome fluidity rather than openness alone, and whether openness-by-lifestyle interactions predict functional classes that transfer unequally. [src: pangenome_openness]
-- Apply an independently calibrated fitness threshold to the 161 capability-pathway pairs and test whether condition-specific reclassification remains after controlling for organism, pathway, and experiment coverage. [src: pathway_capability_dependency]
-- Join the 17.6M Bakta UniRef50 identifiers against a refreshed KBase Data Lakehouse UniProt identifier table, and quantify how much downstream functional evidence becomes recoverable after the missing identifier coverage is addressed. [src: discoveries]
-- Build a gold-standard subset with experimentally characterized proteins, then compare Bakta-only, eggNOG-only, and union annotations by precision and recall rather than coverage alone. [src: discoveries]
-- Stratify the 11.2M Bakta-rescued clusters by COG, KEGG, Pfam, GO, product-description, and UniRef50 evidence to determine which annotation classes contribute most to functional recovery. [src: discoveries]
-- Test whether pipeline-specific annotations alter downstream resistome, pangenome, or dark-gene conclusions by rerunning the same analyses with Bakta-only, eggNOG-only, and provenance-filtered union annotations. [src: discoveries]
-- Experimentally test the highest-ranked dark-gene candidates using CRISPRi and condition-matched growth assays, then compare confirmation rates for candidates supported by one, three, or more evidence types; this would test whether triangulation predicts validation rather than only prioritization. [src: functional_dark_matter]
-- Re-run the annotation comparison with synchronized Bakta, eggNOG, UniProt, and identifier-table releases, then test whether the 77.3% union coverage and the residual truly dark set remain stable across database versions. [src: discoveries]
-- Compare gene-level ortholog transfer, Pfam-supported module inference, and Module-ICA predictions against experimentally validated functions, separating molecular-function precision from process-level co-regulation; this would test which evidence combinations improve assignment rather than only prioritization. [src: discoveries]
-- Compare provenance-filtered annotation unions with the confidence tiers used for the 96 resolved gapfilled pairs, testing whether multi-stream support predicts experimentally validated function better than coverage alone. [src: annotation_gap_discovery]
-- Re-run the four-species envelope comparison with PaperBLAST, NCBI annotation and a profile-HMM search side by side, and extend it to more Alphaproteobacteria. Quantify per-gene false-negative rates beyond LpxA, LpxC, LpxD and LpxK, including the cerR count discrepancy. This would show how often single-source absence calls flip and whether ChvG-ChvI restriction holds beyond the four species. [src: caulobacter_fur_lipida_loss]
-- Recompute ManX, ManY and ManZ fitness on D-mannose, D-glucosamine and D-fructose directly from the Fitness Browser tables. This would reconcile the digest and project-report values before either is used as evidence against the UniProt annotation. [src: discoveries, snipe_defense_system]
-- Search the AMR clusters that lack Pfam hits with profile methods beyond the `bakta_pfam_domains` table. Test whether singleton enrichment among single-source AMR clusters reflects genuine rarity or annotation-pipeline coverage. [src: amr_pangenome_atlas]
-- Test the 1,382 module-transfer predictions for hypothetical essential genes with CRISPRi knockdown phenotypes. Ask whether process-level module predictions are confirmed more often when ortholog transfer also supports them. [src: essential_genome, discoveries]
-- Recount the 219 gapfilled reactions by type from the source gapfilling outputs, to resolve the report's inconsistent enzymatic, transport and exchange breakdown before the counts are reused. [src: annotation_gap_discovery]
-- Inspect the 897 xoxF-carrying genomes that lack PQQ evidence from both eggNOG and Bakta at sequence level, to separate assembly incompleteness, pseudogenization and reliance on community-acquired PQQ. Check Bakta-only pqqA-E calls the same way to measure the over-calling the calibration table warns about. [src: lanthanide_methylotrophy_atlas]
-- Re-run detection of the 12 marker Pfams absent from `bakta_pfam_domains` using `interproscan_domains`, Bakta Pfam and eggNOG side by side, and report per-marker agreement. This would quantify how often single-table absences flip. [src: plant_microbiome_ecotypes, gene_function_ecological_agora]
-- Assay DvH/206658 for trehalose-synthase activity under the stress condition behind its |f| = 5.4 phenotype, to decide between mis-annotation and a novel variant. [src: truly_dark_genes]
-- Extend BBH ortholog coverage to the 16 Fitness Browser organisms that lack it, then re-score their truly dark genes for concordance and ortholog breadth. [src: truly_dark_genes]
-- Characterize ACIAD3522 biochemically and by acetate-condition fitness, to decide whether it is a respiratory NADH dehydrogenase or an acetate-catabolism enzyme. [src: respiratory_chain_wiring]
-
-See the source summaries: [[summaries/annotation_gap_discovery__REPORT]], [[summaries/pangenome_openness__REPORT]], [[summaries/pathway_capability_dependency__REPORT]], [[summaries/functional_dark_matter__REPORT]], and [[summaries/discoveries]].
-
-## [[concepts/execution-environment-dependent-access-paths|The Same Analysis Needs Different Access Paths and Hits Different Limits in Each Execution Environment]]
-
-- Run the same table counts and `DESCRIBE` calls through REST `/count`, `/schema` and `/query` and through direct Spark SQL, on tables of increasing size, and log the status codes and timeouts for each path. Measured failure rates per path would replace the qualitative description "frequently times out" and would test whether direct Spark also fails at scale [src: pitfalls].
-- Add a check before submission that flags `--` in query text bound for the REST API, and record in each project's provenance which access path it used, so results can be traced to the environment that produced them [src: pitfalls].
-- Provide a single session helper that detects whether it is running in a notebook, a cluster script or on a local machine, and test it against the `ImportError` and `NameError` failure signatures the digest lists [src: pitfalls].
-
-## [[concepts/experimental-prioritization-of-functional-dark-matter|Evidence-weighted experimental prioritization of unknown bacterial genes]]
-
-- Re-run the NMDC carrier–trait analysis with full sample-label permutation tests to determine how much of the 441/449 exploratory-test signal remains after controlling for compositional coupling. [src: functional_dark_matter]
-- Process equivalent annotated-accessory-gene controls through the complete biogeographic pipeline to test whether dark-gene environmental enrichments exceed the baseline produced by annotation and sampling structure. [src: functional_dark_matter]
-- Use CRISPRi in the highest-ranked essential candidates and measure growth under standard, stress, nitrogen-source, and carbon-source conditions to test whether neighborhood- and domain-based predictions produce reproducible phenotypes. [src: functional_dark_matter]
-- Compare essential-core, essential-auxiliary, and essential-unmapped genes across matched RB-TnSeq conditions and pangenome clade sizes to test whether conservation predicts condition-specific fitness beyond binary essentiality. [src: conservation_vs_fitness]
-- Combine EC matching, structure prediction, purified-protein enzymology, and pathway growth assays for the GapMind candidates to resolve organism-level pathway co-occurrence into direct gene-to-reaction assignments. [src: functional_dark_matter]
-- Repeat the six-axis prioritization with expanded Fitness Browser condition coverage and more evenly distributed taxa to quantify how much candidate rank is driven by assay depth and Pseudomonadota representation. [src: functional_dark_matter]
-- Compare conserved-synteny, co-fitness, and CRISPRi perturbation results for the 998 double-validated operon pairs to test whether network evidence predicts causal functional coupling. [src: functional_dark_matter]
-- Extend pangenome linkage to the 17,479 unlinked dark genes and test whether the estimated approximately 2,841 additional truly dark genes show the same clue, essentiality, and genomic-context distributions as the linked set. [src: truly_dark_genes]
-- Test whether the 3,683 essential-auxiliary genes compensate for missing core functions by combining ortholog-family analysis, pathway reconstruction, and targeted CRISPRi under the library condition and stress conditions. [src: conservation_vs_fitness]
-- Apply structure prediction and Foldseek searches to the 100 persistent truly dark candidates, then test the highest-ranked motility, nitrogen-source, stress, and transporter-associated hypotheses experimentally. [src: truly_dark_genes]
-- Reconcile the conflicting openness results by rerunning both predictor sets on the same species cohort with genome-count adjustment, explicit pathway definitions, and matched environment and phylogeny covariates. [src: discoveries]
-- Benchmark candidate rankings with Bakta–eggNOG union annotations, Pfam evidence, ortholog transfer, and independent CRISPRi outcomes to quantify whether multi-pipeline annotation improves experimental yield rather than merely reducing the dark-gene label. [src: discoveries]
-- Expand AlphaEarth-linked environmental validation beyond the 6.8% of species with sufficient coverage and test whether carrier–environment concordance persists after excluding dense coordinate clusters and correcting for study and sampling structure. [src: discoveries]
-- Join the 415,603 low-depth core clusters (msa_depth < 10) to Fitness Browser fitness and essentiality calls to test whether structurally under-sampled core proteins overlap the fitness-ranked dark-gene candidates. The report proposes this join but does not run it. [src: alphafold_msa_annotation]
-- Reconcile the hypothetical-orphan essential counts (4,385 versus the 7,084 orphan essentials reported as 58.7% hypothetical) by recomputing both tallies on one explicitly defined cohort of organisms and ortholog calls. [src: essential_genome]
-- Recompute MR-1 screen coverage, organism ranks and the Route B gene-versus-OG and kingdom-gap counts on one explicitly defined candidate pool. This would reconcile the 57 versus 161 stress-screen and 31 versus 74 nitrogen-screen tallies across roadmap iterations, as well as the conflicting superlatives for *S. meliloti* and *B. thetaiotaomicron*. [src: functional_dark_matter]
-- Rerun the extended covering set using species- or strain-level OG membership rather than genus-level membership, and add a cross-phylum replication objective alongside unique-OG coverage. This would test whether adding *B. subtilis* and *S. coelicolor* enables tests of the ~100 "universal" dark gene families that OG set cover alone does not reward. [src: functional_dark_matter]
-- Run the proposed *E. coli* K-12 CRISPRi knockdowns of the top 20 essential dark genes and score whether operon-context predictions such as Keio:14796 ion transport produce the predicted condition-specific growth defects. [src: functional_dark_matter]
-- Re-derive the co-fitness evidence for the 300 re-scored candidates on an explicitly defined pair set that separates non-essential operon pairs from essential-gene pairs. This would show whether any of the 100 essential re-scored candidates actually received co-fitness support. [src: functional_dark_matter]
-- Run the proposed Ni, Co, Cu, Zn, W and Mo panel on Methanococcus maripaludis S2 and JJ, which each carry 54 novel metal candidates (reported as genes in the text and OGs in the table) but only iron fitness data. Then test whether the resulting phenotypes fall on the Methanococcus_S2 and Methanococcus_JJ genes in the truly dark top 100. [src: metal_fitness_atlas, truly_dark_genes]
-- Join the 129,823 PaperBLAST–Fitness Browser VIMSS cross-references to the Route A and truly dark candidate lists to test whether literature coverage predicts which candidates already have published phenotypes. [src: paperblast_explorer, functional_dark_matter, truly_dark_genes]
-- Check whether OG01383 in the metal specificity analysis and OG01383 in the functional dark matter roadmap denote the same ortholog group. If they do, test the metal-specific and pH-associated phenotypes in the same strains. [src: metal_specificity, functional_dark_matter]
-
-## [[concepts/feature-attribution-with-correlated-genomic-features|Feature Attribution Is Not Gene-Level Evidence When Genomic Features Are Correlated]]
-
-- Run the full Fitness Browser concordance test with correlation-group expansion on all 7 anchor strains, at the |t|>4 threshold against the genome-wide random baseline. This would settle whether the reported 1.19× enrichment reflects the completed correlation-expanded test [src: genotype_to_phenotype_enigma].
-- Expand top-SHAP KOs to all KOs in the same KEGG module and recompute Fitness Browser concordance. This would test whether pathway-level expansion recovers additional mechanistic signal, and would distinguish "wrong feature, right pathway" from "wrong pathway" [src: genotype_to_phenotype_enigma].
-- Compare SHAP rankings with and without the 63-feature genome-scale block across training-set sizes. This would test how far the dominance of that block in small training sets displaces condition-specific catabolic features [src: genotype_to_phenotype_enigma].
-
-## [[concepts/fitness-condition-coverage-prioritization-bias|Uneven Experimental Condition Coverage Biases Fitness-Based Gene Prioritization]]
-
-- Use the Fitness Browser condition metadata to construct organism-by-condition coverage matrices, then apply inverse-probability weighting or matched-depth resampling to test whether candidate rankings change after equalizing condition opportunity. [src: functional_dark_matter]
-- Recompute the 7,787 strong-fitness-effect count and the top-100 ranking after downsampling MR-1's 121 historical conditions to the coverage of less-profiled organisms, asking how much of MR-1's prioritization advantage is attributable to condition depth. [src: functional_dark_matter]
-- Compare condition-class-balanced rankings for stress, carbon-source, and nitrogen-source assays, asking whether cross-organism concordance among the 65 ortholog groups changes when only shared condition classes are evaluated. [src: functional_dark_matter]
-- Add a coverage penalty or an explicit untested-condition uncertainty term to the six-axis score, then compare top-50 retention against the reported 64% fitness-active retention under conservation-dominant or drop-tractability settings. [src: functional_dark_matter]
-- Design targeted RB-TnSeq or CRISPRi experiments for high-priority genes from poorly profiled organisms, asking whether missing condition coverage explains their absence from the current top candidates rather than a lack of measurable phenotype. [src: functional_dark_matter]
-- Stratify the coverage-adjusted analysis by core, auxiliary, and singleton status, asking whether the observed 77.3% versus 70.3% condition-specific phenotype contrast persists after matched condition depth and transposon-callability controls. [src: fitness_effects_conservation]
-- Replicate the field-versus-lab comparison across organisms with Fitness Browser data and unequal ecological condition panels, testing whether the weak field/lab AUCs and the stronger gene-length-inclusive model persist after matched condition depth and callability controls. [src: field_vs_lab_fitness]
-- Partition the coverage-adjusted analysis by functional category, testing whether the core-gene burden advantage in Protein Metabolism, Motility, and RNA Metabolism and the Cell Wall reversal persist after matched condition depth. [src: core_gene_tradeoffs]
-- Apply the pitfalls-recommended `n_sick >= 2` or `mean_fit < threshold` rules to every Fitness Browser condition class, not only NaCl, and report with-and-without-outlier results, asking whether outliers like SynE's 88.6% shared-stress rate recur in other classes. [src: pitfalls, counter_ion_effects]
-- Downsample MR-1's conditions and rerun both Route A and Route B, asking whether MR-1's first-versus-third rank gap closes when condition depth is equalized. [src: functional_dark_matter]
-- Recheck the set-cover table's percentage denominator and the Gammaproteobacteria top-500 share against the underlying candidate lists, so that campaign-yield and taxonomic-skew figures rest on one consistent denominator. [src: functional_dark_matter]
-- Run RB-TnSeq under bipyridyl chelation, ferric salt supplementation, and hemin in *Caulobacter* to test whether the Fur-released subset that is phenotype-bearing under the 22 envelope-stress experiments also scores under iron limitation. [src: caulobacter_fur_lipida_loss]
-- Extend manganese, tungsten, uranium, and chromium experiments to 5+ organisms each, testing whether the DvH-only core-enrichment deltas persist and whether the non-significant uranium delta reflects neutrality or low power. [src: metal_fitness_atlas]
-- Normalize the truly-dark condition-class enrichments by per-class experiment counts, asking whether stress depletion (OR=0.53) and iron or mixed-community enrichment survive coverage adjustment. [src: truly_dark_genes, discoveries]
-
-## [[concepts/fitness-matched-null-models|Fitness-Matched Null Models for Functional Enrichment]]
-
-- Use the existing AMR and non-AMR fitness matrices, conservation classes, and mean-fitness values to run conservation- and fitness-matched permutations; test whether flagellar and amino acid-biosynthesis enrichment remains significant. [src: amr_cofitness_networks]
-- Recompute cofitness separately for antibiotic-exposure and standard-growth conditions, then apply the matched null; ask whether enrichment is specific to resistance-relevant conditions or persists under general laboratory growth. [src: amr_cofitness_networks]
-- Compare observed odds ratios and enriched-term counts with null distributions at |r| > 0.3, |r| > 0.4, and |r| > 0.5; ask whether the functional signal survives removal of weaker associations. [src: amr_cofitness_networks]
-- Measure mean fitness directly for flagellar knockouts and other conditionally dispensable gene classes, then use those distributions in the null; ask whether their observed neighborhoods are predictable from dispensability alone. [src: amr_cofitness_networks]
-- Extend the matched-null analysis to phage-defense and secondary-metabolite genes; ask whether enrichment of other conditionally dispensable classes is similarly explained by fitness structure. The report notes that if these classes show the same cofitness patterns as AMR genes, the signal is a general feature of dispensable genes under laboratory conditions rather than an AMR-specific one. [src: amr_cofitness_networks]
-- Replace the operon-exclusion row-index heuristic with coordinate-based genomic filtering before permutation testing; ask whether local-gene structure changes the enrichment estimates. [src: amr_cofitness_networks]
-- Add fitness breadth, condition-specific-effect status, and transposon-callability measures to the matching or stratification scheme; ask whether the enrichment survives controls motivated by the weak conservation–fitness association and possible singleton coverage bias. [src: fitness_effects_conservation]
-- Test whether the 1,116 conservation-enriched fitness modules alter functional-enrichment null distributions when module composition, rather than only gene-level conservation and mean fitness, is matched. [src: conservation_fitness_synthesis; fitness_modules]
-- Re-run the module-composition sensitivity analysis on the 29/32 organisms with pangenome links, and separately assess whether exclusion of essential genes changes enrichment conclusions. [src: module_conservation]
-- Compare enrichment against nulls that preserve ICA module membership but randomize within module, then test whether surviving terms remain process-level associations rather than exact KEGG KO predictions. [src: fitness_modules]
-- Re-test the *Caulobacter* Path B gene set with fold-enrichment over the 33.25% envelope-stress background and with size-matched random gene draws; ask whether any envelope-stress subset separates the respiratory-ATP arm from background. [src: caulobacter_fur_lipida_loss]
-- Run annotated-gene null controls equivalent to NB06 for the biogeographic and lab-field concordance analyses; ask whether dark-gene concordance in those analyses exceeds what matched annotated genes achieve. [src: functional_dark_matter]
-- Recompute the iron_siderophore Fisher OR against a matched-niche pathobiont comparator at similar genome-assembly depth; ask how far the 44× estimate changes while the qualitative *E. coli* signal is retained or lost. [src: ibd_phage_targeting]
-
-## [[concepts/fitness-module-detection-sensitivity|Fitness-Module Discovery Depends on Thresholds and Decomposition Constraints]]
-
-- Re-run ICA across organisms while varying the |weight| threshold, 50-gene maximum, and 40% component cap; test which settings preserve the 94.2% significant-module rate, 2.8x correlation enrichment, and 22.7x genomic-adjacency enrichment. [src: fitness_modules]
-- Use matched experiment subsets, bootstrap or split-sample ICA, and convergence diagnostics to quantify recovery below and above approximately 100 experiments, including Caulo's 198 experiments and 2.9x enrichment. [src: fitness_modules]
-- Balance condition classes across organisms to test whether experimental diversity, rather than experiment count alone, explains module-reliability differences. [src: fitness_modules]
-- Compare PFam, KEGG KO, and other annotation layers at fixed memberships to determine whether the increase from 8% to 80% reflects genuine coverage or domain-level overcounting. [src: fitness_modules]
-- Combine the 6,691 hypothetical-protein predictions with ortholog transfer, domain architectures, and targeted gene-level experiments to test which module-only predictions acquire specific molecular-function support. [src: fitness_modules]
-- Reanalyze the held-out benchmark with process-level gold standards in addition to KEGG KO labels to ask whether Module-ICA has useful precision when evaluated against biological-process membership rather than gene-level identity. [src: fitness_modules]
-- Benchmark module-level predictions against independently measured phenotypes or perturbation data to test whether process-level predictions improve interpretation despite <1% strict KEGG KO precision. [src: fitness_modules]
-- Use larger, condition-diverse RB-TnSeq datasets and compare module stability before and after the 40% component cap to determine which conserved modules are missed in organisms with fewer experiments. [src: fitness_modules]
-- Reconstruct cross-organism families under alternative orthology definitions and after downsampling every organism to the same experiment count; test whether the 156 families, including the family spanning 21 organisms, remain stable without assuming identical molecular functions. [src: fitness_modules]
-- Test the 156 cross-organism module families with gene-neighborhood, domain-combination, and experimental perturbation data to determine whether shared module membership reflects conserved regulation, conserved pathway involvement, or recurrent genomic organization. [src: fitness_modules]
-- Recalculate module conservation under alternative membership and core/accessory thresholds, with essentiality-aware missingness and matched pangenome coverage, to test whether the 86.0% versus 81.5% enrichment and the rho=-0.01 family-breadth result persist. [src: module_conservation]
-- Reanalyze module conservation with fitness breadth, strongest fitness effect, condition-specific phenotype tags, and transposon-callability metrics to test whether the apparent core enrichment reflects broad functional importance, conditional effects, or ascertainment. [src: fitness_effects_conservation]
-- Use condition-diverse assays and targeted perturbations for singleton and ephemeral-niche genes to distinguish true laboratory neutrality from poor transposon coverage and to test whether condition-specific module effects are core-enriched outside standard laboratory conditions. [src: fitness_effects_conservation]
-- Partition the 28,017 costly-and-conserved and 5,526 costly-and-dispensable genes by module membership, mobile-element evidence, and environmental breadth; test whether the two classes differ in callability, recent acquisition, or loss signatures. [src: conservation_fitness_synthesis]
-- Reassess the 86% versus 81.5% module-core enrichment after matching organisms on experiment count, condition diversity, pangenome coverage, and essential-gene missingness to determine how much of the signal is biological versus ascertainment. [src: conservation_fitness_synthesis]
-- Apply ICA to the ADP1 deletion fitness data, as the annotation-gap project proposes, and compare it with hierarchical clustering on the same 8 conditions. This tests whether the gradient (silhouette 0.24) reflects the clustering method or the small condition space. [src: adp1_deletion_phenotypes, annotation_gap_discovery]
-- Score the same 19,453 module × metal-experiment records with precomputed `metal_modules.csv` z-scores, recomputed per-module z-scores and condition-class-stratified normalization. This tests whether the 600-record versus 0-module discrepancy is a normalization artifact. [src: metal_fitness_atlas, metal_specificity, pitfalls]
-- Run ICA restricted to metal conditions to test whether cross-resistance genes form coherent co-regulated modules. [src: metal_cross_resistance]
-- Rebuild module families from BBH pairs extracted for growing organism subsets to quantify how family counts depend on orthology scope, given the 6x shortfall from a 5-organism pilot. [src: pitfalls]
-- Re-run module membership with a relaxed 50-gene cap to test whether AMR-containing modules (median 46 vs 27) are truncated by the cap. [src: discoveries]
-
-## [[concepts/foreign-dump-ingestion-fidelity|Ingesting Foreign Database Dumps Requires Schema and Encoding Repair Before Any Analysis]]
-
-- Post-ingest table-count audit: compare the set of `CREATE TABLE` names in each source dump against the tables actually loaded. This would detect the silent whole-table skips caused by comment misparsing, which currently leave no error or quarantine entry [src: pitfalls].
-- Replacement-character census: count U+FFFD occurrences per column after permissive SQLite decoding. This would show how much text was altered and whether affected columns (such as `comment`) matter for any analysis [src: pitfalls].
-- Schema-parser regression test: run `parse_sql_schema` on dumps that have leading inline comments and on dumps that have MySQL DDL trailers, after preprocessing. The test would check whether either failure remains, since stripping the trailer alone does not address the leading-comment misparse [src: pitfalls].
-
-## [[concepts/functional-marker-validation|Validating Functional Markers Before Ecological Inference]]
-
-- Apply the corrected multi-heme cytochrome detector to the full clay-project branch and test whether the Bagnoud porewater comparison changes when PFAM, motif, and cluster-context evidence are evaluated together. [src: bacillota_b_subsurface_accessory] The reported cohort reanalysis has now been performed; the remaining task is to verify marker definitions and compartment annotations in the underlying tables. [src: clay_confined_subsurface]
-- Use gene-cluster context, protein-domain annotation, and targeted biochemical or expression data to determine which CXXCH-positive clusters are plausibly involved in iron reduction rather than other electron-transfer processes. [src: bacillota_b_subsurface_accessory]
-- Increase the number of rock-attached and porewater genomes, then repeat the corrected Fisher tests to ask whether substrate association explains multi-heme cytochrome distribution. [src: bacillota_b_subsurface_accessory] Add deep-subsurface MAGs from Mont Terri, Olkiluoto, MX-80 bentonite, and Oak Ridge to test whether the cultured-cohort result generalizes beyond porewater isolates. [src: clay_confined_subsurface]
-- Compare the corrected detector with independently curated iron-reduction markers and metatranscriptomic or proteomic measurements to test whether marker positivity predicts active iron reduction. [src: bacillota_b_subsurface_accessory]
-- Reclassify the 462 “other_or_unannotated” enriched OGs with an LLM-based or manual functional scan, then test whether the estimated 80–100 anaerobic-respiration-related OGs resolve into reproducible marker sets. [src: bacillota_b_subsurface_accessory]
-- Decompose corrected marker prevalence by genus and cohort, using the 10-genome anchor and 62-genome baseline design, to test whether apparent ecological signals are lineage markers. [src: bacillota_b_subsurface_accessory]
-- Benchmark the same marker-validation workflow in other phylum-matched subsurface comparisons to determine whether marker correction repeatedly changes ecological conclusions. [src: bacillota_b_subsurface_accessory]
-- Resolve the sulfite-versus-sulfate terminology by auditing the retained marker set and linking genome presence to Bagnoud’s metaproteomic evidence. [src: clay_confined_subsurface]
-- Reanalyze the soil-metal associations with partial correlations such as COG ~ Cr | Cu + Zn + Pb, report Spearman rho values and unconditional db-RDA R², and classify significant COGs into resistance, stress, membrane, energy, and unknown categories. [src: soil_metal_functional_genomics]
-- Test Moran’s I on model residuals and apply SEVM if spatial autocorrelation is significant; repeat copper–COG attribution using 5 km and 20 km genome–soil proximity thresholds. [src: soil_metal_functional_genomics]
-- Use the available Spark tables from `kescience_mgnify` and `kbase_ke_pangenome` to determine whether the 2,355 associations survive effect-size, co-contamination, spatial, and project-conditioning audits. [src: soil_metal_functional_genomics]
-- Test the highest-priority dark-gene markers with targeted knockdown or deletion, direct biochemical assays, and expression or proteomic measurements to distinguish conserved computational hypotheses from true ecological functions. [src: functional_dark_matter]
-- Reanalyze the 29/47 lab–field concordance with compositionality-aware permutation tests and annotated-accessory-gene controls, then ask whether marker-specific associations persist beyond genus abundance. [src: functional_dark_matter]
-- Re-run the clay report's 4-row H3 marker-class table and 6-row pairwise Fisher output with the corrected multi-heme cytochrome detector, so that the IR_only, both, and neither classes rest on validated markers. [src: clay_confined_subsurface]
-- Compare lanmodulin, xoxJ, and xoxF prevalence across environments separately for bakta-only, eggNOG-only, and both-source genome sets, to test whether ecological conclusions depend on annotation source. [src: discoveries]
-- Repeat AMR ecological analyses restricted to Tier 1 genes, with AMRFinderPlus mercury and arsenic stress-response hits separated from antibiotic-resistance genes, to test whether Tier 2 keyword matches or stress genes drive the results. [src: amr_fitness_cost, amr_pangenome_atlas]
-- Re-estimate the acdS root-association odds ratio with phylogenetic control, as was done for the 50 eggNOG ortholog groups, to test whether the single-marker enrichment survives lineage correction. [src: discoveries]
-- Replace cross-species codon-usage-bias comparisons with GC-corrected measures and test them against measured growth curves. [src: cf_formulation_design]
-- Regenerate the carbon-census tables with the corrected NB03 allowlist and audit other single-reaction signatures such as terephthalic acid for multi-reaction support. [src: enigma_carbon_census_1]
-- Rebuild the ribosomal control from a curated universal r-protein set and re-run the three failing ribosomal_strict comparisons. [src: gene_function_ecological_agora]
-- Re-test AMR consumer z with a taxonomically balanced reference set, and recalibrate the 11-KO mycolic panel for environmental Mycobacterium. [src: gene_function_ecological_agora]
-- Test the SSO genus-inferred hotspots with gene-level markers in the 18 M6-C2 isolate genomes and with groundwater geochemistry. [src: enigma_sso_asv_ecology]
-- Re-test the anti-*M. gnavus* serology-to-abundance relationship in a multi-cohort meta-analysis, and re-evaluate the 250 μg/g calprotectin split against per-patient clinical response in a pilot. [src: ibd_phage_targeting]
-- Run the sequence-level screen the lanthanide atlas declares out of scope — pseudogenes, truncated ORFs, assembly fragmentation — on its xoxF and PQQ gene calls, to test whether annotation-level marker counts survive. [src: lanthanide_methylotrophy_atlas]
-- Recount xoxF, mxaF and pqqA–E prevalence under the calibrated per-marker source and under the union of eggNOG and bakta, to test whether the PQQ union recommendation and the eggNOG-primary calibration give different ecological conclusions. [src: lanthanide_methylotrophy_atlas]
-- Perform the proposed random sample of 100 annotated metal AMR gene clusters with manual BLAST verification, to quantify the AMRFinderPlus false-positive rate per metal-type category. [src: microbeatlas_metal_ecology]
-- Rebuild DISARM calls with HMM-plus-context rules and retron calls with a Millman-2020 effector-Pfam filter, then re-run the accessory-enrichment and syndrome analyses on the corrected cluster sets. [src: phage_defense_arsenal]
-- Report CRISPR-Cas prevalence from eggNOG descriptions and from Cas1 PF01867 on the same species set, with the gap stated, before any cross-study CRISPR comparison. [src: phage_defense_arsenal]
-- Recount psl-like under-named operons by KEGG ortholog rather than gene name across GenomeDepot-based and pangenome annotation sources, and verify each panel's Pfam accessions against InterPro/UniProt. [src: pitfalls]
-- Re-estimate PHB partial capability after excluding phaA/phaB-only species, and test whether the undetected phaR reflects an eggNOG annotation gap for K18080. [src: phb_granule_ecology]
-- Repeat the plant-association validation with near-pure beneficial and near-pure pathogen reference organisms and report the continuous pathogenicity ratio rather than cohort labels; run the stricter permulation-style test against the full GTDB tree with more permutations and multiple-testing correction, so that the 12 markers failing within-genus permutation are reported at the genus scale the report assigns them. [src: plant_microbiome_ecotypes]
-- Re-query the project's 22 marker Pfams through InterProScan and through `bakta_pfam_domains` on the same species set, using the versioned-ID query pattern, and report the per-marker coverage gap separately from the format failure, before any secretion-system prevalence is compared across annotation sources. [src: plant_microbiome_ecotypes]
-- Re-estimate the dual-nature rate within genome-size strata and with the continuous pathogenicity ratio, so the 54%-versus-87% quartile gradient is reported instead of a single pooled rate. [src: plant_microbiome_ecotypes]
-- Re-detect SNIPE homologues with a PF13455 (Mug113) scan alongside DUF4041, then test whether the 54-of-4,572 co-annotation rate reflects divergent nuclease domains or genuinely truncated loci. [src: snipe_defense_system]
-- Re-identify NDH-2 by KO K03885 across the same organisms and compare the call set with the description-matched set, to quantify how many apparent NDH-2 hits are Complex I subunits. [src: respiratory_chain_wiring]
-- Re-run prophage detection with geNomad or PHASTER on the same species set and report the prevalence gap against the annotation-proxy panel, so the all-species annotation result can be separated from intact-element prevalence. [src: prophage_ecology, prophage_amr_comobilization]
-
-## [[concepts/gene-cooccurrence-ecological-guilds|Gene co-occurrence can reveal ecological guilds without proving physical linkage]]
-
-- Use complete or well-assembled genomes from the pqqC–acdS-positive set, together with operon and genomic-island analysis, to test whether the two genes are physically linked or occur at separate loci. [src: pgp_pangenome_ecology]
-- Apply phylogeny-aware co-occurrence models to the PGP gene matrix and ask whether the pqqC–acdS association persists after accounting for shared ancestry. [src: pgp_pangenome_ecology]
-- Compare gene neighborhoods, synteny, mobile-element context, and gene-tree reconciliation for pqqC, acdS, hcnC, and ipdC to distinguish vertical conservation from repeated horizontal acquisition. [src: pgp_pangenome_ecology]
-- Reanalyze nifH associations after stratifying by environment, lineage, and diazotrophic ecological context to determine whether the negative nifH–pqqC and nifH–hcnC associations reflect ecological separation or sampling structure. [src: pgp_pangenome_ecology]
-- Functionally validate representative co-occurring clusters with transcript or phenotype data to test whether annotated pqqC, acdS, hcnC, and ipdC genes are active components of the proposed guild. [src: pgp_pangenome_ecology]
-- Reanalyze gene-specific guild associations with alternative environmental distances and direct metadata, then compare them with whole-genome and ecotype-cluster contrasts to test whether environmental signal is concentrated in selected loci. [src: ecotype_analysis]
-- Stratify pangenome openness analyses by gene function, including L (mobile) and V (defense) categories, and test auxiliary fraction, Heap’s law alpha, and pangenome fluidity to determine whether specific functional subsets recover environment-associated guild signals. [src: pangenome_openness]
-- Test openness-by-lifestyle interactions, such as open pathogen versus open environmental species comparisons, rather than treating openness as a universal predictor. [src: pangenome_openness]
-- Restrict co-fitness comparisons to auxiliary-only pairs below 95% prevalence and test whether the pairwise guild signal strengthens after removing the prevalence ceiling. [src: cofitness_coinheritance]
-- Build module co-transfer networks and compare their accessory-module membership with environmental gene guilds, testing whether multi-gene co-inheritance predicts ecological distribution better than pairwise co-occurrence. [src: cofitness_coinheritance]
-- Test the plant-associated co-occurrence and complementarity tension with reaction-level pathway comparisons, transcript measurements, and direct mobile-element or gene-neighborhood data. [src: plant_microbiome_ecotypes]
-- Recompute Haldane-corrected odds ratios with 95% confidence intervals and Jaccard indices for the PGP gene pairs, as in the carbon-census reanalysis. This would test whether the pqqC–acdS enrichment reflects a substantial share of carriers or only a small overlap, as with the aromatic cross-block pairs. [src: enigma_carbon_census_1, pgp_pangenome_ecology]
-- Reconcile the differing pqqC–acdS counts (n = 286 versus n = 153) and the nifH + pqqC ranking directly from the species-by-gene matrix before using genotype counts as guild evidence. [src: pgp_pangenome_ecology]
-- Test the ipdC soil reversal with expanded ipdC-positive sampling, since only 214/11,272 species carry ipdC, and with direct tryptophan-availability data for the untested root-exudate explanation. [src: pgp_pangenome_ecology, discoveries]
-- Run compositionally aware SparCC on the full 100WS ASV matrix to test whether the well-level guild correlations (for example, nitrifier × iron oxidizer and denitrifier × syntroph) persist under compositional correction. [src: genotype_to_phenotype_enigma, enigma_sso_asv_ecology]
-
-## [[concepts/gene-essentiality|Gene Essentiality Across Conditions and Predictors]]
-
-- Perform condition-matched RB-TnSeq and complete-gene knockout experiments, then compare binary lethality, continuous fitness, and quantitative growth within the same media and genes to determine which discordances arise from assay modality. [src: adp1_triple_essentiality]
-- Analyze insertion position, retained domains, and transcript structure for the 211 knockout-essential/TnSeq-dispensable genes to test whether partial gene products explain the discordance. [src: adp1_triple_essentiality]
-- Reanalyze the 499 minimal-media-essential and 346 LB-essential genes with condition-matched FBA and TnSeq calls, focusing on the 177 genes whose flux classes changed; test the 625 condition-specific genes with replicated growth measurements and an expanded carbon-source panel. [src: acinetobacter_adp1_explorer] [src: adp1_deletion_phenotypes]
-- Reanalyze the eight-carbon-source data with explicitly condition-specific labels and dependence-aware aggregation to determine how inter-condition correlation changes essentiality estimates. [src: adp1_triple_essentiality]
-- Fit combined FBA-plus-fitness-plus-proteomics predictors separately for lethal-versus-dispensable classification and quantitative growth ranking, then compare metrics appropriate to each target. [src: adp1_triple_essentiality]
-- Add measured trace aromatic compounds to the FBA media definitions and rerun condition-specific flux simulations to test whether environmental assumptions explain the aromatic-degradation errors. [src: adp1_triple_essentiality]
-- Compare universal, variable, orphan, and never-essential ortholog families across matched condition panels, and characterize the 7,084 orphan essentials for lineage-specific innovation versus missed orthology. [src: discoveries] [src: essential_genome]
-- Extend conservation analysis from binary essentiality to condition-specific fitness, especially genes with fitness < -2 under stress; use the 177,863 Fitness Browser–pangenome links to correlate mean fitness effects with core fraction and analyze the 3,683 essential-auxiliary genes for compensation of missing core functions. [src: conservation_vs_fitness]
-- Reanalyze fitness effects with condition-stratified distributions and interaction terms; test whether core genes’ heavier positive and negative tails persist within matched assays, whether epistasis explains additional bidirectional effects, and whether the 82% versus 66% contrast transfers outside rich media and standard stresses. [src: fitness_effects_conservation]
-- Combine transposon coverage metrics with singleton and auxiliary-gene estimates to distinguish true neutrality from callability-limited missing data, and compare conservation–fitness relationships across bacterial lineages beyond primarily Proteobacteria representation. [src: fitness_effects_conservation]
-- Harmonize the two essentiality–core analyses with identical organism filters, pangenome clade definitions, coverage thresholds, and essentiality denominators to determine why the core fractions are 82% versus 86.1%. [src: fitness_effects_conservation] [src: conservation_vs_fitness]
-- Expand GapMind mapping from 7 to the remaining 38 organisms, including *Escherichia coli* K-12; compare pathway-level conservation with gene-level essentiality after direct per-step mapping and recompute latent rates across the 16 threshold combinations. [src: essential_metabolome] [src: metabolic_capability_dependency]
-- Expand the four-way capability–dependency analysis beyond the 7 matched organisms, quantify KEGG-mapping failures using direct per-step gene evidence, and test whether all 66 Latent Capability reclassifications persist under preregistered thresholds. [src: pathway_capability_dependency]
-- Compare variable pathway count and ecotype number with pangenome openness using phylogenetic independent contrasts and genome-count-matched resampling across the 2,810 species; compare metabolic ecotypes with environment metadata using phylogenetic correction. [src: pathway_capability_dependency] [src: metabolic_capability_dependency]
-- Test Complex I, PQQ, iron-acquisition, and NADH-flux hypotheses with matched ADP1 perturbations; construct an ADP1 NDH-2 deletion mutant, measure NADH/NAD⁺ ratios on quinate, glucose, acetate, lactate, and urea, and test whether respiratory requirements follow flux rate rather than total NADH yield. [src: aromatic_catabolism_network] [src: respiratory_chain_wiring]
-- Expand K03885 and K00330–K00343 searches across 27K species using KO-based orthology, test NDH-2/Complex I co-occurrence, characterize ACIAD3522 biochemically, and reanalyze quinate-versus-succinate proteomics. [src: respiratory_chain_wiring]
-- Analyze the 3,683 essential-auxiliary genes with functional annotation and genomic-context methods to test whether they compensate for missing core functions or instead represent mobile-element-associated dependencies. [src: conservation_vs_fitness]
-- Combine BBH, profile-based homology, genomic-context analysis, and module-informed CRISPRi (CRISPR interference, transcriptional knockdown) tests to distinguish genuinely lineage-specific essential genes from divergent or missed homologs among the 7,084 orphan essentials. [src: essential_genome]
-- Compare ICA modules with ortholog-transfer predictions while varying experiment count, component caps, membership thresholds, and Pfam/KEGG enrichment rules; test whether the 38 accessory module families are enriched for mobile elements, operon structure, or niche-associated environments. [src: fitness_modules] [src: module_conservation]
-- Test the 9,557 essential dark genes with CRISPRi, validate the 998 dark-gene operon pairs supported by conserved synteny and strong cofitness, and fold the 6,427 truly dark genes into structure-, Foldseek-, and condition-matched growth validation beginning with the 100 ranked candidates. [src: functional_dark_matter] [src: truly_dark_genes]
-- Extend pangenome linkage to the 17,479 unlinked dark genes and test whether the estimated approximately 2,841 additional truly dark genes reproduce linked-set essentiality and phenotype distributions; test the Methanococcus-focused cofitness signal reported as r > 0.97 and characterize contiguous dark islands. [src: truly_dark_genes]
-- Refit genotype–condition models after ChEBI-based canonicalization and compare high-AUC substrates with condition-matched TnSeq and knockout essentiality. [src: genotype_to_phenotype_enigma]
-- Reanalyze the metal atlas with organism-specific tolerance normalization, phylogenetic independent contrasts, and removal of genes important for non-metal stresses; resolve locusId mismatches and repeat metal-specificity estimates across sick-rate thresholds from 1–20%. [src: metal_fitness_atlas] [src: metal_specificity]
-- Obtain current Web of Microbes or GNPS2/Northen data with consumption actions; curate exact identities for the 107 formula-only ModelSEED matches, build a pathway-to-metabolite lookup table for GapMind, and test E/(E+I) against accessory genes and pangenome openness after strain-resolved matching. [src: webofmicrobes_explorer]
-- Rebuild organism and strain joins with assembly accessions, genus checks, NCBI-taxid-backed synonymy, and explicit GTDB-version tracking; repeat environment-linked essentiality analyses after AlphaEarth NaN filtering and stratification by environmental versus human-associated samples, quantifying the effect of 52.7% unknown per-genome environment labels. [src: pitfalls]
-- Execute large-scale joins with live catalog discovery, explicit casts, key-filtered Spark SQL, and checkpointed outputs, comparing results against legacy namespace and REST workflows. [src: pitfalls]
-- Test whether any gene families are universally essential across all 43 organisms with fitness data, the cross-organism essential-family question the conservation–fitness synthesis explicitly leaves open. [src: conservation_fitness_synthesis]
-- Probe [[entities/tol-pal-system]] function in *Caulobacter* using conditional-depletion strains, since Tol-Pal essentiality there complicates straightforward depletion experiments while remaining testable in such strains. [src: caulobacter_fur_lipida_loss]
-- Cross-reference the universally essential families against the Database of Essential Genes to identify families essential in organisms outside the Fitness Browser panel, closing the gap between experimentally measured and computationally conserved essentiality sets. [src: essential_genome]
-- Test whether complete pathways are actually essential for viability, identify pathways essential only under specific growth conditions, and determine whether pathway gaps cluster by phylogeny or ecology, using condition-varied growth data rather than rich-media RB-TnSeq alone. [src: essential_metabolome]
-- Execute the CRISPRi designs attached to the top 50 essential dark-gene candidates, starting with Keio:14796, MR-1:200382, and Koxy:BWI76_RS08540, to convert operon-context hypotheses into measured phenotypes for the covering set's 8,900 essential genes that transposon knockout cannot reach. [src: functional_dark_matter]
-
-## [[concepts/gene-function-acquisition-depth|Phylogenetic acquisition depth and ecological distribution of gene functions]]
-
-- Combine per-CDS sequence data with composition-based donor detection and DTL reconciliation; complete deferred PSII, PUL, and mycolic-acid neighborhood scans; and bootstrap M22 gain events to test transfer histories and recent-to-ancient ratio stability. [src: gene_function_ecological_agora]
-- Run the deferred composition-based donor confirmation (M25) on the Open-Innovator-tagged genera to separate empirically donor-like genera from merely parsimoniously donor-compatible ones, closing the bias the tree proxy's potential-donor counting introduces. [src: gene_function_ecological_agora]
-- Benchmark M22 Sankoff attribution against Liu 2021 DTLOR and Bansal SPR-based DTL reconciliation on a representative GTDB subset, and quantify gene-tree rooting uncertainty per Kundu and Bansal 2018, to close the gap that the atlas's transfer inference currently has no principled reconciliation baseline. [src: gene_function_ecological_agora]
-- Propagate per-phase uncertainty — UniRef50→KO projection, Sankoff approximation, architectural census coverage, residualization — into a unified atlas confidence interval, so that depth-signature claims carry error bars instead of requiring readers to weight them by substrate convergence. [src: gene_function_ecological_agora]
-- Run the deferred bootstrap of per-event M22 uncertainty, estimated at roughly 50 hr of compute, so that depth-bin and clade × function effect sizes carry per-event error bars instead of resting on the `n_leaves_under` and leaf_consistency proxies. [src: gene_function_ecological_agora]
-- Settle which residual non-independence correction the atlas effect sizes need, given that the project lists PIC as unimplemented among its open limits while a review pass retires M9 (PIC) as double-counting topology: run the M19 cluster-bootstrap on UniRefs at Pfam-family granularity, B = 200 resamples per function class, recomputing per-leaf Sankoff Cohen's d and reporting 95% CI, and ask whether the reported effect sizes — including small samples such as the PSII class-rank n=21 — survive UniRef-cluster resampling. [src: gene_function_ecological_agora]
-- Examine the approximately 22K tuples the conflict analysis classes as real rank-dependent disagreements between the deep-rank quadrants and the genus-rank tree-proxy labels, asking which layer tracks independent transfer evidence in the focal clades. [src: gene_function_ecological_agora]
-- Use matched species-clade pangenomes and fitness-tested strains to test whether the ρ = 0.69 openness association, partial rho=0.530 variable-pathway association, and partial ecotype rho=0.322 survive correction for species composition, sampling imbalance, genome count, and phylogeny. [src: metabolic_capability_dependency; pathway_capability_dependency]
-- Extend pangenome linkage to the 17,479 unlinked dark genes, then test whether the estimated approximately 2,841 additional truly dark genes reproduce the linked set’s length, orthology, GC-deviation, mobile-element, and fitness patterns. [src: truly_dark_genes]
-- Structure-predict the top 100 truly dark candidates with AlphaFold2 or ESMFold and search Foldseek; test PV4/5210953 by motility assays, ANA3/7026383 under nitrogen limitation, and selected candidates with mobile-CRISPRi. [src: truly_dark_genes]
-- Test whether truly dark-gene operon-like cofitness and ICA-module associations predict functions by measuring neighboring genes, module-linked conditions, and polar-effect controls in the prioritized organisms. [src: truly_dark_genes]
-- Reanalyze MicrobeAtlas with finer environment categories, alternative trees, discrete/count phylogenetic models, rarefaction, manual validation of 100 AMRFinderPlus clusters, and metal-stress microcosms. [src: microbeatlas_metal_ecology]
-- Use PaperBLAST’s 129,823 VIMSS links to test whether sequence-family darkness predicts missing fitness measurements, and repeat acquisition-depth and ecological analyses after stratifying by literature coverage, organism research intensity, and 50% identity cluster size. [src: paperblast_explorer]
-- Analyze PGP gene neighborhoods and operonic context, validate pqqC, acdS, hcnC, nifH, and pqqD with gene-integrity and expression tests, and determine whether the pqqC–acdS association reflects physical linkage, repeated ecological selection, or independently inherited loci. [src: pgp_pangenome_ecology]
-- Replace defense-domain presence calls with PADLOC MacSyFinder-style multi-Pfam and gene-order rules for Retron, DISARM, and Gabija; quantify how refined calls alter accessory enrichment and defense-system prevalence. [src: phage_defense_arsenal]
-- Reconstruct a phaC gene tree and use phylogenetic logistic regression or phylogenetic independent contrasts to test whether the 311 putative acquisition events, 278 putative losses, and elevated accessory fraction remain after shared ancestry is modeled. [src: phb_granule_ecology]
-- Perform the pending T4SS–CAZy synteny-threshold permutation test using unfiltered Spark data, BLAST-validate Node_4915 against NCBI nr, construct a housekeeping-gene null baseline, and calculate θ = OR(T4SS-CAZy) / [OR(T4SS) × OR(CAZy)] for biome enrichment. [src: t4ss_cazy_environmental_hgt]
-- Measure growth across environmental media for pathways classified as latent in Fitness Browser conditions, asking whether latent capability becomes condition-specific dependency and whether continuous performance remains poorly predicted by pathway presence alone. [src: pathway_capability_dependency]
-- Recompute Innovator-Exchange rates for mixed, pure regulatory and pure metabolic KOs under alternative KEGG category assignments and the deferred composition-based donor inference, asking whether pathway overlap rather than regulatory status is the real axis of exchange. [src: gene_function_ecological_agora]
-- Apply the Pfam architectural lens to the 67 Mycobacteriaceae × mycolic Innovator-Isolated tuples to identify which mycolic-acid-related Pfam architectures are most lineage-specific, closing the gap that architecture-specific lineage restriction was not established. [src: gene_function_ecological_agora]
-- Recompute producer and consumer effect sizes for mycolic-acid KOs per Mycobacteriaceae genus and per depth bin, and re-derive the housekeeping recent-to-ancient ratio from the gain table under each control definition, to settle which sub-clades are Innovator-Isolated and whether the housekeeping ratio is approximately 1× or 2.3×. [src: gene_function_ecological_agora; discoveries]
-- Fit Pagel's λ to per-function-class presence patterns on the same GTDB-r214 tree used for the MicrobeAtlas niche and metal-AMR traits, asking whether classes separated by recent-to-ancient gain ratio are also separated by phylogenetic signal; because both quantities would come from the same tree and atlas, this tests internal consistency between two trait summaries and would not supply the independent transfer anchor the atlas still lacks. [src: gene_function_ecological_agora; microbeatlas_metal_ecology]
-- Test whether the acdS, pqqC and hcnC soil enrichments survive a phylogenetic model rather than phylum-level fixed effects, and whether the soil-specific tryptophan–ipdC reversal reproduces inside the strict rhizosphere/root-nodule subset, to separate repeated ecological selection from finer-scale shared ancestry in the plant-growth-promoting gene set. [src: pgp_pangenome_ecology]
-
-## [[concepts/genetic-perturbation-coverage-bias|Perturbation-Collection Coverage Bias]]
-
-- Re-sequence and re-annotate the 272 TnSeq-dispensable genes lacking deletion-collection growth data, then test whether annotation updates explain their missing perturbation phenotypes. [src: adp1_deletion_phenotypes]
-- Compare deletion-mutant construction success and phenotype completeness against gene length, annotation status, pangenome frequency, and pseudogene indicators using a multivariable logistic model to separate technical and evolutionary predictors of coverage. [src: adp1_deletion_phenotypes]
-- Replace the species-level core/accessory labels with population-level pangenome frequencies and test whether the coverage association remains after controlling for gene fragments and uncertain classifications. [src: adp1_deletion_phenotypes]
-- Add the 316 genes with incomplete data and the 499 excluded essential genes where technically possible, then repeat condition-specific fitness analyses to quantify how collection composition changes the inferred essentiality landscape. [src: adp1_deletion_phenotypes]
-- Stratify coverage analyses by functional category and condition, then test whether the observed core-gene burden pattern persists after accounting for which genes are recoverable in the deletion collection. [src: core_gene_tradeoffs]
-- Reassess singleton neutrality with coverage-aware models and perturbation assays spanning non-rich-media conditions, testing whether missing transposon coverage or unmeasured ecological conditions explain the apparent lack of fitness effects. [src: fitness_effects_conservation]
-- Test whether the costly+dispensable mobile-element and annotation profile predicts failed mutant construction or incomplete phenotype coverage after controlling for gene length, orthology breadth, and organism. [src: costly_dispensable_genes]
-- Re-assign all 48 Fitness Browser organisms to phyla under one taxonomy, then recompute the top-500 dark-gene shares per taxon. This would settle the report's inconsistent Gammaproteobacteria, Firmicutes/Bacillota and Bacteroidetes/Bacteroidota counts. [src: functional_dark_matter]
-- Build RB-TnSeq or CRISPRi libraries in an Actinomycetota host such as *M. tuberculosis* H37Rv or *S. coelicolor* A3(2). Then test whether kingdom-level dark-gene OGs show fitness phenotypes concordant with their Proteobacterial orthologs, closing the native-host gap that the Fitness Browser panel cannot address. [src: functional_dark_matter]
-- Compute co-fitness from raw `genefitness` data for *Ralstonia* and other organisms lacking pre-computed co-fitness. Then test whether adding them changes co-fitness/co-inheritance conclusions drawn from the pre-computed subset. [src: cofitness_coinheritance]
-- Construct or recover an NDH-2 (ACIAD_RS16420) deletion mutant and measure its growth on glucose and the other standard carbon sources. This would directly test the compensation prediction that the current growth data cannot address. [src: respiratory_chain_wiring]
-- Repair the locusId mapping for ANA3, Dino, Keio, MR1, Miya, PV4 and SB2B, then rerun the metal-specificity analysis. This would test empirically the report's expectation that their exclusion introduces no systematic bias. [src: metal_specificity]
-- Replace genus-level OG membership with strain-level genome mapping for the 25 non-Fitness-Browser organisms, then rerun the covering set. This would measure how much genus-level estimation inflates coverage and whether *P. aeruginosa* PAO1 keeps its top rank. [src: functional_dark_matter]
-- As exploratory work, add a *Rhodanobacter* strain to the RB-TnSeq panel. The genus dominates contaminated Oak Ridge wells but is absent from the Fitness Browser. Screen it under field-relevant conditions to see which genes, if any, show condition-specific fitness. [src: lab_field_ecology]
-- Build an RB-TnSeq library in *Acidithiobacillus ferrooxidans* under Fe, Cu, Co, Ni and Zn, as the metal atlas proposes. Then test whether the atlas's predictions for this species agree with measured laboratory fitness. [src: metal_fitness_atlas]
-
-## [[concepts/genome-wide-versus-locus-specific-ecological-adaptation|Genome-Wide Versus Locus-Specific Ecological Adaptation]]
-
-- Use the existing 13,381-genome dataset and test COG functional categories, including V-Defense and L-Mobile, with the same distance-based correlation framework to determine whether specific functional subsets show stronger environmental effects than whole-genome gene content. [src: ecotype_analysis]
-- Reanalyze the 172 species with alternative [[entities/alph-aearth]] embedding distances and direct environmental metadata to test whether the weak environmental signal is caused by representation or distance-choice limitations. [src: ecotype_analysis]
-- For species with identified ecotype clusters, compare gene-cluster presence/absence profiles between clusters while controlling for phylogenetic similarity to test whether ecological differentiation is concentrated in particular loci. [src: ecotype_analysis]
-- Quantify the effect of missing or imprecise geographic metadata by repeating the analysis on species and genomes with higher-resolution environmental records, asking whether environmental effects become stronger when microenvironment assignments improve. [src: ecotype_analysis]
-- Extend the ecotype analysis to all 456 eligible species and overlay core-genome phylogenetic trees with habitat metadata to test whether COG differentiation persists after ancestry and environment are modeled jointly. [src: ecotype_functional_differentiation]
-- Replace openness with auxiliary fraction, Heap’s law alpha, or pangenome fluidity, and stratify by gene function and lifestyle, to test whether alternative pangenome metrics reveal category-specific ecological or phylogenetic effects missed by openness. [src: pangenome_openness]
-- Compare downsampled and full-genome extraction on the same species, controlling genome count as a covariate, to determine whether sampling depth or gene-cluster extraction changes explain the 27x correlation discrepancy. [src: ecotype_env_reanalysis]
-- Repeat the environmental comparison with structured ENVO terms and functional subsets, testing whether more precise habitat definitions reveal locus-specific associations masked by whole-genome Jaccard distances. [src: ecotype_env_reanalysis]
-- Build phylogenetic trees for the 47 of 65 candidate species that lacked tree coverage and rerun the subclade × plant-association Fisher test, to test whether the 5-of-17 proportion holds once the untested candidate pool is included. [src: plant_microbiome_ecotypes]
-- For the 12 testable species with no subclade clustering, compare accessory gene-cluster content between plant and non-plant genomes directly, asking whether plant association in those species is carried by accessory cassettes that cut across core-genome subclades. [src: plant_microbiome_ecotypes]
-- Test whether the ExoU+/ExoS+ split in cystic fibrosis *P. aeruginosa* carries pathway or gene-content differences beyond amino acid catabolism, given that amino acid catabolic pathways differed by <0.03 on a 1–5 scale with zero FDR-significant pathways while ExoU+ isolates still clustered separately on the accessory-genome tree. [src: cf_formulation_design]
-- Pair the *F. plautii* strain-adaptation null with species-abundance measurements across cohorts to test whether abundance-mediated disease association, rather than strain-level gene adaptation, holds for other Crohn's-associated species. [src: ibd_phage_targeting]
-
-## [[concepts/genomic-dispersal-functional-coupling|Physically Dispersed Genes Can Form Tightly Coupled Metabolic Systems]]
-
-- Add benzoate, catechol, vanillate, iron limitation, and respiratory-inhibitor conditions to the ADP1 fitness matrix, then test whether the dispersed support network separates aromatic-substrate effects from iron, cofactor, and respiratory-load effects. [src: aromatic_catabolism_network]
-- Measure Complex I and NDH-2 deletion fitness directly on quinate, glucose, acetate, and succinate, and measure NADH/NAD⁺ ratios to test whether dependency follows aromatic chemistry or NADH-generating load. [src: aromatic_catabolism_network; respiratory_chain_wiring]
-- Test ACIAD3137 and ACIAD2176 with protein-protein interaction or co-purification assays to determine whether their r > 0.98 relationships reflect physical Complex I association. [src: aromatic_catabolism_network]
-- Add PQQ-biosynthesis, iron-homeostasis, and respiratory-chain capacity constraints to the ADP1 FBA model, then ask whether explicit support-system constraints reconcile the 0% predicted Complex I essentiality with defects in 10/13 Complex I operon subunits. [src: aromatic_catabolism_network]
-- Expand KO-based K03885 and K00330–K00343 searches across 27K species and compare Complex I/NDH-2 co-occurrence and fitness to test whether the ADP1 wiring model generalizes beyond one organism. [src: respiratory_chain_wiring]
-- Compare Complex I retention across aromatic-degrading species using pangenome data to test whether genomic dispersion and respiratory coupling are conserved beyond ADP1. [src: aromatic_catabolism_network]
-- Compare the 1,116 ICA modules across organisms with gene-neighborhood data, and extend the analysis to the 195 modules with prevalence-matched co-inheritance statistics, to test whether co-regulated, core-enriched modules are physically dispersed and whether accessory coupling predicts cross-genome retention. [src: conservation_fitness_synthesis; cofitness_coinheritance]
-- Restrict co-inheritance comparisons to auxiliary-only pairs below 95% prevalence, restore Ralstonia with raw Fitness Browser genefitness data, and use broader phylogenetic strata to distinguish functional coupling from shared ancestry. [src: cofitness_coinheritance]
-- Combine COG L, V, and S enrichment with gene-neighborhood, co-fitness, and habitat metadata across additional taxa to test whether mobile, defense, and unknown-function novelty forms distributed ecological modules or remains primarily an annotation-level partition. [src: cog_analysis]
-- Intersect the 10,150 dark gene–operon pairs conserved in ≥3 organisms with Fitness Browser co-fitness and module membership. This would separate couplings supported by both conserved proximity and shared fitness from those supported by only one, and test how often functional coupling among dark genes is physically dispersed. [src: functional_dark_matter]
-- Re-test prophage integration and anti-defense genes against contig-position null models across the 15 phyla. This would show whether these genes are weakly linked to the packaging/lysis/lysogeny backbone or truly independent of it, and so settle the report's overstated 'genomically independent' wording. [src: prophage_ecology]
-
-## [[concepts/genomic-under-representation|Genomic under-representation limits inference about microbial functional potential]]
-
-- Re-run the BERIL Observatory 16S tables and [[entities/kbase-ke-pangenome]] completeness data with rarefaction or uniform 16S sequencing-depth correction, then ask whether forest and cropland remain the highest-GDI biomes after sampling effort is equalized. [src: soil_frontier_genomics]
-- Compute bootstrap 95% confidence intervals for biome-level GDI values and explicitly compare Forest GDI = 902.36 with Cropland GDI = 890.82, asking whether their apparent difference is distinguishable from resampling uncertainty. [src: soil_frontier_genomics]
-- Control GDI for the number of 16S samples in each pH bin, asking whether the +0.8 pH unit gap between frontier and mapped areas persists after sampling intensity is accounted for. [src: soil_frontier_genomics]
-- Use spatial blocking and decomposition of test-fold error to separate distributional shift, high-leverage outliers, and genuine unpredictability in the negative out-of-sample R² results, asking which mechanism explains the prediction failure. [src: soil_frontier_genomics]
-- Report OTU richness and mean genome completeness as separate dimensions alongside GDI, asking whether the same locations are identified as underrepresented when the ratio-based index is not used. [src: soil_frontier_genomics]
-- Extend pangenome linkage to the 17,479 unlinked dark genes and compare their Bakta, Pfam, KEGG, eggNOG, and orthology coverage with the 6,427 linked truly dark genes, asking how much of the residual functional gap is a linkage artifact. [src: truly_dark_genes]
-- Link the 3,683 essential-auxiliary and 1,259 essential-unmapped genes to broader pangenomes and condition-specific Fitness Browser measurements, asking whether poor annotation reflects strain-specific compensation, divergent core functions, or growth-condition dependence. [src: conservation_vs_fitness]
-- Reweight the functional-dark-matter prioritization across taxonomic strata and condition depth, then test whether the top candidates and covering set change when Pseudomonadota and heavily assayed organisms no longer dominate. [src: functional_dark_matter]
-- Apply sample-label permutations and annotated-accessory-gene controls to the NMDC and lab–field analyses, asking whether the observed environmental concordance survives compositional coupling and baseline annotation controls. [src: functional_dark_matter]
-- Query MIBiG for the 6 biosynthesis-known/catabolism-unknown compounds and replace the PubMed-title screen with a deeper literature search, asking how many organism-dark compounds are resource-dark rather than unstudied. Expand the callable set enough to give the chemical-class hypothesis a test with adequate power. [src: enigma_carbon_census_1]
-- Add environmental archaeal MAGs, particularly Thaumarchaeota, to [[entities/kbase-ke-pangenome]] and rerun the archaeal PGLS. Ask whether the positive metal-type direction persists at ≥ 100 genera and whether reaching the ≥200-genus adequate-power estimate changes the conclusion. [src: microbeatlas_metal_ecology]
-- Apply the annotation-gap resolution pipeline to non-Proteobacterial organisms beyond *B. thetaiotaomicron*, asking whether low resolution is a clade-level property or a single-organism result. [src: annotation_gap_discovery]
-- Annotate a sample of clusters lacking a non-UPI UniProt accession with sequence-only methods, asking whether the excluded fraction really carries a larger annotation gap than the analysed subset. [src: alphafold_msa_annotation]
-
-## [[concepts/gut-microbiome-ecotypes-as-patient-strata|Reproducible Gut Community Ecotypes as Candidate Patient Strata]]
-
-- Settle whether K = 4 states are reproducible at all before using them as strata: re-select K with resampling and report cross-method agreement and leave-one-study-out ARI per candidate K, since the chosen K = 4 rests on a cross-method ARI of 0.131 against a 0.140 peak at K = 7 and a 48.9 % per-sample agreement [src: ibd_phage_targeting].
-- Quantify intra-patient state stability with a cohort designed for it: 6967 is the only UC Davis patient with biological multi-timepoint samples, so the single observed E1 ↔ E3 flip cannot bound a per-patient switching rate or a dosing interval [src: ibd_phage_targeting].
-- Re-project the clinical cohort with a MetaPhlAn3-based profile of the same samples, which would test whether the E0/E1/E3 split is a property of the communities or of the Kaiju-to-MetaPhlAn3 feature mapping that already collapses the GMM arm onto E3 at confidence > 0.97 [src: ibd_phage_targeting].
-- Join ecotype assignments from `data/ecotype_assignments.tsv` to available inflammatory markers to test whether E1 versus E3 membership predicts anything clinical beyond composition — for instance whether the E1 sample with calprotectin 7,280 μg/g is typical of E1 or an outlier [src: discoveries, ibd_phage_targeting].
-- Probe the absence of E2 as a portability limit: E2 holds 16.9 % of healthy controls and ~0 % disease in the cross-study consensus, and 0 of the 26 UC Davis samples fall in it, so this cohort cannot test whether a *P. copri*-dominant patient would need a different cocktail at all [src: discoveries, ibd_phage_targeting].
-- Check whether the Bacteroides2-with-metabolic-disease pattern (100 % T1D, 97 % T2D in E1) survives per-study stratification, since those diagnosis fractions could reflect single contributing cohorts rather than a cross-population association [src: discoveries].
-
-## [[concepts/habitat-structured-community-metabolic-potential|Habitat Separates Community-Level Metabolic Potential Along Carbon and Amino-Acid Axes]]
-
-- **Separate habitat from composition.** Regress per-sample completeness scores on measured physicochemical covariates, such as carbon and nutrient measurements where available, while conditioning on taxonomic composition. This would test whether habitat selects metabolic configurations beyond taxon turnover, which the current habitat-label contrast cannot do. [src: nmdc_community_metabolic_ecology]
-- **Test the carbon-axis claim directly.** Correlate PC1 scores with measured organic-carbon or substrate data from the same samples. This would turn the proposed primary carbon axis from a loading-based interpretation into a tested association. [src: nmdc_community_metabolic_ecology]
-- **Explain the tyrosine exception.** Check whether the non-differentiated tyrosine pathway reflects true habitat-invariance or a completeness-scoring artifact, for example by comparing pathway-step definitions against the 17 differentiated amino-acid pathways. [src: nmdc_community_metabolic_ecology]
-- **Probe the within-soil PC2 structure.** Stratify Soil samples by available metadata to ask what drives the amino-acid separation inside the Soil cluster. [src: nmdc_community_metabolic_ecology]
-
-## [[concepts/homology-search-negative-evidence|Negative homology-search results require sensitivity validation]]
-
-- Search named RefSeq proteomes with Pfam HMMs and other profile-based or sequence-based homology methods to determine whether unannotated paralogs explain or undermine the reported absence of LpxA, LpxC, LpxD, LpxB, LpxK, *spt*, *cerR*, ChvG, and ChvI in comparator species. [src: caulobacter_fur_lipida_loss]
-- Run the report's proposed hmmsearch/pyhmmer screen (PF00155, PF03331, PF01475 against GCF_000196795.1, GCF_000008805.1 and GCF_000092265.1) to close the residual concern about an unannotated *spt* paralog. [src: caulobacter_fur_lipida_loss]
-- Build a sensitivity benchmark from the 11 NCBI LpxA hits, 15 NCBI LpxC hits, 15 NCBI LpxD hits, 18 NCBI LpxB hits, and 18 NCBI LpxK hits, then compare recall across PaperBLAST, NCBI annotation, and Pfam HMM searches. [src: caulobacter_fur_lipida_loss]
-- Re-derive the PaperBLAST LpxA/C/D/B/K counts from the raw NB06 outputs to settle whether LpxB returned 0 or 1, and report the false-negative rate with an explicit gene-set denominator. [src: caulobacter_fur_lipida_loss]
-- Reanalyze the four comparator proteomes, especially *M. catarrhalis*, with consistent gene calling, complete quality-controlled proteomes, and annotation pipelines to test whether the reported absence claims persist after replacing its 162-gene PaperBLAST representation. [src: caulobacter_fur_lipida_loss]
-- Compare the Caulobacter sphingolipid-substitution route with PBP1A, Ld-transpeptidase, capsule-biosynthesis, and *lpxX/lpxL* alternatives using profile-HMM, synteny, and genome-resolved pathway searches to ask whether replacement pathways are genuinely absent or merely poorly annotated. [src: caulobacter_fur_lipida_loss]
-- Combine genome-resolved pathway reconstruction with targeted lipidomics to test whether annotated absence of comparator lipid A-loss alternatives corresponds to absence of predicted biochemical products. [src: caulobacter_fur_lipida_loss]
-- Perform cross-species genetic engineering or complementation to test whether the Caulobacter sphingolipid-substitution route is functionally distinct from the alternative routes identified in *A. baumannii* and *N. meningitidis*. [src: caulobacter_fur_lipida_loss]
-- Recompute Bacillota_B multi-heme cytochrome and PF14537 calls on `interproscan_domains`, then compare them with CXXCH motif counts to measure how much of the iron-reduction signal each substrate recovers. [src: bacillota_b_subsurface_accessory, gene_function_ecological_agora]
-- Run PQQ-biosynthesis profile HMMs on the xoxF-bearing genomes that lack eggNOG pqq annotation, to test whether bakta-only calls are true PQQ operons or bakta over-calls, and to reconcile the report's 2,320 and 2,185 denominators. [src: lanthanide_methylotrophy_atlas]
-- Re-link Fitness Browser genes to pangenome clusters across a range of DIAMOND identity thresholds, testing whether AMR fitness effects and orphan or acquired-gene calls change between the 100% and 90% settings. [src: amr_pangenome_atlas, costly_dispensable_genes]
-- Screen environmental genomes with profile-based resistance-family searches alongside AMRFinderPlus, to test whether the clinical-versus-environment AMR contrast survives a catalogue-independent detector. [src: amr_environmental_resistome, amr_strain_variation]
-- Re-run the pitfalls digest's 11-domain `bakta_pfam_domains` query with versioned-ID prefix matching and compare each domain with `interproscan_domains`, to separate query-format zeros from bakta coverage gaps. [src: pitfalls, plant_microbiome_ecotypes]
-- Query `interproscan_domains` for the five Phase 2b marker Pfams that still returned 0 hits after prefix matching, to classify each as a bakta coverage gap or a true absence in the plant-associated genomes. [src: plant_microbiome_ecotypes]
-- Score the ~897 xoxF genomes with no PQQ detected by either source using CheckM2 completeness and ORF-integrity checks, to separate assembly fragmentation and pseudogenization from community-acquired PQQ. [src: lanthanide_methylotrophy_atlas]
-- Re-identify NDH-2 in Fitness Browser organisms by KO K03885 and compare with the NB04 text-matching calls, starting with the 8 putative NDH-2 hits in pseudo3_N2E3. [src: respiratory_chain_wiring]
-- Run PF13455 profile searches through InterProScan on the DUF4041 clusters lacking Mug113 co-annotation, to measure how many of the 4,572 clusters carry an undetected SNIPE nuclease domain. [src: snipe_defense_system]
-- Search the 27K species with a phaR (K18080) profile HMM, to test whether its eggNOG absence is an annotation-coverage or misassignment artifact. [src: phb_granule_ecology]
-
-## [[concepts/horizontal-gene-transfer-driven-innovation|Horizontal Gene Transfer as a Driver of Bacterial Gene Novelty]]
-
-- Expand the comparison beyond the 32 analyzed species and test with phylum-stratified models whether the +10.88% COG L, +2.83% COG V, and +1.64% COG S enrichments remain consistent across additional taxonomic groups. [src: cog_analysis]
-- Reanalyze the novel and singleton genes with gene-tree/species-tree reconciliation and genomic-context methods to test whether COG L enrichment corresponds to directly inferred HGT events. [src: cog_analysis]
-- Examine COG L and COG V genes as linked neighborhoods using synteny and module-level coinheritance analyses to test the hypothesis that mobile defense islands explain the +0.34% LV enrichment. [src: cog_analysis]
-- Join COG assignments to environmental metadata and use habitat-stratified comparisons to ask whether mobile, defense, and unknown-function enrichment varies by habitat. [src: cog_analysis]
-- Quantify how genes without COG annotation change the inferred novelty partition using alternative annotation resources and sensitivity analyses. [src: cog_analysis]
-- Reanalyze costly+dispensable genes using gene presence fractions rather than binary core/accessory labels, and transfer-resolved methods, to test whether mobile-element enrichment tracks recent HGT or subsequent gene loss. [src: costly_dispensable_genes]
-- Complete the T4SS–CAZy synteny permutation test, GT2-event BLAST validation, housekeeping-gene null comparison, and biome-enrichment factorization to test whether the apparent cross-phylum transfer signal exceeds threshold, homology, and background-association artifacts. [src: t4ss_cazy_environmental_hgt]
-- Partition the 28,017 costly-and-conserved genes from the 5,526 costly-and-dispensable genes by mobile-element content, ortholog breadth, and transfer-resolved evidence to test whether retention and novelty reflect distinct evolutionary histories. [src: conservation_fitness_synthesis]
-- Extend the conservation analysis from binary essentiality to condition-specific fitness, especially fitness < -2 under stress conditions, and test whether conditionally important genes show different core, auxiliary, and transfer-resolved patterns. [src: conservation_vs_fitness]
-- Characterize the 3,683 essential-auxiliary genes with ortholog, synteny, and mobile-element analyses to distinguish strain-specific replacements of core functions from recently acquired or unstable genes. [src: conservation_vs_fitness]
-- Run the PUL and mycolic-acid gene-neighborhood scans that the report chose not to run, to test whether the not-phage-borne conclusion holds beyond PSII. Use the closed per-gain-event MGE context outputs (P4-D2) to test whether the regulatory-KO MGE association reflects transfer cargo. [src: gene_function_ecological_agora]
-- Cross-validate the M26 Open/Broker/Sink/Closed labels with full DTL reconciliation. Once per-CDS sequence is accessible, add composition-based donor inference to separate Broker from Open donors for the Cyanobacteriia PSII result. [src: gene_function_ecological_agora]
-- Score the M26 genus-rank labels on documented transfers (Cyanobacteria → plastid PSII, AMR plasmid transfers, ICE-mediated PUL transfers) to test whether the Open-Innovator-biased tree proxy recovers known donors. [src: gene_function_ecological_agora]
-- Benchmark M22 gain attributions against the López Sánchez et al. 2026 Sankoff-Rousseau algorithm on a shared KEGG substrate to test whether acquisition-depth calls are method-robust. [src: gene_function_ecological_agora]
-- Run a Bacteroidota-specific normalized-Sankoff comparison of PUL CAZymes against other phyla's CAZymes, so the PUL headline no longer rests on the pooled NB08c control-class effect. [src: gene_function_ecological_agora]
-- Intersect the M22 acquisition-depth bins with the COG L and COG V novel or singleton genes to test whether category-enriched novelty corresponds to recent gain events. [src: cog_analysis, discoveries]
-- Split the bimodal neg_ribosomal_strict class into universal and clade-restricted KOs and re-run the M18 contrasts. This would test whether the negative d against ribosomal controls (−0.836 to −1.705) disappears once accessory r-protein variants are removed. [src: gene_function_ecological_agora]
-- Apply per-phylum Sankoff parsimony, the report's named within-phylum analog, to test whether intra-phylum transfer of AMR and CAZymes is detectable where parent-rank dispersion failed. [src: gene_function_ecological_agora]
-- Resolve the 311 potential phaC acquisitions and 278 potential losses with gene-tree reconciliation and synteny to separate transfer from loss. [src: phb_granule_ecology]
-- Re-run the plant-marker HGT proxies with geNomad mobile-element annotations, and test whether the fifteen immediately adjacent marker-transposase pairs lie inside mobile elements. [src: plant_microbiome_ecotypes]
-- Intersect the 4,394 ICA-organism truly dark genes with prophage calls and GC-deviation scores to test whether dark islands are prophage remnants or acquired metabolic cassettes. [src: truly_dark_genes]
-- Test whether AMR genes lie inside or adjacent to prophage regions across the 4,770 species, to separate direct transduction from shared acquisition propensity. [src: prophage_amr_comobilization]
-
-## [[concepts/iron-acquisition-and-pathobiont-expansion|Iron and Heme Acquisition as a Convergent Pathobiont Signature]]
-
-- Re-run the Tier-A BGC theme enrichment against the "matched-niche" pathobiont comparator the report proposes (gut Proteobacteria plus CD-associated Firmicutes at similar genome-assembly depth) instead of the full catalog background, since the report flags the iron comparator as unmatched and the OR partly inflated by catalog-wide rarity; this would close the gap between the strong cohort-level enrichment (OR=8.1, FDR 7e-6) and a genomic odds ratio the report says must not be read as a precise effect size [src: ibd_phage_targeting].
-- Extend per-species iron/genotoxin MIBiG counting beyond the six species tabulated, where *E. coli* carries 54+25 and others 0+0, to establish whether the zero counts reflect genuine absence or a species list chosen around *E. coli* [src: ibd_phage_targeting].
-- Separate the existing cross-sample result from the coupling claim it is often read as: the heme-biosynthesis-to-*E. coli* rho = 0.640 is a pathway x pathobiont attribution across samples, not demonstrated within-patient tracking, so a repeated-measures design on longitudinal cohorts is needed to test whether heme-pathway abundance follows *E. coli* within a patient over time and independently of CD status [src: ibd_phage_targeting].
-- Acquire the species-stratified per-sample BGC abundance (from raw HUMAnN3 / antiSMASH outputs) that the untested species x BGC interaction-term test requires, since without it the enrichment cannot be distinguished from a species main effect plus a BGC main effect [src: ibd_phage_targeting].
-- Stratify cohorts by documented oral iron supplementation and host inflammatory phenotype to test the subset-exacerbation caveat against the colitis-susceptible / colitis-resistant mouse result, which is the specific analysis that would convert the resource-selection hypothesis into a testable patient-stratification rule, linking to [[concepts/gut-microbiome-ecotypes-as-patient-strata]] [src: ibd_phage_targeting].
-- Ask whether iron restriction alters the outcome of pathobiont-directed phage targeting, since the H3c verdict remained PARTIALLY SUPPORTED and the siderophore enrichment is *E. coli*-only; this ties the mechanism to intervention design in [[concepts/phage-therapy-evidence-translation]] [src: ibd_phage_targeting].
-
-## [[concepts/join-strategy-and-table-partitioning-cost|Join Strategy and Table Partitioning, Not Query Logic, Set the Cost of Billion-Row Genomic Joins]]
-
-- Rebuild a test copy of `gene` partitioned by `genome_id` and `gene_genecluster_junction` partitioned by `gene_cluster_id`. Then rerun the Smeli genome × cluster extraction to measure whether the predicted dramatic scan reduction happens, compared with the ~300s baseline [src: pitfalls].
-- Rerun the NB10 KO atlas join with default auto-broadcast restored, to confirm that the recommended workaround removes the 17+ minute hang [src: pitfalls].
-- Repeat the broadcast-hint profiling on species with more and fewer than 500 genomes, varying the auto-broadcast setting and the hint targets, to find when join strategy changes cost materially [src: pitfalls].
-- Benchmark per-organism filtered queries against the 27M-row `genefitness` table versus unfiltered joins, to measure the benefit of organism-level filtering [src: pitfalls].
-- Compare these cost patterns with [[concepts/silent-failure-modes-in-distributed-queries]] and [[concepts/driver-side-result-collection-limits]] to separate scan-bound slowness from hangs and collection failures [src: pitfalls].
-
-## [[concepts/lab-field-fitness-concordance|Testing whether laboratory fitness phenotypes predict environmental gene distributions]]
-
-- Use full NMDC sample labels with within-sample permutation tests that preserve taxonomic structure to determine whether the 441 of 449 exploratory associations remain after compositional coupling is controlled. [src: functional_dark_matter]
-- Run the complete carrier-versus-non-carrier biogeographic pipeline on matched annotated-accessory-gene controls to test whether dark-gene associations exceed the background rate for accessory genes. [src: functional_dark_matter]
-- Expand environmental validation beyond the 5 of 6 matched carrier genera by integrating species-resolved or strain-resolved observations and asking whether laboratory phenotype–environment concordance persists below genus level. [src: functional_dark_matter]
-- Increase environmental metadata coverage beyond the 28% AlphaEarth genome coverage and harmonize isolation-source fields to test whether the 29/47 concordance estimate changes with improved environmental resolution. [src: functional_dark_matter]
-- Replicate the pre-registered pH, nitrogen-source, carbon-source, and anaerobic predictions in independent cohorts using partial-correlation or matched-sample models to distinguish ecological signal from study and taxonomic composition. [src: functional_dark_matter]
-- Compare environmental carrier predictions with condition-specific fitness across additional organisms, using continuous fitness scores and quantitative gene-cluster prevalence rather than binary core/auxiliary status to test whether the DvH pattern generalizes. [src: field_vs_lab_fitness]
-- Test COG functional subsets, alternative embedding distances, and direct environmental metadata in the 172-species ecotype dataset to determine whether locus-specific environmental effects are obscured by whole-genome analyses. [src: ecotype_analysis]
-- Match species- or strain-resolved Oak Ridge metagenomic observations to uranium-specific laboratory fitness scores, while controlling for pH, redox, and carbon sources, to test whether the genus-level bidirectional associations persist below 16S resolution. [src: lab_field_ecology]
-- Test whether the weak fitness–conservation relationship generalizes to environmental prevalence by modeling continuous gene-cluster abundance across matched habitats, while controlling for gene length, transposon coverage, phylogeny, and taxonomic composition. [src: fitness_effects_conservation]
-- Map the accessory AMR genes seen in isolate genomes onto NMDC/MGnify environmental metagenome communities to test whether they are also prevalent in community DNA; this is proposed, not an established result. [src: amr_pangenome_atlas]
-- Connect laboratory fitness to AlphaEarth environmental data to test whether organisms from more variable environments carry more trade-off genes in their core genome, a question the conservation synthesis leaves open. [src: conservation_fitness_synthesis]
-- Enlarge the heavy-metal isolate group beyond n=10 and add contamination isolates for Bacillota and Bacteroidota, to test whether the d=+1.00 effect and its within-phylum pattern hold once the comparison is no longer at the detection limit. [src: bacdive_metal_validation]
-- Re-derive the Oak Ridge genus set from the lab_field_ecology outputs to settle whether the aggregate tolerance–abundance test used 11 or 12 genera. [src: lab_field_ecology, bacdive_metal_validation]
-- Cross-reference carbon pathway predictions with RB-TnSeq (random barcode transposon sequencing, the pooled mutant-fitness assay behind the Fitness Browser) fitness data from `kescience_fitnessbrowser`. The aim is to experimentally validate which pathways are functionally important on specific carbon sources. The pseudomonas_carbon_ecology report proposes this test but does not report it. [src: pseudomonas_carbon_ecology]
-- Run the proposed pangenome-scale H3 test, predicting multi-metal tolerance across 27K species from cross-resistance signatures and validating the predictions against BacDive polymetallic isolation environments. The aim is to determine whether the null at 20 independent species reflects low power or a true absence of signal. [src: metal_cross_resistance]
-
-See [[summaries/field_vs_lab_fitness__REPORT]] for the DvH analysis details, [[summaries/ecotype_analysis__REPORT]] for the ecotype correlation analysis, [[summaries/lab_field_ecology__REPORT]] for the Oak Ridge laboratory-to-field test, and [[summaries/fitness_effects_conservation__REPORT]] for the cross-species fitness–conservation analysis.
-
-## [[concepts/laboratory-fitness-versus-natural-selection|Laboratory Fitness as an Imperfect Proxy for Natural Selection]]
-
-- Use `gene_fitness_conservation.csv` for the 2,725 analysed genes, with insertion counts or other callability measures, in nested cross-validated models to test how much of gene length's CV-AUC 0.645 contribution remains after measurement quality is modelled. [src: field_vs_lab_fitness]
-- Add the 678 essential genes through an essentiality-aware missing-fitness or two-stage model, testing whether gene length predicts core status similarly among essential genes and genes with recovered transposon mutants. [src: field_vs_lab_fitness]
-- Replace binary core/auxiliary labels with quantitative gene-cluster prevalence and fit length-adjusted models to ask whether length predicts the core boundary or intermediate prevalence. [src: field_vs_lab_fitness]
-- Reanalyse thresholds from -1 to -3 with gene length, insertion coverage, and fitness uncertainty as covariates. [src: field_vs_lab_fitness]
-- Extend length- and callability-adjusted analysis across the 194,216-gene, 43-bacterium comparison and test whether the weak gradient persists after measurement quality and lineage are controlled. [src: conservation_fitness_synthesis, fitness_effects_conservation]
-- Reanalyse the 33-organism essential-core enrichment with gene length, insertion coverage, pangenome clade size, and quantitative cluster prevalence to test whether the median odds ratio of 1.56 persists. [src: conservation_vs_fitness]
-- Test whether the 28,017 costly-and-conserved and 5,526 costly-and-dispensable genes differ in length, callability, mobile-element association, or prevalence before interpreting them as natural-selection signatures. [src: conservation_fitness_synthesis] [src: core_gene_tradeoffs]
-- Stratify the 25,271 trade-off genes and both costly groups by length, callability, functional category, and pangenome prevalence to test whether core enrichment persists. [src: core_gene_tradeoffs]
-- Combine the 5,526 costly-and-dispensable genes with mobile-element annotations and genome-loss histories to test recent acquisition or ongoing loss. [src: conservation_fitness_synthesis]
-- Link core trade-off genes to AlphaEarth environmental data and use comparative analysis to ask whether organisms from more variable environments have more trade-off genes in their core. [src: conservation_fitness_synthesis]
-- Compare RB-TnSeq results across the 43 organisms, identify gene families essential in every organism, and test whether conservation persists across additional environmental conditions. [src: conservation_fitness_synthesis]
-- Characterize the 48 accessory modules containing co-regulated functions exclusively in the flexible genome across environmental conditions and genetic backgrounds. [src: conservation_fitness_synthesis]
-- Pair direct fitness assays in soil, biofilms, or host-associated conditions with pangenome conservation to identify laboratory-burdened core genes with context-dependent natural-environment benefits. [src: conservation_fitness_synthesis]
-- Reassess apparently neutral singleton genes with improved transposon coverage and environmental assays. [src: fitness_effects_conservation]
-- Use Fitness Browser experiments and quantitative gene-cluster prevalence across additional environmentally relevant organisms to test whether the weak field-versus-lab effect generalizes beyond DvH. [src: field_vs_lab_fitness]
-- Link DvH resistance-gene genomic context to environmental geochemistry and acquisition histories, testing whether the heavy-metal versus field-stress contrast reflects accessory acquisition or distinct physiological requirements. [src: field_vs_lab_fitness]
-- Combine genomic-context analyses with resistance-gene calls to test whether the 73.4% core fraction for lab-antibiotic genes and 71.2% for heavy-metal genes is associated with mobile genetic elements. [src: field_vs_lab_fitness]
-- Reanalyse the 52 ICA modules with functional annotation and environmental metadata to test whether the 52 unannotated genes among 239 ecological-module members mediate adaptation. [src: field_vs_lab_fitness]
-- Characterize the 3,683 essential-auxiliary and 1,259 essential-unmapped genes with orthology, gene-context, and multi-condition fitness data to test whether they are strain-specific replacements for core functions or poorly annotated mobile and divergent genes. [src: conservation_vs_fitness]
-- Link the 4,346 ENIGMA CORAL field samples with geochemistry and 213,044 ASVs to test ecological associations for DvH or other organisms with environmental data and gene-level fitness measurements. [src: field_vs_lab_fitness]
-- Replace binary important/not-important calls with continuous fitness scores (e.g., mean or minimum fitness per condition class) as logistic-regression predictors, as the DvH report proposes. No results from that alternative analysis are reported, so whether it improves on the 0.548 combined-fitness CV-AUC remains open. [src: field_vs_lab_fitness]
-- Extend the n=12-genus uranium comparison with site pH, redox potential, carbon sources, sulfate, and nitrate as covariates to test whether lab metal tolerance predicts field abundance once non-metal site variables are modelled. [src: lab_field_ecology]
-- Measure resistance costs in wild or minimally passaged isolates alongside the 25 lab-adapted strains to test whether laboratory compensatory evolution lowered the measured costs. [src: amr_fitness_cost]
-
-## [[concepts/lanmodulin-narrow-distribution|Lanthanide-Chelator Machinery Is Far Narrower Than Lanthanide-Dependent Dehydrogenase Distribution]]
-
-- Re-annotate the 13/62 lanmodulin-without-xoxF genomes with a profile-HMM or homology search for xoxF and other lanthanide-MDH genes. This would test whether the shortfall below the 80 % threshold reflects annotation incompleteness or a genuine alternative lanthanide-handling pathway [src: lanthanide_methylotrophy_atlas].
-- Map xoxF carriage (102/209 *Methylobacterium* genomes) and lanmodulin carriage (46/209) onto a *Methylobacterium* phylogeny. This would show whether lanmodulin gain or loss is clade-structured and whether the chelator-dehydrogenase mismatch has a phylogenetic basis [src: lanthanide_methylotrophy_atlas].
-- Screen the uncharacterised Acetobacteraceae genus `g__BOG-930` (12 lanmodulin genomes) for methylotrophy genes and environmental origin. This would test whether lanmodulin carriage outside *Methylobacterium* also tracks a methylotrophic lifestyle [src: lanthanide_methylotrophy_atlas].
-
-## [[concepts/lanthanide-dependent-methanol-dehydrogenase-predominance|Lanthanide-Dependent Methanol Dehydrogenases Predominate Over Calcium-Dependent Ones]]
-
-- **Split xoxF calls by clade.** Run phylogenetic placement of the 3,690 `K00114` hits against characterized XoxF clades. This would test whether the KO lumps distinct dehydrogenase families together, which could inflate the ratio [src: lanthanide_methylotrophy_atlas].
-- **Test whether lineage composition drives the ratio.** Recompute the ratio at genus level within the zero-mxaF phyla, and again with *Pseudomonadaceae* excluded. That family contributes 566 of the xoxF genomes against 1 mxaF, so this would check whether the global ratio depends on a few heavily sampled lineages [src: lanthanide_methylotrophy_atlas].
-- **Resolve xoxF carriers that lack PQQ.** The atlas finds 897 genomes (24 % of all xoxF carriers) with no PQQ evidence from either eggNOG or bakta. It names three unresolved explanations: assembly incompleteness, pseudogenization, or genuine reliance on community-acquired PQQ. Many other apparent PQQ absences are annotation gaps between the two sources. Sequence-level inspection of these genomes, covering contig ends, frameshifts in [[entities/pqq-biosynthesis]] loci, and assembly completeness, would test which explanation applies. The report flags this as out of scope [src: lanthanide_methylotrophy_atlas].
-- **Adjust for GTDB sampling bias.** Reweight per-phylum carrier rates by genome quality and by isolate-versus-MAG status (MAG: metagenome-assembled genome), following [[concepts/cultivation-collection-bias-in-ecological-genomics]]. This would test whether rates in thinly sampled phyla such as Methylomirabilota (80 genomes) are stable [src: lanthanide_methylotrophy_atlas].
-
-## [[concepts/long-running-analysis-execution-reliability|Long-Running Analyses Outlive the Interactive Sessions That Launch Them]]
-
-- Run a controlled idle-timeout test in the JupyterHub environment. It would log kernel liveness for cells of increasing duration, with and without user activity, to pin down the reported ~17–25 minute range and whether it varies by configuration [src: pitfalls].
-- Audit existing long-running project notebooks for stage-level checkpoint files and `_finalize.py`-style recovery scripts. This would identify which pipelines cannot currently resume after a silent kernel loss [src: pitfalls].
-- Compare `nbconvert` runs that set an explicit `--ExecutePreprocessor.timeout` against `nohup` script runs for the same long Spark job. This would test whether headless notebook execution avoids idle termination and can substitute for the terminal-script workaround [src: pitfalls].
-
-## [[concepts/long-term-soil-warming-microbial-response|Long-Term Soil Warming Shifts Community Composition More Clearly Than Gene Content]]
-
-- Test whether the heated-mineral pmoA/pmoB and aceA/aceB transcript increases come from Actinobacteria-assigned reads. Taxonomically binned RNA KO counts would show whether these reflect a single ruderal subset or separate responses that happen to co-occur [src: harvard_forest_warming].
-- Cross-link the warming-responsive phyla with Choudoir et al. 2025 pangenome data, as the report proposes. This would test whether genomes of warming-enriched taxa carry glyoxylate-shunt and methanotrophy genes [src: harvard_forest_warming].
-- Re-test the nominal RNA KO signals (n=11+11) against a small, pre-specified carbon-cycling KO panel instead of genome-wide FDR. This would lighten the multiple-testing burden. If signals remained non-significant, though, the result alone could not establish a true lack of effect. Adding samples, or quantifying transcripts rather than counting contig annotations, would also be needed [src: harvard_forest_warming].
-- Generate direct (non-incubated) organic-horizon DNA so the DNA × organic carbon-cycling enrichment can be separated from the effect of lab incubation [src: harvard_forest_warming].
-- Compare compound classes, not just richness, between heated and control mineral metabolomes. This would show whether the drop is concentrated in labile substrates, as the substrate-depletion model predicts [src: harvard_forest_warming].
-
-Source summary: [[summaries/harvard_forest_warming__REPORT]].
-
-## [[concepts/metabolic-capacity-specialization|Utilization capacities are phylogenetically concentrated and specialist-dominated]]
-
-- Combine the 3109-genome capacity matrix with GTDB phylogeny and a phylogenetically controlled permutation or trait-evolution model to test whether the observed specialist distribution exceeds lineage-based null expectations. [src: enigma_carbon_census_1]
-- Recompute capacity co-occurrence after removing xanthine/R02107 and regenerating committed tables, then compare odds ratios and Jaccard indices with fitness-matched null models to determine which associations persist after the carbon-category correction. [src: enigma_carbon_census_1]
-- Link the 569 utilizer prediction rows to the 3825 taxonomy-bearing NMDC metagenomes and use sample-aware models to test whether high-versatility genera are enriched in periphyton relative to soil, freshwater, sediment, and plant environments. [src: enigma_carbon_census_1]
-- Experimentally test specialist and generalist isolates on multiple callable compounds using matched enrichment and growth assays to ask whether predicted capacity breadth corresponds to realized carbon utilization. [src: enigma_carbon_census_1]
-- Extend the analysis to the 74 organism-dark compounds using targeted PaperBLAST, abstract-level literature mining, and pathway reconstruction to determine whether the apparent specialization persists after annotation gaps are reduced. [src: enigma_carbon_census_1]
-- Map callable utilization pathways onto core, novel, and singleton gene classes in the COG dataset, then test with phylogenetically controlled models whether specialist capacities are disproportionately associated with mobile-element or defense-enriched genomic compartments. [src: cog_analysis]
-- Pair GapMind completeness with direct gene assignments and condition-matched fitness assays to test whether lineage-concentrated callable capacities are realized, latent, or conditionally dependent. [src: metabolic_capability_dependency]
-- Apply phylogenetically controlled models to the 2,810-species pathway dataset and test whether the pathway-variation/open-pangenome association persists after independent contrasts rather than genome-count adjustment alone. [src: pathway_capability_dependency]
-- Validate the 4-per-species ecotype summary across clustering cutoffs and with condition-matched fitness data to distinguish robust metabolic structure from threshold- and sampling-dependent partitions. [src: pathway_capability_dependency]
-- Intersect callable-capacity genes with Fitness Browser essentiality and condition-specific fitness, then test whether specialist capacities are preferentially core, auxiliary, or conditionally important after controlling for phylogeny and gene-length bias. [src: conservation_vs_fitness]
-- Re-test the 43 of 62 differing Pseudomonas carbon pathways with phylogenetically controlled models and species-level resampling. This would show whether the plant-sugar loss holds beyond the 7 P. aeruginosa-group species and is not driven by uneven clade sampling. [src: pseudomonas_carbon_ecology]
-- Compare measured growth fractions of ENIGMA Pseudomonas, Pedobacter and Acidovorax anchor strains with their GapMind pathway richness, scoring no-growth conditions as explicit predictions. This would test whether genomic breadth predicts realized generalism. [src: genotype_to_phenotype_enigma]
-- Intersect order-level phaC prevalence with census capacity calls on shared Sphingomonadales and Burkholderiales genomes. This would test whether storage-polymer capacity and aromatic catabolic capacity co-concentrate in the same lineages or vary independently. [src: phb_granule_ecology, enigma_carbon_census_1]
-
-## [[concepts/metabolic-model-gapfilling|Metabolic Model Gapfilling and Prediction Reliability]]
-
-- Join the 243 missing functions and 105,376 gap-dependent predictions to pangenome conservation and annotations; test whether core/accessory status predicts false-negative frequency and mean gap count. [src: acinetobacter_adp1_explorer]
-- Re-run enrichment on the 227 FBA–TnSeq discordances, stratify 121,519 predictions by gap count, reaction class, and phenotype, and compare rich/minimal flux for the 177 condition-changing genes. [src: acinetobacter_adp1_explorer]
-- Build matched-gene comparisons of FBA, knockout lethality, TnSeq fitness, and growth; reconstruct 38 false negatives with curated media and alternative gapfilling and test whether 42.5% accuracy and 330 false positives improve without reducing 86.5% recall. [src: adp1_triple_essentiality, annotation_gap_discovery]
-- Prioritize the 44 high-confidence assignments and characterize the 50 EC-less reactions. [src: annotation_gap_discovery]
-- Add measured aromatic compounds, re-simulate beta-ketoadipate cases, and test whether 9/11 discordance and FBA under-prediction decline. [src: adp1_triple_essentiality]
-- Test whether unconfirmed trace aromatics explain the model–experiment mismatch by adding trace aromatic compounds to the modeled minimal-medium definition and checking whether aromatic-degradation discordance resolves, and regress continuous FBA flux values against growth rate instead of using binary essentiality class, closing the gap left by a class-level null (p = 0.63) that quantitative effects could still occupy. [src: adp1_triple_essentiality]
-- Measure ADP1 NDH-2 deletion, NADH/NAD⁺, respiratory proteins, and growth on quinate, glucose, acetate, lactate, and urea; characterize ACIAD3522 and add enzyme-capacity constraints. [src: respiratory_chain_wiring]
-- Expand K03885 and K00330–K00343 searches across 27K species and perform Acinetobacter pangenome co-occurrence analysis. [src: respiratory_chain_wiring]
-- Re-run the 23 pathway-organism comparisons with condition-specific fitness and benchmark Bakta, eggNOG, and their union on unresolved gapfilled pairs. [src: discoveries]
-- Check lower-confidence DvH serine predictions with serine-free medium, complementation, and targeted validation. [src: essential_metabolome]
-- For 1,256 functional-dark-matter organism–pathway pairs, compare GapMind with matched Fitness Browser phenotypes and test EC-prefix, Pfam, and keyword evidence. [src: functional_dark_matter]
-- Map 601 FW300-N2E3 fitness-active genes to GapMind steps and distinguish biosynthetic, catabolic, regulatory, and housekeeping signals. [src: fw300_metabolic_consistency]
-- Re-run capability/dependency analyses with direct GapMind assignments, matched media, explicit clade linkage, independent threshold calibration, and phylogenetic contrasts; test whether the 15.8% latent fraction, ρ = 0.69, rho=0.530, and rho=0.322 persist. [src: metabolic_capability_dependency, pathway_capability_dependency]
-- Measure growth, uptake, secretion, and flux for latent, intermediate, and active pathways; test whether class predicts FBA reliability. [src: metabolic_capability_dependency]
-- Obtain current WoM/GNPS2 data, recover consumption actions, build pathway-to-substrate/product mappings, curate 107 formula-only candidate sets, and test whether exact identity improves reaction-level gapfilling. [src: webofmicrobes_explorer]
-- Add measured metabolite concentrations, uptake bounds, metatranscriptomics, and study-aware mixed models to NMDC; obtain metabolomics for 33 Freshwater samples and test whether 11/13 negative directions persist after abiotic adjustment. [src: nmdc_community_metabolic_ecology]
-- Resolve 61 Unknown-ecosystem samples through NMDC ENVO annotations and improve KEGG mapping for cysteine, histidine, and lysine. [src: nmdc_community_metabolic_ecology]
-- Test accessory-dependent amino-acid completeness experimentally using community composition, extracellular leucine, valine, arginine, lysine, and threonine, uptake, secretion, and expression. [src: pathway_capability_dependency]
-- Recalculate plant-associated completeness with relaxed core thresholds, direct GapMind assignments, and matched BacDive strains; test whether 83.1% GapMind–BacDive consistency and 0% core completeness persist. [src: plant_microbiome_ecotypes]
-- Pair plant markers with transcriptomics, uptake, secretion, and growth under defined conditions; test whether 78.7% dual-nature classification predicts activity. [src: plant_microbiome_ecotypes]
-- Restore the 62/322 lost NMDC genera and reassess plant complementarity using reaction-level profiles and exchange measurements. [src: plant_microbiome_ecotypes]
-- Extend GapMind with toluene, naphthalene, benzoate, and other aromatic pathways; apply PGLS or phylogenetic logistic regression using the GTDB tree and balanced sampling. [src: pseudomonas_carbon_ecology]
-- Use the 789,012-row carbon-pathway matrix to model within-species variation in *P. fluorescens* and *P. putida* and cross-reference ecotypes with RB-TnSeq fitness data. [src: pseudomonas_carbon_ecology]
-
-## [[concepts/metabolite-class-signatures-of-gut-inflammation|Chemical-Class Enrichment in Paired Metabolomics]]
-
-- Re-run the identical 11-theme Fisher screen with the same gate (FDR < 0.10 and OR > 1.5) on an independent paired metagenome-metabolome cohort, to test whether the polyamine (OR 14.6) and long-chain-PUFA (OR 7.9) axes are cohort-specific or portable; this closes the replication gap left by a single cohort-level contrast [src: ibd_phage_targeting].
-- Separate the three explanations the report leaves open for the 0-of-14 SCFA null by pairing a GC-based or derivatized SCFA assay with the sample-level within-subject paired test the report names as the natural follow-up, since LC-MS undersampling, subject-averaging, and genuinely small pool differences are currently indistinguishable [src: ibd_phage_targeting].
-- Decompose the 163-member lipid_classes theme into its named subclasses (CEs, SMs, ceramides) and re-test, since 19 CD-up members produced only OR 1.64 at FDR 0.76 in the aggregate and the report calls the background dilute; this would test the dilution explanation directly [src: ibd_phage_targeting].
-- Join taurine-conjugated bile-acid abundance to strain- and gene-level abundance of 7alpha-dehydroxylating taxa in the same samples, converting the report's interpretive link into a testable quantitative dependency and checking the proposed pre-treatment biomarker for [[entities/flavonifractor-plautii]] targeting [src: ibd_phage_targeting].
-- Expand porphyrin/urobilin annotation coverage and re-test that theme, which reached OR 143 at FDR 0.13 on a single CD-DOWN metabolite out of 5 and is flagged "n=1 too small"; more annotated members would let the axis be evaluated under the same gate [src: ibd_phage_targeting].
-- Test the polyamine and long-chain-PUFA axes against the project's iron findings (iron acquisition and pathobiont expansion) in the same samples, since the report treats them as complementary mechanism axes without showing that they are statistically independent readouts [src: ibd_phage_targeting].
-
-## [[concepts/metal-cross-resistance|Metal cross-resistance across bacterial fitness landscapes]]
-
-- Apply KEGG/PFAM mapping to cross-resistance gene signatures across 27K species, then test whether the signatures predict metal-associated isolation at pangenome scale and whether the result reproduces Cohen's d = +1.0. [src: metal_cross_resistance]
-- Normalize fitness effects by metal concentration relative to MIC, as both the cross-resistance and atlas reports propose, to control dose-response confounds and allow fairer cross-species comparison. Then retest the 85 metal-pair associations to determine how much of the chemistry-specific magnitude layer is dose-driven. [src: metal_cross_resistance, metal_fitness_atlas]
-- Add non-metal stress controls and use ICA, or independent component analysis, of metal-condition modules to test whether the 98.1% positive correlation pattern is metal-specific or a general-stress axis. [src: metal_cross_resistance]
-- Use phylogenetic independent contrasts or PGLS across the 28 organisms to test whether cross-resistance direction and metal-pair ranking remain conserved after accounting for shared ancestry. [src: metal_cross_resistance]
-- Use AlphaFold-based structural analysis of the 318 conserved metal-shared ortholog groups to ask whether structural features explain their cross-metal importance. Metal binding sites and membrane interfaces are proposed, not demonstrated, explanations for multi-metal sensitivity. [src: metal_cross_resistance]
-- Rebuild the BacDive validation with explicit species-level matching, the reported sample definitions, and independent species counts to determine whether environmental isolation is associated with multi-metal gene signatures. [src: metal_cross_resistance]
-- Reanalyze atlas genes using a metal-specific definition that excludes genes important for other stresses, then compare core enrichment and cross-metal correlations with the three-tier classes. [src: metal_fitness_atlas]
-- Test the atlas's 149 uncharacterized candidates with PaperBLAST, InterPro, and structural prediction, and evaluate whether regulatory or expression features outperform gene-presence scores for predicting metal fitness. [src: metal_fitness_atlas]
-- Resolve the specificity-analysis locusId mismatches, validate classifications against Fitness Browser `specificphenotype` annotations, and repeat the counter-ion comparison using fit < -1 without the |t| > 4 requirement. [src: metal_specificity]
-- Use precomputed z-scored Metal Atlas module activities (from Metal Atlas NB05) and AlphaFold predictions for UCP030820, YebC, and DUF1043/YhcB to test whether candidate-specificity signals reflect coherent modules or plausible metal-binding structures. [src: metal_specificity]
-- Reanalyze MicrobeAtlas with finer marine, freshwater, and saline categories, test alternative phylogenetic models, and relate metal type diversity to site-level contamination metadata to distinguish ecological breadth from sampling and habitat effects. [src: microbeatlas_metal_ecology]
-- Test whether covered-read fraction biases Track B community-weighted metal diversity and whether the groundwater prevalence signal persists after species-level rarefaction and explicit genome-coverage correction. [src: microbeatlas_metal_ecology]
-- Rerun the soil COG–metal models with partial correlation, including COG ~ Cr | Cu + Zn + Pb, to test whether apparent chromium associations remain after co-contaminating metals are controlled. [src: soil_metal_functional_genomics]
-- Report unconditional and conditional db-RDA R² values, audit Spearman rho effect sizes including rho < 0.05, and test residual Moran’s I with SEVM if needed to separate metal, project, and spatial structure. [src: soil_metal_functional_genomics]
-- Repeat copper genome–soil attribution at 5 km, 10 km, and 20 km, then compare mechanistically classified resistance, stress, membrane, energy, and unknown COGs across biomes. [src: soil_metal_functional_genomics]
-- Validate the ≤10 kb T4SS–CAZy synteny threshold with permutation tests, test Node_4915 against NCBI nr and a housekeeping-gene null, and determine whether GT2-neighborhood metal-resistance enrichment persists after controlling for genome background and biome. [src: t4ss_cazy_environmental_hgt]
-- Cross-reference the 144 metal-resistance genes that have fitness data in the AMR fitness-cost project against [[summaries/metal_fitness_atlas__REPORT]] to test whether genes costly under standard conditions are protective under metal stress; this is proposed, not completed. [src: amr_fitness_cost]
-- Run RB-TnSeq (random barcode transposon sequencing) on matched urease-positive and urease-negative strains under nickel versus other metals to test directly whether urease enables nickel-specific rather than cross-metal tolerance. [src: bacdive_phenotype_metal_tolerance]
-- Recompute cross-metal gene-fitness correlations after removing genes important under NaCl stress, and replicate the DvH-only metals in additional organisms, to test whether the strongest pairs stay strong once the shared ionic-stress axis is removed. [src: counter_ion_effects, metal_cross_resistance]
-- Group metal types by genetic co-occurrence, such as Cu-Zn co-resistance versus Hg-As, and test whether specific co-resistance combinations predict niche breadth better than the raw metal-type count. This would help separate a distributed signal from a power loss in the single-metal exclusions. [src: microbeatlas_metal_ecology]
-
-## [[concepts/module-level-coinheritance|Multi-gene fitness modules predict pangenome co-inheritance better than pairwise links]]
-
-- Restrict pairwise and module analyses to auxiliary-only pairs in which both clusters are below 95% prevalence; test whether the module advantage and organism-level heterogeneity persist after removing the prevalence ceiling. [src: cofitness_coinheritance]
-- Recompute co-fitness from raw genefitness data for Ralstonia UW163 and Ralstonia GMI1000, then repeat prevalence-matched tests to determine whether their exclusion removed informative low-ANI diversity. [src: cofitness_coinheritance]
-- Resolve reference-genome mapping and apply stronger phylogenetic controls to test whether module-level delta phi remains higher than pairwise delta phi after ancestry is accounted for. [src: cofitness_coinheritance]
-- Combine prevalence-stratified phi estimates with reference-resolved phylogenetic distances to test whether co-fitness predicts co-occurrence after separately controlling for prevalence and shared ancestry. [src: cofitness_coinheritance]
-- Build module co-transfer networks and test cross-module prediction after matching module prevalence and auxiliary content, asking whether modules predict one another’s pangenome distributions beyond within-module co-occurrence. [src: cofitness_coinheritance]
-- Expand analyses to species with >30% auxiliary genes and existing co-fitness data, testing whether auxiliary-gene fraction and increased accessory variation improve pairwise and module-level detection. [src: cofitness_coinheritance]
-- Reanalyze the 974 mapped modules using the same prevalence-matched test, separating the 577 (59%) >90% core, 349 (36%) mixed, and 48 (5%) <50% core modules, to determine whether accessory enrichment persists across the 32-organism conservation set. [src: module_conservation]
-- Test whether the null family-breadth association (rho=-0.01, p=0.914) remains after matching module families for core fraction and prevalence, distinguishing gene-level conservation from module-scope effects. [src: module_conservation]
-- Apply prevalence-matched co-inheritance tests to the 156 cross-organism module families and ask whether family-level conservation predicts co-occurrence beyond organism, ancestry, and core-fraction controls. [src: fitness_modules]
-- Link accessory-module membership and COG L/V/S annotations to environmental metadata, testing whether mobile, defense, and unknown-function enrichments predict module co-inheritance after controlling for prevalence and phylogeny. [src: cog_analysis]
-- Extend the conservation-versus-fitness analysis from binary essentiality to condition-specific fitness, especially fitness < -2 under stress conditions, and test whether conditionally important genes show different module and core-fraction patterns. [src: conservation_vs_fitness]
-- Use Fitness Browser ortholog data to identify essential gene families conserved across species, correlate mean fitness effects with core-genome fraction, and characterize the 3,683 essential-auxiliary genes to test whether they compensate for missing core functions. [src: conservation_vs_fitness]
-- Recount module-level results from the cofitness module output tables to reconcile the per-organism module counts with the headline 195 modules and 51 significant modules, before reusing the +0.053 module delta or the 73% accessory figure downstream. [src: cofitness_coinheritance, pathway_capability_dependency]
-- Split the 52 field-scored Desulfovibrio vulgaris Hildenborough modules by accessory status, and test whether the 5 field-variable modules show elevated prevalence-matched co-inheritance relative to conserved modules. Then repeat the field-classification approach in other organisms to test whether the single-organism null generalizes. [src: field_vs_lab_fitness]
-
-## [[concepts/multi-omics-integration|Multi-Omics Integration]]
-
-- Test metal fitness using concentration-relative-to-MIC normalization, phylogenetic independent contrasts, and genes important for metals but not other stresses; determine whether the 87.4% core enrichment persists after separating general stress from specialized resistance. [src: metal_fitness_atlas]
-- Profile the 149 novel metal candidates with PaperBLAST, InterPro, and structural prediction, then validate conserved candidates experimentally across metals and organisms. [src: metal_fitness_atlas]
-- Replace simple metal gene-presence scores with regulatory, expression, and module-activity models, using the 600 responsive module records and the UC1 structural-fitness cohort. [src: metal_fitness_atlas]
-- Execute UC2–UC5 on the live cluster, validate the UC1 cohort with per-residue pLDDT or structural features, and quantify value-space overlap for `genome_id`, `ncbi_taxon_id`, `sample_id`, and `feature_id`. [src: berdl_data_atlas]
-- Add live catalog/schema/type discovery, explicit identifier audits, and value-overlap checks to every cross-tenant integration; test whether dotted Iceberg and fallback underscore namespaces return equivalent records before analysis. [src: pitfalls]
-- Join the 866 genes with FBA flux predictions and TnSeq calls to test whether pathway enrichment distinguishes the 227 discordant from 639 concordant genes; add measured trace aromatic compounds and test the 9-of-11 aromatic-degradation discordant set. [src: acinetobacter_adp1_explorer; adp1_triple_essentiality]
-- Use cross-strain proteomics and engineered ΔaroF, ΔaroG, and dgoA genotypes to test pathway-localized effects, and validate [[entities/aciad3137]] and [[entities/aciad2176]] with interaction or co-purification experiments. [src: acinetobacter_adp1_explorer; aromatic_catabolism_network]
-- Test whether the 625 condition-specific genes replicate across additional carbon sources and technical replicates, and map FW300 fitness-important genes to GapMind biosynthetic, catabolic, regulatory, and housekeeping steps. [src: adp1_deletion_phenotypes; fw300_metabolic_consistency]
-- Use the 19 FW300 WoM–Fitness Browser metabolite matches to test gene fitness against explicitly produced metabolites, separating `E` emergence from `I` amplification and adding direct consumption measurements; determine whether production-associated fitness effects persist across media and strains. [src: webofmicrobes_explorer]
-- Build the WoM pathway-to-substrate/product lookup table required for GapMind matching, curate the 107 formula-only ModelSEED candidate sets, and test whether `E/(E+I)` metabolic novelty associates with pangenome openness or accessory genes. [src: webofmicrobes_explorer]
-- Experimentally test the respiratory wiring model with an NDH-2 deletion, NADH/NAD⁺ measurements on quinate, glucose, acetate, lactate, and urea, direct flux measurements, and KO-based K03885/K00330–K00343 searches across the 27K-species comparison. Characterize ACIAD3522 separately because its respiratory annotation remains uncertain. Reanalyze the Stuani et al. (2014) quinate-versus-succinate proteomics for respiratory-chain proteins to test whether Complex I and NDH-2 are condition-specifically regulated, since the available abundances are standard-condition only. [src: respiratory_chain_wiring]
-- Match BacDive GCA accessions directly to pangenome `genome_id` values, expand MIC and growth-inhibition extraction, and test whether genome-derived metal scores predict measured tolerance. [src: bacdive_metal_validation]
-- Experimentally validate the 44 high-confidence annotation-gap assignments, reconstruct the 38 false-negative cases with alternative gapfilling and curated media, and characterize the 50 EC-less dark reactions. [src: annotation_gap_discovery]
-- Repeat Caulobacter outer-membrane proteomics with biological replicates and targeted LptD, LptE, *lptC2*, Pal, Tol-Pal, and CCNA_01217 assays; perform iron-limitation, ferric-supplementation, and hemin RB-TnSeq experiments. [src: caulobacter_fur_lipida_loss]
-- Reanalyze Harvard Forest with factorial treatment × horizon × incubation models, restore measured abiotic metadata, add direct organic DNA if available, and validate pmoA/pmoB, aceA/icl, and aceB/glcB with quantitative transcripts, proteomics, enzyme activity, and carbon-flux measurements. [src: harvard_forest_warming]
-- Repeat the IBD CCA with pathway abundance and batch-aware metabolomics, test whether r = 0.964 survives held-out cohorts, and distinguish abundance, metabolite concentration, and pathway-flux contributions. [src: ibd_phage_targeting]
-- Reanalyze the IBD ecotype result with held-out-feature clustering, leave-one-species-out refitting, and within-substudy contrasts; determine whether the three independently supported candidates replicate. [src: pitfalls]
-- Correlate NMDC proteomics and metabolomics layers with dark-gene carrier abundance and community pathway potential. First check the 346K and 3.1M observation counts against the live catalog, because the atlas attributes its counts to agent memory. [src: functional_dark_matter, berdl_data_atlas]
-- Repeat the ADP1 proteomics–essentiality comparison with ADP1-only proteomics instead of 7-strain averages to test whether the 0.743 AUC persists. [src: adp1_triple_essentiality]
-- Pair IBD polyamine pathway abundance with flux measurements to separate the production, consumption, and dietary/host inputs behind the OR=14.6 metabolite-class signal and the OR=0.42 pathway-level signal. [src: discoveries]
-- Reanalyze eukaryotic contamination with GroupKFold by study and within-study contrasts, adding extraction-kit, filtration, host-depletion, library-preparation, and measured-depth metadata. [src: euk_in_prok_correlates]
-- Repeat the lignin experiment with n>=5 per group, intermediate passage points, DADA2 ASVs, matched technical metadata, UNITE-based ITS profiling, and functional measurements of beta-ketoadipate and protocatechuate pathways. [src: lignin_community_enrichment]
-- Test whether the Round-1 memory index of ~0.50 persists under controlled inoculum, passage number, and carbon-history designs, and compare community-history effects with organism-level fitness measurements. [src: lignin_community_enrichment]
-- Replicate the NMDC community BQH analysis across additional studies and paired Freshwater metabolomics, add pH, temperature, and total organic carbon to partial-correlation or mixed-effects models, and pair metatranscriptomics with metabolomics to test whether leucine and arginine associations reflect expressed pathway activity. [src: nmdc_community_metabolic_ecology]
-- Improve KEGG compound annotation and replace string-based metabolite matching with identifier-based crosswalks, then test cysteine, histidine, lysine, glutamine, and proline pathways and resolve the 61 Unknown-ecosystem samples using NMDC ENVO annotations. [src: nmdc_community_metabolic_ecology]
-- Reanalyze prophage ecology with dedicated prophage callers, genome-size-matched phylogenetic models, and independently validated TerL lineages to determine whether module-level environmental associations persist after separating intact prophages from domesticated remnants. [src: prophage_ecology]
-- Test the prophage module–environment associations in NMDC samples with direct prophage detection, sample-level rather than genus-proxy burden estimates, and measured pH, temperature, depth, and nitrogen; determine whether the packaging–pH association is causal or habitat-confounded. [src: prophage_ecology]
-- Compare structural, tail, and anti-defense modules with host defense inventories and experimentally measured phage susceptibility in human-associated and freshwater isolates to test the proposed arms-race interpretation. [src: prophage_ecology]
-- Extend the Web of Microbes exometabolomic panel beyond the 6 strains at which multivariate GBDT returned AUC=0.500, and add direct consumption measurements, to test whether the 940 univariate KO-metabolite associations (454 production, 486 consumption) hold with more strains. [src: genotype_to_phenotype_enigma]
-- Sample Harvard Forest RNA across multiple dates and horizons to test whether the comparable 10-13% DNA and RNA treatment R² conceals an earlier transient, and replace contig-annotation KO counts with directly quantified transcript expression; separately, add the excluded `nmdc_arkin` quantitative metabolomics, natural organic matter, and proteomics layers, which supply chemical and protein measurements rather than RNA quantification. [src: harvard_forest_warming]
-- Replace the CCA pilot with a sparsity-gated MOFA+ decomposition on more than the n=106 subjects, and refit without the 30-component per-modality PCA reduction suspected of over-aligning the modalities, to test whether CC1's Cliff +0.498 separation persists while CC2-CC4 remain non-discriminating; test the CC1 polyamine and bile-acid loadings against paired flux or substrate-product measurements. [src: ibd_phage_targeting]
-
-## [[concepts/null-results-under-limited-statistical-resolution|Design-Limited Nulls Versus Genuine Absence of Effect]]
-
-- Re-run the AMR temporal regressions using only genomes with parseable dates, and stratify species by date completeness to test whether date sparsity explains the null. The report says only 70% of genomes had parseable dates [src: amr_strain_variation].
-- Use a positive control. Check whether the date-filtered pipeline recovers the expected AMR expansion in *S. aureus* and *K. pneumoniae* before treating the corrected null across 513 species as uninformative [src: amr_strain_variation].
-- For the lignin enrichment, rank OTUs by CLR effect size and validate the top candidates with designs that have more replicates. Re-analysing the existing data cannot get past the n=3 pairwise floor of 0.10 [src: lignin_community_enrichment].
-
-## [[concepts/numeric-type-fidelity-across-engine-boundaries|Numeric and Array Types Do Not Survive Transfers Between Query Engine and Analysis Frame]]
-
-- Audit project notebooks for `AVG(CASE WHEN ... THEN 1.0 ELSE 0.0 END)` patterns that lack `CAST(... AS DOUBLE)`. Check whether any downstream arithmetic or proportion estimates depended on the `DECIMAL` result, to find out whether the caveat only raised errors or ever affected reported numbers [src: pitfalls].
-- Inventory `DECIMAL`-typed columns across lakehouse tables, starting with `abundance` in `kbase.nmdc_arkin.centrifuge_gold`, so that collection code can apply `.astype(float)` systematically instead of case by case [src: pitfalls].
-- Test whether the Spark Connect `ChunkedArray` failure in `spark.createDataFrame()` persists across client versions. This would show whether the advice to avoid the pandas-to-Spark roundtrip is permanent or depends on the version [src: pitfalls].
-
-## [[concepts/occurrence-versus-catabolic-activity|Environmental occurrence does not establish compound catabolism]]
-
-- Pair the 86 implicated genera and 83 census compounds with compound-resolved enrichment cultures, substrate depletion measurements, and transformation-product assays to test whether environmental occurrence predicts realized catabolism. [src: enigma_carbon_census_1]
-- Use metatranscriptomics or metaproteomics on periphyton and soil samples enriched for the observed genera to test whether candidate catabolic pathways are expressed in the presence of specific census compounds; the current atlas measured occurrence but no compound activity. [src: enigma_carbon_census_1]
-- Apply study-aware mixed models or sample-level permutations to the NMDC data to test whether environmental occurrence differences remain after accounting for sampling structure and compositional, zero-inflated abundances. [src: enigma_carbon_census_1]
-- Pair the NMDC pathway-completeness and metabolomics matrices with metatranscriptomics, pH, temperature, and total organic carbon to test whether the leucine and arginine associations persist after controlling for expression and abiotic gradients. [src: nmdc_community_metabolic_ecology]
-- Experimentally test the 29 fully orphan compounds in periphyton-sited enrichments to determine whether the observed Burkholderiales/Comamonadaceae reservoir contains unrecognized utilizers. [src: enigma_carbon_census_1]
-- Combine GTDB strain placement, pathway-completeness checks, and isotope tracing for selected callable compounds to distinguish genetic utilization potential from measured carbon incorporation. [src: enigma_carbon_census_1]
-- Extend the *Pseudomonas* capability analysis with aromatic-degradation modules and PGLS, then test prioritized predictions using compound-resolved enrichment or isotope tracing; this would separate lineage-associated pathway presence from realized environmental catabolism. [src: pseudomonas_carbon_ecology]
-- Inspect lower-confidence serine GapMind predictions in *D. vulgaris*, review experimental literature, and test growth on serine-free minimal medium; this would distinguish a genuine biosynthetic gap from pathway-detection failure. [src: essential_metabolome]
-- Map direct GapMind per-step gene assignments to the fitness data and test whether latent carbon pathways remain neutral under environmentally relevant media; this would separate proxy-annotation error from condition-specific metabolic capability. [src: metabolic_capability_dependency]
-- Inoculate the proposed aromatic-utilizer enrichments with freshwater-biofilm material, as the Comamonadaceae periphyton reservoir suggests, and measure substrate depletion; the reservoir currently motivates an experimental direction rather than demonstrating a catabolic link. [src: enigma_carbon_census_1]
-- Map FW300-N2E3's tryptophan fitness-important genes to specific GapMind pathway steps to determine whether they are biosynthetic, catabolic, or regulatory; this would distinguish overflow metabolism from active catabolism, which the project leaves unresolved. [src: fw300_metabolic_consistency]
-- Pair metatranscriptomics with metabolomics for a subset of NMDC samples to compare expressed pathway completeness, genomic potential, and metabolite abundance, directly testing whether expression rather than gene presence drives the Black Queen Hypothesis signal. [src: nmdc_community_metabolic_ecology]
-- Predict functional profiles from the lignin-enrichment 16S data (PICRUSt2 or Tax4Fun) to test whether lignin catabolism pathways (beta-ketoadipate, protocatechuate) are enriched; until then the observed genus shifts remain abundance responses. [src: lignin_community_enrichment]
-
-## [[concepts/ontology-and-category-schema-sensitivity|Ontology and Category-Schema Dependence of Biological Conclusions]]
-
-- Re-run the 52 CD-up pathway analysis with the regex scheme, the curator-validated MetaCyc hierarchy, and a third ontology while holding the statistical model and multiple-testing procedure fixed; test which iron/heme-acquisition conclusion remains stable. [src: discoveries]
-- Build a benchmark of independently validated lanthanide-dependent methanol-dehydrogenase genomes and compare preferred-name, KO, product-description, and profile-based markers; quantify precision, recall, and disagreement across marker definitions. [src: discoveries]
-- Recompute the 32-species COG enrichment analysis with mutually exclusive versus multi-label category assignments; test whether the +0.34% LV enrichment and 76% consistency persist under each representation. [src: discoveries]
-- Reconcile MetaPhlAn3 and Kaiju species namespaces before cross-cohort projection, then compare LDA and CLR-plus-PCA GMM using held-out samples; determine whether the Kuehl E3 assignment is a namespace artifact or a reproducible ecotype signal. [src: discoveries]
-- Audit pathway and metabolite joins using explicit identifier dictionaries and collision tests, including leucine versus isoleucine; measure how many inferred pathway associations change after schema-to-value-space validation. [src: discoveries]
-- Extend the architecture census beyond the 376-KO focused subsets toward the 10,750-KO scope, for example by sampling the 833M-row IPS table; test whether the median 46 versus 1 architectures/KO contrast predicts transfer propensity atlas-wide. [src: gene_function_ecological_agora]
-- Re-run the mycolic-acid test using only the 11 curated KOs versus the 715-KO pathway-derived set; test whether the stricter definition amplifies the signal, and at what cost in sample size. [src: gene_function_ecological_agora]
-- Recompute acyl-carnitine and lipid-class theme enrichment with chain-length-restricted backgrounds instead of the 22-carnitine and 163-metabolite backgrounds; test whether the long-chain CD-up signal becomes significant. [src: ibd_phage_targeting]
-- Map the 13,944 "Other" genomes to a curated environment ontology and re-run the environment-embedding comparison; measure how many habitat associations change. [src: env_embedding_explorer]
-- Re-classify fitness conditions with sub-typed stress classes (metal, osmotic, oxidative) and dual labels for edge cases such as zinc sulfate; test whether condition-specific conclusions change. [src: functional_dark_matter, field_vs_lab_fitness]
-- Re-run the MicrobeAtlas niche-breadth PGLS with aquatic split into marine, freshwater and estuarine sub-categories from sample metadata. Test whether category heterogeneity inflates B_std for certain genera and whether the excl_aquatic q=0.061 result changes. [src: microbeatlas_metal_ecology]
-- Re-run PHA synthase class assignment after mapping PF00561 -> Abhydrolase_1 and PF07167 -> PhaC_N; test how the 11,792 phaC clusters distribute across Class I-IV. [src: phb_granule_ecology]
-- Recompute metal–osmotic overlap under both fit < -1 and fit < -1 AND |t| > 4 on a shared organism set; determine how much of the 39.8% versus 14.7% gap is threshold-driven. [src: metal_specificity]
-- The v1.8 species-level 12-theme test could evaluate only *H. hathewayi*, because *M. gnavus*, *E. lenta* and *F. plautii* had 0 CD-up pathways and *E. coli* and *E. bolteae* had 1-2. Pool additional IBD cohorts, or relax the per-species differential-abundance threshold as a sensitivity analysis, to raise species-level CD-up counts. Then test whether the *H. hathewayi* purine/pyrimidine and TMA/choline themes replicate and whether the other Tier-A species carry the cohort-level iron/heme theme. [src: ibd_phage_targeting]
-
-## [[concepts/organism-dark-compounds|Organism-Dark Compounds: Compounds Not Linked to a Degrading Organism in Queried Resources]]
-
-- Run the proposed PaperBLAST/PubMed mining for alkaloid and terpenoid catabolic enzymes, using full-text or enzyme-level searches rather than a title screen. Search the hits back into the genomes and report how many organism-dark compounds become callable. This would turn the literature-mining hypothesis into a measured conversion rate. [src: enigma_carbon_census_1]
-- Complete the MIBiG/biosynthetic-literature consult for the six biosynthesis-known compounds before wet-lab work. This would test whether existing literature supplies a degrader linkage that the queried resources missed. [src: enigma_carbon_census_1]
-- Apply anonymous community enrichment with metagenomics to the fully orphan, necromass-heavy alkaloids and terpenoids. Growth on a compound would only be a starting point. Linking utilization to specific organisms or genes would need further evidence, such as the compound's depletion and analysis of the enriched metagenome. [src: enigma_carbon_census_1]
-
-## [[concepts/outer-membrane-lipid-homeostasis|Outer-membrane lipid homeostasis after lipid A loss]]
-
-- Generate replicated outer-membrane proteomics across rescued, intermediate, and wild-type strains; test reproducibility of LptD, LptE, CCNA_01226, CCNA_01217, and Pal RNA–protein discordance. [src: caulobacter_fur_lipida_loss]
-- Measure targeted *lptC2*, CCNA_01217, LptD, LptE, and Pal abundance with targeted proteomics or immunoblotting, including normalization to wild-type baseline. [src: caulobacter_fur_lipida_loss]
-- Pair RNA-seq with ribosome profiling and protein half-life measurements to distinguish translational control from differential protein stability. [src: caulobacter_fur_lipida_loss]
-- Perform lipidomics in wild-type, Δ*fur* Δ*sspB*, and Δ*lpxc*-rescued backgrounds to determine whether sphingolipid abundance and lipid transport change despite constitutive biosynthesis transcripts. [src: caulobacter_fur_lipida_loss]
-- Measure Tol-Pal phospholipid transport directly and perturb Pal to test whether activity is required for outer-membrane lipid homeostasis after lipid A loss. [src: caulobacter_fur_lipida_loss]
-- Combine lipidomics and Tol-Pal assays with protein measurements to test whether the observed changes restore outer-membrane lipid homeostasis. [src: caulobacter_fur_lipida_loss]
-- Perform SigU-induction RNA-seq during the relevant envelope-stress transition and test whether SigU-dependent expression explains the 49-gene late-consequence cohort. [src: caulobacter_fur_lipida_loss]
-- Repeat time-resolved transcriptomics with replicated samples and ChvI/SigU perturbations to determine whether the 20 early-only, 10 both-phases, and 49 late-consequence genes follow a reproducible sequence. [src: caulobacter_fur_lipida_loss]
-- Add RB-TnSeq experiments under bipyridyl chelation, ferric supplementation, and hemin to test the unresolved iron axis and whether Fur-linked phases require conditions absent from the existing 198-experiment compendium. [src: caulobacter_fur_lipida_loss]
-- Combine replicated outer-membrane proteomics with lipidomics and targeted Pal-Tol assays to test whether the late cohort directly drives outer-envelope lipid remodeling after lipid A loss. [src: caulobacter_fur_lipida_loss]
-- Genetically perturb ChvI, SigU, Pal, and representative late TBDTs in the Δ*fur* Δ*sspB* Δ*lpxc* background to determine which phase components are required for rescue rather than merely induced. [src: caulobacter_fur_lipida_loss]
-- Use Pfam HMM searches against named RefSeq proteomes to test whether comparator species lack alternative lipid A-loss routes missed by annotation-dependent searches. [src: caulobacter_fur_lipida_loss]
-- Test the dual-release-switch model genetically in the existing Ryan-lab strain background: the model predicts that Δ*lpxc* is NOT viable on a Δ*fur*-alone background with *sspB* intact, because the cbb3/*fix* respiratory chain would shut down, and NOT viable on a Δ*sspB*-alone background with *fur* intact, because Fur would repress the transport machinery needed for sphingolipid trafficking; both predictions are currently untested. [src: caulobacter_fur_lipida_loss]
-- Run targeted lipidomics with intact lipid A precursor quantification in strain 4599 (Δ*lpxc* Δ*fur* Δ*sspB*) to test the post-transcriptional flux model's untested predictions that the sphingolipid pool size is maintained or increased despite no biosynthesis induction, because LpxC competition for shared substrates is gone, and that CtpA-mediated processing produces a specific CPG headgroup. [src: caulobacter_fur_lipida_loss]
-- Introduce the Caulobacter sphingolipid biosynthesis pathway into *A. baumannii*, which lacks it, and score colistin selection: the structural-unavailability model predicts the addition is neutral or modestly protective and raises the rate of colistin-resistant escapers, because the PBP1A/Ldt route works independently of sphingolipids. [src: caulobacter_fur_lipida_loss]
-- Assay Tol-Pal retrograde phospholipid transport in the rescued strain by pulse-chase lipidomics following exogenous fluorescent phospholipid loading, using conditional-depletion strains to work around Tol-Pal essentiality in Caulobacter, to test the predicted increase in retrograde transport activity in the Δ*lpxc* state. [src: caulobacter_fur_lipida_loss]
-
-## [[concepts/pangenome-conservation-fitness-decoupling|Decoupling between pangenome conservation and fitness cost]]
-
-- Use the 144 metal-resistance genes with fitness measurements and compare their standard-condition costs with responses in the metal fitness atlas, using metal-specific fitness analyses to ask whether genes that appear costly under standard conditions are protective under metal stress. [src: amr_fitness_cost]
-- Recalculate core/accessory labels from expanded GTDB sampling and test the association with fitness using prevalence thresholds and species-stratified models, asking whether the null result persists when the median sample of 9 genomes is replaced by broader within-species coverage. [src: amr_fitness_cost]
-- Analyze mechanism effects within organisms with many AMR genes, including Cup4G11 (77) and BFirm (50), using genetic-background-controlled comparisons to ask whether conservation–cost relationships emerge within species. [src: amr_fitness_cost]
-- Extend the analysis from 25 Fitness Browser organisms to all 293K KBase Data Lakehouse genomes by predicting AMR cost from gene-cluster conservation patterns, then test whether predicted cost varies with pangenome prevalence outside the lab-adapted strains. [src: amr_fitness_cost]
-- Reanalyze the AMR subset using fitness-effect breadth and condition-specific annotations, asking whether the genome-wide conservation gradient appears when baseline means are replaced by conditional importance. [src: fitness_effects_conservation]
-- Recompute the essential-versus-core association with expanded within-species pangenomes and matched condition-specific fitness effects, asking whether the 1.56 median odds ratio persists after correcting for clade size, gene-length bias, and assay coverage. [src: conservation_vs_fitness]
-- Test the 5,526 costly-and-dispensable genes for mobile-element, recent-acquisition, or gene-loss signatures using expanded pangenomes and transfer-aware analyses. [src: conservation_fitness_synthesis]
-- Compare core trade-off frequencies across organisms sampled from variable versus stable environments using AlphaEarth environmental data, testing whether environmental variability predicts the architecture of conservation–fitness coupling. [src: conservation_fitness_synthesis]
-- Analyze the 48 accessory co-regulated modules with module-level conservation and functional-enrichment tests to determine whether flexible-genome coordination reflects shared mobility, recent acquisition, or ecological specialization. [src: conservation_fitness_synthesis, module_conservation]
-- Reanalyze the 974 mapped modules with insertion-callability masks and organism-stratified models, asking whether the 86.0% module-gene core fraction and 59% core-module fraction persist after accounting for the exclusion of essential genes and the 29/32 organism linkage coverage. [src: module_conservation]
-- Re-run the shared-stress correction for cadmium and iron with additional organisms that have metal fitness data, asking whether iron's sign change and cadmium's more negative delta persist beyond the n=92 and n=9 single-organism samples. [src: counter_ion_effects]
-- Fit models of core status on fitness category that adjust for gene length and insertion density across multiple organisms, asking whether the 82% versus 66% essential-to-neutral gradient survives once the gene-length signal behind the single-organism 0.645 CV-AUC is controlled. [src: field_vs_lab_fitness, fitness_effects_conservation]
-- Compare singleton, accessory and core AMR genes within the same 37-organism linked set, using relaxed identity thresholds to recover closely related variants, asking whether the singleton median of -0.019 reflects rarity itself or organism composition. [src: amr_pangenome_atlas, amr_fitness_cost]
-- Test the 49.5%-core orphan essentials for recent-acquisition or mobile-element signatures with transfer-aware pangenome analyses, asking whether lineage-restricted essentiality explains the weakest conservation–essentiality coupling. [src: essential_genome]
-- Recompute pathway conservation for active dependencies and latent capabilities in one pipeline across more than the 7 model organisms, with gene-level erosion counts alongside complete-pathway carriage and core-gene completeness, asking whether the opposite-signed small differences reflect metric choice, organism sampling or real pathway-level decoupling. [src: metabolic_capability_dependency, pathway_capability_dependency]
-- Re-derive the DvH heavy-metal gene set from field_vs_lab_fitness with and without genes important under other stress classes, asking whether the 71.2% core figure reflects metal-exclusive genes, as the atlas states, or a broader set. [src: field_vs_lab_fitness, metal_fitness_atlas]
-- Add organisms with manganese, tungsten and uranium fitness data to the atlas comparison. The report's suggested candidates are MR-1, Keio, Cup4G11, Putida and Caulo for manganese; Methanococcus_S2, Methanococcus_JJ and Keio for tungsten; and MR-1, ANA3, PV4 and Cup4G11 for uranium. The question is whether the single-organism DvH deltas (+0.198, +0.145) and the uranium null (+0.035, p=0.34) generalize. [src: metal_fitness_atlas]
-- Rerun the metal_specificity category comparison with putatively essential genes added as an explicit category, asking whether the CMH p=0.011 gap between metal-specific and general-sick genes persists once the ~14% of essential genes (~82% core) are included. [src: metal_specificity]
-
-## [[concepts/pangenome-core-boundary-and-clade-size-bias|Pangenome Core Boundaries and Clade-Size Bias]]
-
-- Recompute core fractions across controlled subsamples of each clade, using repeated genome down-sampling to ask how the essential-versus-non-essential odds ratio changes with clade size. [src: conservation_vs_fitness]
-- Reanalyze the 10 organisms excluded for less than 90% DIAMOND coverage with identifier harmonization and orthology-based recovery, asking whether their exclusion changes the 82.0% core and 18.0% auxiliary proportions. [src: conservation_vs_fitness]
-- Compare clades with different genome counts using confidence intervals or hierarchical models, asking whether essential-core enrichment remains after explicitly modeling clade size and coverage. [src: conservation_vs_fitness]
-- Extend the comparison from binary essentiality to condition-specific fitness, especially genes with fitness < -2 under stress conditions, asking whether conditionally important genes show the same sampling-sensitive conservation pattern. [src: conservation_vs_fitness]
-- Reconcile the 86.1%-versus-81.2% and 82%-versus-66% gradients by rerunning both phenotype classifications on the same clades and coverage-filtered gene set, testing whether category definitions or sampling explain the discrepancy. [src: conservation_vs_fitness; fitness_effects_conservation]
-- Test whether the 86.0%-versus-81.5% module-gene enrichment persists after matching module and non-module genes by organism, callability, module size, and pangenome clade size, and separately quantify the essential genes that remain unobservable to ICA. [src: module_conservation]
-- Stratify pangenome openness by functional category and lifestyle, and compare openness, auxiliary fraction, Heap’s law alpha, and pangenome fluidity against environment and phylogeny effects to test whether the null result is specific to the single summary metric. [src: pangenome_openness]
-- Reclassify the core-gene trade-off and costly-conserved signals within matched clades and functional categories, testing whether the observed burden reversals persist after clade size, coverage, and condition space are controlled. [src: core_gene_tradeoffs; conservation_vs_fitness]
-- Replace binary core/auxiliary labels with the fraction of genomes carrying each cluster in the *N. vulgaris* field-versus-lab and costly-dispensable analyses, testing whether quantitative conservation recovers effect sizes compressed by the high core baseline. [src: field_vs_lab_fitness; costly_dispensable_genes]
-- Rerun the AMR core-versus-accessory fitness-cost comparison restricted to species with at least 20 genomes, or on down-sampled genome sets from well-sampled species such as *K. michiganensis*, to test whether the null result reflects threshold imprecision. [src: amr_fitness_cost]
-- Restrict co-inheritance tests to gene pairs in which both clusters are auxiliary (<95% prevalence), as the co-inheritance report proposes, to maximize presence/absence variance and escape the prevalence ceiling. [src: cofitness_coinheritance]
-- Down-sample the 15-genome *N. mucosa* clade to 8 genomes and repeat the pathway-conservation analysis, separating clade identity from clade size in the 18/18 versus 16/18 amino-acid pathway difference. [src: cf_formulation_design]
-- Recompute essential-gene core fractions under both the all-gene and the mapped-only denominator for the same organism set, testing how much of the gradient discrepancy recorded under Tensions is a denominator effect. [src: pitfalls; conservation_vs_fitness]
-
-## [[concepts/pangenome-integration|Pangenome Integration Across Identifier Systems]]
-
-- Test whether any of the 4,081 mapped ADP1 clusters split or merge relative to 4,891 KBase Data Lakehouse clusters using cluster membership and representative sequences. [src: acinetobacter_adp1_explorer]
-- Test fitness–conservation relationships with matched organisms and conditions, controlling for fitness magnitude, breadth, gene length, annotation coverage, and transposon coverage. [src: fitness_effects_conservation]
-- Align the 156 fitness-module families and 974 mapped modules to pangenome prevalence, testing core status against organism, experiment count, operon adjacency, and phylogeny. [src: fitness_modules; module_conservation]
-- Reconstruct essential-gene modules using measurements that do not require viable transposon insertions. [src: module_conservation]
-- Extend pangenome linkage to the 17,479 unlinked dark genes and quantify how the estimated 2,841 additional truly dark genes alter prioritization. [src: truly_dark_genes]
-- Test the top truly dark candidates with structure prediction, Foldseek searches, predicted-condition growth assays, mobile-CRISPRi, and genomic-island or prophage-remnant analyses. [src: truly_dark_genes]
-- Join environmental AMR classifications to gene-level annotations and fitness, testing CARD ARO mapping, gene gain/loss, islands, insertion sequences, and integrons. [src: amr_environmental_resistome; amr_pangenome_atlas]
-- Match BacDive GCA accessions directly to pangenome `genome_id` values and repeat the heavy-metal analysis with enough matched isolates to distinguish a robust effect from the current n=10 estimate. [src: bacdive_metal_validation]
-- Reanalyze ecotype cohorts with matched species and genome sets, structured ENVO terms, genome-count covariates, and phylogenetic controls. [src: ecotype_env_reanalysis; ecotype_analysis]
-- Directly map GapMind per-step genes to SEED and pangenome clusters and test whether latent-capability and pathway-variation associations persist after controls. [src: metabolic_capability_dependency; pathway_capability_dependency]
-- Test whether openness predicts ecological effects only for particular gene-function classes, including PGP modules, by stratifying auxiliary fraction, Heap’s law alpha, pangenome fluidity, mobile/defense categories, and genome count. [src: pangenome_openness; pgp_pangenome_ecology]
-- Reanalyze defense-system presence using PADLOC MacSyFinder-style multi-PFam and gene-order rules, including PF13250/DUF4041 plus PF13455 for SNIPE, then test whether syndrome and accessory-enrichment patterns persist after specificity-aware calls. [src: phage_defense_arsenal; snipe_defense_system]
-- Apply geNomad or PHASTER to the KBase Data Lakehouse genomes and use scaffold sequences for base-pair-resolution distances to test whether the prophage–AMR association persists after dedicated prophage calls and separation of phage, plasmid, and ICE neighborhoods. [src: prophage_amr_comobilization]
-- Classify the 11,792 phaC clusters after mapping eggNOG domain names to PF00561 and PF07167, then reconstruct a phaC gene tree to test the 311 putative acquisitions and 278 losses. [src: phb_granule_ecology]
-- Build a plant-ecotype integration analysis with expanded phylogenetic-tree coverage, accessory-gene and gene-content trees, host-stratified models, and direct mobile-element annotations to test whether the five significant species generalize. [src: plant_microbiome_ecotypes]
-- Extend the *Pseudomonas* analysis with KEGG aromatic-degradation modules and PGLS (phylogenetic generalized least squares) or phylogenetic logistic regression to test whether environment associations persist after ancestry control. [src: pseudomonas_carbon_ecology]
-- Test the Web of Microbes hypothesis that E/(E+I) metabolic novelty associates with pangenome openness or accessory genes, using strain-resolved WoM records and species-matched pangenomes; separately test produced metabolites against Fitness Browser gene fitness. [src: webofmicrobes_explorer]
-- Obtain a current GNPS2 or Northen laboratory WoM release, add consumption actions, and test whether consumed metabolites predict gene essentiality and pathway capability. [src: webofmicrobes_explorer]
-- Validate T4SS–CAZy proximity with the pending synteny-threshold permutation test, BLAST Node_4915 against NCBI nr, and a housekeeping-gene null baseline; then factorize biome enrichment using θ = OR(T4SS-CAZy) / [OR(T4SS) × OR(CAZy)]. [src: t4ss_cazy_environmental_hgt]
-- Test whether GT2–T4SS neighborhoods, IMEs, MGE density, and metal-resistance genes co-occur after controlling for genome quality, contig length, biome, and taxonomic structure, and determine whether transfer is chromosomal, integrative, or plasmid-associated. [src: t4ss_cazy_environmental_hgt]
-- Build a live-catalog resolver that records dotted and underscore namespaces, tenant, dataset, schema version, and access outcome before every cross-tenant join. [src: pitfalls]
-- Recompute strain and species bridges with genus checks, NCBI-taxid-backed synonymy, GTDB-version-aware reconciliation, and assembly-accession joins; quantify how many existing ecological and fitness associations change. [src: pitfalls]
-- Benchmark Spark-side aggregation and key-filtered joins for billion-row pangenome tables, retaining only small final outputs and documenting schema/type checks, broadcast behavior, and checkpoint provenance. [src: pitfalls]
-- Resolve the integer-versus-string locusId mismatch for ANA3, Dino, Keio, MR1, Miya, PV4, and SB2B, rerun metal-specificity and conservation analyses, and test whether the recovered gene records change metal-specific conservation estimates. [src: metal_specificity]
-- Recount Fitness Browser–pangenome link coverage from the shared link table under each project's inclusion criteria to explain the 22-of-48 versus 44-of-48 discrepancy. [src: metal_fitness_atlas; conservation_vs_fitness]
-- Carry out the with-and-without paralog-fallback sensitivity analysis that the report recommended for Phase 1B, after the fallback covered 21.5% of Phase 1A pilot presence rows, and measure the fallback's share in the full-scale presence calls. [src: gene_function_ecological_agora]
-
-See the source reports: [[summaries/acinetobacter_adp1_explorer__REPORT]], [[summaries/alphafold_msa_annotation__REPORT]], [[summaries/amr_environmental_resistome__REPORT]], [[summaries/amr_fitness_cost__REPORT]], [[summaries/amr_pangenome_atlas__REPORT]], [[summaries/annotation_gap_discovery__REPORT]], [[summaries/bacdive_metal_validation__REPORT]], [[summaries/bacdive_phenotype_metal_tolerance__REPORT]], [[summaries/berdl_data_atlas__REPORT]], [[summaries/adp1_deletion_phenotypes__REPORT]], [[summaries/cf_formulation_design__REPORT]], [[summaries/cofitness_coinheritance__REPORT]], [[summaries/core_gene_tradeoffs__REPORT]], [[summaries/counter_ion_effects__REPORT]], [[summaries/discoveries]], [[summaries/ecotype_analysis__REPORT]], [[summaries/ecotype_env_reanalysis__REPORT]], [[summaries/enigma_carbon_census_1__REPORT]], [[summaries/enigma_contamination_functional_potential__REPORT]], [[summaries/essential_genome__REPORT]], [[summaries/field_vs_lab_fitness__REPORT]], [[summaries/conservation_vs_fitness__REPORT]], [[summaries/conservation_fitness_synthesis__REPORT]], [[summaries/fitness_effects_conservation__REPORT]], [[summaries/fitness_modules__REPORT]], [[summaries/functional_dark_matter__REPORT]], [[summaries/gene_function_ecological_agora__REPORT]], [[summaries/lanthanide_methylotrophy_atlas__REPORT]], [[summaries/metabolic_capability_dependency__REPORT]], [[summaries/metal_cross_resistance__REPORT]], [[summaries/metal_fitness_atlas__REPORT]], [[summaries/module_conservation__REPORT]], [[summaries/pangenome_openness__REPORT]], [[summaries/pathway_capability_dependency__REPORT]], [[summaries/pgp_pangenome_ecology__REPORT]], [[summaries/phage_defense_arsenal__REPORT]], [[summaries/phb_granule_ecology__REPORT]], [[summaries/plant_microbiome_ecotypes__REPORT]], [[summaries/prophage_amr_comobilization__REPORT]], [[summaries/pitfalls]], [[summaries/pseudomonas_carbon_ecology__REPORT]], [[summaries/snipe_defense_system__REPORT]], [[summaries/t4ss_cazy_environmental_hgt__REPORT]], [[summaries/truly_dark_genes__REPORT]], and [[summaries/webofmicrobes_explorer__REPORT]].
-
-## [[concepts/pangenome-openness-determinants|Metabolic and Sampling Determinants of Pangenome Openness]]
-
-- Recalculate openness, variable-pathway content, and pathway completeness across the full 27,690-species catalog using coverage-aware regression and explicit genome-count adjustment; test whether the metabolic association remains when the 1,872-species AlphaEarth subset is expanded or weighted for sampling coverage. [src: discoveries]
-- Repeat the environment-versus-phylogeny comparison with the same species set, predictor definitions, and covariate structure used in the variable-pathway analysis; test whether the null correlations rho=-0.05 and rho=0.03 persist under harmonized modeling. [src: discoveries]
-- Model AlphaEarth missingness and coordinate crowding explicitly, including the 3,838 genomes with NaN dimensions and the 36.6% of genomes in densely shared coordinates; test whether pathway-completeness associations survive inverse-coverage weighting or leave-one-coordinate-out validation. [src: discoveries]
-- Partition variable metabolic pathways into core metabolic, secondary metabolic, and transport categories using pathway-level annotations; test which categories account for the partial rho=0.530 association with openness. [src: discoveries]
-- Compare species-level openness with independent sampling-depth measures and geographic-range estimates; test whether the correlations for niche breadth, embedding variance, and geographic range reflect biological ecological breadth or uneven genome and environment sampling. [src: discoveries]
-- Recompute metabolic ecotypes across alternative clustering distances and genome-count cutoffs, then test whether the partial rho=0.322 association survives phylogenetically independent or coverage-weighted models. [src: pathway_capability_dependency]
-- Test whether the latent-capability rate correlation rho=0.69 persists after direct GapMind-to-fitness gene mapping, expanded fitness-condition coverage, and phylogenetically independent models; distinguish genome-dynamic effects from pathway-specific conservation. [src: metabolic_capability_dependency]
-- Stratify openness by functional categories, including mobile and defense-associated genes, and compare auxiliary fraction, Heap's law alpha, and pangenome fluidity across lifestyle groups; test whether the null broad environment result masks function-specific or lifestyle-dependent associations. [src: pangenome_openness]
-- Link openness and functional categories to fitness breadth and condition-specific annotations across the 43-bacterium dataset; test whether the weak conservation-fitness gradient and core enrichment of ephemeral-niche genes persist after controlling for genome count, transposon callability, and phylogeny. [src: fitness_effects_conservation]
-- Recompute AMR variability with an index that includes rare and singleton genes below the 5% threshold, then test whether the negative association with openness (rho=-0.193) persists or reflects the 5-95% prevalence-band definition. [src: amr_strain_variation, discoveries]
-- Fit within-phylum and phylogenetically independent models of openness versus AMR count across all tested phyla, to test whether the near-zero pooled correlation and the 8/10 within-phylum positive correlations reconcile under explicit phylogenetic structure. [src: amr_pangenome_atlas]
-- Repeat the openness-versus-M22 recent-gain test within Mycobacteriaceae and Cyanobacteriia as multi-genome species accumulate, testing whether the directional positive clade-targeted correlations lift their confidence intervals off zero. [src: gene_function_ecological_agora]
-- Re-run the 2,810-species variable-pathway analysis with one documented phylogenetic grouping scheme, to explain why the digest's 18/21 group tally and the report's 13 of 18 genus tally differ. [src: discoveries, pathway_capability_dependency]
-- Test the openness-niche breadth correlation (r=0.324) and core fraction-niche breadth correlation (r=-0.445) under genome-count adjustment and coverage weighting, to determine whether they reflect ecology or sampling in the 1,872-species subset. [src: discoveries]
-- Compute singleton fraction and accessory-cluster fraction for the same species set, then re-test PGP gene richness against both. This would show whether the negative singleton-fraction association reflects metric choice or biology. [src: pgp_pangenome_ecology]
-- Estimate genus-level accessory-genome proportion and add it to niche-breadth models alongside metal type diversity. This would test the untested proposal that accessory-genome breadth underlies both metal resistance and niche breadth. [src: microbeatlas_metal_ecology]
-- Repeat composite metal-signature scoring with and without genome-size normalization, with openness entered as a covariate. This would quantify how much of the unnormalized dominance by open-pangenome species reflects genome size. [src: metal_fitness_atlas]
-
-## [[concepts/pathobiont-biosynthetic-gene-cluster-repertoires|Biosynthetic Gene Cluster Catalogs Explain Only Some Pathobiont Associations]]
-
-- Re-run the Tier-A mechanism assignment with a cluster-class-agnostic method (e.g. clustering the 41 *E. lenta* and 58 *M. gnavus* BGCs against each other and against non-gut genomes) to ask whether the MIBiG dark matter is shared novel chemistry or species-private, closing the gap that read-level CB-ORF enrichment currently leaves mechanistically unlabelled [src: ibd_phage_targeting].
-- Test the lanthipeptide route for *M. gnavus* directly, pairing presence of its 31 lanthipeptide BGCs with per-cohort CB-ORF RPKM rather than with MIBiG theme membership, which would say whether that block is CD-associated chemistry or incidental genome content [src: ibd_phage_targeting].
-- Pair the *E. lenta* CB-ORF direction (54 % CD-down vs 0 % CD-up) with read-level quantification of its drug-metabolism loci (Cgr2, arginine-2,3-aminomutase) in the same cohorts, turning a literature-consistency argument into a within-corpus test of whether its CD-association is non-biosynthetic [src: ibd_phage_targeting].
-- Attempt per-species attribution of the ebf/ecf signature — assigning the CD-up reads to contributing genomes rather than to samples — since the absence of that attribution is what currently bars the project's largest-effect BGC signal (p<1e-31 across 4 cohorts) from informing cocktail target selection [src: ibd_phage_targeting].
-- Record, for each Tier-A target, whether its mechanism is measured in this data or imported from external literature, since Yersiniabactin, Colibactin, Enterobactin and Salivaricin function all rest on cited external work while only cluster carriage and read-level direction are measured here [src: ibd_phage_targeting].
-
-## [[concepts/pathway-versus-reaction-evidence-resolution|Pathway-Level Evidence Does Not Map Directly to Reaction-Level Gene Assignments]]
-
-- Reprocess the 104 GapMind–gapfill pathway pairings against step-level GapMind outputs and ask how many pathway-level concordances become exact reaction-level matches. [src: annotation_gap_discovery]
-- Integrate GapMind step identities with the 201 gapfilled enzymatic reaction–organism pairs, pangenome clusters, and BLAST candidates, then test whether step-level evidence increases the 96 (47.8%) resolved-pair count without increasing unsupported assignments. [src: annotation_gap_discovery]
-- Stratify the 105 (52.2%) unresolved pairs by GapMind coverage and EC-number status, using contingency or regression analysis to ask whether missing pathway coverage or EC-less reactions explains more of the unresolved set. [src: annotation_gap_discovery]
-- Apply alternative gapfilling solutions to the 38 false-negative cases and compare their reaction sets with GapMind step deficits, asking whether non-uniqueness is responsible for pathway–reaction discordance. [src: annotation_gap_discovery]
-- Experimentally test high-confidence reaction–gene candidates with targeted gene knockout or CRISPRi and compare the results with pathway-level GapMind predictions, asking whether pathway agreement predicts reaction-specific fitness effects. [src: annotation_gap_discovery]
-- For the DvH serine gap, inspect GapMind `steps_missing` predictions and annotations, then test growth on serine-free minimal medium and complement candidate genes; this would distinguish a genuine auxotrophy from pathway-detection failure. [src: essential_metabolome]
-- Recalibrate the condition-specific capability–dependency threshold against known essentials from [[summaries/essential_metabolome__REPORT]], then test whether reclassified pathways yield reproducible reaction-level assignments across independent fitness conditions. [src: pathway_capability_dependency]
-- Replace SEED-proxy pathway membership with direct GapMind per-step gene assignments for the 1,695 complete pathway-organism pairs, then test whether pathway–fitness classes become more predictive of reaction-level candidates without increasing false-positive assignments. [src: metabolic_capability_dependency]
-- Run AlphaFold structural comparison or targeted enzymology on the 5,398 high-confidence EC-prefix dark-gene matches, asking how many organism-level gap co-occurrences become structurally or biochemically supported gene-to-step assignments. [src: functional_dark_matter]
-- Complete the deferred NB04 mapping of FW300 fitness-important genes onto specific GapMind pathway steps to classify tryptophan fitness genes as biosynthetic, catabolic, or regulatory and distinguish overflow metabolism from active catabolism. [src: fw300_metabolic_consistency]
-- Repeat the plant-microbiome metabolic-complementarity analysis at reaction or substrate level instead of the 80-pathway level, asking whether complementarity masked by pathway aggregation appears. [src: plant_microbiome_ecotypes]
-- Re-run NB03→NB04→NB08 of the ENIGMA census with R02107 removed from the carbon allowlist so the deliverables match the corrected filter. Then score the distinct anaerobic purine carbon gene cluster and add biosynthetic-direction evidence for the 6 biosynthesis-known/catabolism-unknown compounds, asking how many organism-dark compounds are coverage artefacts of the catabolic filter. [src: enigma_carbon_census_1]
-
-## [[concepts/phage-defense-syndromes-and-arms-race|Defense-system syndromes and prophage-associated anti-phage arms races]]
-
-- Apply PADLOC MacSyFinder-style multi-PFam and gene-order rules to Retron, DISARM, and Gabija, and test whether the R-M Type II × Gabija association remains at 2,429 observed co-occurrences versus a null mean of 1,555 after marker refinement. [src: phage_defense_arsenal]
-- Extend the current focused 7-system panel to 20+ defense systems using DefenseFinder/PADLOC HMMs — CRISPR-Cas subtypes, Zorya, Thoeris, Wadjet, Druantia, pAgo, PARIS, ThsA-ThsB, and defense-associated antitoxin cassettes — which would enable a full defense-repertoire principal-component analysis and genus-level clustering of "defensive phenotype", and ask whether the 27-of-28 positive-pair pattern persists. [src: phage_defense_arsenal]
-- Fit a GTDB-tree phylogenetic mixed-effects arms-race model using defense count, `n_prophage_clusters`, genome size, and phylum, and test whether the residual association remains after explicit phylogenetic correction. [src: phage_defense_arsenal]
-- Apply geNomad or PHASTER to the KBase Data Lakehouse genomes and use scaffold sequences for base-pair-resolution distances, then test whether the species-level AMR breadth association persists after separating phage, plasmid, and ICE mobilization. [src: prophage_amr_comobilization]
-- Re-call prophages with dedicated tools and test whether the environmental enrichment of tail, head morphogenesis, and anti-defense remains after excluding bacterial homologs and domesticated remnants. [src: prophage_ecology]
-- Use sequence-resolved genomes and the 6,365-sample NMDC bridge to test whether pH-associated prophage burden reflects intact prophage abundance, genus-level inference, or pH-linked community composition. [src: prophage_ecology]
-- Identify the species carrying only R-M Type II versus those carrying both R-M Type II and Gabija (OR = 24), then check in phage-challenge experiments in a tractable host such as *E. coli* or *B. subtilis* whether the Gabija addition provides a quantitative fitness advantage — an advantage this corpus proposes but does not establish. [src: phage_defense_arsenal]
-- Cross-reference defense syndromes and prophage burden with NCBI isolation-source metadata or AlphaEarth embeddings to test whether habitat-specific defense architectures explain variation not captured by phylum. [src: phage_defense_arsenal]
-- Revisit prophage-proximal AMR fitness costs as fitness-browser coverage expands, including all available genomes from Klebsiella pneumoniae, Acinetobacter baumannii, Pseudomonas aeruginosa, and Escherichia coli. [src: prophage_amr_comobilization]
-- Use PF13250/DUF4041 plus PF13455 gene-order and sequence-profile rules to distinguish complete SNIPE architectures from divergent or non-SNIPE DUF4041 proteins, then test whether SNIPE prevalence and accessory status remain at 4,572 clusters and 86.7% accessory-or-singleton after refinement. [src: snipe_defense_system]
-- Generate ManYZ and SNIPE mutant fitness and phage-challenge measurements in *Klebsiella* and other phage-therapy targets, testing whether transporter preservation produces the predicted resistance-versus-metabolic-cost trade-off; the report notes this would require new mutant libraries in natural SNIPE-carrying strains such as *K. pneumoniae* NCTC9140 or HS11286. [src: snipe_defense_system]
-- Use NMDC longitudinal samples, if available, to test whether prophage burden changes over time within the same site, since the reported environmental correlations are cross-sectional and within-site temporal change remains untested. [src: prophage_ecology]
-
-## [[concepts/phage-therapy-evidence-translation|Translating Phage Host-Range Evidence into Patient-Specific Therapy]]
-
-- Match the five-phage and eight-phage designs against raw UC Davis isolates using adsorption, killing-curve, resistance-frequency, burst-size, and titer assays to determine patient-isolate coverage rather than extrapolating from the 188-strain PhageFoundry panel. [src: ibd_phage_targeting]
-- Query INPHARED and IMG/VR for Hungatella hathewayi, Flavonifractor plautii, and Mediterraneibacter gnavus, then validate candidate host assignments and lytic activity experimentally to resolve the three gut-anaerobe coverage gaps. [src: ibd_phage_targeting]
-- Add AIEC strain diagnostics and pks, Yersiniabactin, Enterobactin, and other strain-level markers to patient-matched susceptibility models to test whether phylogroup and virulence-gene status improve Escherichia coli cocktail selection. [src: ibd_phage_targeting]
-- Prospectively follow patients every 3–6 months with metagenomics, qPCR, ecotype reassignment, bile-acid measurements, and phage-resistance assays to test whether the proposed reassessment interval and five-fold Mediterraneibacter gnavus trigger predict clinically relevant state transitions. [src: ibd_phage_targeting]
-- Perform controlled longitudinal phage or hybrid-intervention studies with target abundance, metabolomics, resistance, and clinical outcomes to distinguish phage-mediated causality from the modest endogenous-phage associations observed in HMP2. [src: ibd_phage_targeting]
-- Compare direct phage targeting, GAG-degrading enzyme inhibitors, bile-acid co-therapy, and engineered-phage approaches in patient-derived communities to determine whether hybrid treatment can address phage gaps without worsening bile-acid coupling costs. [src: ibd_phage_targeting]
-- Document the PhageFoundry matrix layout — whether the reported tested pairs cover every strain × phage combination implied by the reported strain and phage counts, and which pairs went untested — and re-derive the coverage percentages from the documented matrix before any of them is used as a design figure. [src: discoveries, ibd_phage_targeting]
-- Test whether Klebsiella strains carrying both the DUF4041/SNIPE annotation and ManX-family PTS domains are measurably harder to lyse, which would convert an annotation co-occurrence into a therapy-relevant defence effect. [src: discoveries]
-- Carry the bile-acid coupling cost annotation — the per-target ecological-cost measure the project adopted in place of metabolic-coupling cost — onto every actionable Tier-A target with per-patient bile-acid panels, and test the *Anaerostipes caccae* substrate case directly in co-culture or a defined community, to settle whether cocktail-driven pathobiont depletion erodes butyrate supply. [src: ibd_phage_targeting]
-
-## [[concepts/phb-granule-ecology|Polyhydroxybutyrate pathway ecology, genome size, and horizontal transfer]]
-
-- Reconstruct a directly aligned phaC gene tree and test gene-tree/species-tree incongruence to distinguish horizontal acquisition from lineage sorting or annotation error. [src: phb_granule_ecology]
-- Apply phylogenetic logistic regression or phylogenetic independent contrasts to the 27,690-species pangenome table to test whether environmental variability predicts phaC presence after shared ancestry and genome size are controlled. [src: phb_granule_ecology]
-- Map PF00561 to Abhydrolase_1 and PF07167 to PhaC_N, then classify the 11,792 phaC clusters by PHA synthase class to test whether ecological distributions differ among synthase classes. [src: phb_granule_ecology]
-- Combine repeated environmental measurements with NMDC taxonomic abundances and PHB inference scores to test temporal variability directly rather than using point-in-time abiotic measurements. [src: phb_granule_ecology]
-- Reanalyze the AlphaEarth association after expanding embedding coverage beyond 83K/293K genomes and testing lineage-balanced sampling, asking whether the partial rho = -0.047 association is reproducible across underrepresented clades. [src: phb_granule_ecology]
-- Use genome-quality filtering and independent pathway evidence to test whether the 46.5% precursors-only category reflects genuine partial PHB capability or pleiotropic phaA/phaB metabolism. [src: phb_granule_ecology]
-- Test whether environmental associations are stronger for PHB and other specific functional modules than for whole-genome gene content by combining lineage-balanced pangenomes, COG functional categories, direct environmental metadata, and nonlinear or phylogenetically informed models. [src: ecotype_analysis]
-- Apply the prophage study’s constrained, genome-size-stratified module-enrichment design to PHB and other accessory pathways, asking whether pathway-specific environmental associations persist after matched host phylogeny and genome-size controls. [src: prophage_ecology]
-- Use plant-compartment genomes to test whether PHB prevalence and phaC core/accessory status differ after matching genome size, phylogeny, and metadata quality, rather than treating plant association as a homogeneous environmental category. [src: plant_microbiome_ecotypes]
-- Compare direct mobile-element annotations with phaC gene-tree incongruence across matched genome- and genus-level analyses to determine whether transfer signals change with aggregation scale. [src: plant_microbiome_ecotypes]
-- Apply the pending T4SS–CAZy synteny permutation test, Node_4915 BLAST validation, housekeeping-gene null baseline, and biome-enrichment factorization to determine whether the observed integrative-transfer signal is robust; then test the resulting transfer signatures against phaC neighborhoods without treating GT2 as a direct proxy for PHB. [src: t4ss_cazy_environmental_hgt]
-- Use the full 64-dimensional AlphaEarth embeddings, rather than variance alone, with dimensionality reduction to map PHB+ versus PHB- species in environmental space. The aim is to find the specific environmental axes that separate them and to test whether any environmental signal survives beyond the variance metric, which genome size confounds. The report proposes this; it is not a reported result. [src: phb_granule_ecology]
-- Use the NMDC `study_table` ecosystem columns (ecosystem, ecosystem_category, ecosystem_type, ecosystem_subtype, specific_ecosystem) and the `env_triads_flattened` ENVO terms to classify NMDC samples in more detail. This would test whether PHB inference scores track ecosystem type beyond point-in-time abiotic variables. The report proposes this; it has not been done. [src: phb_granule_ecology]
-
-## [[concepts/phenotype-database-coverage-bias|Coverage and Study Bias in Microbial Phenotype Databases]]
-
-- Apply GCA accession matching to BacDive and GTDB records, then quantify whether recovered species alter feature-level coverage and the Gram-stain, urease, and catalase associations. [src: bacdive_phenotype_metal_tolerance]
-- Use PGLS, meaning phylogenetic generalized least squares, or phylogenetic PCA on the matched 3,994-species set to test whether phenotype associations persist after phylogenetic signal is removed. [src: bacdive_phenotype_metal_tolerance]
-- Reweight or stratify analyses by phenotype-test coverage and taxonomic representation, then test whether model rankings and exact effect estimates change when well-studied lineages cannot dominate. [src: bacdive_phenotype_metal_tolerance]
-- Replace the composite score with per-metal scores and use within-class regression to test whether catalase predicts copper, urease predicts nickel, and H₂S predicts zinc, copper, or cadmium tolerance. [src: bacdive_phenotype_metal_tolerance]
-- Add BacDive machine-learning-predicted phenotypes and compare them with experimentally recorded phenotypes to determine whether expanded coverage introduces model-dependent bias. [src: bacdive_phenotype_metal_tolerance]
-- Assemble urease-positive and urease-negative organisms from the same taxonomic classes and test them under nickel and other metals with RB-TnSeq, meaning random barcode transposon sequencing, to distinguish nickel-specific effects from general lineage differences. [src: bacdive_phenotype_metal_tolerance]
-- Expand direct Fitness Browser–BacDive validation across Gram-positive and Gram-negative organisms, urease-positive organisms, multiple oxygen-tolerance states, anaerobes, and balanced metal panels to determine whether database associations reproduce in directly measured metal-fitness data. [src: bacdive_phenotype_metal_tolerance]
-- Reanalyze the 172-species ecotype set with alternative environmental distances and direct metadata, then test COG functional categories and ecotype-cluster gene content to determine whether the weak whole-genome environmental signal masks subset-specific associations. [src: ecotype_analysis]
-- Scale the ecotype-functional analysis from the 15-species sample to all 456 eligible species, overlay core-genome phylogenies, and compare KMeans with HDBSCAN to test whether COG differentiation persists after cluster geometry and lineage structure are addressed. [src: ecotype_functional_differentiation]
-- Characterize the unannotated S-category genes with AlphaFold or domain analysis and relate them to phenotype databases, testing whether annotation missingness is concentrated in ecotype-specific functions. [src: ecotype_functional_differentiation]
-- Estimate rarefaction curves across multiple species-per-genus thresholds in MicrobeAtlas and test whether metal-type coefficients stabilize as pangenome coverage increases. [src: microbeatlas_metal_ecology]
-- Recompute community-weighted metal diversity after relating covered-read fraction to the estimate, and subdivide heterogeneous aquatic categories into marine, freshwater, and saline environments. [src: microbeatlas_metal_ecology]
-- Fit a sparse or subsampled full PGLMM using GTDB-tree covariance to test whether plant-compartment and host associations persist after lineage structure is modeled, and expand tree coverage for the 47 currently unrepresented candidate species. [src: plant_microbiome_ecotypes]
-- Compare pangenome-derived and MGnify-derived plant associations after harmonizing genus, genome, and environmental detection units; test whether the 11.7% Jaccard overlap reflects sampling coverage, taxonomic resolution, or genuine ecological differences. [src: plant_microbiome_ecotypes]
-- Validate plant marker panels with transcriptomics and condition-specific experiments, testing whether dual-nature marker sets are co-expressed rather than merely co-occurring in larger genomes. [src: plant_microbiome_ecotypes]
-- Recompute BacDive utilization-based features after restricting to explicit `+`/`-` tests and tracking `produced` and `+/-` entries separately, then test whether metabolite-breadth and enzyme-breadth associations with metal tolerance change. [src: pitfalls, bacdive_phenotype_metal_tolerance]
-- Rerun the BacDive–metal-tolerance bridge with the GCF→GCA fallback used for 6,066 species in another project, and report post-matching sample size and power for the heavy-metal-isolate and metal-utilization comparisons before interpreting them. [src: gene_function_ecological_agora, bacdive_metal_validation, pitfalls]
-- Test the host-associated versus environmental metal-score difference (d=+0.14) within phyla and with genome size or annotated-cluster count as a covariate, to determine whether the proposed genome-size confounder accounts for it. [src: discoveries]
-
-## [[concepts/phylogenetic-confounding-of-pangenome-associations|Phylogenetic Confounding of Pangenome Associations]]
-
-- Use the existing species-level openness, AMR-count, and taxonomic data with phylogenetic generalized least squares (PGLS), a regression method that models covariance among related species, to test whether the openness–AMR association remains after accounting for shared ancestry. [src: amr_pangenome_atlas]
-- Combine the pangenome species table with a species phylogeny and fit within-phylum hierarchical models to ask whether the positive associations in 8/10 phyla share a common slope or instead arise from lineage-specific processes. [src: amr_pangenome_atlas]
-- Reanalyze the six-category environmental comparison using taxonomic matching or lineage-stratified permutation tests to determine whether the clinical, soil, plant, aquatic, and animal contrasts persist after controlling for uneven taxonomic sampling. [src: amr_pangenome_atlas]
-- Extend this matching to the 14,723-species environmental-resistome dataset and test whether the five significant within-phylum effects and 20 significant within-family effects remain under balanced sampling and explicit phylogenetic models. [src: amr_environmental_resistome]
-- Add environmental metadata and AlphaEarth embeddings for the currently under-covered genomes, then use phylogeny-aware partial association analyses to test whether environmental diversity predicts AMR count independently of lineage. [src: amr_pangenome_atlas]
-- Estimate AMR gene gain and loss rates on a dated or calibrated species phylogeny, and test whether pangenome openness predicts transition rates rather than only present-day AMR counts. [src: amr_pangenome_atlas]
-- Stratify the openness-versus-environment and openness-versus-phylogeny analyses by gene function, auxiliary fraction, Heap's law alpha, and pangenome fluidity to test whether the null result reflects an overly coarse openness metric. [src: pangenome_openness]
-- Recompute the prophage-density–AMR-breadth association using dedicated prophage predictors, base-pair distances, all available genomes, and explicit phylogenetic models to distinguish shared ancestry, broad mobile-element propensity, and phage-mediated transfer. [src: prophage_amr_comobilization]
-- Within the 1,305-species AMR dataset, subsample species with more than 500 genomes and fit phylogeny-aware models to test whether within-species AMR Mantel signals and non-core/core contrasts persist without computational-cap and prevalence-variance artifacts. [src: amr_strain_variation]
-- Curate collection dates and isolation sources, then repeat AMR ecotype–environment tests with balanced within-species sampling to distinguish ecological structure from lineage and metadata coverage. [src: amr_strain_variation]
-- The report proposes applying phylogenetic generalized least squares (PGLS) or phylogenetic principal component analysis (PCA) to the species-level BacDive phenotype and metal-tolerance-score table. Formally removing phylogenetic signal before testing would show whether any phenotype–metal association survives. [src: bacdive_phenotype_metal_tolerance]
-- Profile per-metal fitness for urease-positive versus urease-negative bacteria within one taxonomic class, ideally Gammaproteobacteria, to test whether urease-positive organisms are specifically nickel-tolerant rather than generally metal-tolerant. [src: bacdive_phenotype_metal_tolerance]
-- Use organisms with many AMR genes (Cup4G11: 77, BFirm: 50) to test whether resistance mechanism predicts fitness cost within a single genetic background, which controls for between-organism phylogenetic differences. This comparison is proposed in the report, not completed. [src: amr_fitness_cost]
-- Run per-genus enrichment on the genus-clumped Bacillota_B anchor cohort to separate genus-specific lineage-marker OGs from OGs that recur across multiple subsurface-specialist genera. [src: bacillota_b_subsurface_accessory]
-- Add genomes from the far stratum (>0.05 branch distance) and generate new co-fitness measurements for the two excluded Ralstonia organisms, which currently have zero co-fitness data in the Fitness Browser. This would test whether cofit-pair phi exceeds the background expected from shared ancestry. [src: cofitness_coinheritance]
-- Fit a fully phylogeny-aware mixed model, such as the phylum-and-family binomial mixed model already used for H1, to the lanthanide H2 soil/sediment enrichment, which currently relies on within-phylum stratification. [src: lanthanide_methylotrophy_atlas]
-- Repeat the niche-breadth PGLS on NCBI, SILVA-based 16S and alternative GTDB-release trees, and fit the proposed Poisson or negative-binomial MCMCglmm in the reverse direction, to test tree and error-model sensitivity of the metal-type coefficient. [src: microbeatlas_metal_ecology]
-- Apply PGLS or phylogenetic PCA to the 28-organism cross-resistance conservation table to test whether conservation survives once phylogenetic non-independence is modelled. [src: metal_cross_resistance]
-- Join GTDB taxonomy to the pathway–openness species table for full phylum-level stratification and compute independent contrasts, to test whether the positive direction in 13 of 18 genera reflects a general evolutionary dynamic. [src: pathway_capability_dependency]
-- Report the M19 Pfam-family cluster-bootstrap confidence intervals for per-leaf Sankoff Cohen's d alongside a PIC-based sensitivity analysis, to test whether the bootstrap captures the non-independence that the unimplemented PIC correction was meant to control and whether conclusions change. [src: gene_function_ecological_agora]
-- Build within-species core-genome trees for ecotype clusters, including *Salmonella* and *Phenylobacterium*, and test environment–cluster associations conditional on that phylogeny to separate adaptive ecotypes from demographic subpopulations. [src: ecotype_functional_differentiation, metabolic_capability_dependency]
-- Within human-associated species such as *Klebsiella* and *Enterococcus*, condition environment–gene-content tests on lineage and region to test whether embedding associations are epidemiological rather than ecological. [src: ecotype_env_reanalysis]
-- Fit a sparse-approximation or species-subsampled PGLMM on the GTDB tree for the 14 plant markers and the 50 novel OGs. This would test whether the 3 species-level and 5 cassette-level markers keep their tiers under branch-length covariance rather than genus clustering. [src: plant_microbiome_ecotypes]
-- Repeat within-genus label shuffling with more than 200 permutations and correction across the 15 markers, to settle whether T3SS is species-level robust or marginal. [src: plant_microbiome_ecotypes]
-- Run the planned phylogeny-versus-ecology variance decomposition on the 17-marker compartment profiles to separate the ~6% location effect from lineage composition. [src: plant_microbiome_ecotypes]
-- Run a partial PERMANOVA on prophage module composition with phylogeny, genome size and environment fitted together, to estimate environment's unique variance. [src: prophage_ecology]
-- Fit a phylogenetic mixed-effects model with GTDB-tree covariance to the defense-arsenal data, to formally test a phylogenetically independent arms race beyond categorical phylum control. [src: phage_defense_arsenal]
-- Apply phylogenetic logistic regression to the PHB granule associations to test whether they persist after accounting for shared ancestry. [src: phb_granule_ecology]
-- Apply PGLS or phylogenetic logistic regression with the GTDB species tree to *Pseudomonas_E* lifestyle–pathway associations, to test whether lifestyle signal survives the subgenus divide. [src: pseudomonas_carbon_ecology]
-- Test the ipdC soil reversal with more ipdC carriers or with a model that tolerates quasi-complete separation, so that the failed phylum + soil model (Model 3) can be estimated. [src: pgp_pangenome_ecology]
-
-## [[concepts/pooled-run-pseudoreplication-and-metadata-label-noise|Pooled sequencing runs complicate the statistical unit and metadata assignment]]
-
-- Recover the complete set of biosamples and their contribution weights for the 1,067 pooled runs, then fit weighted or hierarchical models to test whether representative-biosample assignment changes effect estimates. [src: euk_in_prok_correlates]
-- Compare `MIN(biosample_id)` labels with alternative pooled labels, such as majority environment or contribution-weighted environment, and quantify how much metadata-label noise changes association strength. [src: euk_in_prok_correlates]
-- Reanalyze the eukaryotic-fraction models at the run level with cluster-robust or hierarchical uncertainty, using pooling structure as a grouping variable, to determine whether conclusions remain stable without biosample pseudo-replication. [src: euk_in_prok_correlates]
-- Validate the run-to-biosample-to-study joins against explicit parent-child key audits and unresolved-record counts, asking whether the reported 99%+ linkage rate hides systematic failures among pooled or unusually structured records. [src: euk_in_prok_correlates]
-- Rerun the soil–freshwater genus contrasts with study- or site-level blocking, or with cluster-aware compositional models, to test how many of the 83 genera stay significant once non-independence is modelled. [src: enigma_carbon_census_1]
-- Refit the IBD serology–metagenomics associations with mixed-effects models across visits, and report how unbalanced visit counts affect estimates compared with subject-level aggregation. [src: ibd_phage_targeting]
-- Apply a sensitivity analysis like the clay-compartment one to pooled NMDC runs: drop runs whose constituent biosamples have discordant metadata and test whether eukaryotic-fraction associations hold. [src: clay_confined_subsurface, euk_in_prok_correlates]
-
-## [[concepts/provenance-aware-resource-discovery|Provenance, scale, and currency must be exposed during resource discovery]]
-
-- Compare `nmdc.metadata` and `nmdc.ncbi_biosamples` with live upstream record counts using external API calls, and ask how much completeness lag each resource has. [src: nmdc_context_audit]
-- Add provenance, authority, tenant, object-count, and `max(committed_at)` fields to inventory output, then test whether users can identify the appropriate NMDC-related resource without opening separate documentation. [src: nmdc_context_audit]
-- De-duplicate dotted and underscore database aliases before inventory iteration, then verify whether reported resource counts and cross-tenant links become consistent. [src: nmdc_context_audit]
-- Apply the proposed documentation and tooling fixes and measure subsequent NMDC project resource selection time and reuse patterns to test whether better context reduces selection errors. [src: nmdc_context_audit]
-- Extend the provenance-audit method to other overloaded KBase Data Lakehouse labels and ask whether the same combination of name collisions, tenant separation, scale traps, and hidden currency recurs. [src: nmdc_context_audit]
-- Join the 129,823 PaperBLAST–Fitness Browser cross-references to resource cards, then test whether exposing source, text-mining coverage, and phenotype linkage changes selection of literature-to-fitness resources. [src: paperblast_explorer]
-- Compare PaperBLAST’s PMC-derived coverage with curatedgene, GeneRIF, and SwissProt-only annotations to quantify which missing-literature patterns reflect access limitations versus genuinely unstudied proteins. [src: paperblast_explorer]
-- Build live resource cards that record dotted and fallback namespace, tenant, access surface, schema-discovery time, row/object counts, and `max(committed_at)`, then test whether the cards prevent duplicate aliases and invalid historical references. [src: pitfalls]
-- Evaluate identifier bridges using genus consistency and assembly-accession checks, and quantify how many cross-resource links remain valid after synonymy and taxonomy-version reconciliation. [src: pitfalls]
-- Re-run the soil-frontier analysis with spatial blocking and leverage diagnostics to decompose negative out-of-sample R² into distributional shift, outliers, and true unpredictability; report rarefaction-corrected GDI, biome bootstrap 95% CIs, and 16S-sample-adjusted pH-bin comparisons to distinguish sampling gaps from completeness or assembly gaps. [src: soil_frontier_genomics]
-- Re-ingest the current WoM or Northen laboratory dataset, record its snapshot and access path, and test whether consumption actions are present and whether the 2018 production-only patterns persist. [src: webofmicrobes_explorer]
-- Add curated WoM compound-to-ModelSEED and GapMind pathway-to-metabolite bridges, preserving exact versus formula-only confidence, then test whether metabolite-production links support reproducible gene-fitness analyses. [src: webofmicrobes_explorer]
-- Re-run the atlas's `build_inventory.py` and `data_volume.py` at the next ingest milestone and join the output to per-table `max(committed_at)`. Then test whether static-inventory lag and undocumented databases, such as the PhageFoundry database-count mismatch, are caught automatically. [src: berdl_data_atlas, discoveries]
-- Reconcile across-tenant duplicates in two places: UniProt entries shared by refdata and kbase, and genome records shared by ENIGMA genome-depot and SDT tables. Then report unique-entity counts alongside row totals. [src: berdl_data_atlas]
-- Re-count the NMDC metabolomics, proteomics, and lipidomics layers from the live cluster to replace the agent-memory figures. Add a field that distinguishes hosting resource from upstream authority for GO, EC, and Rhea terms. [src: berdl_data_atlas, nmdc_context_audit]
-- Audit ENIGMA CORAL for registered samples with no linked assay processes beyond the SSO tubes, and expose ingestion status on resource cards. [src: discoveries]
-- Compare cluster identifiers in the partial `kbase_uniref*` tables with the `refdata_uniref*_2026_01` cluster tables. This would quantify record-level overlap, and the comparison could then be used to label each collection's role (sample versus release) on resource cards. [src: pitfalls, berdl_data_atlas]
-- Add an empty/sampled/partial flag to resource cards. Test it on PlanetMicrobe `project` and `library`, the `protect_genomedepot` sampled tables, and the Phenix structural-biology tables. [src: pitfalls]
-- Index the PhageFoundry strain-modelling tables alongside the GenomeDepot browsers in discovery tooling. Then check whether projects reach the experimental phage-host data without manual discovery. [src: pitfalls, snipe_defense_system]
-
-## [[concepts/proxy-assays-for-community-state-assignment|Cheap Proxies Do Not Yet Substitute for Metagenomic Community-State Assignment]]
-
-- Run the proposed 4–6-species qPCR panel (*F. prausnitzii*, *P. copri*, *P. vulgatus*, *B. fragilis*, *M. gnavus*) and metagenomics on the same specimens in a prospective cohort across timepoints, reporting per-patient agreement on the same footing as the 41 % (9/22) covariate figure — this closes the gap that the panel currently rests on a single patient's 14× *M. gnavus* expansion [src: ibd_phage_targeting].
-- Refit the covariate classifier with an all-CD cohort held out before training rather than scored after pooled cross-validation, to test directly whether the AUC 0.80 / 41 % gap is fully accounted for by `is_ibd` becoming constant and predictions collapsing to E1 for 19/22 patients [src: ibd_phage_targeting].
-- Test whether Montreal location and medication class — cross-tabulated in `NB02_ucdavis_ecotype_x_clinical.png` but absent from the minimal classifier's {`is_ibd`, `sex`, `age`} — carry per-patient ecotype signal within an all-CD cohort, and whether the covariates ranked in `NB03_feature_importance.png` retain importance once `is_ibd` is dropped [src: ibd_phage_targeting].
-- Ask whether the individual panel species behave as per-patient markers under the criteria used in [[concepts/functional-marker-validation]], since a marker that tracks ecotype only in group averages would reproduce the covariate failure mode in which an E1-vs-E3 distinction is what goes missing [src: ibd_phage_targeting].
-
-## [[concepts/reference-strain-representativeness|Laboratory Reference Strains May Not Represent the Populations They Are Used to Model]]
-
-- Repeat the inhibition and carbon utilization assays against PAO1 and 3–5 mucoid clinical PA isolates from the PROTECT collection, whose results are not reported; this is the listed analysis that would close the gap between the ExoU+ assay background and the ExoS+ majority, converting a genotype-frequency argument into measured inhibition [src: cf_formulation_design].
-- Characterize the 15 PROTECT PA strain groups for virulence factors (T3SS effectors, exotoxins), biofilm formation capacity, and antibiotic resistance profiles, and correlate these with the 1,358-gene accessory genome that distinguishes the largest from the smallest strain group; these associations remain untested, and would show whether reference-strain divergence tracks accessory gene content rather than single effector loci ([[concepts/pangenome-integration]]) [src: cf_formulation_design].
-
-See [[summaries/cf_formulation_design__REPORT]] for the project this concept draws on, and [[concepts/genetic-perturbation-coverage-bias]] for the related problem of which organisms get assayed at all.
-
-## [[concepts/research-attention-inequality|Research-Attention Inequality and Functional Darkness]]
-
-- Compare PaperBLAST coverage with the full SwissProt and curated annotation sets using capture–recapture or stratified coverage analysis to test how many apparently dark families are dark because of missing PMC linkage rather than absent functional knowledge. [src: paperblast_explorer]
-- Recompute organism- and gene-level Lorenz curves after formal taxonomy normalization and stratification by domain, pathogen status, and environmental origin to test whether the measured inequality is driven by classification uncertainty or research selection. [src: paperblast_explorer]
-- Use MMseqs2 clusters at multiple identity thresholds and compare them with curated functional annotations to test whether the 5,218 literature-free multi-member families remain dark under alternative family definitions. [src: paperblast_explorer]
-- Link the 129,823 VIMSS cross-references to Fitness Browser phenotypes and prioritize dark families with experimental fitness evidence for targeted functional characterization. [src: paperblast_explorer]
-- Compare literature coverage between the 28,017 costly-plus-conserved genes and the 86,761 neutral-plus-conserved genes, then test whether dark families with condition-dependent fitness evidence are disproportionately conserved or burdened. [src: core_gene_tradeoffs]
-- Cross-tabulate the 5,218 PaperBLAST literature-free families with the 57,011 annotation-dark genes and their fitness, essentiality, and Bakta status to separate literature gaps from annotation gaps and identify experimentally actionable families. [src: paperblast_explorer, functional_dark_matter]
-- Cross-tabulate costly-plus-dispensable genes with PaperBLAST-dark families, mobile-element annotations, and condition-specific phenotypes to test whether literature-free families are enriched for recently acquired, experimentally consequential genes. [src: costly_dispensable_genes]
-- Sample full-text and paywalled literature outside PubMed Central, then estimate false-negative rates for text-mined gene–paper links to quantify how much open-access availability contributes to the observed attention inequality. [src: paperblast_explorer]
-- Cross-tabulate literature-free families with the 4,273 T1 Void and 22,500 T4 Penumbra genes, then test whether the 29 of 47 fitness–environment-concordant clusters are enriched for PaperBLAST-dark families after controlling for family size. [src: discoveries]
-- Cross-tabulate T1 Void membership against the true-knowledge-gap hypothesis status for each dark gene to explain why the two zero-evidence categories differ in size. [src: functional_dark_matter]
-- Obtain Bakta status for the 17,479 unlinked dark genes and test whether the archaeal share of truly dark genes persists once they are included. [src: truly_dark_genes]
-- Search literature sources beyond PaperBLAST for SigU (CCNA_02977), given the PaperBLAST false-negative rate estimated for *Caulobacter* lipid A genes, and run targeted SigU-induction RNA-seq to test whether it drives the late cohort. [src: caulobacter_fur_lipida_loss]
-
-## [[concepts/resistance-island-coinheritance|Resistance-Island Co-inheritance and Mechanistic Linkage]]
-
-- Use the 1,517 island records together with genome assemblies and genomic-context mapping to plasmids, chromosomes, integron boundaries, and insertion sequences; determine which islands are physically linked and which are lineage-level co-occurrence patterns. [src: amr_strain_variation]
-- Apply geNomad or PHASTER to the KBase Data Lakehouse genomes and use scaffold sequences for base-pair-resolution distances; test whether strict prophage proximity, rather than contig co-occurrence, predicts AMR accessory status. [src: prophage_amr_comobilization]
-- Combine island membership with curated exposure metadata and phylogeny-aware models; test whether multi-mechanism islands are co-selected under shared antimicrobial environments rather than merely inherited together. [src: amr_strain_variation]
-- Integrate resistance-island genes with virulence-factor profiles and metabolic pathway variation; test whether island composition predicts host-associated phenotypes or fitness beyond lineage background. [src: amr_strain_variation]
-- Apply perturbation or competition experiments to representative multi-mechanism islands; test whether linked resistance genes produce additive, synergistic, or independent protection across drug classes. [src: amr_strain_variation]
-- Use the reported phi coefficients with fitness and genomic-context data in predictive models; test whether high co-inheritance predicts future AMR gene co-acquisition. [src: amr_strain_variation]
-- Revisit fitness-cost comparisons as fitness-browser coverage expands, and separate prophage, plasmid, and integrative-conjugative-element mobilization in the same genomes. [src: prophage_amr_comobilization]
-- Stratify physical-island and co-selection analyses by the environmental categories and mechanism profiles reported in the 293K-genome resistome dataset; test whether clinical, soil, and aquatic contexts predict distinct island architectures after phylogenetic control. [src: amr_environmental_resistome]
-- Reclassify island genes with CARD ARO mappings and test whether the clinical-versus-environmental core-fraction contrast persists after separating antibiotic resistance from metal and other stress-response genes. [src: amr_pangenome_atlas]
-
-## [[concepts/respiratory-capacity-and-nadh-load|Respiratory-chain dependence tracks reducing-equivalent load rather than substrate identity]]
-
-- Measure Complex I and NDH-2 deletion fitness in ADP1 on quinate, acetate, succinate, glucose, and lactate, using matched growth assays to ask whether fitness loss follows NADH-generating load rather than aromatic substrate identity. [src: aromatic_catabolism_network]
-- Measure NADH/NAD⁺ ratios across those carbon sources and test whether an NDH-2 deletion changes the predicted condition-specific respiratory requirement. [src: respiratory_chain_wiring]
-- Expand the condition panel with benzoate, catechol, vanillate, iron limitation, and respiratory inhibitors, then recompute co-fitness and condition-specific fitness to separate aromatic chemistry, iron demand, and respiratory load. [src: aromatic_catabolism_network]
-- Add PQQ biosynthesis, iron homeostasis, and respiratory-chain capacity constraints to the ADP1 FBA model, then compare predicted essentiality and flux with the observed defects in 10/13 Complex I operon subunits. [src: aromatic_catabolism_network]
-- Compare Complex I retention and NDH-2 complements across aromatic-degrading species using pangenome data and KO-based searches to test whether respiratory architecture predicts transferability of the NADH-load hypothesis. [src: aromatic_catabolism_network] [src: respiratory_chain_wiring]
-- Reanalyze pathway capability and fitness dependence with direct GapMind per-step gene assignments and matched non-laboratory conditions, testing whether respiratory-pathway completeness predicts NADH-load-dependent fitness rather than substrate category. [src: metabolic_capability_dependency]
-- Calibrate condition-specific pathway-importance thresholds against independently defined essentials, then test whether the resulting respiratory classifications reproduce NADH-load-dependent fitness in matched ADP1 assays. [src: pathway_capability_dependency]
-
-## [[concepts/runtime-budgeted-resampling-and-embedding|Resampling and Embedding Analyses Are Budgeted, Not Exact]]
-
-- Re-run a corpus bootstrap analysis twice with the same fixed seed: once at the recommended 250-400 resamples and once at a larger size. Compare interval endpoints for the key coefficients to measure whether the budget changes any interpretation [src: pitfalls].
-- Fit UMAP on several independent 20K subsamples of the 83K-genome embedding set. Compare how well the transformed full set preserves neighborhoods across fits, to quantify the layout variance the subsample shortcut adds [src: pitfalls].
-- Audit the source projects behind concept pages that rely on UMAP layouts or bootstrap intervals. Check whether those projects report subsample size, seed and metric; the digest does not settle this [src: pitfalls].
-
-## [[concepts/sample-size-aware-phenotype-consensus|Species-level utilization claims require sample-size-aware strain consensus]]
-
-- Extend the FW300-N2E3 crosswalk to additional isolates, including *Pseudomonas stutzeri* RCH2, and test whether BacDive utilization rates are reproducible across isolates rather than driven by the current strain composition. [src: fw300_metabolic_consistency]
-- Expand WoM–BacDive matching with InChIKey or CHEBI identifiers, then reassess whether the observed 8/58 BacDive coverage and 3/7 utilization rate change when nomenclature-based missed matches are reduced. [src: fw300_metabolic_consistency]
-- Reanalyze BacDive records with explicit per-strain consensus and sample-size thresholds, asking which utilization claims remain stable after duplicate records and low-n comparisons are separated. [src: fw300_metabolic_consistency]
-- Compare strain-resolved BacDive phenotypes with isolate-specific Fitness Browser and WoM data, asking whether species-level non-utilization predicts or obscures FW300-N2E3-specific growth and secretion. [src: fw300_metabolic_consistency]
-- Apply the ENIGMA identity-validation and condition-coverage checks to the expanded FW300 crosswalk, then test whether utilization consensus remains stable when predictions are evaluated across hundreds of genomes per condition rather than sparse strain anchors. [src: genotype_to_phenotype_enigma]
-- Extend BacDive matching with GCA accessions and use class-matched or phylogenetically blocked analyses to determine whether low-n phenotype associations persist after coverage and lineage imbalance are controlled. [src: bacdive_phenotype_metal_tolerance]
-- Expand the BacDive metal-utilization extraction beyond the 24 matched records, including MIC and growth-inhibition data where available, and test whether utilization conclusions remain stable after accession-based matching and explicit per-strain consensus. [src: bacdive_metal_validation]
-- Use the AMR atlas presence/absence matrices and per-species ecotype summaries to test whether phenotype consensus changes across lineage-defined strain groups, and whether conclusions remain stable after restricting analyses to species with adequate isolation_source coverage. [src: amr_strain_variation]
-- Recompute the FW300-N2E3 BacDive rates after filtering to explicit +/- tests and tracking `produced` and `+/-` records separately, asking whether the 3/7 and 22/80 rates move once `produced` entries of the kind seen for indole are excluded. [src: pitfalls, fw300_metabolic_consistency]
-- Repeat the 499-genome GapMind conservation test on *Pseudomonas_E fluorescens_E* genomes, reporting per-pathway genome fractions and the clade actually matched to each reference isolate, and asking whether the utilization-relevant pathways behind the FW300 crosswalk are as variable as the amino-acid pathways of the 7-genome *G. sanguinis* pangenome. [src: cf_formulation_design]
-- Replace majority-vote species-level environment and plant-association labels with fraction-based summaries at a stated genome minimum, testing whether species currently collapsed into one category change the ecological comparisons. [src: pseudomonas_carbon_ecology, plant_microbiome_ecotypes]
-
-## [[concepts/sampling-depth-and-downsampling-effects|Sampling Depth and Downsampling Effects]]
-
-- Use the same species and genome universe to compare diversity-maximizing downsampling with full-genome extraction, using matched distance calculations, then test whether sampling strategy or genome-set composition explains the change from 0.003 to 0.081 and the reported 27x difference. [src: ecotype_env_reanalysis]
-- Add genome count as a covariate to the species-level correlation model, then test whether unequal sampling depth inflates correlations in species with more genomes. [src: ecotype_env_reanalysis]
-- Use the complete species-by-genome table and a missingness model, such as logistic regression or inverse-probability weighting, to test whether genome count, environment category, and distance structure predict NaN status. [src: ecotype_env_reanalysis]
-- Recalculate correlations after matched-depth downsampling and full-genome extraction, then test whether the missingness-rate difference and the 27x overall correlation discrepancy persist. [src: ecotype_env_reanalysis]
-- Recompute correlations after matched-depth downsampling across species, then test whether the environmental-versus-human-associated comparison remains null when statistical power is balanced. [src: ecotype_env_reanalysis]
-- Analyze transport, secondary-metabolism, and other functional gene subsets with identical downsampling and extraction settings, then test whether whole-genome Jaccard distances mask sampling-depth or ecological effects. [src: ecotype_env_reanalysis]
-- Replace majority-vote categories with structured ENVO terms from env_broad_scale and repeat group, continuous-fraction, and missingness analyses, testing whether finer environmental ontology changes the null result or group-dependent loss. [src: ecotype_env_reanalysis]
-- Reassess species with NaN correlations using alternative missing-data and minimum-sample thresholds, and model NaN outcomes jointly with environment category, genome count, and phylogeny to test whether the higher Environmental NaN rate changes the group comparison. [src: ecotype_env_reanalysis]
-- Compare AlphaEarth geographic signal with independent epidemiological and ecological metadata for species such as Klebsiella or Enterococcus, testing whether embedding structure reflects regional epidemiology rather than ecological differentiation. [src: ecotype_env_reanalysis]
-- Using the same matched genomes, compare AlphaEarth distances with direct environmental metadata and test whether COG categories such as V-Defense and L-Mobile reveal ecological effects hidden at the whole-genome level. [src: ecotype_analysis]
-- Reanalyze the 172 species with sufficient environmental and phylogenetic data using alternative embedding distances and direct environmental metadata, then test COG subsets and ecotype-cluster gene content to determine whether ecological effects are localized rather than genome-wide. [src: ecotype_analysis]
-- Recalculate openness using auxiliary fraction, Heap's law alpha, and pangenome fluidity on the matched genome universe, then test whether functional subsets or lifestyle interactions reveal relationships hidden by the single openness metric. [src: pangenome_openness]
-- Pair matched genome-set analyses with matched condition or functional-subset analyses, then test whether the observed correlation scale changes are attributable to sampling depth, condition coverage, or aggregation across heterogeneous gene functions. [src: core_gene_tradeoffs, ecotype_env_reanalysis]
-- Repeat the environmental-only ecotype analysis after excluding ambiguous coordinates and records classified as Other or Unknown, then test whether the environment–gene-content relationship changes when spatial and harmonization uncertainty are reduced. [src: env_embedding_explorer]
-- Compare keyword harmonization with env_broad_scale on the 41.8% of records covered by the structured field, using matched genomes and identical downsampling to test whether classification uncertainty contributes to the correlation-scale discrepancy. [src: env_embedding_explorer]
-- Analyze transport and secondary-metabolism gene subsets with the same missingness diagnostics to test whether whole-genome Jaccard distances mask environment-specific associations. [src: ecotype_env_reanalysis]
-- Develop repeated ANI subsampling for species with >500 genomes, including *E. coli* and *K. pneumoniae*, then test whether Mantel-based phylogenetic signal estimated under the <=500 cap generalizes to mega-species. [src: amr_strain_variation]
-- Rerun the Alm 2006 HPK–TCS framings on nested genome subsets between 207 and 18,989, then test whether the drop from r ≈ 0.74 tracks sample size, substrate heterogeneity, or tree-rank granularity. [src: gene_function_ecological_agora]
-- Add deep genomes to the small subsurface anchor cohorts (n=9 or n=10), then repeat the pathway-completeness and OG-enrichment tests to see whether marginal, descriptive effects persist at adequate power. [src: clay_confined_subsurface, bacillota_b_subsurface_accessory]
-- Recompute B_std at the report's suggested intermediate 1–2% prevalence threshold and rerun the one-species-per-genus rarefaction, testing whether the metal-type effect that lost significance under the strict 5% filter (p = 0.092, 379 PGLS genera) is recovered when sparse-detection filtering and depth rebalancing are combined. [src: microbeatlas_metal_ecology]
-- Expand multi-genome species coverage for Mycobacteriaceae and Cyanobacteriia beyond 289 and 185 species, then retest T3a and T3b to see whether their positive correlations lift the confidence intervals off zero. [src: gene_function_ecological_agora]
-- Resequence or subsample ITS libraries to matched depth across replicates, then test whether within-group Bray–Curtis distances of 0.99–1.00 in Round 2 groups reflect sequencing depth or stochastic community assembly. [src: lignin_community_enrichment]
-- Build the multi-threshold species-per-genus rarefaction curve that the metal-ecology report names as its remaining gap. Refit S4 on the 527 genera with genome-size data, with and without log(genome size), to test whether the loss of log(n_species) significance in R6 reflects genome-size mediation or the change in genus sample. [src: microbeatlas_metal_ecology]
-- Control GDI for the number of 16S samples per pH bin and recompute it after rarefying to uniform 16S depth, testing whether the pH discovery bias of +0.8 units persists as an assembly or annotation gap. [src: soil_frontier_genomics]
-- Repeat the plant-compartment PERMANOVA with repeated per-species genome subsampling instead of top-3 exclusion, testing how much of the drop from R² = 0.527 to 0.072 reflects genome-rich species. [src: plant_microbiome_ecotypes]
-- Test whether the phage-defense arms-race pattern holds outside the 7,323-species ≥5-genome set, using presence-only calls for species with fewer genomes, to address the untested extrapolation to the full tree. [src: phage_defense_arsenal]
-
-## [[concepts/scale-dependent-mobile-element-associations|Scale-Dependent Mobile-Element Associations and Mobilization Inference]]
-
-- Apply geNomad or PHASTER to the KBase Data Lakehouse genomes and compare dedicated prophage calls with keyword/Pfam calls to quantify false positives, missed divergent prophages, and the contribution of phage-defense systems to the observed associations. [src: prophage_amr_comobilization]
-- Recompute AMR–prophage distances from scaffold sequences (scaffoldseq contig sequences) at base-pair resolution and test whether the threshold-dependent odds ratios persist when ordinal gene-position errors are removed. [src: prophage_amr_comobilization]
-- Analyze all available genomes from Klebsiella pneumoniae, Acinetobacter baumannii, Pseudomonas aeruginosa, and Escherichia coli to determine whether the local and species-level associations are robust to the 20-genomes-per-species sampling design. [src: prophage_amr_comobilization]
-- Partition prophage, plasmid, and integrative-conjugative-element signals and fit comparative models that test whether prophage density predicts AMR breadth independently of other mobile elements. [src: prophage_amr_comobilization]
-- Map the 1,517 resistance islands to plasmids, chromosomes, integron boundaries, insertion sequences, and prophage calls to determine which carriers explain tight AMR co-inheritance. [src: amr_strain_variation]
-- Revisit the fitness comparison as fitness-browser coverage expands, testing whether prophage-proximal and distal AMR genes differ in RB-TnSeq fitness effects. [src: prophage_amr_comobilization]
-- Stratify the mobile-element analysis by environment and clinical representation, then test whether prophage density predicts AMR breadth after accounting for environment, phylogeny, genome count, and other mobile elements. This would address the environmental confounding identified in the 14,723-species resistome analysis. [src: amr_environmental_resistome]
-- Replace keyword-based AMR mechanism labels with CARD ARO mappings and test whether prophage-density and resistance-island associations persist after separating antibiotic resistance from metal and other stress-response genes. [src: amr_pangenome_atlas]
-- Use the full Fitness Browser pangenome link table and antibiotic-stress conditions to test whether the apparently low laboratory cost of AMR genes generalizes to mobile, clinical-associated resistance and differs by prophage proximity. [src: amr_pangenome_atlas]
-- Perform fitness-matched permutations of the AMR cofitness neighborhoods, recompute cofitness separately in antibiotic and standard-growth conditions, and test flagellar knockouts and other conditionally dispensable gene classes; this would distinguish shared dispensability from regulatory coupling before using cofitness as functional support for mobilization hypotheses. [src: amr_cofitness_networks]
-- Apply the PSII-style Poisson baseline (atlas MGE-machinery rate and mean neighbor count) to the prophage–AMR gene windows and to the T4SS–CAZy ≤10 kb neighbourhoods, testing whether their associations exceed random MGE-neighbor expectation. [src: gene_function_ecological_agora, prophage_amr_comobilization, t4ss_cazy_environmental_hgt]
-- Rerun the deferred PUL and mycolic-acid neighborhood scans with a chunked or partitioned spatial join to test whether those cargo classes, like PSII, show no enrichment over the random baseline. [src: gene_function_ecological_agora]
-- Replace transposase/integrase singleton and MGnify aggregate proxies with direct geNomad predictions at genome level for plant-associated and non-plant genomes, testing whether the genus-level mobilome enrichment survives at genome scale. [src: plant_microbiome_ecotypes]
-- Run the housekeeping-gene null and synteny-threshold permutation for the T4SS–CAZy neighbourhoods, then test whether metal-resistance enrichment in GT2-neighbourhood MAGs persists against that null; separately test within-genome co-occurrence of metal resistance and T4SS in the geolocated MAGs rather than comparing marginal prevalences. [src: t4ss_cazy_environmental_hgt, metal_resistance_global_biogeography]
-
-## [[concepts/selection-on-outcome-leakage|Selection-on-outcome leakage in microbiome and genomic inference]]
-
-- Re-run the IBD ecotype analysis with held-out-species clustering and compare Tier-A membership, CLR-Δ estimates, and confidence intervals with the original 33-species list; determine which associations persist without direct feature reuse. [src: pitfalls]
-- Report the per-species leave-one-species-out refit outcomes for the whole battery rather than citing the *C. scindens* reversal alone; quantify how often significance, effect direction, and ecotype-specific estimates change. [src: pitfalls]
-- Cluster the same samples using pathways or EC numbers instead of taxa, then test taxon-level associations; determine whether a feature representation that is independent of the tested taxa reduces the leakage signal. [src: pitfalls]
-- Combine the four IBD sub-studies with at least 10 CD and 10 nonIBD samples using within-substudy contrasts and inverse-variance meta-analysis; compare the resulting candidates with the ecotype-derived list. [src: pitfalls]
-- Recalculate stability across the reported Jaccard values of 0.230 for E1 and 0.064 for E3 under alternative feature-holdout partitions; determine whether the observed instability is specific to the cited partitioning procedure. [src: pitfalls]
-- Extend the within-ecotype × within-substudy design beyond the three eligible (substudy × ecotype) cells and replicate the provisional single-study E3 Tier-A in a second cMD-IBD study that populates E3 with both CD and nonIBD; determine whether any ecotype-specific target survives a design in which the clustering and DA axes are disjoint. [src: ibd_phage_targeting]
-- Reconcile the 27x partial-correlation discrepancy by extracting downsampled and full-genome sets under the same pipeline, then test whether genome count and feature reuse jointly alter environmental-versus-human-associated comparisons. [src: ecotype_env_reanalysis]
-- Test whether COG functional categories and alternative environmental metadata reveal associations masked at whole-genome resolution without reusing features to define groups. [src: ecotype_analysis]
-- Reanalyze ecotype clusters with held-out COG categories and within-species phylogenetic controls; test whether the 170/257 significant COG contrasts persist independently of gene-content clustering and phylogenetic structure. [src: ecotype_functional_differentiation]
-- Replicate the ecotype framework in an external cohort to close the remaining gap named by adversarial review — 48.9 % cross-method agreement with no external replication — noting that the Jaccard gap is already closed by the permutation null (observed 0.104, empirical p = 0.000 over 200 permutations). [src: discoveries, ibd_phage_targeting]
-- Re-test the Metal Fitness Atlas phenotype associations against directly measured metal tolerance instead of genome-based scores; determine how much of the association survives when the predictor is not derived from the same genome. [src: bacdive_phenotype_metal_tolerance]
-- Reclassify fitness modules using the median core fraction, 1.000, instead of the mean, 0.886, and test whether the low-conservation "lab" class of nine modules remains distinct under the alternative threshold. [src: field_vs_lab_fitness]
-- Recompute the NMDC carrier–trait correlations with carrier genera excluded from the community trait score; quantify how much of the reported significance is compositional coupling. [src: functional_dark_matter]
-- Validate the 25 binary compartment markers on cohorts that are not defined by marker presence; determine whether the 64.4% compartment accuracy holds once the cohort labels are independent of the markers. [src: plant_microbiome_ecotypes]
-
-## [[concepts/shared-stress-versus-stressor-specific-fitness|Separating Shared Stress Responses from Stressor-Specific Fitness Requirements]]
-
-- Compare metal–choline chloride (ChCl) overlap with metal–NaCl overlap to separate chloride from osmotic confounding. Several Fitness Browser organisms already have ChCl experiments, though at different concentrations. The report assumes ChCl provides Cl⁻ without Na⁺/osmotic effects, but that assumption is untested here, and how fully ChCl isolates osmotic effects remains uncertain. Add matched KCl controls profiled with RB-TnSeq to test whether shared fitness signals track chloride, sodium, osmolarity, or the combined salt condition. This comparison is proposed, not completed. [src: counter_ion_effects]
-- Run the report's highest-impact proposed follow-up. This would be RB-TnSeq with matched metal chloride and metal sulfate concentrations in a single organism under identical growth conditions, removing the aerobic/anaerobic confound that limits the psRCH2 comparison. For copper, the most-tested metal, the proposed pair is CuCl₂ 0.5 mM versus CuSO₄ 0.5 mM in MR-1 or DvH. Zinc has already been tested as sulfate, so adding ZnCl₂ 0.2 mM against ZnSO₄ 0.2 mM in MR-1 would directly test the null. Cobalt is described as having the highest Cl⁻ load in the current data, so comparing CoCl₂ 0.1 mM with CoSO₄ 0.1 mM in DvH would test the mechanism. These are proposed conditions, not reported results, and each comparison should hold oxygen regime, media, and culture conditions identical. [src: counter_ion_effects]
-- Generate DvH NaCl dose-response data at 0.1, 1, 10, 100, and 500 mM to dose-match NaCl stress with the effective chloride delivered by metal salts. This would test whether the metal–NaCl correlation hierarchy changes with dose. These experiments are proposed, not reported as completed. [src: counter_ion_effects]
-- Use COG (Clusters of Orthologous Groups), KEGG, and PFAM annotations to formally test two predictions. The first is that shared-stress genes are enriched for envelope/transport functions; the second is that metal-specific genes are enriched for metal-binding/efflux. The test would also cover the proposed cell-envelope, DNA-repair, and ion-homeostasis categories. This enrichment remains a proposed test, not an established result. [src: counter_ion_effects]
-- Apply independent component analysis (ICA), a method that decomposes correlated measurements into latent components. Also run the metal–NaCl overlap analysis at the module level, using modules from the fitness_modules project. Whether metal-responsive modules overlap NaCl-responsive modules remains an open question. [src: counter_ion_effects] The metal-specificity analysis identified 0 metal-specific modules using per-module z-normalization. Its raw module-condition scale, however, differed from the precomputed z-scored profiles that identified 600 metal-responsive module records. Rerunning the comparison on the latter profiles would test whether the negative result is scale-dependent. [src: metal_specificity]
-- Reanalyze the 10,821 metal-important records with stricter and more permissive NaCl-importance thresholds. Normalize the n_sick rule for NaCl experiment count, for example SynE's 12 experiments versus 1–6 elsewhere. Combine this with condition-specific models using matched salt controls to quantify how classification rules affect the 39.8% shared-stress fraction. [src: counter_ion_effects, discoveries]
-- Resolve the metal-specificity locusId mismatches and repeat its classification across the excluded organisms. This would test whether attrition, and DvH's 608 non-metal experiments, change the shared-versus-specific balance and the essential-metal specificities. [src: metal_specificity, discoveries]
-- Recompute the counter-ion and atlas conservation statistics on identical organism, metal, and gene-record sets. This would resolve the reported manganese, zinc, and iron discrepancies, including those in the uncorrected baselines, and the cadmium/iron sign-change wording. [src: counter_ion_effects, metal_fitness_atlas]
-- Combine matched salt-control fitness profiles with functional annotation and expression measurements. This would test whether the 149 conserved, incompletely annotated metal-biology candidates are shared-stress or stressor-specific. Start with the digest's metal-specific candidates UCP030820, YebC, and DUF1043-YhcB. [src: metal_fitness_atlas, discoveries]
-- Apply PGLS or independent contrasts to the cross-resistance matrices, normalize metal concentrations relative to MIC, and add non-metal stress controls. This would determine whether positive cross-resistance reflects universal stress biology or conserved metal-pair chemistry. [src: metal_cross_resistance]
-- Map cross-resistance gene signatures with KEGG/PFAM across 27K species and compare them with matched salt-control profiles. This would test whether the three gene tiers predict metal-specific rather than merely shared-stress fitness. [src: metal_cross_resistance]
-- Separate the top 18 housekeeping amino-acid-biosynthesis genes from the ~370 condition-restricted genes in the FW300 metabolite data before Web of Microbes and Fitness Browser integration. This would test whether substrate-specific concordance improves once shared housekeeping fitness is removed. [src: fw300_metabolic_consistency]
-- Validate the metal-specificity classification against the Fitness Browser `specificphenotype` annotations. Also rerun it with the counter-ion threshold (fit < -1 without |t| > 4). Together these would test whether the 2.7x osmotic-overlap discrepancy is purely methodological. [src: metal_specificity]
-- Repeat the atlas conservation analysis using only genes important for metals but not for other stresses, as the atlas proposes. This would separate the core stress-response signal from metal-resistance gene evolution. [src: metal_fitness_atlas]
-- Fit the soil project's pending partial-correlation model (COG ~ Cr | Cu + Zn + Pb). Then compare the COGs that survive conditioning with the orthologs of fitness-defined metal-specific genes. This would test whether field metal associations separate into shared and metal-specific components as fitness data do. [src: soil_metal_functional_genomics]
-
-## [[concepts/silent-failure-modes-in-distributed-queries|Distributed Queries Can Return Plausible Empty Results Instead of Errors]]
-
-- Log the Spark Connect session identifier and the row count of each temporary view at the start of every join cell in long notebooks. This would measure how often a reconnection after a large full-table scan actually empties later joins, which is currently unquantified [src: pitfalls].
-- Record paired `/count` and `/query` responses, with retry timestamps, for databases queried cold and warm. This would turn the qualitative warm-up delay of "several minutes" into an observed distribution and would test whether `/count` reliably flags data that `/query` has not yet returned [src: pitfalls].
-- Build a lookup that maps S3 and Spark catalog error strings (`S3 access denied`, `403 Forbidden`, `Token denied`, `AccessControlException`) to confirmed causes from resolved access tickets. This would show how often each string actually reflects table permissions rather than other storage faults [src: pitfalls].
-
-## [[concepts/soil-horizon-response-heterogeneity|Depth Horizon Dominates and Reshapes Treatment Responses in Soil]]
-
-- Re-run the organic-only, mineral-only and sign-flip classification on the RNA cohort, restricted to direct samples in both horizons. That cohort includes organic direct samples, so the comparison would test whether horizon specificity holds once incubation is removed from the horizon contrast [src: harvard_forest_warming].
-- Fit a formal treatment-by-horizon interaction test for ChEBI richness and per-KO fold changes, and compare pooled with stratified analyses. This would directly test whether pooling hides signals, instead of inferring it from separate within-horizon p-values [src: harvard_forest_warming].
-- Test enrichment of horizon-specific KOs across all KEGG pathways rather than the curated 62-KO carbon-cycling list. This would identify which functions actually drive the horizon-by-warming interaction [src: harvard_forest_warming].
-- Apply the same stratified PERMANOVA (treatment, horizon and treatment-by-horizon cells) to other depth-resolved datasets in the corpus. This would test whether horizon dominance over treatment holds beyond a single warming site [src: harvard_forest_warming].
-
-## [[concepts/spatial-sampling-effort-confounding|Spatial Sampling Effort and Geographic Hotspot Confounding]]
-
-- Use the MAG coordinate table and ENA sample records to classify distinct `sample_accession` prefixes within each reported hotspot, then test whether hotspot significance persists after removing or stratifying dominant studies; this would address the report's single-study or expedition-level artefact concern. [src: metal_resistance_global_biogeography]
-- Recompute the 5°-grid Fisher's exact tests after normalising or modelling sampling effort with **log(n_MAGs)**, and ask whether the **11** hotspots and **3** coldspots remain significant under the effort-adjusted analysis. [src: metal_resistance_global_biogeography]
-- Combine MAG resistance status, biome labels, grid-cell counts, and coordinate completeness in a stratified or matched model, and ask whether the Atacama/Andean, USA, and East/Southeast Asia signals persist after controlling for biome composition. [src: metal_resistance_global_biogeography]
-- Compare the **22,356** coordinate-bearing MAGs with the **30,497-MAG** filtered set by biome and sample source, and ask whether the **30.8%** per-sample coordinate gap disproportionately excludes particular environmental categories. [src: metal_resistance_global_biogeography]
-- Repeat hotspot analysis using study-aware resampling across the **532** represented grid cells, and ask whether regional enrichment is reproducible when no single accession family or sampling campaign dominates a cell. [src: metal_resistance_global_biogeography]
-- Apply the proposed isolation-source homogeneity check to each of the **11,765** coordinate locations, and ask how many of the **30,469** suspicious-cluster genomes move to field-site status; this would close the gap left by the crude density heuristic. [src: env_embedding_explorer]
-- Cross-reference the metal-resistance hotspot grid cells against the coordinate QC classes (good, suspicious cluster, low precision), and ask whether any hotspot is driven by institutional or integer-degree coordinates. [src: env_embedding_explorer, metal_resistance_global_biogeography]
-- Run Moran's I on the residuals of the hotspot and soil models, followed by SEVM if the result is significant. Also re-run the models with spatial blocking, and ask whether the associations and the negative R² hold once spatial non-independence is modelled. [src: soil_metal_functional_genomics, soil_frontier_genomics, metal_resistance_global_biogeography]
-
-## [[concepts/species-cooccurrence-modules-as-intervention-units|Species Co-occurrence Modules as Candidate Intervention Units]]
-
-- Rebuild the four subnet networks under alternative edge estimators — FastSpar and SpiecEasi, which the project deliberately did not install, the latter targeting conditional independence rather than marginal correlation — on the same CLR matrices, and report whether the single-pathobiont-module concentration of 4-5 of the 6 Tier-A candidates is stable across estimators; this measures how far the module definition depends on the CLR-Spearman edge definition, without assuming any one estimator removes indirect association [src: ibd_phage_targeting].
-- Define the module-enrichment criterion over target-containing modules only, with a permutation null that reassigns Tier-A labels across nodes, so the reported 1.38 mean and the per-subnet concentration can be judged against the same prespecified test rather than one before and one after inspection [src: ibd_phage_targeting].
-- Test module stability directly by bootstrapping samples within each subnet and recording how often *F. plautii* and *E. coli* land in the pathobiont module versus the generalist module, which would say whether the E1/E3 membership switch is a community-state effect or a sampling artifact of the differing subnet sizes (n samples = 2,601 for E1_all, 1,364 for E3_all) [src: ibd_phage_targeting].
-- Score each pathobiont module for collateral risk by annotating its anchor commensals (e.g. the butyrate producer *Anaerostipes caccae* in E1_CD module 0) for functions that would be lost if those taxa declined, giving a per-subnet risk list to pair with the per-subnet target list [src: ibd_phage_targeting].
-- Repeat the module construction in a longitudinal cohort so that module co-membership can be checked against within-patient co-movement over time. This is a stability analysis only: temporal co-movement would strengthen the module-as-unit hypothesis but could not by itself establish that acting on the module produces the intended community change, which needs perturbation data [src: ibd_phage_targeting].
-
-## [[concepts/structural-annotation-gap|Sequence-space depth predicts functional annotation richness]]
-
-- Recompute the bridge using all 132,531,501 gene clusters, including the 70.7% without a successful AlphaFold entry, with identifier recovery and stratified missingness analysis to test whether the unrepresented population has a larger annotation gap. [src: alphafold_msa_annotation]
-- Stratify the 38,051,842 pairs by core, auxiliary non-singleton, and auxiliary+singleton status and by phylogenetically balanced taxon strata; recompute Spearman correlations and domain-richness curves to test whether ρ = 0.7563 and the 2.89× and 2.77× median-depth ratios persist. [src: alphafold_msa_annotation]
-- Compare representative-sequence MSA depths with member-level depth distributions and InterProScan annotations to quantify whether representatives overestimate or underestimate typical reference coverage. [src: alphafold_msa_annotation]
-- Join the 415,603 core clusters with [[entities/kescience-fitnessbrowser]] measurements and test condition-specific associations between low MSA depth, hypothetical status, essentiality, and fitness effects. [src: alphafold_msa_annotation]
-- Reprocess the static version-6 AlphaFold snapshot against later UniProt deposits and compare MSA-depth changes, measuring how database growth alters inferred annotation coverage. [src: alphafold_msa_annotation]
-- Cross-tabulate MSA depth, InterProScan status, PaperBLAST paper counts, and pangenome class for the same sequences, testing whether literature-poor families are also sequence-space-poor or instead reflect PMC/text-mining limitations. [src: paperblast_explorer]
-- Apply the integrated gapfilling, fitness, pangenome, and homology evidence pipeline to low-depth core clusters to test whether multimodal evidence preferentially resolves candidates that sequence-space depth alone leaves poorly annotated. [src: annotation_gap_discovery]
-- Separate biological sparsity from identifier and resource incompleteness by repeating the AlphaFold bridge after recovering the 33.3% of Bakta UniRef50 IDs present in the KBase Data Lakehouse UniProt identifier table, and test whether the missingness gradient changes. [src: discoveries]
-- Compare low-MSA-depth core clusters with the 6,427 truly dark genes after Bakta reclassification to test whether sequence-space depth predicts persistent darkness rather than merely initial hypothetical status. [src: discoveries]
-- Reanalyze COG L, V, and S enrichments after stratifying by MSA-depth bin, pangenome class, and phylum to test whether mobile, defense, and unknown-function categories independently predict sparse sequence-space representation. [src: cog_analysis]
-- Retain composite COG categories while comparing their annotation richness and MSA-depth distributions with single-category genes, testing whether multifunctional categories expose or obscure the sequence-space annotation gradient. [src: cog_analysis]
-- Compute ESMFold-based novelty, which does not use MSA depth, for the 415,603 low-depth core clusters and compare it with AlphaFold MSA depth to test whether an orthogonal structural novelty signal flags the same proteins; the report proposes this axis but reports no comparison. [src: alphafold_msa_annotation]
-- Run AlphaFold2 or ESMFold on the truly dark genes project's top-100 candidates and search Foldseek for remote structural homologs, testing whether structure recovers function where sequence homology fails; this is the report's proposed next step, not a validation result. [src: truly_dark_genes]
-- Join truly dark gene clusters to AlphaFold MSA depth and stratify by gene length to test whether low MSA depth predicts persistent darkness independently of the d = −0.432 length difference. [src: truly_dark_genes]
-
-## [[concepts/study-batch-confounding-of-environmental-associations|Study and batch confounding can reverse environmental generalization]]
-
-- Recover DNA-extraction kit, filtration, size-fractionation, host-depletion, and library-preparation records from laboratory information systems, then fit hierarchical or batch-stratified models to test which protocol variables explain residual eukaryotic-fraction variation. [src: euk_in_prok_correlates]
-- Reanalyze the 2,759 runs with classifier-compatible reference databases and a common taxonomic estimator, testing whether environmental associations persist after database effects are controlled. [src: euk_in_prok_correlates]
-- Use additional NMDC studies with overlapping biome categories and study-held-out GroupKFold to test whether prediction remains above the original cross-study R²=−0.30. [src: euk_in_prok_correlates]
-- Reanalyze the 1,186-run NEON subset with sampling-campaign identifiers, restricted permutations, or mixed-effects models, testing whether the within-study R²=+0.17 ± 0.06 survives sub-batch control. [src: euk_in_prok_correlates]
-- Separate pooled and unpooled workflow runs, retain biosample-level protocol and environmental labels, and compare run-level models with measurement-error or partial-pooling models to quantify how the 1,067 pooled runs affect environmental estimates. [src: euk_in_prok_correlates]
-- Expand the analysis to studies with recorded sequencing depth and laboratory metadata, then use GroupKFold by study to ask whether protocol-aware models generalize beyond the dominant NEON soil study. [src: euk_in_prok_correlates]
-- Perform a paired downsampled-versus-full-genome extraction using the same species and environment labels to determine why the original and reanalysis median partial correlations were 0.003 and 0.081, respectively, without treating the 27x difference as a biological effect. [src: ecotype_env_reanalysis]
-- Add genome count as a covariate and repeat the environmental-versus-human comparison with structured ENVO terms and functional gene subsets, testing whether sampling depth, ontology resolution, or whole-genome Jaccard distances mask environment-specific associations. [src: ecotype_env_reanalysis]
-- Reanalyze the 172-species ecotype dataset with alternative embedding distances and direct environmental metadata, then test COG categories such as V-Defense and L-Mobile and compare gene content within ecotype clusters to determine whether subset-level effects are hidden by whole-genome distances. [src: ecotype_analysis]
-- Import a many-study raw-read resource — the report proposes the SPF corpus, described as 136K metagenomes across thousands of studies — or compute eukaryotic fraction across a broader collection, breaking the batch confound and enabling a properly powered cross-study correlate analysis. [src: euk_in_prok_correlates]
-- Apply explicit batch correction (ComBat, SVA, RUV, or quantile normalization) to the m/z-bridge metabolite panel before clustering, then recompute cross-cohort LOSO ARI against the 0.113 taxonomic baseline to test whether any diagnosis-driven structure survives removal of the cohort batch effect. [src: discoveries, ibd_phage_targeting]
-- Replace the per-sample rank test behind the soil–freshwater genus enrichment with a study-aware mixed model or a sample-level permutation respecting study structure, closing the pseudo-replication gap that currently drives all 83 genera below q<0.05. [src: enigma_carbon_census_1]
-- Repeat the warming comparison with a balanced direct-sample design, or with the named NMDC warming studies as replicates, to test whether the comparable DNA and RNA treatment R² of 10-13% holds once organic-direct metagenomes exist. [src: harvard_forest_warming]
-- Add within-well temporal replication for sediment, or resample sediment and groundwater in the same season, to separate material type from the 18-month collection offset. [src: enigma_sso_asv_ecology]
-- Refit the contamination functional-potential models with full hierarchical or random-effects site terms in place of coarse `location_prefix` effects, testing whether site structure absorbs the reported associations. [src: enigma_contamination_functional_potential]
-- Re-run the serology × species screen with site as a stratum rather than only as a residualized covariate, using the Harvard and CCHMC subsets separately, to test whether the single-site |r|≈0.40–0.46 associations survive multiple testing within site. [src: ibd_phage_targeting]
-- Re-run the global soil functional-gene models with spatial blocking to decompose the negative out-of-sample R² into distributional shift, outlier leverage, and true unpredictability, since only the last of the three licenses a strong null-result reading. [src: soil_frontier_genomics]
-- Report the unconditional metals-only db-RDA R² alongside the project-conditioned R² = 0.799 so that the share of total, rather than residual, community COG variance attributable to metals is known. [src: soil_metal_functional_genomics]
-- Add available abiotic variables (pH, temperature, total organic carbon) to the H1 metabolite–taxonomy analysis in a partial-correlation or mixed-effects model once NMDC abiotic data is populated for the metabolomics-overlap samples, and replicate across additional NMDC studies with paired taxonomy and metabolomics, to test whether the leucine and arginine signals generalise beyond an effectively single-study cohort. [src: nmdc_community_metabolic_ecology]
-- Check distinct `sample_accession` prefixes per metal-resistance hotspot to test whether the Atacama (OR=9.8) and USA clusters are expedition-level single-study artefacts. [src: metal_resistance_global_biogeography]
-- Apply the design-consistent within-cohort case-versus-control contrast to other pooled public inventories (SRA study inventories, Qiita studies) whose case and control cohorts were collected by different groups, instead of attempting random-effects adjustment of the pooled contrast. [src: pitfalls]
-
-## [[concepts/subsurface-bacillota-specialization|Subsurface Bacillota_B specialization and genome expansion]]
-
-- Partition the 547 enriched OGs by genus and phylogenetic background using genus-stratified enrichment or a phylogenetically controlled model; decompose functions into respiratory, persistence, mineral-attachment, regulatory, and osmoadaptation modules. [src: bacillota_b_subsurface_accessory]
-- Reanalyze the 547 enriched OGs with an LLM-based functional scan and manual curation to resolve whether the estimated 80–100 anaerobic-respiration-related OGs form reproducible categories, including standardized reclassification of the 462 “other or unannotated” OGs. [src: bacillota_b_subsurface_accessory]
-- Apply the framework to additional subsurface comparisons and test whether larger genomes and the accessory profile recur beyond the borehole- and porewater-dominated cohort. [src: bacillota_b_subsurface_accessory]
-- Add rock-attached Bacillota_B genomes and repeat the pangenome comparison to test whether expansion characterizes porewater-associated isolates specifically or deep-clay Bacillota_B more broadly. [src: bacillota_b_subsurface_accessory]
-- Use [[entities/bacdive]] linkage to add clay-isolated Bacillota_B genomes, enlarging the n=10 anchor so that a genus-level split of the 547 enriched OGs has adequate statistical resolution. [src: bacillota_b_subsurface_accessory]
-- Apply the corrected multi-heme cytochrome detector to the clay-project branch and compare it with the retained sulfite-reduction signal. [src: bacillota_b_subsurface_accessory]
-- Test the genome-expansion/self-sufficiency tension with finer-grained amino-acid EC-number completeness from eggNOG and MAG-augmented Mont Terri, Olkiluoto, MX-80 bentonite, and Oak Ridge cohorts. [src: clay_confined_subsurface]
-- Ingest deep-subsurface MAGs from Mont Terri, Olkiluoto, MX-80 bentonite, and Oak Ridge into the pangenome. Then re-run the full H1/H2/H3 framework with the expanded cohort, so that rock-attached and uncultivated lineages are represented. That rerun includes the H2 anaerobic toolkit and sulfate-reduction detection. Any H3 iron-reduction-side rerun should use the corrected multi-heme cytochrome detector. [src: clay_confined_subsurface]
-- Compare BRC-3 porewater and BIC-A1 borehole genomes directly, with 5 + 3 genomes per borehole. This exploratory comparison could test whether the Bagnoud-paradigm SR-rich pattern is borehole-specific or site-wide within Mont Terri. [src: clay_confined_subsurface]
-- Run a within-Bacillota_B genus-level pangenome analysis that could surface a deep-clay-specific accessory genome. [src: clay_confined_subsurface]
-- Link genome presence to Bagnoud’s metaproteomic evidence to distinguish porewater cultivation bias from broader specialization. [src: clay_confined_subsurface]
-- Link genome-predicted sulfate-reduction markers to Bagnoud’s metaproteomic evidence and apply the diagnostic to other subsurface settings. [src: clay_confined_subsurface]
-- Use pathway-level reconstruction and phenotype or growth data to test whether additional genome content improves predicted self-sufficiency under anaerobic subsurface conditions rather than merely reflecting lineage-specific accessory genes. [src: bacillota_b_subsurface_accessory]
-- Load the 221 SSO geochemistry samples into CORAL and test whether nitrate, pH, and metal concentrations form the predicted northeast-to-southwest gradient; pair them with metagenomics and genome-resolved Bacillota_B analysis. [src: enigma_sso_asv_ecology]
-- Extract pump-test ASVs from Brick 460-462 and compare them with the 16S spatial pattern, especially predicted groundwater enrichment of Rhodanobacter at M5. [src: enigma_sso_asv_ecology]
-- Re-run the soil-frontier NB05 validation with spatial blocking to separate distributional shift, outlier leverage, and genuine unpredictability in the negative R² results before using global clay predictability as a null for local Bacillota_B specialization. [src: soil_frontier_genomics]
-- Recalculate GDI after uniform 16S sequencing-depth correction, report richness and completeness separately, estimate bootstrap 95% CIs for biome rankings, and control the +0.8 pH unit gap for the number of 16S samples per pH bin. [src: soil_frontier_genomics]
-- Reanalyze Bacillota_B genome expansion alongside pathway-specific accessory traits, including PHB, with phylogenetic models and genome-size adjustment to test whether subsurface enrichment reflects broad genome capacity or repeated selection for particular functions. [src: phb_granule_ecology]
-- Reconstruct gene trees for PHB and Bacillota_B respiratory markers, then compare transfer, loss, core/accessory status, and compartment representation to distinguish horizontal acquisition from lineage-associated retention. [src: phb_granule_ecology]
-
-## [[concepts/subsurface-hydrogeological-zonation|Hydrogeological depth and flow structure subsurface microbial communities]]
-
-- Load the 221 SSO geochemistry samples (metals, IC/TOC, isotopes, NH₃/NO₂) into CORAL. Use spatial-gradient analysis to test whether nitrate, pH and metal levels form the predicted northeast-to-southwest contamination gradient, with the most severe contamination at U3/M6 and the least at M4/U1, and whether they explain the groundwater–sediment contrast. [src: enigma_sso_asv_ecology]
-- Analyze EU/ED well-metal data from the 100WS/27WS bricks, 90–120 m NE of the SSO, to test the prediction that metal concentrations decrease toward the SSO, consistent with a plume approaching from the northeast. [src: enigma_sso_asv_ecology]
-- Extract the Mar 2024 pump-test ASV snapshot from Brick 460-462, which would add a third temporal snapshot, add groundwater samples from M5 and U3, and compare L8, M5, and U2 to test whether the predicted Rhodanobacter maximum occurs at M5. [src: enigma_sso_asv_ecology]
-- Repeat groundwater 16S sampling across seasons and test whether well identity continues to dominate date and seasonal effects, and whether the U3–M6–L7 corridor and inferred redox hotspots persist through time. [src: enigma_sso_asv_ecology]
-- Collect groundwater and sediment contemporaneously at the same wells, repeat paired Bray–Curtis comparisons across seasons, and include sediment temporal replication to separate habitat partitioning from the 18-month offset and test persistence during plume or environmental change. [src: enigma_sso_asv_ecology]
-- Standardize filter size and apply PERMANOVA with filter, well, depth, and date terms to determine how much of the apparent spatial structure is attributable to sampling configuration. [src: enigma_sso_asv_ecology]
-- Perform same-resolution metagenomic profiling of groundwater and sediment to test whether habitat-enriched taxa carry inferred denitrification, iron-oxidation, iron-reduction, sulfur-oxidation, nitrification, methanotrophy, and fermentation functions, and compare gene-level metabolic capacity with the 16S-derived assignments, including the 56% of reads without genus-level classification. [src: enigma_sso_asv_ecology]
-- Analyze the 18 M6-C2 isolate genomes for the predicted anaerobic metabolisms (fermentation, sulfate reduction), a genomic confirmation the report does not provide, and compare their capacities with the inferred M6 anaerobic-dead-zone hypothesis. [src: enigma_sso_asv_ecology]
-- Apply weighted UniFrac to ASV sequences from Bricks 457/460/477 to test whether phylogenetic community structure reinforces the Bray–Curtis spatial pattern. The report proposes, without demonstrating, that weighted UniFrac may be more sensitive to plume effects than Bray–Curtis on ASV counts. [src: enigma_sso_asv_ecology]
-- Reanalyze the 547 enriched Bacillota_B OGs by genus and with corrected functional markers, then test matched deep, shallow, rock-attached, and soil cohorts to distinguish recurrent hydrogeological specialization from lineage and cultivation effects. [src: bacillota_b_subsurface_accessory]
-- Pair corrected multi-heme cytochrome and sulfite-reduction markers with SSO metagenomes and geochemistry to test whether inferred iron- and sulfur-linked processes vary across the proposed depth and flow zones. [src: bacillota_b_subsurface_accessory]
-- Add the cultured clay-confined cohort and deep-subsurface MAGs to the SSO metagenomic comparison, testing whether sulfate-reduction markers co-vary with hydrogeological zone and geochemistry while separating porewater, rock-attached, and lineage effects. [src: clay_confined_subsurface]
-- Reassess biosynthetic self-sufficiency with finer-grained amino-acid pathway markers and MAG-augmented cohorts to determine whether the absence of elevated self-sufficiency is a cultivation artifact or a broader feature of clay-confined communities. [src: clay_confined_subsurface]
-- Run the exploratory within-Mont-Terri comparison of BRC-3 porewater versus BIC-A1 borehole genomes (5 + 3 genomes per borehole) to test whether the sulfate-reduction-rich porewater pattern is borehole-specific or site-wide before treating it as a clay-zone signature. [src: clay_confined_subsurface]
-- Integrate the Oak Ridge 108-site abundance, uranium, pH, redox, carbon-source, and laboratory-fitness data with multivariate CCA or RDA to test whether uranium associations persist after environmental covariate adjustment and whether field patterns predict metal-specific rather than aggregate tolerance. [src: lab_field_ecology]
-- Score the balance between Cluster A and Cluster B in the 587 100-Well-Survey communities against measured uranium, nitrate and pH. This would test whether the anti-correlated genus clusters track the contamination gradient separating plume and background wells. [src: genotype_to_phenotype_enigma]
-- Model the ORFRC CWM time series with well, time-point and carbon-amendment terms plus paired nitrate and oxygen measurements, and correlate per-sample CWM with the per-sample covered-read fraction. This would test whether rising CWM and declining *Sulfurimonas* reflect amendment-driven electron-acceptor depletion or a coverage artifact rather than metal selection. [src: microbeatlas_metal_ecology]
-
-## [[concepts/taxonomic-nomenclature-reconciliation|Taxonomic nomenclature and identifier reconciliation across databases]]
-
-- Combine `ncbi_strain_identifiers`, assembly accessions, NCBI taxids, and GTDB taxonomy versions, then measure how many historical pangenome links change genus or species assignment under a validated reconciliation graph. [src: pitfalls]
-- Apply the synonym layer to all MetaPhlAn3 cohort taxonomies and compare abundance, prevalence, and differential-effect estimates before and after reconciliation to determine which findings depend on naming mismatches. [src: pitfalls]
-- Test `genome_id`, `gtdb_taxonomy_id`, and accession-based joins against manually reviewed genus-consistent matches, using rank-specific precision and recall to identify safe join keys for each pangenome table. [src: pitfalls]
-- Quantify cross-species agreement when gene-cluster identifiers are replaced by COG categories, KEGG orthologs, or Pfam domains, and determine which representation best preserves the biological question without species-specific identifier leakage. [src: pitfalls]
-- Re-run the BacDive bridge with GCA accession → pangenome `genome_id` matching and compare it with the 42,227-strain species-name bridge, separately checking the 8,692 suffix-fallback matches for merged GTDB clades. [src: bacdive_metal_validation]
-- Recompute both BacDive bridges from one BacDive snapshot with a shared matching rule to reconcile the 43.4% and 38.4% coverage figures and restate the species-level denominator. [src: bacdive_metal_validation, bacdive_phenotype_metal_tolerance]
-- In the ENIGMA ORFRC amplicon analysis (PRJNA1084851), correlate per-sample CWM with per-sample covered-read fraction to test whether reads excluded by the SILVA-to-GTDB genus bridge bias metal-resistance estimates; report the covered-read fraction of the global 22,357-row MicrobeAtlas OTU → GTDB genus mapping separately. [src: microbeatlas_metal_ecology]
-- Replace alphabetical tiebreaking for the ~1,352 multi-clade Centrifuge taxa with all-clade averaging and measure the change in community completeness scores. [src: nmdc_community_metabolic_ecology]
-- Repair the taxid column used for Fitness Browser-to-GapMind clade linkage and rerun the H2a conservation comparison with explicit clade-level linkage. [src: metabolic_capability_dependency]
-- Execute UC3 over the `kbase ↔ refdata` keys to count GTDB clade versus KBase species-pangenome disagreements. [src: berdl_data_atlas]
-- Backfill `ncbi_taxid` for legacy `Bacteroides_X` rows in `ref_taxonomy_crosswalk` and merge the separate *B. vulgatus* / *P. vulgatus* canonical rows, then re-run the cross-cohort pivot without the hand-curated map to test whether the log₂FC ≈ 28 artifacts disappear. [src: pitfalls]
-- Resolve the 12 orphan pangenome records against current GTDB species clades to decide whether they need remapping or exclusion. [src: pitfalls]
-- Run the deferred sensitivity analysis for the 80.7% NMDC genus match in plant_microbiome_ecotypes by recomputing downstream results under alternative assignments of the unmatched genera. [src: plant_microbiome_ecotypes]
-- Re-run the H7 subclade scan for the 47 of 65 candidate species absent from `phylogenetic_tree_distance_pairs` once tree coverage improves (or with an alternative per-species phylogeny), to test whether the 5/17 result generalizes. [src: plant_microbiome_ecotypes]
-- Build the strain-to-genome mapping for Web of Microbes organisms that webofmicrobes_explorer did not attempt, enabling species-level genome-content ↔ metabolite-output tests. [src: webofmicrobes_explorer]
-
-## [[concepts/taxonomic-resolution-dependent-functional-inference|Taxonomic Resolution Controls Detectable Functional Associations]]
-
-- Obtain species- or strain-level ENIGMA or metagenomic data and repeat strict, relaxed, and unique-clade bridge analyses to test whether contamination-linked functional associations emerge below Genus resolution. [src: enigma_contamination_functional_potential]
-- Replace broad COG-fraction proxies with curated metal-stress gene sets and pathway-level summaries, then test whether higher-resolution functional definitions distinguish taxonomic turnover from functional redundancy and whether associations persist after mapped-coverage adjustment. [src: enigma_contamination_functional_potential]
-- Quantify the contribution of the 862 unmapped genera and expand the genus-to-clade bridge, evaluating whether missing abundance explains differences between mapping modes, weak broad functional signals, and score instability. [src: enigma_contamination_functional_potential]
-- Fit mixed-effects or hierarchical models including depth, location cluster, sampling date, and compositional controls to test whether the relaxed-mode defense association persists under richer site structure. [src: enigma_contamination_functional_potential]
-- Compare aggregate, within-fraction, and high-coverage analyses using the same resolution-specific samples and bootstrap procedure to determine whether coverage or taxonomic ambiguity is the dominant source of sensitivity. [src: enigma_contamination_functional_potential]
-- Overlay core-genome phylogenetic trees on the 12-species ecotype assignments and repeat COG enrichment tests to separate within-species ecological differentiation from phylogenetic structure. [src: ecotype_functional_differentiation]
-- Extend the species- and strain-resolution bridge with the ecotype assignments, then test whether functional differences detected in gene-content ecotypes predict contamination-associated community scores after coverage adjustment. [src: ecotype_functional_differentiation]
-- Repeat the taxonomic-resolution comparison with COG L, COG V, and composite LV features separately, testing whether mobile-element and defense signals remain detectable as clade specificity increases and mapped abundance decreases. [src: cog_analysis]
-- Add plant-compartment and host metadata to species- and strain-level bridge analyses, then test whether the small compartment signal and the 11.7% pangenome–MGnify genus overlap are explained by taxonomic sampling, detection process, or genuine functional differentiation. [src: plant_microbiome_ecotypes]
-- Expand KBase Data Lakehouse phylogenetic-tree coverage and apply within-species phylogenetic controls to the plant-associated ecotypes, especially the 47 of 65 candidate species lacking tree data, before interpreting subclade functional associations. [src: plant_microbiome_ecotypes]
-- Use the functional-dark-matter covering sets and top candidate organisms to design cross-taxonomic validation experiments, testing whether gene-level fitness phenotypes and pathway predictions remain concordant when reference taxa, condition coverage, and conservation breadth are varied. [src: functional_dark_matter]
-- Compare detailed results with [[summaries/enigma_contamination_functional_potential__REPORT]] and integrate the workflow with [[concepts/multi-omics-integration]] to quantify how geochemistry, community composition, pangenome mapping, and functional annotation jointly constrain inference. [src: enigma_contamination_functional_potential]
-- Recompute PSII producer and consumer scores restricted to Cyanobacteria genera that carry the full PSII paralog repertoire and compare them with the 137-genus pooled result, testing whether dilution explains the STABLE verdicts at genus, family, and order. [src: gene_function_ecological_agora]
-- Screen other family-rank supported findings for low within-clade leaf consistency and recompute effects on sub-clades with mean LC ≥ 0.5, testing how general the population-mixture rule is. [src: discoveries]
-- Run the formal SSO genus-versus-class sensitivity comparison and test both against spatially matched shotgun metagenomes, determining whether trait-based process maps survive direct genomic evidence. [src: enigma_sso_asv_ecology]
-- Split the Bacillota_B sulfate-reduction enrichment into Desulfosporosinus, BRH-c8a, and BRH-c4a and test their non-SR accessory features separately, checking whether the 5/5 clade-level result hides genus-level differences. [src: clay_confined_subsurface]
-- Implement the proposed per-phylum Sankoff parsimony analog and recompute AMR consumer scores with it instead of the parent-phylum anchor, testing whether intra-phylum HGT becomes visible once the cross-phylum null is removed. [src: gene_function_ecological_agora]
-- Re-score the Mycobacteriaceae sub-clade split with a mycolic KO panel not calibrated to long-chain Mycobacterium-style mycolates, testing whether Mycobacterium leaves the mycolic-low group and whether the producer d=0.39 result holds. [src: gene_function_ecological_agora]
-- Tabulate per-genus PSII KO prevalence and per-genus paralog counts within Cyanobacteria to separate the dilution account from the near-universality account of the finer-rank STABLE verdicts. [src: gene_function_ecological_agora]
-- Map pmoA/pmoB carriage across the 298-MAG Harvard Forest cohort to attribute the upregulated signal to USCα methanotrophs or to other phyla. [src: harvard_forest_warming]
-- Move the Pseudomonas environment prediction from species level to genome level, using the full 789K genome-pathway matrix with genome-specific isolation sources, to test whether statistical power for environment prediction increases. [src: pseudomonas_carbon_ecology]
-- Run the proposed AIEC strain-resolution diagnostic on the 8/23 *E. coli*-positive UC Davis patients, testing whether the *E. coli* CD-association is strain-content-mediated as the report interprets. [src: ibd_phage_targeting]
-- Re-run the IBD-category clause at species rank with the broader ModelSEED-derived class schema across the roughly 42K HUMAnN3 stratified pathway-species combinations, testing whether per-species tests that were underpowered or untestable under the v1.7 seven-category set become decidable. [src: ibd_phage_targeting]
-- Replace "Unknown"-family phage aggregation with per-virus differential abundance in the HMP2 viromics data, recovering species-level phage signal lost to the 80% unclassified fraction. [src: ibd_phage_targeting]
-- Independently validate the genus-level conservation assumption behind taxonomy-inferred prophage burden before reading the 57 module-abiotic correlations as prophage ecology rather than taxonomic composition. [src: prophage_ecology]
-
-## [[concepts/transposon-callability-bias|Transposon Callability Bias in Essentiality Inference]]
-
-- Reanalyze the 41,059 essential genes using gene length, AT content, scaffold position, insertion density, and local library coverage to test which features predict apparent essentiality. [src: essential_genome]
-- Compare insertion-depleted genes with independent CRISPRi knockdown or targeted-deletion results to estimate the fraction of calls attributable to technical non-callability. [src: essential_genome]
-- Recalculate essentiality rates after excluding low-callability loci and ask whether the range from 12.2% in Pedo557 to 29.7% in Magneto narrows. [src: essential_genome]
-- Test whether the 7,084 orphan essentials remain orphaned after sensitive homology searches and synteny-aware comparisons, distinguishing true lineage-specific genes from missed homologs. [src: essential_genome]
-- Repeat RB-TnSeq under stress conditions and compare with rich-medium results to separate condition-specific essentiality from missed essentiality caused by the original assay environment. [src: essential_genome]
-- Recompute the essential-versus-core enrichment after excluding low-callability loci, testing whether the median odds ratio of 1.56 persists across the 33 integrated organisms. [src: conservation_vs_fitness]
-- Stratify the 25,271 trade-off genes and 28,017 Costly + Conserved genes by insertion callability, then test whether their condition-specific fitness patterns persist after excluding technically under-covered loci. [src: core_gene_tradeoffs]
-- Reanalyze singleton fitness neutrality after stratifying by insertion coverage and gene length, testing whether the near-zero mean fitness signal persists in well-covered loci. [src: fitness_effects_conservation]
-- Test whether the 5,526 costly+dispensable genes are disproportionately low-callability because of short length, AT content, or mobile-element sequence, separating genuine fitness burden from perturbation-accessibility artifacts. [src: costly_dispensable_genes]
-- Replace binary core/accessory status with pangenome prevalence and repeat the essentiality-conservation analysis, while using sensitive homology searches to assess the 44.5% orphan fraction among costly+dispensable genes. [src: costly_dispensable_genes]
-- Split the ~14.3% of genes absent from `genefitness` by gene length and TA-site density, then recompute the metal core-enrichment deltas and baselines with and without them. This would test the 'conservative estimate' argument and settle the baseline-direction tension. [src: metal_fitness_atlas, metal_specificity, field_vs_lab_fitness, truly_dark_genes]
-- Use the ADP1 rich-medium knockout data to test whether the 293 TnSeq-essential/knockout-dispensable genes are enriched for short or AT-rich loci. Also test whether the 211 knockout-essential/TnSeq-dispensable genes carry insertions concentrated near gene ends, as the partial-function hypothesis would predict. [src: adp1_triple_essentiality]
-- Flag genes upstream of essential or strong-phenotype genes within operons, then re-estimate AMR fitness costs and dark-gene phenotypes without them. This would bound the contribution of polar effects. [src: amr_fitness_cost, truly_dark_genes]
-- Re-score the 9,557 essential dark genes and the 1,259 essential-unmapped genes with callability covariates. This would separate likely lineage-specific essentials from insertion-inaccessible loci before experimental prioritization. [src: functional_dark_matter, conservation_vs_fitness]
-
-## [[concepts/two-speed-bacterial-genome|Two-Speed Bacterial Genomes Separate Conserved Metabolism from Accessory Innovation]]
-
-- Add additional taxonomic groups and repeat the COG comparison to test whether the reported +10.88%, +2.83%, +1.64%, -4.65%, -2.09%, -2.06%, -1.81%, and -1.75% contrasts remain consistent across a broader phylogenetic sample. [src: cog_analysis]
-- Examine COG L and COG V genes with gene-neighborhood, mobility, and defense-system analyses to test whether their enrichment reflects transferred elements, independently evolving defense loci, or both. [src: cog_analysis]
-- Join novel-gene COG assignments to environmental metadata and use habitat-stratified comparisons to test whether accessory functions vary by environment. [src: cog_analysis]
-- Reanalyze unassigned genes with complementary functional annotation and compare the result with the approximately 70% COG-annotated fraction to determine how annotation gaps affect the two-speed pattern. [src: cog_analysis]
-- Compare gene-level counting of composite COG assignments with component-split counting to test how representation choices affect the reported LV and other composite-category signals. [src: cog_analysis]
-- Map the 28,017 costly-and-conserved and 5,526 costly-and-dispensable genes onto COG categories and coordinated modules, then test natural-environment fitness or longitudinal gene-loss signals to distinguish retained core functions from accessory genes undergoing loss. [src: conservation_fitness_synthesis]
-- Stratify the 25,271 trade-off genes by COG category and assay condition, then test whether the category-specific burden reversals persist after matching organisms and environmental conditions. [src: core_gene_tradeoffs]
-- Test the 7,084 orphan essentials with broader homology, mobile-element, and lineage-specificity analyses, then compare their COG and module profiles with conserved essentials to determine whether accessory indispensability reflects innovation, annotation gaps, or undetected homology. [src: essential_genome]
-- Reclassify essential, auxiliary, and unmapped genes across matched pangenome clades using condition-specific fitness and broader homology searches to test whether the 1.56 median odds ratio persists beyond RB-TnSeq library conditions and whether poorly annotated essential genes are truly lineage-specific. [src: conservation_vs_fitness]
-- Run the leaf-consistency and recent-to-ancient gain analysis as a preregistered test on COG L, V, and S genes from the 32-species comparison. This would test whether the +10.88%, +2.83%, and +1.64% singleton enrichments correspond to HGT-active acquisition depth rather than only to category frequency, and would move the exploratory spectrum toward confirmatory evidence. [src: cog_analysis, gene_function_ecological_agora]
-- Repeat the H1b stress versus carbon/nitrogen accessory test on all accessory genes, stratified by COG category, rather than only the 7,491 dark genes. This would show whether the opposite-direction result is specific to poorly annotated genes. [src: functional_dark_matter]
-- Map the 1,330 Acinetobacter reactions back to gene clusters, with and without gapfilled reactions. This would test whether the 94% reaction-level core persists at the gene level. [src: acinetobacter_adp1_explorer]
-- Test the predicted equal formulation response across the 15 PROTECT PA strain groups with strain-resolved growth assays. In parallel, annotate the 1,358 extra genes of group 725 for prophage, mobile-element, and resistance-island content to check whether they are accessory functions as presumed. [src: cf_formulation_design]
-- Recompute the nifH/NifH core fractions from pgp_pangenome_ecology and plant_microbiome_ecotypes with a shared cluster definition and baseline. This would show whether the 63.8%, 72.3%, and 32.4% figures differ because of measure or because of gene set. [src: pgp_pangenome_ecology, plant_microbiome_ecotypes]
-- Test whether the 38 module families with <50% core genes co-occur with mobile-element or defense-island markers. This would check the report's horizontal-transfer hypothesis for these accessory modules. [src: module_conservation]
-- Separate metal-important genes into the proposed general-stress and specific-resistance tiers using efflux, sequestration, and detoxification annotations. Then compare the core fraction of each tier separately, which would test whether the specific tier is accessory-enriched once the general stress response is controlled. [src: metal_fitness_atlas]
-- Compare amino-acid biosynthesis and amino-acid catabolism completeness within the same species and with the same core-versus-all method. This would test whether accessory dependence is specific to synthesis or reflects measure differences between pathway_capability_dependency and pseudomonas_carbon_ecology. [src: pathway_capability_dependency, pseudomonas_carbon_ecology]
-- Repeat the PGP core-fraction comparison within single species groups such as *Pseudomonas*. This would test whether the cross-species core result conflicts with the strain-level accessory pattern reported by Loper et al. (2012). [src: plant_microbiome_ecotypes]
-
-## [[concepts/vectorization-versus-row-wise-iteration|Row-Wise Iteration Versus Vectorized Merges in Large Genomic DataFrame Operations]]
-
-- Re-run the NB26e Stage 6 `iterrows()` loop to completion, or on stratified subsamples of focal features, and time it against the vectorized `pd.merge` version. This would replace the incomplete run with a measured ratio and test the asserted 1000× speedup [src: pitfalls].
-- Time the core_gene_tradeoffs row-wise `apply` filter against the key-pair `merge` on the same DataFrame. This would replace the qualitative "seconds instead of minutes" with exact runtimes [src: pitfalls].
-- Benchmark row-wise and vectorized implementations across a range of row counts that brackets the source's >10K-row threshold. This would show whether that cutoff is a real change point in cost or only a rule of thumb [src: pitfalls].
-- Audit corpus notebooks for remaining `iterrows()` or `apply(axis=1)` calls over large tables, and log any that coincide with stalled or timed-out jobs. This would test whether the pattern contributes to failures discussed in [[concepts/long-running-analysis-execution-reliability]] [src: pitfalls].
-
-## [[concepts/within-species-conservation-between-species-functional-divergence|Conserved Within-Species Functions Can Coexist with Between-Species Functional Divergence]]
-
-- Match BacDive GCA accessions directly to [[entities/kbase-ke-pangenome]] genome IDs and test whether the environmental score gradient persists after recovering part of the 56.6% unmatched set; test whether matching failure is associated with genome size or isolation environment. [src: bacdive_metal_validation]
-- Compare within-species strain variation and between-species score differences using accession-linked pangenome genomes, and test whether species-level divergence explains more variance than strain-level heterogeneity. [src: bacdive_metal_validation]
-- Refit the BacDive environment comparisons with genome size, annotated-cluster count, taxonomic group, and culture-source category as covariates; separate absolute metal-tolerance cluster counts from denominator effects and test whether the contamination association remains. [src: bacdive_metal_validation]
-- Compare absolute metal-tolerance cluster counts with normalized scores across the same matched strains and test whether ecological rankings change when annotation breadth is held constant. [src: bacdive_metal_validation]
-- Expand matched metal phenotypes beyond the 24 existing utilization records and current metabolite-utilization records with MIC and growth-inhibition data; test whether measured phenotypes and specific metal-tolerance gene families track normalized scores independently of genome and annotation breadth. [src: bacdive_metal_validation]
-- Integrate [[entities/enigma-coral]] community data from the Oak Ridge metal-contaminated site and compare field distributions or abundance associations with genome-size-adjusted, species-level pangenome scores. [src: bacdive_metal_validation]
-- Apply phylogenetic independent contrasts or PGLS to the 28-organism cross-resistance dataset and compare gene-tier conservation with species-level environmental scores. [src: metal_cross_resistance]
-- Map cross-resistance gene signatures with KEGG/PFAM across 27K species and test whether pangenome-scale validation resolves the species-scale null result. [src: metal_cross_resistance]
-- Reanalyze the MicrobeAtlas association with finer environmental categories, alternative phylogenetic trees, and genus-level rarefaction curves; test whether metal-type diversity predicts direct metal-exposure phenotypes rather than sequencing-effort proxies. [src: microbeatlas_metal_ecology]
-- Reanalyze the Metal Fitness Atlas after excluding genes important under non-metal stresses, normalize exposure by concentration relative to organism-specific tolerance thresholds, and test whether core conservation and species-level ecological associations remain. [src: metal_fitness_atlas]
-- Functionally characterize the 149 conserved metal-fitness candidates using PaperBLAST, InterPro, and structural prediction, then test whether candidates explain within-species conservation or between-species metal-response differences. [src: metal_fitness_atlas]
-- Quantify within-species GapMind pathway completeness in both *Pseudomonas* subgenera and in lung PA. Test whether the 43 carbon pathways that diverge between subgenera are also the most variable within species, as the dominance of carbon pathways in lung PA PC1 variation suggests. [src: pseudomonas_carbon_ecology, cf_formulation_design]
-- Extend the four-species presence/absence screen for *spt*, *bcerS*, *cerR*, and ChvG–ChvI to pangenomes of species that carry them. Test whether these Caulobacter-restricted envelope functions are core within those species. [src: caulobacter_fur_lipida_loss]
+## [[concepts/abiotic-correlates-of-prophage-burden-in-metagenomes|Abiotic correlates of prophage burden in metagenomes]]
+
+- Validate taxonomy-based prophage burden inference against prophage calls from the metagenomes themselves, to close the validation gap.
+- Refit the pH and temperature correlations with covariates for abundant ubiquitous carrier genera, or within genus strata, to test confounding.
+- Use a phylogenetic mixed model in place of categorical phylum control to test independence from shared ancestry.
+- Cross-reference environment-enriched modules with prophage induction triggers.
+- Test within-site temporal change in prophage burden using NMDC longitudinal samples, if available.
+
+## [[concepts/accessory-conservation-of-metal-and-antibiotic-resistance-genes|Accessory conservation of metal and antibiotic resistance genes]]
+
+- Test the DvH hypothesis of accessory resistance genes by checking whether they sit on mobile elements, are recently acquired, or are shared with co-occurring Oak Ridge species.
+- Rerun the condition-specific versus any-defect comparison across all 22 atlas organisms with the same conservation definition, to confirm that gene selection explains the DvH discrepancy.
+- Compare conservation of annotated resistance genes (efflux, czc) against fitness-defined metal genes within the same genomes.
+- Test whether metal-specific genes near prophage are more accessory than those far from it, using the proximity framework.
+
+## [[concepts/accessory-gene-content-enrichment-in-subsurface-lineages-relative-to-soil-congeners|Accessory gene-content enrichment in subsurface lineages relative to soil congeners]]
+
+- Run the enrichment test per genus, to separate genus-specific lineage markers from OGs recurrent across subsurface-specialist genera. [src: bacillota_b_subsurface_accessory] Add clay-isolated Bacillota_B through BacDive linkage or new pangenome ingests to restore power. [src: bacillota_b_subsurface_accessory]
+- Retarget the NB01–04 pipeline to within-Bacteroidota, within-Pseudomonadota and within-Acidobacteriota deep-clay versus soil comparisons. [src: bacillota_b_subsurface_accessory]
+- Re-categorize the 462-OG "other" bucket with an LLM pass over eggNOG and bakta text. This would replace the scanner's 42 anaerobic-respiration count with an accurate figure. [src: bacillota_b_subsurface_accessory]
+- Compare rock-attached Bacillota_B with the porewater anchor. This would close the sampling gap that the current cohort cannot test. [src: bacillota_b_subsurface_accessory]
+
+## [[concepts/active-learning-for-selecting-growth-experiments-from-model-errors|Active learning for selecting growth experiments from model errors]]
+
+- Run the retrospective subsampling on held-out ENIGMA data. Compare accuracy gain per labeled pair for ranked versus random addition. This closes the gap in H6.
+- Test whether the three explanations for confident errors (missing feature, regulatory mismatch, biological oddity) can be told apart. One way is to check whether the KO ontology lacks the relevant gene family in the high-error genus × condition cells.
+- Ablate the field-relevance doubling. This would show how much of the top 50 comes from error and uncertainty and how much from the Oak Ridge weight.
+- Add FBA-model disagreements, such as the ADP1 under-predicted aromatic genes, as a second error source in the ranking. Then compare the resulting lists.
+
+## [[concepts/adsorption-receptors-versus-defense-systems-as-determinants-of-phage-host-range|Adsorption receptors versus defense systems as determinants of phage host range]]
+
+- Test the ManYZ-loss reading of the lambda result by scanning the 188 *E. coli* genomes for ManY/ManZ presence and integrity, then compare against infection by 411_P1 and ManYZ-dependent phages. This would turn an interpretation into a test.
+- Add defense-system annotations from a larger panel to the SHAP feature set, to ask directly whether defense features rank below receptor features.
+- Screen Klebsiella phages for ManYZ-dependent entry and test them against SNIPE-carrying and non-carrying isolates, to check whether SNIPE limits therapy.
+- Build mutant libraries in SNIPE-carrying Klebsiella to measure fitness of SNIPE and ManYZ genes.
+
+## [[concepts/adversarial-review-pre-registration-and-multiple-testing-discipline|Adversarial review, pre-registration and multiple-testing discipline]]
+
+- Re-run the ADP1 TnSeq threshold comparison with a formal correction, or a permutation null across thresholds. This would show whether the reasoning that all-negative kappa makes correction moot holds up.
+- Apply Bonferroni or BH-FDR within explicitly enumerated test families in amr_pangenome_atlas. This would separate exploratory per-gene and per-phylum results from confirmatory ones.
+- Run standard and adversarial reviews on several more projects and record issue counts and types. The current contrast rests mainly on ibd_phage_targeting.
+- Test a combined --adversarial /submit workflow, with an automatic PubMed metadata check for load-bearing citations, to see whether it catches author-list errors that DOI checks miss.
+- Re-categorize other pathway-enrichment tests under both name-regex and ontology schemas. This would show how often verdicts flip as they did in ibd_phage_targeting.
+- Run the missing null controls (for example, annotated accessory genes) through the biogeographic and lab–field concordance pipelines in functional_dark_matter. This would test whether the marginal 29/47 result holds against a calibrated null.
+- Recompute the enigma_carbon_census_1 enrichment tests with sample-dependence handled (for example, site-level resampling). This would show which of the 83 genera remain significant.
+- Complete the three-method differential-abundance consensus (ANCOM-BC, MaAsLin2, LinDA) in ibd_phage_targeting. This would close the gap left by the partial consensus.
+- Recount the H3 verdict list in ibd_phage_targeting against the 8 sub-hypotheses. This would resolve why the score sums to 9 verdicts.
+- Preregister a replication of the microbeatlas_metal_ecology metal-types → niche-breadth test with a fixed analysis plan and sample size. This would turn its post-hoc confirmatory label into a true confirmatory test.
+- Add an automated check for p-value column names to the BH-FDR step across projects, as the pitfalls digest suggests. This would catch tests silently left out of correction.
+- Re-run the plant_microbiome_ecotypes within-genus shuffle with more than 200 permutations and apply a family-wise correction across the 15 markers. This would settle whether T3SS is real or marginal.
+
+## [[concepts/alternative-routes-to-tolerating-lipid-a-or-lps-loss-across-gram-negatives|Alternative routes to tolerating lipid A or LPS loss across Gram-negatives]]
+
+- Run the proposed Pfam HMM searches (for example PF00155 serine palmitoyltransferase) against named RefSeq proteomes. This would test the annotation-based absence calls with a sequence-based method.
+- Build a sphingolipid-expressing A. baumannii and count colistin-resistant escapers. This would test the prediction of two independent routes.
+- Extend the panel to more alphaproteobacteria and Bacteroidetes. This would show whether the sphingolipid route is a lineage trait or a Caulobacter trait.
+- Count lpxX/lpxL hits in M. catarrhalis. This would close the gap in genomic support for the acylation-truncation route.
+
+## [[concepts/amr-ecotypes-and-environmental-association|AMR ecotypes and environmental association]]
+
+- Curate isolation_source for the 6 case-study species, then rerun the ecotype–environment tests. This would address the sparsity that left only 2 testable species.
+- Handle E. coli by subsampling or a scalable clustering method so the largest clinical species is included.
+- Link AMR ecotypes to virulence and metabolic pathway variation, as the report proposes.
+- Test marine metabolic clusters against continuous depth or nutrient variables instead of categorical source labels.
+
+See also [[concepts/within-species-variation-of-antimicrobial-resistance-gene-content]] and [[concepts/sampling-bias-and-metadata-sparsity-in-amr-resistome-surveys]].
+
+## [[concepts/amr-genes-in-ica-fitness-modules|AMR genes in ICA fitness modules]]
+
+- Test whether the AMR size contrast (46 vs 27) survives re-running ICA with other membership thresholds than |weight| >= 0.3 and the 50-gene cap. This would close the threshold caveat.
+- Compare the core fraction of AMR-containing modules with non-AMR modules. The AMR reports give conserved-family share but not core share.
+- Ask why most AMR genes are not placed in modules. Check whether unassigned AMR genes are essential, low-variance or weakly co-regulated.
+- Check whether the 99% conserved-family share exceeds that of non-AMR module assignments. This would show whether the conservation is specific to AMR.
+
+## [[concepts/annotation-and-environmental-metadata-table-gaps-in-the-data-lakehouse|Annotation and environmental-metadata table gaps in the Data Lakehouse]]
+
+- Run per-workflow coverage counts for pfam_annotation_gff and annotation_enzyme_commission, outside bounded SQL, for NEON soil genera. This would show whether either table fills the gap that annotation_kegg_orthology leaves.
+- Tabulate annotation coverage per study and habitat across all NMDC MetagenomeAnnotation workflows, not just NEON, to see how general the habitat bias is.
+- Populate `kegg_module_terms` labels from a versioned KEGG snapshot, to replace per-report external lookups.
+- Re-code zeros as NaN in abiotic_features, then count how many studies have any measured abiotic values. This would show which analyses can control for environmental gradients.
+- Add the quantitative `nmdc_arkin` layers (nom_gold, metabolomics_gold, proteomics_gold) to Harvard Forest, and test whether results survive a cohort restricted to samples with those layers.
+
+## [[concepts/annotation-and-pangenome-correlates-of-gene-essentiality|Annotation and pangenome correlates of gene essentiality]]
+
+- Repeat the annotation-richness comparison (COG, KO) on the Fitness Browser organisms. This would test whether the ADP1 contrast of 33% versus 5% holds across species.
+- Recompute the core-fraction gaps after excluding likely fragments and pseudogenes, as in the ADP1 uncertain class. This would show how much they dilute the essential-versus-dispensable contrast.
+- Compare ADP1 essential genes on minimal and LB media for core membership and annotation. This would separate medium-dependent from universal essentials.
+- Test whether the unannotated ADP1 essentials (~8% without KO) overlap the orphan and essential-unmapped classes. This would link the two novel-function candidate lists.
+- Use knockout-essential calls rather than TnSeq calls to repeat the core-membership comparison. This would show whether TnSeq's low recall biases the odds ratio of 1.56.
+
+## [[concepts/annotation-based-false-negatives-in-comparative-presence-absence-searches|Annotation-based false negatives in comparative presence/absence searches]]
+
+- Run the proposed Pfam HMM searches on the three comparator proteomes. This would close the unannotated-spt-paralog gap.
+- Run geNomad or VIBRANT on representative genomes to calibrate annotation-based prophage prevalence.
+- Check the carbon-source mapping against an independent mapping to quantify spurious false negatives.
+
+## [[concepts/annotation-based-gene-detection-limits-in-pangenome-trait-surveys|Annotation-based gene detection limits in pangenome trait surveys]]
+
+- Re-run xoxF, lanmodulin and Psl detection with each source separately (bakta product, eggNOG KO, name match) and report the overlap per marker. This would show how far the 8% xoxF overlap generalizes.
+- Validate annotated pqqC and xoxF clusters for truncation and pseudogenes, for example with length filters against reference proteins. This closes the functional-validation gap.
+- Run geNomad or VIBRANT on a sample of genomes to measure the false positive and negative rates of annotation-based detection.
+- Repeat rare-gene models such as ipdC with pooled or penalized logistic methods. This avoids quasi-complete separation.
+- Record the database release for every count, so version drift such as the nifH difference can be separated from biology.
+
+## [[concepts/annotation-based-prophage-detection-prevalence-and-domesticated-remnants|Annotation-based prophage detection, prevalence and domesticated remnants]]
+
+- Run geNomad or VIBRANT on representative genomes to estimate false positive and negative rates of the annotation proxies and calibrate module prevalence.
+- Ingest geNomad or PHASTER calls as a table and compare them with the keyword-based calls.
+- Compute base-pair distances from contig sequences to retest prophage-AMR proximity.
+- Test whether modules A, D and F are remnants by checking co-occurrence with the structural modules B and C.
+- Audit eggNOG preferred names for other propagated labels, as for lanM.
+
+See also [[concepts/limits-of-keyword-and-marker-based-functional-annotation]] and [[summaries/prophage_ecology__REPORT]].
+
+## [[concepts/annotation-coverage-and-annotation-density-bias-in-functional-enrichment|Annotation coverage and annotation-density bias in functional enrichment]]
+
+- Re-run the Bacillota_B enrichment with the LLM-assisted recount of eggNOG Description and bakta product text, to test the 80–100 of 547 estimate against the scanner's 42.
+- Repeat the essential versus dispensable gene comparison in ADP1 after adding Bakta annotations, to see whether the COG gap (33% vs 5%) narrows.
+- Run the annotation-density residualization on other atlas-style analyses, such as the metal-gene PGLS, to check whether suppressor behaviour recurs.
+- Rerun the cog_analysis with composite COG categories split and unsplit, and with more than 32 species, to test the phylum-specific pattern caveat.
+- Compare enrichment conclusions across eggNOG, Bakta, InterProScan and their union on one shared cluster set, to quantify how much the choice of source changes the answer.
+- Report the Phase 1B analysis with and without the paralog fallback, to measure how much the 21.5% of fallback rows affect presence calls.
+
+## [[concepts/annotation-coverage-and-resolution-in-genome-wide-cofitness-analysis|Annotation coverage and resolution in genome-wide cofitness analysis]]
+
+- Rerun the AMR enrichment with Pfam domains alongside InterProScan GO. This would test whether the 88% Pfam coverage and domain granularity recover the 2 mechanism-specific terms that old KEGG found and GO missed.
+- Run the fitness_modules enrichment with InterProScan GO and the AMR design with min_annotated=2. This would separate threshold effects from coverage effects.
+- Subsample InterProScan GO coverage within each organism to the old SEED/KEGG levels (40–80%). This would show whether uniformity or total coverage drives detectability.
+- Compare enrichment between annotated and unannotated costly+dispensable genes. This would show whether the unannotated fraction hides a different functional profile.
+- Document how the 68% and 60% InterProScan GO coverage figures were computed in the AMR project. This would settle which population each describes.
+
+## [[concepts/annotation-coverage-bias-in-chemical-class-callability|Annotation-coverage bias in chemical-class callability]]
+
+- Repeat the physicochemical contrast on a larger compound panel with more callables. This would let a corrected test replace the n=9 directional result.
+- Compare callable status with a per-compound count of KEGG, ModelSEED and genome_depot annotations. This would separate annotation coverage from biological simplicity.
+- Test whether the callable-versus-dark simplicity pattern holds among compounds with measured-fitness evidence. See [[concepts/measured-fitness-as-independent-evidence-of-carbon-utilization]]. Fitness evidence does not depend on curated annotation.
+- Rerun the class χ² test with enough compounds per class, or with merged sparse classes (polyketides, AA/Peptides, mixed). The current expected counts are small.
+
+## [[concepts/annotation-pipeline-concordance-for-kegg-ortholog-calls|Annotation pipeline concordance for KEGG ortholog calls]]
+
+- Repeat the Genome Depot versus eggNOG-mapper comparison with bakta KO calls on the same 147 genomes. This would show whether the cultured–MAG bias comes from the pipeline pair actually used.
+- Break the per-genome Jaccard down by KO class or pathway. This would show whether the Depot-only calls concentrate in particular functions.
+- Re-run the cultivation-coverage comparison at KO level and at pathway level on the same genomes. This would test the claim that KO level is more robust.
+- Record the Genome Depot tool version. That removes the unknown-version limit on reproducing the comparison.
+- Test whether bakta-only and eggNOG-only calls on AMR and PQQ genes hold up under a third, domain-based method.
+
+## [[concepts/annotation-source-disagreement-and-coverage|Annotation source disagreement and coverage]]
+
+- Validate the 505 eggNOG-only lanM genomes by sequence search against known lanmodulin. This would test the stale-label explanation, which is currently only suggested.
+- Import full UniProt into the KBase Data Lakehouse and remeasure the UniRef50 bridge. This would show whether GO, EC, InterPro and Pfam can then be reached.
+- Re-run the xoxF comparison with the regex extended to "Putative dehydrogenase XoxF". This would show how much of the 3,272-genome eggNOG-only gap is a matching artifact.
+- Test whether the Bakta and eggNOG union (77.3%) changes enrichment results relative to eggNOG alone. This would show whether Bakta's unique rescues matter for enrichment.
+- Explain why zero AMR clusters have Pfam hits, for example by scanning those cluster sequences directly with Pfam HMMs.
+- Compare the Bakta Pfam profile set with the full Pfam-A release to test the reduced-core-set explanation for the missing secretion-system Pfams.
+
+## [[concepts/antibiotic-dependent-fitness-flip-of-resistance-genes|Antibiotic-dependent fitness flip of resistance genes]]
+
+- Run the full link-table analysis of AMR fitness under antibiotic stress, to widen the matched sample.
+- Re-run the class-matched test per organism, to see which organisms drive the strong and the near-zero flips.
+- Split beta-lactam pairs by the exact antibiotic used, to test whether the 50% flip rate reflects non-carbenicillin beta-lactams.
+- Find matched experiments for macrolide, glycopeptide and polymyxin classes, which could not be validated.
+
+## [[concepts/aromatic-amino-acid-biosynthesis-and-auxin-pathway-gene-coupling|Aromatic amino acid biosynthesis and auxin pathway gene coupling]]
+
+- Refit the tryptophan→ipdC model with genome size and total complete-pathway count as covariates. This would show whether the OR of 2.81 survives control for general metabolic capacity.
+- Repeat that test with tyrosine and phenylalanine completeness entered together. This would show whether the tyrosine result is shared signal or independent signal.
+- Use a rare-event method such as Firth penalized regression, or a phylogenetically aware model, to rescue the phylum-plus-soil model. This would separate soil effects from clade effects.
+- Define soil membership with finer habitat labels, and test the reversal in rhizosphere-only species. This would check whether the OR = 0.30 result is robust or a power artifact.
+- Test whether TyrR is present in species that carry ipdC. This would check the proposed regulatory mechanism directly.
+
+## [[concepts/attached-versus-planktonic-communities-in-groundwater-and-sediment|Attached versus planktonic communities in groundwater and sediment]]
+
+- Compare same-date sediment and groundwater from the same wells, for example with the ORR metagenomes, to separate material type from the 18-month offset.
+- Test whether the Geobacter enrichment in groundwater (5.5× from very low abundances) holds with higher read depth.
+- Run the SSO filter-size analysis separately for each filter fraction rather than aggregated, to check how much structure aggregation hides.
+- Add rock-attached genomes or MAGs to the clay comparison to test whether the missing attached signal is cultivation bias.
+
+## [[concepts/audit-blind-spots-in-inventories-of-data-and-its-use|Audit blind spots in inventories of data and its use]]
+
+- Re-run the realized-use audit over research plans and notebook source as well as READMEs. This would show how far the per-project tenant breadth lower bound sits below the true breadth.
+- Add a catalog-prefix-independent tenant link, for example for kbase.nmdc_*. Then compare per-tenant database counts before and after.
+- Report COUNT(DISTINCT) entity counts beside row totals for every table in the depth inventory. Quantify the overlap between refdata and kbase UniProt entries and between ENIGMA and genome-depot genomes.
+- Verify the evaluation and lambda agency mappings against program documentation.
+- Test value-space overlap for joins beyond UC1, using sampled key intersections.
+
+## [[concepts/bile-acid-7-dehydroxylation-deficit-and-the-ecological-cost-of-targeting-bile-acid-transforming-species|Bile-acid 7α-dehydroxylation deficit and the ecological cost of targeting bile-acid-transforming species]]
+
+- Collect per-patient bile-acid panels in a cohort with F. plautii abundance, to test whether the ecotype-level cost holds per patient (closes the gap in [src: ibd_phage_targeting]).
+- Check the paired correlations in a second paired stool-metabolomics cohort with diet and antibiotic covariates, to test the claimed robustness to confounding.
+- Search F. plautii genomes for bai-operon genes, to test the presumed core encoding behind the strain-level null.
+- Model the expected bile-acid pool shift for phage cocktails with and without F. plautii, using the paired correlations as effect sizes.
+
+## [[concepts/biocatalyst-potential-of-uncultured-soil-bacterial-enzymes|Biocatalyst potential of uncultured soil bacterial enzymes]]
+
+- Express the K14731 candidates at 15 °C and measure temperature optima against the mesophilic DCL14 MlhB (T_opt ≈ 30 °C). This would test whether the "cold-active" label holds.
+- Screen the expressed enzymes on pantolactone, ε-caprolactone and zearalenone. This would test the proposed applications.
+- Run the Pfam PF03157 and PF12697 re-analysis on the soil cohort. This would test whether KO-only detection undercounts LEH-family folds.
+- Check the JP12 genome for a K14731 homolog. This would find out whether a cultured peat Acidobacteriota can supply the enzyme.
+- Repeat the literature search with additional terms and databases. This would test how solid the "published gap" is.
+
+## [[concepts/biome-abundance-atlases-as-a-proxy-for-catabolic-potential|Biome abundance atlases as a proxy for catabolic potential]]
+
+- Pair the periphyton and soil occupancy results with metatranscriptomes or isotope-labeled incubations on census compounds. This would test whether the enriched genera degrade them, which occupancy cannot show.
+- Add a literature anchor or an independent dataset for the Burkholderiales/Comamonadaceae periphyton reservoir. This would move it beyond a single-project observation.
+- Run enrichment cultures from freshwater-biofilm inocula for aromatic utilizers. They would test the atlas-derived siting suggestion directly.
+- Repeat the soil-versus-freshwater contrast with explicit denominators and detection thresholds. This would show how far the exploratory log2 values depend on them.
+- Obtain shotgun metagenomes at SSO grid resolution. They would check taxonomy-to-trait inference and cover the reads lacking genus calls.
+
+## [[concepts/biome-level-carbohydrate-active-enzyme-repertoire-differentiation|Biome-level carbohydrate-active enzyme repertoire differentiation]]
+
+- Run the family-level repeat once arkinlab_dbcan coverage grows. It would close the class-level resolution gap.
+- Fit the GT/GH ratio as a predictor of biome in a held-out genome set. It would check whether the ratio is a usable ecological metric.
+- Compare the ratio with measured exopolysaccharide production or degradation phenotypes. It would test the biological reading of the ratio.
+- Track CAZyme profiles within lineages that colonize new environments. It would address the cross-sectional design and the causal-direction gap.
+- Test whether T4SS-linked CAZyme genes are over-represented in the biomes with extreme GH or GT loads. It would connect the transfer hypothesis to the class-level differences.
+
+## [[concepts/biosynthetic-self-sufficiency-as-a-deep-subsurface-adaptation|Biosynthetic self-sufficiency as a deep-subsurface adaptation]]
+
+- Ingest the deep-subsurface MAGs named above and re-run the comparison, to close the gap that uncultivated lineages are missing from the cultured cohort.
+- Apply the EC-number metric to the same genomes, to test sensitivity beyond the saturated 18-pathway ceiling.
+- Compare MAG-derived and cultured genomes within Bacillota_B at matched quality, to separate cultivation bias from true habitat signal.
+
+## [[concepts/black-queen-dynamics-in-amino-acid-biosynthesis|Black Queen dynamics in amino acid biosynthesis]]
+
+- Replicate the analysis in additional NMDC studies with paired taxonomy and metabolomics, to test whether the leucine and arginine signals generalise.
+- Obtain or generate metabolomics for the 33 Freshwater samples, to compare aquatic and terrestrial BQH dynamics.
+- Add power for methionine with a larger metabolomics set.
+- Include phenylalanine completeness when testing tyrosine, to check the hydroxylation explanation.
+- Test whether per-species accessory-gene dependence for leu, arg and val predicts community-level completeness and metabolite intensity in the NMDC samples.
+
+## [[concepts/calibration-and-denominators-in-environmental-abundance-contrasts|Calibration and denominators in environmental abundance contrasts]]
+
+- Replace the per-sample rank test with a study-aware mixed model or a study-respecting sample-level permutation, to get defensible enrichment statistics. A full label-shuffling permutation needs Spark access to the raw per-sample matrices.
+- Re-run the genus contrasts with study as a random effect. Then check whether the rank order of the 83 genera is stable.
+- Add a rollup check to genus-level queries over the NMDC and Planet Microbe tables. For example, compare the summed species abundance with the genus-filter result.
+- Build the pangenome rarefaction curve over species-per-genus thresholds. It would quantify the genus-level coverage overestimate.
+
+## [[concepts/calibration-of-fitness-phenotype-thresholds-against-genome-background|Calibration of fitness-phenotype thresholds against genome background]]
+
+- Run Caulobacter RB-TnSeq under bipyridyl chelation, ferric salt supplementation and hemin. This would close the untested iron axis of H2. A cross-walk to Leaden 2018's published Δfur phenotype is an alternative.
+- Compute genome-background rates and fold-enrichment before pre-registering thresholds in other Fitness Browser projects. This would show how often fixed percentages fall below background.
+- Re-run the ADP1 sensitivity sweep with enrichment over the 72% background, so that threshold choice is judged against the observed rate.
+- Calibrate the pathway-importance threshold with a known-essentials validation set. This would separate real condition-dependence from threshold crossing.
+
+## [[concepts/carbon-pathway-profiles-as-predictors-of-environment-and-lifestyle|Carbon pathway profiles as predictors of environment and lifestyle]]
+
+- Replace majority-vote labels with multi-label or habitat-fraction labels for generalist species such as *P. fluorescens* and *P. putida*. Then repeat the Random Forest. This tests whether label noise limits the 0.408 accuracy.
+- Add finer pathway or gene-level features beyond the 62 GapMind pathways. This tests the coarse-resolution explanation.
+- Run the environment classifier within single genera, using the within-genus permutation approach of the plant study. This would show whether the signal is genus-scale or species-scale.
+- Merge sparse classes such as rhizosphere (6 species) or add more genomes. This tests the small-sample explanation.
+- Test lifestyle (free-living, host-associated, plant-associated) as a classification target from carbon profiles. The richness comparison alone does not show whether lifestyle is predictable.
+
+## [[concepts/carrier-weighted-versus-binary-metrics-for-sparse-pangenome-events|Carrier-weighted versus binary metrics for sparse pangenome events]]
+
+- Recompute the Bacillota_B iron-reduction rates and other sparse accessory-gene events with carrier-weighted rates, and compare them with binary flags. This would show whether the 1.4× versus 3.3× gap recurs outside copy number.
+- Separate the metric change from the category refinement in NB01b. Run the binary flag with the refined F/H/L/V/M/K/C/J split and the weighted rate with the old split. This would show how much of the gain comes from weighting.
+- Test how the binary-versus-weighted gap changes with the share of rare, single-occurrence clusters. This would test the report's explanation that those clusters dominate the binary flag.
+- Rerun the ontology-sensitive IBD phage comparison with a carrier-weighted summary. This would show whether the verdict reversal is a sparsity effect or only an ontology effect.
+
+## [[concepts/catabolic-direction-filtering-and-mis-scored-carbon-calls|Catabolic-direction filtering and mis-scored carbon calls]]
+
+- Regenerate the ENIGMA census tables by rerunning NB03→NB04→NB08 with R02107 removed. This would confirm the carbon-callable set of 8 and show how the dark fraction shifts.
+- Recompute certainty as raw `n_sig_carried / n_required` for every compound. This would show how many "high" calls rest on one-reaction signatures.
+- Rerun the census under alternative direction filters, for example one that admits biosynthetic-direction signatures. This would measure how far the callable/dark boundary depends on the filter.
+- Audit the 109 hand-mapped carbon-source-to-compound ID pairs against an independent mapping. This would bound the false negatives that mapping errors cause.
+- Check whether the Methylobacterium, Sphingomonas and Microbacterium confident-error cells reflect mis-scored or missing reaction directions. See [[entities/microbacterium]].
+
+## [[concepts/census-and-evidence-depth-classification-of-functionally-dark-genes|Census and evidence-depth classification of functionally dark genes]]
+
+- Re-run the census flags on the truly_dark_genes set and the 57,011-gene set side by side. This would show why the void fraction is 3.8% in one and 7.5% in the other.
+- Compare the 41.5% true-knowledge-gap share with the T1 Void count at the gene level. This would show how the two classification schemes overlap.
+- Test T4 Penumbra genes experimentally in the conditions the action plans recommend. This would measure how often converging evidence yields a confirmed function.
+- Check the rank discrepancy between the two top-candidate listings, for genes 202463 and 199738, against the scoring output.
+- Add pLDDT and structural features to the flags once the derived collection exists. Then see whether structure moves genes between tiers.
+- Compare the census top 100 with the truly dark top 100 at the gene level. This would show which candidates both scoring systems rank highly.
+- Rescale the prioritization scores by the number of conditions tested per organism. This would test whether the extra conditions in organisms like MR-1 inflate their candidate share.
+
+## [[concepts/chvg-chvi-envelope-stress-regulon-phase-structure|ChvG-ChvI envelope-stress regulon phase structure]]
+
+- Run SigU-induction RNA-seq with ectopic vanillate-inducible SigU expression, then genome-wide differential expression. This would test whether the 49 late genes are SigU targets, which the literature gap prevents.
+- Compare the SigU-responsive gene set with the ChvI late cohort, using the 89-row phase assignment table as the reference.
+- Repeat the theme comparison on a larger or independent dataset. The late versus early difference (p=0.243) is underpowered with 20 early genes.
+- Test whether the both-phase genes, including ChvI, CCNA_02378 and CCNA_03997, respond to ChvG-ChvI perturbation directly. This would check the autoregulation reading.
+
+## [[concepts/clade-level-innovation-signals-and-their-rank-dependence|Clade-level innovation signals and their rank dependence]]
+
+- Recompute PSII and PUL tests on sub-clades chosen by leaf consistency. This would test whether the rank-dependence is the same mixture effect seen in mycolic acid.
+- Rerun the deferred KO-level Bacteroidota PUL retest under the pre-registered absolute criterion, to settle the UniRef50 falsification and the later relative reframing.
+- Test PSII at ranks between class and genus with more taxa per rank, to see whether the n=21 class result holds under resampling.
+- Build a mycolic panel that fits environmental Mycobacterium species, to check whether the panel's calibration to the M. tuberculosis complex shapes the sub-clade signal.
+- Run the strict n=11 mycolic panel alongside the 715-KO pool, to measure the actual signal and sample-size trade-off the report only predicts.
+
+## [[concepts/classifier-and-database-limits-for-estimating-eukaryotic-read-fraction|Classifier and database limits for estimating eukaryotic read fraction]]
+
+- Compute GOTTCHA2 eukaryotic fraction on a many-study raw-read collection such as SPF. This would break the batch confound and allow a cross-study correlate analysis.
+- Calibrate GOTTCHA2 eukaryotic fraction against spike-in samples or SPF estimates. This would turn ordinal values into absolute contamination estimates.
+- Run the same samples through a classifier with a eukaryote-inclusive database. This would test how database-dependent the GOTTCHA2 values are.
+
+## [[concepts/clay-content-as-a-protective-modifier-of-soil-microbial-functional-potential|Clay content as a protective modifier of soil microbial functional potential]]
+
+- Repeat the shield test within regions or sequencing batches, so spatial autocorrelation and batch effects are controlled. This would show whether the null result comes from confounding. [src: soil_frontier_genomics]
+- Test clay-by-stressor interaction terms directly, rather than through prediction gain. The soil report found some interaction but no predictive benefit. [src: soil_frontier_genomics]
+- Control for lineage composition in the soil data, as the Bacillota_B work suggests, before reading gene-count differences as protection. [src: clay_confined_subsurface]
+- Use a response with a measurable signal, since negative out-of-sample R² in every model leaves nothing to compare. [src: soil_frontier_genomics]
+
+## [[concepts/clinical-and-human-associated-sampling-bias-in-genome-collections|Clinical and human-associated sampling bias in genome collections]]
+
+- Recompute the environment–gene content and distance-decay analyses with human-associated genomes removed or downweighted, to measure how much of the weak signal the bias explains.
+- Reclassify the 13,944 "Other" genomes with expanded clinical and site keywords to see how much the 38% figure changes.
+- Compare isolation-source composition of AlphaEarth-covered genomes against all NCBI genomes to clarify the direction of skew in coverage.
+- Rerun enrichment tests, such as the Mycobacteriaceae soil test, with clinical-balanced species representatives.
+
+## [[concepts/clinical-sampling-bias-in-environment-embedding-analyses|Clinical sampling bias in environment embedding analyses]]
+
+- Add genome count as a covariate to the partial-correlation models, to close the power and inflation gap.
+- Repeat the ecotype analysis on environmental-only genomes, as env_embedding_explorer proposed, to test whether signal is stronger there.
+- Test whether embeddings encode regional lineage structure in Klebsiella and Enterococcus, to separate epidemiological from ecological association.
+- Run a per-genome within-species comparison for AMR on a sampled subset, since the full join is too large.
+
+## [[concepts/co-contamination-and-multiple-testing-confounding-in-metal-function-associations|Co-contamination and multiple-testing confounding in metal-function associations]]
+
+- Run the partial correlation model for each COG against all four co-varying metals, then recount the associations that survive. This would show how many of the 2,355 are metal-specific.
+- Fit the metals-only db-RDA without project conditioning and report it next to R² = 0.799. This would show how much of the variance is residual after project removal.
+- Report the ρ distribution for all associations, and rerun the FDR correction with a method that allows for correlated tests, such as permutation across metals.
+- Apply partial PERMANOVA and site-level random effects to the other datasets that now test predictors one at a time.
+
+## [[concepts/co-fitness-as-a-predictor-of-gene-co-inheritance-in-pangenomes|Co-fitness as a predictor of gene co-inheritance in pangenomes, including the core-gene prevalence ceiling]]
+
+- Re-run the pairwise test using only pairs where both clusters are auxiliary (<95% prevalence). This maximizes presence/absence variance and tests how much the ceiling limits the signal.
+- Obtain co-fitness data for the Ralstonia organisms, or similarly diverse low-ANI species. They would test whether the signal grows with accessory diversity.
+- Stratify delta phi by prevalence bin, rather than by organism, to separate the ceiling from phylogenetic structure (see [[concepts/phylogenetic-confounding-of-gene-co-occurrence]]).
+- Add organisms to the across-organism test. The current 9 give a non-significant signed-rank test.
+
+## [[concepts/co-occurrence-and-modularity-of-catabolic-capacities-across-genomes|Co-occurrence and modularity of catabolic capacities across genomes]]
+
+- Repeat the census co-occurrence test with a genome-size or total-pathway-completeness covariate. This would show whether the phenylethylamine×aromatic enrichment and the PGP associations reflect general metabolic capacity.
+- Compute pair statistics against a phylogeny-aware null, such as within-genus permutation. This would separate clade-trait co-occurrence from portable modules in Burkholderiales.
+- Denominate conservation over all genomes of each genus, not only genomes with a catabolic call. This would give absolute prevalence.
+- Report Jaccard beside every odds ratio, and apply the same effect-size pair to the defense-system pairs (R-M Type II × Gabija) to check that large ORs are not driven by near-zero counts.
+- Look for plasmid or island context around the rare cross-block genomes (25 of 3109) to see whether any catabolic capacity moves as a unit.
+
+## [[concepts/co-occurrence-network-structure-and-metal-tolerance-guilds|Co-occurrence network structure and metal-tolerance guilds]]
+
+- Regress partner count on KO density with B_std as a covariate, per stratum, to learn whether the co-occurrence signal is independent of or mediated by niche breadth.
+- Compute mean phylogenetic distance between focal genera and their partners against a random null from the same network, to test whether the guild is phylogenetically structured.
+- Repeat the partner characterisation at higher φ thresholds, since saturation made standard graph metrics unusable.
+- Test whether the Firmicutes partner bias persists when Firmicutes focal genera are excluded, to separate guild effects from phylum effects.
+
+## [[concepts/co-occurrence-of-plant-growth-promoting-genes-and-trait-guilds|Co-occurrence of plant-growth-promoting genes and trait guilds]]
+
+- Test whether pqqC and acdS sit in the same genomic island or operon, or at separate loci. This would separate operon linkage from independent co-selection.
+- Compare marine and aquatic diazotrophs with legume-symbiotic rhizobia and free-living soil diazotrophs in genome structure and PGP trait co-occurrence, to probe the nifH guild.
+- Study hcnA–C phylogeny and its co-occurrence with biocontrol phenotypes.
+- Cross-reference species with pqqC + acdS + hcnC against commercial inoculant strains to see whether the signature predicts efficacy.
+
+## [[concepts/coarse-cog-fraction-proxies-versus-pathway-level-stress-evidence|Coarse COG-fraction proxies versus pathway-level stress evidence]]
+
+- Re-run the ENIGMA contamination-gradient comparison with curated metal-stress gene sets and pathway-level summaries in place of COG fractions. This would test whether the null result came from proxy dilution.
+- Repeat the ENIGMA analysis at species or strain resolution where genomes allow. This would separate functionally redundant turnover from effects hidden by genus aggregation.
+- Compare enrichment results across annotation stacks (SEED, eggNOG, bakta) on the same gene sets. This would measure how much the annotation source changes detection of metal-response function.
+- Report signals at several taxonomic ranks, as the Mycobacteriaceae case suggests. This would flag effects that exist only at one aggregation level.
+
+## [[concepts/community-function-of-rare-earth-acid-mine-drainage-mags|Community function of rare-earth acid mine drainage MAGs]]
+
+- Assemble a larger, independent set of REE-impacted metagenomes, to test whether the stress-dominated, methylotroph-poor profile holds beyond one bioproject.
+- Place f__REEB76 phylogenomically and predict its metabolism. Search it for xoxF and lanmodulin.
+- Compare the stress-gene prevalences with non-REE acid mine drainage and other MAG sets, controlling for genome size and taxonomy, to see whether the profile is specific to REE.
+
+## [[concepts/community-level-niche-coverage-and-resource-depletion-for-competitive-exclusion|Community-level niche coverage and resource depletion for competitive exclusion]]
+
+- Measure resource depletion directly in co-culture. Track amino acid concentrations over time in PA14 plus k=2, k=3 and k=5 consortia, to test whether collective depletion outpaces PA14 as the 1.5× argument predicts.
+- Test lag exploitation. Pre-establish the commensals for varied intervals before adding PA14, to test whether the 43.1% lag advantage translates into exclusion.
+- Compare niche coverage against direct antagonism, using k=2 versus k=3 in the proposed mouse model.
+- Repeat coverage in sputum-like medium, since the substrate list comes from CF sputum literature and planktonic lab growth.
+
+## [[concepts/compartment-specific-functional-differentiation-of-plant-associated-bacteria|Compartment-specific functional differentiation of plant-associated bacteria]]
+
+- Rerun the db-RDA and PERMDISP after dropping each dominant genus in turn (Rhizobium, Mesorhizobium, Bradyrhizobium, Pseudomonas_E). This would show which lineages carry the remaining 6% location shift.
+- Complete the genus-level logistic-regression phylogenetic control that failed on the logit import. This would test whether per-marker enrichments such as acdS survive lineage control.
+- Add a genome-size covariate to the compartment models. This would separate size confounding from compartment signal, as the BacDive and MicrobeAtlas cases suggest.
+- Reclassify compartments with independent metagenomic evidence and add endophytes. This would address the weak isolation_source metadata and the sample shortfall. See [[concepts/isolation-metadata-versus-metagenomic-cross-validation-of-plant-associated-taxa]].
+- Test whether the 64.4% Random Forest accuracy changes when dominant genera are removed. This would show how much compartment prediction depends on a few lineages.
+
+## [[concepts/complexity-hypothesis-regulatory-versus-metabolic-gene-transfer-asymmetry|Complexity hypothesis: regulatory versus metabolic gene transfer asymmetry]]
+
+- Test whether the small consumer effect (d=−0.211) holds within single functional subclasses, such as TCS histidine kinases and transcription factors, to see which regulatory subclasses carry the signal.
+- Remove MGE-bound regulators and re-run T2, to see whether the 4.13% MGE rate hides a larger vertical-inheritance effect.
+- Check the architectural-promiscuity correlation against AlphaFold confidence or domain-shuffling data, which would close the exploratory gap.
+- Test the proposed modularity mechanism directly, for example by asking whether host protein-interaction connectivity is lower for KOs with many domain combinations.
+- Model the mixed-category Innovator-Exchange excess (0.57%) against KO annotation breadth, to separate fewer constraints from annotation bias (see [[concepts/annotation-coverage-and-annotation-density-bias-in-functional-enrichment]]).
+
+## [[concepts/compositional-coupling-in-metagenomic-validation-of-carrier-abundance|Compositional coupling in metagenomic validation of carrier abundance]]
+
+- Run the full label-shuffling permutation test on per-sample matrices. It would give a calibrated null for the 441/449 and 76/105 exploratory rates.
+- Re-test each carrier genus after removing it from the community trait score. This would separate compositional coupling from real association.
+- Correlate carrier abundance with NMDC metabolite or protein profiles to get more direct functional evidence.
+- Repeat the abiotic correlations with a control set of equally abundant, ubiquitous non-carrier genera. The inflation would then be measured directly.
+- Rerun the soil-versus-freshwater contrast with sample-aware or compositional methods. The q-values would then be calibrated.
+
+## [[concepts/compound-identifier-ambiguity-in-linking-metabolites-to-metabolic-models|Compound identifier ambiguity in linking metabolites to metabolic models]]
+
+- Resolve ChEBI IDs programmatically for the 42 string-matched ENIGMA conditions to test the estimated 60-80 matches.
+- Re-run the WoM–BacDive overlap using InChIKey and CHEBI to see whether it exceeds 8 metabolites.
+- Build and test the GapMind pathway-to-metabolite lookup table, then measure how many WoM metabolites it links.
+- Use structure or reaction context to rank the 107 formula-only WoM matches. Check the top-ranked candidates against the 69 exact-name links.
+- Check whether the 29 orphan ENIGMA compounds gain KEGG-independent links through InChIKey or ChEBI.
+
+## [[concepts/concordance-between-cross-genus-predictive-genes-and-within-strain-gene-fitness|Concordance between cross-genus predictive genes and within-strain gene fitness]]
+
+- Expand top-SHAP KOs to all KOs in the same KEGG module and rerun the matched-experiment test, to separate "wrong feature, right pathway" from "wrong pathway".
+- Relate per-strain enrichment to strain properties, such as pathway redundancy, to test why Cup4G11 (1.72x) and pseudo1_N1B4 (0.83x) differ.
+- Compare enrichment with and without correlated-block expansion to measure how much SHAP credit dilution lowers concordance.
+- Test whether a fitness-cost threshold, rather than significance at |t|>4, changes concordance, since the ADP1 result suggests fitness cost and lethality diverge.
+
+## [[concepts/concordance-between-laboratory-fitness-phenotypes-and-field-environments-of-gene-carriers|Concordance between laboratory fitness phenotypes and field environments of gene carriers]]
+
+- Run the annotated-accessory-gene null through the same carrier-genome pipeline. This would test whether 61.7% concordance exceeds what accessory genes give by chance, and it closes the missing-null gap.
+- Connect laboratory fitness to AlphaEarth environmental data for organisms from variable environments. This would test whether they hold more core trade-off genes.
+- Rerun NMDC validation with a control for compositional coupling, to see how much of the 76/105 significant correlations survive.
+- Extend carrier tests to genomes with better isolation-source metadata, to reduce the power loss from sparse coverage.
+- Tabulate the 137/67 and 151 test sets side by side, to clarify which clusters each count covers.
+- Add more pH and nitrogen-source dark genes to the concordance test, since the 100% (n=4) and 78% (n=9) rates rest on few genes.
+
+## [[concepts/concordance-of-genome-scale-metabolic-model-predictions-with-experimental-data|Concordance of genome-scale metabolic model predictions with experimental data]]
+
+- Test whether the 227 FBA-TnSeq discordant ADP1 genes are enriched for specific pathways or regulatory functions, to guide model refinement.
+- Assess gapfill confidence using pangenome conservation data, and test whether it improves prediction reliability. The 87% gapfilling dependence is the gap this addresses.
+- Rebuild initial models with gapseq instead of RAST/ModelSEED and test whether false-positive growth predictions fall. Then apply triangulation to the remaining gaps.
+- Re-run the carbon-source concordance with a validated condition-to-compound mapping, to bound spurious false negatives.
+- Add complex-level threshold constraints for multi-subunit enzymes such as Complex I, and map the 30 unmapped quinate-specific ADP1 genes. Then test whether essentiality predictions on aromatic substrates improve.
+- Gapfill on minimal rather than complete media and re-run TMFA, to test whether the blocked alternative-carbon growth reflects real thermodynamic limits or a gapfilling artifact.
+
+## [[concepts/condition-dependent-fitness-trade-offs-of-core-versus-accessory-genes|Condition-dependent fitness trade-offs of core versus accessory genes]]
+
+- Test whether organisms from more variable environments carry more core trade-off genes. Connect laboratory fitness to AlphaEarth environmental data, as the synthesis report proposes.
+- Control for detectability. Compare trade-off rates between core and accessory genes after matching on pathway membership and annotation depth. This would test whether the proposed explanation accounts for the 1.29x enrichment.
+- Re-run the metal-specific versus general-stress split using the counter_ion_effects gene classification. This would reconcile the "less core" result with the 87.4% core result.
+- Split trade-off genes by whether the burden condition is ecologically plausible. This would address the convenience bias in FB conditions.
+
+## [[concepts/condition-dependent-respiratory-chain-configuration|Condition-dependent respiratory chain configuration]]
+
+- Measure NDH-2 deletion growth on quinate, glucose and acetate. This would test the compensation proposal and fill the largest gap in the data.
+- Test ACIAD3522 for respiratory activity, such as quinone reduction. This would settle whether it is a true respiratory dehydrogenase.
+- Measure Complex I fitness directly on aromatic and non-aromatic substrates in one non-ADP1 organism. This would test whether the dependency tracks NADH flux and whether the wiring is species-specific.
+- Measure NADH flux or the NADH/NAD⁺ ratio on each carbon source. This would test the flux-based explanation directly.
+
+## [[concepts/condition-specific-fitness-correlation-across-carbon-sources|Overlap and correlation of gene importance across carbon sources]]
+
+- Identify ADP1 urea-specific genes and test their pangenome conservation, as proposed.
+- Test whether the entry-point explanation holds. Group the 8 sources by where each enters central metabolism and compare within-group with between-group correlations.
+- Repeat the "any defect" independence test with thresholds other than Q25 to check that the 72% versus 90% gap is not threshold-driven.
+- Compare the ADP1 correlation structure with Fitness Browser organisms that have many carbon-source experiments, using the same pairwise measure.
+
+## [[concepts/condition-specific-fitness-of-dark-genes|Condition-specific fitness of dark genes]]
+
+- Rerun the stress-versus-nutrient comparison on one gene set, using both the all-dark and truly dark definitions, to see whether the opposing results come from the comparison group.
+- Check strong truly dark phenotypes for polar effects by testing whether downstream operon genes carry the same fitness profile.
+- Run the proposed RB-TnSeq nitrogen and stress screens in MR-1 to test the Route A condition predictions.
+- Test whether the mixed-community enrichment survives when controlling for how many experiments of each condition class exist.
+
+## [[concepts/condition-specific-gene-phenotypes-and-functional-annotation-yield|Condition-specific gene phenotypes and functional annotation yield]]
+
+- Compare ADP1 specificity profiles with Fitness Browser RB-TnSeq data for organisms grown on glucose and lactate, to test whether the same pathways are condition-specific across species.
+- Infer regulatory relationships from ADP1 condition-specific gene sets, to test whether co-specific genes share transcriptional regulators.
+- Replicate ADP1 growth measurements to estimate technical noise, which would test the assumption that cross-condition variation is biological.
+- Test whether specificity scores track accessory versus core status once detectability is controlled, to address the niche-specificity caveat.
+
+## [[concepts/confounding-and-robustness-in-environmental-metabolomics-genomics-association|Confounding and robustness in environmental metabolomics–genomics association]]
+
+- Replicate the NMDC H1 analysis in additional studies with paired taxonomy and metabolomics. This would test whether the leucine and arginine signals generalise beyond a single-study cohort.
+- Refit H1 with study-level random effects or a sample-level permutation that respects study structure. This would replace exploratory rankings with defensible statistics.
+- Populate abiotic variables (pH, temperature, total organic carbon) for the metabolomics-overlap samples and rerun H1 as a partial correlation or mixed model. This would test the environmental confounding that could not be assessed here.
+- Pair freshwater samples with metabolomics, or find freshwater studies that have it. That would test Black Queen dynamics outside soil.
+- Rerun the pathway-completeness association with genome size or total pathway count as covariates, and with PC1-residualized carbon substrate range. This would separate specific coupling from general metabolic breadth.
+
+## [[concepts/confounding-of-compound-source-with-chemical-class|Confounding of compound source with chemical class]]
+
+- Add necromass-sourced compounds from non-aromatic classes, such as fatty acids and sugars, that have ENIGMA-isolate utilizers. This would break the phthalate confound and allow a source contrast among callable compounds.
+- Add groundwater-sourced phthalate-class aromatics or close analogs. Source and class would then vary independently within one chemical class.
+- Check whether the necromass skew among orphan compounds (13/24 versus 16/59) reflects annotation coverage or real chemistry. Test it by comparing KEGG linkage across chemical classes.
+- Use measured fitness data ([[concepts/measured-fitness-as-independent-evidence-of-carbon-utilization]]) to extend callability beyond the 8 isolate-callable compounds, then rerun the H3 test.
+
+## [[concepts/conservation-of-amino-acid-biosynthesis-pathways-across-bacteria|Conservation of amino acid biosynthesis pathways across bacteria]]
+
+- Check lower-confidence GapMind predictions for a D. vulgaris serine pathway with "steps_missing" status. This would test whether the gap is a threshold artifact.
+- Review the literature on whether D. vulgaris serine auxotrophy is documented.
+- Grow D. vulgaris on serine-free minimal media to confirm or reject auxotrophy.
+- Repeat the completeness survey on a phylogenetically broader genome set, to test the "ancestral prototrophy" interpretation beyond Proteobacteria.
+
+## [[concepts/conservation-of-cofitness-modules-across-genomes-and-organisms|Conservation and core-genome enrichment of cofitness modules]]
+
+- Test whether any module-family gradient appears when the baseline is removed, for example by using a non-core subset. This would check the ceiling-effect explanation.
+- Extend the co-inheritance test beyond 6 organisms, and add more accessory modules, since the accessory estimate rests on 11 modules.
+- Annotate the 48 accessory modules to identify the co-regulated functions that live only in the flexible genome.
+- Ask whether universally essential gene families exist across all 43 organisms.
+- Link DvH lab modules to mobile elements to test whether accessory modules travel by horizontal transfer.
+
+## [[concepts/conserved-metal-phenotype-gene-families-and-novel-metal-tolerance-candidates|Conserved metal-phenotype gene families and novel metal-tolerance candidates]]
+
+- Annotate the 89 truly unknown and 43 DUF-domain families with PaperBLAST, InterPro and AlphaFold. This would show whether their metal roles can be guessed from sequence or structure.
+- Predict metal-binding sites with AlphaFold in UCP030820, YebC and DUF1043. Binding sites would help separate direct metal roles from indirect ones.
+- Test the two organisms with 54 novel candidates each, which have only been tested against iron, on the standard metal panel. This would confirm or refute their candidates.
+- Re-score specificity of novel and annotated families on a matched experiment count per organism. This would show whether the lower specificity of novel candidates is only the deep-profiling effect.
+- Measure proline-motif content and expression of the metal transporters in YebC-dependent organisms. This would test the translation-bottleneck hypothesis.
+- Recompute core/accessory status of the conserved families under more than one pangenome calling per species. This would show how much the motupan-dependent labels shape the conservation results.
+
+## [[concepts/conserved-multi-metal-tolerance-gene-families|Conserved multi-metal tolerance gene families]]
+
+- Test whether the 318 shared families overlap the NaCl-important records, to separate metal-specific multi-metal families from general stress families. This addresses the 39.8% overlap.
+- Reconcile the 318-family and 1,182-family counts by applying one shared definition (metals, organisms) to both.
+- Run the proposed ICA decomposition on metal conditions to see whether shared families form regulatory modules.
+- Run the proposed AlphaFold structural comparison of shared proteins, to look for metal-binding or membrane features.
+- Reprocess the 7 excluded organisms after fixing locusId formats, to test whether conclusions hold across all 31.
+- Experimentally test the 149 unannotated candidates, for example by overexpression in a tolerance assay.
+
+## [[concepts/constitutive-versus-inducible-gene-classes-in-niche-breadth-associations|Constitutive versus inducible gene classes in niche-breadth associations]]
+
+- Test whether the cofactor signal holds when the three KOs absent from the MGnify data are measured in a dataset that detects them. This would close the gap left by the four-KO jackknife.
+- Run the NB25-style permutation on the efflux-pump subcategory, which is positive and significant, to see whether it is a real exception to the inducible-null pattern.
+- Estimate resistance-null confidence intervals with a power analysis, to bound the small effects the current null cannot exclude.
+- Compare the ABC Lipid/LPS split (Δβ = 0.032) with the metal split directly, using the same permutation scheme, since the two values are close.
+- Add a housekeeping-gene null baseline to the environmental T4SS–CAZy analysis, and test whether genome-size control shrinks the metal-diversity effect as it did the PHB H1b association.
+
+## [[concepts/construction-and-validity-of-cofitness-gene-groups|Construction and validity of cofitness gene groups]]
+
+- Replace the row-index operon exclusion in the AMR analysis with an exclusion based on the begin, end and strand columns. Then check whether the 0.6% excluded share changes.
+- Recompute AMR cofitness with pairwise-complete Pearson correlation for a few sparse organisms. Compare the results with the zero-fill approach to test the density assumption.
+- Rerun the AMR support networks at |r| > 0.4 and compare their membership with the |r| > 0.3 networks.
+- Plot module quality (correlation enrichment) against experiment count, including organisms near 100 experiments. Test whether the 40% component cap, not data size, explains weak cases such as Caulo.
+- Vary the 0.3 weight cutoff and 50-gene cap, and measure the effect on conservation composition.
+
+## [[concepts/contamination-and-metal-gradients-as-drivers-of-community-functional-potential|Contamination and metal gradients as drivers of community functional potential]]
+
+- Refit the ENIGMA defense models with species- or pathway-level stress genes, not genus-aggregated broad COGs, to test the redundancy/too-coarse explanation.
+- Add more heavy-metal and Bacillota/Bacteroidota contamination isolates to BacDive to estimate the dose-dependent effect size and phylum-specific signal.
+- Complete the soil effect-size and spatial validation steps, with co-contamination controls, to test whether the COG associations hold beyond observational correlation.
+- Extend the ENIGMA analysis beyond 108 samples with higher mapped coverage to see whether the defense association survives global FDR.
+
+## [[concepts/continuous-versus-binary-predictors-of-gene-essentiality|Continuous versus binary predictors of gene essentiality]]
+
+- Evaluate fitness, essentiality fraction and expression on one shared gene set, so the AUC values compare directly, since the gene counts differ across rows.
+- Build the combined predictor the report proposes, using flux balance analysis, fitness and proteomics, and test it against each single predictor with cross-validation.
+- Compute the essentiality fraction on condition-matched subsets, to test whether mixing diverse conditions explains its below-random AUC.
+- Test whether expression adds predictive power beyond fitness, for example by adding it to a fitness-only model.
+- Repeat the comparison in another organism, since all results here come from ADP1.
+
+## [[concepts/continuous-versus-discrete-structure-of-condition-dependent-gene-essentiality|Continuous versus discrete structure of condition-dependent gene essentiality]]
+
+- Apply ICA to the ADP1 growth matrix, to test whether latent condition-specific factors exist that clustering misses.
+- Add carbon sources, nitrogen sources and stress conditions, and test whether the ~5 independent dimensions grow.
+- Run the same silhouette and PCA analysis on an *E. coli* chemical-genomics panel and on ADP1 chemical perturbations. This would separate the effect of method from the effect of organism.
+- Compare module structure with the same gene sets in other organisms, using the pages on [[concepts/fitness-modules-essential-genes-and-condition-specific-gene-function]] and [[concepts/universal-versus-variable-gene-essentiality-across-bacteria]].
+
+## [[concepts/contrast-design-and-confounding-in-testing-a-putative-lipid-a-processing-enzyme|Contrast design and confounding in testing a putative lipid A-processing enzyme]]
+
+- Test Δlpxc against its otherwise matched parent with several replicates. This would show whether the pvalue of 0.048 holds up.
+- Measure CtpA protein with a replicated, more sensitive proteome. The single-replicate outer-membrane proteome did not detect it.
+- Add a Δfur-only contrast to separate Fur regulation from lipid A loss in the cumulative signal.
+- Chemically assay lipid A for the predicted CPG headgroup. This would test the LpxF-substitute prediction directly.
+
+## [[concepts/coordinate-quality-and-institutional-address-artifacts-in-genome-geolocation|Coordinate quality and institutional-address artifacts in genome geolocation]]
+
+- Compute isolation_source homogeneity (for example, the share of the most common category) at each flagged AlphaEarth location. Test whether Rifle, Saanich Inlet and the Siberian soda lakes separate from Pittsburgh. This would validate the refinement.
+- Check the Lima and other integer-coordinate clusters against their source metadata. This would show whether they are approximate real sites or institutional addresses.
+- Count how many of the 30,469 flagged genomes the refined rule would reinstate. This would size the heuristic's false-positive rate.
+- Parse the malformed and low-precision ncbi_lat_lon strings in GTDB metadata and measure how many are recoverable.
+
+## [[concepts/core-genome-enrichment-of-metal-stress-fitness-genes|Core-genome enrichment of metal-stress fitness genes]]
+
+- Rerun the DvH heavy-metals test across the 28 organisms of the tier analysis to see whether its sub-baseline core fraction is organism-specific.
+- Add more organisms for cadmium, uranium and iron, where n=92, 2 organisms and n=9 leave the deltas unreliable or unresolved between neutrality and low power.
+- Test manganese and tungsten in organisms beyond DvH, such as Shewanella MR-1 or archaea, to see whether their strong core enrichment is universal.
+- Refit the NB20 coreness-matched permutation test per metal and per tier, to see whether any metal exceeds the pervasive streamlining background.
+- Compare the pooled 84.8% versus 90.2% core split with the tier means, to settle how much of the specificity gradient survives matching for baseline core fraction.
+
+## [[concepts/core-versus-accessory-partitioning-of-gene-functions-and-trait-genes|Core versus accessory partitioning of gene functions and trait genes]]
+
+- Find AMR gene clusters present in both soil and clinical species, and test their nucleotide identity. This would test the acquisition reading directly.
+- For species sampled across decades, test whether the accessory AMR fraction has increased over time.
+- Combine the environment-AMR profiles with amr_fitness_cost to ask whether clinically enriched AMR genes cost more because they are recent, or less because of strong selection.
+- When genomad_mobile_elements is available, test whether accessory AMR clusters in clinical species associate with mobile elements.
+- Repeat the core/accessory comparisons with species restricted to large genome counts, to remove the threshold imprecision.
+- Compare the recent-to-ancient gain ratio of PGP genes and metal KOs with the CRISPR-Cas and housekeeping controls, to test the vertical-inheritance reading of core PGP genes.
+- Rerun the DISARM cluster classification with a Pfam anchor that excludes housekeeping SNF2 helicases, to see whether DISARM falls in the accessory group with the other defense systems.
+- Test whether standalone pqqD copies sit on mobile elements or in recent-gain clades, to check the horizontal-spread reading of that outlier.
+- Compute the plant-marker core fractions with one marker definition (cluster-based and Pfam-based), to explain why nitrogen fixation is 72.3% core in one analysis and NifH PF00142 is 32.4% core in another.
+- Rerun the plant-cohort core/accessory comparison within single genera such as Pseudomonas, to test whether taxonomic scope explains the disagreement with Loper et al.
+
+## [[concepts/costly-but-conserved-genes-laboratory-burden-versus-conservation|Laboratory burden of conserved genes and its functional distribution]]
+
+- Use the fraction of genomes carrying each gene cluster in place of the binary core/accessory call, to test whether the costly+conserved class survives.
+- Redo the function-specific excess (RNA metabolism, motility, protein metabolism, cell wall) with a burden threshold less sensitive to a single experiment, to show whether the excess is noise.
+- Re-test the costly+conserved class in species with many genomes, to address the 2–9 genome sampling limit.
+- Compare costly+conserved genes with fitness measured under field-like conditions, to test the natural-selection reading directly.
+
+## [[concepts/counter-ion-confounding-in-metal-fitness-assays|Counter-ion confounding in metal fitness assays]]
+
+- Compare metal–choline chloride overlap with metal–NaCl overlap in Fitness Browser organisms with choline chloride experiments. This would separate chloride from osmotic confounding.
+- Run RB-TnSeq with matched metal chloride and sulfate concentrations in one organism under identical growth conditions. This removes the aerobic/anaerobic confound.
+- Test the copper, zinc and cobalt chloride/sulfate pairs in MR-1 or DvH. These give direct within-metal tests of the null.
+- Run NaCl dose-response in DvH to allow dose-matching against effective Cl⁻ from metal salts.
+- Rerun the overlap with the counter_ion_effects threshold to settle the 39.8% versus 14.7% gap.
+
+## [[concepts/coverage-and-bias-in-linking-strain-phenotype-databases-to-pangenomes|Coverage and bias in linking strain phenotype databases to pangenomes]]
+
+- Implement GCA accession matching between BacDive and the pangenome and measure how many species it adds beyond the 38.4% name-based bridge. This would test the suggested 10–30% gain.
+- Recompute power for each phenotype using the post-matching counts in the coverage table. This would show which hypotheses are testable before any analysis is run.
+- Compare analyses with and without BacDive's ML-predicted phenotypes. This would size the coverage gain against the model-dependent bias.
+- Build strain-to-genome mappings for Web of Microbes organisms so species-level matching becomes possible.
+- Find validation organisms that include Gram-positive strains, so the Gram-stain association can be tested within the matched set.
+
+## [[concepts/coverage-gaps-in-deletion-collections-and-their-link-to-pangenome-conservation|Coverage gaps in deletion collections and their link to pangenome conservation]]
+
+- Test whether the 272 missing genes are enriched for short length and low annotation after controlling for each, for example with a logistic model. This would separate the effect of length from the effect of conservation.
+- Repeat the missing-versus-present comparison in another species with a deletion collection and a pangenome. This would show whether the bias is general or specific to ADP1.
+- Recompute core status with a population-level ADP1 pangenome. This would address the species-level resolution limit.
+- Re-examine the 313 uncertain-class genes for fragment or pseudogene structure. This would test the report's interpretation.
+
+## [[concepts/cross-cohort-portability-and-batch-dominance-in-microbiome-and-metabolomic-stratification|Cross-cohort and cross-method stability of microbiome ecotypes and metabolomic clusters]]
+
+- Rebuild ecotypes on a functional pathway or KEGG feature matrix to test whether this breaks taxonomic-feature leakage.
+- Check substudy × ecotype × diagnosis cell sizes, then run within-IBD-substudy CD-versus-nonIBD analysis stratified by ecotype.
+- Combine UC-vs-HC and CD-vs-HC as IBD-vs-control to gain power for E1.
+- Repeat the metabolomic clustering after ComBat, SVA, RUV or within-method quantile normalization, and re-measure LOSO ARI against the 0.113 taxonomic baseline. Also test K=2 against the plan-imposed K=4.
+- Replicate the K=4 ecotypes on an external cohort, to address the missing external replication.
+- Find a way to bridge polyamines between HMP2 and Franzosa beyond m/z-only matching, to test the OR=14.6 finding in a second cohort.
+- Repeat the E1 filter comparison against the HMP2 replication to find why the two results differ.
+- Replicate the NMDC H1 analysis in additional studies with paired taxonomy and metabolomics, including freshwater samples.
+
+## [[concepts/cross-database-concordance-of-metabolite-evidence|Cross-database concordance of metabolite evidence]]
+
+- Replace name matching with InChIKey and CHEBI identifiers to extend WoM–BacDive overlap beyond 8 metabolites. The same step could extend ENIGMA alignment beyond 42 matches. This targets the nomenclature gap.
+- Build the GapMind pathway-to-substrate/product lookup table and rerun WoM–GapMind concordance.
+- Compare WoM profiles across growth media, to address the R2A versus minimal-medium confound.
+- Repeat the analysis for further organisms with WoM data, to test whether the single-organism result generalizes.
+- Test the 37 WoM-only metabolites experimentally, to look for the discordances the matching cannot see.
+
+## [[concepts/cross-organism-fitness-concordance-of-dark-gene-orthologs|Cross-organism fitness concordance of dark gene orthologs]]
+
+- Run the proposed stress and nitrogen experiments in MR-1 and P. putida N2C3 to test OG01997, OG02907 and OG01383. This would close the gap of few organisms with matching condition classes.
+- Repeat the dark-versus-annotated comparison with an equivalence test or a confidence interval. Both medians are 1.0, so p=0.17 cannot show equivalence.
+- Extend ortholog calls to the 16 FB organisms without BBH coverage. This would show whether truly dark genes are excluded by missing data.
+- Test whether motility-concordant groups such as OG10428 and OG10455 cluster with known chemotaxis genes by genomic neighborhood.
+
+## [[concepts/cultivation-bias-in-genome-collections-versus-uncultivated-lineages|Cultivation bias in genome collections versus uncultivated lineages]]
+
+- Re-run the cultured-versus-MAG KO comparison with Patescibacteria excluded, or stratified by genome size. This would test the prediction that the gap narrows and show which depletions, such as Wood-Ljungdahl, persist.
+- Cross-reference the 554 MAG-only KOs with the horizontal-transfer analysis of Gios et al. (2025). This would show which of them were acquired horizontally.
+- Ingest deep-subsurface MAGs from Mont Terri, Olkiluoto, MX-80 bentonite and Oak Ridge into the pangenome and re-run the clay cohort's H1/H2/H3 framework. This would test whether self-sufficiency appears once rock-attached and uncultivated lineages are present.
+- Split the sulfate-reduction result by taxonomy. This would test the suggestion that dsrAB and sat/PAPSS sit in different lineages.
+
+## [[concepts/cultivation-bias-toward-porewater-versus-rock-attached-subsurface-communities|Cultivation bias toward porewater versus rock-attached subsurface communities]]
+
+- Re-run the IR-side comparison with corrected multi-heme cytochrome markers against the Mitzscherling null. This would show whether the porewater narrative is recovered or undercut.
+- Match Opalinus genomes to Bagnoud's MAGs by ANI. Then test whether gene presence corresponds to expression-validated activity.
+- Re-infer compartments with a stricter isolation_source scheme. Check whether bentonite and "rock" entries change the SR result.
+- Apply the binomial diagnostic to other lithologies' cultured cohorts. This would test whether porewater bias is general.
+- Add rock-attached MAGs to the comparison to fill the gap in cultured data.
+
+## [[concepts/defense-system-burden-scaling-with-prophage-load-anti-phage-arms-race|Defense-system burden scaling with prophage load (anti-phage arms race)]]
+
+- Refit the GLM with the GTDB tree as the phylogenetic covariance structure (for example phyr::pglmm). This would test whether the association is independent of shared ancestry.
+- Repeat the partial correlation within genera. This would show whether the cross-phylum pattern is amplified from within-genus structure.
+- Test which covariates predict the heterogeneity in effect size between phyla, such as Actinomycetota versus Campylobacterota.
+- Refit the GLM with estimated NB-2 dispersion, to check the standard errors.
+- Include MAG-rich species below the 5-genome cutoff, to test whether the pattern holds beyond well-sampled species.
+
+## [[concepts/defense-system-co-occurrence-syndromes-and-defense-islands|Defense-system co-occurrence syndromes and defense islands]]
+
+- Identify species carrying only R-M Type II versus both R-M Type II and Gabija, then run phage-challenge experiments in a tractable host. This would test whether Gabija adds a fitness advantage.
+- Test whether co-occurring pairs sit within a short genomic distance of each other. This would separate true defense islands from species-level co-presence.
+- Rerun the null with finer taxonomic strata than phylum, to check whether the odds ratios survive.
+- Compare CRISPR-Cas × CBASS with the other pairs after controlling for prevalence, to explain the lone non-significant pair.
+
+## [[concepts/depth-and-hydrogeological-zonation-of-subsurface-microbial-communities|Depth and hydrogeological zonation of subsurface microbial communities]]
+
+- Test the plume explanation directly. Add measured contaminant concentrations per segment as a covariate in a PERMANOVA that includes zone. This would show whether zone adds explanatory power beyond contamination.
+- Re-fit the well term with a design that nests depth within well. This would check whether the non-significant well effect is only a small-sample result, given 37 segments.
+- Compare VZ and VSZ directly with SZ1 and SZ2 in pairwise zone contrasts. This would show which boundaries drive the zone effect.
+- Check the shallow versus deep phylum trends in an independent set of cores. Only one dataset supports them.
+
+## [[concepts/disagreement-among-deltag-estimation-methods|Disagreement among deltaG estimation methods]]
+
+- Check whether the 840 sign-reversing and 311 extreme-change reactions cluster in multi-protic compounds. This would link the tail to the pKa divergence pattern.
+- Compare the Marvin–OPAM2 and eQuilibrator–dGPredictor differences on the same reaction set. That would make the 7x ratio directly comparable.
+- Validate OPAM2 and Marvin pKa values against experimental pKa measurements, which this study did not do.
+- Test whether the sign-reversing reactions change flux predictions under realistic concentration bounds.
+
+## [[concepts/distance-decay-of-environmental-embeddings-with-geographic-distance|Distance-decay of environmental embeddings with geographic distance]]
+
+- Test whether the 3.4x versus 2.0x contrast holds within finer environment categories (soil, marine, plant) with each stratum's own distance bins. This would show whether the 3.4x ratio hides heterogeneity.
+- Recompute the binned table separately for environmental and human-associated pairs. This would show how much small, mixed near-distance samples (such as the 231-pair <100 km bin) distort the curve.
+- Regress gene-content similarity on embedding distance within environmental genomes only. This would test whether the geographic signal predicts gene content.
+- Compare which genomes have embeddings (28% coverage) with those without, by sample type. This would show whether coverage bias affects the decay curve.
+
+## [[concepts/dna-versus-rna-pool-sensitivity-to-environmental-perturbation|DNA versus RNA pool sensitivity to environmental perturbation]]
+
+- Repeat the paired DNA/RNA design across several dates and seasons at Harvard Forest. This would test whether an early or seasonal RNA lead exists that a single timepoint cannot see.
+- Obtain direct organic-horizon metagenomes, or enough direct samples in both pools. This would give a fully unconfounded organic DNA-versus-RNA comparison.
+- Quantify transcripts by read mapping (TPM) instead of contig annotation counts. This would check whether assembly bias hides an RNA treatment signal.
+- Rerun the Roy Chowdhury et al. comparison with the same pipeline and timepoint. This would show whether their larger transcript-level effect survives matched methods.
+- Test the global down-regulation idea by comparing total transcript yield per category between heated and control plots.
+
+## [[concepts/documentation-discovery-and-currency-gaps-in-lakehouse-catalogs-and-tooling|Documentation, discovery and currency gaps in lakehouse catalogs and tooling]]
+
+- Apply the schema page and the `berdl` skill NMDC module, then measure how quickly new NMDC projects reach the right resource.
+- Add currency and provenance annotations to `berdl_inventory.py` output, so disambiguation is dynamic.
+- Diff `nmdc.metadata` and `nmdc.ncbi_biosamples` against live upstream record counts to quantify completeness lag.
+- Compare the documented PhageFoundry database list with the live catalog, to close the 5-versus-7 gap.
+
+## [[concepts/domain-based-marker-detection-and-annotation-method-bias|Domain-based marker detection and annotation-method bias]]
+
+- Rerun the defense prevalence survey with operon-level rules (multi-Pfam plus gene order) for Retron, DISARM and Gabija. This would test whether DISARM's core fraction stops being near-baseline.
+- Run one audit that compares every marker Pfam across bakta_pfam_domains and interproscan_domains, using prefix matching for versioned IDs. This would turn the per-project gap lists into a general rule for which markers bakta misses.
+- Rebuild the phaC Pfam-to-domain-name map and reclassify the 11,792 clusters into PHA (polyhydroxyalkanoate) synthase Class I-IV.
+- Compare eggNOG-description and specific-Pfam detection for other families beyond CRISPR, such as prophage modules, using geNomad or VIBRANT as a reference. This would show how far the ~40-point gap generalizes.
+- Search DUF4041 clusters with a PF13455 profile directly, rather than relying on eggNOG Pfam calls. This would test how many SNIPE nuclease domains the 54/4,572 co-annotation misses.
+
+## [[concepts/dual-nature-plant-associated-bacteria-and-the-validity-of-marker-based-cohorts|Dual-nature plant-associated bacteria and the validity of marker-based cohorts]]
+
+- Rebuild the cohorts with markers restricted to plant-specific functions. Test them against the neutral controls (*E. coli*, *M. tuberculosis*, *D. radiodurans*, *T. thermophilus*) and the non-plant genera to see whether the false dual-nature calls disappear.
+- Enlarge the ground-truth panel beyond 7 vs 7 species, so the pathogenicity-ratio signal (p = 0.027) can be tested at a larger sample size.
+- Fit dual-nature rate against genome size as a continuous covariate, with phylogenetic control, to separate the 54% versus 87% gradient from genuine plant adaptation.
+- Define a negative-control gene category whose density does not scale with specialisation, and use it to calibrate the dual-nature rate.
+- Test whether gene presence translates to expression in plant-associated genomes, since the classification rests on presence alone.
+
+## [[concepts/ecological-and-phenotypic-grounding-of-gene-flow-signatures|Ecological and phenotypic grounding of gene-flow signatures]]
+
+- Test the Mycobacteriaceae soil null by re-running the enrichment on non-clinical representatives only. This would show whether clinical-isolate skew explains it.
+- Extend BacDive anchoring to Cyanobacteriia (n=4 now) with other phenotype sources, so that PSII is not anchored by biome alone.
+- Add direct tolerance measurements to the metal analyses to replace genome-predicted scores. That would turn the associations into phenotype-to-phenotype tests.
+- Compare enrichments computed only on genomes with MGnify or AlphaEarth coverage against all genomes. This would quantify how partial coverage shifts the fold values.
+- Query MGnify per-sample taxa-coverage matrices to test whether finer-grained ecology still matches the categorical biome results.
+- Build a non-genome validation for M22, the item the report defers to P4-D1/P4-D3.
+
+## [[concepts/ecological-memory-and-historical-contingency-in-serially-passaged-communities|Ecological memory and historical contingency in serially passaged communities]]
+
+- Add replicates and more passage rounds to the bacterial design. This would test whether the memory index of about 0.50 decays and whether the n=12 PERMANOVA result is stable.
+- Increase fungal sampling or sequencing depth. This would show whether the non-significant ITS result (p=0.090) reflects a lack of power or a lack of memory.
+- Track strain-level or functional composition of the retained core taxa. This would test the proposed priority-effect mechanism, in which copiotrophs resist convergence.
+- Compare time-resolved field sampling with the geochemical snapshots. This would test whether colonization history explains composition beyond the geochemistry measured at one time.
+
+## [[concepts/ecosystem-differentiation-of-community-metabolic-potential|Ecosystem differentiation of community metabolic potential]]
+
+- Resolve the 61 Unknown NMDC samples with ENVO annotations or study metadata. Then test whether the Soil/Freshwater PC1 separation holds with finer habitat classes.
+- Rerun amino acid pathway tests after PC1 residualization or within ecosystem strata. This would show whether the 17/18 differentiation survives control for the carbon axis.
+- Repeat the PCA with genome size or total pathway count as a covariate. This would test whether GapMind completeness differences reflect overall completeness rather than specific pathways.
+- Compare the NMDC PC1 loadings with NEON habitat-enriched modules. This would test whether the two datasets share the same carbon-driven axis.
+
+## [[concepts/ecotype-aware-per-patient-phage-cocktail-design-and-state-dependent-dosing|Ecotype-aware per-patient phage cocktail design and state-dependent dosing]]
+
+- Collect multi-patient longitudinal metagenomes to test whether E1→E3 drift is common and whether the Jaccard of 0.60 recurs.
+- Test in E3 patients whether F. plautii co-occurs less with the main pathobionts and needs a separate phage.
+- Run a prospective cohort with paired M. gnavus qPCR and metagenomics to calibrate the 5-fold threshold.
+- Add AIEC strain-resolution diagnostics (pks-island, Yersiniabactin, Enterobactin genes) so E. coli phage inclusion can be assigned per patient.
+- Query INPHARED and IMG/VR for H. hathewayi and M. gnavus lytic phages to close the main phage gap.
+- Measure the full pairwise interaction matrix for formulation members to test the additive scoring.
+
+## [[concepts/effect-of-pka-source-on-flux-predictions-across-diverse-organisms|Effect of pKa source on flux predictions across diverse organisms]]
+
+- Repeat the 10-organism comparison on minimal-media gapfilled models, to test whether the complete-media caveat hides larger Marvin-versus-OPAM2 effects.
+- Report LP-relaxed FVA blocked-reaction counts for all 10 organisms in a table. Only E. coli and B. subtilis are tabulated, and this would settle the apparent mismatch with the newly blocked reactions seen in P. putida.
+- Enumerate alternate optima, for example by sampling, for E. coli and P. putida. This would test whether the 1–10 kJ/mol deltaG shifts only select between equivalent optima.
+- Check rxn00499 and the transport-coupled reactions in non-Proteobacteria. This would test whether the recurring affected reactions are specific to one lineage.
+
+## [[concepts/engraftability-and-lung-adaptation-of-candidate-commensals|Engraftability and lung adaptation of candidate commensals]]
+
+- Test engraftability directly. Compare post-administration airway sampling with the prevalence × log(activity ratio) score, which would close the proxy gap.
+- Expand lung metadata. Add respiratory annotations to pangenome genomes beyond the 21 now found, so species comparisons are less sparse.
+- Check respiratory isolation-source labels for institutional artifacts, using the homogeneous-versus-diverse source check the env-embedding report proposes.
+- Look for lung-adapted species that cover Micrococcus luteus metabolic functions, to ease the coverage versus persistence tension.
+
+## [[concepts/entity-class-depth-and-data-volume-of-a-biological-data-platform|Entity-class depth and data volume of a biological data platform]]
+
+- Rerun the inventory with COUNT(DISTINCT) on key columns (genes, samples) to separate row totals from distinct entities. This closes the gap left by the COUNT(*) caveat.
+- Count the pangenome annotation tables (genome_ani, interproscan_domains, bakta_db_xrefs) in the same inventory, since the approximate digest figures are not from a stated count.
+- Count distinct protein_id values against feature rows in kbase_genomes to measure how much sequence sharing the deduplicated protein table hides.
+- Compare per-class depth with per-class use in analyses (see [[concepts/audit-blind-spots-in-inventories-of-data-and-its-use]]) to find deep but little-used classes.
+- Repeat the counts at a later date to track growth, since UniRef counts are stamped 2026-01.
+- Extend the 65-table list to tables not yet counted, so the inventory covers every tenant.
+
+## [[concepts/environment-dependent-resistance-mechanism-composition|Environment-dependent resistance mechanism composition]]
+
+- Test whether the 15,550 unclassified clusters are spread evenly across environments, for example by re-running the fractions with a sensitivity bound. This would close the classification-bias gap.
+- Control for phylogeny, sampling bias and metadata sparsity in the environment effects, to separate niche selection from taxon composition.
+- Measure metal and antibiotic concentrations in matched environments to test the proposed selective pressures directly.
+- Reconcile the two efflux figures (table versus digest) by checking how the environment groups were defined.
+- Link mechanism composition to gene-level conservation with the pangenome data.
+
+## [[concepts/environmental-and-clinical-distribution-of-antimicrobial-resistance|Environmental and clinical distribution of antimicrobial resistance gene content]]
+
+- Infer community AMR load from nmdc_arkin metagenome profiles and compare it with species-level predictions, to test the environment effect outside isolate genomes.
+- Run the per-genome Fisher's exact test within species instead of the species-level proxy. This would settle the borderline accessory-fraction result.
+- Run the unexecuted PERMANOVA and a phylogeny-controlled model to separate environment from phylogeny.
+- Re-run the niche-breadth correlation (rho=0.466) with clinical-genome fraction as a covariate, to test whether embedding diversity adds to the clinical effect.
+
+## [[concepts/environmental-association-of-lanthanide-dependent-methanol-oxidation-genes|Environmental association of lanthanide-dependent methanol oxidation genes]]
+
+- Recruit REE-mining tailings, leachate and bioreactor metagenomes from sequence archives to test whether REE supply selects for the cassette. This would turn the n=37 descriptive signal into an inferential one.
+- Fit a phylogeny-aware mixed model of xoxF against environment class, to replace the within-phylum stratification.
+- Run a coverage-restricted AlphaEarth embedding analysis on the 1,457 xoxF genomes with coordinates, and compare it with the class-based result.
+- Re-test the soil, marine and host classes with a stricter ncbi_env classification, for example splitting host_associated into gut, skin and oral.
+
+## [[concepts/environmental-biome-enrichment-of-mobile-cazy-gene-content|Environmental biome enrichment of mobile CAZy gene content]]
+
+- Run the θ factorisation to test whether the marine sediment, barley and maize ORs exceed what separate T4SS and CAZy enrichment predicts.
+- Run the housekeeping-gene null baseline and the synteny permutation test on Spark unfiltered data. Check whether the ORs of 5.5, 10.4 and 4.1 hold against them.
+- Add bootstrap confidence intervals to the biome ORs. Test them with phylogeny-aware controls.
+- Check the T4SS-CAZy biome pattern in MGnify, as was done for T3SS, to give an independent replication beyond the internal 70/30 split.
+
+## [[concepts/environmental-drivers-of-genus-niche-breadth-and-metal-gene-density|Environmental drivers of genus niche breadth and metal-gene density]]
+
+- Refit the SOM-augmented models with pH and SOM jointly to test whether pH is mediated by SOM, closing the confounding gap in the pH signal.
+- Test the ultramafic-soil reading directly by comparing niche breadth in genera from serpentine sites with genera from non-ultramafic sites.
+- Repeat the latitude, bedrock and SOM models with genome size as a covariate to see whether the niche-breadth association is independent of genome size.
+- Add the six missing TIER1 KOs through another annotation source and recompute per-KO environmental specificity.
+- Extend the SoilTemp model beyond n = 207 genera to firm up the climate-stability test.
+- Refit the db-RDA without conditioning on project, or partition project and metal variance, to see how much total COG variance metals explain.
+
+## [[concepts/environmental-enrichment-of-plant-growth-promoting-genes-in-soil-and-rhizosphere|Environmental enrichment of plant-growth-promoting genes in soil and rhizosphere]]
+
+- Re-run the soil/rhizosphere versus other contrast with genus-clustered inference for acdS, pqqC, hcnC and nifH. The plant-association GLM used this and the species-level PGP test did not, so it would show which enrichments are species-level and which are cassette-level.
+- Rebuild the soil label from broader "environmental" isolation sources and rerun it. This would test the report's expectation that the odds ratios are underestimates.
+- Run the nifH test within Bacillota_A and within rhizobial lineages separately. This would check the host-associated versus free-living explanation for depletion.
+- Explain the ipdC reversal under phylum control, for example by stratifying by phylum and listing which phyla drive the depletion.
+- Check the soil/rhizosphere PGP results against metagenome-based abundance, as the acdS sequencing study did. This would show whether presence-based enrichment reflects abundance.
+- Apply the within-genus shuffle to the soil/rhizosphere label for hcnC and pqqC, to see whether they behave like the three species-level plant markers or like the cassette-level ones.
+
+## [[concepts/environmental-niche-association-of-defense-system-carriers|Environmental niche association of defense-system carriers]]
+
+- Map the 22 significant SNIPE dimensions, starting with A19, to named environmental variables using the AlphaEarth documentation. This would close the interpretability gap.
+- Run the deferred environment layer, crossing defense repertoires with isolation source or embeddings, to test whether defense syndromes are habitat-specific.
+- Repeat the carrier test for other defense systems, with phylogenetic control, to see whether SNIPE's modest shift is typical.
+- Compare results restricted to embedded genomes with an isolation-source analysis on all genomes, to quantify the effect of the 28.4% coverage bias.
+
+## [[concepts/environmental-specificity-of-prophage-terminase-lineages|Environmental specificity of prophage terminase lineages]]
+
+- Rerun the constrained-permutation enrichment test at 50% and 80% AAI. This would show whether the null result depends on the lineage definition, since counts range from 4,001 to 16,283.
+- Test the 325 specialist lineages separately against a host-family-matched null. This would show whether their concentration in animal_associated, freshwater and marine environments exceeds host ecology.
+- Apply the same constrained null to modules and to TerL lineages in the same genomes. This would test directly whether modules and lineages decouple.
+- Reanalyse the 6,921 singleton lineages by pooling them at a coarser threshold. They have too few members for enrichment tests at 70%.
+
+## [[concepts/environmental-structuring-of-prophage-gene-modules-beyond-host-phylogeny|Environmental structuring of prophage gene modules beyond host phylogeny]]
+
+- Re-run the module × environment test with a cleaner prophage call, such as one that excludes host integrases and cell-wall lysins. This would show whether the 8 enrichments survive the classifier over-counting.
+- Raise the PERMANOVA permutations well above 99 on the full species set, to give finer p-values and effect-size comparisons between environment and phylogeny.
+- Fit a phylogenetic logistic regression for modules B, C and G against environment, as the PHB report suggests for its own result.
+- Test whether the human-associated enrichment holds in sampling-balanced subsets, since clinical sampling may bias it. See [[concepts/clinical-sampling-bias-in-environment-embedding-analyses]].
+- Test the free-living versus host-associated contrast on module-level outcomes. The null so far covers environment effects overall.
+
+## [[concepts/environmental-variability-and-storage-polymer-pathway-enrichment-feast-famine-hypothesis|Environmental variability and storage-polymer pathway enrichment (feast/famine hypothesis)]]
+
+- Run phylogenetic logistic regression of PHB presence on environment category. This would test whether the gradient survives shared ancestry, the gap the report itself names.
+- Improve environment labels for the "other_unknown" species. See [[concepts/harmonizing-free-text-isolation-source-and-environment-metadata]]. Then recompute prevalence and the chi-squared test to see whether the signal grows.
+- Link PHB-carrying organisms to laboratory fitness data under fluctuating versus constant carbon. This would move from genomic association to fitness measurement.
+- Test whether stress-resistance roles, not carbon fluctuation, explain the enrichment in soil and plant environments. This would address the multiple-selective-pressure caveat.
+
+## [[concepts/environmental-versus-phylogenetic-drivers-of-gene-content|Environmental versus phylogenetic drivers of gene content]]
+
+- Repeat the partial-correlation test using stratified embedding distances. Use environmental genomes only, to see whether the 3.4x geographic gradient produces a stronger environment effect than the pooled 2.0x curve.
+- Subset gene content by COG category (V-Defense, L-Mobile) or by transport and secondary metabolism, to test whether environment acts on gene subsets rather than the whole genome.
+- Compare gene content between ecotype clusters, using core-genome trees to separate adaptive ecotypes from demographic subpopulations.
+- Repeat the analysis with structured ENVO terms from env_broad_scale, to test whether better environment classes change the null.
+- Run the family-level within-family environment test from the AMR project on general gene content, to check whether the 20/141 family result generalizes beyond AMR.
+- Refine the location heuristic using isolation_source homogeneity, then re-run the embedding-based analyses without institutional addresses.
+- Add the pathway-variability predictor to the openness-versus-effect tests, to see whether metabolic variability links to either environmental or phylogenetic effect sizes.
+- Extend embedding coverage beyond the 6.8% of species with at least 5 embedded genomes, to test whether the niche-breadth correlations hold in under-covered clades.
+
+## [[concepts/essential-genes-and-core-genome-conservation|Essential genes and core genome conservation]]
+
+- Test whether the organisms without significant enrichment (15 of 33) have smaller clades, to check the larger-clade explanation directly.
+- Reconcile the 7,084 orphan essential genes with the 4,683 in the hierarchy table by documenting the filtering step.
+- Re-run the analysis as FB taxonomic coverage expands, to test whether the 15 pan-essential families remain universal.
+- Check essential-unmapped genes with divergent ribosomal proteins against pangenome clustering thresholds, to test whether they are clustering artifacts or true divergence.
+- Compare transposon-based essentials with deletion-collection essentials in the same species to see how the core-enrichment estimate changes.
+- Recompute every essential-gene core percentage with both all-gene and mapped-gene denominators, to show how much of the 82% versus 86% gap is denominator alone.
+
+## [[concepts/essential-genes-as-a-blind-spot-of-transposon-fitness-screens|Essential genes as a blind spot of transposon fitness screens]]
+
+- Run the proposed E. coli K-12 CRISPRi knockdown of the top 20 essential dark genes. This would test whether operon-context hypotheses, such as ion transport for Keio:14796, predict growth defects.
+- Compare the 211 knockout-essential, TnSeq-dispensable ADP1 genes with CRISPRi knockdown. This would test the partial-function explanation.
+- Repeat the dark-gene ranking with varied weights and check how the 6 always-top-50 genes fare experimentally. The top 50 depend on tractability and neighbor weights.
+- Estimate how much of the essential set reflects short-gene insertion bias rather than true essentiality. This would calibrate the upper-bound definition.
+- Seek non-orthology evidence for the 4,385 orphan hypothetical essentials that the module-transfer method cannot predict.
+- Test whether the higher essential fraction of truly dark genes (18.0% vs 13.4%) holds when essentiality is called by a method other than absence from genefitness.
+
+## [[concepts/essentiality-and-annotation-caveats-in-transposon-based-resistance-gene-fitness-analysis|Essentiality and annotation caveats in transposon-based resistance gene fitness analysis]]
+
+- Re-estimate the AMR cost bound by imputing a cost for the ~4.6% of AMR genes absent from fitness matrices. For example, use insertion-density or gene-length models to test whether they are the costliest genes (gap: censoring).
+- Compare transposon fitness with clean deletion fitness for a set of AMR genes in one organism, as was done for ADP1 essentiality, to test whether partial-function insertions mask costs.
+- Use operon maps to separate AMR genes inside operons from those outside them, then compare their fitness effects to estimate polar-effect bias.
+- Manually curate a sample of Tier 2 keyword matches, including efflux transporters, and add fosfomycin and tellurite rules. Then check whether the cost estimate holds on curated genes only.
+- Extend fitness measurements to host-associated or clinical isolates, or at least test mobile-element AMR genes separately, to address the environmental-strain bias.
+
+## [[concepts/field-only-accessory-gene-content-absent-from-cultured-pangenomes|Field-only accessory gene content absent from cultured pangenomes]]
+
+- Annotate the 173 missing MAGs, soil first, to replace imputed scenarios with measured field-only KO counts. This would close the habitat-biased annotation gap.
+- Repeat the per-MAG contrast with ribosomal and other core-like KOs excluded or re-defined. This would test how far housekeeping modules inflate the enrichment list.
+- Repeat the contrast at species level, where pangenome data allow. This would test whether genus-level mapping hides species-specific signal.
+- Rerun the module enrichment per habitat, soil separately from water. This would separate niche-specific modules from the cyanobacterial weighting.
+- Rerun the Oak Ridge cultured-versus-MAG KO test with genome size as a covariate. This would test whether the 813 MAG-enriched KOs and 554 MAG-only KOs hold up beyond the report's interpretation.
+
+## [[concepts/field-relevant-versus-laboratory-fitness-as-a-predictor-of-gene-conservation|Field-relevant versus laboratory fitness as a predictor of gene conservation]]
+
+- Repeat the field/lab stratification in several other Fitness Browser organisms with the same condition classes. This would test whether the DvH pattern generalizes beyond one organism.
+- Enlarge the condition-specific gene sets, or use a permutation or effect-size analysis. This would close the power gap behind the non-significant field-specific versus lab-specific test (p=0.27).
+- Connect laboratory fitness to AlphaEarth environmental data. This would test whether organisms from more variable environments have more core trade-off genes.
+- Redo the classification with an independent second annotator. This would measure how much the subjective edge-case mapping affects the odds ratios.
+
+## [[concepts/field-validation-of-metal-diversity-genera-in-contaminated-groundwater|Field validation of metal-diversity genera in contaminated groundwater]]
+
+- Correlate per-sample CWM with covered-read fraction in PRJNA1084851, as the report recommends. This tests whether the plume and time trends survive the 16.8% read coverage.
+- Repeat Track A with a larger groundwater set or a matched non-metal-impacted control. This would show whether the null fold enrichment reflects low power or a general breadth effect.
+- Add well-level uranium, nitrate and pH covariates to the Track B models. This would separate metal selection from electron-acceptor effects such as the Sulfurimonas decline.
+- Check the SILVA-to-GTDB name matching for Citrobacter and Thermodesulfovibrio. This would show whether their absence is real.
+
+## [[concepts/fitness-cost-of-antimicrobial-resistance-genes|Fitness cost of antimicrobial resistance genes]]
+
+- Compare AMR knockout fitness in FB experiments with and without the relevant antibiotic, using the same genes and the full FB–pangenome link table, to see whether the relative cost reverses under stress. This closes the gap left by the non-antibiotic-only design.
+- Re-run the core-versus-accessory test restricted to species with at least 20 genomes, or with a stricter prevalence rule, to check whether the null holds as sampling improves.
+- Add fosfomycin and tellurite rules to the Tier 2 classifier and repeat the mechanism tests to see whether reclassifying ~25 genes changes the null.
+- Test whether acquired determinants (beta-lactamases, acetyltransferases) differ in cost from target-modification genes, to evaluate the proposed explanation for the modest estimate.
+- Compare lab-adapted organisms with recently isolated strains, where available, to test whether compensation has hidden larger natural costs.
+- Relax the 100% identity threshold in the FB–pangenome link and test whether the AMR versus non-AMR fitness difference changes, to size the undercount.
+- Test H3 once FB coverage overlaps more GTDB species, comparing prophage-proximal and other AMR genes.
+
+## [[concepts/fitness-data-coverage-gaps-for-defense-genes|Fitness-data coverage gaps for defense genes]]
+
+- Curate and analyze the external K. pneumoniae Tn-Seq datasets. This would give the first bacterial SNIPE and ManYZ fitness phenotypes and address the Klebsiella gap.
+- Screen all 6 PF13455-carrying Fitness Browser organisms for condition-specific phenotypes. This would test whether the nuclease-domain-only genes behave like the M. maripaludis gene.
+- Tally, for other defense systems, how many Fitness Browser organisms carry each one. This would show which systems can be tested at all, and whether the SNIPE gap is typical.
+- Check whether phage-challenge conditions are missing from the 129 M. maripaludis experiments. Their absence could explain the mild phenotype.
+
+## [[concepts/fitness-measurement-of-novel-singleton-genes-and-assay-limits|Fitness measurement of novel singleton genes and assay limits]]
+
+- Test whether singleton genes with good transposon coverage (many TA sites) still show near-zero fitness. This would separate true neutrality from poor coverage.
+- Rerun the singleton and core contrast with gene length as a covariate or a matched set. This would remove the structural and length effects.
+- Extend fitness data to Actinobacteria and Firmicutes and to uncultured lineages. This would test whether the near-zero singleton result holds beyond Proteobacteria.
+- Add ecologically motivated conditions, or community co-culture, and check whether novel genes gain detectable fitness.
+- Check polar effects, for example with operon-aware filtering, to see how many strong dark-gene phenotypes survive.
+
+## [[concepts/fitness-modules-essential-genes-and-condition-specific-gene-function|Fitness modules, essential genes and condition-specific gene function]]
+
+- Run the held-out benchmark again at the process level (for example GO or KEGG pathway terms). This would test whether modules beat ortholog transfer where the KO-level result (<1% precision) is the wrong yardstick.
+- Measure ADP1 growth with an NDH-2 deletion on glucose and quinate. This would test the NDH-2 compensation hypothesis, which currently has no growth data.
+- Test ACIAD3522 for NADH-linked activity on acetate-grown cell extracts. This would address its unknown role.
+- Recompute the 48-organism essential-family counts with a stricter essential-gene definition. This would show how far short genes and scaffold edges inflate the upper bound.
+- Check whether the ADP1 continuous essentiality pattern holds in an RB-TnSeq organism with many conditions, since the K=3 result rests on 8 conditions in one organism.
+- Test across more organisms whether experiment count predicts module strength, since the pilot gives only Caulo (198 experiments) as weakest and Ponti (104) as still stable.
+- Test a sample of orphan essential genes, which are only 49.5% core, for strain-specific essential functions. This would check the novel-biology hypothesis.
+- Compare module-transfer predictions for essential genes with direct experimental evidence. This would show whether diverged function undermines the indirect predictions.
+
+## [[concepts/function-prediction-for-uncharacterized-genes-by-guilt-by-association-and-ortholog-transfer|Guilt-by-association and ortholog-transfer inference of function for uncharacterized genes]]
+
+- Test the 1,382 module-transfer predictions for essential genes with CRISPRi knockdown under conditions the module context predicts. This would show whether diverged functions undermine them.
+- Characterize the 7,084 orphan essentials, which ortholog-based transfer cannot reach. Ask whether they sit on mobile elements, were recently acquired or evolve rapidly.
+- Benchmark module predictions at the process or pathway level, rather than strict KO, so that module methods are compared fairly against ortholog transfer.
+- Test the 10,150 synteny pairs conserved in ≥3 organisms against co-fitness in organisms with fitness data.
+- Measure Complex I fitness on aromatic substrates in a single organism to replace mixed ortholog-transferred signals.
+- Rerun the dark-gene synteny scoring on a broad taxonomic genome sample with gene-fusion and phylogenetic-profile signals, to test whether the 0.95 median conservation is a lower bound.
+
+## [[concepts/functional-annotation-of-amr-genes-and-mechanism-classification|Functional annotation of AMR genes and mechanism classification]]
+
+- Map `bakta_db_xrefs` cross-references to CARD ARO terms to give an ontology-based classification. Then measure how far this shrinks the 22% Other/Unclassified fraction.
+- Check whether the 18.7% of unclassified clusters (15,550) in the environmental resistome data are unevenly spread across environments. This would show whether the mechanism fractions are biased.
+- Add fosfomycin and tellurite handling to the Tier 2 classifier, and re-run the fitness analysis to see whether the ~25 "unknown" genes change the mechanism-level results.
+- Cross-reference unclassified AMR proteins with AlphaFold/PDB structures to look for novel resistance folds.
+- Repeat the cofitness enrichment with additional annotation sources, to test how much of the SEED-to-InterProScan difference depends on annotation quality.
+
+## [[concepts/functional-characterization-of-plant-enriched-gene-families|Functional characterization of plant-enriched gene families]]
+
+- Predict structures with AlphaFold, or cross-reference pathway databases, for COG3569, COG1845, COG0843 and COG0316, as the report proposes. [src: plant_microbiome_ecotypes]
+- Measure oxygen tolerance ranges in plant-associated versus non-plant strains to test the microaerobic-adaptation hypothesis. [src: plant_microbiome_ecotypes]
+- Prioritize the 19 category-S OGs for experimental characterization, for example by mutant fitness assays in plant-associated strains. [src: plant_microbiome_ecotypes]
+- Re-run the enrichment with product-description-aware gene detection. This would test whether annotation gaps hide further plant-enriched families. [src: pgp_pangenome_ecology]
+
+## [[concepts/functional-composition-of-antimicrobial-resistance-cofitness-support-networks|Functional composition of antimicrobial-resistance cofitness support networks]]
+
+- Repeat the enrichment with a null matched for dispensability, such as non-AMR genes with equal fitness-defect breadth. This would test whether flagellar and biosynthesis enrichment exceeds shared dispensability.
+- Rerun the mechanism-specific GO tests at |r| > 0.4, with more organisms per mechanism. This would show whether the histidine efflux-versus-metal hint (q = 0.18) survives.
+- Test the proton motive force hypothesis directly. Compare fitness cost of AMR genes with and without flagellar partners under conditions that perturb proton motive force.
+- Repeat the analysis outside the lab-adapted, Pseudomonas-heavy set, or reweight by clade, to test generality.
+- Remove the broadest GO terms, or use finer annotations, to see whether specific signals emerge.
+
+## [[concepts/functional-differentiation-of-gene-content-ecotypes-across-cog-categories|Functional category differences between gene-content ecotypes]]
+
+- Test whether V and L show stronger environment effects than whole-genome distance. This would tell whether environment acts on functional subsets.
+- Compare gene content between ecotype clusters, including mobile-element and defense-island co-localization. This would test the phage-selection hypothesis directly.
+- Test the scale-dependent mobilome hypothesis by comparing L content at genome and genus level within the same species. This would show whether strain-level shedding and genus-level inflation coexist.
+- Repeat the adaptive-versus-housekeeping comparison with composite COG categories split rather than counted once. This would show whether the result depends on that choice.
+- Resolve the unknown-function (S) signal by annotating the genes behind it, since S has the largest effect.
+
+## [[concepts/functional-gene-responses-to-soil-warming|Functional gene responses to soil warming]]
+
+- Test whether the methanotrophy-up signature reproduces across sites using the NMDC SPRUCE peatland and Alaskan permafrost thaw studies. This addresses the single-site limit.
+- Identify which MAGs in the 298-MAG cohort carry upregulated pmoA/pmoB, and whether they are USCα methanotrophs or spread across phyla. This would tie the gene signal to taxa.
+- Test the ruderal-subset hypothesis against Choudoir et al. 2025 pangenome data.
+- Increase replication, or use gene-set tests, for the RNA pool. Per-KO FDR is not reached at n=11+11, so this would show whether the directional signals hold.
+- Add shotgun metagenomics at matched resolution wherever functions were inferred from taxonomy.
+
+## [[concepts/functional-redundancy-versus-complementarity-among-co-occurring-genera|Functional redundancy versus complementarity among co-occurring genera]]
+
+- Repeat the genus-pair complementarity test at reaction level or with substrate-specific pathways. This would show whether redundancy holds below the 80-pathway resolution.
+- Run the deferred sensitivity analysis for the 62 unmatched NMDC genera, for example by bounding the effect of adding partners. This would show whether the redundancy signal is artifactual.
+- Re-score GapMind completeness with a relaxed core-level threshold. This would show whether the 0% completeness hides compartment differences.
+- Repeat the complementarity test on freshwater samples, once paired metabolomics exist. This would extend the soil-only evidence.
+
+## [[concepts/funding-agency-and-topic-coverage-of-a-shared-data-platform|Funding-agency and topic coverage of a shared data platform]]
+
+- Verify the evaluation and lambda mappings against program documentation, to close the agency gap.
+- Re-run the agency × topic heatmap after the phagefoundry and msyscolo corrections, to replace the earlier Defense / HHS reading.
+- Reconcile the 15-topic and 17-topic counts, to state what DOE-BER coverage means for the whole inventory.
+- Use Planet Microbe, NETL and USGS tables as external validation of DOE-BER-anchored analyses, to test whether results hold beyond the backbone.
+- Compare table share with realized use per tenant, as in [[concepts/realized-versus-theoretical-cross-collection-data-reuse]], to see whether the dominant topics are also the ones projects use.
+- Check the audit blind spots in [[concepts/audit-blind-spots-in-inventories-of-data-and-its-use]] against this inventory.
+
+## [[concepts/fungal-community-responses-to-lignin-and-labile-carbon|Fungal community responses to lignin and labile carbon]]
+
+- Rerun the Round 2 fungal enrichments with more replicates, to test whether Pleurotus in LC-LC and Malassezia dominance recur. This would address the 0.99–1.00 within-group BC.
+- Add a quantitative fungal measure alongside ITS relative abundance, such as qPCR or lignin-loss assays. This would show whether Fusarium and Fusicolla, or Chrysosporium and Aspergillus, actually degrade lignin, rather than inferring lifestyle from genus.
+- Sequence deeper or pool replicates to see whether the 3–8 OTU groups reflect real selection or stochastic sampling.
+
+## [[concepts/fur-derepression-and-transcript-buffering-by-regulator-co-deletion|Fur derepression and transcript buffering by regulator co-deletion]]
+
+- Test the two genetic predictions above, Δlpxc on Δfur alone and on ΔsspB alone. This would test the dual-release switch directly.
+- Measure Fur and sspB effects under real iron limitation. This would separate constitutive derepression from an iron-limitation response, which the single PYE condition cannot do.
+- Test the cbb3/fix operon with targeted perturbation of respiration in the rescued strain. Genome-wide fitness could not discriminate this set from background.
+- Test whether TBDT and iron-uptake machinery take part in CPG trafficking via Lpt. This is proposed but undemonstrated.
+
+## [[concepts/gene-fitness-importance-as-a-predictor-of-pangenome-conservation|Gene fitness importance as a predictor of pangenome conservation]]
+
+- Identify the 5,526 costly and dispensable genes. Test them against mobile-element annotations and recent-acquisition signals to see whether they are genes on their way out.
+- Connect laboratory fitness to AlphaEarth environmental data. Test whether organisms from more variable environments carry more core trade-off genes.
+- Re-test the importance gradient with a baseline that corrects for the high overall core rate. This would show whether the flat module-breadth result is a ceiling effect.
+- Compare lab-measured costs with field-relevant conditions for the costly+conserved set. This would test the purifying-selection reading directly.
+- Repeat the DvH analysis with the fraction of genomes carrying each gene cluster in place of binary core status, and with continuous fitness scores as predictors. This would raise power for the small field-specific and lab-specific comparison.
+- Repeat the field-versus-lab comparison in an organism with a larger accessory genome and more genomes. This would test whether the DvH compression of effect sizes hides a context effect.
+- Repeat the Active Dependency versus Latent Capability conservation comparison in organisms with less complete core genomes. This would test whether the 0.986 versus 0.975 gap is small only because the model organisms are well annotated.
+- Test whether the breadth of conditions a species encounters constrains pathway loss, as the Black Queen reading proposes. Use condition-type fitness for pathways in organisms with known niches.
+
+## [[concepts/gene-loss-and-black-queen-hypothesis-tests|Gene loss and Black Queen hypothesis tests]]
+
+- Replace pathway-level conservation with per-gene dN/dS or gene presence/absence across a phylogeny. This would close the partial-erosion gap.
+- Track costly+dispensable genes across multiple sequenced strains and close relatives to see whether they are being lost.
+- Identify recent gene-loss lineages in latent pathways and verify real deletion events.
+- Use ENIGMA CORAL community data to test co-occurrence of gene-poor organisms with potential suppliers, and test latent fractions against public-goods pathways.
+- Investigate whether phage invasion, IS element expansion or genomic islands explain the psRCH2 outlier.
+
+## [[concepts/gene-metabolite-association-discovery-in-small-exometabolomic-datasets|Gene-metabolite association discovery in small exometabolomic datasets]]
+
+- Permutation-test the 940 associations against random KO sets of the same size. This would show how many |r| > 0.7 hits arise by chance with 6 strains.
+- Apply a multiple-testing correction, as in [[entities/fisher-s-exact-test-with-benjamini-hochberg-fdr]]. This would show how many of the 940 associations survive.
+- Add strains and re-run both GBDT and univariate correlation. This would show the n at which multivariate models begin to work.
+- Validate the top links, such as K02613 with lactate, with knockout or growth assays.
+
+## [[concepts/generalizability-limits-of-planktonic-single-strain-inhibition-assays|Generalizability limits of planktonic single-strain inhibition assays]]
+
+- Run the inhibition assays against PAO1 and ExoS+ clinical isolates, including mucoid variants, to test whether PA14 results hold for the 94% ExoS+ majority.
+- Compare PA14 biofilm challenge on CFBE cultures with planktonic inhibition for the same formulation organisms, to measure how far the planktonic ranking carries over.
+- Repeat competition on the expanded substrate panel (N-acetylglucosamine, polyamines, iron limitation, pH 6.5) to see whether rankings change.
+- Extend growth kinetics beyond 32 isolates and reweight the 142-isolate cohort by the full-collection genus shares, to see whether R² shifts for under-represented taxa.
+- Test cofitness enrichment against a dispensability-matched control gene set, to separate shared dispensability from co-regulation.
+
+## [[concepts/genome-encoded-metal-resistance-repertoire-versus-phenotype-as-predictor-of-metal-tolerance|Genome-encoded metal resistance repertoire versus phenotype as predictor of metal tolerance]]
+
+- Test the repertoire against measured tolerance, such as MIC data, if the API tests in the BacDive caveat can be obtained. This would close the genome-derived circularity gap.
+- Rebuild the models with condition-specific scores such as uranium-only fitness. This would show whether the aggregate score hides metal-specific gene effects.
+- Compare gene count with metal type diversity as predictors in one phylogenetically blocked model. This would reconcile the BacDive and niche-breadth results.
+- Repeat the contamination-versus-environment test at pangenome scale in phyla where the BacDive-linked samples were too small.
+
+## [[concepts/genome-gc-content-as-an-ecological-signal|Genome GC content as an ecological signal]]
+
+- Rerun the GC test with core-genome-tree controls inside species, as the gene-content ecotype caveat suggests. This would show whether GC ecotypes are demographic substructure.
+- Test GC and gene-content ecotypes on the same species and genomes. This would show whether the ~40% of species with a GC signal overlap the species where gene content is phylogeny-dominated.
+- Repeat the geographic sensitivity analysis for the species too sparsely georeferenced to be tested. This would address the sampling-bias confounder.
+- Check whether species with large GC effects differ in recombination rate between soil/plant and gut/clinical genomes. This would test the recombination-and-oxidation hypothesis.
+
+## [[concepts/genome-predicted-pathway-completeness-and-community-metabolite-chemistry|Genome-predicted pathway completeness and community metabolite chemistry]]
+
+- Pair metatranscriptomics with metabolomics in a subset of NMDC samples. Compare expressed pathway completeness, genomic potential and metabolite abundance. This tests whether expression, not just gene presence, drives the BQH signal.
+- Improve KEGG compound annotation in metabolomics_gold for cysteine, histidine and lysine. This would raise the testable set from 13 to 16 pathways and add statistical power.
+- Rerun the NMDC correlations with `frac_likely_complete` and with alternative representative clades. This would close the gaps in threshold and taxonomy-tiebreak sensitivity.
+- Add genome size or total pathway count as covariates to analyses that use trp and tyr completeness scores. This separates specific coupling from general completeness.
+- Test the commensal versus PA prebiotic prediction experimentally.
+
+## [[concepts/genome-sampling-depth-and-downsampling-effects-on-partial-correlation-estimates|Genome sampling depth and downsampling effects on partial correlation estimates]]
+
+- Re-extract a subset of the 183 species both downsampled (max 250) and in full, and compare partial correlations species by species. This would show how much of the 27x gap comes from downsampling itself.
+- Refit the environmental versus human-associated comparison with genome count as a covariate. This would test whether the clinical-species power effect inflates the human-associated correlations.
+- Rerun the ecotype analysis at several fixed subsample sizes per species. This would map how partial correlation and NaN rate vary with genome count.
+- Recover Klebsiella pneumoniae by chunked gene cluster extraction. This would show whether the largest clinical species changes the group comparison.
+- Re-estimate core versus accessory status for the 2–9-genome species as genome sampling increases. This would measure how often a core label flips.
+
+## [[concepts/genome-sampling-depth-genome-size-and-phylogeny-as-confounders-of-gene-content-and-pangenome-associations|Genome sampling depth, genome size and phylogeny as confounders of gene-content and pangenome associations]]
+
+- Rerun the CAZyme–cloud-fraction analysis with rarefaction to equal genomes per species, to test whether ρ = 0.101 survives without the genome_count covariate.
+- Fit PGLS with a GTDB species tree for the CAZyme biome effects, closing the gap left by within-phylum stratification.
+- Add genome count as a covariate in the ecotype reanalysis and compare with the 250-genome downsampled version, to separate power from inflation.
+- Apply the genome-size, GC, isolation-source, latitude and biome covariate panel to BacDive metal scores, to test the suspected genome-size inflation.
+- Add core-genome-tree controls within species for gene-content ecotypes, especially species with few ANI clusters.
+- Build the species-level AMR table stratified by genome count and run a multi-threshold species-per-genus rarefaction curve for the metal-type effect.
+- Rerun the pathway–openness partial correlation with a phylogenetic control such as independent contrasts or PGLS, to test whether the strengthening after genome-count adjustment survives.
+- Run phylogenetic logistic regression on PHB enrichment within genome-size quartiles, to test whether the quartile-wise enrichment survives shared ancestry.
+- Add total pathway completeness or genome size as a covariate in the ipdC–trp completeness regression, to separate aromatic-amino-acid coupling from global metabolic capacity.
+- Rerun the within-genus plant-label shuffle with thousands of permutations and a multiple-testing correction, to resolve T3SS.
+- Run a permulation test against the full GTDB tree for the 48 genome-size-controlled novel OGs, to test whether they are species-scale or genus-scale signals.
+- Implement sequential or partial PERMANOVA on the prophage module data with phylogeny and genome size entered together, to quantify unique environmental variance.
+
+## [[concepts/genome-size-and-taxonomic-composition-confounding-of-cultured-versus-mag-functional-comparisons|Genome-size and taxonomic composition confounding of cultured-versus-MAG functional comparisons]]
+
+- Repeat the cultured–MAG KO comparison within phyla present in both cohorts, with size-matched genomes. This separates cultivation selection from genome streamlining.
+- Rerun the comparison with Patescibacteria excluded, and test the prediction that the gap narrows.
+- Annotate the 623 ORFRC-specific MAGs once their assembly FASTAs are accessible, to build a site-matched cultivation-coverage table.
+- Test whether per-Mb metal-gene density is robust to completeness thresholds, stratified by taxon.
+
+## [[concepts/genome-streamlining-and-genome-size-in-ecological-specialists|Genome streamlining and genome size in ecological specialists]]
+
+- Partition the extra ~1 Mbp in deep-clay Bacillota_B by COG and KEGG pathway, flagging mobile elements, sporulation and anaerobic respiration. This would show where the expansion lies functionally.
+- Repeat the within-phylum size comparison in other cultivable subsurface phyla and in non-CPR uncultivated lineages. This would test whether expansion is general or specific to Bacillota_B (one phylum, n=10 anchors).
+- Rerun per-Mb density tests with a size-matched genus pairing instead of a zero null. This would separate density inflation from real content enrichment.
+- Narrow the genome-size attenuation estimate (95% CI [43.9%, 318.2%]) with more genera or a different permutation design.
+- Run the genome-size-partitioned analysis that would reconcile carbohydrate KO density with GapMind carbon breadth.
+- Compare cultured and MAG cohorts within size-matched phyla to separate cultivation selection from streamlining.
+
+## [[concepts/genome-type-and-sampling-bias-in-metagenome-assembled-genome-surveys|Genome-type and sampling bias in metagenome-assembled genome surveys]]
+
+- Rerun the copy-number analysis (NB03) on genomes with checkm_completeness ≥ 95 and checkm_contamination ≤ 2. This would show whether fragmented assemblies inflate the L effect.
+- Normalise the metal-resistance MAG hotspots by log(n_MAGs). This would test whether they survive sampling-effort correction.
+- Query MGnify per-sample taxa-coverage matrices. This would replace the coarse biome labels with finer-grained ecological inference.
+- Reweight or subsample the NEON H4b cohort by habitat. This would separate water-skew effects from field-only KO effects.
+- Add clay-isolated Bacillota_B genomes. This would raise the power of the per-genus analysis.
+
+Related pages: [[concepts/clinical-and-human-associated-sampling-bias-in-genome-collections]], [[concepts/genome-size-and-taxonomic-composition-confounding-of-cultured-versus-mag-functional-comparisons]].
+
+## [[concepts/genomic-discovery-gap-indices-and-database-representation-bias|Genomic discovery gap indices and database representation bias]]
+
+- Compute bootstrap 95% CIs on biome-level GDI. This needs a raw-data rerun, and it would show whether Forest and Cropland can be ranked.
+- Recompute GDI with rarefaction to a uniform 16S sequencing depth before the richness step. This would test whether richness alone drives the index.
+- Control for the number of 16S samples per pH bin, then recompute GDI and the pH gap. This would separate assembly or annotation gaps from sampling-effort gaps.
+- Report richness and completeness as a 2D scatter by biome and compare it with the scalar ranking. This would show which biomes the zero-genome behaviour of GDI misplaces.
+- Apply a completeness-aware index to other biomes (marine, aquatic, subsurface). This could answer which biomes are most underrepresented.
+
+## [[concepts/genus-level-aggregation-tree-choice-and-trait-distribution-assumptions-in-phylogenetic-comparative-analyses|Genus-level aggregation, tree choice and trait distribution assumptions in phylogenetic comparative analyses]]
+
+- Rerun the genus-level PGLS and Pagel's λ on an NCBI tree, a SILVA 16S tree and another GTDB release. This would close the untested tree-sensitivity gap.
+- Check PGLS residual normality for the metal-types models. Fit the reverse direction, with metal type count as the response, using MCMCglmm with Poisson or negative binomial families.
+- Compare genus-representative pruning with a within-genus analysis that keeps species tips. This would show how much structure the pruning discards.
+- Add per-(clade × KO) tuple-level bootstrap confidence intervals to the gene-function analysis. This would close the deferred part of the non-independence caveat.
+- Apply PGLS or independent contrasts to the 28-organism cross-resistance set, and phylogenetic logistic regression to the PHB enrichment, to test whether those results survive.
+
+## [[concepts/genus-level-amplicon-resolution-and-rare-taxon-limits-in-matching-reference-organisms-to-field-data|Genus-level amplicon resolution and rare-taxon limits in matching reference organisms to field data]]
+
+- Use metagenomic data, if present in the ENIGMA CORAL genome/assembly tables, to match FB organisms at species or strain level. This would close the genus-resolution gap.
+- Add *Rhodanobacter* to the Fitness Browser and test its link to uranium and contamination at Oak Ridge. This would fill a reference gap for a dominant genus.
+- Re-test *Desulfovibrio* with more sites or a method suited to low abundance, to separate true absence of association from low power.
+- Build strain-to-genome mapping for the WoM organisms to test species-level matching.
+
+## [[concepts/genus-level-taxonomy-bridging-to-pangenome-clades-and-its-coverage-limits|Taxonomy bridging from community profiles to reference pangenome clades]]
+
+- Build a species- or strain-level bridge for ENIGMA from metagenomic or higher-resolution taxonomy, and quantify the gains over genus and species-proxy modes. This would close the low-coverage gap in species-proxy mode.
+- Characterise the 862 unmapped ENIGMA genera: how much they contribute to contamination gradients, and where the bridge could be expanded.
+- For PRJNA1084851, test whether the ~83% of reads outside the CWM differ in metal resistance from the covered genera, to bound the upward bias.
+- Recompute the NMDC completeness scores under alternative representative-clade rules, such as random or abundance-weighted choice rather than alphabetical, and compare them with the ~6.5% bound.
+- Add shotgun metagenomics at matching spatial resolution for SSO, to check the taxonomy-to-trait inferences and the 56% of reads lacking genus labels.
+- Rerun the plant microbiome H3 complementarity analysis with the 62 unmatched NMDC genera examined, to test whether the redundancy signal survives.
+
+## [[concepts/geochemical-and-contamination-plume-control-of-subsurface-community-structure|Geochemical and contamination-plume control of subsurface community structure]]
+
+- Load the SSO geochemistry into CORAL and test directly for the predicted NE→SW gradient. This closes the gap that all environmental inferences now rest on community composition alone.
+- Extract the Brick 460-462 pump test ASV data and test whether Rhodanobacter peaks at M5. This addresses the missing M5 groundwater coverage.
+- Fit CCA or RDA models with pH, redox and carbon covariates, and with co-varying metals, to test whether uranium effects separate from co-varying geochemistry.
+- Refit ENIGMA models with depth, location cluster and date covariates to test whether the null genus-level result persists.
+- Repeat 16S profiling across seasons to test whether the plume corridor is persistent.
+- Test the metal-diversity selection hypothesis in plume wells against geochemistry, once available, rather than plume status alone.
+
+## [[concepts/geographic-and-biome-distribution-of-environmental-metal-resistance|Geographic and biome distribution of environmental metal resistance]]
+
+- Count distinct sample_accession prefixes in each of the 11 hotspots, starting with Atacama and the USA clusters. This would show whether the hotspots are single-study artefacts.
+- Re-run the grid test with log(n_MAGs) normalisation. This would show whether the hotspots reflect sampling effort.
+- Test whether soil enrichment holds within grid cells. This would separate biome effects from geography, because soil dominates some cells.
+- Compare the grid results with the coordinate-quality filters used for the ecotype analysis. This would show how missing coordinates change the hotspot set.
+
+## [[concepts/habitat-and-soil-chemistry-structuring-of-metagenomic-functional-gene-content|Habitat and soil-chemistry structuring of metagenomic functional gene content]]
+
+- Fit a nested NEON soil PERMANOVA with pH × horizon interaction to test whether horizon's 2.2% R² is absorbed by pH. This closes the gap left by the unregistered test.
+- Repeat the habitat and pH PERMANOVA after stratifying by taxonomic composition, or on taxon-adjusted KO profiles. This would show how much of the habitat signal is abundance shift in universal modules.
+- Fill or replace the empty kegg_module_terms labels so module interpretation does not depend on external references.
+- Test whether the NMDC prophage-burden correlations with pH hold after controlling for habitat and taxonomy.
+- Add more archaeal MAGs beyond the 40 soil ones for a cross-domain functional comparison.
+
+## [[concepts/harmonizing-free-text-isolation-source-and-environment-metadata|Harmonizing free-text isolation source and environment metadata]]
+
+- Cross-validate ENVO-based and keyword-based labels on the 42% of AlphaEarth genomes with env_broad_scale, to measure classification accuracy.
+- Extend the keyword list with clinical body sites, underground laboratories and generic water terms, using env_broad_scale as a fallback. Then re-measure the 17% Other share.
+- Repeat the ecotype analysis with ENVO terms in place of isolation-source keywords, to test whether the null result holds.
+- Supplement NCBI isolation source with BacDive or GTDB environmental labels, and test whether marine ecotype–environment associations then become detectable.
+- Resolve the habitat identity of Unknown NMDC samples through ENVO annotations or study-level metadata, and check whether H2 power improves.
+- Re-run the Pseudomonas carbon analysis after reducing its "other" class, to test whether misclassification has attenuated the ecological signal.
+
+## [[concepts/horizontal-gene-transfer-and-mobile-elements-as-a-source-of-novel-and-dark-genes|Horizontal gene transfer and mobile elements as a source of novel and dark genes]]
+
+- Replace the transposase/integrase and MGnify proxies with direct GeNomad mobile-element annotations once they are available, and re-test the plant microbiome result.
+- Split COG L clusters into IS-element loci and true DNA repair loci, to test whether the L signal is transposase-driven.
+- Build a phaC gene tree and compare it with the species tree to find incongruent branches directly, then apply the same approach to other core/accessory-based transfer calls.
+- Test dark islands for prophage content and metabolic-cassette content, to separate the competing hypotheses.
+- Check whether GC deviation survives controls for membrane-protein composition and amelioration.
+
+## [[concepts/horizontal-gene-transfer-inference-metrics-and-control-class-calibration|Horizontal gene transfer inference metrics and control-class calibration]]
+
+- Run a DTL reconciliation (for example Liu 2021 DTLOR or Bansal 2013) on a subset of KOs and compare it with M22 gain depths. This would close the benchmarking gap.
+- Benchmark M22 against López Sánchez 2026 on a shared substrate.
+- Rebuild ribosomal_strict from universal r-proteins only, using current KO membership. This tests whether the three ribosomal failures come from range contamination.
+- Replace the cross-phylum dispersion null with an intra-phylum null. This tests the clumping explanation for AMR.
+- Do the deferred composition-based confirmation (M25) for donor-like genera.
+- Add Monte Carlo error propagation to the Sankoff attribution.
+- Build a phaC gene tree and run M22-style gain attribution on it, to test the core/accessory proxy behind the 311 putative events.
+
+## [[concepts/horizontal-transfer-of-carbohydrate-active-enzymes-via-conjugative-machinery|Horizontal transfer of carbohydrate-active enzymes via conjugative machinery]]
+
+- Run the pending BLAST of Node_4915 against NCBI nr. This would test whether the 8-phylum event holds up outside the MAG set.
+- Finish the NB05 threshold validation. Vary the ≤10 kb window to see whether the 92 CAZy families and the GT2 top hit survive.
+- Test the integrative-element model directly. Map IME/ICE boundaries around GT2–T4SS loci, since ICEfinder found no plasmid-borne CAZy genes.
+- Check whether GH23 and other cell wall remodelling genes fall inside the same mobile units as GT2–T4SS loci.
+- Test the mechanism experimentally, for example by transferring a GT2 locus in a conjugation assay. All current associations are observational.
+
+## [[concepts/horizontal-transfer-of-storage-pathway-genes-inferred-from-pangenome-core-accessory-status|Horizontal transfer of storage-pathway genes inferred from pangenome core/accessory status]]
+
+- Reconstruct a phaC gene tree and compare it with the species tree to find incongruent branches. This tests whether the 311 discordant species are true acquisitions rather than proxy artefacts.
+- Check the 60.1% versus 32.3% accessory contrast with a different core threshold than >90%. This would show whether the result depends on the motupan calling noted in the limits.
+- Apply the family-prevalence discordance test to other PGP genes, starting with pqqD. This would show whether discordance explains its low core fraction.
+- Add mobile-element annotations such as GeNomad to the phaC acquisition set. This would resolve the mixed transposase and singleton signal.
+
+## [[concepts/horizontal-transfer-signatures-of-metal-resistance-genes|Horizontal transfer signatures of metal-resistance genes]]
+
+- Test double-signal resistance KOs with more plasmid-bearing genomes, so that merD no longer drives the result and gesA, gesB and nrsD become testable.
+- Reclassify efflux transporters such as czcA/czcB and aph in BV-BRC, then rerun the category comparison to see if the NCBI result is reproduced.
+- Add the five double-signal KOs missing from MGnify (nrsD, merE, merD, shp, doxDA) to environmental enrichment tests.
+- Check whether clonal inheritance within lineages explains low λ, by comparing D and λ against strain-level lineage structure.
+- Reconcile the null category-level niche-breadth result with the significant metal-type PGLS result by running both on one phylogeny and trait set.
+
+## [[concepts/host-adaptation-pathway-loss-in-pseudomonas-carbon-catabolism|Host-adaptation pathway loss in Pseudomonas carbon catabolism]]
+
+- Test the ancestral-streamlining claim by mapping sugar pathway loss onto a Pseudomonas phylogeny. This would show whether losses occur once at the base of the P. aeruginosa group or repeatedly.
+- Compare clinical and environmental P. aeruginosa isolates for the pathways at 25–29% completeness (ribose, galacturonate, mannitol, sorbitol). This would show whether the partial retention reflects within-species variation.
+- Check whether rhamnose and fucose completeness differs with a larger sample or finer pathway scoring. This would settle the non-significant rhamnolipid-linked trend.
+- Run the same subgenus comparison on other host-associated and free-living genera. This would test the nutrient-rich-environment prediction beyond Pseudomonas.
+
+## [[concepts/housekeeping-versus-substrate-specific-fitness-genes|Housekeeping versus substrate-specific fitness genes]]
+
+- Apply a breadth cut-off like the FW300-N2E3 one (all 21 conditions versus 1-2) to ADP1 and other Fitness Browser organisms. This would show whether the housekeeping set is always amino acid biosynthesis.
+- Recompute ADP1 condition specificity (625 genes) after removing the housekeeping set. This would show how much of the 0.38 correlation the housekeeping genes explain.
+- Test whether the roughly 370 substrate-specific FW300-N2E3 genes are less conserved than the housekeeping genes. This would link the split to the core-versus-specific pattern in the Fitness Browser.
+- Rerun the WoM–FB integration with housekeeping genes removed. This would check whether the Emerged versus Increased difference survives.
+
+## [[concepts/independent-continuous-environment-embeddings-versus-categorical-isolation-source|Independent continuous environment embeddings versus categorical isolation source]]
+
+- Re-run the embedding-versus-label comparison on all species testable by both methods, not just the 17 in the intersection. This would show whether the 59% agreement holds.
+- Cluster the embeddings at coarser DBSCAN settings and test whether clusters then match isolation categories better than at eps=0.5.
+- Replace the linear PCA plus Pearson test with a nonlinear association test, to check whether the orthogonal 75% hides nonlinear links to labels.
+- Map the recurrent dimensions (A06, A02, A48 and others) to the land-cover and climate variables they encode, to explain what the label-orthogonal signal is.
+- Run the full 64-dimensional PHB+ versus PHB- embedding map, to find which environmental axes differ.
+
+## [[concepts/interpreting-negative-out-of-sample-r-in-environmental-predictive-models|Interpreting negative out-of-sample R² in environmental predictive models]]
+
+- Rerun the soil models with spatial blocking and compare against the current GroupKFold folds. This tests cause (a), distributional shift.
+- Compute per-sample squared error and refit with the highest-leverage test samples removed. This tests cause (b), outlier leverage.
+- Add an empirical baseline, such as a spatially blocked permutation or a training-mean predictor. This would show whether R² near −0.2 to −0.3 is distinguishable from pure unpredictability (cause c).
+- Rerun the shield-efficiency comparison once the models are diagnosed, so the clay null rests on a model that works.
+
+## [[concepts/intrinsic-versus-acquired-resistance-gene-conservation|Intrinsic versus acquired resistance gene conservation]]
+
+- Test acquired versus intrinsic labels directly. Intersect the core/accessory calls with mobile-element or plasmid context for each cluster, and check whether the 44% and 13% accessory fractions track mobility.
+- Rerun the efflux split (emhABC-like versus acquired pumps) at the gene-family level across the atlas. This would show how much of the 30.9% core efflux fraction comes from intrinsic pumps.
+- Recompute the phylogenetic-signal comparison with a metric that does not depend on prevalence variance, to separate the artifact from real biology.
+- Test the cost-optimized-donor hypothesis by comparing fitness cost of accessory AMR genes with a recent-transfer indicator.
+- Rerun the atlas tests with multiple-testing correction, and exclude singleton clusters that may be annotation artifacts.
+- Split metal-important genes into specialized resistance operons and core cellular-process genes, then test mobile-element association for each group to reconcile the accessory and core-robustness readings.
+
+## [[concepts/iron-acquisition-as-an-aiec-specific-genomic-specialization-in-crohn-s-disease|Iron acquisition as an AIEC-specific genomic specialization in Crohn's disease]]
+
+- Run the proposed kbase_genomes survey of pks, Yersiniabactin and Enterobactin co-occurrence. Cross-reference it with Kumbhari strain frequencies to estimate how much of E. coli carries the AIEC signature.
+- Recompute the iron_siderophore enrichment against a matched-niche comparator (gut Proteobacteria plus CD-associated Firmicutes). This would replace the inflated OR of 44 with a defensible effect size.
+- Annotate PhageFoundry E. coli strains against literature AIEC isolates to estimate AIEC phage coverage.
+- Repeat the pathway enrichment with menaquinol pathways excluded, to test whether the iron/heme signal holds on E. coli-specific pathways alone.
+- Where cohort data allow, test a species × BGC interaction on data with species-stratified BGC abundance, to separate it from the main effects.
+
+## [[concepts/iron-and-sulfate-reduction-signatures-in-clay-subsurface-porewater-versus-rock-attached-communities|Iron- and sulfate-reduction signatures in clay subsurface porewater versus rock-attached communities]]
+
+- Re-test the deep cohort with a larger set of deep-clay genomes, since n=9 gives little power for the non-significant IR comparisons.
+- Compare the multi-heme detector's three signals separately, to see which drives the deep cohort's 5/9 positives.
+- Test the SR contrast with taxonomy-aware controls, linking to [[concepts/phylum-level-confounding-of-habitat-specific-anaerobic-gene-content]].
+- Check the Oak Ridge sat/PAPSS versus dsrAB split in the clay cohorts, to see whether SR gene subsets differ by taxon.
+
+## [[concepts/isolation-environment-validation-of-genome-predicted-metal-tolerance|Isolation-environment validation of genome-predicted metal tolerance]]
+
+- Collect more heavy metal isolates, for example by expanding the species bridge beyond exact GTDB names. This would narrow the d=+1.00 estimate and recover some of the 31 planned isolates.
+- Add more contamination isolates from Bacillota and Bacteroidota. This would separate the real-biology explanation from the power explanation for the null phyla.
+- Pull MIC and growth-inhibition data from the BacDive API. This would give a larger direct phenotype test than the 24 matched records.
+- Fit models with genome size and phylum as covariates, using the host-associated group as a negative control. This would test whether the genome-size inflation explains d=+0.14.
+- Predict multi-metal tolerance across 27K species from cross-resistance signatures and test against BacDive polymetallic isolation sites. This would replace the 20-species FB-scale null with a powered test.
+- Recompute MicrobeAtlas niche breadth with a finer environment taxonomy. This would test within-category heterogeneity.
+
+## [[concepts/isolation-metadata-versus-metagenomic-cross-validation-of-plant-associated-taxa|Isolation-metadata versus metagenomic cross-validation of plant-associated taxa]]
+
+- Re-score the 487 pangenome plant genera against MGnify detection at species level. This would show whether the 11.7% Jaccard overlap is a genus-aggregation artefact.
+- Test whether the 390 pangenome-only genera are opportunistic soil bacteria. Compare their abundance in MGnify soil with their isolation-source diversity.
+- Check whether the 341 MGnify-only genera lack GTDB representatives. That would test the uncultured-lineage explanation.
+- Obtain rhizosphere-biome BGC and mobilome annotations. That would allow a direct rhizosphere versus bulk-soil comparison.
+- Repeat the T3SS comparison with family-level stratification, to compare with the family-specific results of Gonzalez-Vallina et al.
+- Enlarge the Pseudomonas rhizosphere class (6 strains) and add finer pathway resolution, to test whether soil versus rhizosphere overlap limits environment classification.
+
+## [[concepts/join-key-validity-and-identifier-format-mismatches|Join key validity and identifier-format mismatches]]
+
+- Run the 15–30 min SQL probes for UC2–UC5. This would test value-space overlap for use cases that currently have only schema evidence.
+- Measure value overlap for the highest-span keys (sample_id, genome_id, ncbi_taxon_id, feature_id). This would turn schema bridges into ranked, tested ones.
+- Check whether the atlas's genome_id bridges mix UPA, accession and hash values. A per-pair format audit would show where silent zero-row joins are likely.
+- Check the ADP1–Lakehouse cluster mapping for split or merge cases. This would test the stated edge-case risk.
+- Add a locus-tag and ID-format consistency check before each Fitness Browser join. This would catch Dyella79-type and locusId failures early.
+- Add a prefix and type check on genome_id and locusId columns, with row-count assertions after each join. This would catch silent drops like the NB12 and metal_specificity cases.
+
+## [[concepts/labile-carbon-effects-on-lignin-degrading-community-structure|Labile carbon effects on lignin-degrading community structure]]
+
+- Measure lignin degradation rates in L and LC cultures, for example by loss of lignin substrate over passages. This would test whether the copiotrophic shift changes degradation.
+- Isolate Acinetobacter, Aeromonas and Enterobacter from LC and test them on lignin-derived aromatics alone. This would show whether they are co-dominant copiotrophs or degraders.
+- Run a labile-carbon dose series with replicate enrichments. This would test whether evenness falls gradually, and whether the effect is more than the single contrast reported.
+- Return LC-history communities to lignin-only medium for more passages. This would measure how long the copiotroph signature persists.
+
+## [[concepts/laboratory-fitness-as-a-predictor-of-field-abundance|Laboratory fitness as a predictor of field abundance]]
+
+- Compute per-metal fitness scores and correlate them with the matching metal concentrations at each Oak Ridge site. This would test whether the aggregate score diluted the signal.
+- Use metagenomic data to match FB organisms at species or strain level. This would close the genus-resolution gap.
+- Add Rhodanobacter to the FB, so the dominant contaminated-well genus can be tested.
+- Connect lab fitness to AlphaEarth environmental data to ask whether organisms from more variable environments carry more core trade-off genes.
+- Add pH, oxygen and carbon-source covariates to the abundance model, to address the uncontrolled confounders.
+
+## [[concepts/lakehouse-namespace-migration-tenancy-and-authentication|Lakehouse namespace migration, tenancy and authentication]]
+
+- Audit the live catalog to list which collections are dotted-only, underscore-only or both. This would replace the current guidance that migration is "still ongoing" with a concrete map.
+- Test whether `get_group_sql_warehouse` and `DESCRIBE` permissions diverge across principals. This would show how widespread the metadata-versus-data access gap is beyond the NMDC case.
+- Re-check whether `genomad_mobile_elements` or `bakta_amr` has been ingested. The IS-element versus DNA repair split of COG L clusters depends on it.
+- Measure how often long sessions hit token expiry, to decide whether an automatic refresh outside JupyterHub is worth building.
+
+## [[concepts/lanmodulin-clade-restriction-and-xoxf-co-occurrence|Lanmodulin clade restriction and xoxF co-occurrence]]
+
+- Compute the clade-restriction rate for housekeeping and other marker families at the same 62-genome resolution. This would show whether 100 % restriction for lanmodulin is unusual against an empirical baseline.
+- Repeat the lanmodulin survey on a larger genome set. This would test whether the restriction holds beyond the 62-genome resolution.
+- Inspect the 13 lanmodulin-without-xoxF genomes for missed xoxF annotations and other lanthanide-handling genes. This would separate annotation incompleteness from alternative pathways.
+- Align representative lanmodulin proteins from the 22 M. extorquens genomes, as the report proposes.
+- Recompute the 79.0 % co-occurrence with a baseline-calibrated threshold in place of the fixed 80 %. This would show whether the H3b null result depends on the threshold.
+
+## [[concepts/limits-of-keyword-and-marker-based-functional-annotation|Limits of keyword and marker-based functional annotation]]
+
+- Run the proposed LLM pass over eggNOG Description and bakta product text for the 462-OG "other / unannotated" Bacillota_B bucket. Recount categories against the keyword scan to measure the undercount.
+- Re-run the clay_confined_subsurface iron-reduction comparison with PFAM plus CXXCH detection in place of K07811, K17324 and K17323. This would test whether the rock-attached signature survives.
+- Rebuild the ribosomal housekeeping class from KEGG's modern bacterial r-protein KO list. Check whether the bimodal Sankoff/n_present distribution disappears.
+- Audit other generic KOs for specificity, as was done for K02030, by comparing KO hit counts with bakta product matches.
+- Check which PFAMs in other marker panels are silently absent, as PF14537 is, before relying on PFAM-only detection.
+
+## [[concepts/limits-of-transposon-based-essentiality-calls|Limits of transposon-based essentiality calls]]
+
+- Test whether the 227 FBA–TnSeq discordant ADP1 genes are enriched for pathways or regulatory functions. This would show whether discordance reflects model error or partial-function tolerance.
+- Relate variably essential families to metabolic pathway completeness, including absence of alternative pathways.
+- Cross-reference the Database of Essential Genes to find families essential outside the Fitness Browser organisms. This would check the Proteobacteria sampling bias.
+- Correct essential-gene calls for gene length and test how many short-gene calls survive. This would size the insertion bias.
+- Run the 48 organisms against a BBH-independent orthology method to see how many orphan essentials gain orthologs.
+
+## [[concepts/lineage-novelty-and-reference-database-culture-bias-across-environmental-gradients|Lineage novelty and reference-database culture bias across environmental gradients]]
+
+- Run the proposed SILVA NR99 full-length 16S phylogeny on NEON alkaline-soil OTUs. This would separate true divergence from poor GTDB representation.
+- Compare sequencing effort per pH range in public databases. This tests the reverse-causality concern about sampling effort.
+- Repeat the pH analysis with a second taxonomy or reference set, using the same per-record OLS and logistic tests. This checks whether the trend depends on GTDB alone. See [[concepts/genomic-discovery-gap-indices-and-database-representation-bias]].
+- Repeat the analysis in the benthic and surface-water NEON studies against a relevant gradient. This asks whether the culture-bias signal appears outside soil.
+
+## [[concepts/linking-exometabolic-phenotypes-to-pangenome-gene-content|Linking exometabolic phenotypes to pangenome gene content]]
+
+- Build a strain-to-genome mapping for the WoM organisms, starting with Bacillus and Rhizobium, which have many genomes. This would allow species-level matching.
+- Compute E/(E+I) per organism and test it against pangenome openness and accessory gene counts at genus level. Compare genera with few genomes, such as Escherichia coli with 2, against deep genera.
+- Test whether Emerged metabolites are tied to accessory-cluster genes, using GapMind pathway completeness as an intermediate. Add transcriptomics where available.
+- Repeat the genus-level analysis at species level on a subset, to measure how much signal genus resolution loses.
+
+## [[concepts/linking-fitness-assay-genes-to-pangenome-clusters|Linking fitness-assay genes to pangenome clusters]]
+
+- Rerun the AMR and conservation links at a looser identity threshold (for example 90%), with a paralog filter. Compare the number of linked genes and AMR fitness measurements, to size the undercounting from the 100% threshold.
+- Repeat the core versus accessory tests with FB species stratified by genome count (under 20 versus 20 or more). This would show whether the null result holds where core calls are more reliable.
+- Fix the Dyella79 locus-tag mapping, for example through a tag crosswalk, and add it back to Phase 2. This would test whether one organism changes the downstream results.
+- Check whether the 4 unmatched organisms and the 10 low-coverage organisms differ taxonomically from the retained set. That would test the claim that exclusion causes no systematic bias.
+- Add a link route for the 17,479 unlinked dark genes, such as relaxed-identity search. This would shrink the 31% coverage gap.
+
+## [[concepts/linking-isolate-and-strain-records-to-reference-genome-databases|Linking isolate and strain records to reference genome databases]]
+
+- Run the GCA→`genome_id` join for BacDive, with prefix and version handling. Measure how much of the 55,107 unmatched strains it recovers and compare with the 38.4% and 43.4% species-name figures.
+- Compare the 10 versus 31 heavy-metal isolates after accession matching, to see whether the validation sample grows.
+- Apply the genus-consistency check to all ENIGMA linkages and to other short-identifier projects. Count false matches avoided.
+- Test whether metagenomic data in the ENIGMA CORAL genome/assembly tables allow species-level matching to Fitness Browser organisms.
+- Run the deferred NMDC genus-loss sensitivity analysis.
+
+## [[concepts/literature-coverage-bias-and-text-mining-limits|Literature coverage bias and text-mining limits]]
+
+- Replace the heuristic domain classification with an NCBI taxonomy lookup. This would quantify domain coverage accurately and show how many of the 14,798 Unknown organisms can be assigned.
+- Run a temporal trend analysis of literature concentration. It would show whether a broader or narrower set of genes is studied each year.
+- Build a negative-control set, such as genes with known characterization in non-PMC sources. It would estimate how often text mining misses real literature.
+- Repeat the ENIGMA literature-rescue channel with abstract or full-text screening instead of titles only. It would test whether the zero result survives a deeper search.
+- Compare PaperBLAST counts for environmental bacteria with curated sources such as Swiss-Prot. This would size the open-access bias.
+- Apply the same Gini and top-share measures to other gene-literature collections. This would test whether the concentration seen in PaperBLAST is general.
+
+## [[concepts/matching-exometabolite-profiles-to-gene-fitness-experiments|Matching exometabolite profiles to gene-fitness experiments]]
+
+- Run the proposed gene-fitness versus metabolite-production analysis in pseudo3_N2E3 and pseudo13_GW456_L13, to test whether metabolic output predicts essentiality.
+- Resolve conditions programmatically by ChEBI ID to enlarge the anchor frame for FB concordance checks.
+- Use metagenomes instead of 16S amplicons to reach species or strain level for field-to-FB matching.
+- Obtain consumption data beyond the 2018 WoM snapshot to test whether consumed metabolites predict essentiality.
+- Add WoM data for E. coli BW25113 beyond the 12 sulfur-focused observations, so the Keio strain match can be used.
+
+## [[concepts/measured-fitness-as-independent-evidence-of-carbon-utilization|Measured fitness as independent evidence of carbon utilization]]
+
+- Test whether the reference-organism lauric acid call transfers to ENIGMA isolates. Run growth assays on the isolates, or check their genomes for orthologs of the genes that carry the measured fitness. This would close the gap between a reference-bacterium call and an isolate call.
+- Run the InChIKey re-match across all Fitness Browser carbon-source experiments and count how many other compounds gain measured-fitness calls. This would show whether lauric acid is an exception.
+- Audit the 109 manual condition-to-compound mappings against structural identifiers. This would measure how many false negatives the mapping creates.
+- Compare measured-fitness calls with annotation-filtered calls for the same compounds. This would show how much each route adds to the other.
+
+## [[concepts/mechanisms-and-confounders-of-copy-number-variation-in-pangenomes|Mechanisms and confounders of copy-number variation in pangenomes]]
+
+- Split COG L clusters into IS-element loci and true DNA repair loci, using mobile-element cross-references, to test whether the signal is transposase-driven.
+- Restrict to high-completeness, low-contamination genomes and rerun NB03, to test whether fragmentation inflates the L effect.
+- In species with 200+ high-quality genomes, compare copy-count distributions conditional on cluster presence between adaptive and housekeeping clusters.
+- Correlate paralog copy count with fitness in the ~30 Fitness Browser–pangenome-linked species, to test dosage selection.
+- Run dN/dS on paralog pairs together with mobile-element context to separate purifying, neutral and mechanistic explanations.
+- Test the natural_expansion null on families not selected for paralog count ≥ 3, to remove the circularity.
+
+## [[concepts/mechanisms-of-ecology-linked-gc-shifts|Mechanisms of ecology-linked GC shifts]]
+
+- Estimate recombination rates per lineage in the species with the largest GC effects, and test whether GC offset tracks recombination (gBGC).
+- Compare the substitution spectrum, especially G→T, between niche-defined lineages to test the oxidative-damage candidate.
+- Estimate Ne and mutation rate for focal species to check whether the drift-barrier argument holds for them.
+- Run within-species codon usage analyses controlled for GC to test nutrient-responsive selection.
+- Use divergence times to test whether offsets scale with generations since lineage split.
+
+## [[concepts/metabolic-capability-versus-fitness-dependency|Metabolic capability versus fitness dependency]]
+
+- Redo the dependency classification with GapMind per-step gene assignments in place of SEED proxies. This tests whether the 15.8% latent fraction and the category contrast survive less noisy mapping.
+- Link FB organisms to GapMind clades through a correct taxonomy key. This would allow a clade-level H2a conservation comparison.
+- Recompute latent fractions using only condition-matched experiments, for example carbon-source assays for carbon pathways. This would show how much laboratory bias inflates the latent fraction.
+- Run the deferred NB04 pathway-step mapping for FW300-N2E3 tryptophan. This would separate biosynthetic, catabolic and regulatory fitness genes.
+- Apply one threshold set and one pathway list to both the 7-organism classification and the 48-organism analysis. This would show whether their latent shares can be compared.
+- Calibrate the importance threshold against known essentials from essential_metabolome, and test whether "all latent pathways become important" survives a null that applies the median threshold to random condition subsets.
+
+## [[concepts/metabolic-competition-versus-direct-antagonism-in-pathogen-inhibition|Metabolic competition versus direct antagonism in pathogen inhibition]]
+
+- Cross-validate the taxonomy-augmented model (R² = 0.360). This would show whether the direct-antagonism share survives out of sample.
+- Run the proposed comparative genomics of the top antagonist isolates against low-inhibition conspecifics. This would identify the antagonism mechanisms.
+- Add biofilm, pH and iron assays to test the unmeasured 64%.
+- Test in the mouse model whether direct antagonism outweighs niche coverage.
+
+## [[concepts/metabolic-guild-co-occurrence-and-redox-driven-segregation|Metabolic guild co-occurrence and redox-driven segregation]]
+
+- Test the syntroph–fermenter pairing with metagenomic or metatranscriptomic evidence of H₂, formate and acetate exchange genes. This would move the +0.55 coupling beyond correlation.
+- Measure nitrate, oxygen and sulfate directly along the plume at each well. This would test whether the −0.67 and −0.75 exclusions track electron acceptor availability.
+- Sample more than 9 wells, or repeat over time, to give the guild correlations more statistical power. Compare them with a null model that accounts for plume-entry position.
+- Check whether the Bdellovibrio–fermenter coupling holds after correcting for total biomass or compositional effects.
+
+## [[concepts/metabolic-model-prediction-of-growth-defects-among-dispensable-genes|Metabolic model prediction of growth defects among dispensable genes]]
+
+- Regress continuous FBA flux on growth rate across all dispensable genes, to test whether flux carries information that binary class lacks.
+- Run FBA with the carbon source matched to each assay, and check whether the glucarate sign reversal disappears.
+- Compare the class-level test with the per-carbon-source correlations on the same gene sets, to see whether weak per-condition flux signals survive class-level grouping.
+- Repeat the analysis on organisms with a larger TnSeq-essential subset, since all 478 triple-covered ADP1 genes are dispensable.
+- Expand FBA flux coverage beyond 15% of genes to raise the number of genes in the comparison.
+
+## [[concepts/metabolic-pathway-gap-filling-by-unannotated-genes|Metabolic pathway gap-filling by unannotated genes]]
+
+- Run direct EC and domain matching of the 5,398 high-confidence candidates against the specific missing step in each gapped pathway. This would close the gap between organism-level co-occurrence and gene-to-step assignment.
+- Predict structures with AlphaFold for the top candidates in Marinobacter, D. desulfuricans ME-23 and P. stutzeri, then test the best ones enzymatically.
+- Check lower-confidence GapMind calls (steps_missing) for serine biosynthesis in D. vulgaris.
+- Apply ICA-based methods to fitness data of gapped organisms to find gene modules that per-gene analysis misses.
+- Extend beyond GapMind's carbon and amino acid scope with pathway sources covering other metabolism.
+
+## [[concepts/metabolic-versatility-oxygen-tolerance-and-metal-tolerance|Metabolic versatility, oxygen tolerance and metal tolerance]]
+
+- Challenge sulfate-reducing bacteria with zinc and copper, alongside H2S-negative controls, to test H2S → chalcophilic metal tolerance. More negatives than 8 would close the power gap.
+- Rerun the oxygen-tolerance comparison with more anaerobes in the Fitness Browser–BacDive validation, to replace the n = 1 *Methanococcus* case.
+- Fit enzyme-breadth models with genome size and phylogeny as covariates, to test whether the small negative association survives. See [[concepts/phylogenetic-confounding-of-phenotype-metal-tolerance-associations]].
+- Test the shared-driver scenario by adding genome size, versatility and biofilm capacity to the niche-breadth PGLS (phylogenetic generalized least squares) model.
+
+## [[concepts/metabolite-production-versus-utilization-discordance|Metabolite production versus utilization discordance]]
+
+- Run the GapMind step mapping (NB04) on the 231 tryptophan fitness genes to settle overflow versus active catabolism.
+- Repeat the WoM, FB and BacDive comparison for Pseudomonas stutzeri RCH2 to test generality.
+- Compare trehalose and tryptophan WoM profiles across media, including R2A, to separate constitutive from overflow production.
+- Test tryptophan cross-feeding with paired sample-level data, as NB09c did for the CD module, before community modelling.
+
+## [[concepts/metadata-and-annotation-coverage-gaps-biasing-environmental-genome-cohorts|Metadata and annotation coverage gaps biasing environmental genome cohorts]]
+
+- Re-run the species-level ecotype tests on the 3,838 NaN-embedding genomes after tracing their coordinates. This would show whether the NaNs come from ocean or polar sites.
+- Compare ENVO-based classes with keyword harmonization on the genomes that have env_broad_scale, to measure the accuracy of the keyword mapping.
+- Extend geographic-sensitivity testing to the 24 GC species that lack enough lat_lon, by recovering coordinates from geo_loc_name.
+- Re-estimate annotation-gap resolution after weighting by organism annotation quality, to separate real gaps from reference bias.
+- Try alternative embedding distances or environmental metadata directly, to see whether the null ecotype result depends on the AlphaEarth metric.
+- Run the PySpark coverage scan of pfam_annotation_gff and annotation_enzyme_commission per NEON workflow, to see whether soil genera can re-enter the H4 analysis.
+- Check sample_accession prefixes per metal-resistance hotspot and normalise by log(n_MAGs), to test whether the Atacama and USA clusters are sampling artefacts.
+- Redo the Pseudomonas environment prediction at genome level with genome-specific isolation sources, to test whether majority-vote labels and the 53% P. aeruginosa share weaken the signal.
+
+## [[concepts/metadata-introspection-versus-data-read-access-in-spark-based-catalogs|Metadata introspection versus data-read access in Spark-based catalogs]]
+
+- Run DESCRIBE DATABASE EXTENDED under principals with different grants, and compare the results with COUNT(*) on the same tables. This would show whether the ForbiddenException is specific to the kesciencero/microbialdiscoveryforge principal.
+- Write an audit helper that deduplicates get_databases() to dotted names and records, for each database, whether introspection and counts succeed. This would give a reusable access-surface map.
+- Re-run the NMDC audit with a principal that can read database descriptions. This would recover any steward-authored notes missed so far.
+
+## [[concepts/metagenome-based-cross-validation-of-genomic-trait-predictions|Metagenome-based cross-validation of genomic trait predictions]]
+
+- Run the full NMDC permutation test that shuffles sample labels, using Spark access to raw per-sample matrices. This would replace the partial null approximations with a proper null for the coupling inflation.
+- Populate NMDC abiotic data for the metabolomics-overlap samples. Then rerun H1 with partial correlation or mixed-effects models on pH, temperature and total organic carbon.
+- Test the taxonomy-based inference independently for prophage genes, for example by comparing inferred burden with directly measured prophage content in samples that have assemblies.
+- Repeat the PHB and prophage correlations on a subset of NMDC samples balanced across environment types, to check the terrestrial/soil bias.
+- Compare genus-level SSO patterns with the 78%-coverage class-level traits, to test sensitivity to the genus-annotation coverage gap.
+- Run shotgun metagenomics at the same spatial resolution in the SSO study, to test taxonomy-based inferences and capture reads lacking genus-level classification.
+- Use metagenomic data, if present in ENIGMA CORAL genome/assembly tables, to match Fitness Browser organisms at species or strain level.
+
+## [[concepts/metal-coverage-gaps-and-proposed-validation-experiments|Metal coverage gaps and proposed validation experiments]]
+
+- Run the proposed Mn, Cr, U and W RB-TnSeq panels in the named organisms. Then repeat the core-enrichment test, to see whether the uranium null reflects neutrality or low power.
+- Run the La/Ce panel in Putida, Cup4G11, Keio and Marino. Compare the La and Ce profiles to test shared versus element-specific tolerance.
+- Add the standard metal panel for the two *M. maripaludis* strains, to validate the 54 novel candidates per strain and the archaeal gap.
+- Build libraries for *Acidithiobacillus*, *Geobacter* and *Leptospirillum*, to remove the no-TnSeq-data gap for validating bioleaching predictions.
+- Add iron-limitation conditions to the Caulobacter compendium. This would allow the untested iron-flux hypothesis arm to be tested.
+
+## [[concepts/metal-fitness-breadth-and-magnitude-across-metals-and-organisms|Metal-fitness breadth and magnitude across metals and organisms]]
+
+- Test uranium, chromium, mercury, cadmium, selenium and manganese in at least 5 organisms each. This would show whether the DvH and psRCH2 patterns for rare metals generalize.
+- Run metal experiments on Pseudomonas putida KT2440, the only FB organism with none.
+- Recompute the 12.3% (Fe) and 11.2% (Mo/W) versus 2.7-4.4% (toxic metals) comparison after removing genes that also show NaCl fitness defects. This would separate metal-specific magnitude from shared osmotic vulnerability.
+- Normalize important-gene fractions by experiment count per organism. This would test whether the high values for DvH and SynE reflect biology or profiling depth.
+- Apply the counter_ion_effects gene classification to the atlas's metal-only genes. This would test the report's suggestion that it refines the finding that these genes are less core.
+
+## [[concepts/metal-gene-density-and-ecological-niche-breadth|Metal-gene density and ecological niche breadth]]
+
+- Pre-register and run the inverse PGLS (niche breadth predicting metal density) on a held-out genus set, to settle the direction of the association.
+- Re-test archaea with more genera, or with a pooled power calculation, to see whether β ≈ −0.014 is real or underpowered.
+- Compare the BacMet-only and all-non-ambiguous KO sets with explicit multiplicity control, to explain why the sets differ in strength.
+- Complete the BacDive culture-based niche breadth replication, which is still pending.
+- Test density and metal type diversity together in one PGLS on the same genera, to separate the two predictors.
+
+## [[concepts/metal-resistance-co-occurrence-with-mobile-gene-transfer-hubs|Metal resistance co-occurrence with mobile gene-transfer hubs]]
+
+- Test whether the GT2–T4SS enrichment holds after controlling for phylogeny, since the 376-genome result is a raw Mann-Whitney comparison.
+- Check whether metal resistance genes lie physically near T4SS or GT2 loci, to separate co-location from genome-level enrichment.
+- Compare GT2-hub genomes with the metal type diversity measure used in the niche-breadth PGLS, to see if hubs have broader repertoires.
+- Repeat the comparison in the 22,356 MAGs with coordinates to see if the enrichment tracks biogeography.
+
+## [[concepts/metal-resistance-genes-within-amr-catalogs|Metal resistance genes within AMR catalogs]]
+
+- Recompute AMR prevalence by environment with mer and ars families separated from classical antibiotic classes, to see how much of the habitat contrast survives.
+- Run the proposed co-localization analysis of metal and antibiotic resistance genes against IS elements and integrons, to test the mobile-element interpretation of the COG P enrichment.
+- Repeat the metal ecology tests with the "other" category excluded, to see whether weaker hits affect the results.
+- Test whether reclassifying metal efflux genes out of the transport category changes the BV-BRC resistance comparison.
+
+## [[concepts/metal-resistance-repertoire-breadth-and-ecological-niche-breadth|Metal resistance repertoire breadth and ecological niche breadth]]
+
+- Analyse time-series genomes of metal resistance alongside range shifts, or run longitudinal metal-enrichment experiments on defined communities. This would separate expansion-driven from acquisition-driven scenarios.
+- Reconcile the positive type-diversity result with the negative per-Mb KO density result. Compute both metrics on the same genera and tree.
+- Test shared-driver candidates such as metabolic versatility and biofilm capacity as explicit covariates in PGLS.
+- Test whether measured metal tolerance phenotypes track repertoire breadth. Gene presence alone failed validation elsewhere.
+
+## [[concepts/metal-responsive-ica-fitness-modules|Metal-responsive ICA fitness modules]]
+
+- Re-run the module-level metal-specificity test using the atlas's pre-computed z-scores, to see whether the 0 metal-specific modules result survives.
+- Apply ICA to metal conditions alone to test whether cross-resistance genes form coherent regulatory units.
+- Compare modules defined at several |weight| cutoffs and recompute core fractions, to test whether the membership threshold changes conservation.
+
+## [[concepts/metal-specific-versus-pleiotropic-stress-gene-classification|Metal-specific versus pleiotropic stress gene classification]]
+
+- Test shared-stress versus metal-specific genes for functional enrichment with COG, KEGG and PFAM annotations and hypergeometric tests, closing the gap that the current comparison is descriptive.
+- Run the NB05 partial correlation models in soil_metal_functional_genomics to test whether COG-metal associations are metal-specific or a generic multi-metal stress response.
+- Rerun metal_specificity with the counter_ion_effects rule on matched organisms, to test whether the 14.7% versus 39.8% osmotic overlap gap is methodological.
+- Repeat the conservation analysis using only genes important for metals but not other stresses, to separate core stress response from metal-resistance evolution.
+- Validate the classes against the Fitness Browser specificphenotype table.
+- Sweep the sick-rate threshold finely, with per-organism experiment counts, to see where per-metal rankings change.
+
+## [[concepts/metal-tolerance-determinants-and-shared-stress-confounding|Metal tolerance determinants and shared-stress confounding]]
+
+- Run per-metal phenotype tests (catalase for copper, urease for nickel) instead of composite scores, to see whether specific phenotypes predict specific metals.
+- Profile per-metal fitness of urease+ and urease- bacteria within one class, ideally Gammaproteobacteria, to separate nickel-specific from general tolerance.
+- Run RB-TnSeq on matched urease+/- strains under nickel versus other metals.
+- Test the shared-stress versus metal-specific classification for functional enrichment with hypergeometric tests, and re-run it with experiment-count-aware NaCl thresholds.
+- Repeat the conservation analysis using only genes important for metals but not other stresses, to separate core stress response from metal-resistance gene evolution.
+- Run the pending NB05 partial correlation models on soil COG-metal associations, to test whether they are metal-specific or generic.
+- Test the YebC proline-rich transporter hypothesis, for example by checking YebC fitness against proline-rich metal transporter expression under metal stress.
+- Control genome size in the host-versus-environment comparison, to test the genome-size explanation.
+
+## [[concepts/meter-scale-spatial-structure-and-distance-decay-of-subsurface-communities|Meter-scale spatial structure and distance-decay of subsurface communities]]
+
+- Resample the grid at several times to test whether the east-west axis and the U3-M6-L7 corridor persist. This would close the single-timepoint gap.
+- Link the residuals to measured plume geochemistry at each well. This would test whether the corridor tracks the flow path.
+- Add wells along the east-west axis, or use a denser grid, to see whether the borderline directional Mantel result (p = 0.092) strengthens.
+- Recompute the full pairwise Bray-Curtis matrix to settle whether U3–M4 or U3–L9 is the most dissimilar pair.
+- Repeat the analysis at larger spacings to compare meter-scale decay with kilometer-scale studies.
+
+## [[concepts/mobile-element-origin-of-costly-non-conserved-genes|Mobile-element origin of costly, non-conserved genes]]
+
+- Run the proposed genomic context analysis: test whether costly+dispensable genes cluster in genomic islands, near tRNA genes or at scaffold edges. This would move the claim beyond keyword and annotation evidence.
+- Repeat the burden classification with a stricter rule than a single experiment with max_fit > 1, to see whether the mobile-element enrichment survives fitness-data noise.
+- Re-link genes below the 90% identity threshold and widen the ortholog set beyond 48 organisms, to check how many orphans and singletons are artifacts.
+- Compare mobile-element enrichment among costly+dispensable genes with length-matched costly+conserved genes, to separate the length confound from origin.
+- Annotate the unannotated half with sequence- or structure-based tools, to learn whether it is also mobile-element debris.
+
+## [[concepts/mobile-elements-and-horizontal-transfer-of-plant-interaction-genes|Mobile elements and horizontal transfer of plant-interaction genes]]
+
+- Ingest or obtain geNomad mobile-element predictions and replace the transposase and MGnify proxies, to resolve the genus-versus-genome discrepancy.
+- Reconstruct gene trees for plant markers and compare them with species trees to identify incongruent HGT branches directly.
+- Test the shedding hypothesis by comparing mobile-element counts per genome with core fraction within the same plant-associated genera.
+- Repeat the mobilome comparison with rhizosphere biome data if it becomes available, to remove the soil-only limit.
+
+## [[concepts/mobile-genetic-element-context-of-horizontally-acquired-gene-families|Mobile genetic element context of horizontally acquired gene families]]
+
+- Complete the batched or full-Spark neighborhood scan for Bacteroidota PUL and Mycobacteriaceae mycolic-acid. This would test the report's expectation that those scans leave the headline unchanged.
+- Add an ICE-specific detector, such as relaxase or integrase-plus-conjugation-module neighborhoods, to the cargo scan. This would close the stated blind spot for PUL transfer.
+- Examine the PSII subunits at the high end (K02720 at 22.1%) against a Poisson baseline per KO. This would show whether the spread of 3.5% to 22.1% exceeds chance.
+- Split COG L clusters into IS-element loci and true DNA repair loci, using mobile-element annotation if available, to test whether the L signal is transposase-driven.
+- Compute dN/dS on paralog pairs together with mobile-element context to separate the copy-number explanations.
+- Replace the proxy-based HGT measures in the plant microbiome and truly dark gene analyses with direct mobile-element annotations once available, to check whether proximity and singleton signals hold.
+
+## [[concepts/mobile-genetic-element-retention-in-cultured-isolates-versus-episomal-loss|Mobile genetic element retention in cultured isolates versus episomal loss]]
+
+- Run the bakta-based accessory comparison of plasmid- and prophage-borne content between cultured isolates and subsurface MAGs. It would test whether episomal MGE-borne metal resistance is specifically depleted.
+- Add direct mobile-element predictions, such as geNomad, once they are ingested. They would replace the transposase/integrase proxies and show whether the genus-versus-genome mobilome signal is real.
+- Compare plasmidome sequencing from ORFRC with isolate genomes from the same site. This would show which episomal elements cultivation or genome sequencing misses.
+- Test whether virB4/virD4 enrichment in cultured genomes is chromosomal or plasmid-linked by checking contig context. That would check the integrated-machinery explanation.
+
+## [[concepts/modular-architecture-and-co-occurrence-of-prophage-genes|Modular architecture and co-occurrence of prophage genes]]
+
+- Test several species within a few well-sampled phyla. This would show whether the one-species-per-phylum pattern holds within phyla. [src: prophage_ecology]
+- Run the proposed split analysis: core backbone (A, D, F) against accessory functions (B, C, E, G). [src: prophage_ecology]
+- Validate the E and G module definitions, for example with curated integrase and anti-defense gene sets. This would show whether their weak co-occurrence reflects biology or definition. [src: prophage_ecology]
+- Pool sparse head morphogenesis (B) data across more genomes to test whether its weak signal is due to sparsity. [src: prophage_ecology]
+
+## [[concepts/module-level-enrichment-artifacts-from-broad-substrate-enzymes|Module-level enrichment artifacts from broad-substrate enzymes]]
+
+- Re-run the other NEON module-level enrichments with per-KO step assignment, to find modules driven by one housekeeping KO.
+- Test whether K14731 in the palsa-peat Acidobacteriota co-occurs with K14733-carrying community members, to check the partner-supply interpretation.
+- Dissect the merD-driven mer operon enrichment KO by KO, with more double-signal KOs, to see whether it survives without merD (see [[entities/mercury-resistance-mer-genes]]).
+- Compare field-only calls under alternative core definitions, to quantify how many ribosomal-style artifacts remain.
+
+## [[concepts/multi-criterion-design-of-protective-microbiome-formulations|Multi-criterion design of protective microbiome formulations]]
+
+- Measure the full 10-pair interaction matrix for the five-species core. This would test the additive-scoring assumption and could re-rank the formulations.
+- Run the proposed mouse comparison of k=2, k=3 and k=5 to test coverage against engraftability.
+- Screen Micrococcaceae and other respiratory Actinobacteria for a lung-adapted replacement for M. luteus.
+- Re-run the bootstrap with uncertainty in engraftability as well as inhibition, to see whether sizes separate once both are varied.
+
+## [[concepts/multi-evidence-triangulation-of-metabolic-annotation-gaps|Multi-evidence triangulation of metabolic annotation gaps]]
+
+- Test the 44 high-confidence gene-reaction assignments by CRISPRi knockout on the specific carbon sources. Start with rxn02185 and rxn03436 across 9 organisms. This would supply the validation the tiers lack.
+- Run enzyme prediction tools (DeepEC, CLEAN) on the 50 EC-less reactions, and follow with biochemistry. This targets the weakest-resolved class.
+- Check which of the 105 unresolved pairs have candidate genes with no detectable sequence homology, and apply structure prediction and Foldseek remote-homolog search to those. This would test whether structure-based search reaches gaps that BLAST cannot.
+- Assess ADP1 gapfill confidence using pangenome conservation. This would show whether the tiering approach transfers to a model that depends heavily on gapfilling.
+- Map fitness-important genes to specific GapMind pathway steps. This would show whether they are biosynthetic, catabolic or regulatory.
+
+## [[concepts/notebook-provenance-and-session-isolation-in-agent-assisted-analysis|Notebook provenance and session isolation in agent-assisted analysis]]
+
+- Audit every project's README and REPORT for NBxx references and compare them with `git log` notebook history. This would show how common the missing-history gap is beyond genotype_to_phenotype_enigma.
+- Check committed notebooks across projects for empty output cells or zero outputs, to measure how often in-place execution lost results.
+- Test whether worktree-per-session isolation removes wrong-branch commits in multi-session use. The evidence so far is one observed incident.
+- Compare adversarial and standard review on the same notebooks, with provenance checks added, to see which gaps each catches.
+
+## [[concepts/ontology-versus-name-pattern-categorization-in-pathway-enrichment-tests|Ontology versus name-pattern categorization in pathway enrichment tests]]
+
+- Re-run v1.7 with a regex that includes heme and iron terms. Compare it to the v1.8 hierarchy result to separate schema coverage from schema type.
+- Run the v1.8 hierarchy test species-resolved (NB07b). Check whether the iron/heme theme appears per species, where the v1.7 test was untestable.
+- Audit regex-defined gene sets elsewhere, such as the Caulobacter peptidoglycan set, against a curated hierarchy. Count false positives and false negatives.
+- Apply KEGG BRITE or the GO biological-process subontology to KEGG/EC-level data. Test whether any verdict flips.
+- Check whether the 12-theme overlay was fitted after seeing the data. A pre-registered theme list would test that.
+- Re-run the iron/heme test after per-KO step assignment, to check that no broad-substrate enzyme drives a theme. This addresses the housekeeping-enzyme caveat.
+- Repeat a GapMind-based complementarity test at finer than 80-category resolution. This would test whether the plant_microbiome_ecotypes null reflects category coarseness.
+
+## [[concepts/operon-organization-versus-functional-coupling-of-pathway-support-genes|Operon organization versus functional coupling of pathway support genes]]
+
+- Map the position of pqqC and acdS in genomes where both occur, to tell operon or island linkage from independent co-selection. This closes the gap left by the pgp_pangenome_ecology proposal.
+- Compute the distance and cofitness of cross-subsystem gene pairs (Complex I, PQQ, iron acquisition) in ADP1. This tests whether the coupling is purely biochemical.
+- Repeat the extra-operon versus near-operon partner split for the ADP1 support network. This would let it be compared directly with the AMR figures.
+- Check whether the single cross-category operon within the aromatic pathway is conserved in other aromatic degraders.
+
+## [[concepts/organism-coverage-and-attrition-in-cross-organism-fitness-conservation-analyses|Organism coverage and attrition in cross-organism fitness conservation analyses]]
+
+- Re-run the metal specificity analysis after fixing the locusId type mismatch for the 7 excluded organisms. Compare specificity profiles of recovered and retained genes, to test whether attrition biased the results.
+- Repeat core-enrichment tests with metal concentration normalized to MIC (minimum inhibitory concentration). This would show whether dose differences drive the cross-species differences.
+- Apply phylogenetic independent contrasts alongside strain deduplication. This extends the 22-to-18 organism check.
+- Test the rare metals (manganese, chromium, uranium, tungsten) in at least 5 organisms each. This would settle whether the DvH and psRCH2 patterns hold more widely.
+- Link the 26 unlinked organisms to pangenomes, perhaps with a looser identity threshold than 100%. Then test whether the conservative threshold undercounts effects.
+- Cap or standardize experiment numbers per organism, as the SynE outlier suggests. Then recompute shared-stress fractions.
+
+## [[concepts/organism-selection-and-taxonomic-coverage-bias-for-experimental-characterization-of-dark-genes|Organism selection and taxonomic coverage bias for experimental characterization of dark genes]]
+
+- Rerun the covering sets with tractability weights varied, to see whether Bacteroides thetaiotaomicron (tractability 0.3) enters the selected set. This would test how much the Route B ranking depends on the tractability assumption.
+- Recount top-500 dark genes by clade from the underlying tables, to settle the 78% versus 417 discrepancy.
+- Extend the NB11c genus-level mapping beyond the 25 organisms to archaeal and Epsilonproteobacteria candidates, since those clades have severe or high FB gaps.
+- Test whether the ~100 universal dark-gene families show concordant phenotypes in one added Firmicute and one added Actinobacterium, to check the cross-phylum testing proposal.
+- Compare the 10 Phase 2 organisms excluded for low DIAMOND coverage against the extended set, to see whether better coverage would restore taxonomic breadth.
+
+See also [[concepts/reference-database-coverage-and-phylogenetic-bias-in-annotation-gap-estimates]] and [[concepts/organism-coverage-and-attrition-in-cross-organism-fitness-conservation-analyses]].
+
+## [[concepts/organism-specific-versus-mechanism-specific-wiring-of-amr-support-networks|Organism-specific versus mechanism-specific wiring of AMR support networks]]
+
+- Test the co-regulation versus compensation interpretations by comparing cofitness partners under conditions where the pump is and is not expressed.
+- Repeat the Jaccard comparison with organisms matched for phylogeny and gene count, to check the dispensability confound directly.
+- Test whether resistance-island members share partners within an organism more than non-island AMR genes.
+- Compare partner sharing for core versus accessory AMR genes, to test whether acquisition history shapes integration.
+
+## [[concepts/pairwise-interaction-among-commensals-in-competition-assays|Pairwise interaction among commensals in competition assays]]
+
+- Run the 10-pair matrix to close the gap of 5 untested pairs, then compare measured pair effects with the additive scores and correct the NB05 and NB05b rankings.
+- Use the full matrix to pick the 3- and 4-member subsets to advance to mouse models.
+- Obtain true per-substrate co-culture data, because the current carbon-utilization table duplicates the interaction table.
+- Clarify whether the 3 pairs in the assay description or the 5 unique pairs in the synergy table define the tested set.
+- Related design questions for phage cocktails are in [[concepts/ecotype-aware-per-patient-phage-cocktail-design-and-state-dependent-dosing]].
+
+## [[concepts/pan-bacterial-prevalence-phylum-distribution-and-mobility-of-anti-phage-defense-systems|Pan-bacterial prevalence, phylum distribution and mobility of anti-phage defense systems]]
+
+- Recompute the prevalence of every family with family-specific Pfam markers, as was done for Cas1, to bound the annotation-driven inflation.
+- Run the SNIPE versus non-SNIPE COG V density comparison with Spark Connect.
+- Add mobile-element annotations such as GeNomad to test whether low-core defense clusters sit near mobile elements.
+- Repeat the core/accessory splits per phylum, restricted to species with at least 20 genomes.
+
+## [[concepts/pangenome-conservation-of-metabolic-model-discordant-genes|Pangenome conservation of metabolic-model discordant genes]]
+
+- Repeat the discordance test with a population-level pangenome for ADP1 strains. This would show whether the species-level resolution limit hides an effect.
+- Test the 227 discordant genes for pathway and regulatory-function enrichment, which the pangenome test did not cover.
+- Run the discordance test in other Acinetobacter species. This would show whether the null result is species-specific or universal.
+- Compare discordant genes against the missing dispensable genes. This would show whether the two sets overlap.
+
+## [[concepts/pangenome-openness-and-its-correlates|Pangenome openness and its correlates]]
+
+- Re-run the AMR and CAZyme openness correlations with a fixed-size genome subsample per species. This would test how much of each signal survives removal of the genome_count confound.
+- Vary the 5% frequency threshold in the AMR variability index. This would test whether rare-gene accumulation explains the negative correlation with openness.
+- Estimate AMR gene gain and loss rates from phylogenetic tree distances. This would show whether acquired resistance genes are gained faster than lost.
+- Track CAZyme gain and loss across related species in different biomes. This would separate adaptive acquisition from ancestral retention in Bacillota_A and Bacteroidota.
+- Test whether pathway variability still predicts openness in a lineage-aware model with sampling depth as a covariate, using the 18/21 groups result as the baseline.
+- Repeat the openness analysis with alternative openness metrics, gene-function strata and a lifestyle interaction, to test whether the null for environment and phylogeny effects depends on one metric.
+- Test whether the negative PGP-richness correlation with openness survives control for genome count, as the singleton-fraction metric may carry the same sampling confound seen for CAZymes.
+
+## [[concepts/pangenome-scale-prediction-of-metal-tolerance-from-gene-content|Pangenome-scale prediction of metal tolerance from gene content]]
+
+- Run the H3 test across 27K species and check it against BacDive polymetallic isolation environments, closing the gap that the 27K-species cross-resistance prediction is untested.
+- Apply per-species hypergeometric enrichment and check whether the environmental dose-response survives, closing the residual genome-size confound.
+- Measure P. putida on a full metal panel to test the atlas's top-ranked Fitness Browser prediction.
+- Build a regulatory or expression-based model and compare it with presence/absence on the same validation set.
+
+## [[concepts/paralog-expansion-and-gene-copy-number-constraint|Paralog expansion and gene copy-number constraint]]
+
+- Repeat the 2×2 class × core-status copy-number test with J and C analysed as separate mixed classes. This would show whether they behave like housekeeping in core clusters and like adaptive in accessory clusters.
+- Extend the stratified test beyond the ~20% of clusters in the F, H, L, V, M, K partition. A finer functional annotation would close the extrapolation gap for "other" clusters.
+- Compute per-phylum core and accessory ratios. This would test whether the 4.0× to 15.4× spread reflects accessory-genome size and mobility.
+- Rerun the P4-D3 HPK versus recent-LSE correlation within strata of annotation density and cultivation status, excluding DPANN and CPR. This would test whether sparse HPK detection explains the drop from Alm's 207-genome r ≈ 0.74.
+- Compute per-genome HK-family paralog counts directly, as Alm 2006 did, alongside the tree-aware gain attribution on the same genomes. This would separate the operationalization difference from the scale difference.
+- Run HPK and TCS family copy numbers through the core/accessory stratification. This would link the correlations to the paralog-expansion question.
+- For the 20 universally essential families that contain paralogs, check whether the paralogs are core or accessory. This would test the context-dependence interpretation of essentiality.
+
+## [[concepts/pathobiont-co-occurrence-modules-versus-cross-feeding-with-commensals|Pathobiont co-occurrence modules versus cross-feeding with commensals]]
+
+- Test the shared-environment reading directly. Fit the E1_CD A. caccae × pathobiont pairs with covariates for inflammation, bile-acid and oxygen proxies, and see whether the coupling disappears.
+- Repeat the paired sample-level triangle test in a second cohort. This would tell whether the NB09c null is a single-cohort data-scope limit.
+- Measure butyrate with a targeted short-chain fatty acid assay in paired samples. This would show whether the weak HMP2 butyrate signal comes from LC-MS undersampling.
+- Test whether E3 modules show metabolic structure with oral-taxa-aware or stratified analysis. This would settle whether E1-specific cocktail rules fail in E3.
+- Check the ecotype switching of F. plautii and E. coli with bootstrapped module stability. This would show whether per-patient cocktail specificity is robust.
+- Quantify collateral depletion by simulating removal of 3+ module members and tracking A. caccae and bile-acid transformers in the network.
+
+## [[concepts/pathobiont-target-prioritization-for-ibd-phage-therapy|Pathobiont target prioritization for IBD phage therapy]]
+
+- Run a multi-cohort meta-analysis of E3 candidates (M. gnavus, F. plautii, B. wexlerae) to replace single-study support.
+- Reformulate E1 differential abundance so ecotype-markers separate from CD drivers.
+- Test strain-resolved AIEC targeting against the pks/iron-positive subset.
+- Annotate each candidate with cross-cohort support and ecological cost before cocktail drafting.
+- Check E. bolteae for biosynthetic clusters missed by the catalog, to test the blind spot.
+
+## [[concepts/pathogen-metabolic-adaptation-in-the-lung-and-stability-of-competition-targets|Pathogen metabolic adaptation in the lung and stability of competition targets]]
+
+- Test the inhibition assay against ExoS+/PAO1-type strains. This would close the gap between identical predicted catabolism and unvalidated measured inhibition.
+- Compare GapMind predictions with measured growth on the seven PA14 substrates in several lung isolates. This would check whether pathway completeness predicts utilisation.
+- Characterise the 53-genome TCA-deficient minor cluster by growth and by competition with commensals. This would test the suggestion that it is more vulnerable.
+- Re-run the metatranscriptome comparison for amino acid catabolism genes specifically, in stable versus exacerbation samples. This would show whether the target pathways stay expressed while others are downregulated.
+- Measure carbon profiles of *A. baumannii* and *K. pneumoniae* against the same commensal set. This would show how pathogen-specific a formulation must be.
+
+## [[concepts/pathway-completeness-inference-from-ko-annotations-and-pleiotropic-enzymes|Pathway completeness inference from KO annotations and pleiotropic enzymes]]
+
+- Re-run the phaC class analysis after mapping Pfam accessions to eggNOG domain names, to assign Class I-IV across all 11,792 clusters.
+- Test phaR with an independent search, such as profile HMMs, to separate annotation failure from true absence.
+- Check whether precursors-only species carry phaC-adjacent genes or genomic context, to split true partial PHB capability from housekeeping thiolase and reductase hits.
+- Repeat module enrichment with per-KO step assignment, to measure how often one shared enzyme drives a call.
+- Compare KO-based pathway calls with GapMind calls for the same genomes, to quantify missed divergent enzymes.
+
+## [[concepts/peptidoglycan-remodeling-and-tol-pal-engagement-after-outer-membrane-lps-loss|Peptidoglycan remodeling and Tol-Pal engagement after outer-membrane LPS loss]]
+
+- Run pulse-chase lipidomics after exogenous fluorescent phospholipid loading in rescued Caulobacter. This would turn the retrograde-transport inference into a measurement.
+- Test Tol-Pal function in conditional-depletion strains, which avoid the essentiality problem.
+- Re-run the PG-remodeling set with the two false positives removed, to confirm the 28-locus count and direction.
+
+## [[concepts/ph-driven-niche-partitioning-and-genus-co-occurrence-in-contaminated-subsurface-communities|pH-driven niche partitioning and genus co-occurrence in contaminated subsurface communities]]
+
+- Run compositionally aware SparCC on the full 100WS ASV matrix to test whether the two clusters survive.
+- Resolve sample-to-location names and link strain-isolation wells to per-well geochemistry, closing the local-versus-global gap.
+- Measure pH-dependent growth of Cluster A and B strains, and test whether genomic features predict pH tolerance.
+- Test whether metal-gene-rich genera cluster at lower pH, using the speciation prediction.
+
+## [[concepts/phage-availability-for-gut-pathobionts-and-the-gut-anaerobe-phage-gap|Phage availability for gut pathobionts and the gut-anaerobe phage gap]]
+
+- Query INPHARED and IMG/VR for phages of H. hathewayi, F. plautii and lytic M. gnavus, to test whether the gap is real or reflects curation (see also [[concepts/literature-coverage-bias-and-text-mining-limits]]).
+- Screen the 5- and 8-phage cocktails against AIEC isolates from patient stool, to replace PhageFoundry strain coverage with patient coverage.
+- Check whether the cocktail members are tail-fiber-driven Myoviridae or narrow Siphoviridae, using the family host-range rates, to judge how robust coverage is to receptor variation.
+- Add CRISPR-spacer host prediction to the HMP2 viromes, to assign the 80 % Unknown fraction to hosts.
+- Test the cocktail in vivo, since no HMP2 phage name matches PhageFoundry.
+- Evaluate lytic-locked engineering of M. gnavus phages or the glucorhamnan-synthesis target as non-cocktail routes.
+
+## [[concepts/phage-resistance-versus-metabolic-cost-trade-off-at-receptor-transporters|Phage resistance versus metabolic cost trade-off at receptor transporters]]
+
+- Measure growth on D-mannose and D-glucosamine in matched SNIPE-bearing and SNIPE-free strains. This would test directly whether SNIPE leaves transporter function intact.
+- Compare the fitness cost of carrying SNIPE with the cost of man knockouts in one genetic background. This would put a number on the claimed absence of cost.
+- Screen genomes for SNIPE alongside ManXYZ presence or loss. This would test whether the co-occurrence holds beyond the cited organism.
+- Test whether phages that evolve alternative injection mechanisms escape SNIPE as well as man mutants. This would show whether the resolution is durable.
+
+## [[concepts/phylogenetic-breadth-and-pangenome-conservation-of-dark-genes|Phylogenetic breadth and pangenome conservation of dark genes]]
+
+- Map the 415K paradox clusters onto the GTDB phylogeny to find the phyla and families with the most conserved-yet-novel proteins.
+- Test whether the top kingdom-level true knowledge gaps (COG0468, COG0443, COG0491) are essential under all conditions, to check the untested suggestion that essentiality hides them from Route A.
+- Compare the top-50 and top-100 lists from the species-count ranking and the original ranking, to see which genes drop out.
+- Check whether the larger species-tier share by gene than by OG comes from the FB-only fallback assignments, by recounting tiers without those 19,014 genes.
+- Intersect the widespread domain families with the metal-conservation tiers, to test whether pangenome breadth tracks fitness pleiotropy.
+- Place truly dark genes into the full-pangenome OG tiers, to test whether their lower core fraction matches the kingdom-level share seen for dark OGs.
+
+## [[concepts/phylogenetic-confounding-of-environment-amr-associations|Phylogenetic confounding of environment-AMR associations]]
+
+- Fit a phylogenetically corrected model of AMR composition on environment, using a tree rather than categorical taxonomy. This would test whether the family-level result holds with finer structure.
+- Partition AMR variance between phylogeny and environment. This would test the report's statement that phylogeny likely explains much more.
+- Find families that span several environments but are not mostly clinical, and test them. Most families were untestable for lack of environment spread.
+- Repeat the within-family test using a within-phylum HGT-aware null. This would address the masking by the parent-phylum anchor.
+
+## [[concepts/phylogenetic-confounding-of-gene-co-occurrence|Phylogenetic confounding of gene co-occurrence]]
+
+- Resolve the reference-genome mapping in the co-inheritance data, then recompute stratified phi for all 9 organisms. This addresses the 7-of-9 limit.
+- Add species with far-stratum genomes, or sample more distant genomes, to test whether cofit-pair phi falls further with distance.
+- Replace phylum-level partial correlation in the phage-defense analysis with a phylogenetic mixed model. This tests whether the arms race is within-genus.
+- Rerun the ecotype analysis with core-genome trees to separate adaptive ecotypes from demographic subpopulations.
+- Fit PGLS on the cazyme data if a resolved species tree becomes available.
+
+## [[concepts/phylogenetic-confounding-of-phenotype-metal-tolerance-associations|Phylogenetic confounding of phenotype–metal tolerance associations]]
+
+- Fit phylogenetic generalized least squares (PGLS) or phylogenetic PCA to test phenotype–metal associations with phylogeny removed. This would replace class-stratified checks with a formal test.
+- Profile per-metal fitness of urease-positive and urease-negative bacteria within one class, ideally Gammaproteobacteria. This would test nickel-specific tolerance.
+- Expand matched metal-utilization phenotypes beyond 24 records, to allow a real validation.
+- Use lineages where Gram stain varies within class, to separate Gram stain from taxonomy.
+
+## [[concepts/phylogenetic-distribution-of-phb-synthesis-across-bacteria-and-archaea|Phylogenetic distribution of PHB synthesis across bacteria and archaea]]
+
+- Repeat the family tests with a phylogenetically aware model, to check that enrichment is not just shared ancestry within Pseudomonadota.
+- Compare the 0% phyla (Campylobacterota, Gemmatimonadota, Nanoarchaeota, Marinisomatota) against genome completeness, to separate true absence from missing annotation.
+- Improve environmental metadata for the "other_unknown" species, then re-test the freshwater/wastewater versus marine/host skew. See [[concepts/environmental-variability-and-storage-polymer-pathway-enrichment-feast-famine-hypothesis]].
+- Test the Pieja et al. methanotroph split (Type I versus Type II) across GTDB methanotroph genomes.
+
+## [[concepts/phylogenetic-signal-of-gene-content-and-traits|Phylogenetic signal of gene content and traits]]
+
+- Run subsampled ANI Mantel tests for species with >500 genomes, including E. coli and K. pneumoniae, as the report proposes.
+- Re-test core versus acquired signal with a metric insensitive to low variance, to separate artifact from biology.
+- Estimate λ for AMR traits in archaea with more genera, since the 48-genus result is ≈0.
+- Test whether the clonal-lineage interpretation of acquired AMR holds with MGE context data.
+- Re-estimate archaeal B_std λ with non-amplicon data to test whether the low value reflects sparse 16S sampling.
+
+## [[concepts/phylogenetic-structure-versus-ecological-adaptation-in-gene-content-patterns|Phylogenetic structure versus ecological adaptation in gene-content patterns]]
+
+- Overlay core-genome phylogenetic trees on ecotype assignments to separate ecological adaptation from demographic substructure.
+- Test whether ecotype-defining COG categories correlate with environmental source in species with soil, host-associated or aquatic metadata.
+- Re-run ecotype clustering with HDBSCAN to test sensitivity to clustering method.
+- Scale the ecotype analysis to all 456 eligible species.
+- Apply stricter phylogenetic control to species with few ANI clusters but many genomes, and extend geographic tests to species with sparse lat_lon.
+- Use nonlinear methods in place of linear partial correlations to look for ecological effects they may miss.
+- Test whether pathway gaps cluster by phylogeny or by ecology.
+- Run PGLS or phylogenetic logistic regression on Pseudomonas lifestyle-pathway associations with the GTDB species tree.
+- Replace categorical phylum control in the phage-defense analysis with a phylogenetic mixed model.
+- Add explicit phylogenetic correction to the Salmonella and Phenylobacterium metabolic cluster–environment tests.
+
+## [[concepts/phylum-level-confounding-of-habitat-specific-anaerobic-gene-content|Phylum-level confounding of habitat-specific anaerobic gene content]]
+
+- Run the within-phylum test inside Bacteroidota, Pseudomonadota and Acidobacteriota, to see whether enrichment survives outside Bacillota_B.
+- Run a genus-level Bacillota_B pangenome analysis separating Desulfosporosinus, BRH-c8a and BRH-c4a. This would show whether the 5-versus-19 comparison hides lineage structure.
+- Check sulfate-reduction operon integrity at strain level, for example dsrA functionality, to test the annotation-propagation caveat.
+- Add genomes from more deep sites to increase the n=5 anchor set within Bacillota_B.
+
+## [[concepts/porewater-bias-as-a-general-signature-of-cultivation-based-subsurface-collections|Porewater bias as a general signature of cultivation-based subsurface collections]]
+
+- Apply the SR/IR marker framework to granite-hosted Olkiluoto, basalt-hosted Oak Ridge and salt-cavern cohorts, to test lithology generality.
+- Run [[entities/cultivation-bias-diagnostic]] at other sites that have both cultured and MAG collections, to test whether the signature is universal.
+- Resolve the IR-side clay narrative by testing whether iron-reduction markers beyond multi-heme cytochromes separate porewater from rock-attached fractions.
+- Check whether the Oak Ridge enrichments hold within single phyla, to separate cultivation bias from Pseudomonadota-heavy collection composition.
+
+## [[concepts/pqq-cofactor-biosynthesis-support-in-xoxf-bearing-genomes|PQQ cofactor biosynthesis support in xoxF-bearing genomes]]
+
+- Run the sequence-level analysis of the ~897 no-PQQ-detected xoxF genomes described above, to separate fragmentation, pseudogenization and community-PQQ acquisition.
+- Use an independent detection tool, as the prophage report proposes for its own case, to estimate bakta's over-calling rate for PQQ.
+- Test whether the partial eggNOG pqq class (1–4 of A-E) is mostly annotation gaps, by checking it against bakta products gene by gene.
+
+## [[concepts/predictability-of-binary-growth-phenotypes-from-gene-content|Predictability of binary growth phenotypes from gene content]]
+
+- Test whether adding GapMind pathway-completeness features to the GBDT improves the conditions with no GapMind or CSP coverage. This targets the ~76% coverage gap.
+- Collect more training pairs for nitrogen, antibiotic and metal conditions. Then check whether the AUC below 0.5 for nitrogen is a data-size effect or a feature limit.
+- Calibrate FBA false positives against the GBDT per condition class. This would show whether combining them keeps FBA's high recall while improving precision.
+- Extend condition-specific interaction features to organic acids, the weakest class in the full model.
+- Run the genus-blocked test on conditions with rare catabolic pathways, such as turanose and adonitol, to see if any feature set rescues them.
+
+## [[concepts/predictability-of-continuous-growth-kinetics-from-gene-content|Predictability of continuous growth kinetics from gene content]]
+
+- Compute gRodon S-value or ENC from the CGCMS GenBank files and test whether it explains µmax variation under the same genus-blocked holdout. This closes the gap on whether ribosomal efficiency adds signal.
+- Control for GC content, or restrict comparisons to similar-GC genera, when testing CUB. This addresses the GC confound.
+- Add expression data or enzyme-kinetic proxies to the KO model. This tests whether the biological-limit explanation holds.
+- Repeat the holdout with more than 7 strains in the cross-strain test, and compare within-genus with cross-genus splits. This separates phylogenetic confounding from a true absence of signal.
+
+## [[concepts/production-versus-consumption-coverage-in-exometabolomic-databases|Production versus consumption coverage in exometabolomic databases]]
+
+- Re-run the WoM ingestion pipeline once newer data exist, then check for organism Decreased actions. This closes the missing-consumption gap.
+- Ingest the NLDM dataset, or check GNPS2 for it, and recompute E/I novelty rates on a larger organism set.
+- Once consumption exists, test whether consumed metabolites predict gene essentiality.
+- Trace how the 486 consumption associations were derived from a snapshot without a consumption action. This would settle the tension above.
+
+## [[concepts/prophage-anti-defense-genes-and-host-phage-arms-races|Prophage anti-defense genes and host-phage arms races]]
+
+- Test whether module G anti-defense genes co-localize with defense-system genes in the same genomes. The prophage ecology report proposes this to test the arms race at the genomic level. [src: prophage_ecology] This would check the defense-island interpretation directly.
+- Relate per-genome anti-defense repertoire to per-genome defense-system counts, using the phylum and genome-size controls of the defense GLM. This would link the environmental enrichment to the defense-burden scaling.
+- Repeat the arms-race tests on the full 293K-genome tree, including MAGs, to check the extrapolation that the report calls untested.
+- Compare AMR gene distances to prophage markers with anti-defense gene distances, as in [[concepts/prophage-proximity-and-amr-gene-conservation]]. That would show whether anti-defense genes sit unusually far from the prophage backbone.
+
+## [[concepts/prophage-density-and-amr-repertoire-breadth-across-species|Prophage density and AMR repertoire breadth across species]]
+
+- Test whether AMR genes sit physically near prophage markers within genomes of high-density species. This would separate direct transduction from shared accumulation in open pangenomes.
+- Add pangenome openness as a covariate in the species-level model to test the open-pangenome explanation.
+- Repeat the analysis with a stricter, intact-prophage definition. This would show whether over-counting and domesticated remnants inflate rho.
+- Run a phylogenetic regression, such as PGLS (phylogenetic generalized least squares), on the species data. This would test the within-phylum argument formally.
+- Include niche breadth from AlphaEarth together with prophage density to see whether each adds explanatory power for AMR breadth.
+
+## [[concepts/prophage-proximity-and-amr-gene-conservation|Prophage proximity and AMR gene conservation]]
+
+- Re-run the proximity test on all genomes per species instead of 20, to check whether the OR of 1.10 and the threshold pattern hold. This closes the sampling gap.
+- Repeat the analysis with base-pair distances rather than gene ordinals, to see whether the reversal at 3–5 genes survives.
+- Model species-level ORs against covariates such as phylogeny, AMR burden and prophage marker density, to explain why only 33 of 74 species have OR>1.
+- Separate core phage components from cargo near markers, for example by checking whether the closest neighbors are phage structural genes, to test the reversal hypothesis.
+- Compare proximity effects between strict prophage markers and annotation-broad prophage definitions, to see how false positives change the result.
+
+## [[concepts/provenance-overloading-of-dataset-labels-in-the-data-lakehouse|Provenance overloading of dataset labels in the data lakehouse]]
+
+- Apply the provenance audit to other tenants that co-host external mirrors, to test whether the six-class framework generalizes.
+- Test the inferred harm directly. Compare the resources chosen in past projects with the best-fitting NMDC resource, to see whether the label caused wrong choices.
+- Check whether catalog prefix grouping hides other cross-tenant resources the way it hides nmdc_arkin, nmdc_mags and nmdc_neon.
+- Verify the evaluation and lambda agency mappings against program documentation.
+
+## [[concepts/pseudomonas-aeruginosa-strain-diversity-and-representativeness-of-reference-strains|Pseudomonas aeruginosa strain diversity and representativeness of reference strains]]
+
+- Run the PAO1 and mucoid PROTECT isolate assays, to test whether the PA14 result transfers to ExoS+ strains.
+- Correlate strain-group virulence, biofilm and resistance traits with the 1,358-gene accessory genome.
+- Re-annotate the 291 intermediate PROTECT genomes for T3SS effectors, to remove the annotation gap in the PAO1-like and PA14-like counts.
+- Test whether the minor TCA-lacking lung cluster of 53 genomes responds differently to the formulation.
+- Test spatial refuge in biofilm-adapted strains against metabolic advantage, to settle which mechanism explains resistance to exclusion.
+
+## [[concepts/realized-versus-theoretical-cross-collection-data-reuse|Realized versus theoretical cross-collection data reuse]]
+
+- Re-run the realized-use audit on notebooks and research plans, not only READMEs. This would show how far the 77% figure and the five zero-use bridges are artifacts of README-only reading.
+- Pilot one analysis per idle bridge, starting with kbase ↔ refdata through gtdb_taxonomy and kescience ↔ refdata through AlphaFold IDs. Each pilot would test whether shared keys give usable joins.
+- Test the explanation for concentration by checking whether documentation quality and topic overlap, rather than table count, predict a tenant's project count.
+- Before building any nmdc bridge, split the nmdc tenant by provenance so the BioSample mirror and Pfam vocabulary are not counted as NMDC data.
+
+## [[concepts/reannotation-lag-versus-genuinely-unannotatable-dark-genes|Reannotation lag versus genuinely unannotatable dark genes]]
+
+- Re-run the Bakta reclassification on the 6,427 truly dark genes with a newer database release, to see whether the residue keeps shrinking.
+- Check whether reclassified product descriptions are specific or generic, such as "putative" or DUF names. This would test how much of the 83.7% is real resolution.
+- Test the genomic-island hypothesis by mapping truly dark genes against island predictions, not only the 12% near mobile elements.
+- Repeat the resolved-versus-resistant comparison on archaeal genomes beyond Methanococcus. That would measure the database-coverage bias.
+- Extend pangenome linkage to the 17,479 unlinked dark genes and run Bakta on them. That would show whether the 83.7% rate holds outside the linked subset.
+
+## [[concepts/reference-database-coverage-and-phylogenetic-bias-in-annotation-gap-estimates|Reference-database coverage and phylogenetic bias in annotation-gap estimates]]
+
+- Re-run the AlphaFold MSA depth analysis with a taxonomically balanced subsample, or with weights by genus, to see how much the 29.3% bridge coverage shifts the depth distributions.
+- Compare annotation-gap resolution rates in a larger, non-Proteobacterial organism set, such as all 48 Fitness Browser organisms. This would test whether Bacteroides thetaiotaomicron's 20% is a clade effect.
+- Characterise the 70.7% of clusters without a UniRef100 bridge by taxon, to test the claim that they skew toward poorly characterised organisms.
+- Re-check dark genes in Methanococcus and other archaea against UniProt, InterPro and newer bakta database versions to separate annotation lag from real novelty.
+- Use more than the representative sequence per cluster when looking up MSA depth, to measure the representative-sequence bias.
+
+## [[concepts/reference-database-table-choice-and-pfam-versioning-in-lakehouse-queries|Reference-database table choice and Pfam versioning in Lakehouse queries]]
+
+- Run the 22-marker plant_microbiome_ecotypes audit on all of `bakta_pfam_domains` with version-stripped joins. This would show whether the gaps come from missing hits or from ID format.
+- Add the version-mismatch rule between `signature_acc` and `pfam_id` to the `kbase_ke_pangenome` pitfalls file, where it is currently undocumented.
+- Redo the phb_granule_ecology PHA synthase class analysis using InterProScan accessions, and compare it with the proposed name mapping on the 11,792 phaC clusters.
+- Test GCA-to-genome_id matching for BacDive in Spark and measure the coverage gain.
+
+## [[concepts/reliability-and-coverage-limits-of-gapmind-pathway-predictions|Reliability and coverage limits of GapMind pathway predictions]]
+
+- Run GapMind on E. coli genomes, or use eggNOG EC-to-KEGG mapping, to test whether the 7-organism pilot result holds across all 45 Fitness Browser organisms.
+- Obtain step-level GapMind output to test exact concordance with ModelSEED gapfilling, which pathway-level step counts could not do.
+- Count rows per genome-pathway pair in the Lakehouse table to settle whether it holds one row or one per step.
+- Compare core-level scoring with genus-level max-aggregation on the same plant-compartment data to quantify how much scope alone changes completeness.
+- Repeat the FW300-N2E3 check in more organisms, including cases where GapMind predicts growth but the pathway is unused.
+- Add a finer-than-pathway layer, such as gene-level annotations or KEGG aromatic-degradation modules, to test the niche-specific and strain-level signals that the 18-, 62- and 80-pathway sets cannot resolve.
+- Analyze within-species Pseudomonas pathway variation to test whether metabolic ecotypes exist.
+
+## [[concepts/reliability-of-kegg-ortholog-markers-for-multi-heme-cytochrome-iron-reduction|Reliability of KEGG ortholog markers for multi-heme cytochrome iron reduction]]
+
+- Re-run the corrected detector on other KBase Data Lakehouse cohorts that used KEGG KOs for omcS or mtrCAB-type genes, to find other silent substitutions the NB04 note suggests.
+- Validate the triple-signal detector against genomes with known Geobacter and Shewanella iron-reduction phenotypes, to measure its false-positive rate. Nitrite-reductase-like PFAM hits are one likely source.
+- Check each signal separately on the anchor_deep cohort (n=9), to see which one drives the 5/9 result and how the small sample limits the null comparisons.
+- Add a KO-identity check, comparing the KO name with the intended function, to marker-mining workflows before thresholds are applied.
+
+## [[concepts/reliability-of-species-level-bacdive-consensus-phenotypes|Reliability of species-level BacDive consensus phenotypes]]
+
+- Report n, raw record count and the four utilization categories for every compound in the FW300-N2E3 comparison. This would show which discordances other than tryptophan can be called.
+- Resolve why tryptophan is given as n=50 in one place and n=52 in another, by tracing the strain deduplication.
+- Rerun the trehalose and other variable-compound calls at the GTDB subclade level within Pseudomonas_E fluorescens_E. This would test whether species consensus hides clade structure.
+- Repeat the metal-utilization validation with a broader metabolite match, so that more than 24 records are available.
+
+## [[concepts/representativeness-of-reference-genome-collections-for-environmental-field-isolates|Representativeness of reference genome collections for environmental field isolates]]
+
+- Compare phenotype predictions for ENIGMA isolates from models trained on clinical-dominated data versus environment-matched data. This would test whether the transfer-learning bias is real.
+- Quantify, for each ENIGMA genus, the share of reference genomes from non-clinical sources, as was done for Pseudomonas and Rhodanobacter. This would extend the genus-level profile beyond two genera.
+- Repeat the Microbial Atlas comparison at finer than genus resolution. This would close the genus-level limit.
+- Test whether the pH gap in soil frontier areas also appears in subsurface sites.
+
+## [[concepts/resistance-islands-and-co-occurrence-of-amr-genes|Resistance islands and co-occurrence of AMR genes]]
+
+- Map islands to plasmid versus chromosome location, integron boundaries and IS elements. This would test the mobile-element reading.
+- Build a PanKA-style model on island co-occurrence to predict which AMR genes will be co-acquired. Hold out species to check predictive power.
+- Compare island co-occurrence with physical gene distance, as proposed for pqqC and acdS. This would separate linkage from co-selection.
+- Test whether islands of intrinsic core genes differ from accessory islands in phi and size.
+
+## [[concepts/resource-darkness-of-compound-catabolism|Resource-darkness of compound catabolism]]
+
+- Run a PaperBLAST and abstract-level literature pass on the alkaloid and terpenoid dark compounds. This would test how many of the 74 move from dark to callable, and it closes the title-only screen gap.
+- Query MIBiG for the six biosynthesis-known compounds. This would show whether catabolic routes are documented before any enrichment is committed.
+- Re-run the dark call with audited compound mappings and added pathway coverage. This would separate identifier and scope failures from real absence of determinants.
+- Start anonymous enrichment and metagenomics on a few necromass-heavy fully orphan compounds. This would test whether the hardest bucket yields determinants at all.
+
+## [[concepts/robustness-and-replication-of-niche-breadth-associations|Robustness and replication of niche-breadth associations]]
+
+- Rerun the coreness-matched permutation with other matching variables, such as genome size or functional category, to see which feature of the null sets matches the observed β.
+- Test the Firmicutes and Bacteroidetes within-phylum results with more genera or a pooled model with phylum interactions, to separate low power from true absence of effect.
+- Find a genus set outside the 1,073 primary genera and a niche-breadth metric with phylogenetic signal, to give a truly independent replication.
+- Compare KO sets that differ in BacMet-only versus broader curation, to explain why the BacMet-only set is borderline.
+- Fit the AusMicrobiome subset with phylogenetic-diversity-matched subsamples of P1, to test the proposal that reduced diversity inflates β.
+- Sweep the MicrobeAtlas prevalence threshold between the original and the strict 5% level, and compare β and its standard error at matched genus numbers, to separate sample-size loss from a real change in effect.
+- Recompute MicrobeAtlas niche breadth with a finer aquatic taxonomy (marine, freshwater and others) to test whether the aquatic category's outsized contribution reflects real habitat diversity.
+- Add genome size as a covariate in the metal-density and metal-types niche-breadth models, as the PHB analysis did, to test whether those associations are confounded in the same way.
+
+## [[concepts/robustness-of-exploratory-associations-to-coverage-fraction-and-site-covariate-specification|Robustness of exploratory associations to coverage, fraction and site covariate specification]]
+
+- Fit mixed-effects ENIGMA site models with well/location random effects, to close the gap left by coarse location_prefix terms.
+- Add depth, location cluster and sampling date covariates with compositional controls to the ENIGMA adjusted models.
+- Collect more high-coverage samples, especially for the species-proxy mode where n=1, to test whether the q=0.046 result holds.
+- Apply the allowlist p-column correction to every model table so no adjusted p-values escape BH-FDR.
+- Run the CWM coverage-fraction robustness check for PRJNA1084851 and the 5 km and 20 km copper sensitivity analyses.
+
+## [[concepts/sampling-bias-and-metadata-sparsity-in-amr-resistome-surveys|Sampling bias and metadata sparsity in AMR resistome surveys]]
+
+- Re-run the species-level clinical versus environmental AMR comparison after reweighting or subsampling to equalise clinical and environmental genome counts per species. This would test how much of the "clinical carries more AMR" result is sequencing bias.
+- Compare AMRFinderPlus results with a homology- or profile-based search for novel resistance genes in environmental genomes. This would measure how much the known-gene focus biases the comparison.
+- Re-run the temporal trend test using only genomes with curated, validated collection dates, including the *S. aureus* and *K. pneumoniae* positive controls. This would check whether the null reflects the data or real absence of trends.
+- Test whether the 18.7% of AMR clusters without mechanism and the Other/Unknown species bins are random with respect to environment. This would bound the bias they introduce.
+- Pilot manual or model-assisted curation of isolation source for a sample of Other/Unknown genomes. This would show how many could be placed in an environment and how that changes the ecotype tests.
+
+## [[concepts/sampling-scope-and-generalizability-of-pangenome-wide-tests|Sampling scope and generalizability of pangenome-wide tests]]
+
+- Repeat the copy-number class test with CPR, Patescibacteria, additional Spirochaetota and archaeal species added. This would show whether the result holds beyond the five covered phyla.
+- Rerun the copy-number test on the tightest-quality genome subset, conditioning on completeness and N50. This would address the quality caveat.
+- Run the test on species outside the 50–300-genome range. This would check the oversampling of well-studied taxa.
+- Test finer functional partitions for the clusters currently labelled "other". This would show whether the class effect extends beyond the housekeeping and adaptive classes tested.
+- Add several species per phylum to the prophage and defense tests. This would give within-phylum replication.
+
+## [[concepts/selective-filtering-of-communities-by-lignin-enrichment|Selective filtering of communities by lignin enrichment]]
+
+- Test whether the Pseudomonas/Acinetobacter takeover is lignin-specific. Enrich the same base community on a non-aromatic carbon source and compare 16S profiles. This would separate aromatic selection from general selection for fast growers.
+- Resolve the Sphingomonas result. Measure aromatic catabolic gene content and abundance across rounds to see why a known aromatic degrader declines.
+- Track the 163 surviving OTUs across rounds to learn whether the filter tightens further or stabilizes after the first passage.
+- Check the base community's rare Pseudomonas and Acinetobacter for lignin-derived aromatic catabolism genes, which would show whether selection acts on pre-existing rare members.
+
+## [[concepts/selective-prebiotics-for-commensal-consortia|Selective prebiotics for commensal consortia]]
+
+- Run the proposed sole-carbon-source growth test of the five core species and PA14 on the six candidate substrates. This tests the genomic prediction directly.
+- Compare measured selectivity ratios with the expectation of >10 for sugar alcohols, against <1 for tested amino acids.
+- Run the k=2, k=3 and k=5 mouse arms with and without xylitol plus xylose, pairing xylitol with *S. salivarius* and xylose with *N. mucosa*.
+- Test single prebiotics against a multi-prebiotic cocktail to check the species-specificity hypothesis.
+- Check in mixed culture whether commensal use of these substrates also feeds PA14. This would address the cross-feeding concern.
+
+## [[concepts/sequence-clustering-resolution-and-protein-family-definition|Sequence clustering resolution and protein family definition]]
+
+- Re-run the PaperBLAST clustering at more thresholds, for example 40% and 70%. Check whether singleton fractions and the largest families change smoothly or jump. This would test how much the 50% cutoff shapes family counts.
+- Aggregate the UniRef50 HK clusters to HK family level and repeat the Alm 2006 test. This would show whether the lost signal comes from the cluster unit.
+- Carry out the planned KO aggregation of the HGT analysis. Compare its effect sizes with the UniRef50 ones to test the stated expectation.
+- Measure within-cluster MSA depth variation, not just the representative's depth. This would size the representative-sequence bias.
+- Compare the 90% DIAMOND matches with a looser threshold for fast-evolving genes. This would show how many genes the 90% cutoff misses.
+
+## [[concepts/sequence-composition-and-conservation-of-unannotatable-genes|Sequence composition and conservation of unannotatable genes]]
+
+- Refit the truly dark versus annotation-lag comparisons with gene length as a covariate (or length-matched controls) to see which differences in core fraction, GC and essentiality survive.
+- Re-test ortholog breadth with a more sensitive homology search than BBH, to check whether narrow breadth is partly missed distant homologs.
+- Extend ortholog coverage to the 16 FB organisms lacking it, to test whether the 3-of-65 concordance result holds.
+- Test whether the higher essential fraction in dark genes persists after excluding short genes, where insertion counts are low.
+- Stratify MSA depth versus annotation by core/accessory status.
+
+## [[concepts/shallow-alphafold-msa-depth-and-annotation-of-conserved-core-genes|Shallow AlphaFold MSA depth and annotation of conserved core genes]]
+
+- Stratify the depth–domain correlation by core, auxiliary and singleton class, to see whether the gradient is steeper in one class.
+- Compare [[entities/esmfold]] pLDDT with AlphaFold MSA depth for the same clusters, to find proteins novel in sequence space but potentially foldable without homologs.
+- Map the 415K paradox clusters onto the GTDB phylogeny, to find the phyla and families with the highest densities of conserved-yet-novel proteins.
+- Join the paradox list to fitness scores, to give paradox proteins experimental evidence of function. See [[concepts/structure-fitness-integration-of-mutant-fitness-data-with-predicted-protein-structures]].
+- Predict AlphaFold structures for the motility-related dark genes and check their MSA depth, to test the pathway-step assignments that lack confirmation.
+
+## [[concepts/shared-dispensability-as-a-confound-in-cofitness-enrichment|Shared dispensability as a confound in cofitness enrichment]]
+
+- Run the mean-fitness-matched permutation (−0.05 to +0.05) on the AMR support networks. This would show whether flagellar and biosynthesis enrichment is AMR-specific.
+- Split cofitness by antibiotic versus standard conditions. This would test whether AMR–flagella cofitness is elevated only under antibiotic stress.
+- Summarize flagellar knockout mean fitness across FB experiments. This would check whether the dispensability premise holds.
+- Apply the same matched-permutation design to phage defense and secondary metabolite genes. This would show whether the signal is general to dispensable genes.
+
+## [[concepts/shared-metal-and-osmotic-stress-fitness-determinants|Shared metal and osmotic stress fitness determinants]]
+
+- Test the proposed mechanisms directly. Run hypergeometric functional enrichment on shared-stress versus metal-specific genes, to replace the descriptive SEED comparison.
+- Replicate the hierarchy for Mn, Cd, Se, Hg, Fe, Mo and W in organisms beyond DvH. This would give cross-organism replication.
+- Re-estimate overlap across a range of NaCl thresholds, including n_sick >= 2 and mean_fit, with experiment count normalized. This would show how far 39.8% depends on the threshold.
+- Run the metal_specificity replication with fit < -1 and no |t| > 4 on matched organisms, to test whether the 14.7% and 39.8% figures converge.
+- Compare dose-matched metal and NaCl experiments, to see whether overlap depends on the concentration relative to tolerance.
+- Run the pending partial correlation models on the soil COG-metal associations, to separate metal-specific from generic stress signals.
+
+## [[concepts/single-metal-dominance-versus-distributed-metal-type-diversity-effects|Single-metal dominance versus distributed metal-type diversity effects]]
+
+- Rebuild the metal-type vocabulary with more than 7 categories and repeat leave-one-out PGLS. This would separate a distributed signal from a near-threshold result.
+- Run leave-one-out on the MAG KO sets and on the genus data with the same metals. This would test whether the MAG uniformity matches the genus pattern.
+- Compare leave-one-out models with permutation-matched random predictor compression. This would show how much of the lost significance is pure power loss.
+- Fit a phylogenetic mixed model that includes within-genus structure for other arms-race-style associations. This would address the ancestry question the phage-defense report left open.
+
+## [[concepts/small-cohort-and-phylogenetic-confounding-in-lineage-level-comparisons|Small-cohort and phylogenetic confounding in lineage-level comparisons]]
+
+- Add clay-isolated Bacillota_B genomes and rerun the per-genus enrichment, to see whether the anchor-count 3–5 effects hold up.
+- Join the GTDB taxonomy table to run phylum-stratified analyses, replacing the genus-level proxy.
+- Fit penalized or mixed-effect models for the plant-association markers, since the genus fixed-effects logit failed.
+- Rerun the within-species subclade test with harmonised accessions, restricted to genomes that have tree coverage.
+- Add a rock-attached Bacillota_B cohort to test the porewater-bias limit.
+
+## [[concepts/small-sample-limits-in-community-amplicon-statistics|Small-sample limits in community amplicon statistics]]
+
+- Repeat the lignin enrichment with n>=5 per group to test whether pairwise PERMANOVA and OTU-level tests can pass FDR. This addresses the permutation floor.
+- Re-sequence the ITS libraries at higher depth. This would show whether depth or true stochasticity drives Round 2 within-group BC near 1.0.
+- Record extraction and library-prep batch metadata so batch effects can be tested.
+- Run a dispersion-aware analysis to separate location from dispersion effects in PERMANOVA.
+- Complete the Procrustes bacterial–fungal concordance test once ITS replicate variability falls.
+
+## [[concepts/soil-metabolite-richness-under-warming-and-substrate-depletion|Soil metabolite richness under warming and substrate depletion]]
+
+- Add the quantitative NOM, metabolomics and proteomics layers from nmdc_arkin. This would test whether the richness drop reflects real depletion rather than detection limits.
+- Resolve ChEBI labels for the top differential hits, then run KEGG module enrichment to see which pathways the heated-only and control-only metabolites belong to.
+- Check whether the organic-horizon trend (p=0.209) becomes significant with more samples, and whether any per-metabolite hit survives BH-FDR.
+
+## [[concepts/sources-and-prevalence-of-eukaryotic-contamination-in-prokaryote-targeted-metagenomes|Sources and prevalence of eukaryotic contamination in prokaryote-targeted metagenomes]]
+
+- Test whether the algal-plastid versus root-fungal source split holds within batch-controlled aquatic and plant-associated cohorts. This would show whether the matrix differences survive study confounding.
+- Extend the within-study design to aquatic and plant-associated studies, to test whether the vegetation and geography effect generalizes beyond soil.
+- Re-test the depth association within single studies that record depth. This would show whether the cross-study ρ=−0.29 is real or a study artifact.
+
+## [[concepts/spark-query-scale-limits-and-notebook-session-constraints-in-lakehouse-analyses|Spark query scale limits and notebook-session constraints in Lakehouse analyses]]
+
+- Test autoBroadcastJoinThreshold = -1 on the UniProt joins and on the NB10 workload, to see which join shapes it helps or hurts.
+- Implement the batched or full-Spark Stage 6 filter for the Bacteroidota PUL analysis and measure its real cost against the 1-2 day estimate.
+- Rerun the ecotype analysis off-peak across all 456 eligible species and record query times against cluster load.
+- Measure the actual idle-timeout threshold on JupyterHub to test the scheduler explanation.
+- Rerun the proxy resistome analyses per genome with sort-merge joins, to check how far the species-level proxies differ.
+- Time presence-matrix extraction on a copy of gene and gene_genecluster_junction partitioned by genome_id and gene_cluster_id, to test the digest's root-cause claim.
+
+## [[concepts/spatial-matching-of-environmental-samples-to-genomes|Spatial matching of environmental samples to genomes]]
+
+- Rerun the copper COG analysis at 5 km and 20 km and compare the 116 COGs from the 10 km run. This tests whether the associations depend on the threshold.
+- Run Moran's I on the model residuals, and fit SEVM if it is significant. This needs Spark access to regenerate the Spearman ρ values and residuals.
+- Compare random folds with spatially blocked folds for the soil model. This would separate train/test shift from outliers or genuine unpredictability.
+
+## [[concepts/species-level-conservation-of-metabolic-pathways-across-pangenomes|Species-level conservation of metabolic pathways across pangenomes]]
+
+- Rerun the five-species conservation table using the PROTECT-matched clade for every species, to check whether clade choice shifts other species as it did for N. mucosa.
+- Resolve the 16/16 versus 16/18 amino acid denominators for the 15-genome N. mucosa set by tracing which pathways were counted.
+- Add genomes for G. sanguinis (7 genomes) and R. dentocariosa (29) as they become available, and test whether amino acid conservation of 7/18 and 14/18 holds.
+- Test with strain-level growth data whether computational GapMind conservation predicts phenotype across strains within a species.
+- Compare core-only and all-gene pathway completeness for the five commensals, to measure how much of their conservation depends on accessory genes.
+
+## [[concepts/sphingolipid-and-shared-lpt-transport-in-lipid-a-deficient-bacteria|Sphingolipid and shared Lpt transport in lipid A-deficient bacteria]]
+
+- Replicate the outer-membrane proteome to test whether lptC2 and CCNA_01217 protein rises despite lower transcript. This would close the single-replicate gap.
+- Run the proposed targeted lipidomics with intact lipid A precursor quantification in 4599 to test the flux model's pool-size prediction.
+- Test whether LptB ATPase availability limits sphingolipid transport, for example by varying LptB levels in the Δlpxc background. This would probe the proposed competition mechanism.
+- Check whether other lipid A-deficient bacteria keep sphingolipid biosynthesis constitutive. This would test whether the Caulobacter result generalizes.
+
+## [[concepts/statistical-power-and-database-coverage-gap-for-archaeal-trait-analyses|Statistical power and database coverage gap for archaeal trait analyses]]
+
+- Rerun the archaeal PGLS once ≥100 archaeal genera have AMR data, after adding environmental MAGs, especially Thaumarchaeota, to [[entities/kbase-ke-pangenome]]. This would test whether the positive direction holds with less cultured-lineage bias.
+- Compare the 95-genus GTDB-tree archaeal test with the 48-genus PGLS on a shared genus set. This would show whether the differences come from the data or the model.
+- Report power and effective sample size for each archaeal analysis, so that non-significant results are labelled underpowered rather than negative.
+- Quantify how much of MicrobeAtlas archaeal abundance falls in lineages absent from the 48 genera, to size the cultured-lineage bias.
+
+## [[concepts/structure-fitness-integration-of-mutant-fitness-data-with-predicted-protein-structures|Structure–fitness integration of mutant fitness data with predicted protein structures]]
+
+- Promote UC1 to its own project seeded with the 55,454-gene cohort. Test whether the essential and strong-defect classes differ from mild genes in structural features.
+- Build the per-residue pLDDT and structural-feature collection, so the fitness classes can be compared on model confidence and disorder.
+- Stratify the cohort by AlphaFold MSA depth, to check whether fitness-impact genes with shallow MSAs are the poorly annotated ones.
+- Run structure prediction and Foldseek on dark genes that have strong phenotypes but no annotation, such as the T1 Void set. Test whether remote structural homologs give testable function hypotheses.
+- The cohort has only 131 no-defect genes. A structural comparison against a true null set will need another control, such as matched mild-defect genes.
+
+## [[concepts/study-and-batch-confounding-of-cross-collection-metadata-correlates|Study and batch confounding of cross-collection metadata correlates]]
+
+- Run the planned single-study-artefact check on the Atacama and USA hotspots, using distinct sample_accession prefixes per hotspot. This would show whether geographic hotspots survive study control.
+- Repeat the GroupKFold-by-study versus random-CV comparison on a many-study resource, so that the generalization test is no longer under-powered.
+- Refit the ENIGMA contrasts with study-aware mixed models or study-respecting permutation, and compare them with the current per-sample rank ranking.
+- Repeat the leave-study-out comparison of environment and study_id for the metal-gene CWM models, to separate geographic-block failure from study failure.
+
+## [[concepts/substrate-dependent-complex-i-requirement-and-ndh-2-compensation|Substrate-dependent Complex I requirement: NADH flux versus yield and NDH-2 compensation]]
+
+- Search the ADP1 genome for NDH-2 genes and compare deletion phenotypes on quinate versus glucose. This closes the gap of no NDH-2 growth data.
+- Redo the cross-species test with KO-based NDH-2 calls (K03885). This removes text-matching false positives and adds organisms lacking NDH-2.
+- Run the pangenome co-occurrence of NDH-2 (K03885) and Complex I (K00330-K00343) KOs across the 27K species, and within Acinetobacter alongside the pca pathway. This replaces the small FB sample (only 4 organisms lack NDH-2) and covers the analysis the plan left undone.
+- Reanalyze the Stuani et al. (2014) proteomics for respiratory chain proteins.
+- Measure NADH/NAD⁺ ratios per carbon source, and measure Complex I fitness on aromatics in a single organism.
+
+## [[concepts/substrate-specificity-of-the-mannose-pts-manxyz-from-genome-wide-fitness|Substrate specificity of the mannose PTS ManXYZ from genome-wide fitness]]
+
+- Compare fitness of the ManXYZ and FruA genes on mannose, glucosamine and fructose in other bacteria with ManXYZ homologs. Only *E. coli* K-12 has ManXYZ among the 48 Fitness Browser organisms, so this would test whether the specificity generalizes.
+- Test the UniProt and GO:0005354 annotations against growth data in a larger set of PTS genes. This would show how often fructose labels on mannose-class PTS components are wrong.
+- Check operon structure with transcript or genomic-context data. The cofitness values (r=0.705 to 0.851) are indirect evidence.
+- Explain the weaker trehalose and sodium chlorite defects, for example with extra conditions or double mutants.
+
+## [[concepts/substudy-nesting-and-feature-leakage-in-pooled-cohort-microbiome-comparisons|Substudy nesting and feature leakage in pooled-cohort microbiome comparisons]]
+
+- Rebuild the ecotypes on a functional (pathway or KEGG) feature matrix to break the taxonomic-feature leakage. Then test whether the E1 and E3 conclusions hold.
+- Count substudy × ecotype × diagnosis cells with ≥ 10 samples each before running the within-substudy stratified analysis as the primary one.
+- Repeat the leave-one-feature-out refit for every cluster-defining taxon, not only *C. scindens*, to size leakage across the full candidate list.
+- Extend the within-study design to the aquatic and plant-associated NMDC studies. This would test whether the vegetation and geography effect generalizes beyond soil.
+- Use sampling-campaign identifiers, where they exist, to test whether the NMDC within-study effects survive control for sub-batches.
+- Test whether the E3 result, supported by only HallAB_2017, replicates once another sub-study with enough E3 CD and nonIBD samples is available.
+
+## [[concepts/support-gene-networks-around-catabolic-pathways|Support-gene networks around catabolic pathways]]
+
+- Grow ADP1 on benzoate, catechol and vanillate, with iron limitation and respiratory inhibitors. This would sharpen the subsystem boundaries and test the NADH-flux hypothesis directly. [src: aromatic_catabolism_network]
+- Test ACIAD3137 and ACIAD2176 by protein-protein interaction or Complex I co-purification. This would separate physical accessory factors from indirect regulatory connections. [src: aromatic_catabolism_network]
+- Repeat the support-gene census in other aromatic degraders, such as [[entities/pseudomonas-putida]], to check whether the support-gene counts and the Complex I share generalise beyond one organism.
+- Apply a stricter correlation threshold (|r| > 0.4) to the assignments, as the AMR networks require. [src: amr_cofitness_networks]
+- Recompute the support-to-pathway ratio from the gene lists to settle which of the two stated ratios applies.
+
+## [[concepts/systematic-blind-spots-of-flux-balance-models-for-condition-specific-requirements|Systematic blind spots of flux balance models for condition-specific requirements]]
+
+- Rerun the ADP1 FBA with trace aromatics added to the medium. Check whether the aromatic degradation enrichment among discordant genes falls. This tests the environmental-assumption explanation.
+- Add PQQ, iron and respiratory-capacity constraints to the model. Re-test condition-dependent essentiality for the quinate-specific genes.
+- Build an NDH-2 deletion mutant. Test whether Complex I becomes essential on glucose.
+- Map reactions for the 30 unmapped quinate-specific genes. Check how many can be represented at all.
+- Test a formulation that represents all-or-none loss of a multi-subunit complex, such as a threshold or capacity constraint. Check whether it predicts Complex I essentiality on aromatics.
+
+## [[concepts/taxonomic-and-single-laboratory-coverage-limits-of-exometabolomic-data|Taxonomic and single-laboratory coverage limits of exometabolomic data]]
+
+- Re-run the WoM analyses on the GNPS2-hosted version or the NLDM 110-organism panel. This would test whether the 6-strain failure of multivariate GBDT is a sample-size effect.
+- Compare WoM profiles across media, as the report proposes, using the organisms present in more than one medium. This would separate constitutive production from medium-dependent production.
+- Repeat the 940-association analysis with the unidentified Unk_ metabolites excluded. This would show how much of the signal depends on named compounds.
+- Add E. coli BW25113 exometabolomics beyond ZMMG. This would let the Keio fitness data be matched to metabolite profiles.
+
+## [[concepts/taxonomic-distribution-and-relative-prevalence-of-xoxf-and-mxaf-methanol-dehydrogenases|Taxonomic Distribution and Relative Prevalence of xoxF and mxaF Methanol Dehydrogenases]]
+
+- Rerun the comparison with a tree-based method, such as phylogenetic generalised least squares on the GTDB tree. This would test whether the GLMM's ~143 : 1 figure holds when phylogeny is modelled explicitly, since the report's correction used only taxonomic random effects. See [[concepts/genome-sampling-depth-genome-size-and-phylogeny-as-confounders-of-gene-content-and-pangenome-associations]].
+- Check the xoxF-only phyla for mxaF with a sequence-based search. This would show whether the zero mxaF counts reflect real absence or annotation gaps.
+- Look in Acidobacteriota and Gemmatimonadota for the other parts of the lanthanide cassette, to see whether xoxF calls there indicate lanthanide use.
+- Resolve Methylomirabilota (3.3 : 1) and Verrucomicrobiota (3.8 : 1) with more genomes, since their ratios are far below the global value.
+
+## [[concepts/taxonomic-distribution-of-aromatic-compound-catabolism|Taxonomic distribution of aromatic-compound catabolism]]
+
+- Map lignin-enriched Pseudomonas, Acinetobacter and Comamonas to the pangenome for aromatic pathway presence, to test whether enrichment tracks genome content.
+- Run PICRUSt2 or Tax4Fun on the 16S data to test enrichment of beta-ketoadipate and protocatechuate pathways.
+- Recompute conservation fractions over all genomes of each genus, not only called genomes, to get absolute prevalence.
+- Use shotgun metagenomics to check taxonomy-to-trait inferences.
+- Extend GapMind-style analysis to KEGG aromatic modules (toluene, benzoate, naphthalene) in Pseudomonas.
+
+## [[concepts/taxonomic-resolution-and-reference-database-limits-in-amplicon-profiling|Taxonomic resolution and reference database limits in amplicon profiling]]
+
+- Re-run the lignin 16S and ITS data with DADA2 exact variants and compare genus assignment and diversity against the 97% OTUs. This would show how much closely related species were merged.
+- Obtain UNITE and reassign the ITS OTUs. Compare the result with the NCBI RefSeq assignments, especially for environmental taxa.
+- Use metagenomic data, if available in ENIGMA CORAL genome/assembly tables, to match Fitness Browser organisms at species or strain level. This addresses the 14 of 26 genera detected by 16S.
+- Build a species/strain-level bridge for the contamination-gradient analysis and quantify the gain over genus and species-proxy modes.
+- Run shotgun metagenomics at the same spatial resolution to capture the 56% of SSO reads without genus-level classification.
+
+## [[concepts/taxonomic-synonymy-and-strain-name-collisions-in-cross-database-matching|Taxonomic synonymy and strain-name collisions in cross-database matching]]
+
+- Implement the GCA-accession route that bacdive_phenotype_metal_tolerance left undone. Then compare its recovered links with the 38.4% species-name baseline, to see how much of the unmatched share is naming and how much is truly absent species.
+- Check whether ref_taxonomy_crosswalk can fill the NaN taxids of legacy `Bacteroides_X` rows. Then rerun the CrohnsPhage pivot to confirm that the log₂FC ≈ 28 artifacts disappear.
+- Apply the genus-consistency check retroactively to other ENIGMA-to-pangenome linkages, and count how many pass beyond the 20 verified.
+- Test whether the 2,417-alias synonymy layer transfers to cohorts outside ibd_phage_targeting, and record which renames it misses.
+
+## [[concepts/taxonomy-based-functional-inference-of-biogeochemical-processes-and-the-redox-ladder|Taxonomy-based functional inference of biogeochemical processes and the redox ladder]]
+
+- Run shotgun metagenomics at the same spatial resolution on the SSO grid to test the taxonomy-to-trait inferences and cover reads lacking genus classification.
+- Compare genus-level and class-level redox patterns formally to measure how the 21% coverage gap changes the hotspot calls.
+- Measure nitrate, Fe and sulfate geochemistry at M5, U3, M6 and L9 to test the plume mixing-zone explanations.
+- Where metagenomes exist in ENIGMA CORAL tables, use them instead of 16S to match FB organisms at species or strain level.
+- Validate genus-level conservation of prophage content against genomes.
+
+## [[concepts/temporal-stability-of-groundwater-communities|Temporal stability of groundwater communities]]
+
+- Resample the same wells over months to years. This would show whether the 9-day stability, from only 5 wells and two dates, holds across seasons and plume movement.
+- Collect repeated sediment cores from the same wells. This would give the within-well temporal replication that is currently missing.
+- Sample sediment and groundwater in the same campaign. This would separate material type from the 18-month time offset.
+- Pair each sampling date with fresh geochemistry. This would test whether snapshot chemistry explains composition or whether historical colonization matters.
+
+## [[concepts/thermodynamic-constraint-formulation-in-flux-balance-models|Thermodynamic constraint formulation in flux balance models]]
+
+- Run full MILP TMFA on the 10 diverse organisms. This would test whether the LP relaxation hides direction-locking effects.
+- Replace the default 1 µM – 10 mM bounds with organism-specific metabolomics. This would show which reactions cross the feasibility boundary.
+- Re-solve the TMFA models with a commercial solver. This would check whether degenerate optima change the result.
+- Rerun the carbon-source panel under TMFA with more than 12 conditions. This would resolve why TMFA is reported to block alternative carbon sources despite preserved growth.
+
+## [[concepts/training-set-size-and-the-shift-from-genome-scale-to-gene-specific-predictive-features|Training-set size and the shift from genome-scale to gene-specific predictive features]]
+
+- Subsample the 46K-pair corpus to several sizes, such as 7 strains, hundreds of pairs and thousands of pairs. Track the share of SHAP carried by the 63-feature genome-scale axis at each size. This would locate the shift between the two points the report compared.
+- Test cross-genus generalization by training on one genus (such as Pseudomonas) and predicting another (such as Pedobacter). This closes a gap the initial analysis states it did not address.
+- Report per-condition prediction quality at n=46K. This would show whether condition-specific genes improve the conditions where the n=7 model failed.
+- Rerun the n=46K analysis with group-summed SHAP. This would show which condition-specific KOs remain important once credit-splitting is removed.
+
+## [[concepts/transcript-protein-discordance-and-single-replicate-proteomics-limits|Transcript-protein discordance and single-replicate proteomics limits]]
+
+- Replicate the outer-membrane proteome, which the data provider has already planned for summer 2026. Test the per-protein direction of LptD, LptE, lptC2, Pal and CCNA_01217 with statistics.
+- Run targeted Western blots against lptC2-tagged and Pal-tagged strains as an independent check on the proteomic claims.
+- Report the lptC2 change against both the intermediate strain and wild type in the replicated data. This separates recovery from net induction.
+- Aim for detection of the MsbA-like protein in all strains, so that a direction relative to wild type can be computed.
+
+## [[concepts/transposon-insertion-fitness-versus-gene-deletion-lethality|Transposon insertion fitness versus gene deletion lethality]]
+
+- Characterize the 211 KO-essential, TnSeq-dispensable genes for partial-function tolerance, which would test the partial-function explanation.
+- Map insertion position within genes (N-terminal versus C-terminal) against phenotype, which would test the truncated-protein explanation.
+- Run condition-matched TnSeq alongside KO, which would separate condition effects from method effects.
+- Test the 227 FBA–TnSeq discordant genes for pathway or regulatory enrichment, to guide model refinement.
+- Clarify whether the 7.9% (18/229) figure refers to the 0.05 cutoff or the optimal-F1 threshold, by recomputing recall at 0.025.
+- Regress insertion density on gene length and GC content in ADP1 to see how much of the 293 TnSeq-essential, KO-dispensable calls are coverage artefacts rather than fitness cost.
+
+## [[concepts/universal-positivity-and-chemistry-specific-magnitude-of-metal-cross-resistance|Universal positivity and chemistry-specific magnitude of metal cross-resistance]]
+
+- Rerun the pair correlations with PGLS or independent contrasts, so the Mantel and leave-one-out conservation estimates account for shared ancestry.
+- Add non-metal stress experiments as negative controls in the same organisms, to test whether the positive correlations exceed those between any two stresses.
+- Normalize experiments by concentration relative to each organism's tolerance threshold, then check whether the Al and Mo independence and the Fe-Zn strength persist.
+- Recompute the small-n pairs (Fe-Zn, n = 6; Cu-U, n = 5; Al-Fe, n = 5) once more organisms have data on them.
+- Examine why only 2/28 organisms are individually predicted by the consensus, by finding the genes behind each organism's deviations.
+
+## [[concepts/universal-versus-variable-gene-essentiality-across-bacteria|Universal versus variable gene essentiality across bacteria]]
+
+- Re-run the universal and variable classification with essentiality calls from several media per organism, to see how many of the 859 families stay universal. This addresses the single-condition caveat.
+- Test the paralog, alternative-pathway and accessory-compensation explanations. For the 4,799 variable families, compare essential and non-essential organisms for paralog count and pathway completeness.
+- Check whether the 15 all-organism families depend on the 48-organism sample, by resampling subsets of organisms and recording how the universal count changes.
+- Compare the 859 families with computational minimal sets, such as Gil's, to see which genes only the experimental criterion finds.
+- Look for essential families without orthologs or annotation, to find universal essential genes of unknown function that condition-based screens may miss.
+
+## [[concepts/unknown-function-genes-in-niche-differentiated-accessory-genomes|Unknown-function genes in niche-differentiated accessory genomes]]
+
+- Run AlphaFold structure prediction or domain analysis on the COG S genes with the largest ecotype effects, to test for cryptic defense, transport or regulatory functions.
+- Repeat the ecotype COG test on the unannotated 62% of clusters, for example with structure-based or eggNOG-mapper annotations. This would check whether the housekeeping bias hides adaptive genes.
+- Test whether ecotype-enriched S genes sit near mobile elements, using the dark-gene context measures. This would test the horizontal-transfer explanation for the accessory gap.
+- Test the plant-enriched S OGs experimentally, since their domains are known but their plant-interaction role is unclear.
+
+## [[concepts/unmeasured-wet-lab-metadata-as-a-limit-on-contamination-correlates|Unmeasured wet-lab metadata as a limit on contamination correlates]]
+
+- Acquire extraction-kit, host-depletion and size-fraction metadata, either as user-supplied per-study protocols or from a collection that records them. Then test the strongest literature levers that NMDC omits. This would shrink the unmeasured residual.
+- Extract kit and protocol fields from the source publications for a small subset of NMDC studies. Check whether the contamination correlates change once kit is a covariate.
+- Re-run the lignin-enrichment comparison on studies with known batch structure, to see whether batch effects can be bounded.
+- Obtain sample-level habitat metadata for the MicrobeAtlas aquatic split, then recompute niche breadth by sub-category.
+
+See also [[concepts/annotation-and-environmental-metadata-table-gaps-in-the-data-lakehouse]].
+
+## [[concepts/unstudied-protein-families-and-the-literature-defined-dark-proteome|Unstudied protein families and the literature-defined dark proteome]]
+
+- Repeat the family count at several identity thresholds to see how stable the 5,218 dark families are, which addresses the arbitrary 50% cutoff.
+- Check a sample of dark families against full-text literature or other sources, to estimate how many are missed by text mining.
+- Join the VIMSS links to Fitness Browser phenotypes to list fitness-important genes without literature.
+- Apply AlphaFold structure prediction and domain annotation to the 5,218 dark families.
+- Test whether the REBASE and biolip dominance of dark families reflects specialization or a database bias.
+
+## [[concepts/untapped-cross-program-synergy-use-cases-for-environmental-and-clinical-microbiology|Untapped cross-program synergy use cases for environmental and clinical microbiology]]
+
+- **Run UC1 as a standalone project.** Start from the 55,454-gene cohort and test structural signatures of high-fitness-impact genes in AlphaFold. This closes the gap of zero realized use of the kescience ↔ refdata bridge.
+- **Probe UC2–UC5 on the live cluster.** Confirm value-space overlap and correct the join recipes before any execution.
+- **Do UC3 first among the four.** Compare GTDB clades with KBase species pangenomes, and check clusters that split or merge.
+- **Run UC2 with a cultivation-bias control.** Compare cultured and MAG-derived taxa along the Oak Ridge gradient, and test the prophage–metal link against the groundwater range result.
+- **Run UC4 and UC5 on the NMDC multi-omics layer.** Both rely on that layer, so one probe of its metabolomics, proteomics and lipidomics tables could serve both. Validate taxonomy-based inference for prophage genes before relying on it. Treat clinical–environment contrasts as correlation only.
+- **Add a fitness-cost check for clinical pathogens.** This addresses the environmental-isolate skew in the Fitness Browser.
+
+## [[concepts/validity-of-curated-metal-gene-annotation|Validity of curated metal-gene annotation]]
+
+- Run the proposed 100-cluster BLAST sample of AMRFinderPlus metal annotations, stratified by metal type, to measure the false positive rate that is currently unquantified.
+- Re-run the metal analyses with and without the "other" category and report the effect on the 6-metal result.
+- Add substrate-binding transporter evidence (for example curated ZnuA and MntH family models) to the structural audit, to close the gap for transporters without metal clans.
+- Map the 22% Other/Unclassified AMR class to CARD ARO terms and check how many entries are reassigned.
+- Complete the Fitness Browser specificphenotype comparison to validate condition specificity.
+
+## [[concepts/warming-response-of-soil-microbial-community-composition|Warming response of soil microbial community composition]]
+
+- Test the mineral horizon with more samples or a genus-level test, to see whether the absence of phylum-level change reflects low power or a true lack of response.
+- Test the near-threshold phyla (Verrucomicrobia, Cyanobacteria, Proteobacteria) in a larger sample set.
+- Resolve Actinobacteria to sub-clade level and compare it with the published isolate pangenome results, to test the sub-clade selection hypothesis.
+- Fit a treatment-within-horizon PERMANOVA, to separate the treatment effect from the large horizon effect.
+
+## [[concepts/within-species-metabolic-ecotypes-from-pathway-variation|Within-species metabolic ecotypes from pathway variation]]
+
+- Test whether ecotype assignments survive controlling for intra-species ANI clusters. The 60.5% phylogeny-dominance result leaves this open.
+- Repeat the clustering at several dendrogram cut heights and report how ecotype counts and the openness correlation change.
+- Run the unexecuted AlphaEarth niche-breadth analysis on the 28% of genomes that have embeddings.
+- Re-test the marine null with BacDive or GTDB environmental labels, depth or nutrient-zone variables, and gene-content clustering alongside GapMind pathways.
+- Repeat the ecotype-openness correlation with genome counts downsampled to equal depth, to separate real diversity from sampling.
+- Run the proposed ecotype search on within-species *Pseudomonas* pathway variation and test whether the clusters match niche.
+
+## [[concepts/within-species-subclade-segregation-of-plant-association-and-host-specialization|Within-species subclade segregation of plant association and host specialization]]
+
+- Rerun the subclade scan for the 47 uncovered species once tree data are populated, to close the coverage gap.
+- Define subclades by accessory-gene presence/absence and compare them with core-phylogeny subclades.
+- Compare gene-content trees with species trees to find incongruences driven by horizontal gene transfer.
+- Add host annotation to more species so more than 9 can be tested for subclade × host segregation.
+
+## [[concepts/within-species-variation-of-antimicrobial-resistance-gene-content|Within-species variation of antimicrobial resistance gene content]]
+
+- Test the deflation hypothesis by recomputing the variability index with thresholds other than 5%, or on rarefied genome counts, to see whether the openness correlation survives.
+- Re-run the prevalence classes after excluding singleton clusters supported by one annotation source, to measure how much annotation artifacts inflate the rare class.
+- Compare variability indices within a phylum against genome sampling depth per species, to see whether Bacillota_A's higher median reflects biology or sampling.
+- Check whether the 0.0% rare share of core genes holds in species with few genomes.
+
+## [[concepts/within-study-environmental-drivers-of-eukaryotic-dna-in-soil-metagenomes|Within-study environmental drivers of eukaryotic DNA in soil metagenomes]]
+
+- Extend the within-study design to the aquatic and plant-associated NMDC studies. This would test whether the vegetation/geography effect generalizes beyond soil.
+- Check whether the algal-plastid versus root-fungal source split holds within batch-controlled cohorts.
+- Split the NEON study by sampling campaign and re-test vegetation and site effects. This would address the sub-batch confounding.
+- Relate site effects to geographic distance using environmental embeddings. This would show at what spatial scale the vegetation effect decays.
 

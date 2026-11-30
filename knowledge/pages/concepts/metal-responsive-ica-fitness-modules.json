@@ -1,0 +1,93 @@
+{
+ "sections": {
+  "conservation-of-the-modules-genes": {
+   "claims": {
+    "bacdive_metal_validation:n47": "edit",
+    "conservation_fitness_synthesis:n18": "edit",
+    "counter_ion_effects:n104": "edit",
+    "counter_ion_effects:n105": "edit",
+    "counter_ion_effects:n110": "edit",
+    "counter_ion_effects:n30": "edit",
+    "field_vs_lab_fitness:n52": "edit",
+    "field_vs_lab_fitness:n54": "edit",
+    "metal_fitness_atlas:n55": "edit",
+    "metal_fitness_atlas:n56": "edit",
+    "metal_fitness_atlas:n90": "edit",
+    "module_conservation:n13": "edit",
+    "module_conservation:n14": "edit",
+    "module_conservation:n6": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "metal_fitness_atlas:n53": "edit",
+    "metal_fitness_atlas:n55": "edit",
+    "metal_fitness_atlas:n56": "edit",
+    "metal_specificity:n53": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "normalization-determines-what-counts-as-responsive": {
+   "claims": {
+    "metal_fitness_atlas:n91": "edit",
+    "metal_specificity:n125": "edit",
+    "metal_specificity:n53": "edit",
+    "metal_specificity:n54": "edit",
+    "metal_specificity:n55": "edit",
+    "metal_specificity:n56": "edit",
+    "pitfalls:n469": "edit",
+    "pitfalls:n470": "edit",
+    "pitfalls:n471": "edit",
+    "soil_metal_functional_genomics:n13": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "proposed-work-in-the-source-reports": {
+   "claims": {
+    "metal_cross_resistance:n128": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "responsiveness-and-thresholds": {
+   "claims": {
+    "fitness_modules:n0": "edit",
+    "fitness_modules:n2": "edit",
+    "metal_fitness_atlas:n126": "edit",
+    "metal_fitness_atlas:n53": "edit",
+    "metal_fitness_atlas:n54": "edit",
+    "metal_fitness_atlas:n86": "edit",
+    "metal_fitness_atlas:n87": "edit",
+    "metal_fitness_atlas:n88": "edit",
+    "metal_fitness_atlas:n89": "edit",
+    "module_conservation:n23": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

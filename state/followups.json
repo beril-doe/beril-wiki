@@ -1,916 +1,852 @@
 {
-  "are-anti-defense-modules-enriched-in-human-associated-genome--775f74": {
+  "are-complete-but-dispensable-pathways-more-common-in-open-pa--4dadd0": {
     "data_unclear": true,
     "first_step_existing": false,
-    "input": "ce1296dd57d6ca599bbb1972dca89ab1b2bd2941cd59c38ef1edb7aa5ed0987c",
-    "model": "claude-haiku-5-5",
-    "need": "outside",
-    "reason": "Deciding this needs anti-defense gene calls per genome, which the lakehouse's defense and mobilome tables lack, so they must come from public genome protein annotations.",
-    "tables": []
-  },
-  "are-conserved-core-proteins-with-shallow-sequence-alignments--f3fe1a": {
-    "data_unclear": true,
-    "first_step_existing": false,
-    "input": "f2a4facf1774dadf19dac679797459b16415012f66f4da0749c3f7fdd2143228",
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
     "model": "claude-haiku-5-5",
     "need": "existing",
-    "reason": "Whether shallow-alignment core clusters sit within one lineage is decided by computing clade and phylum reach across pangenome clusters in the KBase Data Lakehouse.",
+    "reason": "Accessory versus core placement of latent pathway genes needs cluster flags joined to fitness classes, which the catalog does not show; the lakehouse may support it with new computation.",
     "tables": [
       "kbase.ke_pangenome.gene_cluster",
-      "kbase.ke_pangenome.bakta_annotations",
-      "kbase.ke_pangenome.genome",
-      "kbase.ke_pangenome.gtdb_taxonomy_r214v1",
-      "kescience.alphafold.alphafold_msa_depths"
-    ]
-  },
-  "are-essential-genes-outside-the-core-genome-stand-ins-for-mi--f60078": {
-    "data_unclear": true,
-    "first_step_existing": false,
-    "input": "1c775edc4c3121ae7336e411719f52d876ee64aff5cc40152d69c8872d224179",
-    "model": "claude-haiku-5-5",
-    "need": "existing",
-    "reason": "Whether essential genes have same-function core paralogs in genomes lacking them decides it; needs gene-to-cluster and Fitness Browser-to-pangenome links in the KBase Data Lakehouse.",
-    "tables": [
-      "kescience.fitnessbrowser.gene",
-      "kescience.fitnessbrowser.seedannotation",
-      "kescience.fitnessbrowser.seedroles",
-      "kescience.fitnessbrowser.seedannotationtoroles",
-      "kescience.fitnessbrowser.genefitness",
-      "kescience.fitnessbrowser.organism",
-      "kbase.ke_pangenome.gene",
-      "kbase.ke_pangenome.gene_genecluster_junction",
-      "kbase.ke_pangenome.gene_cluster",
-      "kbase.ke_pangenome.genome",
-      "kbase.ke_pangenome.gtdb_species_clade"
-    ]
-  },
-  "are-fba-versus-tnseq-disagreements-in-adp1-mostly-caused-by--460c05": {
-    "data_unclear": true,
-    "first_step_existing": false,
-    "input": "2f89f999816cfd62398a1ad840640ca5437892b16b152065f1fdc88803dbb579",
-    "model": "claude-haiku-5-5",
-    "need": "outside",
-    "reason": "Deciding redundancy needs double-deletion growth data, which the ADP1 model and transposon calls must first supply, and the lakehouse catalog did not show either.",
-    "tables": []
-  },
-  "are-fungal-lignin-enrichment-communities-variable-because-of--be21b0": {
-    "data_unclear": false,
-    "first_step_existing": false,
-    "input": "35c803bded3e4b1c91b783e6f6737ab792aa5b8048a80bba7800d162431ce6bd",
-    "model": "claude-haiku-5-5",
-    "need": "experiment",
-    "reason": "Only new replicated lignin enrichments with deep fungal sequencing and a mock community can decide whether early colonisers drive the divergence.",
-    "tables": []
-  },
-  "are-gapfilled-reactions-without-enzyme-numbers-done-by-known--b1aa37": {
-    "data_unclear": true,
-    "first_step_existing": true,
-    "input": "d7ed6749932494b65ca16e9e02b591e471b43fc233c6e5303f24f3145b282532",
-    "model": "claude-haiku-5-5",
-    "need": "experiment",
-    "reason": "Fitness-linked candidate genes must first be narrowed with lakehouse reaction and annotation data, then purified-enzyme assays on predicted substrates decide the hypothesis.",
-    "tables": [
-      "kescience.fitnessbrowser.genefitness",
-      "kescience.fitnessbrowser.gene",
-      "kescience.fitnessbrowser.experiment",
-      "kescience.fitnessbrowser.besthitkegg",
-      "kescience.fitnessbrowser.seedannotation",
-      "kescience.fitnessbrowser.keggmember",
-      "kescience.fitnessbrowser.kgroupec",
-      "kbase.msd_biochemistry.reaction",
-      "kbase.msd_biochemistry.molecule"
-    ]
-  },
-  "are-lab-latent-metabolic-pathways-the-ones-that-vary-most-wi--8a3476": {
-    "data_unclear": true,
-    "first_step_existing": false,
-    "input": "7b77e8c5c261bc229f225a03fc20b40fc76a2098889729e07f8433ebe552a579",
-    "model": "claude-haiku-5-5",
-    "need": "existing",
-    "reason": "Per-genome pathway calls across conspecific genomes and per-gene fitness values can decide whether latent pathways vary more within species.",
-    "tables": [
-      "kbase.ke_pangenome.gapmind_pathways",
-      "kbase.ke_pangenome.gtdb_species_clade",
-      "kbase.ke_pangenome.genome",
-      "kescience.fitnessbrowser.organism",
-      "kescience.fitnessbrowser.experiment",
-      "kescience.fitnessbrowser.genefitness"
-    ]
-  },
-  "are-metal-resistance-hotspots-in-environmental-genomes-set-b--631e2d": {
-    "data_unclear": true,
-    "first_step_existing": false,
-    "input": "dbca2db2fdccb8b0034447f1680d468c1d48b4824595d74c5cc8e619e78df7f5",
-    "model": "claude-haiku-5-5",
-    "need": "existing",
-    "reason": "Whether ore and rock distances or industrial release distances better predict hotspot genomes decides it; the KBase Data Lakehouse catalogs the inputs.",
-    "tables": [
-      "kbase.ke_pangenome.genome",
-      "kbase.ke_pangenome.alphaearth_embeddings_all_years",
-      "kbase.ke_pangenome.bakta_amr",
-      "kescience.mgnify.gene_amr",
-      "arkinlab.envdbs.cmmi_ores",
-      "arkinlab.envdbs.epa_tri_metals",
-      "arkinlab.microbeatlas.enriched_metadata"
-    ]
-  },
-  "are-metal-specific-fitness-genes-accessory-because-they-serv--64c5d6": {
-    "data_unclear": true,
-    "first_step_existing": false,
-    "input": "f86ec51671fffa55c02434fc3b81aa409a62b899740c037920f7db5355c872aa",
-    "model": "claude-haiku-5-5",
-    "need": "existing",
-    "reason": "Whether metal-specific fitness genes sit in accessory clusters more often in metal-impacted genomes needs lakehouse fitness, pangenome and isolation-source tables joined.",
-    "tables": [
-      "kescience.fitnessbrowser.gene",
-      "kescience.fitnessbrowser.organism",
-      "kescience.fitnessbrowser.genefitness",
-      "kescience.fitnessbrowser.experiment",
-      "kbase.ke_pangenome.gene_cluster",
-      "kbase.ke_pangenome.gene_genecluster_junction",
-      "kbase.ke_pangenome.genome",
-      "kbase.ke_pangenome.gtdb_metadata",
-      "kbase.ke_pangenome.ncbi_env",
-      "kescience.bacdive.isolation"
-    ]
-  },
-  "are-sulfate-reducers-rare-in-groundwater-because-they-live-a--faf671": {
-    "data_unclear": false,
-    "first_step_existing": false,
-    "input": "9b7853a6fc4385dc5aecfbdc62d932c9cded24f9a7a2348be9077e4f1df34bbe",
-    "model": "claude-haiku-5-5",
-    "need": "experiment",
-    "reason": "Only matched sediment and groundwater from the same wells, measured by gene-targeted quantification, can decide whether marker genes are concentrated in sediment.",
-    "tables": []
-  },
-  "do-accessory-fitness-modules-move-between-genomes-as-intact--0de585": {
-    "data_unclear": true,
-    "first_step_existing": false,
-    "input": "d5cc6e1f7a6427c4ad422bc94cf5589e05a8c5f72dcd4a560c825a59b4afaefa",
-    "model": "claude-haiku-5-5",
-    "need": "existing",
-    "reason": "Whether accessory modules sit close on chromosomes and co-occur across genomes is decided by lakehouse gene coordinates and pangenome cluster tables, plus project module lists.",
-    "tables": [
-      "kescience.fitnessbrowser.gene",
-      "kescience.fitnessbrowser.seedannotation",
-      "kbase.ke_pangenome.gene_cluster",
-      "kbase.ke_pangenome.genome",
-      "kbase.ke_pangenome.gene_genecluster_junction"
-    ]
-  },
-  "do-accessory-genes-look-condition-neutral-because-labs-never--5a2900": {
-    "data_unclear": true,
-    "first_step_existing": false,
-    "input": "b80fa7498e8038362e355eab297cb2ab06d6565b5c59013f6f29296b325b5bec",
-    "model": "claude-haiku-5-5",
-    "need": "existing",
-    "reason": "The lakehouse fitness experiments, SEED annotations, specific-phenotype calls and pangenome core flags decide it, once genes are joined to clusters.",
-    "tables": [
-      "kescience.fitnessbrowser.experiment",
-      "kescience.fitnessbrowser.seedannotation",
-      "kescience.fitnessbrowser.gene",
-      "kescience.fitnessbrowser.specificphenotype",
-      "kescience.fitnessbrowser.specog",
-      "kbase.ke_pangenome.gene_cluster"
-    ]
-  },
-  "do-aromatic-and-non-aromatic-catabolic-capacities-avoid-each--c93d33": {
-    "data_unclear": true,
-    "first_step_existing": true,
-    "input": "6555efdb1fc36bef001fab52b60aa7f11d55d8e0efb7f762282d5db375fb8135",
-    "model": "claude-haiku-5-5",
-    "need": "experiment",
-    "reason": "Co-occurrence of capacities needs lakehouse genome data first, but growth of isolates on mixed carbon sources needs new lab measurements to decide.",
-    "tables": [
-      "arkinlab.enigma_comparative.isolate_og_presence",
-      "kbase.ke_pangenome.gtdb_taxonomy_r214v1"
-    ]
-  },
-  "do-bioleaching-bacteria-carry-different-metal-resistance-fam--e591a6": {
-    "data_unclear": true,
-    "first_step_existing": false,
-    "input": "b200d9f1ec1bc47fb8c553b2f4435078e43ca960cc08ba8e81a5a0294438e74a",
-    "model": "claude-haiku-5-5",
-    "need": "existing",
-    "reason": "Testing each metal-handling family against size-matched background species needs annotated gene clusters from the KBase Data Lakehouse.",
-    "tables": [
-      "kbase.ke_pangenome.eggnog_mapper_annotations",
-      "kbase.ke_pangenome.gene_cluster",
-      "kbase.ke_pangenome.gtdb_metadata",
-      "kbase.ke_pangenome.gtdb_species_clade",
-      "kbase.ke_pangenome.pangenome"
-    ]
-  },
-  "do-catalase-negative-bacteria-use-other-oxidative-defences-t--159a1a": {
-    "data_unclear": true,
-    "first_step_existing": false,
-    "input": "62d74e58d25ccc60783e38c3b1e3e03c41e8e1c3aeefa596500ecb853fa13f54",
-    "model": "claude-haiku-5-5",
-    "need": "existing",
-    "reason": "The hypothesis is decided by counting alternative oxidative-defence genes and comparing catalase-negative with catalase-positive strains, which the lakehouse tables can support; a new analysis may be needed.",
-    "tables": [
-      "kescience.bacdive.enzyme",
-      "kescience.bacdive.taxonomy",
-      "kbase.ke_pangenome.eggnog_mapper_annotations",
-      "kbase.ke_pangenome.gtdb_metadata",
-      "kbase.ke_pangenome.gene",
-      "kbase.ke_pangenome.genome"
-    ]
-  },
-  "do-commensal-mixtures-suppress-pseudomonas-aeruginosa-beyond--4e889d": {
-    "data_unclear": false,
-    "first_step_existing": false,
-    "input": "abbca37e700e76c15447db233bcaf7e75d8c0637ff662f427a839bcd8df6f787",
-    "model": "claude-haiku-5-5",
-    "need": "experiment",
-    "reason": "Deciding this needs new co-culture measurements of PA14 and an ExoS-type strain with commensal mixtures; the KBase Data Lakehouse catalog did not show such data.",
-    "tables": []
-  },
-  "do-conserved-motility-genes-that-cost-growth-in-liquid-pay-b--107a67": {
-    "data_unclear": true,
-    "first_step_existing": true,
-    "input": "fee8a3cfe82309014d771e2a4099bf68ebff18e54af6f6d8d3476ccce3863e09",
-    "model": "claude-haiku-5-5",
-    "need": "experiment",
-    "reason": "Soft-agar fitness of costly motility genes can be checked in lakehouse data; a soil or plant-root test needs new measurements.",
-    "tables": [
-      "kescience.fitnessbrowser.experiment",
-      "kescience.fitnessbrowser.gene",
-      "kescience.fitnessbrowser.seedroles",
-      "kescience.fitnessbrowser.organism"
-    ]
-  },
-  "do-conserved-resistance-genes-persist-because-they-serve-non--dc6173": {
-    "data_unclear": true,
-    "first_step_existing": false,
-    "input": "12b2601dedf832599169506d488db6c8a3135569808ec7aa76bbd5e4929140d0",
-    "model": "claude-haiku-5-5",
-    "need": "existing",
-    "reason": "Whether core resistance genes carry more non-antibiotic condition phenotypes is decided by lakehouse fitness and pangenome tables, once gene links are rebuilt.",
-    "tables": [
-      "kescience.fitnessbrowser.specificphenotype",
-      "kescience.fitnessbrowser.experiment",
-      "kescience.fitnessbrowser.gene",
-      "kbase.ke_pangenome.bakta_amr",
-      "kbase.ke_pangenome.gene_cluster",
-      "kbase.ke_pangenome.bakta_annotations"
-    ]
-  },
-  "do-conserved-unannotated-genes-keep-their-phenotype-type-acr--7449a7": {
-    "data_unclear": false,
-    "first_step_existing": false,
-    "input": "cff547e3ada20385f5a52a811301c2f29543babbb5d07b46e7ae728df324315b",
-    "model": "claude-haiku-5-5",
-    "need": "existing",
-    "reason": "Whether condition classes match across phyla decides the hypothesis; the Fitness Browser ortholog, phenotype, condition-group and gene tables supply the pairs and classes.",
-    "tables": [
-      "kescience.fitnessbrowser.ortholog",
-      "kescience.fitnessbrowser.specificphenotype",
-      "kescience.fitnessbrowser.specog",
-      "kescience.fitnessbrowser.experiment",
-      "kescience.fitnessbrowser.gene",
-      "kescience.fitnessbrowser.organism"
-    ]
-  },
-  "do-core-and-accessory-copies-of-plant-growth-genes-differ-in--ebcaeb": {
-    "data_unclear": true,
-    "first_step_existing": false,
-    "input": "74610c11a33c696fdc15d3dc33d378d3cea4f43846e50c23d27765c5945b0461",
-    "model": "claude-haiku-5-5",
-    "need": "existing",
-    "reason": "Whether accessory and core plant-growth gene copies sit near mobile elements decides it, needing gene positions joined to element coordinates in the KBase Data Lakehouse.",
-    "tables": [
-      "kescience.mgnify.gene_eggnog",
-      "kescience.mgnify.gene_mobilome",
-      "kescience.mgnify.genome",
-      "kescience.mgnify.gene"
-    ]
-  },
-  "do-cystic-fibrosis-lung-pseudomonas-aeruginosa-lose-sugar-pa--100d0a": {
-    "data_unclear": true,
-    "first_step_existing": true,
-    "input": "6e7b77d21c794e80a17bd4b272d1422fbfc092eaff4ea4be58981598289bc3ac",
-    "model": "claude-haiku-5-5",
-    "need": "experiment",
-    "reason": "The growth half needs assays on matched lung and environmental isolates; repeated pathway losses can be traced from KBase Data Lakehouse pangenome tables first.",
-    "tables": [
-      "kbase.ke_pangenome.gapmind_pathways",
-      "kbase.ke_pangenome.gtdb_metadata",
-      "kbase.ke_pangenome.genome_ani",
-      "kbase.ke_pangenome.ncbi_env",
-      "kbase.ke_pangenome.genome",
-      "kbase.ke_pangenome.gtdb_species_clade"
-    ]
-  },
-  "do-deep-clay-bacillota-b-genomes-grow-large-by-keeping-extra--9a28dc": {
-    "data_unclear": true,
-    "first_step_existing": false,
-    "input": "6eda7fc7acd0f3d8baaadf77e6c1242a48969e66c4c438a79f81142e950412c2",
-    "model": "claude-haiku-5-5",
-    "need": "existing",
-    "reason": "The hypothesis is decided by genome sizes and gene functions of Bacillota_B genomes from deep-subsurface and soil isolates, compared within genera, already in the KBase Data Lakehouse.",
-    "tables": [
-      "kbase.ke_pangenome.gtdb_metadata",
-      "kbase.ke_pangenome.genome",
-      "kbase.ke_pangenome.gtdb_taxonomy_r214v1",
-      "kbase.ke_pangenome.ncbi_env",
-      "kbase.ke_pangenome.gene",
-      "kbase.ke_pangenome.gene_genecluster_junction",
-      "kbase.ke_pangenome.eggnog_mapper_annotations",
-      "kescience.bacdive.isolation",
-      "kescience.bacdive.taxonomy"
-    ]
-  },
-  "do-freshwater-biofilm-comamonadaceae-isolates-consume-compou--080ddc": {
-    "data_unclear": true,
-    "first_step_existing": true,
-    "input": "b7b9f9e45876a0cead48cf9df2faac054e18c183c3de7693b94d6a42af5c674e",
-    "model": "claude-haiku-5-5",
-    "need": "experiment",
-    "reason": "Isolate depletion and isotope labelling need new lab measurements; a lakehouse analysis first narrows which compounds the experiment tests.",
-    "tables": [
-      "kbase.nmdc_arkin.metabolomics_gold",
-      "kbase.nmdc_arkin.centrifuge_gold",
-      "kbase.nmdc_arkin.omics_files_table",
-      "kbase.nmdc_arkin.study_table",
-      "kbase.nmdc_arkin.taxonomy_dim"
-    ]
-  },
-  "do-groundwater-iron-oxidisers-persist-in-the-water-phase-whi--6249ab": {
-    "data_unclear": false,
-    "first_step_existing": true,
-    "input": "9b14bd4d6329640a1c18940bd5d6ee323234cdbb9773d0e1bd94e70f1c525f9a",
-    "model": "claude-haiku-5-5",
-    "need": "experiment",
-    "reason": "Lakehouse sample and abundance records can pick the well, but only new paired microcosms can show whether iron oxidisers stay in water while Anaeromyxobacter and Methanoperedens stay on solids.",
-    "tables": [
-      "enigma.coral.sdt_sample",
-      "enigma.coral.ddt_brick0000476"
-    ]
-  },
-  "do-gut-communities-form-a-continuous-gradient-that-explains--9240ec": {
-    "data_unclear": true,
-    "first_step_existing": false,
-    "input": "bdb7563b4f135e92c57498923bb0e736bbe9e63675fce9ef42d0470769774785",
-    "model": "claude-haiku-5-5",
-    "need": "outside",
-    "reason": "The hypothesis turns on candidate abundance and disease across cohorts, which needs a multi-cohort species abundance matrix the lakehouse catalog did not show.",
-    "tables": []
-  },
-  "do-gut-enterobacteriaceae-carry-extra-siderophore-and-genoto--e506b6": {
-    "data_unclear": false,
-    "first_step_existing": false,
-    "input": "f64c8f7a747229f2f19bb4f7154c81f29a86c9a2374f84cb1c45d54f2b0fe1d1",
-    "model": "claude-haiku-5-5",
-    "need": "existing",
-    "reason": "Within-genus isolation source and siderophore/genotoxin cluster content of Enterobacteriaceae genomes decide it; KBase Data Lakehouse pangenome and metagenome tables hold both.",
-    "tables": [
-      "kbase.ke_pangenome.gtdb_metadata",
-      "kbase.ke_pangenome.ncbi_env",
-      "kbase.ke_pangenome.genome",
-      "kbase.ke_pangenome.gene",
-      "kbase.ke_pangenome.gene_genecluster_junction",
-      "kbase.ke_pangenome.bakta_annotations",
-      "kbase.ke_pangenome.gene_cluster",
-      "kescience.mgnify.gene_bgc"
-    ]
-  },
-  "do-metal-contaminated-site-strains-gain-metal-genes-within-s--529fb0": {
-    "data_unclear": true,
-    "first_step_existing": false,
-    "input": "ae86642ab548385144ba3acf040e88c979e13ee4cf4ad78419e5198f4c391562",
-    "model": "claude-haiku-5-5",
-    "need": "existing",
-    "reason": "The hypothesis is decided by genome isolation sources and metal-resistance annotations within shared species, which the KBase Data Lakehouse holds, though species-name matching is partial.",
-    "tables": [
-      "kescience.bacdive.isolation",
-      "kescience.bacdive.strain",
-      "kbase.ke_pangenome.genome",
-      "kbase.ke_pangenome.gtdb_metadata",
-      "kbase.ke_pangenome.gtdb_species_clade",
-      "kbase.ke_pangenome.eggnog_mapper_annotations"
-    ]
-  },
-  "do-resistance-genes-share-neighbors-with-flagellar-genes-bec--6cd46e": {
-    "data_unclear": true,
-    "first_step_existing": false,
-    "input": "2c1a108009b02c82c2f1fd6c5b3f3ced4f87f2cfb097142e3766a6dc2610554d",
-    "model": "claude-haiku-5-5",
-    "need": "outside",
-    "reason": "Gene-level fitness under surface and liquid conditions, and random-gene controls, are not shown in the catalog; they may need public fitness data or a new soft-agar experiment.",
-    "tables": []
-  },
-  "do-restriction-modification-and-gabija-defenses-pair-up-beca--563b91": {
-    "data_unclear": true,
-    "first_step_existing": true,
-    "input": "168742e25320a296aa3e7d1ad8e87a0ed74b91825098d8c005769009d1c2efe9",
-    "model": "claude-haiku-5-5",
-    "need": "experiment",
-    "reason": "Phage-challenge assays of each system alone and together decide layered protection and need new strains; lakehouse genome data first narrows which pairings to test.",
-    "tables": [
-      "kescience.mgnify.gene_eggnog",
-      "kescience.mgnify.gene_mobilome",
-      "kescience.mgnify.genome"
-    ]
-  },
-  "do-snipe-defense-carriers-keep-a-mannose-type-transporter-mo--f72278": {
-    "data_unclear": false,
-    "first_step_existing": true,
-    "input": "bd41d3069e5c492e89def447cdc37299f3ad9ebfb3ffba45fc8a022925ba724c",
-    "model": "claude-haiku-5-5",
-    "need": "experiment",
-    "reason": "Co-retention of SNIPE and ManYZ-like domains within genera can be checked in the lakehouse, but deciding support needs new SNIPE-deletion mutants and phage susceptibility assays.",
-    "tables": [
-      "kbase.ke_pangenome.eggnog_mapper_annotations",
-      "kbase.ke_pangenome.genome",
-      "kbase.ke_pangenome.gtdb_taxonomy_r214v1"
-    ]
-  },
-  "do-soil-bacteria-with-the-auxin-gene-ipdc-give-up-tryptophan--d38f82": {
-    "data_unclear": false,
-    "first_step_existing": true,
-    "input": "ec9f439712c4dd41045eabf2f0a67a6f0ea8597db92a3483e48df8f65c3d7e31",
-    "model": "claude-haiku-5-5",
-    "need": "experiment",
-    "reason": "Genome-matched pathway and annotation analysis in the KBase Data Lakehouse narrows which ipdC carriers to test; defined-medium growth and auxin measurements require new experiments.",
-    "tables": [
-      "kbase.ke_pangenome.gapmind_pathways",
-      "kbase.ke_pangenome.bakta_annotations",
-      "kbase.ke_pangenome.eggnog_mapper_annotations",
-      "kbase.ke_pangenome.gtdb_metadata",
-      "kbase.ke_pangenome.ncbi_env",
-      "kbase.ke_pangenome.gtdb_taxonomy_r214v1"
-    ]
-  },
-  "do-soil-microbes-lose-amino-acid-synthesis-genes-where-free--d65307": {
-    "data_unclear": true,
-    "first_step_existing": true,
-    "input": "645c9c95f2b2e6c60dbc60cec700ed5021b1c1aa23c92e88cd45f615cb2b8aeb",
-    "model": "claude-haiku-5-5",
-    "need": "experiment",
-    "reason": "Only an amendment experiment with sequencing can decide it; lakehouse analysis first narrows which soils and amino acids to test.",
-    "tables": [
-      "kbase.nmdc_arkin.metabolomics_gold",
-      "kbase.nmdc_arkin.study_table",
-      "kbase.nmdc_arkin.omics_files_table",
-      "kbase.nmdc_arkin.centrifuge_gold",
-      "kbase.ke_pangenome.gapmind_pathways",
-      "kbase.ke_pangenome.genome",
-      "kbase.ke_pangenome.gtdb_metadata"
-    ]
-  },
-  "do-species-from-diverse-environments-gain-resistance-genes-t--cd6026": {
-    "data_unclear": false,
-    "first_step_existing": false,
-    "input": "e42efcab1edd695cae915fbe7fbc42fdf4c7facc9bc7c1a9db2f5fcd99c002d9",
-    "model": "claude-haiku-5-5",
-    "need": "existing",
-    "reason": "Whether mobile-element flanking of resistance genes rises with environmental diversity needs gene neighbour and environment joins from the KBase Data Lakehouse.",
-    "tables": [
-      "kbase.ke_pangenome.bakta_amr",
-      "kbase.ke_pangenome.bakta_annotations",
-      "kbase.ke_pangenome.bakta_pfam_domains",
-      "kbase.ke_pangenome.gene_cluster",
-      "kbase.ke_pangenome.genome",
-      "kbase.ke_pangenome.gtdb_taxonomy_r214v1",
       "kbase.ke_pangenome.pangenome",
-      "kbase.ke_pangenome.alphaearth_embeddings_all_years"
-    ]
-  },
-  "do-species-with-more-metabolic-ecotypes-live-across-a-wider--6e2966": {
-    "data_unclear": true,
-    "first_step_existing": false,
-    "input": "af89073f1c2ad40ca79358150c12f5f83e2fbe33fe039cc990b16e1909f0eaf7",
-    "model": "claude-haiku-5-5",
-    "need": "existing",
-    "reason": "Pathway presence and genome-to-species links in the KBase Data Lakehouse decide whether ecotype counts follow breadth within families; embedding join unverified.",
-    "tables": [
       "kbase.ke_pangenome.gapmind_pathways",
-      "kbase.ke_pangenome.genome",
-      "kbase.ke_pangenome.pangenome",
-      "kbase.ke_pangenome.gtdb_metadata",
-      "kbase.ke_pangenome.ncbi_env",
-      "kbase.ke_pangenome.alphaearth_embeddings_all_years"
-    ]
-  },
-  "do-the-unannotated-genes-of-methanococcus-belong-to-methanog--ead835": {
-    "data_unclear": true,
-    "first_step_existing": false,
-    "input": "092b21d025794acc301cc075e649a34ff818fb84dcf1e232e7f90de086876291",
-    "model": "claude-haiku-5-5",
-    "need": "existing",
-    "reason": "Co-fitness partners of the dark Methanococcus genes decide it; the KBase Data Lakehouse fitness tables and uniref50 cluster lookups supply both inputs.",
-    "tables": [
-      "kescience.fitnessbrowser.gene",
-      "kescience.fitnessbrowser.cofit",
-      "kescience.fitnessbrowser.conservedcofit",
-      "kescience.fitnessbrowser.besthitkegg",
-      "kescience.fitnessbrowser.besthitmetacyc",
-      "kescience.fitnessbrowser.seedroles",
-      "kescience.fitnessbrowser.specog",
-      "kescience.fitnessbrowser.experiment",
-      "kbase.uniref50.clustermember",
-      "kbase.uniref50.crossreference",
-      "kbase.uniref50.entity"
-    ]
-  },
-  "do-transposon-insertions-miss-essential-genes-because-trunca--f6894a": {
-    "data_unclear": true,
-    "first_step_existing": false,
-    "input": "5749efab0dbb61e172b07614fbecb04c555bd3ed90813e5d76a02f89725591a0",
-    "model": "claude-haiku-5-5",
-    "need": "experiment",
-    "reason": "Whether truncated genes keep function is decided only by building truncation alleles and testing growth; the lakehouse catalog does not show ADP1 insertion positions.",
-    "tables": []
-  },
-  "do-truly-dark-genes-with-nutrient-phenotypes-encode-unrecogn--6f7601": {
-    "data_unclear": true,
-    "first_step_existing": false,
-    "input": "3fac80ef908f68736ff56c6076e7ce3c6e782542c9e5069e31bf4686793b011f",
-    "model": "claude-haiku-5-5",
-    "need": "existing",
-    "reason": "Whether substrate-matched partners of dark nutrient genes outnumber those of annotation-lag genes needs co-fitness and annotation tables already in the KBase Data Lakehouse.",
-    "tables": [
-      "kescience.fitnessbrowser.specog",
-      "kescience.fitnessbrowser.experiment",
-      "kescience.fitnessbrowser.gene",
-      "kescience.fitnessbrowser.seedannotation",
-      "kescience.fitnessbrowser.genefitness",
-      "kescience.fitnessbrowser.cofit",
-      "kescience.fitnessbrowser.besthitkegg",
-      "kescience.fitnessbrowser.besthitmetacyc",
-      "kescience.fitnessbrowser.besthitswissprot",
-      "kescience.fitnessbrowser.compounds",
       "kescience.fitnessbrowser.organism"
     ]
   },
-  "do-xoxf-carriers-without-their-own-pqq-synthesis-depend-on-n--5acd1f": {
-    "data_unclear": true,
-    "first_step_existing": true,
-    "input": "5675842baa058a19020413cc898e150a823f4579adb820881e90667783cf709f",
-    "model": "claude-haiku-5-5",
-    "need": "experiment",
-    "reason": "Whether PQQ-lacking xoxF carriers sit with PQQ producers is first checked in lakehouse MAG samples; spent-medium growth needs a new lab test.",
-    "tables": [
-      "kbase.nmdc_mags.mag_catalog",
-      "kbase.ke_pangenome.gene",
-      "kbase.ke_pangenome.gene_genecluster_junction",
-      "kbase.ke_pangenome.bakta_annotations",
-      "kbase.ke_pangenome.eggnog_mapper_annotations",
-      "kbase.ke_pangenome.genome"
-    ]
-  },
-  "does-anaerostipes-caccae-get-its-lactate-from-bacteroides-ra--0fc4cf": {
-    "data_unclear": false,
-    "first_step_existing": false,
-    "input": "9d816a4088c3a41849db6a55b7e2226cde9c82a3ee9896e592ded1687be5bba3",
-    "model": "claude-haiku-5-5",
-    "need": "experiment",
-    "reason": "Only a new co-culture experiment in defined lactate-limited medium can decide whether partner strains supply lactate; the catalog did not show paired growth or butyrate data.",
-    "tables": []
-  },
-  "does-complex-i-matter-on-quinate-because-ring-cleavage-overl--acbab4": {
-    "data_unclear": false,
-    "first_step_existing": false,
-    "input": "526e434f5283fe189d110b10712c741bf9d577836e8bdc15ffe46e9782a9371e",
-    "model": "claude-haiku-5-5",
-    "need": "experiment",
-    "reason": "Deciding whether Complex I essentiality follows NADH production rate needs growth and NADH ratio measurements under controlled quinate supply, which only a new lab experiment provides.",
-    "tables": []
-  },
-  "does-conjugative-element-load-more-than-prophage-density-pre--bb182d": {
-    "data_unclear": false,
-    "first_step_existing": false,
-    "input": "c152ba81fd2236e25782d3fbd8632644dfe510a0a9127ff2d830099e9a2f4ade",
-    "model": "claude-haiku-5-5",
-    "need": "existing",
-    "reason": "Counting each mobile-element type and distinct resistance genes per genome in the lakehouse decides it; genome and biome identifiers allow joining.",
-    "tables": [
-      "kescience.mgnify.gene_mobilome",
-      "kescience.mgnify.gene_amr",
-      "kescience.mgnify.genome",
-      "kescience.mgnify.biome"
-    ]
-  },
-  "does-contamination-select-for-defense-genes-within-a-genus-h--c70fc7": {
+  "are-costly-but-conserved-genes-kept-by-selection-in-natural--e824b7": {
     "data_unclear": true,
     "first_step_existing": false,
-    "input": "3844e9651a67726823fb3a6a956b699d666ca9cbbfe05f31ebcc3c6bfdbcb127",
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
     "model": "claude-haiku-5-5",
     "need": "existing",
-    "reason": "Within-genus defense-gene shares for contaminated and other genomes need isolation-source labels from ncbi_env and per-gene annotations linked through genome and gene tables in the KBase Data Lakehouse.",
+    "reason": "Costly conserved gene function and carrier fraction need a proposed comparison across KBase Data Lakehouse fitness, cluster, annotation and isolation-source tables; the fitness-to-cluster link and habitat coverage are unclear.",
     "tables": [
-      "kbase.ke_pangenome.genome",
-      "kbase.ke_pangenome.gtdb_metadata",
-      "kbase.ke_pangenome.ncbi_env",
-      "kbase.ke_pangenome.gene",
-      "kbase.ke_pangenome.eggnog_mapper_annotations"
-    ]
-  },
-  "does-desulfovibrio-vulgaris-make-serine-by-a-route-that-path--233058": {
-    "data_unclear": true,
-    "first_step_existing": true,
-    "input": "b272ed32c2d3ae2e190f56c8ae4171f8dca757e11c97a9262d9253d2c5f7eb4f",
-    "model": "claude-haiku-5-5",
-    "need": "experiment",
-    "reason": "Only labeled-glycine tracing and serine-free growth can decide the route; lakehouse fitness tables can first list candidate genes.",
-    "tables": [
-      "kescience.fitnessbrowser.experiment",
-      "kescience.fitnessbrowser.gene",
-      "kescience.fitnessbrowser.besthitkegg",
-      "kescience.fitnessbrowser.reannotation",
-      "kescience.fitnessbrowser.organism",
-      "kbase.ke_pangenome.gapmind_pathways"
-    ]
-  },
-  "does-iron-and-zinc-cross-resistance-run-through-shared-iron--d66cc5": {
-    "data_unclear": false,
-    "first_step_existing": false,
-    "input": "ac7cf4f208d91f9814a066c2b4a1c4c7d640d0ac13d80f69f85cc5c2290fd4ee",
-    "model": "claude-haiku-5-5",
-    "need": "existing",
-    "reason": "Fitness scores across iron and zinc experiments in the KBase Data Lakehouse can decide whether iron-sulfur genes drive shared sensitivity.",
-    "tables": [
-      "kescience.fitnessbrowser.experiment",
-      "kescience.fitnessbrowser.gene",
       "kescience.fitnessbrowser.genefitness",
-      "kescience.fitnessbrowser.kgroupdesc",
-      "kescience.fitnessbrowser.seedroles",
-      "kescience.fitnessbrowser.reannotation"
-    ]
-  },
-  "does-long-term-warming-remove-labile-compound-classes-from-m--4b271a": {
-    "data_unclear": true,
-    "first_step_existing": false,
-    "input": "93e9a5f0ee786eda2d97020ec89d967677409e9b18b3bed421a5377d64427f1a",
-    "model": "claude-haiku-5-5",
-    "need": "outside",
-    "reason": "Whether lost metabolites fall in labile classes needs compound-class assignments for identifiers, which must come from outside reference data.",
-    "tables": []
-  },
-  "does-measured-soil-acidity-predict-accessory-gene-content-wh--2cda68": {
-    "data_unclear": true,
-    "first_step_existing": false,
-    "input": "3fa33c9c402b4e4b375f18dd1addd48c1dcf7361f19ef7af7c422e2a1e4b2976",
-    "model": "claude-haiku-5-5",
-    "need": "existing",
-    "reason": "Pangenome gene content and measured soil pH from the lakehouse can decide the hypothesis, if enough species have usable pH.",
-    "tables": [
-      "kbase.ke_pangenome.genome",
-      "kbase.ke_pangenome.gene",
-      "kbase.ke_pangenome.gene_genecluster_junction",
+      "kescience.fitnessbrowser.experiment",
+      "kescience.fitnessbrowser.gene",
       "kbase.ke_pangenome.gene_cluster",
-      "kbase.ke_pangenome.genome_ani",
-      "kbase.ke_pangenome.gtdb_metadata",
-      "kbase.ke_pangenome.ncbi_env",
-      "kbase.ke_pangenome.alphaearth_embeddings_all_years",
-      "arkinlab.microbeatlas.enriched_metadata_gee"
-    ]
-  },
-  "does-photosystem-ii-exchange-signal-vanish-at-finer-ranks-th--934bae": {
-    "data_unclear": true,
-    "first_step_existing": false,
-    "input": "6aab797ca52db1cc8cae44890455443f01fdb6c6be30842d5408683b3e8d2e7a",
-    "model": "claude-haiku-5-5",
-    "need": "existing",
-    "reason": "The hypothesis is decided by photosystem II gene presence and photic-aquatic habitat labels across genera, which the lakehouse annotation and genome tables can supply.",
-    "tables": [
-      "kbase.ke_pangenome.eggnog_mapper_annotations",
-      "kbase.ke_pangenome.gene",
-      "kbase.ke_pangenome.gtdb_metadata",
-      "kbase.ke_pangenome.ncbi_env",
-      "kescience.mgnify.genome"
-    ]
-  },
-  "does-plant-derived-carbon-input-not-ecosystem-label-set-comm--fb99ea": {
-    "data_unclear": true,
-    "first_step_existing": false,
-    "input": "5466ae8562ac0d85a4b6709577532567c7b72b5ebc21f37b14190f570382bfab",
-    "model": "claude-haiku-5-5",
-    "need": "existing",
-    "reason": "Whether plant-derived carbon or ecosystem label sets pathway completeness is decided by joining lakehouse metabolomics, taxonomy and sample metadata.",
-    "tables": [
-      "kbase.nmdc_arkin.centrifuge_gold",
-      "kbase.nmdc_arkin.metabolomics_gold",
-      "kbase.nmdc_arkin.omics_files_table",
-      "kbase.nmdc_arkin.study_table",
-      "kbase.nmdc_arkin.taxonomy_dim",
-      "kbase.ke_pangenome.gapmind_pathways",
-      "kbase.ke_pangenome.gtdb_taxonomy_r214v1",
-      "nmdc.metadata.biosample_set"
-    ]
-  },
-  "does-prophage-content-follow-genome-size-within-species-not--ad0ede": {
-    "data_unclear": true,
-    "first_step_existing": false,
-    "input": "5dfb95c49ee256d0d85c2e992494a9f7f07a610bfbb7666d85fb41be3cde70fe",
-    "model": "claude-haiku-5-5",
-    "need": "existing",
-    "reason": "Whether prophage content follows genome size within species needs per-genome annotation counts joined to genome size and isolation environment, which the pangenome tables can supply through the gene-to-genome mapping.",
-    "tables": [
-      "kbase.ke_pangenome.genome",
-      "kbase.ke_pangenome.gtdb_metadata",
-      "kbase.ke_pangenome.eggnog_mapper_annotations",
-      "kbase.ke_pangenome.gene",
+      "kbase.ke_pangenome.bakta_annotations",
       "kbase.ke_pangenome.ncbi_env"
     ]
   },
-  "does-removing-core-pathobionts-shift-crohn-s-stool-communiti--30312d": {
+  "are-gene-content-ecotypes-adaptive-or-demographic-substructu--039bf6": {
     "data_unclear": true,
     "first_step_existing": false,
-    "input": "24dba4b060e131d9f01044b670024eac71fd545cce41543d8011b18dfef025bb",
-    "model": "claude-haiku-5-5",
-    "need": "experiment",
-    "reason": "Whether removing pathobionts shifts Crohn's cultures toward non-IBD metabolite profiles needs new anaerobic removal experiments with metabolomics; the KBase Data Lakehouse catalog cannot decide it.",
-    "tables": []
-  },
-  "does-soil-acidity-which-frees-lanthanides-explain-xoxf-enric--6240a9": {
-    "data_unclear": true,
-    "first_step_existing": false,
-    "input": "3e5a43b236b54114df3c361d4043dc98d75b04a573f517ccfd1619076fd163bd",
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
     "model": "claude-haiku-5-5",
     "need": "existing",
-    "reason": "The hypothesis is decided by soil pH and xoxF presence per genome, which the lakehouse genome, gene, annotation and biosample tables can link.",
+    "reason": "Species trees, gene clusters and COG annotations in the lakehouse can decide whether ecotype differences survive a tree control, but the genome-to-gene link is not shown.",
     "tables": [
-      "kbase.ke_pangenome.genome",
-      "kbase.ke_pangenome.gene",
-      "kbase.ke_pangenome.gtdb_taxonomy_r214v1",
-      "kbase.ke_pangenome.eggnog_mapper_annotations",
-      "kbase.ke_pangenome.ncbi_env",
-      "nmdc.ncbi_biosamples.biosamples_attributes",
-      "nmdc.ncbi_biosamples.attribute_harmonized_pairings",
-      "kbase.nmdc_mags.mag_catalog"
+      "kbase.ke_pangenome.phylogenetic_tree",
+      "kbase.ke_pangenome.phylogenetic_tree_distance_pairs",
+      "kbase.ke_pangenome.gene_cluster",
+      "kbase.ke_pangenome.bakta_annotations",
+      "kbase.ke_pangenome.genome_ani",
+      "kbase.ke_pangenome.gtdb_species_clade",
+      "kbase.nmdc_arkin.cog_categories"
     ]
   },
-  "does-urea-use-in-acinetobacter-depend-on-genes-outside-the-c--7cba38": {
+  "are-resistance-genes-in-environmental-bacteria-intrinsic-and--72a776": {
     "data_unclear": true,
     "first_step_existing": false,
-    "input": "977bb7d15a18d087c9e3cfbaf3a16055d151ad4bc0c0dfa3317a97b5abacce46",
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
     "model": "claude-haiku-5-5",
-    "need": "outside",
-    "reason": "Whether non-urease genes drive urea-specific growth needs the ADP1 mutant growth matrix, which the catalog did not show; pangenome conservation and BacDive urea calls then compare.",
-    "tables": []
+    "need": "existing",
+    "reason": "Deciding the hypothesis needs Fitness Browser knockout fitness joined to pangenome core and accessory status and computed mobile-element neighbors, all within the KBase Data Lakehouse.",
+    "tables": [
+      "kescience.fitnessbrowser.experiment",
+      "kbase.ke_pangenome.bakta_amr",
+      "kbase.ke_pangenome.pangenome",
+      "kbase.ke_pangenome.eggnog_mapper_annotations"
+    ]
   },
-  "does-warming-raise-methane-oxidation-transcripts-by-increasi--2a6edb": {
-    "data_unclear": true,
-    "first_step_existing": false,
-    "input": "8a987c05cc0b26ce311596259bcd31bb555ed54319140c0d13328390d6ac859c",
-    "model": "claude-haiku-5-5",
-    "need": "outside",
-    "reason": "The hypothesis needs paired gene-level DNA and RNA abundances from these warming samples and other warming studies, which the KBase Data Lakehouse catalog did not show.",
-    "tables": []
-  },
-  "is-acidity-rather-than-temperature-what-separates-two-oak-ri--69ab90": {
+  "are-there-selective-prebiotics-for-commensals-over-p-aerugin--337eb3": {
     "data_unclear": true,
     "first_step_existing": true,
-    "input": "431c1fd66a747669d7f996c11be333ac7855d5db9830ff1f523c7c6f5a7d184d",
+    "input": "kb:20261130-034732-f6384e-records-bb876b7f76",
     "model": "claude-haiku-5-5",
     "need": "experiment",
-    "reason": "Acidity versus temperature is decided by culture growth across pH and temperature, which needs new measurements after a lakehouse survey analysis.",
+    "reason": "Growth of commensals versus PA14 on untested substrates decides the hypothesis, which needs new sole-carbon assays; lakehouse pathway and phenotype tables can first narrow candidates.",
+    "tables": [
+      "kbase.ke_pangenome.gapmind_pathways",
+      "globalusers.carbon_source_phenotypes.phenotype_data_table"
+    ]
+  },
+  "are-truly-dark-genes-recently-acquired-mobile-element-linked--2b40b6": {
+    "data_unclear": true,
+    "first_step_existing": false,
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+    "model": "claude-haiku-5-5",
+    "need": "existing",
+    "reason": "Accessory, narrow-spread and mobile-linked status of truly dark genes needs Fitness Browser genes joined to pangenome clusters; the catalog shows no mobile-element table, so that link stays unresolved.",
+    "tables": [
+      "kescience.fitnessbrowser.gene",
+      "kbase.ke_pangenome.gene_cluster",
+      "kbase.ke_pangenome.bakta_annotations",
+      "kbase.ke_pangenome.eggnog_mapper_annotations"
+    ]
+  },
+  "can-pangenome-conservation-of-gapfilled-reactions-tell-which--b6433d": {
+    "data_unclear": true,
+    "first_step_existing": false,
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+    "model": "claude-haiku-5-5",
+    "need": "outside",
+    "reason": "Whether conserved gapfilled reactions predict growth needs measured ADP1 carbon-source growth and per-genome model predictions, which the catalog does not show and may need regenerating.",
+    "tables": []
+  },
+  "can-ruminococcus-gnavus-abundance-alone-track-ecotype-drift--be484f": {
+    "data_unclear": true,
+    "first_step_existing": false,
+    "input": "kb:20261130-034732-f6384e-records-bb876b7f76",
+    "model": "claude-haiku-5-5",
+    "need": "experiment",
+    "reason": "Deciding it needs new paired qPCR and metagenome samples from Crohn's patients across timepoints; the lakehouse excerpt shown did not include such paired longitudinal data.",
+    "tables": []
+  },
+  "can-structure-based-search-resolve-gapfilled-reactions-that--d38931": {
+    "data_unclear": true,
+    "first_step_existing": false,
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+    "model": "claude-haiku-5-5",
+    "need": "existing",
+    "reason": "Whether structure search adds candidates beyond BLAST for unresolved reaction-organism pairs needs the lakehouse gene, domain and reaction tables plus new structure computation.",
+    "tables": [
+      "kbase.msd_biochemistry.reaction",
+      "kescience.fitnessbrowser.gene",
+      "kescience.fitnessbrowser.genedomain",
+      "kescience.alphafold.alphafold_msa_depths"
+    ]
+  },
+  "did-p-aeruginosa-lose-plant-sugar-catabolism-once-at-the-lin--082344": {
+    "data_unclear": true,
+    "first_step_existing": false,
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+    "model": "claude-haiku-5-5",
+    "need": "existing",
+    "reason": "GapMind pathway calls, GTDB taxonomy and the species phylogenetic trees in the lakehouse can decide whether the loss maps to one branch; isolate-source labels are not shown.",
+    "tables": [
+      "kbase.ke_pangenome.gapmind_pathways",
+      "kbase.ke_pangenome.gtdb_taxonomy_r214v1",
+      "kbase.ke_pangenome.gtdb_species_clade",
+      "kbase.ke_pangenome.phylogenetic_tree"
+    ]
+  },
+  "do-bacterial-defense-systems-accumulate-because-prophages-ar--876de6": {
+    "data_unclear": true,
+    "first_step_existing": false,
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+    "model": "claude-haiku-5-5",
+    "need": "existing",
+    "reason": "The defense\u2013prophage link and R-M/Gabija co-location are decided by placing defense genes against mobile-element calls in lakehouse genomes; prophage coordinates need deriving.",
+    "tables": [
+      "kescience.mgnify.gene_defense",
+      "kescience.mgnify.gene_mobilome",
+      "kbase.ke_pangenome.eggnog_mapper_annotations",
+      "kbase.ke_pangenome.gtdb_taxonomy_r214v1"
+    ]
+  },
+  "do-black-queen-dynamics-make-community-amino-acid-pathway-co--548a69": {
+    "data_unclear": true,
+    "first_step_existing": false,
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+    "model": "claude-haiku-5-5",
+    "need": "existing",
+    "reason": "The lakehouse's paired metabolomics and taxonomy tables can test whether the negative link holds across studies, but how many studies have paired data is not shown.",
+    "tables": [
+      "kbase.nmdc_arkin.metabolomics_gold",
+      "kbase.nmdc_arkin.kraken_gold",
+      "kbase.nmdc_arkin.centrifuge_gold",
+      "kbase.nmdc_arkin.study_table",
+      "kbase.nmdc_arkin.metacyc_pathways",
+      "nmdc.metadata.biosample_set"
+    ]
+  },
+  "do-both-fur-release-and-sspb-buffering-of-respiratory-genes--1cd4ec": {
+    "data_unclear": false,
+    "first_step_existing": true,
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+    "model": "claude-haiku-5-5",
+    "need": "experiment",
+    "reason": "Only new lab strain constructions in \u0394fur and \u0394sspB backgrounds can decide whether both releases are required; lakehouse Caulobacter fitness tables can first narrow the envelope check.",
+    "tables": [
+      "kescience.fitnessbrowser.fitbyexp_caulo",
+      "kescience.fitnessbrowser.experiment",
+      "kescience.fitnessbrowser.gene"
+    ]
+  },
+  "do-enigma-contamination-nulls-reflect-functional-redundancy--e56d44": {
+    "data_unclear": true,
+    "first_step_existing": false,
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+    "model": "claude-haiku-5-5",
+    "need": "existing",
+    "reason": "Gene-level resistance and defense profiles from lakehouse pangenome annotations, compared with Oak Ridge contamination data the catalog did not show, decide whether the finding holds.",
+    "tables": [
+      "kbase.ke_pangenome.gene_cluster",
+      "kbase.ke_pangenome.bakta_annotations",
+      "kbase.ke_pangenome.gtdb_taxonomy_r214v1",
+      "kbase.ke_pangenome.genome",
+      "kbase.ke_pangenome.gtdb_species_clade"
+    ]
+  },
+  "do-field-relevant-stresses-select-core-genes-more-than-lab-n--2aa6bf": {
+    "data_unclear": true,
+    "first_step_existing": false,
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+    "model": "claude-haiku-5-5",
+    "need": "existing",
+    "reason": "The lakehouse fitness, condition, and pangenome core-gene tables can decide whether field-like stress genes are more core than lab-nutrient genes across large pangenomes.",
+    "tables": [
+      "kescience.fitnessbrowser.genefitness",
+      "kescience.fitnessbrowser.experiment",
+      "kbase.ke_pangenome.gene_cluster",
+      "kbase.ke_pangenome.pangenome",
+      "kbase.ke_pangenome.alphaearth_embeddings_all_years"
+    ]
+  },
+  "do-flagellar-genes-join-antibiotic-resistance-support-networ--072cde": {
+    "data_unclear": true,
+    "first_step_existing": false,
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+    "model": "claude-haiku-5-5",
+    "need": "existing",
+    "reason": "Whether flagellar enrichment survives fitness matching and rises under antibiotics is decided by Fitness Browser gene and experiment data in the KBase Data Lakehouse, requiring computed cofitness across experiments.",
+    "tables": [
+      "kescience.fitnessbrowser.experiment",
+      "kescience.fitnessbrowser.gene",
+      "kescience.fitnessbrowser.organism"
+    ]
+  },
+  "do-geographic-hotspots-of-metal-resistance-reflect-single-ex--7b98b9": {
+    "data_unclear": true,
+    "first_step_existing": false,
+    "input": "kb:20261130-034732-f6384e-records-bb876b7f76",
+    "model": "claude-haiku-5-5",
+    "need": "existing",
+    "reason": "Whether the hotspot survives one-study-per-cell counting is decided by joining MAG records to study and biosample tables in the lakehouse; the metal-resistance annotations are not shown in the catalog.",
+    "tables": [
+      "kbase.nmdc_mags.mag_catalog",
+      "kbase.nmdc_mags.study_sample",
+      "nmdc.ncbi_biosamples.biosamples_ids",
+      "nmdc.metadata.study_set",
+      "nmdc.results.gtdbtk_bacterial_summary"
+    ]
+  },
+  "do-inhibition-results-for-pa14-hold-for-the-exos-type-strain--539e48": {
+    "data_unclear": true,
+    "first_step_existing": true,
+    "input": "kb:20261130-034732-f6384e-records-bb876b7f76",
+    "model": "claude-haiku-5-5",
+    "need": "experiment",
+    "reason": "Whether commensal rankings shift between ExoS and ExoU strains needs new inhibition assays against CF isolates; lakehouse genome tables can first pick strains by T3SS type.",
+    "tables": [
+      "kbase.ke_pangenome.genome",
+      "kbase.ke_pangenome.gtdb_species_clade"
+    ]
+  },
+  "do-lytic-phages-of-gut-anaerobes-missing-from-curated-source--242c0e": {
+    "data_unclear": true,
+    "first_step_existing": false,
+    "input": "kb:20261130-034732-f6384e-records-bb876b7f76",
+    "model": "claude-haiku-5-5",
+    "need": "existing",
+    "reason": "Whether lytic gut-anaerobe phages appear in lakehouse viral catalogs needs host, lifestyle and completeness calls computed from IMG/VR and MetaVR tables.",
+    "tables": [
+      "refdata.jgi_virus.imgvr_sequence_info",
+      "refdata.jgi_virus.metavr_main",
+      "refdata.smag.virus_host",
+      "kbase.ke_pangenome.genome"
+    ]
+  },
+  "do-metal-specific-resistance-genes-sit-in-the-accessory-geno--3c6b7b": {
+    "data_unclear": true,
+    "first_step_existing": false,
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+    "model": "claude-haiku-5-5",
+    "need": "existing",
+    "reason": "The test is decided by lakehouse tables: Fitness Browser metal defects linked to pangenome clusters, then core status, domains and patchiness compared.",
+    "tables": [
+      "kescience.fitnessbrowser.experiment",
+      "kescience.fitnessbrowser.gene",
+      "kbase.ke_pangenome.gene_cluster",
+      "kbase.ke_pangenome.interproscan_domains",
+      "kbase.ke_pangenome.bakta_amr"
+    ]
+  },
+  "do-missing-wet-lab-and-abiotic-metadata-rather-than-biology--88bdd8": {
+    "data_unclear": true,
+    "first_step_existing": false,
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+    "model": "claude-haiku-5-5",
+    "need": "existing",
+    "reason": "Whether kit and protocol, not biology, limit cross-study inference is decided by lakehouse GOTTCHA2 eukaryotic fractions, study metadata, and publication-curated kit details.",
+    "tables": [
+      "nmdc.results.gottcha2_classification_report",
+      "nmdc.metadata.study_set",
+      "nmdc.metadata.material_processing_set",
+      "nmdc.metadata.biosample_set"
+    ]
+  },
+  "do-open-pangenomes-carry-more-complete-but-dispensable-metab--0a78a8": {
+    "data_unclear": true,
+    "first_step_existing": false,
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+    "model": "claude-haiku-5-5",
+    "need": "existing",
+    "reason": "The lakehouse GapMind calls, pangenome gene-cluster tables and Fitness Browser organisms can test whether latent pathways follow openness and sit in accessory genes, once openness is derived from pangenome counts.",
+    "tables": [
+      "kbase.ke_pangenome.gapmind_pathways",
+      "kbase.ke_pangenome.pangenome",
+      "kbase.ke_pangenome.gene_cluster",
+      "kbase.ke_pangenome.gtdb_species_clade",
+      "kescience.fitnessbrowser.organism"
+    ]
+  },
+  "do-orphan-essential-genes-arise-from-recent-acquisition-and--aee962": {
+    "data_unclear": true,
+    "first_step_existing": false,
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+    "model": "claude-haiku-5-5",
+    "need": "existing",
+    "reason": "Orphan versus universal essential breadth and process-level versus KO-level scoring need lakehouse gene and pangenome tables plus rebuilt essential calls and module predictions.",
+    "tables": [
+      "kescience.fitnessbrowser.gene",
+      "kescience.fitnessbrowser.seedannotation",
+      "kbase.ke_pangenome.gene_cluster",
+      "kbase.ke_pangenome.eggnog_mapper_annotations"
+    ]
+  },
+  "do-paralogs-or-alternative-pathways-explain-variably-essenti--66f8d6": {
+    "data_unclear": false,
+    "first_step_existing": false,
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+    "model": "claude-haiku-5-5",
+    "need": "existing",
+    "reason": "The KBase Data Lakehouse Fitness Browser ortholog, gene and keggmember tables can test it only after paralog counts and pathway completeness are computed.",
+    "tables": [
+      "kescience.fitnessbrowser.ortholog",
+      "kescience.fitnessbrowser.gene",
+      "kescience.fitnessbrowser.organism",
+      "kescience.fitnessbrowser.seedannotation",
+      "kescience.fitnessbrowser.keggmember"
+    ]
+  },
+  "does-a-contamination-plume-or-vertical-hydrogeology-structur--daba8b": {
+    "data_unclear": true,
+    "first_step_existing": false,
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+    "model": "claude-haiku-5-5",
+    "need": "outside",
+    "reason": "Whether a plume or vertical stratification drives community structure needs SSO geochemistry per core segment, registered in CORAL but not yet loaded into the KBase Data Lakehouse.",
+    "tables": []
+  },
+  "does-antibiotic-resistance-gene-conservation-but-not-cost-de--de8d7e": {
+    "data_unclear": true,
+    "first_step_existing": false,
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+    "model": "claude-haiku-5-5",
+    "need": "existing",
+    "reason": "Whether mechanism-by-antibiotic fitness differences explain AMR gene conservation is decided by lakehouse fitness and AMR tables, which need a gene-to-cluster link.",
+    "tables": [
+      "kescience.fitnessbrowser.genefitness",
+      "kescience.fitnessbrowser.experiment",
+      "kbase.ke_pangenome.bakta_amr",
+      "kbase.ke_pangenome.gene_cluster"
+    ]
+  },
+  "does-conserved-but-structurally-novel-protein-space-reveal-a--50e9d5": {
+    "data_unclear": true,
+    "first_step_existing": false,
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+    "model": "claude-haiku-5-5",
+    "need": "existing",
+    "reason": "Whether shallow-alignment hypothetical core genes cluster by lineage and carry fitness phenotypes is decided by joining AlphaFold depths to pangenome clusters, GTDB taxonomy and fitness genes.",
+    "tables": [
+      "kescience.alphafold.alphafold_msa_depths",
+      "kbase.ke_pangenome.gene_cluster",
+      "kbase.ke_pangenome.bakta_annotations",
+      "kbase.ke_pangenome.gtdb_species_clade",
+      "kescience.fitnessbrowser.gene"
+    ]
+  },
+  "does-direct-species-level-antagonism-beyond-shared-nutrient--706588": {
+    "data_unclear": true,
+    "first_step_existing": true,
+    "input": "kb:20261130-034732-f6384e-records-bb876b7f76",
+    "model": "claude-haiku-5-5",
+    "need": "experiment",
+    "reason": "Deciding whether antagonism exceeds nutrient competition needs wet-lab supernatant assays with nutrient replenishment against PA14; lakehouse genome and pathway tables only narrow candidates.",
+    "tables": [
+      "kbase.ke_pangenome.genome",
+      "kbase.ke_pangenome.gtdb_species_clade",
+      "kbase.ke_pangenome.gapmind_pathways"
+    ]
+  },
+  "does-environment-act-on-functional-gene-subsets-such-as-defe--47bdcd": {
+    "data_unclear": false,
+    "first_step_existing": false,
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+    "model": "claude-haiku-5-5",
+    "need": "existing",
+    "reason": "Whether environment shapes defense and mobile-element gene content beyond phylogeny is decided by per-category gene-content distances against environment and tree distances, which the lakehouse pangenome tables support.",
+    "tables": [
+      "kbase.ke_pangenome.gene_cluster",
+      "kbase.ke_pangenome.bakta_annotations",
+      "kbase.ke_pangenome.alphaearth_embeddings_all_years",
+      "kbase.ke_pangenome.phylogenetic_tree_distance_pairs",
+      "kbase.ke_pangenome.genome",
+      "kbase.nmdc_arkin.cog_categories"
+    ]
+  },
+  "does-fitness-magnitude-not-condition-type-predict-gene-conse--6f2b48": {
+    "data_unclear": true,
+    "first_step_existing": false,
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+    "model": "claude-haiku-5-5",
+    "need": "existing",
+    "reason": "Whether fitness magnitude or condition class better tracks core status is decided by fitness and pangenome tables in the lakehouse, once fitness genes are mapped to pangenome gene clusters.",
+    "tables": [
+      "kescience.fitnessbrowser.gene",
+      "kescience.fitnessbrowser.experiment",
+      "kescience.fitnessbrowser.organism",
+      "kbase.ke_pangenome.gene_cluster",
+      "kbase.ke_pangenome.pangenome"
+    ]
+  },
+  "does-fitness-magnitude-predict-gene-conservation-better-than--41cec7": {
+    "data_unclear": true,
+    "first_step_existing": false,
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+    "model": "claude-haiku-5-5",
+    "need": "existing",
+    "reason": "Fitness magnitude versus condition class decides the hypothesis, needing per-gene fitness from Fitness Browser tables joined to pangenome core status.",
+    "tables": [
+      "kescience.fitnessbrowser.experiment",
+      "kescience.fitnessbrowser.gene",
+      "kescience.fitnessbrowser.organism",
+      "kbase.ke_pangenome.gene_cluster",
+      "kbase.ke_pangenome.pangenome"
+    ]
+  },
+  "does-gene-length-bias-explain-why-essential-genes-look-sligh--b3eee1": {
+    "data_unclear": true,
+    "first_step_existing": false,
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+    "model": "claude-haiku-5-5",
+    "need": "existing",
+    "reason": "Whether length, GC and annotation explain the essential-core link needs Fitness Browser essential calls joined to pangenome core status, which lakehouse tables can support.",
+    "tables": [
+      "kescience.fitnessbrowser.gene",
+      "kescience.fitnessbrowser.organism",
+      "kbaseincubator.fitness.essentiality",
+      "kbase.ke_pangenome.gene_cluster",
+      "kbase.ke_pangenome.gene_genecluster_junction",
+      "kbase.ke_pangenome.gtdb_species_clade"
+    ]
+  },
+  "does-genome-size-explain-other-apparent-gene-content-links-t--e34dfe": {
+    "data_unclear": true,
+    "first_step_existing": false,
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+    "model": "claude-haiku-5-5",
+    "need": "existing",
+    "reason": "Lakehouse genome and MicrobeAtlas sample tables can test whether genome size accounts for trait links to niche breadth, once trait gene calls and breadth scores are built.",
+    "tables": [
+      "kbase.ke_pangenome.gtdb_metadata",
+      "kbase.ke_pangenome.gtdb_species_clade",
+      "arkinlab.microbeatlas.sample_metadata",
+      "arkinlab.microbeatlas.enriched_metadata_gee"
+    ]
+  },
+  "does-heated-harvard-forest-mineral-soil-lose-metabolite-dive--84a845": {
+    "data_unclear": true,
+    "first_step_existing": false,
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+    "model": "claude-haiku-5-5",
+    "need": "existing",
+    "reason": "Whether heated Harvard Forest soil shows fewer metabolites and more pmo and icl/ms proteins is decided by joining NMDC metabolomics, omics file and biosample tables in the lakehouse.",
+    "tables": [
+      "kbase.nmdc_arkin.metabolomics_gold",
+      "kbase.nmdc_arkin.omics_files_table",
+      "nmdc.metadata.biosample_set",
+      "nmdc.metadata.data_generation_set"
+    ]
+  },
+  "does-labile-carbon-turn-lignin-enrichments-into-copiotroph-c--954dc9": {
+    "data_unclear": false,
+    "first_step_existing": true,
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+    "model": "claude-haiku-5-5",
+    "need": "experiment",
+    "reason": "Whether enriched genera carry complete aromatic pathways can be checked in lakehouse pathway calls, but growth on aromatics needs new isolate assays.",
+    "tables": [
+      "kbase.ke_pangenome.gapmind_pathways",
+      "kbase.ke_pangenome.gtdb_taxonomy_r214v1",
+      "kbase.ke_pangenome.genome"
+    ]
+  },
+  "does-lipid-a-loss-stabilize-sphingolipid-transport-proteins--102ab4": {
+    "data_unclear": false,
+    "first_step_existing": false,
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+    "model": "claude-haiku-5-5",
+    "need": "experiment",
+    "reason": "Deciding the hypothesis needs replicated outer membrane proteomics and protein half-life measurements from the rescued strain, which only new lab work can supply.",
+    "tables": []
+  },
+  "does-ndh-2-presence-predict-complex-i-dispensability-once-mi--40db4c": {
+    "data_unclear": true,
+    "first_step_existing": false,
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+    "model": "claude-haiku-5-5",
+    "need": "existing",
+    "reason": "Whether NDH-2 presence predicts Complex I dispensability needs NDH-2 and Complex I annotation calls joined to per-substrate fitness across Fitness Browser and pangenome organisms, which the lakehouse tables may support.",
+    "tables": [
+      "kescience.fitnessbrowser.keggmember",
+      "kescience.fitnessbrowser.besthitkegg",
+      "kescience.fitnessbrowser.gene",
+      "kbase.ke_pangenome.eggnog_mapper_annotations",
+      "kbase.ke_pangenome.gene_cluster"
+    ]
+  },
+  "does-pangenome-openness-reflect-opportunistic-gene-transfer--f6816a": {
+    "data_unclear": true,
+    "first_step_existing": false,
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+    "model": "claude-haiku-5-5",
+    "need": "existing",
+    "reason": "Whether mobile-element and defense content predicts species openness beyond environment and phylogeny is decided by per-species counts from the lakehouse pangenome, gene cluster and annotation tables.",
+    "tables": [
+      "kbase.ke_pangenome.pangenome",
+      "kbase.ke_pangenome.gene_cluster",
+      "kbase.ke_pangenome.bakta_annotations",
+      "kbase.ke_pangenome.ncbi_env"
+    ]
+  },
+  "does-prophage-proximity-mark-mobilized-resistance-genes-only--b8e0ea": {
+    "data_unclear": true,
+    "first_step_existing": false,
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+    "model": "claude-haiku-5-5",
+    "need": "existing",
+    "reason": "The hypothesis turns on boundary-based proximity to prophages, which the lakehouse AMR and mobilome tables can test once pangenome gene coordinates are joined.",
+    "tables": [
+      "kbase.ke_pangenome.bakta_amr",
+      "kescience.mgnify.gene_mobilome",
+      "kescience.mgnify.gene_amr",
+      "kbase.ke_pangenome.gtdb_taxonomy_r214v1"
+    ]
+  },
+  "does-pseudomonas-fw300-n2e3-release-tryptophan-to-feed-or-si--f6246b": {
+    "data_unclear": true,
+    "first_step_existing": true,
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+    "model": "claude-haiku-5-5",
+    "need": "experiment",
+    "reason": "Whether tryptophan leaves the cell and feeds a neighbor is decided by a new co-culture and supernatant measurement; lakehouse gene-to-step mapping comes first.",
+    "tables": [
+      "kbase.ke_pangenome.gapmind_pathways",
+      "kescience.fitnessbrowser.gene",
+      "kescience.fitnessbrowser.experiment"
+    ]
+  },
+  "does-study-identity-not-environment-explain-eukaryotic-read--1e0601": {
+    "data_unclear": true,
+    "first_step_existing": false,
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+    "model": "claude-haiku-5-5",
+    "need": "existing",
+    "reason": "Lakehouse NMDC GOTTCHA2 runs joined to biosample and study metadata can test the hypothesis; a many-study eukaryotic-fraction source is not shown in the catalog.",
+    "tables": [
+      "nmdc.results.gottcha2_classification_report",
+      "nmdc.metadata.biosample_set",
+      "nmdc.metadata.biosample_set_associated_studies",
+      "nmdc.metadata.study_set"
+    ]
+  },
+  "does-the-clinical-excess-of-resistance-gene-clusters-survive--f76ccf": {
+    "data_unclear": true,
+    "first_step_existing": false,
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+    "model": "claude-haiku-5-5",
+    "need": "existing",
+    "reason": "Pangenome isolation metadata and MGnify resistance annotations in the KBase Data Lakehouse can decide this, after new cluster counting and genus-matched comparison.",
+    "tables": [
+      "kbase.ke_pangenome.gtdb_species_clade",
+      "kbase.ke_pangenome.ncbi_env",
+      "kescience.mgnify.gene_amr",
+      "kescience.mgnify.species"
+    ]
+  },
+  "does-transposon-disruption-measure-partial-function-toleranc--1cb831": {
+    "data_unclear": true,
+    "first_step_existing": false,
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+    "model": "claude-haiku-5-5",
+    "need": "experiment",
+    "reason": "Whether knockdowns give graded rather than lethal growth defects needs new CRISPRi strains; the lakehouse catalog shows no ADP1 insertion-position data.",
+    "tables": []
+  },
+  "is-acinetobacter-adp1-respiratory-wiring-set-by-nadh-flux-ra--5ee189": {
+    "data_unclear": true,
+    "first_step_existing": true,
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+    "model": "claude-haiku-5-5",
+    "need": "experiment",
+    "reason": "Deciding the hypothesis needs new ADP1 NDH-2 and Complex I deletion growth and NADH/NAD+ assays; lakehouse fitness orthologs can first narrow comparison organisms.",
+    "tables": [
+      "kescience.fitnessbrowser.ortholog",
+      "kescience.fitnessbrowser.gene"
+    ]
+  },
+  "is-apparent-serine-auxotrophy-in-desulfovibrio-vulgaris-geno--30080f": {
+    "data_unclear": false,
+    "first_step_existing": true,
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+    "model": "claude-haiku-5-5",
+    "need": "experiment",
+    "reason": "Only a new serine-omission growth measurement in D. vulgaris can decide whether it grows without serine; lakehouse fitness and GapMind data narrow the candidate genes first.",
+    "tables": [
+      "kescience.fitnessbrowser.gene",
+      "kescience.fitnessbrowser.experiment",
+      "kescience.fitnessbrowser.seedannotation",
+      "kbase.ke_pangenome.gapmind_pathways"
+    ]
+  },
+  "is-biosynthetic-self-sufficiency-in-deep-subsurface-bacteria--9660f6": {
+    "data_unclear": true,
+    "first_step_existing": false,
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+    "model": "claude-haiku-5-5",
+    "need": "existing",
+    "reason": "Whether subsurface genomes exceed soil congeners in pathway completeness at matched quality is decidable from KBase Data Lakehouse GapMind and MGnify tables, provided biome labels identify subsurface genomes.",
+    "tables": [
+      "kbase.ke_pangenome.gapmind_pathways",
+      "kbase.ke_pangenome.gtdb_metadata",
+      "kescience.mgnify.genome",
+      "kescience.mgnify.species",
+      "kescience.mgnify.genome_kegg_pathway",
+      "refdata.jgi_gem.mag_environment"
+    ]
+  },
+  "is-caulobacter-lipid-a-loss-rescue-driven-by-lipid-flux-rath--70fffe": {
+    "data_unclear": false,
+    "first_step_existing": false,
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+    "model": "claude-haiku-5-5",
+    "need": "experiment",
+    "reason": "Whether the sphingolipid pool is maintained in the rescued Caulobacter strain needs new targeted lipidomics measurements; the lakehouse catalog does not show these strains' lipids.",
+    "tables": []
+  },
+  "is-deep-clay-sulfate-reduction-a-bacillota-b-lineage-trait-o--9a9810": {
+    "data_unclear": true,
+    "first_step_existing": false,
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+    "model": "claude-haiku-5-5",
+    "need": "existing",
+    "reason": "Genus-level sulfate-reduction gene carriage across clay and non-clay Bacillota_B genomes in the lakehouse would bear on the hypothesis, but the five deep-clay genomes limit what contrasts can show.",
+    "tables": [
+      "kbase.ke_pangenome.gapmind_pathways",
+      "kbase.ke_pangenome.gtdb_taxonomy_r214v1",
+      "kbase.ke_pangenome.genome",
+      "kbase.ke_pangenome.ncbi_env"
+    ]
+  },
+  "is-environment-linked-gene-content-structure-genus-scale-rat--9462f0": {
+    "data_unclear": false,
+    "first_step_existing": false,
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+    "model": "claude-haiku-5-5",
+    "need": "existing",
+    "reason": "Proposed analysis: whether environment predicts gene content better between genera than within genera, using isolation metadata joined to GapMind pathway profiles in the lakehouse.",
+    "tables": [
+      "kbase.ke_pangenome.gapmind_pathways",
+      "kbase.ke_pangenome.ncbi_env",
+      "kbase.ke_pangenome.gtdb_taxonomy_r214v1",
+      "kbase.ke_pangenome.genome",
+      "kbase.ke_pangenome.gtdb_species_clade"
+    ]
+  },
+  "is-high-mag-novelty-in-alkaline-soils-real-biology-or-a-refe--235425": {
+    "data_unclear": true,
+    "first_step_existing": false,
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+    "model": "claude-haiku-5-5",
+    "need": "existing",
+    "reason": "Whether novelty tracks reference gaps can be decided on lakehouse GTDB-Tk nearest-reference ANI and biosample pH, adding SPIRE genomes as references.",
+    "tables": [
+      "nmdc.results.gtdbtk_bacterial_summary",
+      "nmdc.metadata.biosample_set",
+      "refdata.spire.genome_metadata",
+      "kbase.nmdc_neon.neon_mag_catalog",
+      "kbase.nmdc_mags.mag_catalog",
+      "refdata.smag.mag_quality_taxonomy"
+    ]
+  },
+  "is-the-accessory-excess-of-multi-copy-adaptive-genes-mostly--a5e7df": {
+    "data_unclear": true,
+    "first_step_existing": false,
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+    "model": "claude-haiku-5-5",
+    "need": "existing",
+    "reason": "Whether transposon-linked clusters explain the accessory multi-copy excess is decided by recomputing copy counts from the lakehouse cluster and domain tables.",
+    "tables": [
+      "kbase.ke_pangenome.gene_cluster",
+      "kbase.ke_pangenome.interproscan_domains",
+      "kbase.ke_pangenome.genome",
+      "kbase.ke_pangenome.gtdb_species_clade"
+    ]
+  },
+  "is-the-adp1-growth-phenotype-landscape-continuous-because-de--f79277": {
+    "data_unclear": true,
+    "first_step_existing": false,
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+    "model": "claude-haiku-5-5",
+    "need": "existing",
+    "reason": "Continuity versus organism effects needs ADP1 growth profiles set against Fitness Browser organisms; the ADP1 matrix is not shown in the catalog.",
+    "tables": [
+      "kescience.fitnessbrowser.experiment",
+      "kescience.fitnessbrowser.gene",
+      "kescience.fitnessbrowser.specog"
+    ]
+  },
+  "is-the-environmental-isolate-versus-human-associated-skew-in--55984f": {
+    "data_unclear": false,
+    "first_step_existing": false,
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+    "model": "claude-haiku-5-5",
+    "need": "existing",
+    "reason": "Whether the skew hides an ecotype signal needs lakehouse genome sets with and without embeddings, joined to isolation-source metadata, then reweighted to the full genome set.",
+    "tables": [
+      "kbase.ke_pangenome.alphaearth_embeddings_all_years",
+      "kbase.ke_pangenome.ncbi_env",
+      "kbase.ke_pangenome.gtdb_metadata"
+    ]
+  },
+  "is-the-uranium-signal-in-caulobacter-and-herbaspirillum-abun--5b6957": {
+    "data_unclear": true,
+    "first_step_existing": false,
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+    "model": "claude-haiku-5-5",
+    "need": "existing",
+    "reason": "Whether the uranium link survives pH control is decided by MicrobeAtlas pH placement and Oak Ridge genus-uranium analyses, which need geochemistry the catalog does not show.",
     "tables": [
       "arkinlab.microbeatlas.otu_counts_long",
       "arkinlab.microbeatlas.enriched_metadata_gee",
       "arkinlab.microbeatlas.otu_metadata"
     ]
   },
-  "is-acquired-resistance-spread-by-repeated-gene-gain-rather-t--e32cad": {
-    "data_unclear": false,
-    "first_step_existing": false,
-    "input": "78ffa7f522c4ce459101501c1e4b5bee75ee11c9e0f3a15cfc31854a8778c0ba",
-    "model": "claude-haiku-5-5",
-    "need": "existing",
-    "reason": "Ancestral gain counts for resistance and non-resistance accessory gene clusters, from species trees and gene-cluster membership in the KBase Data Lakehouse, decide it.",
-    "tables": [
-      "kbase.ke_pangenome.phylogenetic_tree",
-      "kbase.ke_pangenome.bakta_amr",
-      "kbase.ke_pangenome.gene_genecluster_junction",
-      "kbase.ke_pangenome.gene_cluster",
-      "kbase.ke_pangenome.genome",
-      "kbase.ke_pangenome.gtdb_species_clade"
-    ]
-  },
-  "is-crohn-s-linked-e-coli-a-siderophore-and-genotoxin-subset--374905": {
-    "data_unclear": true,
-    "first_step_existing": true,
-    "input": "affd1cbd85a010a16be953e40d4a092d3142223883bfa7d5cfbdba68a9274e2f",
-    "model": "claude-haiku-5-5",
-    "need": "experiment",
-    "reason": "Whether cluster-positive carriers differ from cluster-negative ones needs patient-matched genotyping of isolates or stool, which the lakehouse catalog did not show.",
-    "tables": [
-      "phagefoundry.escherichia_genome_browser.browser_gene",
-      "phagefoundry.escherichia_genome_browser.browser_genome"
-    ]
-  },
-  "is-growth-predictable-from-gene-content-only-where-a-whole-c--886042": {
+  "which-anaerobic-pathways-escape-cultivation-beyond-what-geno--1f0842": {
     "data_unclear": true,
     "first_step_existing": false,
-    "input": "8964fb2ff1ed48afc40c3fd8fefb948359ca926e4a387646ef08eb5c93adaf01",
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
     "model": "claude-haiku-5-5",
     "need": "existing",
-    "reason": "Deciding whether pathway-only models match full gene-content models needs genome-matched growth calls, GapMind pathway scores and eggNOG annotations, all in the catalog; overlap and other conditions remain unshown.",
+    "reason": "Isolate KO and GapMind pathway tables can test the gaps within size and phylum groups, but the subsurface MAG KO source is not shown in the catalog.",
     "tables": [
-      "globalusers.carbon_source_phenotypes.phenotype_data_table",
+      "enigma.genome_depot_enigma.browser_protein_kegg_orthologs",
+      "enigma.genome_depot_enigma.browser_genome",
       "kbase.ke_pangenome.gapmind_pathways",
-      "kbase.ke_pangenome.eggnog_mapper_annotations"
-    ]
-  },
-  "is-lanmodulin-an-ancient-methylotroph-lineage-tool-or-a-lant--6f5a5e": {
-    "data_unclear": true,
-    "first_step_existing": true,
-    "input": "e3aa2f47719fd50672e36b34ff79863dff13ba21f71f9cc8790b7dc8ce579451",
-    "model": "claude-haiku-5-5",
-    "need": "experiment",
-    "reason": "Lanthanide handling after lanmodulin deletion needs a lab experiment; annotation and cluster tables may first help identify xoxF-lacking carriers, but gene positions are unshown.",
-    "tables": [
-      "kbase.ke_pangenome.bakta_annotations",
-      "kbase.ke_pangenome.gene_genecluster_junction",
-      "kbase.ke_pangenome.gene",
-      "kbase.ke_pangenome.genome",
       "kbase.ke_pangenome.gtdb_taxonomy_r214v1"
     ]
   },
-  "is-smooth-module-free-gene-importance-an-acinetobacter-trait--d2a672": {
+  "why-are-core-genes-more-often-beneficial-to-delete-than-acce--af9787": {
     "data_unclear": true,
-    "first_step_existing": true,
-    "input": "7b0fc83bafda077fcb4f7f78dbad7e382fa875a487eadb8be8abc795e8fa7af2",
+    "first_step_existing": false,
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
     "model": "claude-haiku-5-5",
-    "need": "experiment",
-    "reason": "Deciding the hypothesis needs new barcoded ADP1 mutant measurements; a lakehouse analysis of carbon-source experiment metadata first narrows the matched comparison.",
+    "need": "existing",
+    "reason": "The lakehouse fitness and pangenome tables can decide whether the core excess survives matching on subsystem, depth and experiment count; the gene-to-cluster join must be built.",
     "tables": [
-      "kescience.fitnessbrowser.experiment"
-    ]
-  },
-  "is-the-cost-of-dispensable-genes-carried-by-whole-mobile-isl--543e3e": {
-    "data_unclear": true,
-    "first_step_existing": true,
-    "input": "0c3e0b9eee1b9c0de2e89dfa1b586eecd2f753e4de22bff87f71b0dd9795441b",
-    "model": "claude-haiku-5-5",
-    "need": "experiment",
-    "reason": "The whole-element versus single-gene growth comparison needs new deletion measurements, after lakehouse gene coordinates and fitness narrow which islands to test.",
-    "tables": [
-      "kescience.fitnessbrowser.gene",
-      "kescience.fitnessbrowser.seedannotation",
+      "kescience.fitnessbrowser.genefitness",
       "kescience.fitnessbrowser.seedroles",
       "kescience.fitnessbrowser.experiment",
-      "kescience.fitnessbrowser.cofit",
-      "kescience.fitnessbrowser.conservedcofit",
-      "kescience.fitnessbrowser.fitbyexp_btheta"
+      "kbase.ke_pangenome.gene_cluster"
     ]
   },
-  "is-the-link-between-polyhydroxybutyrate-genes-and-variable-h--eb5075": {
+  "why-are-truly-dark-genes-less-often-stress-responsive-than-a--c05dd7": {
     "data_unclear": true,
     "first_step_existing": false,
-    "input": "36c02ce0ef27696974e74856f12aa14abc4750dcf8a08e9572f420d622b0c712",
+    "input": "kb:20261130-034732-f6384e-records-bb876b7f76",
     "model": "claude-haiku-5-5",
     "need": "existing",
-    "reason": "Carrier and non-carrier genomes within shared genera in the KBase Data Lakehouse hold the annotations, habitat coordinates and genome size needed to decide the hypothesis.",
-    "tables": [
-      "kbase.ke_pangenome.eggnog_mapper_annotations",
-      "kbase.ke_pangenome.gene",
-      "kbase.ke_pangenome.gene_genecluster_junction",
-      "kbase.ke_pangenome.gene_cluster",
-      "kbase.ke_pangenome.genome",
-      "kbase.ke_pangenome.gtdb_taxonomy_r214v1",
-      "kbase.ke_pangenome.alphaearth_embeddings_all_years",
-      "kbase.ke_pangenome.gtdb_metadata"
-    ]
-  },
-  "is-the-shared-metal-and-salt-gene-set-an-osmotic-response-ra--7efaee": {
-    "data_unclear": true,
-    "first_step_existing": false,
-    "input": "8fa8feacc4326fef1c721398a33a6db45eb35f740479077c64821fd2bd441231",
-    "model": "claude-haiku-5-5",
-    "need": "existing",
-    "reason": "The hypothesis is decided by fitness scores across organisms under sodium, potassium, choline and non-ionic osmolyte experiments, which the Fitness Browser tables can supply.",
+    "reason": "Fitness Browser experiment, gene and specog tables with pangenome clusters may test the hypothesis, but the catalog does not show operon-neighbour structure, so it must be derived.",
     "tables": [
       "kescience.fitnessbrowser.experiment",
+      "kescience.fitnessbrowser.gene",
       "kescience.fitnessbrowser.specog",
-      "kescience.fitnessbrowser.specificphenotype",
-      "kescience.fitnessbrowser.gene"
+      "kbase.ke_pangenome.gene_cluster"
     ]
   },
-  "is-xoxf-in-non-methylotrophs-a-methanol-enzyme-or-a-general--125baa": {
-    "data_unclear": false,
-    "first_step_existing": true,
-    "input": "fe1d94e66cde8b0e0171fd9db9aaa938a60765507ff19cf56c601515a1e4b7d4",
+  "why-do-cofitness-modules-of-wider-organism-span-show-no-high--172d00": {
+    "data_unclear": true,
+    "first_step_existing": false,
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
     "model": "claude-haiku-5-5",
-    "need": "experiment",
-    "reason": "Growth tests on methanol and other alcohols, with and without lanthanum, in carrier isolates decide it; lakehouse pathway annotations of xoxF carriers choose which to test.",
+    "need": "existing",
+    "reason": "Whether module breadth tracks conserved-gene share once core genes are set aside needs module assignments rebuilt and mapped to lakehouse pangenome clusters before testing.",
     "tables": [
-      "kbase.ke_pangenome.eggnog_mapper_annotations",
-      "kbase.ke_pangenome.bakta_annotations",
-      "kbase.ke_pangenome.gene_genecluster_junction",
-      "kbase.ke_pangenome.genome",
-      "kbase.ke_pangenome.gtdb_taxonomy_r214v1"
+      "kbase.ke_pangenome.gene_cluster",
+      "kescience.fitnessbrowser.gene",
+      "kescience.fitnessbrowser.ortholog"
     ]
   },
-  "might-buffered-respiratory-genes-not-sphingolipid-induction--c4aef4": {
+  "why-do-essential-metal-tolerance-genes-shift-toward-the-core--a10529": {
+    "data_unclear": true,
+    "first_step_existing": false,
+    "input": "kb:20261130-034732-f6384e-records-bb876b7f76",
+    "model": "claude-haiku-5-5",
+    "need": "existing",
+    "reason": "The KBase Data Lakehouse Fitness Browser and pangenome cluster tables could test whether the essential-metal core gap survives without non-metal-important genes, once the gene-to-cluster mapping is built.",
+    "tables": [
+      "kescience.fitnessbrowser.experiment",
+      "kescience.fitnessbrowser.gene",
+      "kescience.fitnessbrowser.organism",
+      "kbase.ke_pangenome.gene_cluster"
+    ]
+  },
+  "why-does-controlling-for-genome-count-strengthen-some-pangen--853b6c": {
+    "data_unclear": true,
+    "first_step_existing": false,
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+    "model": "claude-haiku-5-5",
+    "need": "existing",
+    "reason": "Whether depth-sensitive and depth-independent predictors shift under fixed genome counts is decided by recomputing species openness and rare-cluster fractions across the lakehouse pangenome tables.",
+    "tables": [
+      "kbase.ke_pangenome.pangenome",
+      "kbase.ke_pangenome.gtdb_species_clade",
+      "kbase.ke_pangenome.gtdb_metadata",
+      "kescience.mgnify.pangenome_stats"
+    ]
+  },
+  "why-does-nucleotide-composition-track-isolation-source-in-sp--1cd212": {
     "data_unclear": false,
     "first_step_existing": false,
-    "input": "256b2c8a7b9f8387f0f4bc864986e277b9940464b1c1708a67cf6448dc251c03",
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
     "model": "claude-haiku-5-5",
-    "need": "experiment",
-    "reason": "Only new strain construction, viability scoring and lipidomics under low oxygen and iron limitation can decide whether the operon is required.",
-    "tables": []
+    "need": "existing",
+    "reason": "Overlap of GC-responsive species with environment-signal species, and recombination proxies from gene-cluster and ANI data in the lakehouse, decide this.",
+    "tables": [
+      "kbase.ke_pangenome.gtdb_metadata",
+      "kbase.ke_pangenome.genome_ani",
+      "kbase.ke_pangenome.ncbi_env",
+      "kbase.ke_pangenome.gene_cluster",
+      "kbase.ke_pangenome.alphaearth_embeddings_all_years"
+    ]
+  },
+  "why-does-tryptophan-pathway-completeness-predict-ipdc-carria--094491": {
+    "data_unclear": true,
+    "first_step_existing": false,
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+    "model": "claude-haiku-5-5",
+    "need": "existing",
+    "reason": "Whether ipdC carriage tracks tryptophan uptake or biosynthesis in soil species is decided by pangenome gene calls, GapMind tryptophan pathway scores, and genus-level metadata in the lakehouse.",
+    "tables": [
+      "kbase.ke_pangenome.gapmind_pathways",
+      "kbase.ke_pangenome.eggnog_mapper_annotations",
+      "kbase.ke_pangenome.gtdb_species_clade",
+      "kbase.ke_pangenome.ncbi_env"
+    ]
   }
 }

@@ -1,0 +1,88 @@
+{
+ "sections": {
+  "caveats": {
+   "claims": {
+    "t4ss_cazy_environmental_hgt:n0": "edit",
+    "t4ss_cazy_environmental_hgt:n18": "edit",
+    "truly_dark_genes:n90": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "t4ss_cazy_environmental_hgt:n0": "edit",
+    "t4ss_cazy_environmental_hgt:n18": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "phylogenetic-evidence-for-cross-phylum-transfer": {
+   "claims": {
+    "t4ss_cazy_environmental_hgt:n10": "edit",
+    "t4ss_cazy_environmental_hgt:n14": "edit",
+    "t4ss_cazy_environmental_hgt:n20": "edit",
+    "t4ss_cazy_environmental_hgt:n21": "edit",
+    "t4ss_cazy_environmental_hgt:n22": "edit",
+    "t4ss_cazy_environmental_hgt:n23": "edit",
+    "t4ss_cazy_environmental_hgt:n24": "edit",
+    "t4ss_cazy_environmental_hgt:n26": "edit",
+    "t4ss_cazy_environmental_hgt:n27": "edit",
+    "t4ss_cazy_environmental_hgt:n28": "edit",
+    "t4ss_cazy_environmental_hgt:n29": "edit",
+    "t4ss_cazy_environmental_hgt:n30": "edit",
+    "t4ss_cazy_environmental_hgt:n40": "edit",
+    "t4ss_cazy_environmental_hgt:n8": "edit",
+    "t4ss_cazy_environmental_hgt:n9": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "prevalence-and-co-localisation": {
+   "claims": {
+    "t4ss_cazy_environmental_hgt:n1": "edit",
+    "t4ss_cazy_environmental_hgt:n14": "edit",
+    "t4ss_cazy_environmental_hgt:n3": "edit",
+    "t4ss_cazy_environmental_hgt:n32": "edit",
+    "t4ss_cazy_environmental_hgt:n33": "edit",
+    "t4ss_cazy_environmental_hgt:n34": "edit",
+    "t4ss_cazy_environmental_hgt:n4": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "which-transfer-mechanism": {
+   "claims": {
+    "gene_function_ecological_agora:n1352": "edit",
+    "oak_ridge_cultivation_gap:n93": "edit",
+    "phb_granule_ecology:n129": "edit",
+    "t4ss_cazy_environmental_hgt:n12": "edit",
+    "t4ss_cazy_environmental_hgt:n15": "edit",
+    "t4ss_cazy_environmental_hgt:n16": "edit",
+    "t4ss_cazy_environmental_hgt:n17": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

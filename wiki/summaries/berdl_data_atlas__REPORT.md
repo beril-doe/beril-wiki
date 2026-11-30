@@ -1,230 +1,320 @@
 ---
 type: "Summary"
-description: "Summary of the BERDL Data Atlas project, which inventories the KBase Data Lakehouse's tables, agency and topic coverage, cross-tenant join bridges, realized project use, and a sample-validated FitnessBrowser-to-AlphaFold join."
+description: "Summary of the project BERDL Data Atlas — Inventory, Topic Map, and Cross-Reference Synergies."
 doc_type: "short"
 full_text: "sources/berdl_data_atlas__REPORT.md"
 ---
 # BERDL Data Atlas — Inventory, Topic Map, and Cross-Reference Synergies
 
-## Overview
-
-The BERDL Data Atlas inventories the KBase Data Lakehouse. That platform holds 1,740 deduplicated tables across 119 databases, 17 tenants (the data-owning namespaces), and 10 funding agencies or programs. It covers 17 biological topics, with billion-row biological datasets on one Spark cluster. The atlas maps data volumes, agency and topic coverage, 536 schema-level cross-tenant bridges defined by 29 canonical join keys, and realized use across 66 BERIL projects. It also identifies five high-leverage unused bridges. It sample-validates one of them, UC1, a structural fitness atlas joining FitnessBrowser to AlphaFold through SwissProt best hits. [src: berdl_data_atlas]
-
-This is a meta-atlas project, a catalog of data systems rather than a test of biological hypotheses. Its literature references are canonical citations for the data systems being catalogued. They should not be read as support for any biological effect proposed in its use cases. [src: berdl_data_atlas]
-
-The report describes several deliverables as firsts. One is a comprehensive, machine-readable catalog of the KBase Data Lakehouse (`table_topic_map.csv`) with tenant, agency, program, and biological-topic provenance. Another is a cross-tenant linkage atlas, mapping 29 canonical keys to 536 schema-level bridges, that shows which biological IDs bridge which tenant/topic cells. A third is a realized-versus-theoretical bridge overlay that surfaces the 51 cross-tenant BERIL projects and identifies which high-leverage bridges remain unused. A fourth is a per-entity-class depth inventory of 65 headline tables, counted with `COUNT(*)` or `COUNT(DISTINCT)`, that presents the platform's billion-row biological mass in audience-readable units. The last is UC1, described as the first sample-validated synergy use case, with a corrected, executable join recipe and live-cluster coverage statistics. [src: berdl_data_atlas]
+This report asks what the KBase Data Lakehouse holds, who funds it, how its tenants connect, and how much of that connection BERIL projects already use. It finds a broad and deep platform with 1,740 deduplicated tables across 119 databases, 17 tenants and 10 funding agencies or programs. It also finds 536 schema-level cross-tenant bridges, and five high-leverage bridges had zero realized use at audit time. The evidence is direct counting and a schema scan. Only one use case, the structural fitness atlas (UC1), was checked against live data. [src: berdl_data_atlas]
 
 ## Key Findings
 
-### Billion-row biological depth
+### The platform is broad and deep, and DOE funds most of it
 
-The atlas queried 65 curated headline tables on the live cluster. They show the platform to be simultaneously deep across genomes, genes, proteins, structures, phenotype/fitness, samples, community profiles, mass spec, viruses, biochemistry, ontology, environment, and literature. The single largest entity table is `kbase_ke_pangenome.gene` at 1,011,650,903 rows (~3.4K genes × 293K genomes). [src: berdl_data_atlas]
+The inventory and the row counts together show a platform with depth across many biological dimensions. The headline tables span genomes, genes, proteins, structures, fitness, samples, mass spec, viruses and literature. Examples are about 1.01 B pangenome genes, 241M AlphaFold predicted structures, 75M metatranscriptomic abundance rows and 40M PubMed records. DOE accounts for about 78% of tables, and DOE-BER is the only agency that covers all 15 biological topics. Other collections are narrow: PhageFoundry is a mono-topic DOE BRaVE collection, and the report's Limitations section corrects its originally inferred Defense / HHS funding. The evidence is direct counting. It is strong for the tables counted. Two tenants, evaluation and lambda, remain unmapped to agencies. [src: berdl_data_atlas] See [[concepts/entity-class-depth-and-data-volume-of-a-biological-data-platform]] and [[concepts/funding-agency-and-topic-coverage-of-a-shared-data-platform]].
 
-Genomes, pangenomes and clusters include:
-- 293,059 KBase ke_pangenome genomes
-- 27,690 GTDB species clades / pangenomes
-- 132.5M gene clusters
-- 1,011,650,903 KBase pangenome genes
-- 1,158,553 SPIRE MAGs (metagenome-assembled genomes) and 52,515 JGI GEM-MAGs in refdata
-- 3,110 ENIGMA depot genomes (6,705 ENIGMA SDT genomes)
-- 4,923 PROTECT MIND genomes
-- ~1,950 PhageFoundry host genomes across 5 host species [src: berdl_data_atlas]
+### Many joins are possible in the schema, but only UC1 is validated
 
-Proteins and structures include 215,130,942 UniProt proteins. UniRef clusters (2026-01) number 475,217,233 for UniRef100, 188,848,220 for UniRef90, and 60,315,044 for UniRef50. The inventory also holds 241,070,489 AlphaFold predicted structures and ~253K PDB experimental structures. [src: berdl_data_atlas]
+A schema scan of 29 canonical join keys found 536 cross-tenant bridges. This shows that the schema admits joins. It does not show that the values overlap, and that has been established only for UC1. The `genome_id` key also means different things in KBase, NCBI and MAG pipelines. UC1 joins FitnessBrowser to AlphaFold. The proposed recipe needed correction, because FitnessBrowser exposes (orgId, locusId), not protein_id. The corrected join gives 55,454 genes across 48 organisms with both fitness data and an AlphaFold model. [src: berdl_data_atlas] The strength here is a sample validation. See [[concepts/join-key-validity-and-identifier-format-mismatches]] and [[concepts/structure-fitness-integration-of-mutant-fitness-data-with-predicted-protein-structures]].
 
-Phenotype, fitness and growth data include:
-- 27,410,721 FitnessBrowser per-gene fitness measurements across 7,552 experiments and 228,709 genes
-- 97,334 BacDive strain phenotype profiles
-- 57,302 carbon-source phenotype measurements
-- 10,744 Web of Microbes growth observations across 37 organisms [src: berdl_data_atlas]
+### Realized use is concentrated, and high-leverage bridges are untapped
 
-Field samples and environmental data include the items below. Here an OTU (operational taxonomic unit) is a cluster of similar 16S sequences, and an ASV (amplicon sequence variant) is an exact, error-corrected amplicon sequence.
-- 463,972 MicrobeAtlas 16S samples (98,919 OTUs, 260,831,135 OTU-count rows)
-- 114,943 USGS produced-water samples
-- 16,640 NMDC biosamples
-- 5,438 NETL produced-water DNA samples
-- 4,346 ENIGMA SDT samples plus 579 ENIGMA DDT measurement "bricks"
-- 2,371 Planet Microbe samples
-- 218,510 ENIGMA SDT ASVs
+The audit found 77% (51/66) of BERIL projects spanning multiple tenants. Use is concentrated on the kbase × kescience axis, with 36 projects. Five bridges had zero realized use at audit time. They include kescience ↔ refdata (12 keys, including AlphaFold IDs), kbase ↔ refdata (11 keys) and nmdc ↔ refdata (9 keys). The proposed use cases UC2 and UC4 build on enigma ↔ phagefoundry and nmdc ↔ protect. These cases are untested proposals. The audit reads READMEs only, so its counts are lower bounds. [src: berdl_data_atlas] See [[concepts/realized-versus-theoretical-cross-collection-data-reuse]] and [[concepts/untapped-cross-program-synergy-use-cases-for-environmental-and-clinical-microbiology]].
+
+## Data volume and depth across biological entity classes
+
+The report counts rows in 65 curated headline tables on the live cluster. It finds the KBase Data Lakehouse both broad and deep: 1,740 deduplicated tables across 119 databases, 17 tenants and 10 funding agencies or programs, spanning 17 biological topics. [src: berdl_data_atlas] The evidence is direct row counting (COUNT(*) for most tables), with the limits noted at the end. See also [[concepts/entity-class-depth-and-data-volume-of-a-biological-data-platform]].
+
+### Overall breadth and depth
+
+The report describes the platform as simultaneously broad (17 tenants, 10 funding programs, 17 topics) and deep (billion-row gene records, hundreds of millions of protein clusters, hundred-million-row community profile tables, tens of millions of fitness measurements). It also says the 65 headline tables show depth across genomes, genes, proteins, structures, phenotype/fitness, samples, community profiles, mass spec, viruses, biochemistry, ontology, environment and literature. It claims this is the first per-entity-class depth inventory. Reference layers for biochemistry, mass spec, growth phenotype, viral genomes and environmental embeddings are queryable from one Spark cluster. [src: berdl_data_atlas]
+
+### Genomes, pangenomes and genes
+
+The largest entity table is kbase_ke_pangenome.gene, with 1,011,650,903 rows (~3.4K genes × 293K genomes). [src: berdl_data_atlas] The report's counts for this class are below.
+
+- 293,059 KBase ke_pangenome genomes [src: berdl_data_atlas]
+- 27,690 GTDB species clades / pangenomes [src: berdl_data_atlas]
+- 132.5M gene clusters [src: berdl_data_atlas]
+- 1,011,650,903 KBase pangenome genes [src: berdl_data_atlas]
+
+Other genome collections:
+
+- refdata holds 1,158,553 SPIRE MAGs and 52,515 JGI GEM-MAGs. [src: berdl_data_atlas]
+- The inventory lists 3,110 ENIGMA depot genomes (6,705 ENIGMA SDT genomes), 4,923 PROTECT MIND genomes, and ~1,950 PhageFoundry host genomes across 5 host species. [src: berdl_data_atlas]
+
+### Proteins and structures
+
+The inventory lists 215,130,942 UniProt proteins. Cluster counts (2026-01) are 475,217,233 UniRef100, 188,848,220 UniRef90 and 60,315,044 UniRef50. It also lists 241,070,489 AlphaFold predicted structures and ~253K PDB experimental structures. [src: berdl_data_atlas]
+
+### Phenotype, fitness and growth
+
+FitnessBrowser holds 27,410,721 per-gene fitness measurements across 7,552 experiments and 228,709 genes. The inventory also lists 97,334 BacDive strain phenotype profiles and 57,302 carbon-source phenotype measurements. Web of Microbes has 10,744 growth observations across 37 organisms. [src: berdl_data_atlas]
+
+### Samples, environment and community data
+
+MicrobeAtlas has 463,972 16S samples, 98,919 OTUs and 260,831,135 OTU-count rows. [src: berdl_data_atlas] Other sample and environment layers:
+
+- 114,943 USGS produced-water samples [src: berdl_data_atlas]
+- 16,640 NMDC biosamples [src: berdl_data_atlas]
+- 5,438 NETL produced-water DNA samples [src: berdl_data_atlas]
+- 4,346 ENIGMA SDT samples [src: berdl_data_atlas]
+- 579 ENIGMA DDT measurement 'bricks' [src: berdl_data_atlas]
+- 2,371 Planet Microbe samples [src: berdl_data_atlas]
+- 218,510 ENIGMA SDT ASVs [src: berdl_data_atlas]
 - 83,287 AlphaEarth environment embeddings indexed to KBase genomes [src: berdl_data_atlas]
 
-Community multi-omics include 75,119,498 metatranscriptomic abundance rows (NMDC GOLD). There are also 29,023,980 Kraken and 482,669 Gottcha taxonomic profile rows, and 9,928,244 NOM mass-spectrometry assignments. [src: berdl_data_atlas]
+For community multi-omics, NMDC GOLD has 75,119,498 metatranscriptomic abundance rows. The inventory lists 29,023,980 kraken and 482,669 gottcha taxonomic profile rows. It lists 9,928,244 NOM mass spec assignments. [src: berdl_data_atlas]
 
-Phage, virus and mobile-element data include 24,435,662 MetaVR and 15,677,623 IMG/VR viral sequence records in refdata. PhageFoundry adds 933,103 strain-modelling gene records. [src: berdl_data_atlas]
+### Viruses, biochemistry, ontology and literature
 
-Biochemistry, ontology and literature data include:
-- 56,012 ModelSEED reactions and 45,708 ModelSEED compounds
-- 17,783 Rhea reactions
-- 48,196 GO terms and 8,813 EC terms (NMDC integrated)
-- 255,096 PaperBLAST curated gene assignments
-- 39,994,988 PubMed article records [src: berdl_data_atlas]
+refdata holds 24,435,662 MetaVR and 15,677,623 IMG/VR viral sequence records. PhageFoundry has 933,103 strain-modelling gene records. For biochemistry, the inventory lists 56,012 ModelSEED reactions, 45,708 compounds and 17,783 Rhea reactions. The NMDC integrated collection has 48,196 GO terms and 8,813 EC terms. Literature holds 255,096 PaperBLAST curated genes and 39,994,988 PubMed article records. [src: berdl_data_atlas]
 
-### Agency and topic coverage
+### Rounded headline figures
 
-DOE accounts for approximately 78% of the KBase Data Lakehouse tables. Within that, DOE-BER contributes 63%, DOE BRaVE 14%, DOE/NSF 0.6%, and DOE-FE 0.4%. ARPA-H (PROTECT) contributes 4% and NSF (Planet Microbe) 3.5%. DOI (USGS) and the academic, multi, and user namespaces fill the rest. DOE-BER is the only agency covering all 15 biological topics. [src: berdl_data_atlas]
+The report's summary gives rounded figures. They are ~1.01 B pangenome genes (293K genomes / 27.7K species pangenomes / 132.5M gene clusters). They also give 475M UniRef100 + 189M UniRef90 + 60M UniRef50 clusters, 241M AlphaFold predicted structures, 261M MicrobeAtlas OTU-count rows, 75M metatranscriptomic abundance rows, 27.4M FitnessBrowser measurements and 40M PubMed records. [src: berdl_data_atlas]
 
-DOE-BER spans every topic (15/15). The report's topic-coverage passage calls Defense/HHS mono-topic, because its PhageFoundry tables are all `mobile_phage`. That label rests on an earlier inference. The report's Limitations say phagefoundry was first inferred as "likely" Defense/HHS and later user-corrected to DOE BRaVE, which is the attribution behind the 14% DOE BRaVE share. The Defense/HHS label should therefore be read as superseded. The mono-topic character of the PhageFoundry tables is unaffected. ARPA-H (PROTECT) spans 6 topics. NSF (Planet Microbe), DOE-FE (NETL), and DOI (USGS) are narrow in topic but cover unique sample types. Six topics are more than 75% single-owner, including `mobile_phage` (96% PhageFoundry), `pangenome` (79% KBase), and `reference_protein` (78% refdata). Seven topics are cross-tenant, with the top tenant holding a share of 55% or less. `taxonomy` spans 12 tenants and has the broadest cross-tenant surface. The agency analysis counts 15 biological topics, while the catalog headline reports 17. The report does not reconcile the two counts. [src: berdl_data_atlas]
+### Limits on the counts
 
-The field_observational topic represents 40% of tables and is dominated by ENIGMA SDT/DDT structure. mobile_phage (PhageFoundry) represents 14%, fitness_phenotype 11%, and genome 6.4%. Every other primary topic is below 4%. Sixteen tables, or 0.9%, remain unclassified; all are personal scratch or one-off survey data. [src: berdl_data_atlas]
+- Most depth counts are COUNT(*) row totals. Only the canonical KBase genome count uses COUNT(DISTINCT genome_id). [src: berdl_data_atlas]
+- A pangenome gene row is one (genome, gene) pair, so 1.01B genes ≈ 293K genomes × ~3.4K genes per genome. [src: berdl_data_atlas] It is not a count of distinct genes.
+- The atlas does not deduplicate across tenants. [src: berdl_data_atlas] refdata and kbase may hold the same UniProt entries through different cluster indices. ENIGMA and the genome-depot tables share genome records with the ENIGMA SDT layer. [src: berdl_data_atlas] Counts from different tenants may therefore overlap.
 
-Tenants differ in topic breadth and topic entropy:
-- KBase: 10 topics, entropy 2.87; the most evenly cross-topic tenant and the biological reference hub
-- NMDC: 11 topics, entropy 2.61; the broadest coverage
-- PROTECT: 6 topics, entropy 2.37; described as punching above its size
-- KEScience: 11 topics, entropy 1.83; the knowledge-engine layer
-- ENIGMA: 5 topics, entropy 0.43; deep but narrow
-- PhageFoundry and USGS: mono-topic [src: berdl_data_atlas]
+## Funding agency and topic coverage of the lakehouse tenants
 
-### Cross-tenant linkage surface
+DOE funds most KBase Data Lakehouse tables, and DOE-BER is the only funder covering every biological topic. Topic ownership is concentrated, with a few tenants dominating several topics. Two tenant-to-agency mappings remain unverified. [src: berdl_data_atlas] See also [[concepts/funding-agency-and-topic-coverage-of-a-shared-data-platform]].
 
-The atlas scanned 29 canonical join keys across the catalog, covering genome, taxonomy, sample, annotation, pathway, biochemistry, protein, phage, literature, and KBase workspace relationships. From them it identifies 536 unordered cross-tenant bridges. The most widespread keys are sample_id (10 tenants), genome_id (9), ncbi_taxon_id (9), feature_id (9), and ec_number (8). The top bridges share up to 7 keys, including kbase.pathway with kescience.pathway, and kescience.pathway with phagefoundry.mobile_phage. Another is refdata.structural with kescience.structural, via alphafold_pdb, pfam, and protein_id. [src: berdl_data_atlas]
+### Agency share of tables
 
-The 536 bridges are counted at tenant × topic cell granularity, not as validated record-level joins. Schema-level compatibility does not establish value-space overlap; for example, genome_id means a UPA in KBase, an accession in NCBI, and a hash in MAG pipelines. UC1 is the only bridge whose value-space validity was sample-executed in this study; UC2–UC5 each require their own first sample execution before publication. [src: berdl_data_atlas]
+DOE accounts for ~78% of tables: DOE-BER 63%, DOE BRaVE 14%, DOE/NSF 0.6% and DOE-FE 0.4%. ARPA-H (PROTECT) contributes 4%. NSF (Planet Microbe) contributes 3.5%. DOI (USGS) and the academic, multi and user namespaces fill the rest. [src: berdl_data_atlas]
+
+### Topic coverage by agency
+
+Coverage is heavily skewed. DOE-BER is the only agency covering all 15 biological topics. ARPA-H (PROTECT) spans 6 topics. Defense / HHS is mono-topic: PhageFoundry, all in `mobile_phage`. NSF (Planet Microbe), DOE-FE (NETL) and DOI (USGS) are narrow in topic but cover unique sample types. [src: berdl_data_atlas]
+
+The report's Limitations section later records user-confirmed corrections that replace the "Defense/HHS" label. It assigns phagefoundry to DOE BRaVE and msyscolo to DOE/NSF, replacing the initial "likely" Defense/HHS and NSF/USDA inferences. The report says these corrections are already in `data/tenant_to_agency.csv`. [src: berdl_data_atlas] The Defense / HHS result above reflects the earlier inference.
+
+### Topic concentration
+
+Six topics are >75 % single-owner. PhageFoundry owns 96 % of `mobile_phage`. kbase owns 79 % of `pangenome`. refdata owns 78 % of `reference_protein`. Seven topics are cross-tenant, with a top-tenant share ≤ 55 %. `taxonomy` spans 12 tenants, the broadest cross-tenant surface. [src: berdl_data_atlas]
+
+Topics also differ greatly in share of tables:
+
+| Topic | Share of tables |
+|---|---|
+| `field_observational` | 40%, dominated by ENIGMA SDT/DDT structure [src: berdl_data_atlas] |
+| `mobile_phage` | 14%, PhageFoundry [src: berdl_data_atlas] |
+| `fitness_phenotype` | 11% [src: berdl_data_atlas] |
+| `genome` | 6.4% [src: berdl_data_atlas] |
+| every other topic | <4% [src: berdl_data_atlas] |
+
+The unclassified residual is 0.9% (16 rows), all personal scratch or one-off survey data. [src: berdl_data_atlas]
+
+### Tenant breadth
+
+Tenants differ in how evenly they spread across topics (topic count, entropy):
+
+- `kbase`: 10 topics, entropy 2.87. It is the most evenly cross-topic tenant, the biological reference hub. [src: berdl_data_atlas]
+- `nmdc`: 11 topics, entropy 2.61. It has the broadest coverage. [src: berdl_data_atlas]
+- `protect`: 6 topics, entropy 2.37. It punches above its size. [src: berdl_data_atlas]
+- `kescience`: 11 topics, entropy 1.83. It is the knowledge-engine layer. [src: berdl_data_atlas]
+- `enigma`: 5 topics, entropy 0.43. It is deep-but-narrow. [src: berdl_data_atlas]
+- `phagefoundry` and `usgs` are mono-topic. [src: berdl_data_atlas]
+
+The report presents `table_topic_map.csv` as the first comprehensive, machine-readable catalog of the lakehouse with tenant, agency, program and biological-topic provenance. [src: berdl_data_atlas]
+
+### Caveats
+
+The `evaluation` and `lambda` tenants (4 tables total) remain unmapped to agencies. Their mappings are not yet verified by program documentation. The report lists verifying them as future work. [src: berdl_data_atlas]
+
+## Cross-tenant bridges and canonical join keys
+
+The report's linkage audit found 536 schema-level cross-tenant bridges in the KBase Data Lakehouse, defined by 29 canonical join keys. The evidence is a schema scan of the catalog. It shows that joins are possible in the schema, but it does not show that the values overlap. [src: berdl_data_atlas]
+
+### The bridge atlas
+
+The audit scanned 29 canonical join keys. They cover genome, taxonomy, sample, annotation, pathway, biochemistry, protein, phage, literature and KBase workspace identifiers. The 536 bridges are unordered and counted at the (tenant × topic) cell level. The report presents this as the first cross-tenant linkage atlas, showing which biological IDs (identifiers) bridge which tenant/topic cells. [src: berdl_data_atlas] See [[concepts/join-key-validity-and-identifier-format-mismatches]] for related key problems.
+
+### Workhorse keys
+
+The report calls five keys "workhorses" by tenant span. The table gives the number of tenants each key spans. [src: berdl_data_atlas]
+
+| Key | Tenants spanned |
+|---|---|
+| sample_id | 10 [src: berdl_data_atlas] |
+| genome_id | 9 [src: berdl_data_atlas] |
+| ncbi_taxon_id | 9 [src: berdl_data_atlas] |
+| feature_id | 9 [src: berdl_data_atlas] |
+| ec_number | 8 [src: berdl_data_atlas] |
+
+Some bridges share several keys, up to 7. Examples are kbase.pathway ↔ kescience.pathway and kescience.pathway ↔ phagefoundry.mobile_phage. The refdata.structural ↔ kescience.structural bridge uses alphafold_pdb, pfam and protein_id. [src: berdl_data_atlas]
+
+### Guidance for users
+
+The report gives a heuristic: an analysis that crosses topics, such as genome × phenotype × environment, almost certainly crosses tenants. It names genome_id, ncbi_taxon_id, sample_id and feature_id as the canonical bridge, whichever of them both sides expose. The file data/cross_tenant_bridges.csv lists the exact key set for each pair. [src: berdl_data_atlas]
+
+### Caveats
+
+- The report establishes value-space validity of joins only for UC1 (a use case). The atlas proves that the schema admits a join, not that the value spaces overlap. [src: berdl_data_atlas]
+- The key genome_id means different things in different sources. It is a UPA in KBase, an accession in NCBI and a hash in MAG pipelines. [src: berdl_data_atlas] A schema-level bridge on genome_id therefore does not guarantee a usable join. [src: berdl_data_atlas]
+
+## Realized cross-tenant use in BERIL projects and untapped bridges
+
+The report's audit of BERIL projects finds that most already use more than one KBase Data Lakehouse tenant, mostly through one axis, while several high-leverage bridges had no realized use. The audit counts come from a README-based review, so they are lower bounds. The proposed use cases UC2–UC5 are untested proposals. [src: berdl_data_atlas]
 
 ### Realized cross-tenant use
 
-Among 66 audited BERIL projects, 51 (77%) span multiple tenants. KBase appears in 53/66 projects (80%) and KEScience in 35/66 (53%). The report also says the realized kbase × kescience bridge alone accounts for 36 cross-tenant projects, mostly pangenome-by-fitness joins through genome_id and ncbi_taxon_id. These two counts are inconsistent, because a bridge involving KEScience should not appear in more projects than KEScience itself. The report does not reconcile them, so both figures are kept here as reported. A large share of tables does not translate into heavy reuse. ENIGMA holds 36% of tables but appears in only 6 projects. PhageFoundry holds 14% of tables and appears in 5 projects, and PROTECT holds 4% and appears in 2. [src: berdl_data_atlas]
+77% (51/66) of audited BERIL projects span multiple tenants. Realized use concentrates on the kbase × kescience axis, with 36 projects. kbase appears in 53/66 projects (80%) and kescience in 35/66 (53%). The kbase ↔ kescience bridge accounts for 36 cross-tenant projects on its own, mostly pangenome × fitness joins via genome_id and ncbi_taxon_id. This bridge builds on the FitnessBrowser pangenome cross-reference of Price et al. (2018), published in Nature. In the Data Lakehouse it is now backed by the cross-organism pangenome of the KBase KE pipeline (Arkin et al. 2018). The report attributes the axis's dominance to both tenants being intra-DOE-BER, well documented, and covering the most cross-tenant topics (genome × phenotype). It reads the 536 schema-level bridges plus the 77% adoption as evidence that the architecture delivers cross-program synergy. It also names the concentration of DOE-BER biological references (KBase, KE Science, NMDC, ENIGMA, refdata) in one queryable space as the largest contributor to BERIL throughput. See [[concepts/realized-versus-theoretical-cross-collection-data-reuse]]. The report claims the first realized-versus-theoretical bridge overlay. [src: berdl_data_atlas]
 
-The report gives three reasons why the kbase × kescience axis dominates realized analyses. Both tenants are intra-DOE-BER, both are well documented, and together they cover the most cross-tenant topics (genome × phenotype). This is the report's interpretation, not a tested causal finding. It frames UC1–UC5 as the next class of analyses: extending into refdata for structural and GTDB joins, and into nmdc_arkin for multi-omics and environmental context. It also points to PhageFoundry and PROTECT for cross-agency biology, and to ENIGMA for subsurface ecology. [src: berdl_data_atlas]
+### Under-used tenants
 
-### Untapped bridges and proposed use cases
+Table share and project use diverge for several tenants.
 
-The untapped-bridge ranking reflects schema-level join surface and project use at audit time only. At that time, five high-leverage bridges had zero realized use:
-- kescience ↔ refdata: 12 keys, including AlphaFold IDs
-- enigma ↔ phagefoundry: 11 keys
-- kbase ↔ refdata: 11 keys, including gtdb_taxonomy
-- nmdc ↔ protect: 10 keys
-- nmdc ↔ refdata: 9 keys [src: berdl_data_atlas]
+| Tenant | Share of tables | Audited BERIL projects |
+|---|---|---|
+| ENIGMA | 36% | 6 [src: berdl_data_atlas] |
+| PhageFoundry | 14% | 5 [src: berdl_data_atlas] |
+| PROTECT | 4% | 2 [src: berdl_data_atlas] |
 
-The five derived use cases are posed as questions; only UC1 has been sample-validated, and none reports a biological result:
-- UC1 (kescience ↔ refdata, 12 keys): do high-fitness-impact genes have structural signatures detectable in AlphaFold? [src: berdl_data_atlas]
-- UC2 (enigma ↔ phagefoundry, 11 keys): do subsurface prophages mobilize metal resistance along the Oak Ridge contamination gradient? This is a proposed question, not a demonstrated effect. [src: berdl_data_atlas]
-- UC3 (kbase ↔ refdata, 11 keys): where do GTDB clades and KBase species pangenomes disagree, and what does that imply for gene flow? Both the disagreement and its gene-flow implications remain untested. [src: berdl_data_atlas]
-- UC4 (nmdc ↔ protect, 10 keys): where do clinically relevant pathogens live in the environment, and what biogeochemistry tracks them? No pathogen occurrence is reported as a result. [src: berdl_data_atlas]
-- UC5 (nmdc ↔ refdata, 9 keys): what fraction of NMDC biosamples carry well-formed ENVO terms, and where does coverage break? ENVO is the Environment Ontology, a controlled vocabulary for describing sample environments. No coverage fraction is reported. [src: berdl_data_atlas]
+The report states that PhageFoundry (DOE BRaVE) and PROTECT (ARPA-H) each appear in fewer than 8 projects despite spanning relevant topics. It treats ibd_phage_targeting and cf_formulation_design as existing bridge patterns, and says scaling them is a coordination problem, not a technical one. [src: berdl_data_atlas]
 
-### UC1 structural fitness atlas validation
+### Untapped bridges
 
-The proposed UC1 recipe used protein_id as the bridge column, but FitnessBrowser does not expose protein_id. It instead uses a composite (orgId, locusId) primary key. SQL probing found the correct path. genefitness joins to besthitswissprot on (orgId, locusId), and besthitswissprot.sprotAccession then joins to uniprot_accession in alphafold_entries. [src: berdl_data_atlas]
+Five high-leverage bridges had zero realized use at audit time. [src: berdl_data_atlas] The report lists them with their shared-key counts:
 
-Live-cluster validation found 27,410,721 FitnessBrowser gene-fitness measurements and 79,180 genes with a SwissProt best hit. It also found 241,070,489 AlphaFold entries. SwissProt-best-hit coverage in AlphaFold was 99.5% (78,753 / 79,180). The corrected join yields 55,454 FitnessBrowser genes across 48 organisms with both fitness data and an AlphaFold model, covering 22,303 distinct AlphaFold models. This is a sample validation of the join, not an analysis of structure–fitness relationships. [src: berdl_data_atlas]
+- kescience ↔ refdata: 12 keys, including AlphaFold identifiers. [src: berdl_data_atlas]
+- enigma ↔ phagefoundry: 11 keys. [src: berdl_data_atlas]
+- kbase ↔ refdata: 11 keys, including gtdb_taxonomy. [src: berdl_data_atlas]
+- nmdc ↔ protect: 10 keys. [src: berdl_data_atlas]
+- nmdc ↔ refdata: 9 keys. [src: berdl_data_atlas]
 
-Example Escherichia coli rows confirm semantic validity: thrA links to AF-P00561-F1, thrB to AF-P00547-F1, thrC to AF-P00934-F1, and talB to AF-Q3Z606-F1. Within the 55,454-gene cohort, 6,635 genes were essential (min_fit ≤ −4), 8,271 strong-defect, 10,950 moderate, 29,467 mild, and 131 no defect. Genes were tested at an average of 121–187 conditions per gene. The report describes the cohort as strongly enriched for essentiality signal and ready for downstream structure-function analysis. [src: berdl_data_atlas]
+Four of these bridges have proposed use cases:
 
-### Data-use guidance
+- UC2 (enigma ↔ phagefoundry) asks whether subsurface prophages mobilize metal resistance along the Oak Ridge contamination gradient. [src: berdl_data_atlas]
+- UC3 (kbase ↔ refdata) asks where GTDB clades and KBase species pangenomes disagree, and what that implies for gene flow. [src: berdl_data_atlas]
+- UC4 (nmdc ↔ protect) asks where clinically relevant pathogens live in the environment and what biogeochemistry tracks them. [src: berdl_data_atlas]
+- UC5 (nmdc ↔ refdata) asks what fraction of NMDC biosamples carry well-formed ENVO ontology terms, and where coverage breaks. [src: berdl_data_atlas]
 
-The atlas assigns roles to key collections. kbase_ke_pangenome (tables genome, gtdb_species_clade, gtdb_metadata, gene, gene_cluster, pangenome, alphaearth_embeddings_all_years) holds KBase computed pangenomes. These serve as the canonical genome reference and the cross-program join anchor. kescience_fitnessbrowser (genefitness, besthitswissprot, gene, experiment) provides per-gene fitness across hundreds of conditions; its SwissProt best hits are the structural-bridge pivot used in UC1. kescience_alphafold holds 241M AlphaFold predicted structures keyed by UniProt accession. kescience_bacdive supplies 97K curated strain phenotype profiles and kescience_webofmicrobes curated growth observations. kescience_paperblast supplies 255K curated gene–paper assignments. [src: berdl_data_atlas]
+The report presents the five use cases (UC1–UC5) as the next class of analyses. They extend into refdata for structural and GTDB joins, nmdc_arkin for multi-omics and environmental context, PhageFoundry / PROTECT for cross-agency biology, and ENIGMA for subsurface ecology. See [[concepts/untapped-cross-program-synergy-use-cases-for-environmental-and-clinical-microbiology]]. It recommends shared sample and ENVO ontology investment through UC5 as the highest-leverage scoping bet. [src: berdl_data_atlas]
 
-For genome and pangenome work, the atlas recommends kbase_ke_pangenome (293K genomes, 27.7K species, and 132.5M gene clusters), with genome_id and ncbi_taxon_id as cross-reference anchors. Other recommended sources are:
-- environmental abundance and multi-omics: nmdc_arkin
-- field samples: enigma_coral
-- phage and mobile-element data: PhageFoundry catalogs
-- pathogen genomes: protect_genomedepot
-- structures: kescience_alphafold and refdata_pdb
-- reference proteins: refdata_uniref50_2026_01, refdata_uniref90_2026_01, refdata_uniref100_2026_01, and refdata_uniprot
-- literature: kescience_paperblast and kescience_pubmed [src: berdl_data_atlas]
+### Caveats and next steps
 
-The atlas's universal heuristic is that analyses crossing topics such as genome, phenotype, and environment will almost certainly cross tenants. The canonical bridge is whichever of genome_id, ncbi_taxon_id, sample_id, or feature_id both sides expose. `data/cross_tenant_bridges.csv` lists the exact key set per pair. [src: berdl_data_atlas]
+UC2–UC5 need their own first sample execution before publication. UC1 (use case 1) has been completed. The audit reads READMEs only, so mentions buried in research plans or notebooks may be missed. True per-project tenant breadth is therefore a lower bound. The report's references are citations for the catalogued data systems, not for biological hypotheses being tested. [src: berdl_data_atlas]
 
-### Headline collection catalog
+The report's proposed next steps:
 
-Reference protein, structure, literature and reference-genome collections in the report's catalog:
-- `kescience_pubmed` (`pubmed_article_wide`): 40M PubMed records [src: berdl_data_atlas]
-- `kescience_pdb` (`pdb_entries`): PDB experimental structures, a kescience copy [src: berdl_data_atlas]
-- `refdata_pdb` (`pdb_entries`, `pdb_uniprot_mapping`): PDB experimental structures plus a UniProt mapping [src: berdl_data_atlas]
-- `refdata_uniprot` (`protein`, `entity`): 215M UniProt protein records [src: berdl_data_atlas]
-- `refdata_uniref50_2026_01`, `refdata_uniref90_2026_01`, `refdata_uniref100_2026_01` (`cluster`): UniRef protein clusters at 3 redundancy levels from the 2026-01 snapshot [src: berdl_data_atlas]
-- `refdata_jgi_gem_mags`, `refdata_spire`, `refdata_jgi_virus` (`genome_metadata`, `imgvr_sequence_info`, `metavr_main`): reference MAGs and viral sequence catalogs [src: berdl_data_atlas]
+- Validate UC2–UC5 against the live cluster. Each needs about 15–30 min of SQL probing to confirm value-space overlap and find join-recipe corrections. [src: berdl_data_atlas]
+- Run UC3 next, as the lowest-friction validation. It is intra-DOE-BER, and both tenants are well documented. [src: berdl_data_atlas]
+- Address NMDC multi-omics underuse. Based on agent memory, the metabolomics (3.1M), proteomics (346K) and lipidomics (1.4M) layers are largely untapped despite being a primary cross-validation source. [src: berdl_data_atlas] UC4 and UC5 both rely on this layer. [src: berdl_data_atlas]
 
-Sample, environmental and community collections:
-- `nmdc_metadata` (`biosample_set`): the NMDC biosample registry [src: berdl_data_atlas]
-- `nmdc_arkin` (`kraken_gold`, `gottcha_gold`, `metatranscriptomics_gold`, `nom_gold`, `embeddings_v1`, `trait_features`, `rhea_reactions`, `go_terms`, `ec_terms`): integrated multi-omics, machine-learning embeddings, ontology, and reactions [src: berdl_data_atlas]
-- `enigma_coral` (`sdt_sample`, `sdt_genome`, `sdt_asv`, `ddt_ndarray`): ENIGMA field samples, MAGs, ASVs, and multidimensional measurement datasets [src: berdl_data_atlas]
-- `planetmicrobe_planetmicrobe` (`sample`): NSF Planet Microbe samples [src: berdl_data_atlas]
-- `netl_pw_dna` (`dna_metadata`): DOE-FE NETL produced-water DNA samples [src: berdl_data_atlas]
-- `usgs_produced_waters` (`usgspwdb_c`, `usgspwdb_n`): DOI / USGS produced-water sample data [src: berdl_data_atlas]
-- `arkinlab_microbeatlas` (`otu_counts_long`, `otu_metadata`, `sample_metadata`): MicrobeAtlas 16S OTU profiles [src: berdl_data_atlas]
+## Structural fitness atlas (UC1) join and validation
 
-Genome-depot, phage, biochemistry and phenotype collections:
-- `enigma_genome_depot_enigma` (`browser_genome`, `browser_gene`, `browser_protein`): the ENIGMA genome / gene / protein browser depot [src: berdl_data_atlas]
-- `protect_genomedepot` (`browser_genome`, `browser_gene`, `browser_protein`): the PROTECT MIND pathogen genome depot [src: berdl_data_atlas]
-- `phagefoundry_acinetobacter_genome_browser`, `phagefoundry_klebsiella_*`, `phagefoundry_paeruginosa_*`, `phagefoundry_pviridiflava_*`, `phagefoundry_ecoliphagesgenomedepot`, `phagefoundry_strain_modelling` (`browser_genome`, `browser_gene`, `strainmodelling_genome`, `strainmodelling_gene`): DOE BRaVE Phage Foundry host-specific genome browsers and strain models [src: berdl_data_atlas]
-- `kbase_msd_biochemistry` (`reaction`, `molecule`): the ModelSEED biochemistry reference [src: berdl_data_atlas]
-- `globalusers_carbon_source_phenotypes` (`phenotype_data_table`): carbon-source phenotype measurements, shared across tenants [src: berdl_data_atlas]
+The report sample-validated use case UC1, the structural fitness atlas, on the live KBase Data Lakehouse cluster. The originally proposed join recipe needed correction, and SQL probing found a working path. The corrected join gives a cohort of 55,454 genes with both fitness data and an AlphaFold model. The evidence is a sample validation with counts from live queries. The report's remark that the cohort is "ready" for analysis is its own assessment. [src: berdl_data_atlas]
 
-### Data deliverables
+### The join correction
 
-The project's canonical data files, with their reported row or key counts:
-- `data/table_topic_map.csv` (1,740): the canonical inventory of every (tenant, agency, program, database, table) with primary and secondary topic tags and column names [src: berdl_data_atlas]
-- `data/tenant_to_agency.csv` (15): the curated tenant → agency / program / primary-funder map, incorporating user corrections for phagefoundry and msyscolo; the report does not state how these 15 rows relate to the 17 tenants in its headline count [src: berdl_data_atlas]
-- `data/join_keys.json` (29 keys): for each canonical key, the (tenant, topic, db, table) cells where it appears [src: berdl_data_atlas]
-- `data/cross_tenant_bridges.csv` (536): cross-tenant (tenant × topic) bridges with shared-key counts and key inventory [src: berdl_data_atlas]
-- `data/realized_use.csv` (66): per-BERIL-project tenant and database usage, with a cross_tenant flag and topic focus [src: berdl_data_atlas]
-- `data/theoretical_vs_realized.csv` (72): a tenant-pair overlay of theoretical shared keys against realized project count [src: berdl_data_atlas]
-- `data/data_volume.csv` (65): the per-entity-class depth inventory, with `COUNT(*)` / `COUNT(DISTINCT)` per headline table [src: berdl_data_atlas]
+The original recipe proposed `protein_id` as the bridge column. Probing showed that FitnessBrowser uses a composite `(orgId, locusId)` primary key and does not expose `protein_id`. [src: berdl_data_atlas] The corrected path, found by SQL probing, bridges to AlphaFold through the SwissProt best hit, `besthitswissprot.sprotAccession`. The path runs from genefitness to besthitswissprot through (orgId, locusId). It then runs to alphafold_entries through sprotAccession = uniprot_accession. [src: berdl_data_atlas] See [[concepts/join-key-validity-and-identifier-format-mismatches]] for the wider issue of join keys, and [[entities/fitness-browser]] and [[entities/alphafold-protein-structure-database]] for the two sources.
 
-`data/untapped_bridges.csv` lists 20 highest-leverage unrealized bridges, defined as having ≥1 shared key and 0 realized projects. These are bridges with no realized use at audit time, not bridges shown to be unusable or biologically uninformative. [src: berdl_data_atlas]
+UC1 was originally listed as a `kescience ↔ refdata` bridge with 12 shared keys. It asks whether high-fitness-impact genes have structural signatures detectable in AlphaFold. [src: berdl_data_atlas]
 
-### Proposed next steps
+### Live-cluster counts
 
-The report's recommended follow-up work:
-- Validate UC2–UC5 against the live cluster. Each is estimated to need ~15–30 min of SQL probing to confirm value-space overlap and surface any join-recipe corrections. UC3 (kbase ↔ refdata, GTDB harmonization) is named the next lowest-friction case because it is intra-DOE-BER and both tenants are well documented. [src: berdl_data_atlas]
-- Promote UC1 into its own project, with the validated 55,454-gene cohort as the seed dataset. The known gap is that `kescience_alphafold.alphafold_entries` lacks per-residue pLDDT and structural-feature data; these must be ingested or computed from PDB files as a derived KBase Data Lakehouse collection. [src: berdl_data_atlas]
-- Verify the two remaining tenant → agency mappings, `evaluation` and `lambda`, with program documentation; the user-confirmed corrections for `phagefoundry` (DOE BRaVE) and `msyscolo` (DOE/NSF) are already folded into `data/tenant_to_agency.csv`. [src: berdl_data_atlas]
-- Refresh the inventory as the lakehouse grows. `build_inventory.py` and `data_volume.py` are designed to be re-run and rebuild the canonical CSVs from the live cluster in ~95 s and ~60 s, respectively; the report recommends re-running them at each major ingest milestone. [src: berdl_data_atlas]
+The table gives the counts from the live-cluster validation.
 
-### Literature context
+| Quantity | Value |
+|---|---|
+| FitnessBrowser gene-fitness measurements | 27,410,721 [src: berdl_data_atlas] |
+| Genes with SwissProt best-hit | 79,180 [src: berdl_data_atlas] |
+| AlphaFold entries | 241,070,489 [src: berdl_data_atlas] |
+| SwissProt-best-hit coverage in AlphaFold | 99.5% (78,753 / 79,180) [src: berdl_data_atlas] |
+| Genes with both fitness data and an AlphaFold model | 55,454 (48 organisms, 22,303 distinct AF models) [src: berdl_data_atlas] |
 
-The report cites three papers as literature context only, not as project findings. The most-used realized bridge (kbase × kescience, 36 BERIL projects) builds on the FitnessBrowser pangenome cross-reference of Price et al. (2018). That bridge is now backed by the cross-organism pangenome of the KBase KE pipeline (Arkin et al. 2018). UC1's validated SwissProt-best-hit-to-AlphaFold path is described as realizing the structure-function loop opened by Jumper et al. (2021). [src: berdl_data_atlas]
+E. coli sample rows confirmed that the join is semantically valid: thrA → AF-P00561-F1, thrB → AF-P00547-F1, thrC → AF-P00934-F1 and talB → AF-Q3Z606-F1. [src: berdl_data_atlas]
 
-The report's reference list gives canonical citations for the catalogued data systems:
-- Price et al. (2018), "Mutant phenotypes for thousands of bacterial genes of unknown function," *Nature* 557, 503–509, PMID: 29769710 — the FitnessBrowser primary citation [src: berdl_data_atlas]
-- Jumper et al. (2021), "Highly accurate protein structure prediction with AlphaFold," *Nature* 596, 583–589, PMID: 34265844 [src: berdl_data_atlas]
-- Arkin et al. (2018), "KBase: The United States Department of Energy Systems Biology Knowledgebase," *Nature Biotechnology* 36, 566–569, PMID: 29979655 [src: berdl_data_atlas]
-- Eloe-Fadrosh et al. (2022), "The National Microbiome Data Collaborative Data Portal: an integrated multi-omics microbiome data resource," *Nucleic Acids Research* 50, D828–D836, PMID: 34850110 [src: berdl_data_atlas]
-- Söhngen et al. (2014), "BacDive — The Bacterial Diversity Metadatabase," *Nucleic Acids Research* 42, D592–D599, PMID: 24214959 [src: berdl_data_atlas]
-- Schmidt et al. (2023), "SPIRE: a Searchable, Planetary-scale Index of Metagenomic data and Reference genome assemblies," *Nucleic Acids Research* 52, D777–D783, PMID: 37994744 — the SPIRE MAG catalog [src: berdl_data_atlas]
-- Hurwitz et al. (2020), "Planet Microbe: a platform for marine microbiology to discover and analyze interconnected 'omics and environmental data," *Nucleic Acids Research* 49, D792–D802, PMID: 33010169 [src: berdl_data_atlas]
+### Fitness classes in the joined cohort
 
-### Authorship
+The joined cohort includes many essential genes. Genes were tested at an average of 121–187 conditions per gene. [src: berdl_data_atlas]
 
-The report lists Adam Arkin (University of California, Berkeley, ORCID: 0000-0002-4999-2931) as author. [src: berdl_data_atlas]
+| Fitness class | Genes |
+|---|---|
+| Essential (min_fit ≤ −4) | 6,635 [src: berdl_data_atlas] |
+| Strong defect | 8,271 [src: berdl_data_atlas] |
+| Moderate | 10,950 [src: berdl_data_atlas] |
+| Mild | 29,467 [src: berdl_data_atlas] |
+| No defect | 131 [src: berdl_data_atlas] |
 
-## Figures
+The report calls the cohort strongly enriched for essentiality signal and ready for downstream structure-function analysis. The probing was done interactively in an on-cluster Spark Connect session. The recipe and numbers were documented in the report and in the `fitnessbrowser_alphafold_join.md` agent memory. [src: berdl_data_atlas]
 
-The report's figures:
-- `nb05_volume_by_entity_class.png`: per-entity-class data volume on a log scale, with exact counts. [src: berdl_data_atlas]
-- `nb01_agency_topic_heatmap.png`: agency × biological-topic coverage. [src: berdl_data_atlas]
-- `nb01_topic_concentration.png`: topic concentration as a per-topic stacked bar of tenant share, with the top-tenant share annotated. [src: berdl_data_atlas]
-- `nb02_linkage_graph.png`: the (tenant, topic) linkage graph, with edges meaning at least one shared canonical join key and edge width proportional to key count. [src: berdl_data_atlas]
-- `nb02_key_tenant_heatmap.png`: table counts for each join-key × tenant combination, on a log color scale with exact counts; blank cells mean the key is absent. [src: berdl_data_atlas]
-- `nb03_tenant_frequency.png`: tenant reuse frequency across 66 audited BERIL projects. [src: berdl_data_atlas]
-- `nb03_theoretical_vs_realized.png`: a per-tenant-pair scatter of shared keys against realized projects; top-right is used and rich, and untapped bridges sit bottom-right. [src: berdl_data_atlas]
-- `nb04_atlas_composite.png`: a composite of tenant × topic heat, per-tenant realized reuse, and a theory-versus-practice scatter. [src: berdl_data_atlas]
-- `nb05_volume_per_table.png`: every headline table, log-scaled and colored by entity class. [src: berdl_data_atlas]
-- `nb00_topic_distribution.png`: primary-topic distribution across 1,740 tables. [src: berdl_data_atlas]
-- `nb00_tenant_topic_heatmap.png`: a tenant × primary-topic cross-tab, on a log color scale with exact counts. [src: berdl_data_atlas]
-- `nb01_synergy_capacity.png`: a per-tenant scatter of synergy capacity (distinct topics × topic entropy), with point size proportional to table count. [src: berdl_data_atlas]
+### Significance and proposed next steps
 
-## Caveats
+The report names this structure × phenotype bridge, `kescience ↔ refdata` via AlphaFold, as the biggest single untapped opportunity. It cites 99.5% join coverage, an intra-DOE-BER scope and sample validation. It presents the validated path as the KBase Data Lakehouse realization of the structure-function loop opened by Jumper et al. (2021). It also claims UC1 is the first sample-validated synergy use case with a corrected executable join recipe and live-cluster coverage statistics. [src: berdl_data_atlas] For the wider topic see [[concepts/structure-fitness-integration-of-mutant-fitness-data-with-predicted-protein-structures]].
 
-- Join-key presence demonstrates schema-level compatibility, not valid value-space overlap. UC2–UC5 require live-cluster execution; UC1 is the only sample-validated use case. [src: berdl_data_atlas]
-- Two tenant-to-agency mappings, evaluation and lambda, remain unverified by program documentation; together they account for 4 tables. The phagefoundry and msyscolo mappings were first inferred as "likely" Defense/HHS and NSF/USDA. They were then user-corrected to DOE BRaVE and DOE/NSF, respectively. [src: berdl_data_atlas]
-- The realized-use audit mined project README files and may have missed data-source mentions in research plans or notebook source. The reported tenant breadth is therefore a lower bound. [src: berdl_data_atlas]
-- Most NB05 depth counts are COUNT(*) row totals; only the canonical KBase genome count uses COUNT(DISTINCT genome_id). A pangenome gene row represents one genome-gene pair, so 1.01B gene rows correspond approximately to 293K genomes multiplied by approximately 3.4K genes per genome. [src: berdl_data_atlas]
-- Across-tenant deduplication was not performed. Refdata and KBase may contain the same UniProt entries through different cluster indices. ENIGMA and genome-depot tables share genome records with the ENIGMA SDT layer. [src: berdl_data_atlas]
-- The inventory-audit notebook (`00_inventory_audit.ipynb`) walks the Spark catalog, tags every table by tenant, agency and biological topic, deduplicates dotted-namespace duplicates, and audits the unclassified residual (0.9 %). This catalog-level deduplication is distinct from the across-tenant record deduplication that was not performed. [src: berdl_data_atlas]
-- The validated UC1 cohort lacks per-residue pLDDT (AlphaFold's per-residue confidence score) and structural-feature data in kescience_alphafold.alphafold_entries. These features must be ingested or computed from PDB files before downstream structure-function analysis. [src: berdl_data_atlas]
-- The report says, citing agent memory rather than a live-cluster count in this study, that NMDC metabolomics (3.1M), proteomics (346K), and lipidomics (1.4M) layers are largely untapped despite being a primary cross-validation source. Both the layer sizes and the underuse assessment therefore carry that provenance. UC4 and UC5 both depend on this layer. [src: berdl_data_atlas]
+The report proposes promoting UC1 into its own project, with the validated 55,454-gene cohort as the seed dataset. [src: berdl_data_atlas]
+
+The report names a known gap. `kescience_alphafold.alphafold_entries` does not carry per-residue pLDDT or structural-feature data. The report proposes either ingesting those features or computing them from PDB files as a derived KBase Data Lakehouse collection. [src: berdl_data_atlas]
+
+## Audience guidance for KBase users, PIs and funders
+
+The report builds its atlas for two audiences: KBase users who need to know where to look for what, with join recipes per topic, and PIs or funders who need to see which agencies fund which biology, where coverage exists and where investment unlocks new analyses. [src: berdl_data_atlas] The guidance below is the report's own recommendation set. The report states it as direct recommendations, not as tested results.
+
+### Guidance for KBase users
+
+The report maps each topic to a recommended collection and a join key. [src: berdl_data_atlas] See [[entities/kbase-ke-pangenome]], [[entities/fitness-browser]], [[entities/bacdive]], [[entities/web-of-microbes]], [[entities/enigma]], [[entities/phagefoundry]], [[entities/protect-genome-depot]], [[entities/protein-data-bank]], [[entities/uniref]], [[entities/paperblast]] and [[entities/pubmed]] for the collections. For join pitfalls, see [[concepts/join-key-validity-and-identifier-format-mismatches]].
+
+| Topic | Recommended collection | Join |
+|---|---|---|
+| Genome and pangenome | kbase_ke_pangenome (293K genomes / 27.7K species / 132.5M gene clusters) [src: berdl_data_atlas] | genome_id and ncbi_taxon_id [src: berdl_data_atlas] |
+| Lab phenotype | kescience_fitnessbrowser (gene-level fitness, hundreds of conditions) [src: berdl_data_atlas] | genome_id to ke_pangenome [src: berdl_data_atlas] |
+| Curated phenotype | kescience_bacdive (organismal traits), kescience_webofmicrobes (carbon utilization) [src: berdl_data_atlas] | ncbi_taxon_id [src: berdl_data_atlas] |
+| Environmental abundance / multi-omics | nmdc_arkin (kraken / gottcha taxonomy profiles, NOM mass spec, ML embeddings) [src: berdl_data_atlas] | ncbi_taxon_id for taxa; sample_id for biogeochemistry [src: berdl_data_atlas] |
+| Subsurface field samples | enigma_coral SDT/DDT/sample tables [src: berdl_data_atlas] | genomes through enigma_genome_depot_enigma on genome_id [src: berdl_data_atlas] |
+| Phage / mobile genetic elements (MGE) | phagefoundry_* per-host catalogs [src: berdl_data_atlas] | host genomes on ncbi_taxon_id [src: berdl_data_atlas] |
+| Pathogens | protect_genomedepot (MIND classification) [src: berdl_data_atlas] | environmental abundance via ncbi_taxon_id [src: berdl_data_atlas] |
+| Reference structures | kescience_alphafold (241M models), refdata_pdb (253K experimental) [src: berdl_data_atlas] | fitness via the FitnessBrowser SwissProt best-hit pivot in UC1 (use case) [src: berdl_data_atlas] |
+| Reference proteins / families | refdata_uniref{50,90,100}, refdata_uniprot [src: berdl_data_atlas] | protein_id or pfam_id [src: berdl_data_atlas] |
+| Literature | kescience_paperblast, kescience_pubmed [src: berdl_data_atlas] | pmid / doi [src: berdl_data_atlas] |
+
+### Guidance for PIs and funders
+
+The report calls DOE-BER the broad backbone: it supplies 63% of the KBase Data Lakehouse tables, covers every topic, and appears in 80% of BERIL projects. It also proposes that NSF (National Science Foundation) Planet Microbe, DOE-FE NETL and DOI USGS (United States Geological Survey) have tiny table counts but unique sample provenance, namely open ocean and produced waters. It therefore proposes them as external validation sets for any DOE-BER-anchored analysis. [src: berdl_data_atlas] See [[concepts/funding-agency-and-topic-coverage-of-a-shared-data-platform]] and [[entities/planet-microbe]].
+
+### Proposed next step
+
+The report proposes seeding a one-page data-availability summary for the KBase Data Lakehouse from the audience messages in NB04 §3 and the per-entity headline numbers in NB05. The summary could live on the KBase / BERIL UI. [src: berdl_data_atlas]
+
+## Data files, notebooks and scripts
+
+The report provides data files, notebooks and rebuild scripts as the atlas's outputs for tenant-topic mapping, join keys, bridges, realized use and data volume. [src: berdl_data_atlas]
+
+### Data files
+
+The core inventory is `data/table_topic_map.csv`, with 1,740 rows, one per tenant, agency, program, database and table, with topic tags and column names. `data/join_keys.json` holds 29 canonical join keys, and `data/join_key_coverage.csv` gives per-key coverage. `data/cross_tenant_bridges.csv` lists 536 cross-tenant bridges. `data/realized_use.csv` has 66 rows, one per BERIL project, with a cross_tenant flag. `data/untapped_bridges.csv` ranks 20 unrealized bridges that have at least one shared key and no realized projects. `data/data_volume.csv` has 65 rows of per-entity-class depth counts. [src: berdl_data_atlas]
+
+### Notebooks
+
+Notebooks 01 to 05 back the report's findings on the topic map, the linkage atlas, the realized-use audit, the synthesis and use cases, and data volume. Notebook 00 audits the catalog inventory, with 0.9 % of tables unclassified. [src: berdl_data_atlas]
+
+### Scripts
+
+`build_inventory.py` and `data_volume.py` rebuild the canonical CSVs from the live cluster in ~95 s and ~60 s. The report recommends rerunning them at each major ingest milestone. [src: berdl_data_atlas]
+
+## Caveats and Open Work
+
+- Value-space overlap is established only for UC1. The bridge atlas proves schema compatibility only. [src: berdl_data_atlas]
+- UC2–UC5 each need a first sample execution before publication. [src: berdl_data_atlas] The report estimates about 15–30 min of SQL probing each. [src: berdl_data_atlas]
+- The realized-use audit is README-based, so per-project tenant breadth is a lower bound. [src: berdl_data_atlas]
+- Depth counts use COUNT(*) row totals for most tables. [src: berdl_data_atlas] The atlas does no across-tenant deduplication. [src: berdl_data_atlas] refdata and kbase may hold the same UniProt entries under different cluster indices. [src: berdl_data_atlas]
+- The evaluation and lambda tenant-to-agency mappings need verification against program documentation. [src: berdl_data_atlas]
+- The report notes that kescience_alphafold.alphafold_entries lacks per-residue pLDDT and structural-feature data. [src: berdl_data_atlas]
+- Based on agent memory, the report says NMDC metabolomics, proteomics and lipidomics layers are largely untapped. [src: berdl_data_atlas]
+- The report recommends rerunning its inventory scripts at each major ingest milestone. [src: berdl_data_atlas]
 
 ## Slots Into
 
-- [[concepts/data-landscape-ownership-and-coverage-bias]] — DOE-BER table dominance, single-owner topics, tenant entropy, and the mismatch between table share and project reuse (ENIGMA 36% of tables, 6 projects). [src: berdl_data_atlas]
-- [[concepts/cross-tenant-data-bridging]] — 536 schema-level bridges from 29 keys, 51/66 multi-tenant projects, five untapped bridges, and the corrected, sample-validated UC1 join. [src: berdl_data_atlas]
-- [[concepts/provenance-aware-resource-discovery]] — The machine-readable table-topic catalog with tenant, agency, program, and topic provenance, plus exact headline-table inventory counts. [src: berdl_data_atlas]
-- [[concepts/taxonomic-nomenclature-reconciliation]] — UC3 poses, but does not answer, where GTDB clades and KBase species pangenomes disagree. [src: berdl_data_atlas]
-- [[concepts/pangenome-integration]] — The atlas quantifies KBase pangenome depth, GTDB species-clade coverage, and the dominant realized kbase × kescience pangenome-to-fitness bridge. [src: berdl_data_atlas]
-- [[concepts/condition-specific-fitness]] — UC1 validates a 55,454-gene cohort linking FitnessBrowser condition-specific measurements to AlphaFold models. [src: berdl_data_atlas]
-- [[concepts/gene-essentiality]] — The UC1 cohort contains exact essential, strong-defect, moderate, mild, and no-defect fitness classes across 48 organisms. [src: berdl_data_atlas]
-- [[concepts/multi-omics-integration]] — The atlas inventories NMDC metatranscriptomics, taxonomy profiles, mass spectrometry, ontology, and underused metabolomics, proteomics, and lipidomics layers as cross-tenant integration opportunities. [src: berdl_data_atlas]
-- [[concepts/environmental-resistome]] — UC2 and UC4 identify untapped bridges connecting environmental or subsurface samples with phage, pathogen, resistance, and biogeochemical data; both remain proposed questions. [src: berdl_data_atlas]
+- [[concepts/entity-class-depth-and-data-volume-of-a-biological-data-platform]]: row counts for 65 headline tables show depth across many entity classes. [src: berdl_data_atlas]
+- [[concepts/funding-agency-and-topic-coverage-of-a-shared-data-platform]]: DOE-BER is the only agency covering all 15 topics. [src: berdl_data_atlas]
+- [[concepts/join-key-validity-and-identifier-format-mismatches]]: schema bridges lack value-space checks, and genome_id has differing meanings. [src: berdl_data_atlas]
+- [[concepts/realized-versus-theoretical-cross-collection-data-reuse]]: 536 schema bridges against 77% realized multi-tenant projects, with five bridges unused. [src: berdl_data_atlas]
+- [[concepts/structure-fitness-integration-of-mutant-fitness-data-with-predicted-protein-structures]]: the UC1 corrected join yields 55,454 genes. [src: berdl_data_atlas]
+- [[concepts/untapped-cross-program-synergy-use-cases-for-environmental-and-clinical-microbiology]]: UC2 and UC4 are proposed on untapped bridges. [src: berdl_data_atlas]

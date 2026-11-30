@@ -1,94 +1,70 @@
 ---
 type: "Summary"
-description: "Summary of the aromatic_catabolism_network project, which defines a 51-gene quinate-specific support network around the \u03b2-ketoadipate pathway in Acinetobacter baylyi ADP1 spanning aromatic degradation, Complex I, iron acquisition, PQQ biosynthesis and regulation."
+description: "Summary of the project Aromatic Catabolism Support Network in ADP1."
 doc_type: "short"
 full_text: "sources/aromatic_catabolism_network__REPORT.md"
 ---
 # Aromatic Catabolism Support Network in ADP1
 
-## Overview
-
-This report defines a 51-gene support network for quinate catabolism in *Acinetobacter baylyi* ADP1 ([[entities/acinetobacter-baylyi-adp1]]). The network surrounds the [[entities/beta-ketoadipate-pathway]] and spans core aromatic degradation, Complex I / NADH dehydrogenase, iron acquisition, PQQ biosynthesis, and transcriptional regulation. The analysis combines growth phenotypes, flux-balance analysis (FBA, a constraint-based model that predicts metabolic fluxes by optimizing for growth), genomic organization, co-fitness correlations, and cross-species ortholog-transferred fitness data. [src: aromatic_catabolism_network]
+This page summarises a project that asked what genes support aromatic (quinate) catabolism in [[entities/acinetobacter-baylyi-adp1|Acinetobacter baylyi ADP1]]. The main answer is that the 51 quinate-specific genes form a metabolic dependency network around the β-ketoadipate pathway. Complex I is the largest part of that network. The evidence comes from co-fitness analysis, which assigns 44/51 genes to subsystems. It also comes from a flux balance analysis (FBA) model, which predicts 1.76× higher Complex I flux on aromatic substrates. The third source is ortholog-transferred Fitness Browser (FB) data with 12,241 entries, 2,005 genes and 13 conditions. The cross-species part is weaker because it mixes organisms. Several limits apply: the Complex I co-fitness assignments are correlational, and PQQ dependency is not exclusively aromatic. [src: aromatic_catabolism_network]
 
 ## Key Findings
 
-### A 51-gene support network
+### Four support subsystems around the pathway
 
-The 51 quinate-specific genes organize into a coherent metabolic dependency network around the β-ketoadipate pathway. Co-fitness analysis assigns 44/51 genes (86%) to four functional subsystems — the core aromatic degradation pathway (8 genes), Complex I / NADH dehydrogenase (21 genes), iron acquisition (7 genes), and PQQ biosynthesis (2 genes) — plus 6 transcriptional regulators. The report's wording counts the regulators within the 44-gene total, so the four subsystem counts alone do not make up the 44 assigned genes. A further 7 genes remain unassigned because of low co-fitness with all subsystems. The core pathway converts quinate through protocatechuate and β-ketoadipate to succinyl-CoA and acetyl-CoA, which enter the TCA cycle. [src: aromatic_catabolism_network]
+Co-fitness analysis assigns 44/51 genes (86%) to four functional subsystems plus transcriptional regulators. Quinate catabolism runs through protocatechuate and β-ketoadipate to succinyl-CoA and acetyl-CoA, which enter the tricarboxylic acid (TCA) cycle. [src: aromatic_catabolism_network]
 
-The biochemical rationale has three parts. Quinate dehydrogenase (quiA) is a PQQ-dependent quinoprotein, which the report uses to explain the 2 PQQ-biosynthesis genes (pqqC, pqqD). Protocatechuate 3,4-dioxygenase (pcaGH) is a non-heme Fe²⁺-dependent ring-cleavage enzyme, which the report uses to explain the 7 iron-acquisition genes (siderophore biosynthesis, ExbD/TolR transport, ferrichrome receptor, TonB-dependent receptor). Succinyl-CoA and acetyl-CoA from β-ketoadipate are fully oxidized in the TCA cycle, generating NADH at multiple steps, and the report proposes that this requires [[entities/complex-i]] for NADH reoxidation under high flux. [src: aromatic_catabolism_network]
+| Subsystem | Genes | Role |
+|---|---|---|
+| Aromatic pathway | 8 | quinate → protocatechuate → β-ketoadipate → TCA cycle [src: aromatic_catabolism_network] |
+| Complex I | 21 | reoxidation of excess reduced nicotinamide adenine dinucleotide (NADH) from the TCA cycle [src: aromatic_catabolism_network] |
+| Iron acquisition | 7 | Fe²⁺ for protocatechuate 3,4-dioxygenase ring cleavage [src: aromatic_catabolism_network] |
+| PQQ (pyrroloquinoline quinone) biosynthesis | 2 | cofactor for quinoprotein quinate dehydrogenase [src: aromatic_catabolism_network] |
+| Regulation | 6 | transcriptional control of aromatic degradation operons [src: aromatic_catabolism_network] |
+| Unassigned | 7 | low co-fitness with all subsystems [src: aromatic_catabolism_network] |
 
-### Complex I is the largest support subsystem and an FBA blind spot
+The report links each subsystem to biochemistry. Quinate dehydrogenase quiA is PQQ-dependent, which explains pqqC and pqqD. Protocatechuate 3,4-dioxygenase pcaGH needs non-heme Fe²⁺, which explains seven iron genes covering siderophore biosynthesis, ExbD/TolR transport, a ferrichrome receptor and a TonB-dependent receptor. Full TCA oxidation of the β-ketoadipate products makes NADH at several steps, so Complex I is needed under high flux. The report calls the PQQ and iron dependencies well-established biochemistry. It claims the first whole-genome quantification of them. [src: aromatic_catabolism_network]
 
-Complex I, or NADH:ubiquinone oxidoreductase, accounts for 21/51 quinate-specific genes (41%) and is the largest support subsystem. FBA captures 1.76× higher Complex I flux on aromatic substrates than on the comparison condition, with fluxes of 0.55 versus 0.31, but predicts 0% essentiality. The model therefore detects increased respiratory demand without identifying Complex I as a bottleneck. [src: aromatic_catabolism_network]
+Limit: PQQ biosynthesis genes also appear glucose-specific in the adp1_deletion_phenotypes project, through PQQ-dependent glucose dehydrogenase. So the PQQ dependency is not exclusively aromatic and is shared with glucose catabolism. [src: aromatic_catabolism_network]
 
-A total of 30/51 quinate-specific genes have no FBA reaction mappings. These unmapped genes include cofactor-supply, iron-acquisition, regulatory, and newly identified Complex I-associated functions, showing that the model represents core metabolism more completely than the infrastructure required to support it. [src: aromatic_catabolism_network]
+The report says aromatic catabolism needs 51 genes, over 8× the core pathway. It gives the support requirement as exceeding the pathway by 7:1. Complex I accounts for 21 of 51 genes (41%), the dominant support requirement. [src: aromatic_catabolism_network]
 
-The report interprets this discrepancy as a limitation of growth-optimizing linear programming: FBA can redistribute flux through alternative routes, whereas Complex I is a single multi-subunit complex whose disruption can eliminate complex function. This interpretation is supported by the observation that 10/13 Complex I operon subunits independently produce quinate-specific growth defects. [src: aromatic_catabolism_network]
+### Co-fitness validation and new gene assignments
 
-### Genomic independence with metabolic coupling
+Within-category co-fitness is far higher than between-category co-fitness. Complex I has mean r = 0.992 and the aromatic pathway r = 0.961. The report reads the Complex I value as essentially identical phenotypic profiles, consistent with single-operon co-regulation. Of 23 genes first categorized as Other or Unknown, 16 went to support subsystems with medium or high confidence. Co-fitness also recovered pcaC, which keyword matching had miscategorized. The DUF proteins ACIAD3137 (UPF0234) and ACIAD2176 (DUF2280) correlate with Complex I genes at r > 0.98, so they are candidate Complex I accessory factors. [src: aromatic_catabolism_network]
 
-The support subsystems occupy distinct chromosomal regions rather than a shared genomic neighborhood. The Complex I operon lies at 714–729 kb, the pca/qui pathway at 1,709–1,724 kb, PQQ biosynthesis at 2,461 kb, and iron-acquisition genes are scattered across 4 loci. No cross-category operons were identified, except within the aromatic pathway itself. [src: aromatic_catabolism_network]
+Limit: the 11 Complex I co-fitness assignments beyond the core nuo operon rest on phenotypic correlation only. Some may be indirect connections rather than physical association with Complex I. The report proposes protein-protein interaction studies or Complex I co-purification to tell physical accessory factors from indirect regulatory connections. [src: aromatic_catabolism_network]
 
-The Complex I operon contains 13 nuoA–N subunits on the same strand with <100 bp intergenic distances. The pca/qui region forms a 12-gene operon spanning pcaIJFBDCHG-quiABC plus transport genes; the report states that this operon prediction matches prior experimental transcriptional mapping of the pca/qui genes (Dal et al. 2005). Across the chromosome, 9 genomic clusters contain ≥2 quinate-specific genes, with mild overall clustering expressed as an observed/expected nearest-neighbor distance ratio of 0.89. [src: aromatic_catabolism_network]
+The report notes that Stuani et al. (2014) found 4/5 PQQ genes upregulated on quinate versus succinate in ADP1. It says its own quinate-specific PQQ growth phenotypes extend that result to function. [src: aromatic_catabolism_network]
 
-### Co-fitness assigns previously unknown genes
+Limit: the analysis uses only 8 conditions, so the growth vectors are 8-dimensional and gene-gene correlations have limited resolution. The 8-condition growth matrix provides ~5 independent dimensions. The report says more conditions would sharpen subsystem boundaries. It proposes adding benzoate, catechol and vanillate, plus iron limitation and respiratory inhibitors, to refine the boundaries and test the NADH-flux hypothesis directly. [src: aromatic_catabolism_network]
 
-Of 23 genes initially categorized as Other or Unknown, co-fitness assigns 16 to support subsystems with medium or high confidence. Two DUF-domain proteins, ACIAD3137 (UPF0234) and ACIAD2176 (DUF2280), correlate with Complex I genes at r > 0.98 and are candidate uncharacterized Complex I accessory factors. Within-category correlations are higher than between-category correlations, with mean r = 0.992 for Complex I and r = 0.961 for the aromatic pathway. [src: aromatic_catabolism_network]
+### Genomic organization does not explain the coupling
 
-The co-fitness analysis also recovered pcaC, a 4-carboxymuconolactone decarboxylase that was initially miscategorized by keyword matching, and nominated two DUF proteins (ACIAD3137, ACIAD2176) as probable Complex I accessory factors. However, the analysis uses only 8 conditions and 8-dimensional growth vectors, limiting the resolution of gene-gene correlations; the 11 Complex I-associated assignments beyond the core nuo operon are based on phenotypic correlation and may represent indirect connections rather than physical association. [src: aromatic_catabolism_network]
+The four subsystems sit at distinct chromosomal locations. Complex I is at 714–729 kb, pca/qui at 1,709–1,724 kb and PQQ biosynthesis at 2,461 kb. Iron genes are scattered across 4 loci. The report states that no cross-category operons exist except one within the aromatic pathway. It concludes that the coupling comes from aromatic ring-cleavage biochemistry, not from co-localization. [src: aromatic_catabolism_network]
 
-### Complex I dependence tracks NADH-generating substrates
+Within operons, genes are tightly co-regulated. The Complex I operon has 13 genes and the pca/qui operon has 12. The Complex I operon holds subunits nuoA–N on one strand with <100 bp intergenic distances. There are 9 genomic clusters of ≥2 quinate-specific genes, with mild overall clustering (observed/expected nearest-neighbour distance ratio = 0.89). The operon predictions match the experimental map of Dal et al. (2005), including the 12-gene pcaIJFBDCHG-quiABC plus transport operon. [src: aromatic_catabolism_network]
 
-Ortholog-transferred fitness data from the [[entities/kescience-fitnessbrowser]] contains 12,241 entries covering 2,005 genes and 13 conditions. Complex I orthologs have significantly worse fitness on aromatic conditions than on the comparison conditions, with mean fitness values of -1.35 versus -0.77 and Mann-Whitney p < 0.0001. [src: aromatic_catabolism_network]
+### What the FBA model misses
 
-Per-condition analysis refines this result: the largest Complex I defects relative to background occur on acetate (-1.55) and succinate (-1.39), which are non-aromatic substrates that also generate high NADH flux through the TCA cycle. The report therefore reads the cross-species data as a high-TCA-flux dependency rather than a strictly aromatic one: Complex I is reported as dispensable on glucose and lactate but essential on substrates that generate high TCA-cycle flux (aromatics, acetate, succinate). The report attributes ADP1's apparent quinate specificity of Complex I to an alternative NADH dehydrogenase, [[entities/ndh-2]], that likely compensates on simpler substrates. This compensation is an inferred hypothesis, not a result the report establishes. [src: aromatic_catabolism_network]
+The FBA model did not predict the Complex I requirement. It predicts 1.76× higher Complex I flux on aromatic substrates (0.55 vs 0.31). It also predicts 0% Complex I essentiality, so it sees the demand but not the bottleneck. The report gives two reasons. FBA optimizes growth rate and can reroute flux. Loss of any subunit removes the whole complex, a threshold effect that linear programming does not capture. The report says this explains why 10/13 subunits independently give quinate-specific defects. [src: aromatic_catabolism_network]
 
-The cross-species evidence is not definitive for ADP1 because the transferred data mixes organisms with different respiratory-chain architectures. Direct Complex I fitness measurements on aromatic substrates in a single organism would provide a stronger test of whether the dependency is caused by aromatic catabolism itself or by high NADH flux. [src: aromatic_catabolism_network]
+Also, 30/51 quinate-specific genes have no FBA reaction mappings. PQQ biosynthesis, iron acquisition, regulation and the new Complex I accessory factors fall outside the model's scope. The report calls this a specific class of model incompleteness: cofactor supply chains, iron homeostasis and respiratory-chain capacity constraints. It proposes adding PQQ biosynthesis, iron homeostasis and respiratory-chain capacity constraints to the ADP1 FBA model as a possible way to improve condition-dependent essentiality prediction. [src: aromatic_catabolism_network]
 
-### Relation to established pathway biology
+### Cross-species: Complex I tracks high-NADH substrates, not aromatics
 
-The PQQ and iron dependencies are consistent with established biochemistry: PQQ-dependent quinate dehydrogenases require PQQ, and protocatechuate 3,4-dioxygenase is a non-heme Fe²⁺-dependent intradiol ring-cleavage enzyme. In ADP1, the growth-phenotype specificity of PQQ genes is consistent with prior transcriptomic evidence that 4/5 PQQ-biosynthesis genes are upregulated on quinate versus succinate. [src: aromatic_catabolism_network]
+The report concludes that Complex I dependency is on high-NADH substrates, not aromatics specifically. Ortholog-transferred FB data (12,241 entries, 2,005 genes, 13 conditions) show Complex I orthologs with worse fitness on aromatic conditions (mean = -1.35 vs -0.77, Mann-Whitney p < 0.0001). Per-condition analysis qualifies this. The largest Complex I defects relative to background are on acetate (-1.55) and succinate (-1.39). [src: aromatic_catabolism_network] Both are non-aromatic substrates with high TCA NADH flux.
 
-The report presents the Complex I dependency as its novel finding. Bacterial respiratory chains can contain both proton-pumping Complex I (NDH-1) and non-pumping NDH-2; the proposed interpretation is that NDH-2 can substitute under lower NADH flux but cannot match Complex I capacity under high flux. [src: aromatic_catabolism_network]
+The report proposes that ADP1's quinate-specificity reflects its respiratory-chain architecture, with the alternative NADH dehydrogenase NDH-2 compensating on simpler substrates. Bacteria typically have branched chains with proton-pumping Complex I (NDH-1) and non-pumping NDH-2. NDH-2 can substitute at low NADH flux but cannot match Complex I capacity at high flux. The report says the cross-species data support this. Complex I is dispensable on glucose and lactate but essential on aromatics, acetate and succinate. The NDH-2 explanation is a proposal. To test it, the report proposes searching the ADP1 genome for NDH-2 (type 2 NADH dehydrogenase) genes and comparing their deletion phenotypes on quinate versus glucose. [src: aromatic_catabolism_network]
 
-## Caveats and Open Directions
+Limit: ortholog-transferred fitness mixes organisms with different respiratory-chain architectures. Direct Complex I measurements on aromatics in a single organism would be more definitive. [src: aromatic_catabolism_network]
 
-The PQQ dependency is not exclusively aromatic: PQQ-biosynthesis genes also appear as glucose-specific in the adp1_deletion_phenotypes project, where they are associated with PQQ-dependent glucose dehydrogenase. [src: aromatic_catabolism_network]
+### Further proposed work
 
-The report's summary states that aromatic catabolism requires 51 genes, "over 8×" the core pathway, and that the support requirement exceeds the pathway itself "by 7:1". Neither ratio is consistent with the report's own counts of 51 total genes and 8 core-pathway genes. The intended denominators and the meaning of "support requirement" are unresolved, so these ratios should not be relied on. [src: aromatic_catabolism_network]
+The report proposes using eggnog_mapper_annotations in the KBase Data Lakehouse to test whether Acinetobacter species carrying the pca pathway retain Complex I (KOs K00330–K00343, KO = KEGG ortholog) more often than species lacking aromatic degradation. [src: aromatic_catabolism_network]
 
-The 8-condition co-fitness matrix provides approximately 5 independent dimensions, so additional conditions are needed to sharpen subsystem boundaries. The ortholog-transferred cross-species data is confounded by organism-specific respiratory architectures, and the non-core Complex I assignments rely on correlation rather than direct physical evidence. [src: aromatic_catabolism_network]
+## Data and Methods
 
-The proposed NDH-2 compensation mechanism remains untested. The report proposes searching the ADP1 genome for NDH-2 and testing its deletion on quinate versus glucose; experimentally validating ACIAD3137 (UPF0234) and ACIAD2176 (DUF2280), which show r > 0.98 co-fitness with Complex I, by protein-protein interaction or co-purification studies; expanding the condition panel with benzoate, catechol, vanillate, iron limitation, and respiratory inhibitors; comparing Complex I retention across aromatic-degrading species using pangenome data; and adding PQQ biosynthesis, iron homeostasis, and respiratory-chain capacity constraints to the ADP1 FBA model. [src: aromatic_catabolism_network]
+The report uses three data sources. The first is the user-provided berdl_tables.db, with tables genome_features, gene_phenotypes and gene_reaction_data for growth ratios, FBA predictions across 230 conditions and gene-reaction mappings. The second is kescience_fitnessbrowser, used for ortholog-transferred fitness via gene_phenotypes for cross-species fitness on aromatic substrates. The third is kbase_ke_pangenome, used for core/accessory annotations via genome_features as conservation context. [src: aromatic_catabolism_network]
 
-## Figures
-
-- Quinate-specific genes by functional category (figures/support_network_categories.png)
-- FBA-predicted flux heatmap for quinate-specific genes (figures/fba_flux_heatmap.png)
-- Chromosome map of quinate-specific genes (figures/chromosome_map.png)
-- Genomic clusters of quinate-specific genes (figures/gene_clusters.png)
-- Co-fitness heatmap among 51 quinate-specific genes (figures/cofitness_heatmap.png)
-- Unknown gene correlations with known subsystems (figures/unknown_assignments_heatmap.png)
-- Within vs between category co-fitness (figures/cofitness_within_between.png)
-- Cross-species fitness on aromatic vs non-aromatic conditions (figures/cross_species_fitness.png)
-- Complex I fitness relative to background by condition (figures/complex_I_vs_background.png) [src: aromatic_catabolism_network]
-
-## Cited Background Literature
-
-The report's reference list includes de Berardinis et al. (2008), "A complete collection of single-gene deletion mutants of Acinetobacter baylyi ADP1" (*Molecular Systems Biology* 4:174; PMID: 18319726); an article titled "Catabolite repression of aromatic compound degradation in Acinetobacter baylyi"; a work titled "The β-ketoadipate pathway"; and an article titled "Novel metabolic features in Acinetobacter baylyi ADP1 revealed by a multiomics approach". These are cited background works, and their titles alone do not establish results within this report. [src: aromatic_catabolism_network]
-
-## Slots Into
-
-- [[concepts/cofitness-network-architecture]] — the 51-gene co-fitness network, subsystem assignments, r > 0.98 DUF candidates, and within-category correlations provide a condition-specific functional architecture. [src: aromatic_catabolism_network]
-- [[concepts/condition-specific-fitness]] — the quinate-specific phenotypes and cross-condition Complex I results refine the distinction between aromatic dependence and high-NADH-flux dependence. [src: aromatic_catabolism_network]
-- [[concepts/metabolic-model-gapfilling]] — the 0% predicted Complex I essentiality, 1.76× flux increase, and 30/51 unmapped genes identify cofactor, respiratory, and regulatory blind spots for FBA. [src: aromatic_catabolism_network]
-- [[concepts/gene-essentiality]] — the contrast between model-predicted 0% essentiality and observed defects for 10/13 Complex I subunits tests how complex-level constraints shape gene essentiality. [src: aromatic_catabolism_network]
-- [[concepts/multi-omics-integration]] — the report integrates fitness phenotypes, FBA, genomic organization, co-fitness, and prior transcriptomic evidence to explain aromatic-catabolism dependencies. [src: aromatic_catabolism_network]
-- [[concepts/respiratory-capacity-and-nadh-load]] — Complex I accounts for 21/51 quinate-specific genes. The largest cross-species Complex I defects, on acetate (-1.55) and succinate (-1.39), point to NADH load rather than aromatic chemistry, and NDH-2 compensation is proposed but untested. [src: aromatic_catabolism_network]
-- [[concepts/genomic-dispersal-functional-coupling]] — the support subsystems sit in distinct chromosomal regions with no cross-category operons, yet are metabolically coupled through PQQ, iron, and NADH demands. [src: aromatic_catabolism_network]
-- [[concepts/cross-species-fitness-transferability]] — ortholog-transferred Fitness Browser data (12,241 entries, 2,005 genes, 13 conditions) support a Complex I dependency but mix organisms with different respiratory-chain architectures. [src: aromatic_catabolism_network]
-- [[concepts/evidence-triangulation-for-functional-annotation]] — co-fitness assigned 16 of 23 Other/Unknown genes and corrected the keyword miscategorization of pcaC. [src: aromatic_catabolism_network]
-- [[concepts/experimental-prioritization-of-functional-dark-matter]] — ACIAD3137 (UPF0234) and ACIAD2176 (DUF2280), with r > 0.98 Complex I co-fitness, are candidate accessory factors awaiting experimental validation. [src: aromatic_catabolism_network]
-- [[concepts/condition-space-dimensionality]] — the 8-condition growth matrix provides only ~5 independent dimensions, limiting subsystem resolution. [src: aromatic_catabolism_network]
-- [[concepts/fitness-module-detection-sensitivity]] — co-fitness assignments derived from only 8 conditions have limited resolution and may capture indirect rather than physical associations. [src: aromatic_catabolism_network]
+Outputs include tables of 51 rows for quinate-specific genes, support-network categories, operon assignments and the final network model. The co-fitness network has 1,275 rows of pairwise Pearson correlations among 51 genes. Co-fitness-based assignments for Other/Unknown genes have 23 rows, and the cross-species Complex I versus background comparison has 13 rows. Four notebooks cover the analysis: FBA flux comparison and cofactor mapping, genomic organization and operon prediction, co-fitness correlations and unknown-gene assignment, and the ortholog-transferred Complex I specificity test. [src: aromatic_catabolism_network]

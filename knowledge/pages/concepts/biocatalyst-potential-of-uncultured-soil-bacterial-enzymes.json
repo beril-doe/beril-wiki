@@ -1,0 +1,115 @@
+{
+ "sections": {
+  "lead": {
+   "claims": {
+    "neon_mag_functional_discovery:n154": "edit",
+    "neon_mag_functional_discovery:n155": "edit",
+    "neon_mag_functional_discovery:n160": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "limits": {
+   "claims": {
+    "genotype_to_phenotype_enigma:n297": "edit",
+    "neon_mag_functional_discovery:n193": "edit",
+    "neon_mag_functional_discovery:n235": "edit",
+    "paperblast_explorer:n36": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "market-and-application-context": {
+   "claims": {
+    "neon_mag_functional_discovery:n159": "edit",
+    "neon_mag_functional_discovery:n160": "edit",
+    "neon_mag_functional_discovery:n163": "edit",
+    "neon_mag_functional_discovery:n164": "edit",
+    "neon_mag_functional_discovery:n165": "edit",
+    "neon_mag_functional_discovery:n166": "edit",
+    "neon_mag_functional_discovery:n167": "edit",
+    "neon_mag_functional_discovery:n194": "edit",
+    "neon_mag_functional_discovery:n200": "edit",
+    "neon_mag_functional_discovery:n201": "edit",
+    "neon_mag_functional_discovery:n202": "edit",
+    "neon_mag_functional_discovery:n203": "edit",
+    "neon_mag_functional_discovery:n204": "edit",
+    "neon_mag_functional_discovery:n205": "edit",
+    "neon_mag_functional_discovery:n206": "edit",
+    "neon_mag_functional_discovery:n214": "edit",
+    "neon_mag_functional_discovery:n215": "edit",
+    "neon_mag_functional_discovery:n216": "edit",
+    "neon_mag_functional_discovery:n217": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "proposed-validation": {
+   "claims": {
+    "neon_mag_functional_discovery:n219": "edit",
+    "neon_mag_functional_discovery:n228": "edit",
+    "neon_mag_functional_discovery:n230": "edit",
+    "neon_mag_functional_discovery:n231": "edit",
+    "neon_mag_functional_discovery:n232": "edit",
+    "neon_mag_functional_discovery:n233": "edit",
+    "neon_mag_functional_discovery:n234": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "the-genomic-signal": {
+   "claims": {
+    "cazyme_pangenome_ecology:n68": "edit",
+    "lanthanide_methylotrophy_atlas:n112": "edit",
+    "neon_mag_functional_discovery:n154": "edit",
+    "neon_mag_functional_discovery:n192": "edit",
+    "neon_mag_functional_discovery:n193": "edit",
+    "neon_mag_functional_discovery:n218": "edit",
+    "oak_ridge_cultivation_gap:n43": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "the-literature-gap": {
+   "claims": {
+    "neon_mag_functional_discovery:n155": "edit",
+    "neon_mag_functional_discovery:n156": "edit",
+    "neon_mag_functional_discovery:n157": "edit",
+    "neon_mag_functional_discovery:n158": "edit",
+    "neon_mag_functional_discovery:n207": "edit",
+    "neon_mag_functional_discovery:n208": "edit",
+    "neon_mag_functional_discovery:n209": "edit",
+    "neon_mag_functional_discovery:n210": "edit",
+    "neon_mag_functional_discovery:n211": "edit",
+    "neon_mag_functional_discovery:n212": "edit",
+    "neon_mag_functional_discovery:n213": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

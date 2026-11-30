@@ -1,0 +1,111 @@
+{
+ "sections": {
+  "cohort-selection": {
+   "claims": {
+    "cf_formulation_design:n33": "edit",
+    "cf_formulation_design:n378": "edit",
+    "cf_formulation_design:n379": "edit",
+    "cf_formulation_design:n380": "edit",
+    "cf_formulation_design:n381": "edit",
+    "cf_formulation_design:n382": "edit",
+    "cf_formulation_design:n383": "edit",
+    "cf_formulation_design:n384": "edit",
+    "cf_formulation_design:n385": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "genomic-proxies-for-growth": {
+   "claims": {
+    "cf_formulation_design:n233": "edit",
+    "cf_formulation_design:n236": "edit",
+    "cf_formulation_design:n237": "edit",
+    "cf_formulation_design:n238": "edit",
+    "cf_formulation_design:n315": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "laboratory-conditions-beyond-the-cf-project": {
+   "claims": {
+    "amr_cofitness_networks:n15": "edit",
+    "amr_cofitness_networks:n90": "edit",
+    "amr_fitness_cost:n71": "edit",
+    "field_vs_lab_fitness:n96": "edit",
+    "fitness_effects_conservation:n32": "edit",
+    "fw300_metabolic_consistency:n42": "edit",
+    "genotype_to_phenotype_enigma:n181": "edit",
+    "ibd_phage_targeting:n1086": "edit",
+    "ibd_phage_targeting:n1592": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "cf_formulation_design:n264": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "omitted-nutrients-and-readout": {
+   "claims": {
+    "cf_formulation_design:n377": "edit",
+    "cf_formulation_design:n422": "edit",
+    "cf_formulation_design:n424": "edit",
+    "cf_formulation_design:n78": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "planktonic-versus-biofilm-growth": {
+   "claims": {
+    "cf_formulation_design:n376": "edit",
+    "cf_formulation_design:n406": "edit",
+    "cf_formulation_design:n407": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "reference-strain-representativeness": {
+   "claims": {
+    "cf_formulation_design:n266": "edit",
+    "cf_formulation_design:n374": "edit",
+    "cf_formulation_design:n387": "edit",
+    "cf_formulation_design:n389": "edit",
+    "cf_formulation_design:n415": "edit",
+    "pitfalls:n525": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

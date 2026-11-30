@@ -1,0 +1,60 @@
+{
+ "sections": {
+  "key-facts": {
+   "claims": {
+    "amr_fitness_cost:n114": "edit",
+    "amr_pangenome_atlas:n51": "edit",
+    "amr_pangenome_atlas:n52": "edit",
+    "amr_pangenome_atlas:n53": "edit",
+    "prophage_amr_comobilization:n72": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "amr_fitness_cost:n114": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "use-as-a-control-and-its-detection-bias": {
+   "claims": {
+    "gene_function_ecological_agora:n312": "edit",
+    "gene_function_ecological_agora:n433": "edit",
+    "gene_function_ecological_agora:n434": "edit",
+    "gene_function_ecological_agora:n489": "edit",
+    "gene_function_ecological_agora:n508": "edit",
+    "gene_function_ecological_agora:n720": "edit",
+    "gene_function_ecological_agora:n721": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "use-as-tier-1-in-the-fitness-cost-analysis": {
+   "claims": {
+    "amr_fitness_cost:n104": "edit",
+    "amr_fitness_cost:n7": "edit",
+    "amr_fitness_cost:n8": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

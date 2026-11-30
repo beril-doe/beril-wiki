@@ -1,0 +1,149 @@
+{
+ "sections": {
+  "environmental-enrichment": {
+   "claims": {
+    "comprehensive_metal_ecology:n277": "edit",
+    "comprehensive_metal_ecology:n278": "edit",
+    "comprehensive_metal_ecology:n280": "edit",
+    "comprehensive_metal_ecology:n281": "edit",
+    "comprehensive_metal_ecology:n283": "edit",
+    "t4ss_cazy_environmental_hgt:n38": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "comprehensive_metal_ecology:n271": "edit",
+    "microbeatlas_metal_ecology:n234": "edit",
+    "microbeatlas_metal_ecology:n235": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "phylogenetic-randomness-d-versus": {
+   "claims": {
+    "comprehensive_metal_ecology:n180": "edit",
+    "comprehensive_metal_ecology:n181": "edit",
+    "comprehensive_metal_ecology:n182": "edit",
+    "comprehensive_metal_ecology:n184": "edit",
+    "comprehensive_metal_ecology:n185": "edit",
+    "comprehensive_metal_ecology:n187": "edit",
+    "comprehensive_metal_ecology:n188": "edit",
+    "comprehensive_metal_ecology:n190": "edit",
+    "comprehensive_metal_ecology:n191": "edit",
+    "comprehensive_metal_ecology:n193": "edit",
+    "comprehensive_metal_ecology:n194": "edit",
+    "comprehensive_metal_ecology:n196": "edit",
+    "comprehensive_metal_ecology:n197": "edit",
+    "comprehensive_metal_ecology:n266": "edit",
+    "comprehensive_metal_ecology:n319": "edit",
+    "comprehensive_metal_ecology:n344": "edit",
+    "comprehensive_metal_ecology:n345": "edit",
+    "comprehensive_metal_ecology:n366": "edit",
+    "microbeatlas_metal_ecology:n234": "edit",
+    "microbeatlas_metal_ecology:n235": "edit",
+    "microbeatlas_metal_ecology:n236": "edit",
+    "microbeatlas_metal_ecology:n237": "edit",
+    "microbeatlas_metal_ecology:n249": "edit",
+    "microbeatlas_metal_ecology:n250": "edit",
+    "microbeatlas_metal_ecology:n254": "edit",
+    "microbeatlas_metal_ecology:n9": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "plasmid-fractions-across-databases": {
+   "claims": {
+    "comprehensive_metal_ecology:n268": "edit",
+    "comprehensive_metal_ecology:n270": "edit",
+    "comprehensive_metal_ecology:n271": "edit",
+    "comprehensive_metal_ecology:n272": "edit",
+    "comprehensive_metal_ecology:n274": "edit",
+    "comprehensive_metal_ecology:n275": "edit",
+    "comprehensive_metal_ecology:n285": "edit",
+    "comprehensive_metal_ecology:n287": "edit",
+    "comprehensive_metal_ecology:n288": "edit",
+    "comprehensive_metal_ecology:n290": "edit",
+    "comprehensive_metal_ecology:n292": "edit",
+    "comprehensive_metal_ecology:n294": "edit",
+    "comprehensive_metal_ecology:n295": "edit",
+    "comprehensive_metal_ecology:n296": "edit",
+    "comprehensive_metal_ecology:n298": "edit",
+    "comprehensive_metal_ecology:n299": "edit",
+    "comprehensive_metal_ecology:n302": "edit",
+    "comprehensive_metal_ecology:n303": "edit",
+    "comprehensive_metal_ecology:n305": "edit",
+    "comprehensive_metal_ecology:n306": "edit",
+    "comprehensive_metal_ecology:n308": "edit",
+    "comprehensive_metal_ecology:n309": "edit",
+    "comprehensive_metal_ecology:n311": "edit",
+    "comprehensive_metal_ecology:n312": "edit",
+    "comprehensive_metal_ecology:n314": "edit",
+    "comprehensive_metal_ecology:n315": "edit",
+    "comprehensive_metal_ecology:n357": "edit",
+    "comprehensive_metal_ecology:n358": "edit",
+    "comprehensive_metal_ecology:n360": "edit",
+    "comprehensive_metal_ecology:n361": "edit",
+    "comprehensive_metal_ecology:n363": "edit",
+    "comprehensive_metal_ecology:n364": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "tensions": {
+   "claims": {
+    "amr_environmental_resistome:n17": "edit",
+    "amr_pangenome_atlas:n86": "edit",
+    "amr_strain_variation:n25": "edit",
+    "comprehensive_metal_ecology:n288": "edit",
+    "comprehensive_metal_ecology:n308": "edit",
+    "comprehensive_metal_ecology:n314": "edit",
+    "comprehensive_metal_ecology:n315": "edit",
+    "comprehensive_metal_ecology:n317": "edit",
+    "comprehensive_metal_ecology:n318": "edit",
+    "comprehensive_metal_ecology:n478": "edit",
+    "comprehensive_metal_ecology:n481": "edit",
+    "microbeatlas_metal_ecology:n238": "edit",
+    "microbeatlas_metal_ecology:n255": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "wider-context-on-resistance-acquisition": {
+   "claims": {
+    "amr_environmental_resistome:n17": "edit",
+    "amr_pangenome_atlas:n86": "edit",
+    "amr_strain_variation:n25": "edit",
+    "comprehensive_metal_ecology:n480": "edit",
+    "lab_field_ecology:n33": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

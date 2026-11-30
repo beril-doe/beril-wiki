@@ -1,0 +1,129 @@
+{
+ "sections": {
+  "bioleaching-taxa-and-the-atlas": {
+   "claims": {
+    "metal_fitness_atlas:n106": "edit",
+    "metal_fitness_atlas:n185": "edit",
+    "metal_fitness_atlas:n188": "edit",
+    "metal_fitness_atlas:n192": "edit",
+    "metal_fitness_atlas:n195": "edit",
+    "metal_fitness_atlas:n196": "edit",
+    "metal_fitness_atlas:n59": "edit",
+    "metal_fitness_atlas:n60": "edit",
+    "metal_fitness_atlas:n61": "edit",
+    "metal_fitness_atlas:n62": "edit",
+    "metal_fitness_atlas:n63": "edit",
+    "metal_fitness_atlas:n64": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "environmental-signal-in-predicted-tolerance": {
+   "claims": {
+    "bacdive_metal_validation:n45": "edit",
+    "bacdive_metal_validation:n46": "edit",
+    "bacdive_metal_validation:n47": "edit",
+    "bacdive_metal_validation:n48": "edit",
+    "metal_cross_resistance:n49": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "bacdive_metal_validation:n45": "edit",
+    "bacdive_phenotype_metal_tolerance:n92": "edit",
+    "genotype_to_phenotype_enigma:n5": "edit",
+    "metal_fitness_atlas:n111": "edit",
+    "metal_fitness_atlas:n60": "edit",
+    "metal_fitness_atlas:n64": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "normalization-and-genome-size": {
+   "claims": {
+    "bacdive_metal_validation:n61": "edit",
+    "bacdive_metal_validation:n68": "edit",
+    "metal_fitness_atlas:n65": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "proposed-next-tests-in-the-reports": {
+   "claims": {
+    "metal_cross_resistance:n125": "edit",
+    "metal_cross_resistance:n50": "edit",
+    "metal_fitness_atlas:n152": "edit",
+    "metal_fitness_atlas:n183": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "related-associations": {
+   "claims": {
+    "bacdive_phenotype_metal_tolerance:n56": "edit",
+    "bacdive_phenotype_metal_tolerance:n72": "edit",
+    "bacdive_phenotype_metal_tolerance:n83": "edit",
+    "bacdive_phenotype_metal_tolerance:n92": "edit",
+    "comprehensive_metal_ecology:n322": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "tensions": {
+   "claims": {
+    "bacdive_metal_validation:n45": "edit",
+    "bacdive_phenotype_metal_tolerance:n83": "edit",
+    "bacdive_phenotype_metal_tolerance:n92": "edit",
+    "metal_fitness_atlas:n111": "edit",
+    "metal_fitness_atlas:n64": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "where-prediction-fails": {
+   "claims": {
+    "genotype_to_phenotype_enigma:n137": "edit",
+    "genotype_to_phenotype_enigma:n5": "edit",
+    "metal_fitness_atlas:n101": "edit",
+    "metal_fitness_atlas:n111": "edit",
+    "metal_fitness_atlas:n186": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

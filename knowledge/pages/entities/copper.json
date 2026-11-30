@@ -1,0 +1,93 @@
+{
+ "sections": {
+  "counter-ion-and-salt-effects": {
+   "claims": {
+    "counter_ion_effects:n111": "edit",
+    "counter_ion_effects:n124": "edit",
+    "counter_ion_effects:n17": "edit",
+    "counter_ion_effects:n47": "edit",
+    "counter_ion_effects:n48": "edit",
+    "counter_ion_effects:n49": "edit",
+    "counter_ion_effects:n50": "edit",
+    "counter_ion_effects:n59": "edit",
+    "counter_ion_effects:n97": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "cross-resistance-with-other-metals": {
+   "claims": {
+    "metal_cross_resistance:n61": "edit",
+    "metal_cross_resistance:n62": "edit",
+    "metal_cross_resistance:n64": "edit",
+    "metal_cross_resistance:n65": "edit",
+    "metal_cross_resistance:n69": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "environmental-associations": {
+   "claims": {
+    "comprehensive_metal_ecology:n554": "edit",
+    "comprehensive_metal_ecology:n560": "edit",
+    "comprehensive_metal_ecology:n571": "edit",
+    "comprehensive_metal_ecology:n81": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "key-facts": {
+   "claims": {
+    "metal_fitness_atlas:n26": "edit",
+    "metal_fitness_atlas:n80": "edit",
+    "metal_specificity:n74": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "metal_fitness_atlas:n26": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "soil-functional-genomics": {
+   "claims": {
+    "soil_metal_functional_genomics:n10": "edit",
+    "soil_metal_functional_genomics:n20": "edit",
+    "soil_metal_functional_genomics:n21": "edit",
+    "soil_metal_functional_genomics:n29": "edit",
+    "soil_metal_functional_genomics:n4": "edit",
+    "soil_metal_functional_genomics:n5": "edit",
+    "soil_metal_functional_genomics:n6": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

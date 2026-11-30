@@ -1,0 +1,112 @@
+{
+ "sections": {
+  "annotation-depth-varies-by-organism": {
+   "claims": {
+    "functional_dark_matter:n5": "edit",
+    "functional_dark_matter:n560": "edit",
+    "functional_dark_matter:n594": "edit",
+    "truly_dark_genes:n3": "edit",
+    "truly_dark_genes:n71": "edit",
+    "truly_dark_genes:n72": "edit",
+    "truly_dark_genes:n88": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "annotation-quality-and-gap-resolution-across-organisms": {
+   "claims": {
+    "annotation_gap_discovery:n136": "edit",
+    "annotation_gap_discovery:n18": "edit",
+    "annotation_gap_discovery:n19": "edit",
+    "annotation_gap_discovery:n20": "edit",
+    "annotation_gap_discovery:n21": "edit",
+    "annotation_gap_discovery:n22": "edit",
+    "annotation_gap_discovery:n23": "edit",
+    "annotation_gap_discovery:n24": "edit",
+    "annotation_gap_discovery:n25": "edit",
+    "annotation_gap_discovery:n26": "edit",
+    "annotation_gap_discovery:n88": "edit",
+    "annotation_gap_discovery:n91": "edit",
+    "annotation_gap_discovery:n92": "edit",
+    "comprehensive_metal_ecology:n175": "edit",
+    "pathway_capability_dependency:n11": "edit",
+    "pathway_capability_dependency:n29": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "coverage-of-the-reference-bridge": {
+   "claims": {
+    "alphafold_msa_annotation:n24": "edit",
+    "alphafold_msa_annotation:n25": "edit",
+    "alphafold_msa_annotation:n26": "edit",
+    "alphafold_msa_annotation:n27": "edit",
+    "alphafold_msa_annotation:n28": "edit",
+    "alphafold_msa_annotation:n29": "edit",
+    "alphafold_msa_annotation:n66": "edit",
+    "alphafold_msa_annotation:n67": "edit",
+    "alphafold_msa_annotation:n68": "edit",
+    "alphafold_msa_annotation:n72": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "gaps-that-depend-on-the-annotation-tool": {
+   "claims": {
+    "cf_formulation_design:n268": "edit",
+    "enigma_sso_asv_ecology:n148": "edit",
+    "lanthanide_methylotrophy_atlas:n155": "edit",
+    "lanthanide_methylotrophy_atlas:n82": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "alphafold_msa_annotation:n28": "edit",
+    "alphafold_msa_annotation:n66": "edit",
+    "alphafold_msa_annotation:n69": "edit",
+    "annotation_gap_discovery:n18": "edit",
+    "annotation_gap_discovery:n19": "edit",
+    "annotation_gap_discovery:n91": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "over-representation-of-well-studied-taxa": {
+   "claims": {
+    "alphafold_msa_annotation:n69": "edit",
+    "bacdive_phenotype_metal_tolerance:n95": "edit",
+    "gc_ecotype_ecology:n128": "edit",
+    "gene_copy_number_variation:n82": "edit",
+    "paperblast_explorer:n54": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

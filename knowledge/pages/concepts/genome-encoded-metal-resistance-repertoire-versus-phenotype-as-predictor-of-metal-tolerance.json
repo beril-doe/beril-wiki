@@ -1,0 +1,113 @@
+{
+ "sections": {
+  "breadth-not-depth": {
+   "claims": {
+    "microbeatlas_metal_ecology:n14": "edit",
+    "microbeatlas_metal_ecology:n257": "edit",
+    "microbeatlas_metal_ecology:n81": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "caveats": {
+   "claims": {
+    "bacdive_metal_validation:n84": "edit",
+    "bacdive_phenotype_metal_tolerance:n92": "edit",
+    "lab_field_ecology:n44": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "counts-across-species-versus-within-species": {
+   "claims": {
+    "bacdive_metal_validation:n41": "edit",
+    "bacdive_metal_validation:n42": "edit",
+    "bacdive_metal_validation:n48": "edit",
+    "bacdive_metal_validation:n49": "edit",
+    "metal_cross_resistance:n49": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "gene-count-taxonomy-and-phenotype-models": {
+   "claims": {
+    "bacdive_phenotype_metal_tolerance:n10": "edit",
+    "bacdive_phenotype_metal_tolerance:n20": "edit",
+    "bacdive_phenotype_metal_tolerance:n51": "edit",
+    "bacdive_phenotype_metal_tolerance:n52": "edit",
+    "bacdive_phenotype_metal_tolerance:n53": "edit",
+    "bacdive_phenotype_metal_tolerance:n54": "edit",
+    "bacdive_phenotype_metal_tolerance:n55": "edit",
+    "bacdive_phenotype_metal_tolerance:n8": "edit",
+    "bacdive_phenotype_metal_tolerance:n83": "edit",
+    "bacdive_phenotype_metal_tolerance:n84": "edit",
+    "discoveries:n713": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "bacdive_phenotype_metal_tolerance:n55": "edit",
+    "bacdive_phenotype_metal_tolerance:n6": "edit",
+    "bacdive_phenotype_metal_tolerance:n69": "edit",
+    "bacdive_phenotype_metal_tolerance:n83": "edit",
+    "bacdive_phenotype_metal_tolerance:n84": "edit",
+    "bacdive_phenotype_metal_tolerance:n92": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "phenotypes-as-phylogenetic-proxies": {
+   "claims": {
+    "bacdive_phenotype_metal_tolerance:n21": "edit",
+    "bacdive_phenotype_metal_tolerance:n6": "edit",
+    "bacdive_phenotype_metal_tolerance:n69": "edit",
+    "bacdive_phenotype_metal_tolerance:n85": "edit",
+    "bacdive_phenotype_metal_tolerance:n91": "edit",
+    "discoveries:n715": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "tensions": {
+   "claims": {
+    "bacdive_phenotype_metal_tolerance:n83": "edit",
+    "discoveries:n713": "edit",
+    "metal_fitness_atlas:n101": "edit",
+    "metal_fitness_atlas:n111": "edit",
+    "microbeatlas_metal_ecology:n14": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

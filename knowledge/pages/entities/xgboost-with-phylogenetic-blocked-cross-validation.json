@@ -1,0 +1,79 @@
+{
+ "sections": {
+  "bacdive-metal-tolerance": {
+   "claims": {
+    "bacdive_phenotype_metal_tolerance:n106": "edit",
+    "bacdive_phenotype_metal_tolerance:n111": "edit",
+    "bacdive_phenotype_metal_tolerance:n20": "edit",
+    "bacdive_phenotype_metal_tolerance:n21": "edit",
+    "bacdive_phenotype_metal_tolerance:n51": "edit",
+    "bacdive_phenotype_metal_tolerance:n55": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "community-weighted-metal-gene-density-nb29": {
+   "claims": {
+    "comprehensive_metal_ecology:n332": "edit",
+    "comprehensive_metal_ecology:n333": "edit",
+    "comprehensive_metal_ecology:n334": "edit",
+    "comprehensive_metal_ecology:n335": "edit",
+    "comprehensive_metal_ecology:n336": "edit",
+    "comprehensive_metal_ecology:n743": "edit",
+    "comprehensive_metal_ecology:n744": "edit",
+    "comprehensive_metal_ecology:n745": "edit",
+    "comprehensive_metal_ecology:n746": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "enigma-growth-prediction-and-correlated-features": {
+   "claims": {
+    "genotype_to_phenotype_enigma:n248": "edit",
+    "genotype_to_phenotype_enigma:n249": "edit",
+    "genotype_to_phenotype_enigma:n250": "edit",
+    "genotype_to_phenotype_enigma:n319": "edit",
+    "genotype_to_phenotype_enigma:n320": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "key-facts": {
+   "claims": {
+    "genotype_to_phenotype_enigma:n246": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "bacdive_phenotype_metal_tolerance:n111": "edit",
+    "comprehensive_metal_ecology:n332": "edit",
+    "comprehensive_metal_ecology:n334": "edit",
+    "genotype_to_phenotype_enigma:n246": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

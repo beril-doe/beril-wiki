@@ -1,0 +1,49 @@
+{
+ "sections": {
+  "global-soil-test-of-the-clay-shield-hypothesis": {
+   "claims": {
+    "soil_frontier_genomics:n1": "edit",
+    "soil_frontier_genomics:n15": "edit",
+    "soil_frontier_genomics:n16": "edit",
+    "soil_frontier_genomics:n17": "edit",
+    "soil_frontier_genomics:n2": "edit",
+    "soil_frontier_genomics:n6": "edit",
+    "soil_frontier_genomics:n7": "edit",
+    "soil_frontier_genomics:n8": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "clay_confined_subsurface:n32": "edit",
+    "clay_confined_subsurface:n90": "edit",
+    "soil_frontier_genomics:n15": "edit",
+    "soil_frontier_genomics:n16": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lineage-composition-as-a-confound-in-clay-habitats": {
+   "claims": {
+    "bacillota_b_subsurface_accessory:n46": "edit",
+    "clay_confined_subsurface:n32": "edit",
+    "clay_confined_subsurface:n90": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

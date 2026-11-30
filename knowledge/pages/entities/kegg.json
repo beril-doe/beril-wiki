@@ -1,0 +1,125 @@
+{
+ "sections": {
+  "kegg-modules-and-missing-labels": {
+   "claims": {
+    "neon_mag_functional_discovery:n119": "edit",
+    "neon_mag_functional_discovery:n123": "edit",
+    "neon_mag_functional_discovery:n32": "edit",
+    "neon_mag_functional_discovery:n64": "edit",
+    "neon_mag_functional_discovery:n7": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "key-facts": {
+   "claims": {
+    "genotype_to_phenotype_enigma:n224": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "kos-as-model-features-enigma-growth-prediction": {
+   "claims": {
+    "genotype_to_phenotype_enigma:n215": "edit",
+    "genotype_to_phenotype_enigma:n217": "edit",
+    "genotype_to_phenotype_enigma:n218": "edit",
+    "genotype_to_phenotype_enigma:n219": "edit",
+    "genotype_to_phenotype_enigma:n225": "edit",
+    "genotype_to_phenotype_enigma:n87": "edit",
+    "genotype_to_phenotype_enigma:n88": "edit",
+    "genotype_to_phenotype_enigma:n89": "edit",
+    "genotype_to_phenotype_enigma:n90": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "kos-in-fitness-module-benchmarks": {
+   "claims": {
+    "amr_cofitness_networks:n56": "edit",
+    "fitness_modules:n16": "edit",
+    "fitness_modules:n17": "edit",
+    "fitness_modules:n21": "edit",
+    "fitness_modules:n22": "edit",
+    "fitness_modules:n5": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "kos-in-metagenomes-and-metatranscriptomes": {
+   "claims": {
+    "harvard_forest_warming:n105": "edit",
+    "harvard_forest_warming:n110": "edit",
+    "harvard_forest_warming:n114": "edit",
+    "harvard_forest_warming:n29": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "kos-in-pangenome-scale-annotation": {
+   "claims": {
+    "gene_function_ecological_agora:n574": "edit",
+    "gene_function_ecological_agora:n575": "edit",
+    "gene_function_ecological_agora:n577": "edit",
+    "gene_function_ecological_agora:n578": "edit",
+    "gene_function_ecological_agora:n579": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "fitness_modules:n17": "edit",
+    "fitness_modules:n5": "edit",
+    "genotype_to_phenotype_enigma:n225": "edit",
+    "genotype_to_phenotype_enigma:n89": "edit",
+    "neon_mag_functional_discovery:n64": "edit",
+    "neon_mag_functional_discovery:n7": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "tensions": {
+   "claims": {
+    "fitness_modules:n17": "edit",
+    "fitness_modules:n5": "edit",
+    "genotype_to_phenotype_enigma:n215": "edit",
+    "genotype_to_phenotype_enigma:n217": "edit",
+    "genotype_to_phenotype_enigma:n89": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

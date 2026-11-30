@@ -1,0 +1,97 @@
+{
+ "sections": {
+  "habitat-partition-in-neon": {
+   "claims": {
+    "neon_mag_functional_discovery:n23": "edit",
+    "neon_mag_functional_discovery:n24": "edit",
+    "neon_mag_functional_discovery:n25": "edit",
+    "neon_mag_functional_discovery:n26": "edit",
+    "neon_mag_functional_discovery:n27": "edit",
+    "neon_mag_functional_discovery:n28": "edit",
+    "neon_mag_functional_discovery:n29": "edit",
+    "neon_mag_functional_discovery:n30": "edit",
+    "neon_mag_functional_discovery:n31": "edit",
+    "neon_mag_functional_discovery:n32": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "clay_confined_subsurface:n32": "edit",
+    "neon_mag_functional_discovery:n24": "edit",
+    "neon_mag_functional_discovery:n30": "edit",
+    "neon_mag_functional_discovery:n35": "edit",
+    "oak_ridge_cultivation_gap:n8": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "related-ph-and-soil-chemistry-signals-from-other-reports": {
+   "claims": {
+    "comprehensive_metal_ecology:n209": "edit",
+    "genotype_to_phenotype_enigma:n72": "edit",
+    "prophage_ecology:n41": "edit",
+    "prophage_ecology:n42": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "scope-limits": {
+   "claims": {
+    "enigma_carbon_census_1:n201": "edit",
+    "neon_mag_functional_discovery:n116": "edit",
+    "neon_mag_functional_discovery:n117": "edit",
+    "neon_mag_functional_discovery:n118": "edit",
+    "neon_mag_functional_discovery:n245": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "soil-ph-versus-horizon": {
+   "claims": {
+    "neon_mag_functional_discovery:n35": "edit",
+    "neon_mag_functional_discovery:n36": "edit",
+    "neon_mag_functional_discovery:n37": "edit",
+    "neon_mag_functional_discovery:n38": "edit",
+    "neon_mag_functional_discovery:n39": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "taxonomy-versus-habitat-specific-function": {
+   "claims": {
+    "clay_confined_subsurface:n32": "edit",
+    "clay_confined_subsurface:n90": "edit",
+    "neon_mag_functional_discovery:n30": "edit",
+    "oak_ridge_cultivation_gap:n8": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

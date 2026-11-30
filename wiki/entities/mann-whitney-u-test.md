@@ -1,37 +1,43 @@
 ---
 type: "Method"
-description: "Statistical method for rank-based comparisons of cofitness and pathway completeness"
-sources: ["summaries/fitness_modules__REPORT.md", "summaries/pseudomonas_carbon_ecology__REPORT.md"]
+description: "Nonparametric two-group rank test, with or without Benjamini-Hochberg correction, used to compare scores or pathway completeness between groups; stops at multi-group tests such as Kruskal-Wallis."
+sources: ["summaries/adp1_triple_essentiality__REPORT.md", "summaries/amr_environmental_resistome__REPORT.md", "summaries/bacdive_metal_validation__REPORT.md", "summaries/clay_confined_subsurface__REPORT.md", "summaries/enigma_carbon_census_1__REPORT.md", "summaries/gene_copy_number_variation__REPORT.md", "summaries/harvard_forest_warming__REPORT.md", "summaries/nmdc_community_metabolic_ecology__REPORT.md", "summaries/pseudomonas_carbon_ecology__REPORT.md"]
+aliases: ["Benjamini-Hochberg FDR", "Mann-Whitney", "Mann-Whitney U", "Mann-Whitney U test with Benjamini-Hochberg correction"]
 ---
-# Mann-Whitney U Test
+# Mann-Whitney U test
 
-## What this entity is
+The Mann-Whitney U test is used in these reports to compare two groups, for example essential versus dispensable gene expression. [src: adp1_triple_essentiality] Some uses are small-sample or uncorrected, and the sections note this. [src: enigma_carbon_census_1]
 
-The canonical name is Mann-Whitney U test, a statistical method used in the report to test whether within-module cofitness was elevated relative to background cofitness. [src: fitness_modules]
+## Key facts
 
-Known alias: Wilcoxon rank-sum test. [src: fitness_modules]
+- ADP1 refined study: the test was used as a non-parametric comparison of expression between essential and dispensable genes. [src: adp1_triple_essentiality]
+- Clay subsurface report: a two-sided test for self-sufficiency, with [[entities/cohen-s-d-effect-size|Cohen's d]] for effect size. [src: clay_confined_subsurface]
+- BacDive metal validation: a notebook runs Mann-Whitney tests, power analysis and phylum-stratified analysis. [src: bacdive_metal_validation]
 
-No stable external identifier is specified in the source document. [src: fitness_modules]
+## Uses and results
 
-## Key facts from fitness_modules
+### Gene expression and essentiality
 
-The report identified 1,116 stable independent-component-analysis modules across 32 organisms, with each organism represented by at least 100 experiments. [src: fitness_modules]
+In Acinetobacter baylyi ADP1 minimal-media proteomics (N=2,288 genes), essential genes had 2.70 log2 units, or 6.5-fold, higher expression than dispensable genes (Mann-Whitney U test p = 9.91×10⁻⁵⁹). [src: adp1_triple_essentiality] See [[concepts/continuous-versus-binary-predictors-of-gene-essentiality]].
 
-The Mann-Whitney U test found significantly elevated within-module cofitness in 94.2% of the modules at p < 0.05. [src: fitness_modules]
+### Antimicrobial resistance (AMR)
 
-Across the modules, within-module mean absolute correlation was 0.34 versus 0.12 in the background, corresponding to a 2.8x correlation enrichment. [src: fitness_modules]
+Clinical-dominated species have 4.4× more AMR clusters (mean 72.9 vs 16.4, MWU p = 2×10⁻¹⁸). They also have a higher percentage of accessory AMR (MWU p=0.004). Of 15 pairwise environment comparisons of species AMR diversity, 13 are significant after FDR (false discovery rate) correction. The largest effect is clinical versus aquatic (rank-biserial r = −0.49). [src: amr_environmental_resistome] See [[concepts/environmental-and-clinical-distribution-of-antimicrobial-resistance]].
 
-These results support the interpretation that the ICA modules capture biologically coherent co-regulated groups, while the test evaluates enrichment of cofitness rather than assigning precise gene-level molecular functions. [src: fitness_modules]
+### Metal tolerance in BacDive
 
-## Application in pseudomonas_carbon_ecology
+BacDive heavy metal contamination isolates have metal tolerance scores a full standard deviation above the environmental baseline (Cohen's d = +1.00, Mann-Whitney p=0.006, n=10). The metal utilization comparison is a null result limited by power: with 8 positive and 16 negative results it is underpowered (Mann-Whitney p=0.14, d=-0.57). [src: bacdive_metal_validation] See [[concepts/isolation-environment-validation-of-genome-predicted-metal-tolerance]].
 
-The new report **refines** the method’s documented use by applying it to pathway-completeness distributions: 43 of 62 carbon pathways differed between the *Pseudomonas* s.s. and *Pseudomonas_E* groups after Benjamini-Hochberg false-discovery-rate correction at q < 0.05. [src: pseudomonas_carbon_ecology] This extends the test from cofitness enrichment to nonparametric comparison of predicted metabolic capabilities, rather than contradicting its earlier use. [src: pseudomonas_carbon_ecology]
+### Pseudomonas carbon pathways
 
-The cofitness-module findings extend [[concepts/cofitness-network-architecture]], and the source summary is [[summaries/fitness_modules__REPORT]]. [src: fitness_modules] The carbon-pathway application is summarized in [[summaries/pseudomonas_carbon_ecology__REPORT]]. [src: pseudomonas_carbon_ecology]
+Comparing 7 Pseudomonas s.s. species with 189 Pseudomonas_E species (each with >=5 genomes), Mann-Whitney tests with Benjamini-Hochberg FDR correction found 43 of 62 pathways significantly different (q < 0.05). Nineteen pathways showed no significant difference between subgenera. Rhamnose pathway completeness was higher in P. aeruginosa (66.8%) than in the P. fluorescens group (41.3%), and fucose was 66.8% versus 45.1%. Neither difference was significant after FDR correction. [src: pseudomonas_carbon_ecology] See [[concepts/host-adaptation-pathway-loss-in-pseudomonas-carbon-catabolism]].
 
-## Related pages
+### Small-sample, uncorrected use in the ENIGMA carbon census
 
-- [[concepts/cofitness-network-architecture]] — cross-project synthesis of cofitness network structure.
-- [[concepts/gene-essentiality]] — distinguishes process-level module context from gene-level function prediction.
-- [[summaries/fitness_modules__REPORT]] — summary of the source report.
-- [[summaries/pseudomonas_carbon_ecology__REPORT]] — application to carbon-pathway comparisons.
+With only n=9 callable compounds, the physicochemical comparison is directional, not inferential. It reports Mann–Whitney directions and uncorrected p values. Callable compounds have median Complexity 133 versus 207 for dark compounds (p=0.034). Median MolecularWeight is 152 versus 179 (p=0.066). Median HeavyAtomCount is 11 versus 13 (p=0.057). The report says to read these as descriptive, not as calibrated significance. [src: enigma_carbon_census_1] See [[concepts/annotation-coverage-bias-in-chemical-class-callability]].
+
+### Other uses
+
+- Pangenome gene copy number: the refined bacterial pilot gave a pooled ratio of 3.3× and a Mann-Whitney test on cluster CVs of p = 1.6 × 10⁻⁷. It passed all 4 pre-registered gates. [src: gene_copy_number_variation]
+- Harvard Forest warming: heated mineral samples had a mean ChEBI count of 155 ± 4 (heated-versus-control MW p=0.012). [src: harvard_forest_warming] Heated organic samples had 160 ± 13 (p=0.209, same direction), which is not significant. [src: harvard_forest_warming] See [[concepts/soil-metabolite-richness-under-warming-and-substrate-depletion]].
+- NMDC community metabolic ecology: Soil versus Freshwater PC1 (principal component 1) separation had U = 3,674, p < 0.0001, with median PC1 Soil = +3.86 and Freshwater = −6.28. [src: nmdc_community_metabolic_ecology] See [[concepts/ecosystem-differentiation-of-community-metabolic-potential]].

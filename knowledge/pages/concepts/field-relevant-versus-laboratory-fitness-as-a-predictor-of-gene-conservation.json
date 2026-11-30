@@ -1,0 +1,101 @@
+{
+ "sections": {
+  "caveats": {
+   "claims": {
+    "conservation_fitness_synthesis:n30": "edit",
+    "core_gene_tradeoffs:n23": "edit",
+    "field_vs_lab_fitness:n101": "edit",
+    "field_vs_lab_fitness:n102": "edit",
+    "field_vs_lab_fitness:n92": "edit",
+    "field_vs_lab_fitness:n98": "edit",
+    "metabolic_capability_dependency:n101": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "field_vs_lab_fitness:n85": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "related-evidence-from-other-reports": {
+   "claims": {
+    "conservation_fitness_synthesis:n13": "edit",
+    "conservation_fitness_synthesis:n2": "edit",
+    "core_gene_tradeoffs:n13": "edit",
+    "fitness_effects_conservation:n10": "edit",
+    "fitness_effects_conservation:n33": "edit",
+    "fitness_effects_conservation:n36": "edit",
+    "functional_dark_matter:n451": "edit",
+    "metal_cross_resistance:n34": "edit",
+    "metal_fitness_atlas:n94": "edit",
+    "pathway_capability_dependency:n141": "edit",
+    "pathway_capability_dependency:n151": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "single-organism-test-in-dvh": {
+   "claims": {
+    "field_vs_lab_fitness:n13": "edit",
+    "field_vs_lab_fitness:n15": "edit",
+    "field_vs_lab_fitness:n18": "edit",
+    "field_vs_lab_fitness:n19": "edit",
+    "field_vs_lab_fitness:n20": "edit",
+    "field_vs_lab_fitness:n21": "edit",
+    "field_vs_lab_fitness:n22": "edit",
+    "field_vs_lab_fitness:n23": "edit",
+    "field_vs_lab_fitness:n24": "edit",
+    "field_vs_lab_fitness:n25": "edit",
+    "field_vs_lab_fitness:n6": "edit",
+    "field_vs_lab_fitness:n65": "edit",
+    "field_vs_lab_fitness:n66": "edit",
+    "field_vs_lab_fitness:n67": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "specificity-analysis": {
+   "claims": {
+    "field_vs_lab_fitness:n27": "edit",
+    "field_vs_lab_fitness:n28": "edit",
+    "field_vs_lab_fitness:n29": "edit",
+    "field_vs_lab_fitness:n30": "edit",
+    "field_vs_lab_fitness:n31": "edit",
+    "field_vs_lab_fitness:n32": "edit",
+    "field_vs_lab_fitness:n33": "edit",
+    "field_vs_lab_fitness:n34": "edit",
+    "field_vs_lab_fitness:n68": "edit",
+    "field_vs_lab_fitness:n69": "edit",
+    "field_vs_lab_fitness:n85": "edit",
+    "field_vs_lab_fitness:n88": "edit",
+    "field_vs_lab_fitness:n92": "edit",
+    "field_vs_lab_fitness:n93": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

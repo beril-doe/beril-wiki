@@ -1,0 +1,122 @@
+{
+ "sections": {
+  "genes-that-never-enter-essentials-and-unlinked-genes": {
+   "claims": {
+    "amr_fitness_cost:n5": "edit",
+    "conservation_vs_fitness:n8": "edit",
+    "counter_ion_effects:n122": "edit",
+    "metal_fitness_atlas:n112": "edit",
+    "metal_specificity:n107": "edit",
+    "metal_specificity:n24": "edit",
+    "truly_dark_genes:n1": "edit",
+    "truly_dark_genes:n87": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "identifier-mismatches": {
+   "claims": {
+    "discoveries:n654": "edit",
+    "metal_specificity:n103": "edit",
+    "metal_specificity:n104": "edit",
+    "metal_specificity:n123": "edit",
+    "metal_specificity:n4": "edit",
+    "metal_specificity:n5": "edit",
+    "metal_specificity:n6": "edit",
+    "metal_specificity:n64": "edit",
+    "metal_specificity:n65": "edit",
+    "metal_specificity:n66": "edit",
+    "pitfalls:n466": "edit",
+    "pitfalls:n467": "edit",
+    "pitfalls:n468": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "metal_fitness_atlas:n18": "edit",
+    "metal_fitness_atlas:n20": "edit",
+    "metal_specificity:n6": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "organism-attrition-by-report": {
+   "claims": {
+    "amr_fitness_cost:n44": "edit",
+    "amr_pangenome_atlas:n107": "edit",
+    "cofitness_coinheritance:n81": "edit",
+    "conservation_vs_fitness:n3": "edit",
+    "counter_ion_effects:n53": "edit",
+    "essential_metabolome:n36": "edit",
+    "functional_dark_matter:n502": "edit",
+    "metabolic_capability_dependency:n73": "edit",
+    "metal_cross_resistance:n52": "edit",
+    "metal_fitness_atlas:n109": "edit",
+    "metal_fitness_atlas:n113": "edit",
+    "metal_fitness_atlas:n16": "edit",
+    "metal_fitness_atlas:n17": "edit",
+    "metal_fitness_atlas:n18": "edit",
+    "metal_fitness_atlas:n19": "edit",
+    "metal_fitness_atlas:n20": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "taxonomic-limits": {
+   "claims": {
+    "essential_genome:n70": "edit",
+    "metabolic_capability_dependency:n73": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "uneven-metal-coverage-and-dose": {
+   "claims": {
+    "counter_ion_effects:n123": "edit",
+    "counter_ion_effects:n3": "edit",
+    "counter_ion_effects:n4": "edit",
+    "metal_cross_resistance:n89": "edit",
+    "metal_cross_resistance:n90": "edit",
+    "metal_fitness_atlas:n107": "edit",
+    "metal_fitness_atlas:n108": "edit",
+    "metal_fitness_atlas:n14": "edit",
+    "metal_fitness_atlas:n15": "edit",
+    "metal_fitness_atlas:n150": "edit",
+    "metal_fitness_atlas:n151": "edit",
+    "metal_fitness_atlas:n153": "edit",
+    "metal_fitness_atlas:n154": "edit",
+    "metal_fitness_atlas:n157": "edit",
+    "metal_fitness_atlas:n161": "edit",
+    "metal_fitness_atlas:n165": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

@@ -1,0 +1,85 @@
+---
+type: "Concept"
+description: "How cofitness modules from transposon fitness data are built, annotated and used to predict function, how essential genes are shared across bacteria, and how per-condition phenotypes behave in one model organism; stops at conservation analyses."
+sources: ["summaries/adp1_deletion_phenotypes__REPORT.md", "summaries/amr_cofitness_networks__REPORT.md", "summaries/annotation_gap_discovery__REPORT.md", "summaries/conservation_vs_fitness__REPORT.md", "summaries/discoveries.md", "summaries/essential_genome__REPORT.md", "summaries/fitness_modules__REPORT.md", "summaries/functional_dark_matter__REPORT.md", "summaries/module_conservation__REPORT.md"]
+---
+# Fitness modules, essential genes and condition-specific gene function
+
+This page covers fitness modules, essential genes and condition-specific gene function. Fitness modules reach 94.2% cofitness enrichment but capture process-level co-regulation, not specific molecular function. Of 17,222 ortholog families across 48 bacteria, 859 (5.0%) are essential in every organism where the family has members. [src: discoveries] Essential genes fall outside the modules, because none appears in any ICA fitness module. [src: module_conservation] In ADP1, condition-specific phenotyping greatly increases annotation yield. [src: adp1_deletion_phenotypes]
+
+## Literature Context
+
+Only one of the two candidate papers bears on this page. [PMID 41979344](https://pubmed.ncbi.nlm.nih.gov/41979344/) is a transposon mutagenesis study in Escherichia coli BW25113. It sequenced mutant populations at multiple time points in three growth media. It reports a core set of 412 genes with high fitness impact across all conditions, plus distinct medium-specific gene sets. A sliding-window analysis of read counts over time found further genes whose inactivation has an appreciable but lower fitness impact. The authors combined these sets into medium-specific gene modules. They conclude that essentiality is context dependent and not binary, and that it should be described as a condition-specific framework and not a universal list. The evidence is an abstract only, from one strain and three media.
+
+The other candidate, [PMID 17350973](https://pubmed.ncbi.nlm.nih.gov/17350973/), learns microRNA-mRNA modules from human cancer expression data. It concerns a different kind of data and organism, and it says nothing about bacterial fitness, essentiality or cofitness. I do not use it as evidence for this page. The word "module" is the only link.
+
+The corpus's findings are consistent with [PMID 41979344](https://pubmed.ncbi.nlm.nih.gov/41979344/) in two ways. First, the corpus reports a small universal essential core: 15 families essential in every one of 48 bacteria. It also reports that 4,799 families (27.9%) are variably essential. Together these fit the view that essentiality depends on context. The E. coli study's 412 core genes come from one strain and are not directly comparable. Second, the corpus finds that ADP1 gene requirements vary continuously across 8 carbon sources. This matches the claim that fitness contributions are graded and condition-dependent. The ADP1 result is a single-organism finding, so it supports the E. coli observation and does not independently confirm it.
+
+The corpus extends that paper in several ways. It builds modules by robust ICA across 32 organisms, not by assembling medium-specific gene lists. It finds that the modules contain 0 essential genes. It also transfers module context from non-essential orthologs to hypothetical essential genes, giving 1,382 predictions that have no direct validation. The candidate literature has nothing to compare against these claims, including module families, annotation enrichment, the quinate support network and the null cross-species NDH-2 test. They remain novel relative to the retrieved papers. The E. coli study defines modules differently, as sets of essential and fitness-contributing genes per medium. Its modules therefore include the essential genes that the corpus's ICA modules exclude by construction, and the two uses of the term should not be conflated.
+
+## Building and validating fitness modules
+
+Robust independent component analysis (ICA) gives stable modules in 32 bacteria, and a switch in membership thresholding dramatically improved the validation metrics. Robust ICA (30-50 FastICA runs plus DBSCAN clustering) finds 17-52 stable modules per organism. The initial D'Agostino K² normality-based thresholding gave 100-280 genes per module, which the report calls biologically meaningless. An absolute weight threshold (|Pearson r| ≥ 0.3 with the module profile, max 50 genes) reduced modules to 5-50 genes. Cofitness enrichment rose from 59% to 94.2%. In the final analysis, 94.2% of modules show significantly elevated within-module cofitness (Mann-Whitney U, p < 0.05; mean |r| = 0.34 vs background 0.12). [src: discoveries]
+
+The report extends transcriptomic ICA to fitness data across 32 organisms. It reports that ICA captures biologically coherent co-regulation structure in phenotypic compendia as well. [src: fitness_modules]
+
+In the pilot, Caulo (198 experiments) had the weakest signal, at 2.9x correlation enrichment vs 31x for DvH. Organisms down to 104 experiments (Ponti) still produced stable modules. The report recommends capping ICA components at 40% of experiments, because higher ratios cause FastICA convergence failures and extreme slowness. [src: discoveries]
+
+High cofitness implies shared fitness phenotypes, not direct transcriptional co-regulation. [src: amr_cofitness_networks] ICA modules also see only the non-essential genome. In the module-conservation analysis, 0 essential genes appear in any module. [src: module_conservation] Essential genes lack transposon insertions and so have no fitness data, which makes them invisible to ICA. [src: discoveries, module_conservation] See [[concepts/construction-and-validity-of-cofitness-gene-groups]] and [[entities/independent-component-analysis-fitness-modules]].
+
+## Annotating modules and predicting function
+
+Modules capture process-level co-regulation rather than specific molecular function, and ortholog transfer beats modules at gene-level prediction. A held-out KO (KEGG ortholog) benchmark across 32 organisms found ortholog transfer dominant, with 95.8% precision and 91.2% coverage. Module-ICA had <1% precision at the KO level. The report calls this expected. It credits modules with process-level co-regulation, validated by 94.2% cofitness enrichment and 22.7× adjacency enrichment. It frames module predictions as "involved in [biological process]", not "has function [specific KO]". Its example is an ABC (ATP-binding cassette) transporter module that groups binding, permease and ATPase subunits, each with a different KO. [src: discoveries]
+
+Low initial enrichment had a stated root cause. KEGG KO groups average ~1.2 genes per term, so modules with 5-50 members almost never have 3+ genes sharing a KO. For domain-level PFam annotations, min_annotated=2 works well with FDR (false discovery rate) correction. The enrichment improvements raised predictions from 878 to 6,691 (7.6×), now covering all 32 organisms. They raised annotated families from 32 to 145 out of 156 (93%). [src: discoveries] The 6,691 predictions are for hypothetical proteins. [src: fitness_modules]
+
+Cross-organism alignment with BBH (bidirectional best hit) ortholog fingerprints revealed 156 module families spanning 2+ organisms. Of these, 28 span 5+ organisms. [src: discoveries] The report reads this alignment as showing that conserved fitness regulons exist across diverse bacterial phyla. [src: fitness_modules] Extending ortholog extraction from the pilot to all organisms changed module families from 27 to 156 (6×). It changed family-backed predictions from 31 (4%) to 493 (56%). The report's lesson is to extract orthologs for all organisms, because adding organisms creates new transitive connections and the ortholog graph is not additive. [src: discoveries]
+
+The functional_dark_matter report counts 6,142 dark genes in ICA fitness modules, which give guilt-by-association function predictions. [src: functional_dark_matter] See [[concepts/function-prediction-for-uncharacterized-genes-by-guilt-by-association-and-ortholog-transfer]].
+
+## Essential genes shared across bacteria
+
+Few gene families are essential everywhere, and most essential families vary between organisms. Across 48 bacteria (221,005 genes, 17,222 ortholog families), 15 families are essential in every organism. They are ribosomal proteins (rpsC, rplW, rplK, rplB, rplA, rplF, rps11, rpsJ, rpsI, rpsM), groEL, pyrG, fusA, valS and SelGGPS. Of the 17,222 families, 859 (5.0%) are essential in every organism where the family has members. A further 4,799 (27.9%) are variably essential, and 11,564 (67.1%) are never essential. The report reads variable essentiality, the majority of essential families, as showing that genomic context profoundly shapes viability requirements. Of the orphan essential genes, 58.7% are annotated as hypothetical proteins. [src: discoveries]
+
+Conservation differs by essentiality class. Universally essential genes are 91.7% core, vs 80.7% for non-essential genes. Orphan essentials (no orthologs) are only 49.5% core. The report describes them as strain-specific essential functions not conserved across species, and as prime candidates for novel biology. [src: discoveries]
+
+The experimentally defined universally essential set is smaller than a computational conservation set. The report attributes this to restricting it to genes whose transposon disruption is lethal across all 48 tested organisms, a more stringent criterion. [src: essential_genome] Among functionally dark genes in the Fitness Browser, 9,557 are essential, with no viable transposon mutants. [src: functional_dark_matter]
+
+The report adds a cross-organism essentiality dimension to Fitness Browser data. This enables function prediction for essential genes that fitness profiling cannot reach. [src: essential_genome] All module-transfer predictions are backed by cross-organism module family conservation. [src: discoveries] These predictions are indirect, however. They derive from non-essential orthologs in other organisms, and the essential gene's function may have diverged. [src: essential_genome]
+
+The most conserved Route B knowledge gaps are invisible to Route A. The report suggests this is because they may be essential under all conditions and so give no differential fitness signal. [src: functional_dark_matter]
+
+One caveat limits these counts. The essential-gene definition is an upper bound, since genes without fitness data may lack insertions because they are short, in low-complexity regions or at scaffold edges. [src: conservation_vs_fitness] See [[concepts/universal-versus-variable-gene-essentiality-across-bacteria]].
+
+## Condition-specific function in ADP1
+
+The ADP1 results below come from one organism. Single-gene deletion phenotypes in ADP1 show that condition-specific phenotyping greatly increases annotation yield. The ADP1 analysis uses deletions rather than TnSeq (transposon sequencing) and reaches the same conclusion. [src: adp1_deletion_phenotypes] The Borchert machine-learning approach and the per-gene, per-condition analysis both show that RB-TnSeq (random barcode transposon sequencing) data hold functional information beyond essentiality calls. [src: annotation_gap_discovery] In ADP1, 31% of dispensable genes have condition-specificity scores ≥ 1.0. The top condition-specific genes match biochemical expectation: urease subunits for urea, Entner-Doudoroff enzymes for glucose and a lactate-responsive regulator for lactate. [src: discoveries] See [[concepts/condition-specific-gene-phenotypes-and-functional-annotation-yield]].
+
+Essentiality varies continuously, not in discrete clusters. Hierarchical clustering of 2,034 genes by 8-condition growth profiles gives an optimal K=3 with silhouette=0.24, with no discrete functional modules. Essentiality varies continuously across conditions, which the report says supports the Guzman et al. (2018) adaptive-flexibility framework. [src: discoveries]
+
+Dispensable genes missing deletion growth data differ systematically from represented ones. They are shorter (813 vs 981 bp) and less annotated (91% vs 100% RAST). Hypothetical proteins are enriched among them (q=2.4e-25). [src: discoveries]
+
+### Respiratory chain and support genes
+
+Each of ADP1's 8 carbon sources requires a distinct set of respiratory-chain components. Quinate requires only Complex I, with all other components dispensable. Glucose requires no specific component because of full redundancy. This is counterintuitive. Quinate produces fewer NADH (reduced nicotinamide adenine dinucleotide) per carbon (0.57) than glucose (1.50), yet Complex I is more essential on quinate. The report explains this by β-ketoadipate pathway products (succinyl-CoA and acetyl-CoA) entering the TCA (tricarboxylic acid) cycle simultaneously. That creates an NADH burst beyond NDH-2's reoxidation capacity. [src: discoveries]
+
+Proteomics under standard conditions shows the three NADH dehydrogenases expressed at similar levels: Complex I mean 27.6 (66th percentile) and ACIAD3522 26.2 (48th). All three lie within 1.4 units of each other around the genome median (26.4). The report describes this as a passive, flux-based wiring system, not an active regulatory switch. [src: discoveries] See [[concepts/condition-dependent-respiratory-chain-configuration]].
+
+The NDH-2 account is partly a hypothesis. NDH-2 (1 subunit, non-pumping) has no growth data but is predicted to back up glucose. The aromatic_catabolism_network report hypothesizes that quinate-specificity reflects NDH-2 compensation on lower-NADH-flux substrates. An initial analysis found 10/14 organisms with NDH-2, which seemed to support compensation. It was driven by misannotated Complex I subunits leaking through the text filter in 5 organisms. Ortholog-transferred fitness data show Complex I defects largest on acetate (-1.55 vs background) and succinate (-1.39), not aromatics. [src: discoveries] See [[concepts/substrate-dependent-complex-i-requirement-and-ndh-2-compensation]].
+
+FBA (flux balance analysis) misses the Complex I effect. It predicts 1.76× higher flux on aromatics but 0% essentiality, because linear programming cannot represent the threshold effect of losing one subunit of a multi-subunit complex. [src: discoveries] See [[concepts/systematic-blind-spots-of-flux-balance-models-for-condition-specific-requirements]].
+
+The β-ketoadipate pathway has 8 core genes, but 51 genes total show quinate-specific growth defects, a 7:1 support-to-pathway ratio. The support genes fall into 3 subsystems: Complex I (21 genes, NADH reoxidation), iron acquisition (7 genes, Fe²⁺ for ring-cleavage dioxygenase) and PQQ (pyrroloquinoline quinone) biosynthesis (2 genes, cofactor for quinate dehydrogenase). ACIAD3137 (UPF0234/YitK) and ACIAD2176 (DUF2280) correlate at r > 0.98 with Complex I genes across 8 growth conditions. [src: discoveries] See [[concepts/support-gene-networks-around-catabolic-pathways]].
+
+ACIAD3522, an NADH-FMN oxidoreductase, has a growth ratio of 0.013 on acetate, which is essentially lethal. It shows no defect on quinate (1.39) or glucose (1.39). This is the largest condition-specific effect of any single gene in the 2,034-gene growth matrix. Its biological role is unknown, though the acetate specificity suggests an NADH-linked reaction uniquely required for acetate catabolism. [src: discoveries] See [[entities/aciad3522]] and [[entities/acinetobacter-baylyi-adp1]].
+
+## Open Directions
+
+- Run the held-out benchmark again at the process level (for example GO or KEGG pathway terms). This would test whether modules beat ortholog transfer where the KO-level result (<1% precision) is the wrong yardstick.
+- Measure ADP1 growth with an NDH-2 deletion on glucose and quinate. This would test the NDH-2 compensation hypothesis, which currently has no growth data.
+- Test ACIAD3522 for NADH-linked activity on acetate-grown cell extracts. This would address its unknown role.
+- Recompute the 48-organism essential-family counts with a stricter essential-gene definition. This would show how far short genes and scaffold edges inflate the upper bound.
+- Check whether the ADP1 continuous essentiality pattern holds in an RB-TnSeq organism with many conditions, since the K=3 result rests on 8 conditions in one organism.
+- Test across more organisms whether experiment count predicts module strength, since the pilot gives only Caulo (198 experiments) as weakest and Ponti (104) as still stable.
+- Test a sample of orphan essential genes, which are only 49.5% core, for strain-specific essential functions. This would check the novel-biology hypothesis.
+- Compare module-transfer predictions for essential genes with direct experimental evidence. This would show whether diverged function undermines the indirect predictions.

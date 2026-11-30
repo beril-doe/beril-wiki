@@ -1,0 +1,64 @@
+---
+type: "Concept"
+description: "How name-based annotation matching, lack of functional validation, rare-gene power and database version drift limit pangenome-scale presence/absence surveys of functional genes."
+sources: ["summaries/alphafold_msa_annotation__REPORT.md", "summaries/bacdive_metal_validation__REPORT.md", "summaries/cf_formulation_design__REPORT.md", "summaries/comprehensive_metal_ecology__REPORT.md", "summaries/discoveries.md", "summaries/functional_dark_matter__REPORT.md", "summaries/genotype_to_phenotype_enigma__REPORT.md", "summaries/lanthanide_methylotrophy_atlas__REPORT.md", "summaries/metal_cross_resistance__REPORT.md", "summaries/metal_fitness_atlas__REPORT.md", "summaries/pgp_pangenome_ecology__REPORT.md", "summaries/phb_granule_ecology__REPORT.md", "summaries/pitfalls.md", "summaries/plant_microbiome_ecotypes__REPORT.md", "summaries/prophage_ecology__REPORT.md"]
+---
+# Annotation-based gene detection limits in pangenome trait surveys
+
+This page covers how annotation-based detection limits pangenome-scale surveys of functional genes. Annotation sources can disagree almost completely on the same gene. [src: discoveries] Annotated genes are not validated as functional. [src: pgp_pangenome_ecology, lanthanide_methylotrophy_atlas] Rare genes limit statistical power. Database growth changes counts. [src: pgp_pangenome_ecology] The evidence comes from single projects, each in its own organisms or datasets. See also [[concepts/annotation-source-disagreement-and-coverage]] and [[concepts/limits-of-keyword-and-marker-based-functional-annotation]].
+
+## Literature Context
+
+The candidate papers bear on this page only indirectly. None of them tests name-based annotation matching in pangenome trait surveys, and none addresses lanmodulin, xoxF, Psl, PGP genes or PHB genes. They do speak to three themes the hub raises: how well annotation-derived features represent function, how far gene content can be inferred when annotation is incomplete, and how homology-based annotation leaves gaps.
+
+One paper compared encodings of the same genomes. It built machine learning models on 1,088 Acinetobacter baumannii isolates across 10 antimicrobial agents and validated them in an independent cohort of 508 isolates. KEGG orthology (KO) representations consistently outperformed traditional gene presence-absence encoding across all algorithms, and XGBoost reached 94.44% weighted accuracy [PMID 42095666](https://pubmed.ncbi.nlm.nih.gov/42095666/). The authors argue that presence-absence matrices inadequately capture functional capacity. This is a prediction-performance result in one pathogen, and the authors state that prospective validation is still needed. It is consistent with the hub's Psl example, where KO-based detection (K20997–K21005) gave about 95% prevalence versus under 1% by gene name alone. It also fits the lanthanide atlas's use of calibrated, KO-aware sources. It does not test annotation-source disagreement directly.
+
+A second paper shows that gene content can be partly inferred without annotation. Classifiers using k-mers from 100 conserved genes predicted presence or absence of E. coli protein families found in 10%-90% of genomes, with a per-genome average macro F1 of 0.944 [PMID 37314210](https://pubmed.ncbi.nlm.nih.gov/37314210/). Poorly annotated proteins, including hypothetical proteins, were predicted with F1 = 0.902. A holdout set of 419 freshwater E. coli genomes gave F1 = 0.880 [PMID 37314210](https://pubmed.ncbi.nlm.nih.gov/37314210/). The work covers a single species and variable genes of intermediate frequency, so it does not address the rare genes the hub discusses, such as ipdC in 214 of 11,272 species. It does suggest that label-independent presence prediction is feasible. That could help with the hub's open question of whether eggNOG under-calls phaR (K18080), but this has not been tested.
+
+A third paper concerns homology limits. Homology-based annotation is limited where well-characterized sequences are absent, and context-based methods can find missing enzymes. In Mycobacterium tuberculosis, homology-based ModEnzA gave 56 novel enzyme predictions and the hole-finding protocol predicted 74 putative local holes [PMID 33076816](https://pubmed.ncbi.nlm.nih.gov/33076816/). This is consistent with the atlas's caveat that novel rare-earth-element enzymes lacking KEGG/RefSeq homologs would go undetected.
+
+Overall, the corpus's central findings are not directly covered by these papers. These include the 418 versus 5,092 xoxF gap, the complete eggNOG and bakta disagreement for lanmodulin, the lack of pseudogene screening, the quasi-complete separation in the ipdC model and the nifH count drift (1,913 estimated versus 2,756 actual). They are therefore novel relative to this evidence. The qualitative point that annotation choice changes functional inference is consistent with the literature. The corpus's quantitative source-disagreement results extend it.
+
+## Name-based and source-dependent matching
+
+Annotation sources can disagree almost completely, so a gene count depends on which source and which name is used. Calibration on 134K KBase Data Lakehouse pangenome genomes found complete disagreement between the two lanmodulin annotation sources. The report advises using bakta product='Lanmodulin' alone and treating eggNOG Preferred_name='lanM' as zero-information. [src: discoveries] See [[entities/lanmodulin]].
+
+For xoxF, only 418 (8%) of 5,092 genomes with any xoxF marker hit both eggNOG K00114 and bakta lanthanide-dependent methanol dehydrogenase-family products. The eggNOG-only set of 3,272 genomes appears to include bakta "Putative dehydrogenase XoxF" entries that the regex missed, plus generic dehydrogenases that hit K00114. The report recommends eggNOG-K00114 as the primary set and either-source as the inclusive set, with the gap disclosed and the source named for any xoxF count. [src: discoveries] The lanthanide atlas likewise found large eggNOG–bakta disagreement for xoxJ, lanmodulin and PQQ (pyrroloquinoline quinone) biosynthesis. It used a calibrated source per marker for headline numbers and reported union-of-sources analyses beside them. [src: lanthanide_methylotrophy_atlas] See [[entities/xoxf-lanthanide-dependent-methanol-dehydrogenase]].
+
+Gene names are also fragile. PROTECT genomes (annotated by GenomeDepot) and pangenome genomes (annotated by bakta/eggNOG) use different annotation pipelines, which makes gene names unreliable for cross-database comparison. [src: cf_formulation_design] In GenomeDepot-based databases, pslA-pslO are rarely annotated with canonical names, and only the PAO1 reference genome has them. The pangenome bakta_annotations cover Psl better, but pslA, pslG and pslK stay sparse. The report recommends KEGG orthologs K20997–K21005 via eggnog_mapper_annotations, which give ~95% prevalence versus <1% by gene name alone. [src: pitfalls] See [[entities/protect-genome-depot]].
+
+The PGP (plant growth promoting) analysis matched exact bakta gene names such as nifH, acdS and pqqC. That misses genes annotated only by product description or with variant names, especially less-characterized PGP genes. [src: pgp_pangenome_ecology]
+
+Query format and database coverage can also give zero hits. In plant_microbiome_ecotypes, NB02 found no Pfam hits, likely because of the bakta_pfam_domains query format, and fell back to gene names, KEGG KOs (KEGG orthologs) and product keywords. Re-running with LIKE patterns on the 10 Phase 2b marker Pfams recovered 19,364 domain hits across 7,962 species. Five Pfam IDs gave hits and five returned 0 hits. For nitrogen fixation and cell wall degrading enzymes, the recovery added 4,217 species gaining at least one new marker that InterProScan had missed. The Phase 1 NB02 gene-name fallback was unaffected by the audit. [src: plant_microbiome_ecotypes] See [[concepts/domain-based-marker-detection-and-annotation-method-bias]].
+
+Missing KOs behave the same way. The phaR KO (K18080) had 0 detected clusters and 0 species. With 5 of 6 PHB (polyhydroxybutyrate) KOs detected, the report suggests K18080 may be underrepresented in eggNOG annotations. [src: phb_granule_ecology] Six TIER1 KOs are absent from the pangenome database, including core Cu efflux and Hg sensing components (cusB, merR, czcC, czcB, czcD, cueR). This limits the interpretation of per-KO environmental specificity. [src: comprehensive_metal_ecology]
+
+## No functional validation
+
+An annotated gene is not shown to be functional. The PGP report did not functionally validate pqqC clusters, and it did not filter truncations, frameshifts or pseudogenization. [src: pgp_pangenome_ecology] The lanthanide atlas assesses xoxF and PQQ at the gene-call level, with no screening for pseudogenes, truncated ORFs or assembly fragmentation. Such atlases also cannot detect novel enzymes that lack KEGG/RefSeq homologs. [src: lanthanide_methylotrophy_atlas] The prophage report proposes running geNomad or VIBRANT on representative genomes to estimate false positive and negative rates of annotation-based detection. [src: prophage_ecology]
+
+Presence also did not predict some phenotypes in two reports, one on metal tolerance and one on continuous growth parameters. The metal fitness atlas found that simple gene presence/absence does not predict metal tolerance, and it states that a regulatory or expression-based model is needed. [src: metal_fitness_atlas] The genotype-to-phenotype report calls its failure to predict continuous growth parameters a fundamental biological limitation, not a data problem. KO presence/absence says whether an organism can use a substrate, not how fast. [src: genotype_to_phenotype_enigma] See [[concepts/predictability-of-continuous-growth-kinetics-from-gene-content]].
+
+## The annotation gap is uneven
+
+Annotation gaps concentrate in particular genes. At full bacterial pangenome scale (293K species, 132M gene clusters), the gap is concentrated in accessory genes and in a specific subset of highly conserved core genes. [src: alphafold_msa_annotation] The dark-gene report finds 55.9% of dark gene ortholog groups are kingdom-level. It reads this as a fundamental limit on understanding conserved biology, not a minor gap. [src: functional_dark_matter] See [[concepts/phylogenetic-breadth-and-pangenome-conservation-of-dark-genes]].
+
+## Power for rare genes and sampling bias
+
+Rare genes limit statistical power. Only 214 of 11,272 species (1.9%) carry ipdC, which limits the PGP H4 stratified analysis. The phylum-plus-soil Model 3 failed from quasi-complete separation caused by this rarity (214 species, 1.9%). Conclusions therefore rest on Model 1 (trp only) and Model 2 (trp + is_soil). [src: pgp_pangenome_ecology]
+
+Isolate metadata add bias. The PGP analysis uses noisy ncbi_isolation_source labels, and NCBI is heavily biased toward clinical and host-associated isolates. The acdS and pqqC rhizosphere enrichment effects (ORs, odds ratios, of 7.0 and 2.9) are likely underestimates, because many soil isolates carry broader "environmental" labels. [src: pgp_pangenome_ecology]
+
+For metal tolerance, rare Bacillota and Bacteroidota contamination isolates in BacDive, with a culture-collection bias toward Pseudomonadota, limit power. The BacDive heavy-metal group has n=10 after matching, at the detection limit for d=1.0, so its effect size is imprecise. [src: bacdive_metal_validation] The metal_cross_resistance report states that the earlier bacdive_metal_validation project showed prediction needs pangenome-scale analysis (42K strains, Cohen's d = +1.0) for power. Its own BacDive validation at Fitness Browser organism scale (n = 26) is underpowered by comparison. [src: metal_cross_resistance] See [[concepts/pangenome-scale-prediction-of-metal-tolerance-from-gene-content]].
+
+## Database version drift
+
+Database growth changes counts. The PGP plan estimated ~1,913 nifH clusters, but the actual count was 2,756 (43% higher). The report attributes this to incremental growth of the GTDB r214 pangenome. It states that this does not affect any analysis. [src: pgp_pangenome_ecology]
+
+## Open Directions
+
+- Re-run xoxF, lanmodulin and Psl detection with each source separately (bakta product, eggNOG KO, name match) and report the overlap per marker. This would show how far the 8% xoxF overlap generalizes.
+- Validate annotated pqqC and xoxF clusters for truncation and pseudogenes, for example with length filters against reference proteins. This closes the functional-validation gap.
+- Run geNomad or VIBRANT on a sample of genomes to measure the false positive and negative rates of annotation-based detection.
+- Repeat rare-gene models such as ipdC with pooled or penalized logistic methods. This avoids quasi-complete separation.
+- Record the database release for every count, so version drift such as the nifH difference can be separated from biology.

@@ -1,0 +1,88 @@
+{
+ "sections": {
+  "how-much-cross-tenant-use-is-realized": {
+   "claims": {
+    "berdl_data_atlas:n147": "edit",
+    "berdl_data_atlas:n15": "edit",
+    "berdl_data_atlas:n175": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "berdl_data_atlas:n15": "edit",
+    "berdl_data_atlas:n16": "edit",
+    "berdl_data_atlas:n17": "edit",
+    "berdl_data_atlas:n183": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "limits-on-the-evidence": {
+   "claims": {
+    "berdl_data_atlas:n183": "edit",
+    "euk_in_prok_correlates:n25": "edit",
+    "field_vs_lab_fitness:n5": "edit",
+    "lab_field_ecology:n68": "edit",
+    "nmdc_context_audit:n27": "edit",
+    "nmdc_context_audit:n8": "edit",
+    "soil_metal_functional_genomics:n20": "edit",
+    "webofmicrobes_explorer:n72": "edit",
+    "webofmicrobes_explorer:n73": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "under-used-tenants-and-idle-bridges": {
+   "claims": {
+    "berdl_data_atlas:n164": "edit",
+    "berdl_data_atlas:n165": "edit",
+    "berdl_data_atlas:n17": "edit",
+    "berdl_data_atlas:n18": "edit",
+    "berdl_data_atlas:n19": "edit",
+    "berdl_data_atlas:n20": "edit",
+    "berdl_data_atlas:n21": "edit",
+    "berdl_data_atlas:n60": "edit",
+    "berdl_data_atlas:n61": "edit",
+    "berdl_data_atlas:n62": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "why-use-concentrates": {
+   "claims": {
+    "berdl_data_atlas:n148": "edit",
+    "berdl_data_atlas:n16": "edit",
+    "berdl_data_atlas:n162": "edit",
+    "berdl_data_atlas:n163": "edit",
+    "berdl_data_atlas:n170": "edit",
+    "berdl_data_atlas:n57": "edit",
+    "berdl_data_atlas:n58": "edit",
+    "berdl_data_atlas:n59": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

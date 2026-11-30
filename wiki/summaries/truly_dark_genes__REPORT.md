@@ -1,110 +1,115 @@
 ---
 type: "Summary"
-description: "Summary of the truly_dark_genes project, which separates Fitness Browser dark genes into annotation-lag, truly dark and unlinked sets after Bakta reannotation, characterizes the truly dark genes' structural, evolutionary and phenotypic properties, and ranks candidates for experimental characterization."
+description: "Summary of the project Truly Dark Genes — What Remains Unknown After Modern Annotation?."
 doc_type: "short"
 full_text: "sources/truly_dark_genes__REPORT.md"
 ---
 # Truly Dark Genes — What Remains Unknown After Modern Annotation?
 
-## Overview
-
-This project distinguishes genuinely unknown genes from annotation-lag genes by reannotating Fitness Browser dark genes with Bakta v1.12.0, integrating pangenome and functional-database evidence, testing genomic and phenotypic properties, and ranking candidates for experimental characterization. Of 57,011 dark genes, 39,532 had pangenome links that permitted assessment: 33,105 (83.7%) were reclassified by Bakta and 6,427 remained hypothetical in both pipelines. A further 17,479 dark genes lacked pangenome links and could not be assessed. [src: truly_dark_genes]
+This page summarises the Truly Dark Genes project, which asked what remains unknown after modern annotation. Bakta reclassifies 83.7% of linked Fitness Browser (FB) dark genes, leaving 6,427 truly dark genes. The report's structural comparisons are, in its words, consistent with biological novelty rather than database lag. It goes further and interprets the convergent signals (shorter sequences, accessory genome enrichment, higher GC deviation, mobile-element proximity, narrow taxonomic breadth) as recently acquired, rapidly evolving novel biology. [src: truly_dark_genes]
 
 ## Key Findings
 
-### 1. Most dark genes are annotation-lag genes, but 6,427 remain truly dark
+### How many dark genes are truly dark
 
-The census decomposed 57,011 Fitness Browser dark genes into 33,105 annotation-lag genes, 6,427 truly dark genes, and 17,479 unlinked genes. The truly dark set consists of genes called hypothetical by both the original Fitness Browser pipeline and Bakta; among the 39,532 linked genes, they represent 16.3%, while the unlinked genes have unknown Bakta status. Methanococcus strains S2 and JJ account for 55% of truly dark genes, and across organisms the fraction of dark genes resisting Bakta ranges from 4–96%, with archaeal organisms at the high end. The report's future-directions section phrases this share as archaea contributing 55% of truly dark genes, and its organism-distribution figure identifies Methanococcus as dominating truly dark gene counts. [src: truly_dark_genes]
+Of 39,532 FB dark genes with pangenome links, bakta v1.12.0 reclassifies 33,105 (83.7%). That leaves 6,427 truly dark genes that both pipelines call hypothetical. The report splits all 57,011 FB dark genes into three categories [src: truly_dark_genes]:
 
-### 2. Truly dark genes are structurally distinct from annotation-lag genes
+- Annotation-lag: 33,105 genes that bakta annotates, read as a database vintage problem. [src: truly_dark_genes]
+- Truly dark: 6,427 genes called hypothetical by both FB and bakta. [src: truly_dark_genes]
+- Unlinked: 17,479 genes with no pangenome link and unknown bakta status. [src: truly_dark_genes]
 
-Compared with annotation-lag genes, truly dark genes have a median length of 121 amino acids versus 194, a core-genome fraction of 43.1% versus 72.7%, an essential fraction of 18.0% versus 13.4%, mean GC content of 0.542 versus 0.584, ortholog presence of 29.3% versus 63.7%, and median ortholog breadth of 1 versus 4 organisms. The reported effect sizes are d = −0.432 for length, OR = 0.284 for core-genome fraction, OR = 1.420 for essential fraction, d = −0.395 for GC content, OR = 0.236 for ortholog presence, and d = −1.072 for ortholog breadth; the corresponding p-values are < 1e-100, < 1e-100, < 1e-10, 2e-115, < 1e-100, and < 1e-100, respectively. The report characterizes truly dark genes as shorter, less conserved, more taxonomically restricted, and lower in GC content, consistent with biological novelty rather than database lag. The report also asserts that all effects exceed pre-registered thresholds of Cohen's d ≥ 0.2 or OR ≥ 1.5, but its essential-fraction row reports OR = 1.420, so this assertion is internally inconsistent for that comparison. [src: truly_dark_genes]
+The report describes the 57,011 → 6,427 reduction as separating annotation lag from genuine novelty and giving a tractable target set. [src: truly_dark_genes]
 
-### 3. Sequence databases recognize many genes but rarely assign function
+The unlinked genes could not be assessed. The report estimates about 2,841 additional truly dark genes among them, at the 16.3% truly-dark rate. About 2,208 of these would have strong fitness phenotypes. Its ranked list covers about 69% of the estimated total truly dark population. The report states this as a 31% coverage gap in the prioritized list. It proposes extending pangenome linkage to the 17,479 unlinked genes and then running bakta. [src: truly_dark_genes]
 
-Among truly dark genes, 79.4% have UniRef50 links and 84.7% have database cross-references, including RefSeq and UniParc, but only 4.0% have Pfam domain hits and 4.6% have KEGG KOs (KEGG Orthology identifiers, which assign genes to curated ortholog groups with known functions). eggNOG-mapper provides partial signal for 43.5% of truly dark clusters; only 17.0% have COG (Clusters of Orthologous Groups, a protein-family functional classification) categories, and 55.4% of COG assignments are in category S, meaning function unknown. The remaining COG assignments span L, M, K, T, C, and J without a dominant functional theme. The Key Findings present the 79.4%, 84.7%, 4.0% and 4.6% values as percentages of truly dark genes. The Results section instead places the 84.7% cross-reference, 4.0% Pfam and 4.6% KEGG-KO values under 5,870 unique truly dark gene clusters rather than all 6,427 genes. Those three values therefore use clusters as the denominator and should not be read as fractions of genes. [src: truly_dark_genes]
+Across organisms, 4–96% of dark genes resist bakta, and archaea sit at the high end. Methanococcus strains S2 and JJ hold 55% of truly dark genes. The report attributes this to archaea being underrepresented in annotation databases. The report states that archaea contribute 55% of truly dark genes. [src: truly_dark_genes]
 
-### 4. Most truly dark genes have partial clues
+### What truly dark genes look like
 
-A 12-dimensional clue matrix found that 246 genes (3.8%) have zero annotation clues, while the remaining 96.2% have combinations of sequence identifiers, eggNOG hits, orthologs, module membership, and/or fitness phenotypes. The four reported tiers are Tier 1, no clues: 246 genes (3.8%); Tier 2, minimal sequence identifiers only: 3,867 (60.2%); Tier 3, partial function through Pfam, COG, or eggNOG: 711 (11.1%); and Tier 4, phenotype only, with fitness, essentiality, or module signal but no functional annotation: 1,603 (24.9%). Tier 3 and Tier 4 together contain 2,314 genes identified as the most promising for narrowing experimental hypotheses. [src: truly_dark_genes]
+The report states that all structural effects exceed its pre-registered thresholds (Cohen's d ≥ 0.2 or OR ≥ 1.5). [src: truly_dark_genes] The table compares truly dark with annotation-lag genes.
 
-### 5. Accessory-genome and horizontal-transfer signatures support novelty
+| Measure | Truly dark | Annotation-lag | Statistic |
+|---|---|---|---|
+| Median length (aa) | 121 | 194 | d = −0.432, p < 1e-100 [src: truly_dark_genes] |
+| Core genome fraction | 43.1% | 72.7% | OR = 0.284, p < 1e-100 [src: truly_dark_genes] |
+| Essential fraction | 18.0% | 13.4% | OR = 1.420, p < 1e-10 [src: truly_dark_genes] |
+| Mean GC content | 0.542 | 0.584 | d = −0.395, p = 2e-115 [src: truly_dark_genes] |
+| Has orthologs | 29.3% | 63.7% | OR = 0.236, p < 1e-100 [src: truly_dark_genes] |
+| Median ortholog breadth (organisms) | 1 | 4 | d = −1.072, p < 1e-100 [src: truly_dark_genes] |
 
-The report describes truly dark genes as "4.2× less likely" to have cross-organism orthologs (OR = 0.236; proportions 29.3% versus 63.7%). That phrase describes the odds ratio imprecisely and is not a 4.2-fold probability comparison. When orthologs exist, they span a median of 1 organism versus 4 for annotation-lag genes. Only 3 of 65 dark-gene ortholog groups with cross-organism concordance data contain truly dark genes. Mean absolute GC deviation from the host-genome mean is 0.047 for truly dark genes versus 0.038 for annotation-lag genes, with d = 0.247 and p = 1.3e-43; strong GC deviation, defined as |z| > 2, affects 9.2% versus 4.0%. In addition, 12.0% of truly dark genes are within 2 genes of a mobile genetic element, such as a transposase, integrase, or phage protein. These patterns are consistent with horizontal gene transfer (HGT), the movement of genetic material between organisms, contributing to annotation resistance, although GC deviation is an imperfect HGT proxy. The Results section limits the 12.0% mobile-element statistic to the 4,394 truly dark genes in organisms with independent component analysis (ICA) fitness-module data, not necessarily all 6,427. Mobile-element proximity supports horizontal transfer but does not establish it. [src: truly_dark_genes]
+The report reads the shorter length, lower conservation, narrower taxonomic range and lower GC as consistent with genuine novelty rather than database lag. Truly dark genes are 4.2× less likely to have cross-organism orthologs. Only 3 of 65 dark-gene ortholog groups with cross-organism concordance data contain truly dark genes. [src: truly_dark_genes]
 
-### 6. Stress enrichment was rejected
+### Horizontal gene transfer signals
 
-The report rejected the hypothesis that truly dark genes are enriched in stress conditions. For truly dark genes with strong fitness phenotypes, defined as |f| ≥ 2, one comparison reports stress conditions at 28.7% versus 43.2% for annotation-lag genes, with OR = 0.53 and p < 0.001. The results section separately reports stress at 43.3% versus 54.7%, carbon-source conditions at 13.7% versus 21.7%, and motility conditions at 1.2% versus 3.2%; it reports enrichment in mixed-community conditions (7.5% versus 0%), iron conditions (0.7% versus 0%), nutrient time-series conditions, and rich media. The interpretation suggests, rather than establishes, that truly dark genes may encode novel metabolic or community-interaction functions rather than stress responses. The report's discussion also proposes inter-species interaction functions, novel metabolic capabilities or community-specific behaviors that single-organism annotation databases represent poorly; these are hypotheses, not established gene functions. The two stress comparisons differ and the report does not reconcile them: 28.7% versus 43.2% in the Key Findings and 43.3% versus 54.7% in the Results. [src: truly_dark_genes]
+GC deviation from the host genome mean is higher for truly dark genes (mean |ΔGC| = 0.047 vs 0.038, d = 0.247, p = 1.3e-43). Strong deviation (|z| > 2) affects 9.2% of truly dark genes versus 4.0% of annotation-lag genes. The report calls this consistent with recent horizontal gene transfer (HGT) outpacing annotation databases. Also, 12.0% of truly dark genes lie within 2 genes of a mobile genetic element (transposase, integrase or phage protein). The report says this further supports HGT as a source of annotation resistance. The same 12.0% figure is given for the 4,394 truly dark genes in independent component analysis (ICA) organisms. [src: truly_dark_genes]
 
-### 7. Dark genes cluster in genomic neighborhoods and fitness modules
+Caveat: GC deviation is an imperfect HGT proxy, because it can also reflect gene-specific composition biases such as membrane proteins, or amelioration over time. [src: truly_dark_genes] Related background: [[concepts/horizontal-gene-transfer-and-mobile-elements-as-a-source-of-novel-and-dark-genes]].
 
-Among 4,394 truly dark genes in organisms with ICA data, 41% of neighboring genes are also hypothetical, 12.0% are within 2 genes of a mobile element, and 25.9% show operon-like cofitness with adjacent genes, using |r| ≥ 0.3. A total of 594 genes belong to ICA fitness modules; guilt-by-association analysis links these modules to candidate functions including phage integrases, metal transporters, chemotaxis systems, and iron regulation. The report interprets the 41% hypothetical-neighbor pattern as genomic "dark islands", which are contiguous regions of unknown function. It proposes three likely origins: recently acquired genomic islands, phage-derived regions and species-specific gene neighborhoods. None of these origins has been demonstrated. [src: truly_dark_genes]
+### Annotation resources and clue tiers
 
-### 8. One hundred candidates were prioritized
+Truly dark genes carry identifiers but little functional annotation. In all, 79.4% have UniRef50 links and 84.7% have database cross-references. Among 5,870 unique truly dark clusters [src: truly_dark_genes]:
 
-A multi-criteria score incorporating fitness importance, annotation clues, ortholog breadth, genomic context, and experimental tractability ranks all 6,427 truly dark genes on a maximum scale of 12 and identifies 100 top candidates with scores of 8–10 across 19 organisms. PV4/5210953 scores 10 and has a motility phenotype of |f| = 5.5, an operon association with TatC, and ICA module M016. ANA3/7026383 scores 9 and has a nitrogen-source phenotype of |f| = 8.6, an operon association with an ABC transporter, and ICA module M018. DvH/206658 scores 9 and has a stress phenotype of |f| = 5.4; eggNOG suggests “trehalose synthase” despite its hypothetical annotation. Methanococcus_S2/MMP_RS06570 scores 9 and has 8 annotation clues, including DUF190 and COG-T signal-transduction evidence, plus an operon association with fluoride-efflux transporter CrcB. [src: truly_dark_genes]
+- Cross-references yield 26,917 entries for 4,971 clusters. SO, UniRef and UniParc identifiers dominate, with only 6 KEGG and 1 Enzyme Commission (EC) entry. [src: truly_dark_genes]
+- Pfam gives 362 hits for 235 clusters (4.0%), and TPR repeats dominate the non-DUF hits. [src: truly_dark_genes] Separately, 56 clusters have DUF-only domains. [src: truly_dark_genes]
+- Only 4.0% have Pfam hits and 4.6% have KEGG orthologs (KOs). The report reads this as resistance to standard functional annotation. [src: truly_dark_genes]
+- eggNOG gives 2,551 annotations for 2,551 clusters (43.5%). [src: truly_dark_genes] Only 17.0% have COG categories. [src: truly_dark_genes]
+- eggNOG-mapper gives partial signal for 43.5% of clusters, but 55.4% of clusters of orthologous groups (COG) assignments are category S, function unknown. [src: truly_dark_genes] The rest are spread across L, M, K, T, C and J with no dominant theme. [src: truly_dark_genes]
+- Ortholog data cover 3,449 pairs for 1,885 genes (29.3%) across 48 FB organisms. [src: truly_dark_genes]
 
-The top 100 candidates span 19 organisms; Methanococcus_S2 contributes 29, DvH 13, Methanococcus_JJ 13, and MR-1 8. Of the 100 candidates, 34 are essential, 53 are in operons, and 30 are in ICA fitness modules. The report estimates that approximately 2,841 additional truly dark genes may exist among the 17,479 unlinked dark genes at the 16.3% truly-dark rate, including 2,208 with strong fitness phenotypes, and states that the ranked list covers approximately 69% of the estimated total truly dark gene population. [src: truly_dark_genes]
+A 12-dimensional clue matrix finds only 246 genes (3.8%) with zero clues. The other 96.2% have combinations of sequence identifiers, eggNOG hits, orthologs, module membership or fitness phenotypes. The report provides a 41-column clue profile per truly dark gene to support hypothesis generation without a product annotation. [src: truly_dark_genes] It groups the genes into tiers:
 
-### 9. Detailed annotation and orthology coverage remains sparse
+| Tier | Genes | Share | Clues |
+|---|---|---|---|
+| 1: No clues | 246 | 3.8% | No sequence IDs, hits or phenotype [src: truly_dark_genes] |
+| 2: Minimal | 3,867 | 60.2% | UniRef50 or RefSeq identifiers only [src: truly_dark_genes] |
+| 3: Partial function | 711 | 11.1% | Pfam, COG or eggNOG description [src: truly_dark_genes] |
+| 4: Phenotype only | 1,603 | 24.9% | Fitness, essential or module signal, no functional annotation [src: truly_dark_genes] |
 
-Among 5,870 unique truly dark gene clusters, Pfam provides 362 hits for 235 clusters (4.0%), with TPR repeats dominating non-DUF hits and 56 clusters having DUF-only domains. Cross-reference data contain 26,917 entries for 4,971 clusters (84.7%), dominated by SO, UniRef, and UniParc identifiers, with only 6 KEGG entries and 1 EC number. eggNOG provides 2,551 annotations for 2,551 clusters (43.5%), and in this cluster-level landscape only 17.0% have COG categories and 4.6% have KEGG KOs; orthology data contain 3,449 pairs for 1,885 genes (29.3% of truly dark genes) across 48 Fitness Browser organisms. [src: truly_dark_genes]
+The report treats Tier 3 and Tier 4 (2,314 genes) as the most promising for characterization, because their partial clues narrow experimental hypotheses. [src: truly_dark_genes]
 
-## Caveats and Limitations
+Caveats: some bakta "hypothetical protein" calls may be false negatives, for genes with known functions that did not match the PSC database version tested (v6.0). Bidirectional best hit (BBH) orthologs cover only 32 of 48 FB organisms, so truly dark genes from the other 16 lack concordance and ortholog-breadth data. [src: truly_dark_genes]
 
-The pangenome linkage gap prevents assessment of 17,479 dark genes (31%); the report estimates that approximately 2,841 of them may be truly dark, describing this as a 31% coverage gap in the prioritized list. [src: truly_dark_genes]
+### Genomic context and fitness conditions
 
-Bakta may produce false-negative functional calls: some genes labeled hypothetical may have known functions that did not match the Bakta PSC database at the tested version, v6.0. [src: truly_dark_genes]
+Among the 4,394 truly dark genes in ICA organisms, 41% of neighbouring genes are also hypothetical, forming "dark islands". Also, 25.9% show operon-like cofitness (|r| ≥ 0.3) with adjacent genes. In total, 594 belong to ICA fitness modules. Guilt-by-association there points to phage integrases, metal transporters, chemotaxis systems and iron regulation. The report presents this module approach as extending Oliver's (2000) guilt-by-association principle from expression to fitness data. [src: truly_dark_genes]
 
-Bidirectional best hit (BBH) ortholog coverage, which treats reciprocal top-scoring matches between genomes as orthologs, includes only 32 of 48 Fitness Browser organisms, so truly dark genes from the remaining 16 organisms lack concordance and ortholog-breadth data. [src: truly_dark_genes]
+The report defines dark islands as contiguous hypothetical regions. It hypothesizes that they likely represent recently acquired genomic islands consistent with HGT signatures, phage-derived regions, and species-specific neighbourhoods that arose after the last common ancestor shared with well-studied organisms. Some may be prophage remnants and others recently acquired metabolic cassettes. [src: truly_dark_genes]
 
-GC deviation is an imperfect HGT indicator because gene-specific composition biases, including those associated with membrane proteins, and amelioration over time can also produce deviation. [src: truly_dark_genes]
+The report's stress-enrichment hypothesis (H2) was not supported. Truly dark genes with strong fitness (|f| ≥ 2) are depleted in stress conditions relative to annotation-lag genes (28.7% vs 43.2%, OR = 0.53, p < 0.001). Another claim gives a stress figure of 43.3% vs 54.7% for truly dark versus annotation-lag genes with strong fitness. Carbon-source conditions are also depleted (13.7% vs 21.7%), as is motility (1.2% vs 3.2%). [src: truly_dark_genes] Truly dark genes are instead enriched in:
 
-Short genes are inherently harder to annotate because they contain fewer domains and have fewer homologs, and they are harder to measure for fitness because they provide fewer transposon-insertion sites. Consequently, the length difference of d = −0.432 may partially explain other observed differences. [src: truly_dark_genes]
+- mixed-community conditions (7.5% vs 0%) [src: truly_dark_genes];
+- iron conditions (0.7% vs 0%) [src: truly_dark_genes];
+- nutrient time-series and rich media. [src: truly_dark_genes]
 
-Some strong fitness phenotypes may result from polar effects on downstream genes rather than from the truly dark gene itself. [src: truly_dark_genes]
+The report suggests this points to novel metabolic or community-interaction functions rather than stress responses. It proposes inter-species interaction functions, novel metabolic capabilities or community-specific behaviours poorly represented in single-organism databases. [src: truly_dark_genes] Related background: [[concepts/condition-specific-fitness-of-dark-genes]].
 
-The proposed biological interpretation is therefore strongest for the directly measured differences and weaker for causal explanations: accessory-genome enrichment, GC deviation, mobile-element proximity, and narrow taxonomic breadth support recent acquisition and rapid evolution, but do not by themselves establish HGT or gene function. [src: truly_dark_genes]
+### Prioritised candidates
 
-## Data Sources
+A multi-criteria score ranks all 6,427 truly dark genes. Its criteria are fitness importance, annotation clues, ortholog breadth, genomic context and tractability, with a maximum score of 12. It identifies 100 top candidates (scores 8–10) across 19 organisms. Methanococcus_S2 contributes 29, DvH 13, Methanococcus_JJ 13 and MR-1 8. Of the top candidates, 34 are essential, 53 are in operons and 30 are in ICA fitness modules. [src: truly_dark_genes] Examples:
 
-Gene properties (length, GC, position) and cross-organism orthologs came from the Fitness Browser `kescience_fitnessbrowser` gene and ortholog tables ([[data/kescience-fitnessbrowser]]). Pfam domain hits, database cross-references and eggNOG functional annotations came from the `bakta_pfam_domains`, `bakta_db_xrefs` and `eggnog_mapper_annotations` tables of the KBase pangenome collection `kbase_ke_pangenome` ([[data/kbase-ke-pangenome]]). The report includes a figure of the organism distribution of truly dark genes (fig01_organism_distribution.png). [src: truly_dark_genes]
+- PV4/5210953 (score 10) has a motility phenotype (|f| = 5.5), sits in an operon with TatC and belongs to ICA module M016. [src: truly_dark_genes]
+- ANA3/7026383 (score 9) has a nitrogen-source phenotype (|f| = 8.6), sits in an operon with an ABC transporter (ATP-binding cassette) and belongs to module M018. [src: truly_dark_genes]
+- DvH/206658 (score 9) has a stress phenotype (|f| = 5.4). eggNOG suggests trehalose synthase despite the hypothetical annotation, which could mean a mis-annotation or a novel variant. [src: truly_dark_genes]
+- Methanococcus_S2/MMP_RS06570 (score 9) has 8 annotation clues, including DUF190, COG-T signal transduction and an operon with the fluoride efflux transporter CrcB. [src: truly_dark_genes]
 
-Figures referenced by the report [src: truly_dark_genes]:
-- fig01_organism_distribution.png: truly dark gene counts by organism, with Methanococcus dominating.
-- fig02_gene_length.png: gene-length comparison of truly dark and annotation-lag genes.
-- fig03_summary_comparison.png: multi-panel comparison of truly dark (TD) and annotation-lag (AL) properties.
-- fig04_clue_coverage.png: clue-coverage bar chart and clues-per-gene histogram.
-- fig05_annotation_tiers.png: annotation-tier distribution and gene length by tier.
-- fig06_ortholog_breadth.png: ortholog-breadth distributions and per-organism coverage.
-- fig07_gc_deviation.png: GC-deviation distributions, presented as a horizontal-gene-transfer indicator.
-- fig08_genomic_context.png: cofitness, mobile elements and condition enrichment.
-- fig09_prioritization.png: priority-score distribution and top-100 candidate analysis.
+## Link to the Literature
 
-## Future Directions
+The report says the 16.3% truly-dark rate (6,427/39,532) aligns with bacterial ORFan prevalence estimates (10-30%; Siew & Fischer 2003), so a hard core of genuinely novel proteins persists. It says the GC deviation and mobile-element signatures agree with Daubin et al. (2003) and others on horizontally transferred genes being enriched among hypothetical proteins. It links mobile-element proximity to horizontally transferred genes often encoding community-relevant functions such as antibiotic resistance, bacteriocins and specialized metabolites. For archaea, it argues even the annotation-lag category underestimates true novelty, citing Makarova et al. (2019). It describes the 100-candidate list as enabling resource-efficient experimental campaigns. It positions its fitness-based prioritization as complementary to Pavlopoulos et al.'s metagenomic approach. [src: truly_dark_genes]
 
-The report proposes several lines of future work; none of them is a completed result [src: truly_dark_genes]:
-- Structure prediction with AlphaFold2 or ESMFold for the top-100 candidates, followed by Foldseek searches for remote structural homologs. The report calls this the most promising path to functional annotation for sequences with no detectable sequence homology.
-- Growth assays for top candidates in predicted conditions, such as motility assays for PV4/5210953 and nitrogen limitation for ANA3/7026383. Mobile-CRISPRi (Peters et al. 2019) is suggested for rapid functional testing across organisms.
-- Extension of pangenome linkage to the 17,479 unlinked dark genes, followed by Bakta runs to identify additional truly dark candidates and expand the priority list. This work has not yet established any additional candidates.
-- Characterization of genomic “dark islands”, which are contiguous hypothetical regions, as potential functional units. Some may be prophage remnants and others recently acquired metabolic cassettes, but both possibilities remain speculative.
-- A Methanococcus deep-dive, motivated by the report's statement that archaea contribute 55% of truly dark genes. It would use high cofitness signals (r > 0.97) to map operonic structure and generate functional predictions for archaeal-specific hypothetical proteins.
+## Caveats and Open Work
+
+- Gene length confound: short genes are harder to annotate and to measure fitness for, so the length difference (d = −0.432) may partly explain other differences between truly dark and annotation-lag genes. [src: truly_dark_genes]
+- Some strong fitness phenotypes may reflect polar effects on downstream genes rather than the truly dark gene's own function. [src: truly_dark_genes]
+- Proposed next step: run AlphaFold2/ESMFold on the top-100 candidates and search Foldseek for remote structural homologs. [src: truly_dark_genes] The report calls this the most promising path to annotation for sequences with no detectable sequence homology [src: truly_dark_genes], and the next frontier for these candidates. [src: truly_dark_genes]
+- Proposed validation: motility assays for PV4/5210953 [src: truly_dark_genes] and nitrogen-limitation assays for ANA3/7026383. [src: truly_dark_genes] Mobile-CRISPRi could enable rapid functional testing across organisms. [src: truly_dark_genes]
+- Proposed: a focused Methanococcus analysis using high cofitness signals (r > 0.97) to map operonic structure and predict functions of archaeal-specific hypothetical proteins. [src: truly_dark_genes]
+
+## Data and Methods
+
+The analysis used the KBase Data Lakehouse collection kescience_fitnessbrowser (tables gene and ortholog) for gene length, GC, position and orthologs. It used kbase_ke_pangenome (bakta_pfam_domains, bakta_db_xrefs, eggnog_mapper_annotations) for Pfam hits, cross-references and eggNOG annotations. Output tables include truly_dark_genes.tsv with 6,427 rows, annotation_lag_genes.tsv with 33,105, unlinked_dark_genes.tsv with 17,479, truly_dark_clue_matrix.tsv with 6,427, and top100_candidates.tsv with 100. [src: truly_dark_genes]
 
 ## Slots Into
 
-- [[concepts/genomic-under-representation]] — Quantifies the residual functional dark matter after modern Bakta, Pfam, KEGG, and eggNOG annotation, and provides a clue-based framework for prioritizing unknown genes.
-- [[concepts/gene-essentiality]] — Shows that 18.0% of truly dark genes are essential versus 13.4% of annotation-lag genes and that 34 of the top 100 candidates are essential.
-- [[concepts/condition-specific-fitness]] — Tests and rejects stress enrichment while identifying reported enrichment in mixed-community, iron, nutrient time-series, and rich-media conditions.
-- [[concepts/cofitness-network-architecture]] — Uses operon-like cofitness and ICA-module membership to infer candidate functions for genes lacking direct annotation.
-- [[concepts/pangenome-integration]] — Separates annotation lag from persistent hypothetical genes using pangenome-linked Bakta reannotation and identifies the 17,479-gene linkage gap.
-- [[concepts/gene-function-acquisition-depth]] — Provides evidence that narrow ortholog breadth, accessory-genome localization, GC deviation, and mobile-element proximity distinguish truly dark genes from annotation-lag genes.
-- [[concepts/evidence-triangulation-for-functional-annotation]] — Shows that sequence identifiers and cross-references are abundant but rarely functional. eggNOG, operon context and ortholog data supply partial and sometimes conflicting clues, such as the trehalose-synthase hint for a hypothetical gene.
-- [[concepts/research-attention-inequality]] — Splits the dark-gene census into annotation-lag, truly dark and unlinked genes.
-- [[concepts/structural-annotation-gap]] — Documents that truly dark genes are shorter, less conserved and concentrated in archaea, with sparse Pfam coverage and a gene-length confound.
-- [[concepts/comparative-conservation-metric-calibration]] — Reports effect sizes for core-genome fraction, ortholog presence and ortholog breadth between truly dark and annotation-lag genes.
-- [[concepts/adversarial-research-quality-assurance]] — Flags an internal inconsistency between the claimed pre-registered thresholds and the reported essentiality effect.
-- [[concepts/horizontal-gene-transfer-driven-innovation]] — Adds evidence from GC deviation, mobile-element proximity and dark islands that is consistent with horizontal acquisition but does not prove it.
-- [[concepts/experimental-prioritization-of-functional-dark-matter]] — Provides a multi-criteria ranking of all truly dark genes, with named top candidates and an extrapolated coverage gap.
-- [[concepts/homology-search-negative-evidence]] — Treats persistent hypothetical calls as negative evidence, with the caveat that some may be Bakta PSC false negatives.
-- [[concepts/fitness-condition-coverage-prioritization-bias]] — Reports condition enrichment and depletion profiles and an unreconciled discrepancy between two stress comparisons.
-- [[concepts/transposon-callability-bias]] — Notes that short genes offer fewer insertion sites and that polar effects may produce spurious phenotypes. [src: truly_dark_genes]
+- [[concepts/reannotation-lag-versus-genuinely-unannotatable-dark-genes]]: bakta reclassifies 83.7% of linked dark genes and leaves 6,427 truly dark. [src: truly_dark_genes]
+- [[concepts/horizontal-gene-transfer-and-mobile-elements-as-a-source-of-novel-and-dark-genes]]: GC deviation and proximity to mobile elements are higher in truly dark genes. [src: truly_dark_genes]
+- [[concepts/condition-specific-fitness-of-dark-genes]]: truly dark genes are depleted in stress conditions, contrary to H2. [src: truly_dark_genes]

@@ -1,0 +1,93 @@
+{
+ "sections": {
+  "caveats": {
+   "claims": {
+    "adp1_deletion_phenotypes:n72": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "derived-data-tables": {
+   "claims": {
+    "adp1_deletion_phenotypes:n76": "edit",
+    "adp1_deletion_phenotypes:n78": "edit",
+    "adp1_deletion_phenotypes:n79": "edit",
+    "adp1_deletion_phenotypes:n80": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "essentiality-calls": {
+   "claims": {
+    "adp1_triple_essentiality:n102": "edit",
+    "adp1_triple_essentiality:n299": "edit",
+    "adp1_triple_essentiality:n300": "edit",
+    "adp1_triple_essentiality:n301": "edit",
+    "adp1_triple_essentiality:n84": "edit",
+    "adp1_triple_essentiality:n85": "edit",
+    "adp1_triple_essentiality:n99": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "growth-on-carbon-sources": {
+   "claims": {
+    "adp1_deletion_phenotypes:n38": "edit",
+    "adp1_deletion_phenotypes:n48": "edit",
+    "adp1_deletion_phenotypes:n49": "edit",
+    "adp1_deletion_phenotypes:n50": "edit",
+    "adp1_deletion_phenotypes:n67": "edit",
+    "adp1_deletion_phenotypes:n73": "edit",
+    "adp1_triple_essentiality:n11": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "key-facts": {
+   "claims": {
+    "adp1_triple_essentiality:n159": "edit",
+    "adp1_triple_essentiality:n176": "edit",
+    "adp1_triple_essentiality:n182": "edit",
+    "adp1_triple_essentiality:n239": "edit",
+    "adp1_triple_essentiality:n302": "edit",
+    "adp1_triple_essentiality:n332": "edit",
+    "adp1_triple_essentiality:n378": "edit",
+    "adp1_triple_essentiality:n83": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "adp1_triple_essentiality:n332": "edit",
+    "adp1_triple_essentiality:n378": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

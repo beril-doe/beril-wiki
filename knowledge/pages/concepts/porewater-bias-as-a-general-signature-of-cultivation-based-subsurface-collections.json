@@ -1,0 +1,68 @@
+{
+ "sections": {
+  "clay-the-original-diagnostic": {
+   "claims": {
+    "bacillota_b_subsurface_accessory:n101": "edit",
+    "clay_confined_subsurface:n21": "edit",
+    "clay_confined_subsurface:n95": "edit",
+    "discoveries:n744": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "interpretation-and-its-limits": {
+   "claims": {
+    "bacdive_metal_validation:n56": "edit",
+    "bacdive_metal_validation:n64": "edit",
+    "bacillota_b_subsurface_accessory:n79": "edit",
+    "clay_confined_subsurface:n136": "edit",
+    "gene_function_ecological_agora:n1163": "edit",
+    "oak_ridge_cultivation_gap:n135": "edit",
+    "oak_ridge_cultivation_gap:n76": "edit",
+    "oak_ridge_cultivation_gap:n77": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "oak_ridge_cultivation_gap:n75": "edit",
+    "oak_ridge_cultivation_gap:n76": "edit",
+    "oak_ridge_cultivation_gap:n77": "edit",
+    "oak_ridge_cultivation_gap:n98": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "oak-ridge-a-second-lithology": {
+   "claims": {
+    "oak_ridge_cultivation_gap:n20": "edit",
+    "oak_ridge_cultivation_gap:n22": "edit",
+    "oak_ridge_cultivation_gap:n24": "edit",
+    "oak_ridge_cultivation_gap:n54": "edit",
+    "oak_ridge_cultivation_gap:n58": "edit",
+    "oak_ridge_cultivation_gap:n59": "edit",
+    "oak_ridge_cultivation_gap:n75": "edit",
+    "oak_ridge_cultivation_gap:n98": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

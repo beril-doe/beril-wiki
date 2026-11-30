@@ -1,0 +1,90 @@
+{
+ "sections": {
+  "family-level-control": {
+   "claims": {
+    "amr_environmental_resistome:n115": "edit",
+    "amr_environmental_resistome:n49": "edit",
+    "amr_environmental_resistome:n50": "edit",
+    "amr_environmental_resistome:n51": "edit",
+    "amr_environmental_resistome:n52": "edit",
+    "amr_environmental_resistome:n53": "edit",
+    "amr_environmental_resistome:n54": "edit",
+    "amr_environmental_resistome:n87": "edit",
+    "amr_strain_variation:n79": "edit",
+    "discoveries:n215": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "amr_environmental_resistome:n116": "edit",
+    "amr_environmental_resistome:n117": "edit",
+    "amr_environmental_resistome:n123": "edit",
+    "amr_environmental_resistome:n46": "edit",
+    "amr_environmental_resistome:n49": "edit",
+    "amr_environmental_resistome:n87": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "limits-of-the-control": {
+   "claims": {
+    "amr_environmental_resistome:n116": "edit",
+    "amr_environmental_resistome:n117": "edit",
+    "amr_environmental_resistome:n123": "edit",
+    "gene_function_ecological_agora:n280": "edit",
+    "gene_function_ecological_agora:n397": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "parallel-cases-in-other-reports": {
+   "claims": {
+    "clay_confined_subsurface:n99": "edit",
+    "lanthanide_methylotrophy_atlas:n53": "edit",
+    "lanthanide_methylotrophy_atlas:n6": "edit",
+    "metabolic_capability_dependency:n103": "edit",
+    "microbeatlas_metal_ecology:n12": "edit",
+    "microbeatlas_metal_ecology:n4": "edit",
+    "phage_defense_arsenal:n136": "edit",
+    "plant_microbiome_ecotypes:n44": "edit",
+    "plant_microbiome_ecotypes:n453": "edit",
+    "plant_microbiome_ecotypes:n454": "edit",
+    "plant_microbiome_ecotypes:n554": "edit",
+    "prophage_amr_comobilization:n28": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "phylum-level-control": {
+   "claims": {
+    "amr_environmental_resistome:n46": "edit",
+    "amr_environmental_resistome:n47": "edit",
+    "amr_environmental_resistome:n48": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

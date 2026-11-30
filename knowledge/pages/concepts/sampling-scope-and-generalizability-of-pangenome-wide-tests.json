@@ -1,0 +1,67 @@
+{
+ "sections": {
+  "functional-class-coverage": {
+   "claims": {
+    "gene_copy_number_variation:n79": "edit",
+    "gene_copy_number_variation:n81": "edit",
+    "gene_copy_number_variation:n85": "edit",
+    "gene_copy_number_variation:n86": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "gene_copy_number_variation:n79": "edit",
+    "gene_copy_number_variation:n81": "edit",
+    "gene_copy_number_variation:n82": "edit",
+    "gene_copy_number_variation:n83": "edit",
+    "gene_copy_number_variation:n84": "edit",
+    "gene_copy_number_variation:n85": "edit",
+    "gene_copy_number_variation:n86": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "phylum-coverage": {
+   "claims": {
+    "gene_copy_number_variation:n84": "edit",
+    "phage_defense_arsenal:n135": "edit",
+    "prophage_ecology:n136": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "species-selection": {
+   "claims": {
+    "annotation_gap_discovery:n91": "edit",
+    "bacdive_metal_validation:n56": "edit",
+    "cog_analysis:n25": "edit",
+    "essential_metabolome:n54": "edit",
+    "field_vs_lab_fitness:n96": "edit",
+    "fitness_effects_conservation:n45": "edit",
+    "gene_copy_number_variation:n82": "edit",
+    "gene_function_ecological_agora:n1110": "edit",
+    "pangenome_openness:n11": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

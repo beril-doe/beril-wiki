@@ -1,0 +1,170 @@
+{
+ "sections": {
+  "bile-acid-7-dehydroxylation": {
+   "claims": {
+    "discoveries:n49": "edit",
+    "ibd_phage_targeting:n1033": "edit",
+    "ibd_phage_targeting:n1124": "edit",
+    "ibd_phage_targeting:n1521": "edit",
+    "ibd_phage_targeting:n1522": "edit",
+    "ibd_phage_targeting:n1524": "edit",
+    "ibd_phage_targeting:n1527": "edit",
+    "ibd_phage_targeting:n1537": "edit",
+    "ibd_phage_targeting:n1834": "edit",
+    "ibd_phage_targeting:n225": "edit",
+    "ibd_phage_targeting:n924": "edit",
+    "ibd_phage_targeting:n942": "edit",
+    "ibd_phage_targeting:n994": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "biosynthetic-clusters-and-iron-coupling": {
+   "claims": {
+    "ibd_phage_targeting:n828": "edit",
+    "ibd_phage_targeting:n855": "edit",
+    "ibd_phage_targeting:n862": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "caveats": {
+   "claims": {
+    "ibd_phage_targeting:n1035": "edit",
+    "ibd_phage_targeting:n1070": "edit",
+    "ibd_phage_targeting:n1568": "edit",
+    "ibd_phage_targeting:n855": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "ecotype-and-cocktail-design": {
+   "claims": {
+    "ibd_phage_targeting:n1355": "edit",
+    "ibd_phage_targeting:n1356": "edit",
+    "ibd_phage_targeting:n1386": "edit",
+    "ibd_phage_targeting:n1395": "edit",
+    "ibd_phage_targeting:n245": "edit",
+    "ibd_phage_targeting:n25": "edit",
+    "ibd_phage_targeting:n26": "edit",
+    "ibd_phage_targeting:n293": "edit",
+    "ibd_phage_targeting:n302": "edit",
+    "ibd_phage_targeting:n308": "edit",
+    "ibd_phage_targeting:n317": "edit",
+    "ibd_phage_targeting:n326": "edit",
+    "ibd_phage_targeting:n337": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "key-facts": {
+   "claims": {
+    "discoveries:n101": "edit",
+    "ibd_phage_targeting:n1007": "edit",
+    "ibd_phage_targeting:n1070": "edit",
+    "ibd_phage_targeting:n108": "edit",
+    "ibd_phage_targeting:n1177": "edit",
+    "ibd_phage_targeting:n1437": "edit",
+    "ibd_phage_targeting:n223": "edit",
+    "ibd_phage_targeting:n546": "edit",
+    "ibd_phage_targeting:n637": "edit",
+    "ibd_phage_targeting:n706": "edit",
+    "ibd_phage_targeting:n728": "edit",
+    "ibd_phage_targeting:n808": "edit",
+    "ibd_phage_targeting:n822": "edit",
+    "ibd_phage_targeting:n992": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lactate-and-cross-feeding": {
+   "claims": {
+    "ibd_phage_targeting:n971": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "discoveries:n101": "edit",
+    "ibd_phage_targeting:n1233": "edit",
+    "ibd_phage_targeting:n327": "edit",
+    "ibd_phage_targeting:n995": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "phage-evidence-gap-and-deprioritization": {
+   "claims": {
+    "ibd_phage_targeting:n1233": "edit",
+    "ibd_phage_targeting:n1237": "edit",
+    "ibd_phage_targeting:n1242": "edit",
+    "ibd_phage_targeting:n1359": "edit",
+    "ibd_phage_targeting:n14": "edit",
+    "ibd_phage_targeting:n1953": "edit",
+    "ibd_phage_targeting:n237": "edit",
+    "ibd_phage_targeting:n238": "edit",
+    "ibd_phage_targeting:n255": "edit",
+    "ibd_phage_targeting:n274": "edit",
+    "ibd_phage_targeting:n282": "edit",
+    "ibd_phage_targeting:n325": "edit",
+    "ibd_phage_targeting:n328": "edit",
+    "ibd_phage_targeting:n372": "edit",
+    "ibd_phage_targeting:n376": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "strain-adaptation-null": {
+   "claims": {
+    "ibd_phage_targeting:n1032": "edit",
+    "ibd_phage_targeting:n1034": "edit",
+    "ibd_phage_targeting:n1035": "edit",
+    "ibd_phage_targeting:n1036": "edit",
+    "ibd_phage_targeting:n1043": "edit",
+    "ibd_phage_targeting:n1568": "edit",
+    "ibd_phage_targeting:n1569": "edit",
+    "ibd_phage_targeting:n1757": "edit",
+    "ibd_phage_targeting:n1842": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

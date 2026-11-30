@@ -1,0 +1,92 @@
+{
+ "sections": {
+  "caveats": {
+   "claims": {
+    "paperblast_explorer:n109": "edit",
+    "paperblast_explorer:n111": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "dark-multi-member-families-and-family-size": {
+   "claims": {
+    "paperblast_explorer:n36": "edit",
+    "paperblast_explorer:n90": "edit",
+    "paperblast_explorer:n91": "edit",
+    "paperblast_explorer:n92": "edit",
+    "paperblast_explorer:n93": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "paperblast_explorer:n104": "edit",
+    "paperblast_explorer:n109": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "literature-coverage-of-protein-families": {
+   "claims": {
+    "paperblast_explorer:n100": "edit",
+    "paperblast_explorer:n33": "edit",
+    "paperblast_explorer:n34": "edit",
+    "paperblast_explorer:n35": "edit",
+    "paperblast_explorer:n98": "edit",
+    "paperblast_explorer:n99": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "related-dark-gene-evidence-from-other-reports": {
+   "claims": {
+    "alphafold_msa_annotation:n43": "edit",
+    "alphafold_msa_annotation:n51": "edit",
+    "alphafold_msa_annotation:n54": "edit",
+    "functional_dark_matter:n277": "edit",
+    "functional_dark_matter:n348": "edit",
+    "functional_dark_matter:n50": "edit",
+    "functional_dark_matter:n51": "edit",
+    "truly_dark_genes:n17": "edit",
+    "truly_dark_genes:n18": "edit",
+    "truly_dark_genes:n23": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "routes-to-prioritise-dark-families": {
+   "claims": {
+    "paperblast_explorer:n105": "edit",
+    "paperblast_explorer:n142": "edit",
+    "paperblast_explorer:n145": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

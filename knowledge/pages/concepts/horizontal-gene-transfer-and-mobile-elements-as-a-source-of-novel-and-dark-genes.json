@@ -1,0 +1,147 @@
+{
+ "sections": {
+  "accessory-status-and-single-genes": {
+   "claims": {
+    "alphafold_msa_annotation:n57": "edit",
+    "amr_pangenome_atlas:n7": "edit",
+    "module_conservation:n11": "edit",
+    "pgp_pangenome_ecology:n83": "edit",
+    "phb_granule_ecology:n129": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "caveats-on-proxies": {
+   "claims": {
+    "gc_ecotype_ecology:n134": "edit",
+    "gene_copy_number_variation:n111": "edit",
+    "phb_granule_ecology:n228": "edit",
+    "plant_microbiome_ecotypes:n861": "edit",
+    "truly_dark_genes:n90": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "dark-genes-and-costly-genes": {
+   "claims": {
+    "costly_dispensable_genes:n11": "edit",
+    "costly_dispensable_genes:n12": "edit",
+    "costly_dispensable_genes:n43": "edit",
+    "costly_dispensable_genes:n7": "edit",
+    "costly_dispensable_genes:n8": "edit",
+    "costly_dispensable_genes:n9": "edit",
+    "discoveries:n256": "edit",
+    "discoveries:n257": "edit",
+    "discoveries:n258": "edit",
+    "discoveries:n259": "edit",
+    "discoveries:n260": "edit",
+    "functional_dark_matter:n274": "edit",
+    "functional_dark_matter:n275": "edit",
+    "functional_dark_matter:n277": "edit",
+    "functional_dark_matter:n508": "edit",
+    "truly_dark_genes:n32": "edit",
+    "truly_dark_genes:n33": "edit",
+    "truly_dark_genes:n34": "edit",
+    "truly_dark_genes:n60": "edit",
+    "truly_dark_genes:n61": "edit",
+    "truly_dark_genes:n70": "edit",
+    "truly_dark_genes:n78": "edit",
+    "truly_dark_genes:n80": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "dark-islands": {
+   "claims": {
+    "truly_dark_genes:n130": "edit",
+    "truly_dark_genes:n131": "edit",
+    "truly_dark_genes:n132": "edit",
+    "truly_dark_genes:n73": "edit",
+    "truly_dark_genes:n74": "edit",
+    "truly_dark_genes:n75": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "defense-islands-as-horizontally-acquired-modules": {
+   "claims": {
+    "ecotype_functional_differentiation:n61": "edit",
+    "phage_defense_arsenal:n57": "edit",
+    "snipe_defense_system:n3": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "plant_microbiome_ecotypes:n538": "edit",
+    "plant_microbiome_ecotypes:n861": "edit",
+    "truly_dark_genes:n90": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "mobile-element-and-defense-enrichment-among-novel-genes": {
+   "claims": {
+    "cog_analysis:n1": "edit",
+    "cog_analysis:n10": "edit",
+    "cog_analysis:n11": "edit",
+    "cog_analysis:n12": "edit",
+    "cog_analysis:n13": "edit",
+    "cog_analysis:n16": "edit",
+    "cog_analysis:n17": "edit",
+    "cog_analysis:n2": "edit",
+    "cog_analysis:n21": "edit",
+    "cog_analysis:n9": "edit",
+    "discoveries:n310": "edit",
+    "discoveries:n311": "edit",
+    "discoveries:n319": "edit",
+    "discoveries:n320": "edit",
+    "discoveries:n321": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "tensions": {
+   "claims": {
+    "amr_pangenome_atlas:n48": "edit",
+    "amr_strain_variation:n25": "edit",
+    "plant_microbiome_ecotypes:n538": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

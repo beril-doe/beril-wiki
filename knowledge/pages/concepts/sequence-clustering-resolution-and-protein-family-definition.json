@@ -1,0 +1,82 @@
+{
+ "sections": {
+  "cluster-counts-across-thresholds": {
+   "claims": {
+    "paperblast_explorer:n119": "edit",
+    "paperblast_explorer:n120": "edit",
+    "paperblast_explorer:n121": "edit",
+    "paperblast_explorer:n24": "edit",
+    "paperblast_explorer:n25": "edit",
+    "paperblast_explorer:n26": "edit",
+    "paperblast_explorer:n27": "edit",
+    "paperblast_explorer:n84": "edit",
+    "paperblast_explorer:n86": "edit",
+    "paperblast_explorer:n87": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "cluster-unit-versus-family-unit": {
+   "claims": {
+    "gene_function_ecological_agora:n267": "edit",
+    "gene_function_ecological_agora:n268": "edit",
+    "gene_function_ecological_agora:n270": "edit",
+    "gene_function_ecological_agora:n447": "edit",
+    "gene_function_ecological_agora:n567": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "cutoffs-are-arbitrary": {
+   "claims": {
+    "alphafold_msa_annotation:n68": "edit",
+    "core_gene_tradeoffs:n22": "edit",
+    "paperblast_explorer:n109": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "large-clusters": {
+   "claims": {
+    "paperblast_explorer:n28": "edit",
+    "paperblast_explorer:n29": "edit",
+    "paperblast_explorer:n30": "edit",
+    "paperblast_explorer:n31": "edit",
+    "paperblast_explorer:n85": "edit",
+    "paperblast_explorer:n89": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "gene_function_ecological_agora:n268": "edit",
+    "paperblast_explorer:n109": "edit",
+    "paperblast_explorer:n25": "edit",
+    "paperblast_explorer:n27": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

@@ -1,0 +1,206 @@
+{
+ "sections": {
+  "aiec-as-a-phage-target-in-crohn-s-disease": {
+   "claims": {
+    "ibd_phage_targeting:n10": "edit",
+    "ibd_phage_targeting:n110": "edit",
+    "ibd_phage_targeting:n1304": "edit",
+    "ibd_phage_targeting:n1307": "edit",
+    "ibd_phage_targeting:n1310": "edit",
+    "ibd_phage_targeting:n1342": "edit",
+    "ibd_phage_targeting:n1435": "edit",
+    "ibd_phage_targeting:n1474": "edit",
+    "ibd_phage_targeting:n1475": "edit",
+    "ibd_phage_targeting:n1476": "edit",
+    "ibd_phage_targeting:n1498": "edit",
+    "ibd_phage_targeting:n1506": "edit",
+    "ibd_phage_targeting:n1507": "edit",
+    "ibd_phage_targeting:n1508": "edit",
+    "ibd_phage_targeting:n1509": "edit",
+    "ibd_phage_targeting:n1510": "edit",
+    "ibd_phage_targeting:n1511": "edit",
+    "ibd_phage_targeting:n174": "edit",
+    "ibd_phage_targeting:n175": "edit",
+    "ibd_phage_targeting:n176": "edit",
+    "ibd_phage_targeting:n1822": "edit",
+    "ibd_phage_targeting:n186": "edit",
+    "ibd_phage_targeting:n1947": "edit",
+    "ibd_phage_targeting:n216": "edit",
+    "ibd_phage_targeting:n235": "edit",
+    "ibd_phage_targeting:n236": "edit",
+    "ibd_phage_targeting:n245": "edit",
+    "ibd_phage_targeting:n260": "edit",
+    "ibd_phage_targeting:n264": "edit",
+    "ibd_phage_targeting:n269": "edit",
+    "ibd_phage_targeting:n27": "edit",
+    "ibd_phage_targeting:n277": "edit",
+    "ibd_phage_targeting:n278": "edit",
+    "ibd_phage_targeting:n295": "edit",
+    "ibd_phage_targeting:n313": "edit",
+    "ibd_phage_targeting:n318": "edit",
+    "ibd_phage_targeting:n330": "edit",
+    "ibd_phage_targeting:n331": "edit",
+    "ibd_phage_targeting:n338": "edit",
+    "ibd_phage_targeting:n370": "edit",
+    "ibd_phage_targeting:n375": "edit",
+    "ibd_phage_targeting:n495": "edit",
+    "ibd_phage_targeting:n552": "edit",
+    "ibd_phage_targeting:n635": "edit",
+    "ibd_phage_targeting:n665": "edit",
+    "ibd_phage_targeting:n703": "edit",
+    "ibd_phage_targeting:n745": "edit",
+    "ibd_phage_targeting:n746": "edit",
+    "ibd_phage_targeting:n747": "edit",
+    "ibd_phage_targeting:n748": "edit",
+    "ibd_phage_targeting:n749": "edit",
+    "ibd_phage_targeting:n750": "edit",
+    "ibd_phage_targeting:n751": "edit",
+    "ibd_phage_targeting:n752": "edit",
+    "ibd_phage_targeting:n753": "edit",
+    "ibd_phage_targeting:n754": "edit",
+    "ibd_phage_targeting:n755": "edit",
+    "ibd_phage_targeting:n756": "edit",
+    "ibd_phage_targeting:n757": "edit",
+    "ibd_phage_targeting:n786": "edit",
+    "ibd_phage_targeting:n820": "edit",
+    "ibd_phage_targeting:n827": "edit",
+    "ibd_phage_targeting:n850": "edit",
+    "ibd_phage_targeting:n857": "edit",
+    "ibd_phage_targeting:n858": "edit",
+    "ibd_phage_targeting:n863": "edit",
+    "ibd_phage_targeting:n91": "edit",
+    "ibd_phage_targeting:n972": "edit",
+    "ibd_phage_targeting:n973": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "essential-dark-genes-in-keio": {
+   "claims": {
+    "functional_dark_matter:n209": "edit",
+    "functional_dark_matter:n214": "edit",
+    "functional_dark_matter:n218": "edit",
+    "functional_dark_matter:n221": "edit",
+    "functional_dark_matter:n360": "edit",
+    "functional_dark_matter:n369": "edit",
+    "functional_dark_matter:n393": "edit",
+    "functional_dark_matter:n398": "edit",
+    "functional_dark_matter:n752": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "exclusion-from-genome-count-limited-analyses": {
+   "claims": {
+    "amr_strain_variation:n33": "edit",
+    "amr_strain_variation:n81": "edit",
+    "amr_strain_variation:n84": "edit",
+    "conservation_vs_fitness:n47": "edit",
+    "essential_metabolome:n25": "edit",
+    "essential_metabolome:n35": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "fitness-data-manxyz-in-keio": {
+   "claims": {
+    "snipe_defense_system:n12": "edit",
+    "snipe_defense_system:n22": "edit",
+    "snipe_defense_system:n23": "edit",
+    "snipe_defense_system:n25": "edit",
+    "snipe_defense_system:n26": "edit",
+    "snipe_defense_system:n27": "edit",
+    "snipe_defense_system:n56": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "key-facts": {
+   "claims": {
+    "discoveries:n696": "edit",
+    "essential_metabolome:n27": "edit",
+    "paperblast_explorer:n20": "edit",
+    "webofmicrobes_explorer:n11": "edit",
+    "webofmicrobes_explorer:n14": "edit",
+    "webofmicrobes_explorer:n94": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "amr_strain_variation:n33": "edit",
+    "amr_strain_variation:n84": "edit",
+    "conservation_vs_fitness:n47": "edit",
+    "functional_dark_matter:n369": "edit",
+    "ibd_phage_targeting:n1435": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "negative-control-in-plant-microbiome-marker-cohorts": {
+   "claims": {
+    "plant_microbiome_ecotypes:n175": "edit",
+    "plant_microbiome_ecotypes:n540": "edit",
+    "plant_microbiome_ecotypes:n645": "edit",
+    "plant_microbiome_ecotypes:n649": "edit",
+    "plant_microbiome_ecotypes:n84": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "thermodynamic-constraints-in-the-e-coli-k-12-mg1655-model": {
+   "claims": {
+    "thermodynamic_impact:n24": "edit",
+    "thermodynamic_impact:n27": "edit",
+    "thermodynamic_impact:n29": "edit",
+    "thermodynamic_impact:n30": "edit",
+    "thermodynamic_impact:n31": "edit",
+    "thermodynamic_impact:n32": "edit",
+    "thermodynamic_impact:n33": "edit",
+    "thermodynamic_impact:n35": "edit",
+    "thermodynamic_impact:n36": "edit",
+    "thermodynamic_impact:n37": "edit",
+    "thermodynamic_impact:n60": "edit",
+    "thermodynamic_impact:n62": "edit",
+    "thermodynamic_impact:n73": "edit",
+    "thermodynamic_impact:n84": "edit",
+    "thermodynamic_impact:n97": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

@@ -1,0 +1,162 @@
+{
+ "sections": {
+  "adaptive-versus-housekeeping-categories": {
+   "claims": {
+    "ecotype_functional_differentiation:n15": "edit",
+    "ecotype_functional_differentiation:n16": "edit",
+    "ecotype_functional_differentiation:n17": "edit",
+    "ecotype_functional_differentiation:n18": "edit",
+    "ecotype_functional_differentiation:n19": "edit",
+    "ecotype_functional_differentiation:n20": "edit",
+    "ecotype_functional_differentiation:n58": "edit",
+    "ecotype_functional_differentiation:n66": "edit",
+    "ecotype_functional_differentiation:n67": "edit",
+    "ecotype_functional_differentiation:n68": "edit",
+    "ecotype_functional_differentiation:n69": "edit",
+    "ecotype_functional_differentiation:n71": "edit",
+    "ecotype_functional_differentiation:n72": "edit",
+    "ecotype_functional_differentiation:n73": "edit",
+    "ecotype_functional_differentiation:n75": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "caveats": {
+   "claims": {
+    "ecotype_functional_differentiation:n18": "edit",
+    "ecotype_functional_differentiation:n22": "edit",
+    "ecotype_functional_differentiation:n82": "edit",
+    "gene_function_ecological_agora:n791": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "defense-v-and-mobile-element-l-content": {
+   "claims": {
+    "discoveries:n311": "edit",
+    "ecotype_functional_differentiation:n24": "edit",
+    "ecotype_functional_differentiation:n25": "edit",
+    "ecotype_functional_differentiation:n61": "edit",
+    "ecotype_functional_differentiation:n62": "edit",
+    "ecotype_functional_differentiation:n63": "edit",
+    "ecotype_functional_differentiation:n64": "edit",
+    "ecotype_functional_differentiation:n65": "edit",
+    "ecotype_functional_differentiation:n9": "edit",
+    "genotype_to_phenotype_enigma:n49": "edit",
+    "plant_microbiome_ecotypes:n489": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "how-ecotypes-were-defined-and-tested": {
+   "claims": {
+    "cog_analysis:n24": "edit",
+    "ecotype_functional_differentiation:n0": "edit",
+    "ecotype_functional_differentiation:n1": "edit",
+    "ecotype_functional_differentiation:n2": "edit",
+    "ecotype_functional_differentiation:n3": "edit",
+    "ecotype_functional_differentiation:n5": "edit",
+    "ecotype_functional_differentiation:n6": "edit",
+    "metabolic_capability_dependency:n95": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "ecotype_functional_differentiation:n0": "edit",
+    "ecotype_functional_differentiation:n19": "edit",
+    "ecotype_functional_differentiation:n2": "edit",
+    "ecotype_functional_differentiation:n20": "edit",
+    "ecotype_functional_differentiation:n5": "edit",
+    "ecotype_functional_differentiation:n61": "edit",
+    "ecotype_functional_differentiation:n62": "edit",
+    "ecotype_functional_differentiation:n65": "edit",
+    "ecotype_functional_differentiation:n82": "edit",
+    "genotype_to_phenotype_enigma:n49": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "proposed-follow-up-in-the-source-reports": {
+   "claims": {
+    "ecotype_analysis:n38": "edit",
+    "ecotype_analysis:n40": "edit",
+    "ecotype_env_reanalysis:n56": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "tensions": {
+   "claims": {
+    "ecotype_functional_differentiation:n6": "edit",
+    "ecotype_functional_differentiation:n82": "edit",
+    "gc_ecotype_ecology:n124": "edit",
+    "gc_ecotype_ecology:n125": "edit",
+    "gc_ecotype_ecology:n155": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "which-categories-differ": {
+   "claims": {
+    "ecotype_functional_differentiation:n10": "edit",
+    "ecotype_functional_differentiation:n11": "edit",
+    "ecotype_functional_differentiation:n12": "edit",
+    "ecotype_functional_differentiation:n13": "edit",
+    "ecotype_functional_differentiation:n22": "edit",
+    "ecotype_functional_differentiation:n23": "edit",
+    "ecotype_functional_differentiation:n45": "edit",
+    "ecotype_functional_differentiation:n46": "edit",
+    "ecotype_functional_differentiation:n47": "edit",
+    "ecotype_functional_differentiation:n48": "edit",
+    "ecotype_functional_differentiation:n49": "edit",
+    "ecotype_functional_differentiation:n50": "edit",
+    "ecotype_functional_differentiation:n51": "edit",
+    "ecotype_functional_differentiation:n52": "edit",
+    "ecotype_functional_differentiation:n53": "edit",
+    "ecotype_functional_differentiation:n54": "edit",
+    "ecotype_functional_differentiation:n55": "edit",
+    "ecotype_functional_differentiation:n56": "edit",
+    "ecotype_functional_differentiation:n57": "edit",
+    "ecotype_functional_differentiation:n7": "edit",
+    "ecotype_functional_differentiation:n8": "edit",
+    "ecotype_functional_differentiation:n9": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

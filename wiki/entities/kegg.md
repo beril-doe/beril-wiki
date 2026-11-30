@@ -1,60 +1,64 @@
 ---
 type: "Dataset"
-description: "Dataset for genes, pathways, and functional annotations"
-sources: ["summaries/enigma_carbon_census_1__REPORT.md", "summaries/fitness_modules__REPORT.md", "summaries/genotype_to_phenotype_enigma__REPORT.md", "summaries/metal_fitness_atlas__REPORT.md", "summaries/truly_dark_genes__REPORT.md"]
+description: "KEGG orthologs (KOs) and modules used for functional annotation, enrichment and benchmark labels, with names resolved from the KEGG REST API and legacy snapshots."
+sources: ["summaries/amr_cofitness_networks__REPORT.md", "summaries/fitness_modules__REPORT.md", "summaries/gene_function_ecological_agora__REPORT.md", "summaries/genotype_to_phenotype_enigma__REPORT.md", "summaries/harvard_forest_warming__REPORT.md", "summaries/neon_mag_functional_discovery__REPORT.md"]
+aliases: ["KEGG KO", "KEGG module and orthology resources", "KEGG modules", "KEGG ortholog", "KEGG orthology", "KO"]
 ---
 # KEGG
 
-## What this entity is
+This page covers KEGG orthologs (KOs) and modules used for functional annotation, enrichment and benchmark labels. Names were resolved from the KEGG REST (representational state transfer) API (application programming interface) and legacy snapshots. [src: neon_mag_functional_discovery] KOs served as model features in the ENIGMA growth model, where the report chose them for named, interpretable functions. [src: genotype_to_phenotype_enigma] In the fitness-module report they reached 95.8% strict precision for ortholog transfer but were too gene-specific for module-level enrichment. [src: fitness_modules]
 
-KEGG is the canonical dataset name used for the Kyoto Encyclopedia of Genes and Genomes resource in the ENIGMA Carbon Census. [src: enigma_carbon_census_1] Known alias: Kyoto Encyclopedia of Genes and Genomes. [src: enigma_carbon_census_1] No stable external identifier for this dataset was reported in the source document. [src: enigma_carbon_census_1]
+## Key facts
 
-KEGG is also used as a genome, pathway, and functional-annotation dataset in genotype-to-phenotype modeling, where KEGG orthologs (KOs) represent gene-level functional features. [src: genotype_to_phenotype_enigma] This **supports** KEGG's role as a broad pathway and functional reference while **refining** its use from compound-pathway linkage to genome-content-based phenotype prediction. [src: genotype_to_phenotype_enigma] The Pan-Bacterial Metal Fitness Atlas further **supports** this genome-content role by deriving a 1,286-KO metal functional signature for pangenome-scale analysis. [src: metal_fitness_atlas]
+- KOs are described as standardized functional annotations. Each KO ID (identifier) represents a specific enzymatic reaction or transport function with a defined metabolic role. [src: genotype_to_phenotype_enigma]
+- Also known as: KEGG KO, KEGG module and orthology resources, KEGG modules, KEGG ortholog, KEGG orthology, KO.
 
-## Key facts from the ENIGMA Carbon Census
+## KOs in pangenome-scale annotation
 
-KEGG links were part of the census workflow connecting compound identities from [[entities/pubchem]] to reactions, pathways, and genome annotations. [src: enigma_carbon_census_1] Of the 83 enrichment compounds examined, 54 were linked to KEGG. [src: enigma_carbon_census_1]
+The gene_function_ecological_agora project built a KO substrate from the Phase 1B set of 18,989 species. It took KEGG_ko assignments from the KBase Data Lakehouse eggNOG annotation table. [src: gene_function_ecological_agora] See [[entities/eggnog-orthologous-groups]] and [[summaries/gene_function_ecological_agora__REPORT]].
 
-The census identified 74/83 compounds (89%) as organism-dark, meaning that their genetic determinants of utilization were not linkable through the queried the KBase Data Lakehouse and curated resources. [src: enigma_carbon_census_1] Within that dark set, 33 compounds were KEGG-linked but had no reaction in the queried genomes, while 29 were fully orphan compounds with no KEGG link. [src: enigma_carbon_census_1]
+- The extraction covers 103,629,867 gene clusters across the 18,989 species. [src: gene_function_ecological_agora]
+- Parsing the KEGG_ko field gives 43,803,890 gene-cluster–KO edges. [src: gene_function_ecological_agora]
+- It detects 13,062 unique KOs. [src: gene_function_ecological_agora]
+- Aggregation gives 28,008,764 species–KO presence rows. Paralog count is the number of distinct UniRef90s per species–KO pair. [src: gene_function_ecological_agora] See [[entities/uniref]].
 
-The KEGG-linked evidence contributed to a tiered compound-to-organism workflow that also used [[entities/modelseed]], [[entities/gtdb]], ENIGMA genome-depot data, and measured fitness data. [src: enigma_carbon_census_1] The workflow resolved all 83 compounds to structures with InChIKeys, linked 54 to KEGG, and produced 9 callable compounds under the project definition before the xanthine carbon-catabolism correction. [src: enigma_carbon_census_1]
+## KOs as model features (ENIGMA growth prediction)
 
-The project reported that xanthine was mis-scored as carbon-catabolic because reaction R02107, xanthine→urate, represents purine nitrogen acquisition rather than carbon catabolism. [src: enigma_carbon_census_1] Removing R02107 from the carbon allowlist reduced the effective carbon-callable set from 9 to 8, although committed tables still contained xanthine because they were not regenerated. [src: enigma_carbon_census_1]
+The genotype_to_phenotype_enigma project used KO presence/absence as growth-model features. See [[summaries/genotype_to_phenotype_enigma__REPORT]].
 
-KEGG representation was also part of the reported annotation ceiling: the callable compounds had median Complexity 133 versus 207 for dark compounds, with p=0.034, but the source cautioned that this pattern may reflect database and annotation coverage as much as biological bioavailability. [src: enigma_carbon_census_1]
+The combined corpus has 46,389 pairs across 727 genomes and 363 conditions, with 4,293 shared KOs as features. The features come from genome depot protein-to-KO annotations. [src: genotype_to_phenotype_enigma]
 
-## Role in genotype-to-phenotype prediction
+A prevalence filter across the 727-genome corpus removes 456 core KOs, present in more than 95% of genomes, because they have no discriminative power. It also removes 2,406 rare KOs, present in fewer than 5% of genomes, because they are too sparse for statistical learning. The report states that 4,305 informative KOs are retained as named KEGG orthologs for SHAP (Shapley additive explanations) interpretability. The report also gives 4,293 as the feature count. [src: genotype_to_phenotype_enigma] Both counts appear in the report, and the claims do not reconcile them.
 
-The genotype-to-phenotype study **supports** KEGG's use as a genome-content reference: its combined modeling corpus contained 46,389 genome × condition pairs across 727 genomes and 363 conditions, with 4,293 shared KOs. [src: genotype_to_phenotype_enigma] Hierarchical clustering used 7,167 KO presence/absence features across 123 strains to identify 8 metabolic guilds spanning 20 taxonomic orders. [src: genotype_to_phenotype_enigma]
+The report states no PCA (principal component analysis) was used, so every feature is a named KO. It favors KOs over genome-scale scalars because KOs carry condition-specific mechanistic information. It favors them over PCA or embeddings because each feature is a named gene function. Such a function can be interpreted via KEGG pathway maps and validated against independent fitness data. [src: genotype_to_phenotype_enigma]
 
-In the initial seven-strain model, 4,305 prevalence-filtered KO features were combined with 23 COG classes, condition variables, phylogeny, and bulk genome features; the model achieved AUC 0.633 under leave-one-strain-out validation. [src: genotype_to_phenotype_enigma] In the full corpus, LightGBM modeling used the 4,293 shared KOs, and adding KO × condition interactions increased mean AUC from 0.620 to 0.653, an improvement of 0.032, in 80 of 106 held-out genera. [src: genotype_to_phenotype_enigma]
+## KOs in fitness-module benchmarks
 
-This **refines** the earlier annotation-ceiling interpretation: KEGG-derived gene-content features supported prediction of binary growth capability for some conditions, but continuous µmax, lag, and yield-related max_A were not predictable under genus-blocked holdout from KO presence/absence or bulk genomic features. [src: genotype_to_phenotype_enigma] The study therefore distinguishes KEGG-level capacity to encode whether an organism can use a substrate from kinetic properties that depend on enzyme kinetics, expression, regulation, and ribosome efficiency. [src: genotype_to_phenotype_enigma]
+The fitness_modules NB07 benchmark withheld 20% of KEGG-annotated genes. Four methods predicted their KO groups. In that benchmark, ortholog transfer reached 95.8% strict precision, 91.2% coverage and F1 of 0.934. [src: fitness_modules] See [[entities/ortholog-transfer-function-prediction]] and [[summaries/fitness_modules__REPORT]].
 
-The metal-fitness analysis **refines** this result rather than simply contradicting it: the 1,286-KO metal signature was scored across 27,702 pangenome species, but a simple gene-presence repertoire score failed to predict metal fitness. [src: metal_fitness_atlas] This contrast indicates that KO presence can support some condition-specific capability prediction while remaining insufficient for metal-fitness prediction, where regulation, expression, exposure, and context are important. [src: metal_fitness_atlas]
+The report attributes near-zero strict KO precision for Module-ICA and cofitness to the gene-level nature of KO groups, which average ~1.2 genes per unique KO. A module with 20 annotated members typically has 20 different KOs. The report concludes that KEGG KOs are too gene-specific for module-level enrichment. [src: fitness_modules]
 
-After genome-size normalization by metal clusters divided by total KEGG-annotated clusters, *Leptospirillum* ranked at the 91st percentile, *Acidithiobacillus* at the 77th, *Marinobacter* at the 75th, and *Sulfobacillus* at the 71st; bioleaching genera were not significantly enriched over background (Mann-Whitney p=0.17). [src: metal_fitness_atlas] Without normalization, species with large open pangenomes, including *K. pneumoniae* and *P. aeruginosa*, dominated scores because of genome size. [src: metal_fitness_atlas]
+In amr_cofitness_networks, old KEGG annotations identified 2 mechanism-specific terms at FDR (false discovery rate) <0.05, lipoprotein and toluene tolerance. InterProScan GO (Gene Ontology) identified 0. [src: amr_cofitness_networks] See [[summaries/amr_cofitness_networks__REPORT]] and [[concepts/annotation-coverage-and-resolution-in-genome-wide-cofitness-analysis]].
 
-## Relation to persistent annotation gaps
+## KOs in metagenomes and metatranscriptomes
 
-The truly-dark-gene analysis **refines** the annotation-ceiling interpretation by showing that KEGG often recognizes sequence-level similarity without assigning a functional KO: only 4.6% of truly dark genes had KEGG KOs, although 84.7% had database cross-references and 79.4% had UniRef50 links. [src: truly_dark_genes] Among 5,870 unique truly dark gene clusters, the report found only 6 KEGG entries and 1 EC number in cross-reference data. [src: truly_dark_genes] This **supports** treating KEGG as a broad but incomplete functional reference, especially for short, accessory, taxonomically restricted genes that remain hypothetical after Bakta reannotation. [src: truly_dark_genes] These findings are summarized in [[summaries/truly_dark_genes__REPORT]].
+The Harvard Forest report used the nmdc_results tables kraken2_classification_report, gtdbtk_bacterial_summary, annotation_kegg_orthology, pfam_annotation_gff and annotation_statistics. They supplied read-based taxonomy, MAG (metagenome assembled genomes) taxonomy, DNA and RNA KEGG KO annotations, Pfam domains and assembly QC (quality control). The dataset data/ko_counts_by_sample.tsv.gz has 561,330 rows of KO counts per biosample, DNA or RNA source, and KO. The metatranscriptome assembly recovered 14,302 distinct KOs versus 12,863 in the metagenome. [src: harvard_forest_warming] See [[summaries/harvard_forest_warming__REPORT]] and [[concepts/dna-versus-rna-pool-sensitivity-to-environmental-perturbation]].
 
-## Relation to fitness-module annotation
+Metatranscriptome KO counts from contig annotations measure transcript-pool composition, not TPM-quantified expression. Contig-level annotation count approximates relative transcript abundance but is biased by assembly quality. [src: harvard_forest_warming]
 
-The fitness-module analysis **refines** KEGG's role by showing that KEGG KOs are gene-level assignments and are poorly suited to assigning exact functions to independently decomposed fitness modules: in held-out benchmarking, ortholog transfer achieved 95.8% strict precision, 91.2% coverage, and 0.934 F1, whereas Module-ICA achieved <1% strict precision and 23.3% coverage. [src: fitness_modules] The report therefore treats ICA modules as process-level context rather than KO identities, while retaining KEGG enrichment as one source of module annotation. [src: fitness_modules]
+## KEGG modules and missing labels
 
-This **supports** the existing annotation-ceiling interpretation: KEGG provided the broadest pathway and functional reference in the compound workflow, but KEGG's gene-specific granularity limits direct transfer to multi-gene fitness modules. [src: fitness_modules] In the fitness-module analysis, lowering the enrichment-overlap threshold from 3 to 2 and adding PFam increased the module annotation rate from 8% to 80%; KEGG KOs were too gene-specific for module-level enrichment. [src: fitness_modules]
+The NEON report used nmdc_arkin.kegg_ko_module and kegg_module_terms to map KOs to modules for Fisher enrichment. [src: neon_mag_functional_discovery] See [[summaries/neon_mag_functional_discovery__REPORT]] and [[concepts/habitat-and-soil-chemistry-structuring-of-metagenomic-functional-gene-content]].
 
-## Related pages
+The kegg_module_terms table has empty name, description and category columns for all 370 modules. Only module_id is populated. This limited the habitat interpretation. The labels for top hits had to come from external KEGG references. The report resolved module names from the KEGG REST API and legacy KEGG snapshots, and it records the lookup in data/kegg_module_names.tsv. [src: neon_mag_functional_discovery] See [[concepts/annotation-and-environmental-metadata-table-gaps-in-the-data-lakehouse]].
 
-- [[summaries/enigma_carbon_census_1__REPORT]] — source summary for the ENIGMA Carbon Census. [src: enigma_carbon_census_1]
-- [[summaries/fitness_modules__REPORT]] — source summary for pan-bacterial fitness-module analysis. [src: fitness_modules]
-- [[summaries/genotype_to_phenotype_enigma__REPORT]] — source summary for genotype-to-phenotype prediction from ENIGMA growth curves. [src: genotype_to_phenotype_enigma]
-- [[summaries/metal_fitness_atlas__REPORT]] — source summary for the pan-bacterial metal fitness atlas. [src: metal_fitness_atlas]
-- [[summaries/truly_dark_genes__REPORT]] — source summary for persistent unknown genes after modern annotation. [src: truly_dark_genes]
-- [[concepts/metabolic-model-gapfilling]] — KEGG-linked/no-reaction compounds define pathway-linkage gaps. [src: enigma_carbon_census_1]
-- [[concepts/cross-tenant-data-bridging]] — the census connected KEGG with compound, genome, fitness, taxonomy, and environmental resources. [src: enigma_carbon_census_1]
-- [[concepts/multi-omics-integration]] — KEGG annotations were integrated with chemical, fitness, taxonomic, and metagenomic evidence. [src: enigma_carbon_census_1]
-- [[concepts/pangenome-integration]] — KEGG pathway and enzyme annotations were linked across genome collections, including the metal-fitness pangenome signature. [src: enigma_carbon_census_1, metal_fitness_atlas]
-- [[entities/pubchem]] — source of compound structure resolution before KEGG linkage. [src: enigma_carbon_census_1]
-- [[entities/modelseed]] — complementary metabolic annotation resource in the workflow. [src: enigma_carbon_census_1]
+## Tensions
+
+- In the fitness_modules benchmark, ortholog transfer reached 95.8% strict precision [src: fitness_modules], yet the same report found KEGG KOs too gene-specific for module-level enrichment. [src: fitness_modules]
+- The ENIGMA report gives 4,305 retained KOs [src: genotype_to_phenotype_enigma] and 4,293 shared KO features. [src: genotype_to_phenotype_enigma]
+
+## Open Directions
+
+- Reconcile the 4,293 and 4,305 KO feature counts in the growth model by tracing the filter steps.
+- Test KEGG module-level aggregation as an enrichment unit for fitness modules. This would address the gene-specificity of KOs.
+- Fill the kegg_module_terms names from the KEGG REST API in the Data Lakehouse, so analyses need no external lookup.

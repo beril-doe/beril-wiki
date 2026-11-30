@@ -1,0 +1,105 @@
+{
+ "sections": {
+  "association-with-crohn-s-disease": {
+   "claims": {
+    "ibd_phage_targeting:n1066": "edit",
+    "ibd_phage_targeting:n1179": "edit",
+    "ibd_phage_targeting:n456": "edit",
+    "ibd_phage_targeting:n494": "edit",
+    "ibd_phage_targeting:n551": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "bile-acids": {
+   "claims": {
+    "discoveries:n49": "edit",
+    "ibd_phage_targeting:n227": "edit",
+    "ibd_phage_targeting:n990": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "co-occurrence-and-iron": {
+   "claims": {
+    "ibd_phage_targeting:n240": "edit",
+    "ibd_phage_targeting:n809": "edit",
+    "ibd_phage_targeting:n817": "edit",
+    "ibd_phage_targeting:n825": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "key-facts": {
+   "claims": {
+    "ibd_phage_targeting:n107": "edit",
+    "ibd_phage_targeting:n1436": "edit",
+    "ibd_phage_targeting:n270": "edit",
+    "ibd_phage_targeting:n294": "edit",
+    "ibd_phage_targeting:n371": "edit",
+    "ibd_phage_targeting:n636": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "ibd_phage_targeting:n1436": "edit",
+    "ibd_phage_targeting:n270": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "longitudinal-behavior": {
+   "claims": {
+    "ibd_phage_targeting:n1385": "edit",
+    "ibd_phage_targeting:n307": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "mechanism-drug-metabolism-not-biosynthetic-gene-clusters": {
+   "claims": {
+    "ibd_phage_targeting:n1513": "edit",
+    "ibd_phage_targeting:n1515": "edit",
+    "ibd_phage_targeting:n240": "edit",
+    "ibd_phage_targeting:n241": "edit",
+    "ibd_phage_targeting:n707": "edit",
+    "ibd_phage_targeting:n758": "edit",
+    "ibd_phage_targeting:n851": "edit",
+    "ibd_phage_targeting:n866": "edit",
+    "ibd_phage_targeting:n869": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

@@ -1,0 +1,92 @@
+{
+ "sections": {
+  "annotation-coverage-as-confounder": {
+   "claims": {
+    "enigma_carbon_census_1:n117": "edit",
+    "enigma_carbon_census_1:n149": "edit",
+    "enigma_carbon_census_1:n154": "edit",
+    "enigma_carbon_census_1:n183": "edit",
+    "enigma_carbon_census_1:n21": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "class-level-test-null-result": {
+   "claims": {
+    "enigma_carbon_census_1:n22": "edit",
+    "enigma_carbon_census_1:n23": "edit",
+    "enigma_carbon_census_1:n24": "edit",
+    "enigma_carbon_census_1:n25": "edit",
+    "enigma_carbon_census_1:n26": "edit",
+    "enigma_carbon_census_1:n27": "edit",
+    "enigma_carbon_census_1:n28": "edit",
+    "enigma_carbon_census_1:n29": "edit",
+    "enigma_carbon_census_1:n30": "edit",
+    "enigma_carbon_census_1:n31": "edit",
+    "enigma_carbon_census_1:n32": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "enigma_carbon_census_1:n110": "edit",
+    "enigma_carbon_census_1:n149": "edit",
+    "enigma_carbon_census_1:n31": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "physicochemical-contrasts": {
+   "claims": {
+    "enigma_carbon_census_1:n110": "edit",
+    "enigma_carbon_census_1:n111": "edit",
+    "enigma_carbon_census_1:n112": "edit",
+    "enigma_carbon_census_1:n113": "edit",
+    "enigma_carbon_census_1:n114": "edit",
+    "enigma_carbon_census_1:n115": "edit",
+    "enigma_carbon_census_1:n116": "edit",
+    "enigma_carbon_census_1:n153": "edit",
+    "enigma_carbon_census_1:n210": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "related-coverage-caveats-from-other-reports": {
+   "claims": {
+    "enigma_carbon_census_1:n28": "edit",
+    "enigma_sso_asv_ecology:n150": "edit",
+    "essential_metabolome:n20": "edit",
+    "fw300_metabolic_consistency:n78": "edit",
+    "gene_function_ecological_agora:n54": "edit",
+    "gene_function_ecological_agora:n55": "edit",
+    "genotype_to_phenotype_enigma:n154": "edit",
+    "neon_mag_functional_discovery:n239": "edit",
+    "paperblast_explorer:n96": "edit",
+    "pathway_capability_dependency:n126": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

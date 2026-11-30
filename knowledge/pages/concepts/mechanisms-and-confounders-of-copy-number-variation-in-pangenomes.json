@@ -1,0 +1,82 @@
+{
+ "sections": {
+  "competing-mechanisms": {
+   "claims": {
+    "gene_copy_number_variation:n111": "edit",
+    "gene_copy_number_variation:n112": "edit",
+    "gene_copy_number_variation:n117": "edit",
+    "gene_copy_number_variation:n118": "edit",
+    "gene_copy_number_variation:n69": "edit",
+    "gene_copy_number_variation:n70": "edit",
+    "gene_copy_number_variation:n71": "edit",
+    "gene_copy_number_variation:n72": "edit",
+    "gene_copy_number_variation:n87": "edit",
+    "gene_copy_number_variation:n88": "edit",
+    "gene_function_ecological_agora:n693": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "gene_copy_number_variation:n87": "edit",
+    "gene_copy_number_variation:n88": "edit",
+    "gene_function_ecological_agora:n246": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "null-model-evidence-from-the-agora-report": {
+   "claims": {
+    "gene_function_ecological_agora:n246": "edit",
+    "gene_function_ecological_agora:n252": "edit",
+    "gene_function_ecological_agora:n371": "edit",
+    "gene_function_ecological_agora:n377": "edit",
+    "gene_function_ecological_agora:n378": "edit",
+    "gene_function_ecological_agora:n556": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "technical-caveats": {
+   "claims": {
+    "gene_copy_number_variation:n113": "edit",
+    "gene_copy_number_variation:n116": "edit",
+    "gene_copy_number_variation:n79": "edit",
+    "gene_copy_number_variation:n80": "edit",
+    "gene_copy_number_variation:n81": "edit",
+    "gene_copy_number_variation:n84": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "the-observation-to-be-explained": {
+   "claims": {
+    "gene_copy_number_variation:n56": "edit",
+    "gene_copy_number_variation:n57": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

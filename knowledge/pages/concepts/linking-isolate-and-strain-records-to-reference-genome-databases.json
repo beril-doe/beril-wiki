@@ -1,0 +1,102 @@
+{
+ "sections": {
+  "bacdive-species-name-matching": {
+   "claims": {
+    "bacdive_metal_validation:n16": "edit",
+    "bacdive_metal_validation:n17": "edit",
+    "bacdive_metal_validation:n18": "edit",
+    "bacdive_metal_validation:n19": "edit",
+    "bacdive_metal_validation:n29": "edit",
+    "bacdive_metal_validation:n31": "edit",
+    "bacdive_metal_validation:n65": "edit",
+    "bacdive_metal_validation:n66": "edit",
+    "bacdive_metal_validation:n70": "edit",
+    "bacdive_metal_validation:n71": "edit",
+    "bacdive_metal_validation:n81": "edit",
+    "bacdive_phenotype_metal_tolerance:n23": "edit",
+    "bacdive_phenotype_metal_tolerance:n93": "edit",
+    "discoveries:n664": "edit",
+    "discoveries:n665": "edit",
+    "discoveries:n666": "edit",
+    "gene_function_ecological_agora:n1128": "edit",
+    "pitfalls:n472": "edit",
+    "pitfalls:n476": "edit",
+    "pitfalls:n589": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "coverage-when-keys-are-clean": {
+   "claims": {
+    "acinetobacter_adp1_explorer:n11": "edit",
+    "acinetobacter_adp1_explorer:n14": "edit",
+    "plant_microbiome_ecotypes:n186": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "false-matches-from-short-strain-names": {
+   "claims": {
+    "genotype_to_phenotype_enigma:n279": "edit",
+    "genotype_to_phenotype_enigma:n318": "edit",
+    "genotype_to_phenotype_enigma:n331": "edit",
+    "genotype_to_phenotype_enigma:n79": "edit",
+    "genotype_to_phenotype_enigma:n80": "edit",
+    "genotype_to_phenotype_enigma:n81": "edit",
+    "genotype_to_phenotype_enigma:n82": "edit",
+    "pitfalls:n10": "edit",
+    "pitfalls:n11": "edit",
+    "pitfalls:n13": "edit",
+    "pitfalls:n14": "edit",
+    "pitfalls:n8": "edit",
+    "pitfalls:n9": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "acinetobacter_adp1_explorer:n11": "edit",
+    "acinetobacter_adp1_explorer:n14": "edit",
+    "bacdive_metal_validation:n31": "edit",
+    "genotype_to_phenotype_enigma:n80": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "other-linkage-limits": {
+   "claims": {
+    "lab_field_ecology:n42": "edit",
+    "lab_field_ecology:n68": "edit",
+    "pitfalls:n163": "edit",
+    "pitfalls:n164": "edit",
+    "pitfalls:n590": "edit",
+    "plant_microbiome_ecotypes:n337": "edit",
+    "webofmicrobes_explorer:n72": "edit",
+    "webofmicrobes_explorer:n77": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

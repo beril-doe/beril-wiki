@@ -1,0 +1,97 @@
+{
+ "sections": {
+  "caveats": {
+   "claims": {
+    "amr_cofitness_networks:n100": "edit",
+    "amr_cofitness_networks:n27": "edit",
+    "pseudomonas_carbon_ecology:n100": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "key-facts": {
+   "claims": {
+    "amr_fitness_cost:n90": "edit",
+    "cf_formulation_design:n0": "edit",
+    "cf_formulation_design:n14": "edit",
+    "cf_formulation_design:n233": "edit",
+    "essential_metabolome:n13": "edit",
+    "essential_metabolome:n31": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "amr_fitness_cost:n90": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "metabolic-adaptation-to-the-lung": {
+   "claims": {
+    "cf_formulation_design:n15": "edit",
+    "cf_formulation_design:n213": "edit",
+    "cf_formulation_design:n220": "edit",
+    "cf_formulation_design:n366": "edit",
+    "pseudomonas_carbon_ecology:n72": "edit",
+    "pseudomonas_carbon_ecology:n73": "edit",
+    "pseudomonas_carbon_ecology:n77": "edit",
+    "pseudomonas_carbon_ecology:n79": "edit",
+    "pseudomonas_carbon_ecology:n80": "edit",
+    "pseudomonas_carbon_ecology:n81": "edit",
+    "pseudomonas_carbon_ecology:n82": "edit",
+    "pseudomonas_carbon_ecology:n83": "edit",
+    "pseudomonas_carbon_ecology:n88": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "protect-isolates": {
+   "claims": {
+    "cf_formulation_design:n267": "edit",
+    "cf_formulation_design:n30": "edit",
+    "cf_formulation_design:n322": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "virulence-genotypes-t3ss-effectors": {
+   "claims": {
+    "cf_formulation_design:n205": "edit",
+    "cf_formulation_design:n248": "edit",
+    "cf_formulation_design:n249": "edit",
+    "cf_formulation_design:n250": "edit",
+    "cf_formulation_design:n251": "edit",
+    "cf_formulation_design:n252": "edit",
+    "cf_formulation_design:n359": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

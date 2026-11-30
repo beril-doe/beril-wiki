@@ -1,0 +1,50 @@
+{
+ "sections": {
+  "clinical-skew-and-culture-filters": {
+   "claims": {
+    "bacdive_metal_validation:n64": "edit",
+    "env_embedding_explorer:n90": "edit",
+    "lignin_community_enrichment:n164": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "evidence-from-enigma-genera": {
+   "claims": {
+    "genotype_to_phenotype_enigma:n330": "edit",
+    "genotype_to_phenotype_enigma:n52": "edit",
+    "genotype_to_phenotype_enigma:n53": "edit",
+    "genotype_to_phenotype_enigma:n54": "edit",
+    "genotype_to_phenotype_enigma:n55": "edit",
+    "genotype_to_phenotype_enigma:n56": "edit",
+    "genotype_to_phenotype_enigma:n58": "edit",
+    "genotype_to_phenotype_enigma:n62": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "other-environments": {
+   "claims": {
+    "oak_ridge_cultivation_gap:n43": "edit",
+    "oak_ridge_cultivation_gap:n77": "edit",
+    "oak_ridge_cultivation_gap:n99": "edit",
+    "soil_frontier_genomics:n14": "edit",
+    "soil_frontier_genomics:n18": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

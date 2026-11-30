@@ -1,0 +1,96 @@
+{
+ "sections": {
+  "lead": {
+   "claims": {
+    "euk_in_prok_correlates:n11": "edit",
+    "euk_in_prok_correlates:n20": "edit",
+    "euk_in_prok_correlates:n22": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "limits-of-the-controls": {
+   "claims": {
+    "euk_in_prok_correlates:n78": "edit",
+    "euk_in_prok_correlates:n85": "edit",
+    "euk_in_prok_correlates:n86": "edit",
+    "euk_in_prok_correlates:n87": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "recommended-controls": {
+   "claims": {
+    "enigma_carbon_census_1:n279": "edit",
+    "enigma_contamination_functional_potential:n114": "edit",
+    "euk_in_prok_correlates:n110": "edit",
+    "euk_in_prok_correlates:n44": "edit",
+    "euk_in_prok_correlates:n49": "edit",
+    "euk_in_prok_correlates:n54": "edit",
+    "nmdc_community_metabolic_ecology:n100": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "related-evidence-from-other-reports": {
+   "claims": {
+    "comprehensive_metal_ecology:n333": "edit",
+    "ibd_phage_targeting:n1148": "edit",
+    "ibd_phage_targeting:n1157": "edit",
+    "ibd_phage_targeting:n1616": "edit",
+    "ibd_phage_targeting:n465": "edit",
+    "ibd_phage_targeting:n557": "edit",
+    "lignin_community_enrichment:n181": "edit",
+    "metal_resistance_global_biogeography:n28": "edit",
+    "nmdc_community_metabolic_ecology:n48": "edit",
+    "nmdc_community_metabolic_ecology:n98": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "the-nmdc-eukaryotic-fraction-test-case": {
+   "claims": {
+    "euk_in_prok_correlates:n11": "edit",
+    "euk_in_prok_correlates:n12": "edit",
+    "euk_in_prok_correlates:n13": "edit",
+    "euk_in_prok_correlates:n14": "edit",
+    "euk_in_prok_correlates:n16": "edit",
+    "euk_in_prok_correlates:n18": "edit",
+    "euk_in_prok_correlates:n19": "edit",
+    "euk_in_prok_correlates:n20": "edit",
+    "euk_in_prok_correlates:n21": "edit",
+    "euk_in_prok_correlates:n22": "edit",
+    "euk_in_prok_correlates:n23": "edit",
+    "euk_in_prok_correlates:n24": "edit",
+    "euk_in_prok_correlates:n25": "edit",
+    "euk_in_prok_correlates:n55": "edit",
+    "euk_in_prok_correlates:n56": "edit",
+    "euk_in_prok_correlates:n65": "edit",
+    "euk_in_prok_correlates:n71": "edit",
+    "euk_in_prok_correlates:n76": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

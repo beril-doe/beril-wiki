@@ -1,36 +1,27 @@
 ---
 type: "Organism"
-description: "Microbacterium, an informative genus for model-error follow-up"
-sources: ["summaries/genotype_to_phenotype_enigma__REPORT.md"]
+description: "Genus with low growth rate across conditions and unreliable predictions, prioritized for additional growth experiments."
+sources: ["summaries/genotype_to_phenotype_enigma__REPORT.md", "summaries/plant_microbiome_ecotypes__REPORT.md"]
 ---
 # Microbacterium
 
-## Identity
+This page covers the genus Microbacterium. In the ENIGMA growth-prediction work it grows in few conditions and its predictions are unreliable, so it is prioritized for new growth experiments. [src: genotype_to_phenotype_enigma] In the plant-microbiome dossier it has a dual-nature cohort assignment. [src: plant_microbiome_ecotypes] Each theme rests on one report.
 
-**Canonical name:** Microbacterium. [src: genotype_to_phenotype_enigma]
+## Key facts
 
-**Known aliases:** No alternative name or abbreviation was reported in the source document. [src: genotype_to_phenotype_enigma]
+- Microbacterium has a 23% growth rate across tested conditions. Its predictions are among the least reliable in the current model. [src: genotype_to_phenotype_enigma]
+- The growth model's high-confidence errors concentrate in specific genus × condition-class cells. Microbacterium on nucleosides is one of them. [src: genotype_to_phenotype_enigma]
+- The model has 1,276 high-confidence errors in total. The cells include Methylobacterium on amino acids, Sphingomonas on complex carbons and Microbacterium on nucleosides. [src: genotype_to_phenotype_enigma]
+- Interaction features improve predictions most for Microbacterium (+0.088) and Sphingomonas (+0.074). [src: genotype_to_phenotype_enigma]
 
-**Stable external identifier:** No stable external identifier was reported in the source document. [src: genotype_to_phenotype_enigma]
+## Role in active learning
 
-Microbacterium is a bacterial genus represented in the ENIGMA genome-by-condition prediction analysis. [src: genotype_to_phenotype_enigma]
+Active learning ranks experiments by error × uncertainty × field relevance. The ranking gives a 50-experiment list. It prioritizes organic acids (fumaric, melibionic, itaconic), nitrate and low-pH-relevant substrates. Prescottella and Microbacterium are the most informative test genera. [src: genotype_to_phenotype_enigma]
 
-## Evidence from genotype_to_phenotype_enigma
+The proposal targets the two genera with the least reliable current predictions, Prescottella (16%) and Microbacterium (23%). Adding data for these genera would disproportionately improve cross-genus generalization. [src: genotype_to_phenotype_enigma]
 
-Microbacterium was one of the genus × condition-class cells in which confident prediction errors were concentrated. [src: genotype_to_phenotype_enigma]
+The weighting turns generic machine-learning uncertainty into bioremediation priorities: nitrogen cycling, organic acid metabolism and low-pH compatibility. The deliverable is the 50-experiment list, which pairs conditions such as fumaric acid, melibionic acid and nitrate with Prescottella and Microbacterium. [src: genotype_to_phenotype_enigma] See [[concepts/active-learning-for-selecting-growth-experiments-from-model-errors]] and [[summaries/genotype_to_phenotype_enigma__REPORT]].
 
-The audit covered 42,771 genus-blocked holdout predictions and found 65.1% overall accuracy, 7,844 false positives, and 7,101 false negatives. [src: genotype_to_phenotype_enigma]
+## Plant association
 
-High-confidence errors were defined as predictions with |p − 0.5| > 0.25; this filter identified 1,276 errors concentrated in several genus × condition-class cells, including Microbacterium on nucleosides. [src: genotype_to_phenotype_enigma]
-
-Microbacterium showed growth in 23% of its tested conditions and was selected, alongside [[entities/prescottella]], as an especially informative genus for follow-up experiments. [src: genotype_to_phenotype_enigma]
-
-The active-learning framework ranked 343 conditions using error rate, model uncertainty, and field relevance, then proposed 50 next experiments; these proposed experiments corresponded to 7,844 current prediction failures. [src: genotype_to_phenotype_enigma]
-
-The Microbacterium error pattern supports investigating condition-specific growth capability rather than assuming that genome content alone predicts every phenotype; this relates to [[concepts/condition-specific-fitness]]. [src: genotype_to_phenotype_enigma]
-
-The source document does not report a formal retrospective comparison between the active-learning selections and random selection, so the value of prioritizing Microbacterium for new measurements remains to be tested. [src: genotype_to_phenotype_enigma]
-
-## Related source
-
-The full analysis is summarized in [[summaries/genotype_to_phenotype_enigma__REPORT]]. [src: genotype_to_phenotype_enigma]
+In the plant-associated genus dossier, Microbacterium has 19 plant-associated species and a dual-nature cohort assignment. Its PGP (plant growth promoting) ratio is 0.50. Its cluster-robust markers are cellulase, effector, phenazine and phosphate-sol. It has 84 MGnify soil BGCs (biosynthetic gene clusters). The dossier lists no H7-significant species and no H6-significant species–host pair for it. [src: plant_microbiome_ecotypes] See [[concepts/dual-nature-plant-associated-bacteria-and-the-validity-of-marker-based-cohorts]] and [[summaries/plant_microbiome_ecotypes__REPORT]].

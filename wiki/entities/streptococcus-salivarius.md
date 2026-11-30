@@ -1,47 +1,36 @@
 ---
 type: "Organism"
-description: "Commensal candidate with strong inhibition and conserved metabolic pathways"
-sources: ["summaries/cf_formulation_design__REPORT.md"]
+description: "Commensal with strong direct antagonism and probiotic precedent (BLIS K12)."
+sources: ["summaries/cf_formulation_design__REPORT.md", "summaries/discoveries.md", "summaries/ibd_phage_targeting__REPORT.md"]
+aliases: ["S. salivarius"]
 ---
 # Streptococcus salivarius
 
-## Identity
+Streptococcus salivarius (S. salivarius) appears in two projects. In a cystic fibrosis (CF) formulation design report, it is the strongest direct antagonist of PA14 and has probiotic precedent. [src: cf_formulation_design] In an inflammatory bowel disease (IBD) phage-targeting report, it is a Crohn's disease (CD)-enriched candidate. [src: ibd_phage_targeting] See [[summaries/cf_formulation_design__REPORT]] and [[summaries/ibd_phage_targeting__REPORT]].
 
-**Canonical name:** Streptococcus salivarius. [src: cf_formulation_design]
+## Key facts
 
-**Known aliases:** No aliases were reported in the source document. [src: cf_formulation_design]
+- The core-species profile gives best inhibition 98%, engraftability 0.172, a pangenome of 153 genomes, amino acid (AA) pathway conservation 18/18, and 5 (4%) lung genomes. [src: cf_formulation_design]
+- The report names BLIS K12 as established probiotic precedent. [src: cf_formulation_design] It also says BLIS K12 has established respiratory probiotic credentials. [src: cf_formulation_design]
 
-**Stable external identifier:** No stable external identifier was reported in the source document. [src: cf_formulation_design]
+## Role in CF formulation design
 
-Streptococcus salivarius is a commensal organism evaluated as a candidate for competitive exclusion of [[entities/pseudomonas-aeruginosa]] in cystic-fibrosis airways. [src: cf_formulation_design]
+S. salivarius has the highest individual inhibition (98%) and is described as the direct antagonism backbone of the formulation. Its inhibition exceeds metabolic prediction by +74%, which the report reads as a dual mechanism. The top residual belongs to isolate ASMA-737, at +74.1%. S. salivarius, Neisseria mucosa and Gemella sanguinis all show strong positive residuals in the metabolic model. The report suggests these organisms combine metabolic competition with direct antagonism. [src: cf_formulation_design] The discoveries digest gives the same result as 57-74% more PA14 inhibition than metabolic overlap predicts for the strongest FDA-safe inhibitors. [src: discoveries] See [[concepts/metabolic-competition-versus-direct-antagonism-in-pathogen-inhibition]] and [[concepts/multi-criterion-design-of-protective-microbiome-formulations]].
 
-## Evidence from cf_formulation_design
+### Pathway conservation and lung adaptation
 
-Streptococcus salivarius had a best inhibition value of 98%, an engraftability score of 0.172, 153 pangenome genomes, 18/18 conserved amino-acid pathways, and 5 lung genomes, representing 4% of its analyzed genomes. [src: cf_formulation_design]
+Across 153 genomes, 18/18 (100%) AA pathways and 32/35 (91%) carbon pathways were conserved at >95%. Lung-adapted genomes showed enrichment for L-malate (+0.39 score). They also showed depletion for sorbitol (−0.82), which the report suggests reflects metabolic adaptation to the airway carbon landscape. [src: cf_formulation_design] See [[concepts/species-level-conservation-of-metabolic-pathways-across-pangenomes]] and [[concepts/engraftability-and-lung-adaptation-of-candidate-commensals]].
 
-The organism was one of three isolates identified as a candidate dual-mechanism inhibitor after metabolic-model residual analysis; Streptococcus salivarius ASMA-737 had a positive residual of +74.1%. [src: cf_formulation_design]
+### Prebiotic pairing
 
-Its engraftability score of 0.172 was above the median among inhibition-tested species. [src: cf_formulation_design]
+The xylitol pathway showed 0% PA completeness, S. salivarius carriage of 98%, G. sanguinis carriage of 100% and selectivity 1.00. The report proposes pairing [[entities/xylitol]] with S. salivarius, the top inhibitor. It proposes pairing xylose, arabinose and fucose with the engraftment anchor [[entities/neisseria-mucosa]] and with G. sanguinis. The proposed mouse prebiotic arm tests xylitol for S. salivarius and xylose for N. mucosa. [src: cf_formulation_design] See [[concepts/selective-prebiotics-for-commensal-consortia]].
 
-Streptococcus salivarius was included in the strict-safe five-species core with [[entities/neisseria-mucosa]], [[entities/micrococcus-luteus]], [[entities/rothia-dentocariosa]], and [[entities/gemella-sanguinis]]. [src: cf_formulation_design]
+### Proposed follow-up
 
-The k=3 formulation containing Micrococcus luteus, Neisseria mucosa, and Streptococcus salivarius achieved 100% niche coverage, 75% inhibition, and engraftability 0.140. [src: cf_formulation_design]
+The report proposes comparative genomics of the top direct antagonists against low-inhibition isolates of the same species. The antagonists are ASMA-737 S. salivarius, ASMA-3044 G. sanguinis and ASMA-3643 N. mucosa. The search targets bacteriocin gene clusters, type VI secretion system (T6SS) loci and secreted enzymes. [src: cf_formulation_design]
 
-Xylitol was proposed as a candidate prebiotic to support Streptococcus salivarius, but this prediction requires experimental validation before use. [src: cf_formulation_design]
+## Role in IBD phage targeting
 
-## Interpretation and limitations
+In the E1 Tier-A meta-analysis (NB04e), S. salivarius ranks 2 with CLR-Δ +3.26 and false discovery rate (FDR) 2e-9. In the provisional single-study E3 Tier-A analysis of HallAB_2017, it is a top candidate with CLR-Δ +4.04. The report treats the within-substudy CD enrichment of S. salivarius, S. thermophilus and S. parasanguinis, all oral streptococci, as consistent with the oral-gut axis and ectopic-colonization literature. It cites S. salivarius as a salivary biomarker for orofacial granulomatosis co-occurring with CD. [src: ibd_phage_targeting]
 
-The organism's strong inhibition and complete conservation of the 18/18 analyzed amino-acid pathways support its consideration as a formulation component, but the source does not establish clinical efficacy or in vivo engraftment. [src: cf_formulation_design]
-
-The inhibition measurements were planktonic assays against PA14 rather than structured biofilm assays or a broad panel of clinical strains. [src: cf_formulation_design]
-
-Pairwise interaction data were limited to 8 comparisons across 5 unique pairs, and the complete 10-pair interaction matrix for the five-species core was not measured. [src: cf_formulation_design]
-
-## Related pages
-
-- [[summaries/cf_formulation_design__REPORT]] — source summary for the formulation-design study. [src: cf_formulation_design]
-- [[concepts/condition-specific-fitness]] — connects substrate use, inhibition, and engraftability to condition-dependent competitive fitness. [src: cf_formulation_design]
-- [[concepts/multi-omics-integration]] — integrates inhibition, carbon utilization, kinetics, metagenomics, metatranscriptomics, and pangenome data. [src: cf_formulation_design]
-- [[concepts/pangenome-integration]] — assesses pathway conservation and formulation robustness across genomes. [src: cf_formulation_design]
-- [[concepts/metabolic-model-gapfilling]] — compares metabolic pathway completeness and identifies candidate prebiotic targets. [src: cf_formulation_design]
-- [[concepts/cofitness-network-architecture]] — records pairwise inhibition and synergy evidence relevant to community formulation. [src: cf_formulation_design]
+NB05 reports 98 biosynthetic gene clusters (BGCs) for S. salivarius, with Salivaricin 9, Salivaricin A and Cochonodin I matches. The report describes the Salivaricin MIBiG hits as lantibiotic bacteriocins whose proimmune activity regulates the oral microbiome. [src: ibd_phage_targeting] See [[concepts/pathobiont-target-prioritization-for-ibd-phage-therapy]].

@@ -1,0 +1,100 @@
+{
+ "sections": {
+  "lead": {
+   "claims": {
+    "enigma_carbon_census_1:n78": "edit",
+    "enigma_carbon_census_1:n80": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "limits-of-inferring-degradation-from-abundance": {
+   "claims": {
+    "comprehensive_metal_ecology:n148": "edit",
+    "enigma_carbon_census_1:n187": "edit",
+    "enigma_carbon_census_1:n189": "edit",
+    "enigma_carbon_census_1:n194": "edit",
+    "enigma_carbon_census_1:n195": "edit",
+    "enigma_carbon_census_1:n205": "edit",
+    "enigma_carbon_census_1:n221": "edit",
+    "enigma_carbon_census_1:n80": "edit",
+    "enigma_contamination_functional_potential:n78": "edit",
+    "enigma_sso_asv_ecology:n136": "edit",
+    "enigma_sso_asv_ecology:n148": "edit",
+    "enigma_sso_asv_ecology:n207": "edit",
+    "enigma_sso_asv_ecology:n208": "edit",
+    "gene_function_ecological_agora:n1184": "edit",
+    "gene_function_ecological_agora:n1473": "edit",
+    "lab_field_ecology:n20": "edit",
+    "metabolic_capability_dependency:n65": "edit",
+    "microbeatlas_metal_ecology:n385": "edit",
+    "soil_frontier_genomics:n18": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "what-the-abundance-patterns-show": {
+   "claims": {
+    "cazyme_pangenome_ecology:n84": "edit",
+    "enigma_carbon_census_1:n100": "edit",
+    "enigma_carbon_census_1:n101": "edit",
+    "enigma_carbon_census_1:n102": "edit",
+    "enigma_carbon_census_1:n103": "edit",
+    "enigma_carbon_census_1:n104": "edit",
+    "enigma_carbon_census_1:n105": "edit",
+    "enigma_carbon_census_1:n106": "edit",
+    "enigma_carbon_census_1:n107": "edit",
+    "enigma_carbon_census_1:n108": "edit",
+    "enigma_carbon_census_1:n155": "edit",
+    "enigma_carbon_census_1:n182": "edit",
+    "enigma_carbon_census_1:n188": "edit",
+    "enigma_carbon_census_1:n200": "edit",
+    "enigma_carbon_census_1:n204": "edit",
+    "enigma_carbon_census_1:n280": "edit",
+    "enigma_carbon_census_1:n53": "edit",
+    "enigma_carbon_census_1:n91": "edit",
+    "enigma_carbon_census_1:n92": "edit",
+    "enigma_carbon_census_1:n93": "edit",
+    "enigma_carbon_census_1:n94": "edit",
+    "enigma_carbon_census_1:n95": "edit",
+    "enigma_carbon_census_1:n96": "edit",
+    "enigma_carbon_census_1:n97": "edit",
+    "phb_granule_ecology:n151": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "what-the-atlas-does": {
+   "claims": {
+    "enigma_carbon_census_1:n181": "edit",
+    "enigma_carbon_census_1:n79": "edit",
+    "enigma_carbon_census_1:n82": "edit",
+    "enigma_carbon_census_1:n83": "edit",
+    "enigma_carbon_census_1:n84": "edit",
+    "enigma_carbon_census_1:n85": "edit",
+    "enigma_carbon_census_1:n86": "edit",
+    "enigma_carbon_census_1:n87": "edit",
+    "enigma_carbon_census_1:n88": "edit",
+    "enigma_carbon_census_1:n89": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

@@ -1,0 +1,108 @@
+{
+ "sections": {
+  "caveats": {
+   "claims": {
+    "ibd_phage_targeting:n1007": "edit",
+    "ibd_phage_targeting:n1008": "edit",
+    "ibd_phage_targeting:n1009": "edit",
+    "ibd_phage_targeting:n1040": "edit",
+    "ibd_phage_targeting:n1041": "edit",
+    "ibd_phage_targeting:n1044": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "h3b-result-adaptation-enrichment": {
+   "claims": {
+    "ibd_phage_targeting:n1011": "edit",
+    "ibd_phage_targeting:n1012": "edit",
+    "ibd_phage_targeting:n1013": "edit",
+    "ibd_phage_targeting:n1014": "edit",
+    "ibd_phage_targeting:n1015": "edit",
+    "ibd_phage_targeting:n1016": "edit",
+    "ibd_phage_targeting:n1017": "edit",
+    "ibd_phage_targeting:n1018": "edit",
+    "ibd_phage_targeting:n1019": "edit",
+    "ibd_phage_targeting:n1020": "edit",
+    "ibd_phage_targeting:n1021": "edit",
+    "ibd_phage_targeting:n1022": "edit",
+    "ibd_phage_targeting:n1023": "edit",
+    "ibd_phage_targeting:n1024": "edit",
+    "ibd_phage_targeting:n1025": "edit",
+    "ibd_phage_targeting:n1026": "edit",
+    "ibd_phage_targeting:n1027": "edit",
+    "ibd_phage_targeting:n1028": "edit",
+    "ibd_phage_targeting:n1029": "edit",
+    "ibd_phage_targeting:n1030": "edit",
+    "ibd_phage_targeting:n1031": "edit",
+    "ibd_phage_targeting:n1038": "edit",
+    "ibd_phage_targeting:n1039": "edit",
+    "ibd_phage_targeting:n130": "edit",
+    "ibd_phage_targeting:n166": "edit",
+    "ibd_phage_targeting:n169": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "key-facts": {
+   "claims": {
+    "ibd_phage_targeting:n1005": "edit",
+    "ibd_phage_targeting:n1006": "edit",
+    "ibd_phage_targeting:n1010": "edit",
+    "ibd_phage_targeting:n167": "edit",
+    "ibd_phage_targeting:n613": "edit",
+    "ibd_phage_targeting:n621": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "ibd_phage_targeting:n1005": "edit",
+    "ibd_phage_targeting:n1009": "edit",
+    "ibd_phage_targeting:n1040": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "null-results-species-abundance-mediation": {
+   "claims": {
+    "discoveries:n52": "edit",
+    "discoveries:n53": "edit",
+    "ibd_phage_targeting:n1010": "edit",
+    "ibd_phage_targeting:n1032": "edit",
+    "ibd_phage_targeting:n1568": "edit",
+    "ibd_phage_targeting:n1569": "edit",
+    "ibd_phage_targeting:n1570": "edit",
+    "ibd_phage_targeting:n1571": "edit",
+    "ibd_phage_targeting:n167": "edit",
+    "ibd_phage_targeting:n170": "edit",
+    "ibd_phage_targeting:n1842": "edit",
+    "ibd_phage_targeting:n228": "edit",
+    "ibd_phage_targeting:n233": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

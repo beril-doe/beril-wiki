@@ -1,0 +1,135 @@
+{
+ "sections": {
+  "lead": {
+   "claims": {
+    "ibd_phage_targeting:n1555": "edit",
+    "ibd_phage_targeting:n159": "edit",
+    "ibd_phage_targeting:n778": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "related-schema-and-annotation-effects": {
+   "claims": {
+    "amr_cofitness_networks:n41": "edit",
+    "gene_function_ecological_agora:n626": "edit",
+    "harvard_forest_warming:n57": "edit",
+    "lanthanide_methylotrophy_atlas:n137": "edit",
+    "neon_mag_functional_discovery:n199": "edit",
+    "plant_microbiome_ecotypes:n475": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "tensions": {
+   "claims": {
+    "discoveries:n60": "edit",
+    "discoveries:n71": "edit",
+    "ibd_phage_targeting:n155": "edit",
+    "ibd_phage_targeting:n1555": "edit",
+    "ibd_phage_targeting:n732": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "the-reversal-in-ibd-phage-targeting": {
+   "claims": {
+    "discoveries:n55": "edit",
+    "discoveries:n56": "edit",
+    "discoveries:n57": "edit",
+    "discoveries:n58": "edit",
+    "discoveries:n59": "edit",
+    "discoveries:n60": "edit",
+    "discoveries:n61": "edit",
+    "discoveries:n62": "edit",
+    "discoveries:n63": "edit",
+    "discoveries:n64": "edit",
+    "ibd_phage_targeting:n154": "edit",
+    "ibd_phage_targeting:n155": "edit",
+    "ibd_phage_targeting:n1555": "edit",
+    "ibd_phage_targeting:n156": "edit",
+    "ibd_phage_targeting:n684": "edit",
+    "ibd_phage_targeting:n687": "edit",
+    "ibd_phage_targeting:n690": "edit",
+    "ibd_phage_targeting:n691": "edit",
+    "ibd_phage_targeting:n711": "edit",
+    "ibd_phage_targeting:n712": "edit",
+    "ibd_phage_targeting:n713": "edit",
+    "ibd_phage_targeting:n714": "edit",
+    "ibd_phage_targeting:n721": "edit",
+    "ibd_phage_targeting:n722": "edit",
+    "ibd_phage_targeting:n723": "edit",
+    "ibd_phage_targeting:n724": "edit",
+    "ibd_phage_targeting:n725": "edit",
+    "ibd_phage_targeting:n726": "edit",
+    "ibd_phage_targeting:n727": "edit",
+    "ibd_phage_targeting:n728": "edit",
+    "ibd_phage_targeting:n729": "edit",
+    "ibd_phage_targeting:n730": "edit",
+    "ibd_phage_targeting:n731": "edit",
+    "ibd_phage_targeting:n765": "edit",
+    "ibd_phage_targeting:n767": "edit",
+    "ibd_phage_targeting:n768": "edit",
+    "ibd_phage_targeting:n769": "edit",
+    "ibd_phage_targeting:n770": "edit",
+    "ibd_phage_targeting:n771": "edit",
+    "ibd_phage_targeting:n772": "edit",
+    "ibd_phage_targeting:n773": "edit",
+    "ibd_phage_targeting:n774": "edit",
+    "ibd_phage_targeting:n775": "edit",
+    "ibd_phage_targeting:n778": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "the-rule-that-followed": {
+   "claims": {
+    "discoveries:n68": "edit",
+    "discoveries:n69": "edit",
+    "discoveries:n70": "edit",
+    "discoveries:n71": "edit",
+    "ibd_phage_targeting:n716": "edit",
+    "ibd_phage_targeting:n732": "edit",
+    "ibd_phage_targeting:n766": "edit",
+    "ibd_phage_targeting:n791": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "why-regex-missed-it": {
+   "claims": {
+    "caulobacter_fur_lipida_loss:n64": "edit",
+    "discoveries:n65": "edit",
+    "discoveries:n66": "edit",
+    "discoveries:n67": "edit",
+    "ibd_phage_targeting:n764": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

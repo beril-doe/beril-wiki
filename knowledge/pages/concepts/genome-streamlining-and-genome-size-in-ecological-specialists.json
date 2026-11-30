@@ -1,0 +1,153 @@
+{
+ "sections": {
+  "genome-size-in-other-specialist-and-cohort-contrasts": {
+   "claims": {
+    "comprehensive_metal_ecology:n472": "edit",
+    "comprehensive_metal_ecology:n473": "edit",
+    "comprehensive_metal_ecology:n474": "edit",
+    "comprehensive_metal_ecology:n476": "edit",
+    "essential_genome:n59": "edit",
+    "gene_copy_number_variation:n60": "edit",
+    "gene_copy_number_variation:n61": "edit",
+    "microbeatlas_metal_ecology:n81": "edit",
+    "microbeatlas_metal_ecology:n89": "edit",
+    "oak_ridge_cultivation_gap:n104": "edit",
+    "oak_ridge_cultivation_gap:n105": "edit",
+    "oak_ridge_cultivation_gap:n36": "edit",
+    "oak_ridge_cultivation_gap:n49": "edit",
+    "phb_granule_ecology:n140": "edit",
+    "phb_granule_ecology:n176": "edit",
+    "plant_microbiome_ecotypes:n545": "edit",
+    "prophage_ecology:n131": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "larger-genomes-in-deep-clay-bacillota-b": {
+   "claims": {
+    "bacillota_b_subsurface_accessory:n134": "edit",
+    "bacillota_b_subsurface_accessory:n135": "edit",
+    "bacillota_b_subsurface_accessory:n21": "edit",
+    "bacillota_b_subsurface_accessory:n22": "edit",
+    "bacillota_b_subsurface_accessory:n23": "edit",
+    "bacillota_b_subsurface_accessory:n24": "edit",
+    "bacillota_b_subsurface_accessory:n25": "edit",
+    "bacillota_b_subsurface_accessory:n26": "edit",
+    "bacillota_b_subsurface_accessory:n27": "edit",
+    "bacillota_b_subsurface_accessory:n28": "edit",
+    "bacillota_b_subsurface_accessory:n29": "edit",
+    "bacillota_b_subsurface_accessory:n30": "edit",
+    "bacillota_b_subsurface_accessory:n31": "edit",
+    "bacillota_b_subsurface_accessory:n71": "edit",
+    "bacillota_b_subsurface_accessory:n72": "edit",
+    "bacillota_b_subsurface_accessory:n77": "edit",
+    "bacillota_b_subsurface_accessory:n78": "edit",
+    "bacillota_b_subsurface_accessory:n79": "edit",
+    "bacillota_b_subsurface_accessory:n91": "edit",
+    "clay_confined_subsurface:n91": "edit",
+    "clay_confined_subsurface:n92": "edit",
+    "discoveries:n725": "edit",
+    "discoveries:n726": "edit",
+    "discoveries:n727": "edit",
+    "discoveries:n728": "edit",
+    "discoveries:n729": "edit",
+    "oak_ridge_cultivation_gap:n91": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "bacillota_b_subsurface_accessory:n21": "edit",
+    "bacillota_b_subsurface_accessory:n71": "edit",
+    "comprehensive_metal_ecology:n13": "edit",
+    "comprehensive_metal_ecology:n14": "edit",
+    "comprehensive_metal_ecology:n16": "edit",
+    "comprehensive_metal_ecology:n323": "edit",
+    "discoveries:n724": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "streamlining-inflates-per-mb-density-and-breaks-housekeeping-nulls": {
+   "claims": {
+    "comprehensive_metal_ecology:n102": "edit",
+    "comprehensive_metal_ecology:n103": "edit",
+    "comprehensive_metal_ecology:n104": "edit",
+    "comprehensive_metal_ecology:n123": "edit",
+    "comprehensive_metal_ecology:n13": "edit",
+    "comprehensive_metal_ecology:n14": "edit",
+    "comprehensive_metal_ecology:n16": "edit",
+    "comprehensive_metal_ecology:n18": "edit",
+    "comprehensive_metal_ecology:n19": "edit",
+    "comprehensive_metal_ecology:n21": "edit",
+    "comprehensive_metal_ecology:n22": "edit",
+    "comprehensive_metal_ecology:n24": "edit",
+    "comprehensive_metal_ecology:n25": "edit",
+    "comprehensive_metal_ecology:n26": "edit",
+    "comprehensive_metal_ecology:n29": "edit",
+    "comprehensive_metal_ecology:n30": "edit",
+    "comprehensive_metal_ecology:n31": "edit",
+    "comprehensive_metal_ecology:n323": "edit",
+    "comprehensive_metal_ecology:n324": "edit",
+    "comprehensive_metal_ecology:n325": "edit",
+    "comprehensive_metal_ecology:n39": "edit",
+    "comprehensive_metal_ecology:n40": "edit",
+    "comprehensive_metal_ecology:n41": "edit",
+    "comprehensive_metal_ecology:n411": "edit",
+    "comprehensive_metal_ecology:n412": "edit",
+    "comprehensive_metal_ecology:n414": "edit",
+    "comprehensive_metal_ecology:n42": "edit",
+    "comprehensive_metal_ecology:n437": "edit",
+    "comprehensive_metal_ecology:n439": "edit",
+    "comprehensive_metal_ecology:n440": "edit",
+    "comprehensive_metal_ecology:n442": "edit",
+    "comprehensive_metal_ecology:n443": "edit",
+    "comprehensive_metal_ecology:n447": "edit",
+    "comprehensive_metal_ecology:n449": "edit",
+    "comprehensive_metal_ecology:n450": "edit",
+    "comprehensive_metal_ecology:n451": "edit",
+    "comprehensive_metal_ecology:n453": "edit",
+    "comprehensive_metal_ecology:n454": "edit",
+    "comprehensive_metal_ecology:n455": "edit",
+    "comprehensive_metal_ecology:n464": "edit",
+    "comprehensive_metal_ecology:n465": "edit",
+    "comprehensive_metal_ecology:n477": "edit",
+    "comprehensive_metal_ecology:n487": "edit",
+    "comprehensive_metal_ecology:n511": "edit",
+    "comprehensive_metal_ecology:n512": "edit",
+    "comprehensive_metal_ecology:n513": "edit",
+    "comprehensive_metal_ecology:n516": "edit",
+    "comprehensive_metal_ecology:n601": "edit",
+    "comprehensive_metal_ecology:n614": "edit",
+    "comprehensive_metal_ecology:n615": "edit",
+    "comprehensive_metal_ecology:n616": "edit",
+    "comprehensive_metal_ecology:n659": "edit",
+    "comprehensive_metal_ecology:n88": "edit",
+    "comprehensive_metal_ecology:n89": "edit",
+    "comprehensive_metal_ecology:n91": "edit",
+    "comprehensive_metal_ecology:n92": "edit",
+    "metal_fitness_atlas:n106": "edit",
+    "metal_fitness_atlas:n64": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

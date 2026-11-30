@@ -1,0 +1,106 @@
+{
+ "sections": {
+  "lead": {
+   "claims": {
+    "clay_confined_subsurface:n11": "edit",
+    "clay_confined_subsurface:n111": "edit",
+    "neon_mag_functional_discovery:n199": "edit",
+    "phb_granule_ecology:n104": "edit",
+    "phb_granule_ecology:n182": "edit",
+    "phb_granule_ecology:n25": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "missing-regulators-and-failed-class-assignment": {
+   "claims": {
+    "phb_granule_ecology:n110": "edit",
+    "phb_granule_ecology:n182": "edit",
+    "phb_granule_ecology:n183": "edit",
+    "phb_granule_ecology:n226": "edit",
+    "phb_granule_ecology:n26": "edit",
+    "phb_granule_ecology:n97": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "pleiotropic-precursors-inflate-partial-calls": {
+   "claims": {
+    "neon_mag_functional_discovery:n199": "edit",
+    "pathway_capability_dependency:n126": "edit",
+    "phb_granule_ecology:n105": "edit",
+    "phb_granule_ecology:n106": "edit",
+    "phb_granule_ecology:n107": "edit",
+    "phb_granule_ecology:n108": "edit",
+    "phb_granule_ecology:n109": "edit",
+    "phb_granule_ecology:n187": "edit",
+    "phb_granule_ecology:n188": "edit",
+    "phb_granule_ecology:n23": "edit",
+    "phb_granule_ecology:n24": "edit",
+    "phb_granule_ecology:n25": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "the-phb-case-what-annotation-detected": {
+   "claims": {
+    "phb_granule_ecology:n100": "edit",
+    "phb_granule_ecology:n101": "edit",
+    "phb_granule_ecology:n102": "edit",
+    "phb_granule_ecology:n103": "edit",
+    "phb_granule_ecology:n104": "edit",
+    "phb_granule_ecology:n4": "edit",
+    "phb_granule_ecology:n98": "edit",
+    "phb_granule_ecology:n99": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "where-triangulation-helps": {
+   "claims": {
+    "annotation_gap_discovery:n29": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "wider-limits-on-ko-based-calls": {
+   "claims": {
+    "acinetobacter_adp1_explorer:n37": "edit",
+    "clay_confined_subsurface:n11": "edit",
+    "clay_confined_subsurface:n111": "edit",
+    "essential_metabolome:n46": "edit",
+    "essential_metabolome:n59": "edit",
+    "lanthanide_methylotrophy_atlas:n168": "edit",
+    "lanthanide_methylotrophy_atlas:n32": "edit",
+    "oak_ridge_cultivation_gap:n102": "edit",
+    "snipe_defense_system:n147": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

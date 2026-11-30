@@ -1,0 +1,136 @@
+{
+ "sections": {
+  "absence-based-calls-are-upper-bounds": {
+   "claims": {
+    "amr_fitness_cost:n107": "edit",
+    "amr_fitness_cost:n5": "edit",
+    "amr_fitness_cost:n6": "edit",
+    "conservation_vs_fitness:n45": "edit",
+    "essential_genome:n66": "edit",
+    "functional_dark_matter:n394": "edit",
+    "functional_dark_matter:n603": "edit",
+    "functional_dark_matter:n604": "edit",
+    "metal_fitness_atlas:n112": "edit",
+    "module_conservation:n12": "edit",
+    "module_conservation:n13": "edit",
+    "pitfalls:n335": "edit",
+    "pitfalls:n336": "edit",
+    "pitfalls:n337": "edit",
+    "pitfalls:n345": "edit",
+    "pitfalls:n346": "edit",
+    "pitfalls:n347": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "denominators": {
+   "claims": {
+    "pitfalls:n341": "edit",
+    "pitfalls:n342": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "gene-length-and-insertion-bias": {
+   "claims": {
+    "adp1_deletion_phenotypes:n47": "edit",
+    "conservation_vs_fitness:n36": "edit",
+    "conservation_vs_fitness:n43": "edit",
+    "essential_genome:n27": "edit",
+    "essential_genome:n28": "edit",
+    "field_vs_lab_fitness:n100": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "insertion-versus-deletion-in-adp1": {
+   "claims": {
+    "acinetobacter_adp1_explorer:n108": "edit",
+    "acinetobacter_adp1_explorer:n24": "edit",
+    "adp1_triple_essentiality:n135": "edit",
+    "adp1_triple_essentiality:n137": "edit",
+    "adp1_triple_essentiality:n15": "edit",
+    "adp1_triple_essentiality:n174": "edit",
+    "adp1_triple_essentiality:n179": "edit",
+    "adp1_triple_essentiality:n218": "edit",
+    "adp1_triple_essentiality:n219": "edit",
+    "adp1_triple_essentiality:n220": "edit",
+    "adp1_triple_essentiality:n221": "edit",
+    "adp1_triple_essentiality:n222": "edit",
+    "adp1_triple_essentiality:n249": "edit",
+    "adp1_triple_essentiality:n349": "edit",
+    "adp1_triple_essentiality:n82": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "adp1_triple_essentiality:n218": "edit",
+    "conservation_vs_fitness:n36": "edit",
+    "conservation_vs_fitness:n45": "edit",
+    "conservation_vs_fitness:n48": "edit",
+    "essential_genome:n66": "edit",
+    "essential_genome:n67": "edit",
+    "essential_genome:n70": "edit",
+    "pitfalls:n337": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "library-conditions-and-what-essentiality-means": {
+   "claims": {
+    "adp1_deletion_phenotypes:n19": "edit",
+    "adp1_deletion_phenotypes:n57": "edit",
+    "conservation_vs_fitness:n48": "edit",
+    "core_gene_tradeoffs:n18": "edit",
+    "essential_genome:n69": "edit",
+    "essential_metabolome:n62": "edit",
+    "essential_metabolome:n63": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "orthology-and-organism-sampling": {
+   "claims": {
+    "annotation_gap_discovery:n91": "edit",
+    "conservation_fitness_synthesis:n31": "edit",
+    "essential_genome:n67": "edit",
+    "essential_genome:n68": "edit",
+    "essential_genome:n70": "edit",
+    "essential_genome:n92": "edit",
+    "essential_genome:n94": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

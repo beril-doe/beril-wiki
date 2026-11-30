@@ -1,0 +1,98 @@
+{
+ "sections": {
+  "biases-and-limits": {
+   "claims": {
+    "ecotype_env_reanalysis:n12": "edit",
+    "ecotype_env_reanalysis:n13": "edit",
+    "ecotype_env_reanalysis:n38": "edit",
+    "env_embedding_explorer:n101": "edit",
+    "gc_ecotype_ecology:n133": "edit",
+    "phb_granule_ecology:n230": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "gc_ecotype_ecology:n42": "edit",
+    "gc_ecotype_ecology:n55": "edit",
+    "gc_ecotype_ecology:n58": "edit",
+    "gc_ecotype_ecology:n59": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "structure-inside-the-embedding-space": {
+   "claims": {
+    "env_embedding_explorer:n39": "edit",
+    "env_embedding_explorer:n41": "edit",
+    "env_embedding_explorer:n44": "edit",
+    "env_embedding_explorer:n45": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "what-the-embedding-definition-is": {
+   "claims": {
+    "gc_ecotype_ecology:n42": "edit",
+    "gc_ecotype_ecology:n60": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "where-the-two-definitions-agree": {
+   "claims": {
+    "gc_ecotype_ecology:n154": "edit",
+    "gc_ecotype_ecology:n4": "edit",
+    "gc_ecotype_ecology:n40": "edit",
+    "gc_ecotype_ecology:n41": "edit",
+    "gc_ecotype_ecology:n44": "edit",
+    "gc_ecotype_ecology:n45": "edit",
+    "gc_ecotype_ecology:n55": "edit",
+    "gc_ecotype_ecology:n92": "edit",
+    "gc_ecotype_ecology:n93": "edit",
+    "gc_ecotype_ecology:n94": "edit",
+    "gc_ecotype_ecology:n95": "edit",
+    "gc_ecotype_ecology:n96": "edit",
+    "gc_ecotype_ecology:n97": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "where-they-diverge": {
+   "claims": {
+    "gc_ecotype_ecology:n56": "edit",
+    "gc_ecotype_ecology:n57": "edit",
+    "gc_ecotype_ecology:n58": "edit",
+    "gc_ecotype_ecology:n59": "edit",
+    "gc_ecotype_ecology:n60": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

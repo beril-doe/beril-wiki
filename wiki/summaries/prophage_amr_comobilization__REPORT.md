@@ -1,85 +1,97 @@
 ---
 type: "Summary"
-description: "Pangenome-scale analysis of how antimicrobial-resistance genes co-localize with prophage markers across GTDB species, finding a strong species-level link between prophage density and AMR repertoire breadth but only a modest, heterogeneous gene-level proximity effect."
+description: "Summary of the project Prophage-AMR Co-mobilization Atlas."
 doc_type: "short"
 full_text: "sources/prophage_amr_comobilization__REPORT.md"
 ---
 # Prophage-AMR Co-mobilization Atlas
 
-## Overview
-
-This report analyzes associations between antimicrobial-resistance (AMR) genes and prophage markers across the GTDB pangenome, combining gene-neighborhood co-localization, species-level repertoire comparisons, and an attempted fitness-cost comparison. The strongest result is a species-level association between prophage marker density and AMR repertoire breadth, whereas the gene-level proximity effect is modest and heterogeneous. [src: prophage_amr_comobilization]
+This report asked whether antimicrobial resistance (AMR) genes sit near prophages in bacterial pangenomes, and whether prophage density predicts AMR breadth across species. It finds that over half of AMR gene instances in the top-100 AMR-burdened species share contigs with prophage markers. Close proximity is rarer, and the link to accessory status is modest and threshold-dependent. At the species level, prophage density correlates strongly with AMR breadth, but this association does not prove phage-mediated transfer. The fitness-cost question (H3) could not be tested because Fitness Browser organisms overlap little with GTDB species. Prophages were identified by annotation keyword and Pfam matching, which carries stated caveats such as false positives and missed divergent prophages. [src: prophage_amr_comobilization]
 
 ## Key Findings
 
-### AMR and prophage co-localization
+### Census of AMR and prophage markers
 
-Across the full pangenome inventory, 83,008 AMR gene clusters and 3,465,244 broad prophage marker clusters were identified; the strict prophage-marker count was 1,261,929. Prophage markers were 83.8% accessory and 53.8% singleton, while AMR genes were 69.7% accessory and 36.1% singleton. Of 27,702 species, 14,669 (52.9%) carried both AMR and prophage markers. [src: prophage_amr_comobilization]
+The pangenome inventory holds many more prophage marker clusters than AMR clusters, and both are mostly accessory. [src: prophage_amr_comobilization]
 
-In the top-100 AMR-burdened species (20 genomes sampled per species, 1,953 genomes total), 36,041 AMR gene instances were analyzed. Of these, 20,073 (55.7%) were located on contigs carrying strict prophage markers (terminase, phage structural proteins, holin/lysin), 12,026 (33.4%) were within 50 genes of a prophage marker, 7,137 (19.8%) were within 20 genes, 3,731 (10.4%) were within 10 genes, and 1,991 (5.5%) were within 5 genes. The median distance to the nearest prophage marker among co-localized AMR genes was 34 genes. [src: prophage_amr_comobilization]
+- The inventory contains 83,008 AMR gene clusters and 3.47 million prophage marker clusters. [src: prophage_amr_comobilization] The census reports 1,261,929 strict and 3,465,244 broad prophage marker clusters. [src: prophage_amr_comobilization]
+- Prophage markers are 83.8% accessory and 53.8% singleton. [src: prophage_amr_comobilization] AMR genes are 69.7% accessory and 36.1% singleton. [src: prophage_amr_comobilization]
+- Of 27,702 species, 14,669 (52.9%) carry both AMR and prophage markers. [src: prophage_amr_comobilization]
+- Core/accessory labels depend on species-level pangenome calling with motupan, so the same gene can have different conservation status in different species. [src: prophage_amr_comobilization]
 
-### Prophage proximity and AMR accessory status
+### Co-localization in gene neighborhoods
 
-AMR genes within 10 genes of a prophage marker (the proximal stratum: 2,523 accessory and 1,208 core) were 67.6% accessory, compared with 65.5% for distal AMR genes more than 10 genes away (21,158 accessory and 11,152 core). Fisher's exact test gave an odds ratio of 1.10, one-sided p=0.005, with a bootstrap 95% confidence interval of [1.024, 1.185]. This statistically significant effect is modest, corresponding to a 2.1 percentage point difference in accessory fraction. [src: prophage_amr_comobilization]
+Co-residence on a contig is common, but tight proximity is not. The strict prophage markers are terminase, phage structural proteins and holin/lysin. The neighborhood dataset covers 36,041 AMR gene instances in 100 species, with 20 genomes sampled per species and 1,953 genomes in total. The report calls this the first pangenome-scale analysis of its kind. [src: prophage_amr_comobilization]
 
-The proximity effect was threshold-dependent: the odds ratio was 0.78 at 3 genes, 0.92 at 5 genes, 1.10 at 10 genes, 1.19 at 15 genes, and 1.28 at 50 genes. Only 33 of 74 testable species had species-level odds ratios above 1, and the median species-level odds ratio was 0.85. [src: prophage_amr_comobilization]
+| Distance from a prophage marker | AMR instances | Share of total |
+|---|---|---|
+| On a prophage contig | 20,073 | 55.7% [src: prophage_amr_comobilization] |
+| Within 50 genes | 12,026 | 33.4% [src: prophage_amr_comobilization] |
+| Within 20 genes | 7,137 | 19.8% [src: prophage_amr_comobilization] |
+| Within 10 genes | 3,731 | 10.4% [src: prophage_amr_comobilization] |
+| Within 5 genes | 1,991 | 5.5% [src: prophage_amr_comobilization] |
 
-Although the gene-level (H1) result is statistically significant in aggregate, it is modest (a 2.1 percentage point difference in accessory fraction) and heterogeneous across species. The reversal at very close range may reflect that genes immediately adjacent to phage structural genes are core phage components rather than recently acquired cargo, while the stronger association at broader thresholds may capture genomic islands containing both prophage remnants and laterally transferred genes. These are interpretations and not direct tests of mobilization mechanisms. [src: prophage_amr_comobilization]
+Among co-localized AMR genes, the median distance to the nearest prophage marker is 34 genes. The 10.4% within 10 genes is stated for all AMR genes. [src: prophage_amr_comobilization]
 
-### Prophage density and AMR repertoire breadth
+### H1: proximity and accessory status
 
-Across 4,770 species, prophage marker density was positively associated with AMR repertoire breadth (Spearman rho=0.572, p<10^-300, n=4,770 species). A log-log regression had a slope of 0.823 (SE=0.018), p<10^-300, and R²=0.30; the report states that a 10-fold increase in prophage density predicts a ~6.6-fold increase in AMR breadth. After controlling for genome count, the partial Spearman correlation remained rho=0.464 with p=1.0×10^-253. Genome-normalized counts (prophage markers per genome versus AMR genes per genome) correlated at Spearman rho=0.608, p<10^-300. [src: prophage_amr_comobilization]
+Proximal AMR genes are slightly more often accessory, but the effect is modest, depends on the threshold and varies between species. [src: prophage_amr_comobilization]
 
-The association was significant across all five reported major phyla: Pseudomonadota (rho=0.54), Bacillota_A (rho=0.55), Bacillota (rho=0.40), Bacteroidota (rho=0.59), and Actinomycetota (rho=0.29). The report interprets this cross-phylogenetic consistency as evidence against a purely phylogenetic explanation. [src: prophage_amr_comobilization]
+- Proximal instances (≤10 genes) number 2,523 accessory and 1,208 core, which is 67.6% accessory. [src: prophage_amr_comobilization] Distal instances (>10 genes) number 21,158 accessory and 11,152 core, which is 65.5% accessory. [src: prophage_amr_comobilization]
+- The one-sided Fisher's exact test gives OR=1.10 (odds ratio), p=0.005, with a bootstrap 95% confidence interval of [1.024, 1.185]. [src: prophage_amr_comobilization]
+- The effect depends on the threshold. It reverses at very close range (OR=0.78 at 3 genes, OR=0.92 at 5 genes). [src: prophage_amr_comobilization] It strengthens at broader thresholds (OR=1.19 at 15 genes, OR=1.28 at 50 genes). [src: prophage_amr_comobilization]
+- The report hypothesizes that the reversal at 3–5 genes reflects core phage components next to structural genes rather than recently acquired cargo. [src: prophage_amr_comobilization] It says prior contig-level studies missed this nuance. [src: prophage_amr_comobilization]
+- The report also hypothesizes that the stronger effect at 15–50 genes captures genomic islands that hold both phage remnants and laterally transferred genes. [src: prophage_amr_comobilization]
+- Caveat: the effect is a 2.1 percentage point difference in accessory fraction and is heterogeneous across species. [src: prophage_amr_comobilization] Only 33 of 74 testable species have OR>1, and the median species-level OR is 0.85. [src: prophage_amr_comobilization]
 
-The species-level result is consistent with two non-exclusive mechanisms: prophages may directly mobilize resistance genes through specialized or generalized transduction, and species with high recombination potential may independently acquire genes from multiple mobile elements. The correlation does not establish phage-mediated AMR transfer. [src: prophage_amr_comobilization]
+### H2: prophage density and AMR breadth across species
 
-### Fitness-cost comparison
+Prophage density correlates strongly with AMR repertoire breadth across species, and the association holds in every major phylum tested. [src: prophage_amr_comobilization] See [[concepts/prophage-density-and-amr-repertoire-breadth-across-species]].
 
-The proposed fitness comparison could not be tested because the KBase Data Lakehouse fitness browser contains RB-TnSeq (random barcode transposon sequencing) data for only 48 model organisms, with poor overlap with the GTDB pangenome species analyzed here. Whether prophage-proximal AMR genes have distinct fitness costs therefore remains an open question. [src: prophage_amr_comobilization]
+- Across 4,770 species, Spearman rho=0.572 with p<10^-300. [src: prophage_amr_comobilization] The prophage/genome versus AMR/genome correlation is rho=0.608. [src: prophage_amr_comobilization]
+- The log-log slope is 0.823 (SE=0.018, standard error) with R²=0.30. A 10-fold rise in prophage density predicts a ~6.6-fold rise in AMR breadth. [src: prophage_amr_comobilization]
+- The result holds after controlling for genome count (partial Spearman rho=0.464, p=1.0×10^-253). [src: prophage_amr_comobilization]
+- It is significant in five phyla: Pseudomonadota (rho=0.54) [src: prophage_amr_comobilization], Bacillota_A (rho=0.55) [src: prophage_amr_comobilization], Bacillota (rho=0.40) [src: prophage_amr_comobilization], Bacteroidota (rho=0.59) [src: prophage_amr_comobilization] and Actinomycetota (rho=0.29). [src: prophage_amr_comobilization] The report reads this consistency as arguing against phylogenetic confounding. [src: prophage_amr_comobilization]
+- The report states that prophage density explains 30% of variance in AMR breadth and calls it a stronger predictor than previously documented. [src: prophage_amr_comobilization]
+- The report offers two non-exclusive mechanisms: direct mobilization of resistance genes by specialized or generalized transduction [src: prophage_amr_comobilization], and high recombination potential in species with many prophages that also acquire genes from other mobile elements. [src: prophage_amr_comobilization] These are proposals, not tested results.
+- Caveat: the association does not prove phage-mediated AMR transfer, because species with open pangenomes may independently accumulate both prophages and AMR genes. [src: prophage_amr_comobilization]
 
-### Relation to prior studies
+### H3: fitness cost
 
-The report states that its species-level (H2) finding aligns with Rendueles et al. (2018), who showed across >100 pangenomes that capsule-encoding bacteria carry more prophages and more antibiotic resistance genes. The report describes its own analysis as extending this to 4,770 species versus ~100, and as controlling for genome count rather than capsule presence. [src: prophage_amr_comobilization]
+The H3 fitness cost comparison could not be tested and stays open for expanded fitness datasets. The fitness browser covers only 48 model organisms with RB-TnSeq (random barcode transposon sequencing) data. They overlap poorly with the GTDB pangenome species analyzed. The attempted comparison used the kescience_fitnessbrowser tables genefitness, gene and organism. [src: prophage_amr_comobilization] See [[concepts/fitness-cost-of-antimicrobial-resistance-genes]].
 
-Chen et al. (2018) found co-occurrence of antibiotic resistance genes and mobile genetic elements, including associations with prophages, on assembled contigs from river metagenomes. The report positions its pangenome analysis as a reference-genome counterpart, stating that the resistance-gene–prophage association is encoded in reference genomes and not only in environmental assemblies. [src: prophage_amr_comobilization]
+### Literature context
 
-The report cites two external experimental studies as mechanistic support: Bearson & Brunelle (2015) showed that fluoroquinolone exposure induces prophage in multidrug-resistant Salmonella, enabling phage-mediated transduction of resistance plasmids, and Fisarova et al. (2021) showed that Staphylococcus epidermidis phages transduce antimicrobial resistance plasmids at high frequency. These are separate studies; this project's own prophage–AMR results remain correlative. [src: prophage_amr_comobilization]
+The report draws its literature context from PubMed articles. [src: prophage_amr_comobilization]
 
-## Data Sources and Figures
+- It says its H2 result aligns with Rendueles et al. (2018), who showed that capsule-encoding bacteria have more prophages and more resistance genes across >100 pangenomes. [src: prophage_amr_comobilization] The report extends this to 4,770 species versus ~100 and controls for genome count rather than capsule presence. [src: prophage_amr_comobilization]
+- It cites Chen et al. (2018), who found ARG–mobile genetic element co-occurrence, including prophage associations, on river-metagenome contigs. [src: prophage_amr_comobilization] The report says its analysis confirms that the association is encoded in reference genomes, not just environmental assemblies. [src: prophage_amr_comobilization]
+- It cites Bearson & Brunelle (2015), who showed that fluoroquinolone exposure induces prophage in multidrug-resistant Salmonella and enables transduction of resistance plasmids. [src: prophage_amr_comobilization]
+- It cites Fisarova et al. (2021), who showed high-frequency transduction of resistance plasmids by S. epidermidis phages. [src: prophage_amr_comobilization]
 
-AMR and prophage markers were identified from the bakta_amr, bakta_annotations, and bakta_pfam_domains tables of the [[data/kbase-ke-pangenome]] collection, and the attempted H3 fitness-cost comparison used the genefitness, gene, and organism tables of the [[data/kescience-fitnessbrowser]] collection. [src: prophage_amr_comobilization]
+## Data and Methods
 
-Report figures: nb01_census_overview.png (AMR and prophage marker census bar charts); nb01_amr_prophage_phylum_distribution.png (distribution of AMR and prophage across phyla); nb02_distance_distribution.png (AMR–prophage distance histogram and CDF); nb02_proximal_fraction.png (per-species fraction of AMR genes proximal to prophage); nb03_h1_contingency.png (H1 contingency table heatmap and threshold sensitivity); nb03_h1_species_odds.png (per-species odds ratios for H1); nb04_h2_breadth_regression.png (H2 scatter plots and partial correlation); nb05_synthesis.png (multi-panel synthesis summary). [src: prophage_amr_comobilization]
+- AMR and prophage markers come from the kbase_ke_pangenome tables bakta_amr, bakta_annotations and bakta_pfam_domains. [src: prophage_amr_comobilization] Gene coordinates and cluster membership come from gene, gene_genecluster_junction and gene_cluster. [src: prophage_amr_comobilization] Species membership, genome counts and taxonomy come from genome, pangenome and gtdb_taxonomy_r214v1. [src: prophage_amr_comobilization]
+- Generated tables: data/amr_clusters.csv has 83,008 rows. [src: prophage_amr_comobilization] data/prophage_marker_clusters.csv has 3,465,244 rows from keyword and Pfam detection. [src: prophage_amr_comobilization] data/amr_prophage_species_summary.csv has 27,702 rows. [src: prophage_amr_comobilization] data/amr_prophage_distances.csv has 36,041 rows of per-instance distances to the nearest prophage marker. [src: prophage_amr_comobilization]
+- The analysis steps were a census across all species [src: prophage_amr_comobilization], gene-level co-localization distances for the top-100 species [src: prophage_amr_comobilization], an H1 Fisher's exact test of proximity × conservation [src: prophage_amr_comobilization], an H2 regression of AMR breadth on prophage density [src: prophage_amr_comobilization], and an H3 attempt plus synthesis. [src: prophage_amr_comobilization]
 
-## Caveats and Limitations
+## Caveats and Open Work
 
-Distances were calculated from ordinal gene positions parsed from gene_id formats rather than base-pair coordinates, so the reported gene distances may differ from true genomic distances. [src: prophage_amr_comobilization]
-
-Prophage markers were identified by keyword and Pfam matching in bakta_annotations rather than by dedicated prophage-prediction tools such as PHASTER or geNomad. This approach may include false positives, including phage-defense systems, and may miss divergent prophages. [src: prophage_amr_comobilization]
-
-The co-localization analysis sampled 20 genomes per species for the 100-species analysis rather than examining all 293K genomes; exhaustive analysis could strengthen the findings. [src: prophage_amr_comobilization]
-
-Core and accessory labels depend on species-level pangenome calling with motupan, so the same gene can have different conservation status in different species. [src: prophage_amr_comobilization]
-
-The fitness analysis was limited by the overlap between the 48 fitness-browser model organisms and GTDB pangenome species, preventing an H3 comparison. [src: prophage_amr_comobilization]
-
-The H2 association between prophage density and AMR breadth is correlational and does not prove phage-mediated AMR transfer; species with open pangenomes may independently accumulate both prophages and AMR genes. [src: prophage_amr_comobilization]
-
-## Future Directions
-
-The report proposes applying dedicated prophage predictors such as geNomad or PHASTER to the KBase Data Lakehouse genomes, using contig sequences (scaffoldseq) to calculate base-pair genomic distances rather than ordinal gene positions, revisiting H3 as fitness-browser coverage expands, to test whether prophage-proximal AMR genes have distinct fitness costs (a question that stays untested until expanded fitness data are available), distinguishing AMR genes mobilized by prophages from those mobilized by plasmids or ICEs (integrative and conjugative elements), which the current co-localization analysis does not partition, and analyzing all available genomes from the WHO priority pathogen subset (Klebsiella pneumoniae, Acinetobacter baumannii, Pseudomonas aeruginosa, and Escherichia coli). These pathogens are named only for proposed follow-up and were not analyzed separately. [src: prophage_amr_comobilization]
+- Distances are ordinal gene positions parsed from gene_id, not base pairs, so true genomic distances may differ. [src: prophage_amr_comobilization]
+- Prophages are identified by keyword/Pfam matching on bakta_annotations, not by tools such as PHASTER or geNomad. This may include false positives such as phage-defense systems and miss divergent prophages. [src: prophage_amr_comobilization]
+- Co-localization sampled 20 genomes per species. The report says exhaustive analysis of all 293K genomes would strengthen the findings. [src: prophage_amr_comobilization]
+- The H1 effect is modest and heterogeneous, as described above. [src: prophage_amr_comobilization]
+- H3 needs expanded fitness datasets. [src: prophage_amr_comobilization]
+- Proposed next steps from the report:
+  - Apply geNomad or PHASTER to genomes in the KBase Data Lakehouse and ingest a new table, to replace keyword detection with a validated tool and reduce false positives. [src: prophage_amr_comobilization]
+  - Use scaffoldseq contig sequences to calculate true genomic distances instead of ordinal gene positions. [src: prophage_amr_comobilization]
+  - Revisit H3 as Fitness Browser coverage expands, to test whether prophage-proximal AMR genes have distinct fitness costs. [src: prophage_amr_comobilization]
+  - Use pangenome-level co-localization data to distinguish AMR genes mobilized by prophages, plasmids and ICEs. [src: prophage_amr_comobilization]
+  - Analyze the WHO priority pathogen subset (K. pneumoniae, A. baumannii, P. aeruginosa, E. coli) in greater depth with all available genomes. [src: prophage_amr_comobilization]
 
 ## Slots Into
 
-- [[concepts/environmental-resistome]] — The pangenome-scale census and cross-species association connect prophage marker density with AMR repertoire breadth. [src: prophage_amr_comobilization]
-- [[concepts/phage-defense-syndromes-and-arms-race]] — The report provides evidence about prophage-associated AMR neighborhoods and explicitly distinguishes prophage markers from possible phage-defense-system false positives. [src: prophage_amr_comobilization]
-- [[concepts/pangenome-integration]] — The analysis integrates AMR clusters, prophage marker clusters, gene neighborhoods, species-level pangenomes, and taxonomy across 27,702 species. [src: prophage_amr_comobilization]
-- [[concepts/scale-dependent-mobile-element-associations]] — The prophage–AMR association is strong at species level but modest, threshold-dependent and heterogeneous at gene-neighborhood scale, with reversal at very close range. [src: prophage_amr_comobilization]
-- [[concepts/horizontal-gene-transfer-driven-innovation]] — Prophage density predicts AMR repertoire breadth, consistent with either direct transduction or a shared gene-acquisition propensity, which the data do not distinguish. [src: prophage_amr_comobilization]
-- [[concepts/antimicrobial-resistance-fitness-cost]] — The planned fitness-cost test of prophage-proximal AMR genes (H3) could not be run, a null due to data coverage. [src: prophage_amr_comobilization]
-- [[concepts/genetic-perturbation-coverage-bias]] — Limited fitness-browser organism coverage and poor overlap with GTDB pangenome species blocked the fitness comparison. [src: prophage_amr_comobilization]
-- [[concepts/functional-marker-validation]] — Keyword/Pfam prophage markers may include phage-defense false positives and miss divergent prophages compared with dedicated predictors. [src: prophage_amr_comobilization]
-- [[concepts/sampling-depth-and-downsampling-effects]] — Co-localization relied on a fixed per-species genome sample rather than all genomes. [src: prophage_amr_comobilization]
-- [[concepts/pangenome-core-boundary-and-clade-size-bias]] — Core/accessory labels depend on species-level motupan calls and can differ for the same gene across species. [src: prophage_amr_comobilization]
-- [[concepts/pangenome-openness-determinants]] — Open pangenomes may independently accumulate both prophages and AMR genes, an alternative explanation for the species-level correlation. [src: prophage_amr_comobilization]
+- [[concepts/prophage-proximity-and-amr-gene-conservation]]: proximal AMR genes are 67.6% accessory versus 65.5% distal (OR=1.10), with a reversal at ≤5 genes. [src: prophage_amr_comobilization]
+- [[concepts/prophage-density-and-amr-repertoire-breadth-across-species]]: rho=0.572 across 4,770 species, robust to genome count. [src: prophage_amr_comobilization]
+- [[concepts/fitness-cost-of-antimicrobial-resistance-genes]]: the fitness cost test was not possible with the available data. [src: prophage_amr_comobilization]
+- [[concepts/annotation-based-prophage-detection-prevalence-and-domesticated-remnants]]: prophage calls rest on annotation keywords and may include false positives. [src: prophage_amr_comobilization]

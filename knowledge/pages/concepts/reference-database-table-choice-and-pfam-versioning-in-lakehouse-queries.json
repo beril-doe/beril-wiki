@@ -1,0 +1,130 @@
+{
+ "sections": {
+  "accession-versions-and-names": {
+   "claims": {
+    "gene_function_ecological_agora:n272": "edit",
+    "gene_function_ecological_agora:n273": "edit",
+    "phage_defense_arsenal:n70": "edit",
+    "phage_defense_arsenal:n71": "edit",
+    "phb_granule_ecology:n226": "edit",
+    "pitfalls:n196": "edit",
+    "pitfalls:n197": "edit",
+    "pitfalls:n198": "edit",
+    "pitfalls:n199": "edit",
+    "pitfalls:n202": "edit",
+    "pitfalls:n203": "edit",
+    "pitfalls:n204": "edit",
+    "pitfalls:n205": "edit",
+    "pitfalls:n206": "edit",
+    "pitfalls:n207": "edit",
+    "pitfalls:n208": "edit",
+    "pitfalls:n508": "edit",
+    "pitfalls:n509": "edit",
+    "pitfalls:n510": "edit",
+    "pitfalls:n539": "edit",
+    "pitfalls:n540": "edit",
+    "plant_microbiome_ecotypes:n290": "edit",
+    "plant_microbiome_ecotypes:n291": "edit",
+    "plant_microbiome_ecotypes:n525": "edit",
+    "plant_microbiome_ecotypes:n526": "edit",
+    "snipe_defense_system:n163": "edit",
+    "snipe_defense_system:n170": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "audit-outputs": {
+   "claims": {
+    "gene_function_ecological_agora:n112": "edit",
+    "gene_function_ecological_agora:n155": "edit",
+    "plant_microbiome_ecotypes:n718": "edit",
+    "plant_microbiome_ecotypes:n778": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "gene_function_ecological_agora:n301": "edit",
+    "phage_defense_arsenal:n67": "edit",
+    "phage_defense_arsenal:n69": "edit",
+    "phage_defense_arsenal:n70": "edit",
+    "pitfalls:n196": "edit",
+    "pitfalls:n197": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "other-coverage-limits": {
+   "claims": {
+    "bacdive_metal_validation:n66": "edit",
+    "enigma_carbon_census_1:n161": "edit",
+    "microbeatlas_metal_ecology:n82": "edit",
+    "neon_mag_functional_discovery:n125": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "row-counts-after-joins": {
+   "claims": {
+    "pitfalls:n200": "edit",
+    "pitfalls:n201": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "which-table-to-use-for-pfam-accessions": {
+   "claims": {
+    "gene_function_ecological_agora:n271": "edit",
+    "gene_function_ecological_agora:n301": "edit",
+    "gene_function_ecological_agora:n919": "edit",
+    "gene_function_ecological_agora:n921": "edit",
+    "gene_function_ecological_agora:n926": "edit",
+    "phage_defense_arsenal:n67": "edit",
+    "phage_defense_arsenal:n68": "edit",
+    "phage_defense_arsenal:n69": "edit",
+    "plant_microbiome_ecotypes:n323": "edit",
+    "plant_microbiome_ecotypes:n577": "edit",
+    "plant_microbiome_ecotypes:n578": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "writing-outputs-from-spark": {
+   "claims": {
+    "phage_defense_arsenal:n72": "edit",
+    "phage_defense_arsenal:n73": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

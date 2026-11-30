@@ -1,0 +1,74 @@
+{
+ "sections": {
+  "key-facts": {
+   "claims": {
+    "discoveries:n173": "edit",
+    "discoveries:n174": "edit",
+    "ibd_phage_targeting:n1528": "edit",
+    "ibd_phage_targeting:n618": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "discoveries:n103": "edit",
+    "ibd_phage_targeting:n68": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "retraction-of-the-paradox-resolution": {
+   "claims": {
+    "discoveries:n103": "edit",
+    "discoveries:n104": "edit",
+    "ibd_phage_targeting:n461": "edit",
+    "ibd_phage_targeting:n464": "edit",
+    "ibd_phage_targeting:n465": "edit",
+    "ibd_phage_targeting:n466": "edit",
+    "ibd_phage_targeting:n496": "edit",
+    "ibd_phage_targeting:n507": "edit",
+    "ibd_phage_targeting:n68": "edit",
+    "ibd_phage_targeting:n71": "edit",
+    "ibd_phage_targeting:n72": "edit",
+    "pitfalls:n82": "edit",
+    "pitfalls:n83": "edit",
+    "pitfalls:n84": "edit",
+    "pitfalls:n85": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "the-pooled-enrichment-call": {
+   "claims": {
+    "discoveries:n173": "edit",
+    "discoveries:n175": "edit",
+    "discoveries:n176": "edit",
+    "discoveries:n177": "edit",
+    "discoveries:n178": "edit",
+    "ibd_phage_targeting:n445": "edit",
+    "ibd_phage_targeting:n446": "edit",
+    "ibd_phage_targeting:n458": "edit",
+    "ibd_phage_targeting:n459": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "sections": {
+  "between-subsystems-biochemistry-not-co-location": {
+   "claims": {
+    "aromatic_catabolism_network:n15": "edit",
+    "aromatic_catabolism_network:n16": "edit",
+    "aromatic_catabolism_network:n17": "edit",
+    "aromatic_catabolism_network:n44": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "context-from-other-reports": {
+   "claims": {
+    "adp1_deletion_phenotypes:n59": "edit",
+    "amr_cofitness_networks:n47": "edit",
+    "amr_cofitness_networks:n48": "edit",
+    "functional_dark_matter:n478": "edit",
+    "pgp_pangenome_ecology:n131": "edit",
+    "pgp_pangenome_ecology:n84": "edit",
+    "truly_dark_genes:n62": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "aromatic_catabolism_network:n15": "edit",
+    "aromatic_catabolism_network:n16": "edit",
+    "aromatic_catabolism_network:n17": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "within-operon-organization-in-adp1": {
+   "claims": {
+    "adp1_deletion_phenotypes:n56": "edit",
+    "aromatic_catabolism_network:n20": "edit",
+    "aromatic_catabolism_network:n21": "edit",
+    "aromatic_catabolism_network:n43": "edit",
+    "aromatic_catabolism_network:n45": "edit",
+    "aromatic_catabolism_network:n56": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}
