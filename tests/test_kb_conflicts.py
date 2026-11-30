@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from beril_wiki.kb.jobs import Scope
+from beril_wiki.kb.jobs import Scope, conflicts
 from beril_wiki.kb.jobs.conflicts import after, jobs
 from beril_wiki.kb.tools import Rejected
 
@@ -122,6 +122,15 @@ def test_an_edited_tension_retires_the_page_of_its_old_wording(scope: Scope) -> 
     after(scope, {job.key: {"status": "rejected"}})
     assert old.exists(), "kept while its replacement was not accepted"
 
+    # A run over the whole corpus counts every concept as edited. A refused
+    # replacement must still leave the last accepted page of that disagreement.
+    whole = Scope(scope.root, "", "compile", edited=list(scope.edited), sources=["alpha", "beta"])
+    after(whole, {job.key: {"status": "rejected"}})
+    assert old.exists(), "kept in a corpus run while its replacement is missing"
+    # The same run retires the page of a concept that states no disagreement now.
+    assert not other.exists()
+    other.write_text("another", encoding="utf-8")
+
     job.publish({"page": "# The new wording"})
     after(scope, {job.key: {"status": "accepted"}})
     assert sorted(p.name for p in out.glob("*.md")) == sorted([other.name, f"{job.key[10:]}.md"])
@@ -166,3 +175,19 @@ def test_publish_uses_the_curator_path_and_hash_without_overwriting(scope: Scope
     job.publish(record)
     assert path.read_text(encoding="utf-8") == "# Existing accepted page\n"
     assert jobs(scope) == []
+
+
+def test_each_item_of_a_tensions_list_is_its_own_disagreement() -> None:
+    """The page skill asks for one bullet per disagreement. Read as one block, a list of
+    three disagreements became one conflict page that mixed them."""
+    section = (
+        "- A reports 1 [src: a]; B reports 2 [src: b].\n"
+        "- C stands alone [src: c].\n"
+        "- D reports 3 [src: a] and E reports 4 [src: c],\n  on a second line.\n\n"
+        "A paragraph of its own [src: a, b]."
+    )
+    items = conflicts.tension_items(section)
+    assert len(items) == 4 and not any(item.startswith("-") for item in items)
+    assert items[2].endswith("on a second line.") and items[3].startswith("A paragraph")
+    blocks = conflicts._tension_blocks("x", f"# X\n\nLead.\n\n## Tensions and limits\n\n{section}")
+    assert [sorted(b["projects"]) for b in blocks] == [["a", "b"], ["a", "c"], ["a", "b"]]

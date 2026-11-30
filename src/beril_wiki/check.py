@@ -324,6 +324,16 @@ def duplicate_concepts(kb: pathlib.Path) -> list[str]:
     Pairs in NOT_DUPLICATES have been reviewed and dismissed.
     """
     stops = {"the", "of", "in", "and", "for", "to", "a", "vs", "with"}
+    # Pairs a model compared and a reviewer of the other vendor let stand as distinct.
+    told = kb / "knowledge" / "merges.json"
+    apart = (
+        {
+            frozenset(page.split("/", 1)[1] for page in pair["pages"])
+            for pair in json.loads(told.read_text(encoding="utf-8"))["distinct"]
+        }
+        if told.exists()
+        else set()
+    )
     cinfo = []
     for page in (kb / "wiki" / "concepts").glob("*.md"):
         text = page.read_text(encoding="utf-8", errors="replace")
@@ -333,7 +343,7 @@ def duplicate_concepts(kb: pathlib.Path) -> list[str]:
     out = []
     for i, (a, sa, ta) in enumerate(cinfo):
         for b, sb, tb in cinfo[i + 1 :]:
-            if frozenset({a, b}) in NOT_DUPLICATES:
+            if frozenset({a, b}) in NOT_DUPLICATES or frozenset({a, b}) in apart:
                 continue
             if sa and sb and len(sa & sb) / max(1, len(sa | sb)) >= 0.5 and len(ta & tb) >= 2:
                 out.append(

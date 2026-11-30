@@ -41,6 +41,8 @@ STAGES = (
     "links",
     "shared",
     "conflicts",
+    # After conflicts, which a hub links; before directions, which read the hubs' topics.
+    "hubs",
     "directions",
     "followups",
     "literature",
@@ -103,6 +105,10 @@ class Job:
     # list. It is given the record the reviewer refused last (or None) and the
     # objections, so it can keep what was not faulted.
     fallback: Callable[[dict | None, list[dict]], dict] | None = None
+    # Write and review rounds, when not the run's. A record whose refusal the fallback
+    # settles by leaving out what was faulted needs no second writer; a hub that falls
+    # back to a bare list over one uncited sentence is worth a third.
+    rounds: int | None = None
 
 
 def legacy(parse: Callable[[str], Any]) -> Callable[[dict], dict]:
@@ -251,7 +257,8 @@ def run_job(runner: Runner, job: Job) -> dict:
         last: dict | None = saved.get("record")
         exhausted = False
         name = job.key.replace("/", "-")[-80:]
-        for round_ in range(saved.get("round", 0) + 1, runner.config.rounds + 1):
+        rounds = job.rounds or runner.config.rounds
+        for round_ in range(saved.get("round", 0) + 1, rounds + 1):
             try:
                 session, run = runner.dispatch(
                     f"{name}-write{round_}",
@@ -321,7 +328,7 @@ def run_job(runner: Runner, job: Job) -> dict:
             return {"status": "rejected", "detail": detail}
         record = job.fallback(last, objections or [])
         with runner.lock:
-            note({"round": runner.config.rounds, "accepted": record, "fallback": True})
+            note({"round": rounds, "accepted": record, "fallback": True})
             job.publish(record)
         return {"status": "fallback", "detail": detail, "creates": job.creates}
 

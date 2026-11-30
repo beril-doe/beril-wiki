@@ -56,8 +56,10 @@ def test_topics_write_only_missing_hubs_from_fixed_membership(root: Path) -> Non
     put(root, "wiki/topics/already-written.md", "# Already Written\n")
     scope = corpus(root, "alpha", "beta")
 
-    (job,) = topics.jobs(scope)
-    assert job.key == job.creates == "topics/growth-research"
+    # Hubs are owed by the stage that runs after the conflict pages, which they link.
+    assert topics.jobs(scope) == []
+    (job,) = topics.hubs(scope)
+    assert (job.key, job.creates) == ("hubs/growth-research", "topics/growth-research")
     assert job.tools == "record"
     assert job.pack["TOPIC"] == {"title": "Growth Research", "description": "Culture growth."}
     assert "concepts/growth-yield" in job.pack["MEMBER CONCEPT PAGES"]
@@ -78,7 +80,10 @@ def test_topics_write_only_missing_hubs_from_fixed_membership(root: Path) -> Non
     assert "[[concepts/growth-yield]]" in hub.read_text(encoding="utf-8")
     assert cards.read_page(hub)[0]["description"] == "Culture growth."
     assert cards.load_state(root / topics.STATE) == {"groups": groups}
-    assert topics.jobs(scope) == []
+    assert topics.hubs(scope) == []
+    # A hub that code wrote as a bare list after two refusals is still owed an overview.
+    hub.write_text(f"# Growth Research\n\n{topics.UNWRITTEN}\n", encoding="utf-8")
+    assert [job.key for job in topics.hubs(scope)] == ["hubs/growth-research"]
 
 
 def test_conflicts_owe_tensions_outside_the_run_edits(conflict_scope: Scope) -> None:

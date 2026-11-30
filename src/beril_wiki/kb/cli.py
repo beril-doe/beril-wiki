@@ -10,10 +10,13 @@
     beril-wiki ingest ID                  read a new report into the wiki
     beril-wiki revise ID                  apply a revised report to the sections it reaches
     beril-wiki refresh SECTION... --why   re-edit named sections for a stated reason
+    beril-wiki rewrite PAGE... --why      write named pages again from their claims
+    beril-wiki records [--stages A,B]     ask again for the records the wiki still lacks
+    beril-wiki gather                     merge near-duplicate concepts, add other reports' evidence
     beril-wiki runs                       past runs with their spend
 
-Only ingest, revise and refresh call a model, and each stops at ``--max-tokens`` or
-``--max-usd``.
+Only ingest, revise, refresh, rewrite, records, gather and compile call a model, and each stops at
+``--max-tokens`` or ``--max-usd``.
 """
 
 from __future__ import annotations
@@ -164,6 +167,44 @@ def cmd_compile(args: argparse.Namespace) -> int:
     return 0 if result["status"] == "done" or result.get("checkpoint") else 2
 
 
+def cmd_rewrite(args: argparse.Namespace) -> int:
+    from beril_wiki.kb import compile as compiler
+    from beril_wiki.kb import workflow
+
+    try:
+        result = compiler.rewrite(
+            args.root, args.pages, args.why, config_from(args), retry=args.retry_rejected
+        )
+    except workflow.Stop as exc:
+        raise SystemExit(f"rewrite: {exc}") from None
+    print(json.dumps(result, ensure_ascii=False, indent=None if args.json else 1))
+    return 0 if result["status"] == "done" else 2
+
+
+def cmd_records(args: argparse.Namespace) -> int:
+    from beril_wiki.kb import compile as compiler
+    from beril_wiki.kb import workflow
+
+    try:
+        stages = [s for s in args.stages.split(",") if s] or None
+        result = compiler.records(args.root, config_from(args), stages)
+    except workflow.Stop as exc:
+        raise SystemExit(f"records: {exc}") from None
+    print(json.dumps(result, ensure_ascii=False, indent=None if args.json else 1))
+    return 0 if result["status"] == "done" else 2
+
+
+def cmd_gather(args: argparse.Namespace) -> int:
+    from beril_wiki.kb import gather, workflow
+
+    try:
+        result = gather.gather(args.root, config_from(args))
+    except workflow.Stop as exc:
+        raise SystemExit(f"gather: {exc}") from None
+    print(json.dumps(result, ensure_ascii=False, indent=None if args.json else 1))
+    return 0 if result["status"] == "done" else 2
+
+
 def cmd_runs(args: argparse.Namespace) -> int:
     runs = args.root / ".agentic" / "runs"
     for path in sorted(runs.glob("*/run.json")) if runs.is_dir() else []:
@@ -287,6 +328,43 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--why", required=True, help="the instruction the editor receives")
     model_flags(p)
     p.set_defaults(run=cmd_workflow)
+
+    p = sub.add_parser("rewrite", help="write named pages again from their claims")
+    p.add_argument("pages", nargs="+", help="page ids, such as summaries/x__REPORT")
+    p.add_argument("--why", required=True, help="the reason, kept in the run's record")
+    p.add_argument(
+        "--retry-rejected",
+        action="store_true",
+        help="write again what the run of the same pages and reason refused",
+    )
+    p.add_argument(
+        "--quota-wait",
+        type=float,
+        help="seconds to keep waiting when a vendor is out of quota (default: stop at once)",
+    )
+    model_flags(p)
+    p.set_defaults(run=cmd_rewrite)
+
+    p = sub.add_parser(
+        "gather", help="merge near-duplicate concepts and add other reports' evidence"
+    )
+    p.add_argument(
+        "--quota-wait",
+        type=float,
+        help="seconds to keep waiting when a vendor is out of quota (default: stop at once)",
+    )
+    model_flags(p)
+    p.set_defaults(run=cmd_gather)
+
+    p = sub.add_parser("records", help="ask again for the records the wiki still lacks")
+    p.add_argument("--stages", default="", help="record stages, comma separated (default: all)")
+    p.add_argument(
+        "--quota-wait",
+        type=float,
+        help="seconds to keep waiting when a vendor is out of quota (default: stop at once)",
+    )
+    model_flags(p)
+    p.set_defaults(run=cmd_records)
 
     p = sub.add_parser("compile", help="build every page and record from the reports")
     p.add_argument("--sources", default="", help="report ids, comma separated (default: all)")

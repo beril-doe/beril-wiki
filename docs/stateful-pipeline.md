@@ -26,9 +26,12 @@ Three things, and nothing else:
    sections that rest on that claim.
 3. An operator naming sections and a reason: `beril-wiki refresh SECTION... --why TEXT`.
 
-A fourth command, `beril-wiki compile`, builds every page from the reports in one run.
-It is for an empty wiki (see "Compiling the whole wiki"); once it has finished, the
-three triggers above are again the only ones.
+`beril-wiki compile` builds every page from the reports in one run. It is for an empty
+wiki (see "Compiling the whole wiki"); once it has finished, the three triggers above
+are again the only ones that follow a report. Three more commands run only when an
+operator starts them, on the pages or records the operator's change concerns (see
+"Rewriting, gathering and missing records"): `rewrite PAGE... --why TEXT`, `gather` and
+`records`.
 
 Editing a skill, the tools, `wiki.yaml`, the contract or a wiki page schedules nothing.
 `beril-wiki plan --json` prints `{"tasks": []}` after any of them. A rule change reaches
@@ -186,8 +189,10 @@ gate refuses a page, and says why, when:
 and when to stop. Each record stage has its own (`wiki-findings`, `wiki-gists`,
 `wiki-novelty`, `wiki-links`, `wiki-directions` and so on), and `wiki-card-review` is
 the reviewer's for all of them. A compile adds `wiki-glossary`, `wiki-propose`,
-`wiki-consolidate`, `wiki-route` and `wiki-page`, with `wiki-glossary-review`,
-`wiki-consolidate-review` and `wiki-page-review` for their second opinions. A runner sends the skill, then the "Domain Rules" and "Integration
+`wiki-consolidate`, `wiki-route`, `wiki-merge`, `wiki-gather`, `wiki-outline`,
+`wiki-outline-groups` and `wiki-page`, with `wiki-glossary-review`,
+`wiki-consolidate-review`, `wiki-merge-review`, `wiki-outline-review` and
+`wiki-page-review` for their second opinions. A runner sends the skill, then the "Domain Rules" and "Integration
 Rules" of `contract/AGENTS.md`, as the agent's instructions. Nothing in a skill names a
 vendor, so the same file drives both harnesses, and editing one changes the next run
 without scheduling any work.
@@ -382,39 +387,76 @@ once, from the reports in `corpus/` and the topic list in `knowledge/topics.json
    are merged topic by topic and entities type by type.
 5. **Route.** With the list settled, each report's claims are offered to every page, so
    a claim reaches a page another report proposed. A claim sits on at most three pages.
-6. **Write.** Each page is written once from every claim routed to it, 60 claims to a
-   pass, and each pass is reviewed by the other vendor. A concept needs three claims.
+   A report of more than 250 claims is routed in parts of at most 250, each by its own
+   session.
+6. **Bring evidence together.** Three steps read the routing table and change it.
+   Concept pages that share at least half of their project reports and two title words
+   are shown to one session in groups of up to eight, across topics: it merges the ones
+   that ask one question and says in a sentence what separates the others. The other
+   vendor reviews each decision, and a merge it faults is not made. A merge moves the
+   folded page's claims, names and links to the page that stays;
+   `knowledge/merges.json` keeps the merges and the pairs judged distinct, so neither
+   is asked about again and `check` stops warning about a reviewed pair. Then each
+   concept page is shown up to 40 claims of other project reports that match its title
+   and scope by words (the index's full-text search, at most eight from one report,
+   none from a digest) and takes up to 15 that are direct evidence on its question.
+   `knowledge/routes/gathered.json` records what each page was shown, so a page is
+   asked again only when new claims match it.
+7. **Write.** Each page is written once from every claim routed to it, 60 claims to a
+   pass, and each pass is reviewed by the other vendor. A concept page takes at most
+   60 claims from one report, its results and caveats first: the page argues a
+   question across projects and the report's summary holds the rest. A page with more
+   claims than its passes hold takes them evenly across its reports. A concept needs three claims.
    An entity needs two claims from two reports, because the site shows an entity page
    only when two reports speak of the entity. Thinner pages are not written; their
    claims stay in the summaries and are listed in `knowledge/routes/unwritten.json`.
    After the pages are written, `knowledge/routes/uncited.json` lists for each report
    the claims that no page cites, read from the pages as published.
    A report's summary is written from all of its claims. Up to 180 claims that is one
-   page in passes, like any other. A longer report is summarised in parts: one session
-   writes the opening (lead, Key Findings, Caveats and Open Work) from what the report
-   says under its own summary headings, and one session for each part of the report, of
-   at most 50 claims and cut at the report's headings, writes that part's section from
-   every claim in it. Each is reviewed on its own, the sections are written side by
-   side, and code puts them together in the report's order. No session rewrites the
-   page, so a refused part leaves the others standing.
-7. **Records.** Findings, plain summaries, result types and literature labels run per
-   report. Topic hubs, the home page, links, shared results, conflict pages, research
+   page in passes, like any other. A longer report is first outlined: one session reads
+   every claim, cut to fit 200,000 characters in all, under the report heading it
+   comes from, and sorts the claims into sections of at most 60 by the question they
+   answer, wherever the report put them. It also lists the pairs of claims in which the
+   report itself replaced an earlier result with a later one. The other vendor reviews
+   those pairs against the quotes of both claims, and a pair it faults is left out. A
+   report of more than 900 claims is outlined in two steps: its headings are grouped by
+   question, then each group of up to 350 claims is outlined on its own. The outline is
+   kept in `knowledge/outlines/<report>.json` and is used as long as it places exactly
+   the report's present claims.
+   One session then writes each section from all of its claims. A writer whose section
+   holds a replaced result is told so, is given the claim that replaced it, and writes
+   the earlier result as earlier. Each section is reviewed on its own and the sections
+   are written side by side. Last, one session writes the opening (lead, Key Findings,
+   Caveats and Open Work) from what the report says under its own summary headings,
+   20 caveats and null results from all of the report, and the opening sentences of
+   every section. Code puts the page together. No session rewrites the page, so a
+   refused section leaves the others standing. A section the outline marks as an
+   inventory of files and notebooks gets a short paragraph.
+8. **Records.** Findings, plain summaries, result types and literature labels run per
+   report. Links, shared results, conflict pages, topic hubs, the home page, research
    directions, follow-ups, literature context, author pages and figures then run once
-   for the corpus.
+   for the corpus. Each item of a concept's Tensions list that cites two reports is one
+   disagreement and gets one conflict page. A hub is written after the conflict pages
+   and is given the title and lead of each one that links its concepts.
 
-A pass has at most two writer sessions and two reviewer sessions. A writer has three
+A pass has at most three writer sessions and three reviewer sessions: the two rounds
+every record gets, and one more in which the writer may use what the reviewer said,
+for instance the claim the reviewer named as supporting a sentence. A writer has three
 attempts at the page checks in a session. On the third, a page whose every statement
 passes is taken even if it leaves some of the pass's claims out; those claims are
 recorded as not placed, and for a concept or entity page they go to the backlog. If the
-reviewer still faults statements after the second round, the host removes exactly those
+reviewer still faults statements after the last round, the host removes exactly those
 sentences or list items, records their claims as declined, and checks the page again;
 what is published is text the reviewer did not fault. A page therefore always ends
 accepted or rejected, and no page is rewritten because another one changed. A published
-page cites each sentence after its closing period, as the rest of the wiki does.
+page cites each sentence after its closing period, as the rest of the wiki does, and a
+run of sentences in one paragraph that cite the same reports carries one citation,
+after the last of them.
 
 A topic hub or the home page that is still refused after the second round is written
 by code instead: the topic's scope and its concept pages, without a narrative. The wiki
-cannot be read without those pages, so they do not stay missing.
+cannot be read without those pages, so they do not stay missing. A hub written that
+way is still owed an overview, and `records` asks for it again.
 
 Every step is recorded in the run, and each step writes its files before it is
 recorded. The same command resumes a stopped compile and pays for nothing twice. A
@@ -423,6 +465,35 @@ that stops where `--claims-only`, `--routes-only` or `--pages-only` asked it to 
 and leaves the run open for the next command. A part of a long summary is reused only
 for the claims it was written from, so a part cut differently on a later run is
 written again.
+
+### Rewriting, gathering and missing records
+
+```sh
+uv run beril-wiki rewrite summaries/x__REPORT concepts/y --why "state the reason"
+uv run beril-wiki gather                 # merge near-duplicate concepts, add other reports' evidence
+uv run beril-wiki records --stages conflicts,hubs   # ask again for what is missing
+```
+
+`rewrite` writes each named page again from all the claims now routed to it, with the
+compile's writer and reviewer, in a run of its own. `refresh` re-edits a section in
+place; `rewrite` replaces a page, for when the way pages are written has changed. A
+concept page keeps its literature context. A page whose new text is refused keeps the
+text it had if it is one pass or a long summary; a page of several passes holds what
+its accepted passes hold. The conflict pages of its tensions and the figures placed on
+it are settled at the end of the run.
+
+`gather` runs step 6 of a compile on a wiki that exists, routes the long project
+reports again in parts, and prints the pages whose evidence changed (`changed`) and the
+pages that went into another (`removed`). It writes no page: `rewrite` those it names.
+
+`records` runs the record stages over the whole wiki for what they still owe: a record
+a reviewer refused twice, a hub that stands as a bare list, a tension with no conflict
+page. Each stage decides what it owes from what is stored, so a record that exists is
+not asked for again.
+
+A link to a page that was not yet written when its page's pass ended is turned into
+plain words. Each of these commands, and a compile, first puts such links back from
+the tagged drafts of earlier runs when their target now exists.
 
 ### Watching a run
 
@@ -756,18 +827,104 @@ than 180 claims, which are written in parts and scored 3 to 4 on fidelity for th
 multi-phase reports judged; the 129 suspected overlaps among 322 concept pages; and the
 fall from 152 conflict pages to 36.
 
+## The rework of November 30
+
+Two reviewers of other vendors (GPT-6.2 Sol and Gemini 4 Neon) compared the compiled
+wiki with the deployed one, and the blind judge had scored the summaries of long
+reports 3 to 4 of 10 on fidelity. Their findings led to the outline, the evidence
+steps, the repair round, the conflict and hub changes and the three commands described
+above. The changes were applied to the wiki of the full compile on a scratch copy and
+the result replaced `wiki/`, `knowledge/` and `state/` again.
+
+| Step | Sessions | Cost | What it did |
+| --- | --- | --- | --- |
+| `gather` | 470 | USD 18.75 | 54 groups of near-duplicate concepts decided (13 pages merged into others, 94 pairs judged distinct); 11 long reports routed again in 37 parts (routes from routing 4,559 to 7,902); 309 concept pages offered other reports' claims (2,303 taken) |
+| `rewrite`, 390 concept and entity pages | 2,675 | USD 113.85 | 385 accepted in the first run and the 5 refused in the second, which also wrote 35 concept pages again under the limit of 60 claims from one report; 62 statements struck |
+| `rewrite`, 49 summaries | 2,221 | USD 87.27 | the 18 summaries of reports over 180 claims by outline, and 31 shorter ones that had lost statements or their lead in review; the two longest written twice |
+| `records` | 670 | USD 15.51 | a conflict page for each of 87 tensions, 15 hubs with 83 links to conflict pages, 62 research directions, 10 plain summaries and 16 result types that had been refused, literature context, figures |
+| Total | 6,036 | USD 235.37 | |
+
+Pilots and one discarded attempt cost a further USD 27.14. Claude reported its costs;
+the Codex share is an API-equivalent estimate.
+
+| | Deployed | Compile of Nov 24 | After the rework |
+| --- | --- | --- | --- |
+| Concept pages | 126 | 322 | 309 |
+| Project reports cited on a concept page, median | 7.5 | 1 | 6 |
+| Concept pages citing one project report or none | 35 | 177 | 24 |
+| Concept pages citing five or more | 82 | 31 | 213 |
+| Concept pages a report is cited on, median | 14 | 8 | 25 |
+| Entity pages | 381 (185 shown) | 229 | 235 |
+| Conflict pages | 152 | 36 | 87 |
+| Links from topic hubs to conflict pages | 131 | 0 | 83 |
+| Topic hubs that are a bare list | 0 | 3 | 0 |
+| Summaries that open with a stock sentence | 0 | 9 | 0 |
+| Citations on a summary, mean | 53 | 207 | 117 |
+| Findings with a plain summary | 342 of 342 | 401 of 414 | 411 of 414 |
+| Research directions | 64 | 66 | 62 |
+| Words in summaries; in concept pages | 269,000; 532,000 | 352,000; 383,000 | 324,000; 435,000 |
+| Claims no page cites | not recorded | 682 | 944, of them 940 descriptions of files, data and methods |
+
+A digest (`discoveries`, `pitfalls`) is not counted as a project report in these rows.
+
+**Blind judging after the rework.** The same judge and method as above, on the pages
+as written by the rework. Each cell is the mean of two judgements, as fidelity,
+coverage, clarity, synthesis.
+
+| Summary of | Compile of Nov 24 | After the rework | Deployed | Preferred in both orders |
+| --- | --- | --- | --- | --- |
+| `discoveries` (digest) | 9.5, 9.0, 5.0, 4.0 | 9.0, 10.0, 8.0, 7.5 | 2.5, 9.0, 4.0, 6.5 | new |
+| `ecotype_analysis` | 10.0, 9.5, 8.0, 7.0 | 10.0, 9.0, 8.0, 6.5 | 10.0, 9.0, 7.0, 6.5 | new |
+| `metal_fitness_atlas` | 9.0, 9.0, 8.0, 8.0 | 10.0, 10.0, 8.0, 7.5 | 4.0, 9.0, 6.0, 8.0 | new |
+| `plant_microbiome_ecotypes` | 3.0, 8.0, 4.0, 2.5 | 6.5, 9.0, 7.5, 7.0 | 9.5, 8.5, 4.5, 7.5 | one tie, one deployed |
+| `functional_dark_matter` | not judged | 5.5, 8.0, 7.0, 7.0 | 10.0, 9.0, 5.0, 6.5 | deployed |
+| `microbeatlas_metal_ecology` | not judged | 5.5, 9.0, 8.0, 7.0 | 8.5, 9.0, 5.0, 8.5 | deployed |
+| `ibd_phage_targeting` | 4.0, 9.0, 4.0, 3.5 | 5.0, 9.0, 4.5, 4.5 | 9.5, 9.0, 4.0, 7.5 | deployed |
+| Mean of the seven | | 7.36, 9.14, 7.29, 6.71 | 7.71, 8.93, 5.07, 7.29 | new 3, deployed 3 |
+
+The deployed pages were scored again in this round, so their figures differ a little
+from the table under "Compile pilots". The summaries of the two longest reports were
+written once more after this round (fewer sections, one section for files, a limit of
+900 words a section) and judged again: `ibd_phage_targeting` 5.5, 9.5, 5.0, 4.5 against
+9.5, 8.5, 4.0, 7.5 for the deployed page, and `gene_function_ecological_agora` 4.0, 9.0,
+5.0, 4.5 against 8.5, 9.0, 5.5, 7.5. The judge preferred the deployed page for both, in
+both orders.
+
+For ten concept pages drawn at random, judged before and after against the claims each
+rests on: fidelity 9.9 before and 9.8 after, clarity 6.6 and 6.3, synthesis 7.5 and
+7.4, and 0 of 366 statements unsupported before against 1 of 391 after. Gathering
+other reports' claims onto a page did not lower how well it holds to its evidence.
+
+**What the rework did not reach.**
+
+- The summary of a long report is level with the deployed one on coverage and ahead on
+  clarity, and it is still behind on fidelity: 5.5 to 6.5 against 8.5 to 10 on three
+  long reports, and 4 to 5.5 against 8.5 to 9.5 on the two longest, which run over
+  several phases. It no longer states a replaced result as current. What the judge
+  still faults: a state of the work that held at an earlier phase written as the
+  report's present state ("will be verified when Phase 4 starts"), a connective or a
+  count the writer added between two results, and an inconsistency in the report
+  itself that the page repeats without remark. A section writer sees its section's
+  claims, so it cannot tell that the report says otherwise elsewhere; the deployed
+  writer read the whole report.
+- 38 pairs of concept pages share sources and title words and have not been put to a
+  merge decision: they came to share sources through `gather`. The next `gather` asks
+  about them.
+- A long report still proposes at most 10 concept pages, so some of its questions have
+  no page; routing it in parts placed its claims on the pages that exist.
+- An entity page counts a digest as a second report. 56 entity pages exist on that
+  count; their writers are told not to present a digest as a second, agreeing report.
+
 ## Not built yet
 
 - Regrouping topics across the whole corpus, and rewriting a hub's prose when its
   membership changes. Membership only grows here; hub prose changes as a section edit.
 - Re-judging a literature label because it is old.
-- A command that fills in one missing record. A record a reviewer refused twice stays
-  missing until its report is revised.
-- A second look at a long summary as a whole. Each part is written from its own
-  claims, so a result that a later phase of the report replaced can be stated as
-  current.
-- Search vectors for the compiled pages. The site build needs them on the
-  `search-data` branch.
+- A second look at a long summary as a whole, against the whole report: a section
+  writer cannot see that the report states another value for the same quantity
+  elsewhere.
+- A merge of concept pages does not rewrite the kept page; `gather` names it and
+  `rewrite` writes it.
 - Switching the nightly job. The curator's runtime is not deleted, but its state files
   that described the old pages (`state/agentic.json`, `hashes.json`,
   `consolidate.json`, `enrich.json`, `topics-state.json`) are gone with those pages:

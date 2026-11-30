@@ -16,7 +16,8 @@ MAX_COMPILE_DIRECTIONS = 5
 # In a compile each topic's proposals are checked against the directions every topic
 # before it stored, so the topics run one at a time.
 SERIAL = True
-PACK_CHARS = 120_000
+# The budgets below add up to 133,000.
+PACK_CHARS = 136_000
 T = TypeVar("T")
 
 
@@ -69,7 +70,10 @@ def _compile_pack(pack: dict) -> None:
     shown = {p["pmid"] for p in pack["PAPERS"]}
     for finding in pack["FINDINGS"]:
         finding["closest"] = [p for p in finding["closest"] if p in shown]
-    pack["OTHER_TOPICS"] = _under_budget(pack["OTHER_TOPICS"], 5_000)
+    # Every direction the topics before this one proposed: cut to 5,000 characters, a
+    # later topic saw a quarter of them, and 23 pairs of directions in different topics
+    # asked one question of the same findings.
+    pack["OTHER_TOPICS"] = _under_budget(pack["OTHER_TOPICS"], 21_000)
 
 
 def jobs(scope: Scope) -> list[Job]:

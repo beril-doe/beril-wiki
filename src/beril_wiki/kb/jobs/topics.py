@@ -1,4 +1,5 @@
-"""Place new concepts in topic groups and write missing hubs during compile."""
+"""Place new concepts in topic groups. The hubs and the home page are built here and
+scheduled by ``hubs``, which runs once the conflict pages they link exist."""
 
 from __future__ import annotations
 
@@ -37,6 +38,9 @@ class Hub(BaseModel):
     page: str
 
 
+UNWRITTEN = "No overview of this topic has passed review."
+
+
 def _link_member(text: str, stem: str, concept: dict) -> str:
     if f"concepts/{stem}" in pages.links_in(text):
         return text
@@ -73,7 +77,13 @@ def _hub_jobs(root: Path, groups: list[dict]) -> list[Job]:
     missing = [
         (group, root / "wiki/topics" / f"{topics.slugify(group['title'])}.md") for group in groups
     ]
-    missing = [(group, path) for group, path in missing if not path.exists()]
+    # A hub code wrote after two refusals lists the concepts and says nothing about
+    # them: it stands in for the overview and is still owed one.
+    missing = [
+        (group, path)
+        for group, path in missing
+        if not path.exists() or UNWRITTEN in path.read_text(encoding="utf-8")
+    ]
     if not missing:
         return []
     targets = compiler.wikilink_targets(root)
@@ -118,6 +128,13 @@ def _hub_job(
         for stem, concept in members.items()
     }
     excerpts = prose.excerpts(bodies, topics.PACK_CHARS)
+    # A conflict page belongs to a hub when it links one of the hub's concepts.
+    linked = {f"concepts/{stem}" for stem in members}
+    disputes = {
+        page.stem: text
+        for page in sorted((root / "wiki/conflicts").glob("conflict--*.md"))
+        if linked & set(pages.links_in(text := page.read_text(encoding="utf-8")))
+    }
     projects = set(cited_ids("\n".join(bodies.values())))
     projects.update(sid for concept in members.values() for sid in concept["sources"])
     contract = topics.CONTRACT
@@ -135,6 +152,9 @@ def _hub_job(
     pack = {
         "TOPIC": {"title": title, "description": description},
         "MEMBER CONCEPT PAGES": excerpts,
+        "CONFLICT PAGES (title and lead; link one as [[conflicts/<stem>]])": "\n\n".join(
+            f"[conflicts/{stem}]\n{topics.conflict_lead(text)}" for stem, text in disputes.items()
+        ),
         "PROJECTS IN SCOPE": sorted(projects),
         "RULES": contract.rules,
     }
@@ -152,7 +172,8 @@ def _hub_job(
             raise CandidateError("write the three required sections in order")
         for stem, concept in members.items():
             text = _link_member(text, stem, concept)
-        issues = prose.gate(text, contract, allowed=excerpts, sources=sources, valid_ids=projects)
+        allowed = excerpts + "\n" + "\n".join(disputes.values())
+        issues = prose.gate(text, contract, allowed=allowed, sources=sources, valid_ids=projects)
         if issues:
             raise CandidateError(
                 "topic hub failed its gates",
@@ -161,7 +182,7 @@ def _hub_job(
         return Hub(page=text)
 
     def publish(record: dict) -> None:
-        if not path.exists():
+        if not path.exists() or UNWRITTEN in path.read_text(encoding="utf-8"):
             fields = {
                 "type": "Topic",
                 "description": description,
@@ -175,7 +196,7 @@ def _hub_job(
     def listing(refused: dict | None, objections: list[dict]) -> dict:
         """The hub as code can write it: the topic's scope and its concept pages."""
         lines = [f"# {title}", "", description.strip()]
-        lines += ["", "No overview of this topic has passed review. Its concept pages follow."]
+        lines += ["", f"{UNWRITTEN} Its concept pages follow."]
         lines += ["", contract.headings[0], ""]
         lines += [
             f"- [[concepts/{stem}|{concept['title']}]]: {concept['desc']}".rstrip(": ")
@@ -195,7 +216,7 @@ def _hub_job(
 
     return Job(
         stage="topics",
-        key=f"topics/{path.stem}",
+        key=f"hubs/{path.stem}",
         creates=f"topics/{path.stem}",
         pack=pack,
         check=legacy(parse),
@@ -204,15 +225,25 @@ def _hub_job(
         reviewer="review",
         schema=Hub.model_json_schema(),
         fallback=listing,
+        # Three of fifteen hubs fell back to a list twice running, each over one or two
+        # uncited sentences the reviewer had pointed out.
+        rounds=3,
     )
 
 
+def hubs(scope: Scope) -> list[Job]:
+    """The hubs a compile still owes: missing, or standing as a bare list of concepts."""
+    if scope.reason != "compile" or scope.source:
+        return []
+    return _hub_jobs(scope.root, load_state(scope.root / STATE).get("groups", []))
+
+
 def jobs(scope: Scope) -> list[Job]:
-    """Write missing compile hubs or place newly created concepts."""
+    """Place newly created concepts in a topic."""
     root = scope.root
     groups = load_state(root / STATE).get("groups", [])
     if scope.reason == "compile" and not scope.source:
-        return _hub_jobs(root, groups)
+        return []
     members = {stem for group in groups for stem in group["concepts"]}
     created = set()
     for page_id in scope.created:
@@ -377,7 +408,7 @@ def home(scope: Scope) -> list[Job]:
     return [
         Job(
             stage="topics",
-            key="topics/home",
+            key="hubs/home",
             pack={"HOME": allowed, "RULES": contract.rules},
             check=legacy(parse),
             publish=publish,
@@ -387,10 +418,6 @@ def home(scope: Scope) -> list[Job]:
             fallback=plain,
         )
     ]
-
-
-# The home page reads the hubs, so it is asked for after them.
-PHASES = (jobs, home)
 
 
 def after(scope: Scope, outcomes: dict[str, dict]) -> None:

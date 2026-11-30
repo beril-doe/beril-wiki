@@ -16,7 +16,16 @@ from beril_wiki.kb.jobs import Job, Scope, legacy
 from beril_wiki.kb.store import sha256, write_text
 from beril_wiki.stages import conflicts
 
-TENSIONS = re.compile(r"^## Tensions?\s*\n(.*?)(?=\n## |\Z)", re.M | re.S)
+# The heading may say more ("Tensions and open questions"); the section is the same.
+TENSIONS = re.compile(r"^## Tensions?\b[^\n]*\n(.*?)(?=\n## |\Z)", re.M | re.S)
+RULES = conflicts.CONTRACT.rules
+# The curator's rule asks for definitions at first use; the reviewer here refuses one
+# the tension text does not give, and four of ten refused conflict pages fell to that.
+JARGON = (
+    "Expand an abbreviation or define a term only in the words the TENSION text or the "
+    "concept context uses for it; leave any other term as written."
+)
+ITEM = re.compile(r"^(?:[-*+]|\d+[.)])\s+", re.M)
 
 
 class Conflict(BaseModel):
@@ -26,13 +35,31 @@ class Conflict(BaseModel):
     page: str
 
 
+def tension_items(section: str) -> list[str]:
+    """Each disagreement of a Tensions section on its own: a paragraph, or one item of
+    a list. The page skill asks for one bullet per disagreement, and bullets written
+    without a blank line between them are one block to ``prose.blocks``: read as one,
+    a list of three disagreements became one conflict page that mixed them."""
+    out: list[str] = []
+    for block in prose.blocks(section):
+        starts = [m.start() for m in ITEM.finditer(block)]
+        if not starts:
+            out.append(block)
+            continue
+        if block[: starts[0]].strip():
+            out.append(block[: starts[0]].strip())
+        for a, b in zip(starts, [*starts[1:], len(block)], strict=True):
+            out.append(ITEM.sub("", block[a:b].strip(), count=1))
+    return [item for item in out if item]
+
+
 def _tension_blocks(concept: str, text: str) -> list[dict]:
     section = TENSIONS.search(text)
     if section is None:
         return []
     return [
         {"concept": concept, "index": index, "text": paragraph, "projects": projects}
-        for index, paragraph in enumerate(prose.blocks(section[1]))
+        for index, paragraph in enumerate(tension_items(section[1]))
         if len(projects := set(cited_ids(paragraph))) >= 2
     ]
 
@@ -98,7 +125,7 @@ def _job(
             "SOURCE EXCERPTS (verification only)": prose.source_excerpts(
                 tension, projects, sources
             ),
-            "RULES": conflicts.CONTRACT.rules,
+            "RULES": tuple(JARGON if r.startswith("Define jargon") else r for r in RULES),
         },
         check=legacy(_checker(allowed, projects, sources, targets)),
         publish=publish,
@@ -159,11 +186,26 @@ def after(scope: Scope, outcomes: dict[str, dict]) -> None:
     a replacement was not accepted: the old page is then the only one there is.
     """
     edited = _edited(scope)
-    if not edited or any(o["status"] != "accepted" for o in outcomes.values()):
+    corpus = scope.reason == "compile" and not scope.source
+    if not (edited or corpus):
+        return
+    if not corpus and any(o["status"] != "accepted" for o in outcomes.values()):
         return
     groups, _ = tension_groups(scope.root)
+    out = scope.root / "wiki/conflicts"
     live = {conflicts.conflict_slug(group) for group in groups}
-    for page in sorted((scope.root / "wiki/conflicts").glob("conflict--*.md")):
+    # In a run over the whole corpus a concept's old pages go once every disagreement
+    # it now states has its page, so a refusal elsewhere holds nothing back.
+    unwritten = {
+        block["concept"]
+        for group in groups
+        if not (out / f"{conflicts.conflict_slug(group)}.md").exists()
+        for block in group
+    }
+    for page in sorted(out.glob("conflict--*.md")):
         concept = page.stem.removeprefix("conflict--").rpartition("--")[0]
-        if concept in edited and page.stem not in live:
+        # In a corpus run every concept counts as edited, so only the test that each of
+        # its disagreements has a page protects the last accepted one.
+        mine = concept not in unwritten if corpus else concept in edited
+        if mine and page.stem not in live:
             page.unlink()

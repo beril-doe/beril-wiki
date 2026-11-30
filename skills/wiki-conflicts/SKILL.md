@@ -42,7 +42,9 @@ Submit `{"page": "..."}` with the Markdown page starting at the H1. Write 300 to
   them. Keep null results, thresholds and hypotheses as such. Never resolve the tension
   by averaging or preferring one side.
 - Repeat every figure from the lead with its citation in Evidence Sides.
-- Define jargon, including abbreviations, method names and statistics, at first use.
+- Expand an abbreviation or define a term only in the words the TENSION text
+  or the concept context uses for it. Leave any other term as written: a
+  definition of your own is a claim no source supports.
 - Link the concept pages the tension comes from as `[[concepts/<stem>]]`. Link no other page.
 - Begin with the H1. Use no preamble, closing remarks, code fences or YAML frontmatter.
 - Call the platform the KBase Data Lakehouse. Never write BERDL or BER Data Lakehouse.

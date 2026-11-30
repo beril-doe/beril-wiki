@@ -35,7 +35,22 @@ recorded.
   no quote states the relation.
 - A sentence that says what several results show together and goes beyond
   what their quotes support between them.
+- A statement that the report does not state, test, explain or reconcile
+  something, or that "no claim says" it: the claims are a part of the report
+  and cannot show an absence.
+- A count of items (rows, species, hypotheses, files) that no cited quote
+  states, or a count followed by a list with fewer items and no word that the
+  list is partial.
 - A statement whose tags do not support it, although another claim might.
+  When a claim in the list does support it, name that tag in `problem`
+  ("supported by C4, which is not cited"), so the writer can cite it.
+
+When the task message lists REVISIONS, each line is an accepted relation: the
+report replaced the first result with the second. A statement that says so and
+cites both claims is supported. Object when the page states the first result
+of a listed pair as current, or states a revision that is neither listed nor
+said in a cited quote. A sentence that gives two values the report states for
+one quantity, says that the report gives both and cites both is supported.
 
 Do not object to style, to order, to a claim the writer declined for a stated
 reason, to a link or a "see" pointer to another page, or to `## Open

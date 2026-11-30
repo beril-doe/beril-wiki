@@ -69,6 +69,11 @@ GRACE = 4
 CAPS = {"concepts": 3, "topics": 1, "entities": 3, "conflicts": 2}
 SECTION_WORDS = 1500
 SECTION_GROWTH = 400
+# Words in one section of a long report's summary. With no limit the sections of the
+# longest report averaged 1,000 words and its summary ran longer than the report.
+PART_WORDS = 900
+TOO_LONG = "this section has"
+PART_GRACE = 1.15
 REJECTIONS = 3
 SOURCE_SPAN = 12_000
 PAGE_KINDS = ("concepts", "entities", "conflicts", "topics", "summaries")
@@ -941,6 +946,11 @@ class Tools:
             declined = [*declined, *({"claim": c, "reason": NOT_PLACED} for c in unplaced)]
             candidate, objections = page_candidate(self.store, s.task, body, declined)
             candidate.pop("left", None)
+        near = len(body.split()) <= PART_WORDS * PART_GRACE
+        if last and near and len(objections) == 1 and objections[0].startswith(TOO_LONG):
+            # A writer cannot count its words: a section a few words over on its last
+            # attempt is kept, since refusing it leaves the section out of the page.
+            objections = []
         if objections:
             self._count_rejection(page)
             left = REJECTIONS - s.rejections[page]
@@ -1239,7 +1249,31 @@ def render_tags(text: str, claims: dict[str, dict]) -> str:
     while (joined := ADJACENT_TAGS.sub(r"[\1, \2]", text)) != text:
         text = joined
     # The wiki closes a sentence and then cites it: "... on glucose. [src: alpha]".
-    return TAG_THEN_STOP.sub(r"\2 \1", CLAIM_TAG.sub(swap, text))
+    return once_per_run(TAG_THEN_STOP.sub(r"\2 \1", CLAIM_TAG.sub(swap, text)))
+
+
+SRC = re.compile(r"[ \t]*\[src: ([^\]]+)\]")
+
+
+def once_per_run(text: str) -> str:
+    """One citation for a run of sentences in a paragraph that cite the same reports,
+    after the last of them. A summary cites one report in every sentence: with a tag
+    on each, the compiled summaries averaged 193 citations where the deployed ones had
+    50. A list item or a table row keeps its own citation, and so does every paragraph.
+    """
+    out = []
+    for line in text.splitlines():
+        marks = list(SRC.finditer(line))
+        if len(marks) > 1 and not line.lstrip().startswith("|") and not LIST_ITEM.match(line):
+            drop = [
+                a
+                for a, b in zip(marks, marks[1:], strict=False)
+                if a.group(1).strip() == b.group(1).strip()
+            ]
+            for m in reversed(drop):
+                line = line[: m.start()] + line[m.end() :]
+        out.append(line)
+    return "\n".join(out)
 
 
 # Where one statement of a tagged draft ends: at its closing punctuation, with any claim
@@ -1327,6 +1361,12 @@ def page_candidate(
         out.append("a heading carries a claim tag; tags go on statements")
     if task.get("part") and headings:
         out.append("this is one section of a longer page: use ### headings inside it, not ##")
+    if task.get("part") and len(body.split()) > PART_WORDS:
+        out.append(
+            f"{TOO_LONG} {len(body.split())} words; a section of a long summary has at "
+            f"most {PART_WORDS}. Give one result once, with every tag that states it, and "
+            "put parallel values in a table"
+        )
     missing = [h for h in task.get("required", []) if h not in headings]
     if missing:
         out.append(f"the page needs these sections: {', '.join('## ' + h for h in missing)}")
@@ -1399,7 +1439,9 @@ def page_candidate(
     passed = {str(d.get("claim", "")).strip() for d in declined}
     if any(not str(d.get("reason", "")).strip() for d in declined):
         out.append("every declined claim needs a reason")
-    undisposed = sorted(set(claims) - set(cited) - passed, key=lambda c: int(c[1:]))
+    # A claim given as context belongs to another section; this one owes it nothing.
+    owed = set(claims) - set(task.get("context", []))
+    undisposed = sorted(owed - set(cited) - passed, key=lambda c: int(c[1:]))
     if undisposed:
         # Named in full: a writer shown fifteen at a time fixes fifteen at a time.
         out.append(

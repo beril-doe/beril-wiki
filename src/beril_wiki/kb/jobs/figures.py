@@ -213,8 +213,22 @@ def jobs(scope: Scope) -> list[Job]:
     return owed
 
 
+def forget_missing(root: Path) -> int:
+    """Drop the placements and state of pages that are gone: a conflict page retired
+    when its tension changed, a concept page merged into another."""
+    gone = 0
+    for rel in (PLACEMENTS, STATE):
+        saved = cards.load_state(root / rel)
+        kept = {key: value for key, value in saved.items() if (root / "wiki" / key).is_file()}
+        if len(kept) != len(saved):
+            gone += len(saved) - len(kept)
+            write_text(root / rel, json.dumps(kept, indent=2, sort_keys=True))
+    return gone
+
+
 def after(scope: Scope, outcomes: dict[str, dict]) -> None:
     """The review queue of pages flagged as needing a chart, as the curator writes it."""
+    forget_missing(scope.root)
     saved = cards.load_state(scope.root / PLACEMENTS)
     flagged = {key: item["csv_flags"] for key, item in saved.items() if item.get("csv_flags")}
     queue = scope.root / "state" / "figures-csv-queue.md"
