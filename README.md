@@ -90,6 +90,7 @@ uv run beril-wiki lint              # free checks on claims, links and the backl
 uv run beril-wiki compile           # an empty wiki: every page and record, each written once
 uv run beril-wiki gather            # merge near-duplicate concepts, add other reports' evidence
 uv run beril-wiki rewrite <page>... --why "reason"   # write named pages again from their claims
+uv run beril-wiki look <summary>... # read a summary against its whole report and correct it
 uv run beril-wiki records           # ask again for the records the wiki still lacks
 uv run beril-wiki status            # whether the newest run is working, on one screen
 ```

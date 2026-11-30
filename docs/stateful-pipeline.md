@@ -30,8 +30,8 @@ Three things, and nothing else:
 wiki (see "Compiling the whole wiki"); once it has finished, the three triggers above
 are again the only ones that follow a report. Three more commands run only when an
 operator starts them, on the pages or records the operator's change concerns (see
-"Rewriting, gathering and missing records"): `rewrite PAGE... --why TEXT`, `gather` and
-`records`.
+"Rewriting, gathering and missing records"): `rewrite PAGE... --why TEXT`, `gather`,
+`look SUMMARY...` and `records`.
 
 Editing a skill, the tools, `wiki.yaml`, the contract or a wiki page schedules nothing.
 `beril-wiki plan --json` prints `{"tasks": []}` after any of them. A rule change reaches
@@ -191,8 +191,8 @@ and when to stop. Each record stage has its own (`wiki-findings`, `wiki-gists`,
 the reviewer's for all of them. A compile adds `wiki-glossary`, `wiki-propose`,
 `wiki-consolidate`, `wiki-route`, `wiki-merge`, `wiki-gather`, `wiki-outline`,
 `wiki-outline-groups` and `wiki-page`, with `wiki-glossary-review`,
-`wiki-consolidate-review`, `wiki-merge-review`, `wiki-outline-review` and
-`wiki-page-review` for their second opinions. A runner sends the skill, then the "Domain Rules" and "Integration
+`wiki-consolidate-review`, `wiki-merge-review`, `wiki-outline-review`,
+`wiki-page-review` and `wiki-report-check` for their second opinions. A runner sends the skill, then the "Domain Rules" and "Integration
 Rules" of `contract/AGENTS.md`, as the agent's instructions. Nothing in a skill names a
 vendor, so the same file drives both harnesses, and editing one changes the next run
 without scheduling any work.
@@ -432,6 +432,15 @@ once, from the reports in `corpus/` and the topic list in `knowledge/topics.json
    every section. Code puts the page together. No session rewrites the page, so a
    refused section leaves the others standing. A section the outline marks as an
    inventory of files and notebooks gets a short paragraph.
+   A long summary then gets a second look. One session is given the whole report and
+   one section of the page, the report first so that the sessions of a page share a
+   cached prefix, and lists up to eight statements that the report as a whole
+   contradicts or supersedes: a state of the work that held at an earlier phase
+   written as the present one, a value the report gives differently elsewhere, a slip
+   of the report repeated as fact, a connective or a count the report does not state.
+   Each faulted section goes through the ordinary section edit, with those objections
+   as its instruction, the writer's model, the gate of `edit_section` and the other
+   vendor's review. A section whose correction is refused keeps its text.
 8. **Records.** Findings, plain summaries, result types and literature labels run per
    report. Links, shared results, conflict pages, topic hubs, the home page, research
    directions, follow-ups, literature context, author pages and figures then run once
@@ -471,6 +480,7 @@ written again.
 ```sh
 uv run beril-wiki rewrite summaries/x__REPORT concepts/y --why "state the reason"
 uv run beril-wiki gather                 # merge near-duplicate concepts, add other reports' evidence
+uv run beril-wiki look summaries/x__REPORT   # read a summary against its whole report, correct it
 uv run beril-wiki records --stages conflicts,hubs   # ask again for what is missing
 ```
 
@@ -485,6 +495,9 @@ it are settled at the end of the run.
 `gather` runs step 6 of a compile on a wiki that exists, routes the long project
 reports again in parts, and prints the pages whose evidence changed (`changed`) and the
 pages that went into another (`removed`). It writes no page: `rewrite` those it names.
+
+`look` gives a summary the second look of step 7 on a wiki that exists. A run reads the
+page as it stands, so a second `look` reads the corrected page.
 
 `records` runs the record stages over the whole wiki for what they still owe: a record
 a reviewer refused twice, a hub that stands as a bare list, a tension with no conflict
@@ -832,9 +845,9 @@ fall from 152 conflict pages to 36.
 Two reviewers of other vendors (GPT-6.2 Sol and Gemini 4 Neon) compared the compiled
 wiki with the deployed one, and the blind judge had scored the summaries of long
 reports 3 to 4 of 10 on fidelity. Their findings led to the outline, the evidence
-steps, the repair round, the conflict and hub changes and the three commands described
-above. The changes were applied to the wiki of the full compile on a scratch copy and
-the result replaced `wiki/`, `knowledge/` and `state/` again.
+steps, the repair round, the second look, the conflict and hub changes and the four
+commands described above. The changes were applied to the wiki of the full compile on a
+scratch copy and the result replaced `wiki/`, `knowledge/` and `state/` again.
 
 | Step | Sessions | Cost | What it did |
 | --- | --- | --- | --- |
@@ -842,7 +855,8 @@ the result replaced `wiki/`, `knowledge/` and `state/` again.
 | `rewrite`, 390 concept and entity pages | 2,675 | USD 113.85 | 385 accepted in the first run and the 5 refused in the second, which also wrote 35 concept pages again under the limit of 60 claims from one report; 62 statements struck |
 | `rewrite`, 49 summaries | 2,221 | USD 87.27 | the 18 summaries of reports over 180 claims by outline, and 31 shorter ones that had lost statements or their lead in review; the two longest written twice |
 | `records` | 670 | USD 15.51 | a conflict page for each of 87 tensions, 15 hubs with 83 links to conflict pages, 62 research directions, 10 plain summaries and 16 result types that had been refused, literature context, figures |
-| Total | 6,036 | USD 235.37 | |
+| `look`, the 18 long summaries | 1,095 | USD 58.21 | 464 section readings beside the whole report, three summaries read twice; 295 found a statement the report as a whole contradicts, 768 objections in all; 240 corrections accepted, 48 refused and 7 declined |
+| Total | 7,131 | USD 293.58 | |
 
 Pilots and one discarded attempt cost a further USD 27.14. Claude reported its costs;
 the Codex share is an API-equivalent estimate.
@@ -859,36 +873,41 @@ the Codex share is an API-equivalent estimate.
 | Links from topic hubs to conflict pages | 131 | 0 | 83 |
 | Topic hubs that are a bare list | 0 | 3 | 0 |
 | Summaries that open with a stock sentence | 0 | 9 | 0 |
-| Citations on a summary, mean | 53 | 207 | 117 |
+| Citations on a summary, mean | 53 | 207 | 118 |
 | Findings with a plain summary | 342 of 342 | 401 of 414 | 411 of 414 |
 | Research directions | 64 | 66 | 62 |
-| Words in summaries; in concept pages | 269,000; 532,000 | 352,000; 383,000 | 324,000; 435,000 |
+| Words in summaries; in concept pages | 269,000; 532,000 | 352,000; 383,000 | 329,000; 435,000 |
 | Claims no page cites | not recorded | 682 | 944, of them 940 descriptions of files, data and methods |
 
 A digest (`discoveries`, `pitfalls`) is not counted as a project report in these rows.
 
-**Blind judging after the rework.** The same judge and method as above, on the pages
-as written by the rework. Each cell is the mean of two judgements, as fidelity,
-coverage, clarity, synthesis.
+**Blind judging after the rework.** The same judge and method as above. Each cell is
+the mean of two judgements, as fidelity, coverage, clarity, synthesis; the deployed
+page was scored again beside each new one, so its figures differ a little between
+rounds. The first three rows were judged before the second look (the first is a digest,
+the next two are short reports), the others after it.
 
 | Summary of | Compile of Nov 24 | After the rework | Deployed | Preferred in both orders |
 | --- | --- | --- | --- | --- |
 | `discoveries` (digest) | 9.5, 9.0, 5.0, 4.0 | 9.0, 10.0, 8.0, 7.5 | 2.5, 9.0, 4.0, 6.5 | new |
 | `ecotype_analysis` | 10.0, 9.5, 8.0, 7.0 | 10.0, 9.0, 8.0, 6.5 | 10.0, 9.0, 7.0, 6.5 | new |
 | `metal_fitness_atlas` | 9.0, 9.0, 8.0, 8.0 | 10.0, 10.0, 8.0, 7.5 | 4.0, 9.0, 6.0, 8.0 | new |
-| `plant_microbiome_ecotypes` | 3.0, 8.0, 4.0, 2.5 | 6.5, 9.0, 7.5, 7.0 | 9.5, 8.5, 4.5, 7.5 | one tie, one deployed |
-| `functional_dark_matter` | not judged | 5.5, 8.0, 7.0, 7.0 | 10.0, 9.0, 5.0, 6.5 | deployed |
-| `microbeatlas_metal_ecology` | not judged | 5.5, 9.0, 8.0, 7.0 | 8.5, 9.0, 5.0, 8.5 | deployed |
-| `ibd_phage_targeting` | 4.0, 9.0, 4.0, 3.5 | 5.0, 9.0, 4.5, 4.5 | 9.5, 9.0, 4.0, 7.5 | deployed |
-| Mean of the seven | | 7.36, 9.14, 7.29, 6.71 | 7.71, 8.93, 5.07, 7.29 | new 3, deployed 3 |
+| `plant_microbiome_ecotypes` (817 claims) | 3.0, 8.0, 4.0, 2.5 | 9.5, 9.5, 7.5, 8.5 | 10.0, 9.0, 5.0, 6.5 | new |
+| `microbeatlas_metal_ecology` (535) | not judged | 8.5, 9.0, 8.0, 8.0 | 8.5, 9.0, 4.5, 6.0 | new |
+| `cf_formulation_design` (421) | not judged | 9.5, 10.0, 7.0, 7.5 | 10.0, 8.5, 6.0, 9.0 | one tie, one new |
+| `adp1_triple_essentiality` (354) | not judged | 9.0, 9.0, 6.5, 7.5 | 9.5, 8.5, 6.0, 8.0 | one each |
+| `functional_dark_matter` (686) | not judged | 8.5, 9.0, 7.0, 7.5 | 10.0, 10.0, 6.0, 9.0 | deployed |
+| `ibd_phage_targeting` (1,909) | 4.0, 9.0, 4.0, 3.5 | 7.5, 9.0, 5.0, 5.5 | 8.5, 8.0, 3.0, 5.5 | one new, one tie |
+| `gene_function_ecological_agora` (1,438) | not judged | 6.5, 9.0, 4.5, 5.0 | 8.5, 9.0, 5.0, 6.5 | deployed |
+| Mean of the ten | | 8.80, 9.35, 6.95, 7.10 | 8.20, 8.90, 5.25, 7.15 | new 5, deployed 2 |
 
-The deployed pages were scored again in this round, so their figures differ a little
-from the table under "Compile pilots". The summaries of the two longest reports were
-written once more after this round (fewer sections, one section for files, a limit of
-900 words a section) and judged again: `ibd_phage_targeting` 5.5, 9.5, 5.0, 4.5 against
-9.5, 8.5, 4.0, 7.5 for the deployed page, and `gene_function_ecological_agora` 4.0, 9.0,
-5.0, 4.5 against 8.5, 9.0, 5.5, 7.5. The judge preferred the deployed page for both, in
-both orders.
+What each step did to a long summary, on fidelity: `plant_microbiome_ecotypes` scored
+3.0 written in the report's order, 6.5 written from the outline, and 9.5 after the
+second look; `ibd_phage_targeting` 4.0, 5.5 and, after two looks, 7.5. The outline
+stopped pages from stating a replaced result as current. What was left needed the
+whole report: a state of the work that held at an earlier phase written as the present
+one, and a slip of the report repeated as fact. Rounds 5 to 11 of the judge's verdicts
+are in `pilots/compile/` beside the earlier ones.
 
 For ten concept pages drawn at random, judged before and after against the claims each
 rests on: fidelity 9.9 before and 9.8 after, clarity 6.6 and 6.3, synthesis 7.5 and
@@ -897,16 +916,10 @@ other reports' claims onto a page did not lower how well it holds to its evidenc
 
 **What the rework did not reach.**
 
-- The summary of a long report is level with the deployed one on coverage and ahead on
-  clarity, and it is still behind on fidelity: 5.5 to 6.5 against 8.5 to 10 on three
-  long reports, and 4 to 5.5 against 8.5 to 9.5 on the two longest, which run over
-  several phases. It no longer states a replaced result as current. What the judge
-  still faults: a state of the work that held at an earlier phase written as the
-  report's present state ("will be verified when Phase 4 starts"), a connective or a
-  count the writer added between two results, and an inconsistency in the report
-  itself that the page repeats without remark. A section writer sees its section's
-  claims, so it cannot tell that the report says otherwise elsewhere; the deployed
-  writer read the whole report.
+- The summaries of the two longest reports, which run over several phases, are still
+  behind the deployed ones on fidelity (7.5 against 8.5, and 6.5 against 8.5) and
+  read as many sections in a row. One look leaves statements whose correction the
+  reviewer refused, and a correction can itself be wrong; a second look helped both.
 - 38 pairs of concept pages share sources and title words and have not been put to a
   merge decision: they came to share sources through `gather`. The next `gather` asks
   about them.
@@ -914,15 +927,16 @@ other reports' claims onto a page did not lower how well it holds to its evidenc
   no page; routing it in parts placed its claims on the pages that exist.
 - An entity page counts a digest as a second report. 56 entity pages exist on that
   count; their writers are told not to present a digest as a second, agreeing report.
+- The 13 other long summaries were given their second look and not judged after it,
+  and the 60 short summaries were not looked at a second time.
 
 ## Not built yet
 
 - Regrouping topics across the whole corpus, and rewriting a hub's prose when its
   membership changes. Membership only grows here; hub prose changes as a section edit.
 - Re-judging a literature label because it is old.
-- A second look at a long summary as a whole, against the whole report: a section
-  writer cannot see that the report states another value for the same quantity
-  elsewhere.
+- A second look does not repeat until a page is clean. One pass is run; an operator
+  runs `look` again on a page that needs it.
 - A merge of concept pages does not rewrite the kept page; `gather` names it and
   `rewrite` writes it.
 - Switching the nightly job. The curator's runtime is not deleted, but its state files

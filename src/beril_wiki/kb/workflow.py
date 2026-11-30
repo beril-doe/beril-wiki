@@ -851,11 +851,27 @@ def brief_edit(
     return "\n".join(lines)
 
 
-def brief_review(candidate: dict, old: str, claims: list[dict], earlier: list[dict] | None) -> str:
+def brief_review(
+    candidate: dict,
+    old: str,
+    claims: list[dict],
+    earlier: list[dict] | None,
+    instruction: str = "",
+) -> str:
     lines = [
         f"Section: {candidate['section']}",
         f"sha of the new text: {candidate['sha']}",
         "",
+        *(
+            [
+                "The editor was given this instruction. A change it asks for, such as saying "
+                "at which phase of the report a statement held, is supported by it:",
+                instruction,
+                "",
+            ]
+            if instruction
+            else []
+        ),
         "OLD TEXT",
         old or "(the section is new)",
         "",
@@ -984,6 +1000,9 @@ def writer_role(task: dict) -> str:
     that does not exist yet has no text to anchor it and goes to the writer, as does
     every other kind of page."""
     kind = task["section"].split("/")[0]
+    if task.get("role"):
+        # A workflow may name the role: a correction against the whole report does.
+        return str(task["role"])
     return "edit" if kind in INTEGRATED and not task.get("new_page") else "write"
 
 
@@ -1035,7 +1054,7 @@ def edit_target(runner: Runner, key: str, task: dict, claims_by_id: dict[str, di
                     f"{key}-review{round_}",
                     "review",
                     review_task,
-                    brief_review(candidate, old, evidence, objections),
+                    brief_review(candidate, old, evidence, objections, task.get("instruction", "")),
                 )
             except Stop as exc:
                 return {"status": "budget", "detail": str(exc)}

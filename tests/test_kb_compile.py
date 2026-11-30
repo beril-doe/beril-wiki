@@ -660,3 +660,37 @@ def test_a_link_goes_back_where_it_stood_among_repeated_words():
     # A line that no longer holds the words that many times is left alone.
     short = "Yield differed. [src: alpha]"
     assert compiler.relinked(short, short, draft, {"concepts/x"}) == short
+
+
+def test_a_second_look_reads_evidence_sections_and_puts_the_report_first(root: Path):
+    """The checker is given the whole report before the section, so the sessions of one
+    page share their prefix, and it is not asked about sections that state no evidence."""
+    from beril_wiki.kb import look
+    from beril_wiki.kb.workflow import writer_role
+
+    compiler.compile_corpus(root, config(), launch=Script(), records=False)
+    store = Store(root)
+    page = store.page_path("summaries/alpha__REPORT")
+    long = "Strain A reached 0.42 g/g on glucose in every one of the cultures tested. " * 8
+    page.write_text(
+        page.read_text(encoding="utf-8")
+        + f"\n## Results in detail\n\n{long}[src: alpha]\n\n## Slots Into\n\n{long}\n",
+        encoding="utf-8",
+    )
+    sections = look.sections_of(store, "summaries/alpha__REPORT")
+    assert [s for s, _ in sections] == ["summaries/alpha__REPORT#results-in-detail"]
+    text = look.brief(*sections[0], "Alpha", "THE REPORT")
+    assert text.index("THE REPORT") < text.index("SECTION\n")
+    # A correction's editor lists the claims of the sentences it changed; the section
+    # keeps the links it had.
+    anchor = "key-findings"
+    had = look.section_claims(store, f"summaries/alpha__REPORT#{anchor}")
+    assert len(had) == 3
+    sidecar = store.sidecar("summaries/alpha__REPORT")
+    sidecar["sections"][anchor]["claims"] = {"alpha:n0": "edit"}
+    store.write_sidecar("summaries/alpha__REPORT", sidecar)
+    look.keep_links(store, f"summaries/alpha__REPORT#{anchor}", had)
+    assert look.section_claims(store, f"summaries/alpha__REPORT#{anchor}") == had
+    # A correction goes to the writer's model, not the cheaper editor's.
+    assert writer_role({"section": sections[0][0], "role": "write"}) == "write"
+    assert writer_role({"section": sections[0][0]}) == "edit"

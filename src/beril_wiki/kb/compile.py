@@ -2692,6 +2692,22 @@ def _compile(
         summary["links_removed"] = unlink_missing(store, done)
         write_topic_state(store, listed_pages)
         record_sources(runner, sources)
+    # A long report's summary is read once more, section by section, beside the whole
+    # report: its writers each saw one part of it.
+    from beril_wiki.kb import look
+
+    long_ones = sorted(
+        o["page"]
+        for o in outcomes
+        if o["status"] == "accepted"
+        and o["page"].startswith("summaries/")
+        and o["claims"] > SECTIONED
+    )
+    runner.stage("long summaries read against their reports")
+    looked, _, _ = look.read_and_correct(runner, long_ones)
+    summary["second_look"] = {k: v for k, v in looked.items() if k != "sections_edited"}
+    if looked.get("unsettled"):
+        return runner.finish("stopped", **summary, reason=looked["unsettled"])
     if not records:
         # Left open, so the same command without --pages-only goes on to the records.
         return runner.finish(

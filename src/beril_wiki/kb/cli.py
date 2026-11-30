@@ -13,10 +13,11 @@
     beril-wiki rewrite PAGE... --why      write named pages again from their claims
     beril-wiki records [--stages A,B]     ask again for the records the wiki still lacks
     beril-wiki gather                     merge near-duplicate concepts, add other reports' evidence
+    beril-wiki look SUMMARY...            check summaries against their whole reports, correct them
     beril-wiki runs                       past runs with their spend
 
-Only ingest, revise, refresh, rewrite, records, gather and compile call a model, and each stops at
-``--max-tokens`` or ``--max-usd``.
+Only ingest, revise, refresh, rewrite, records, gather, look and compile call a model,
+and each stops at ``--max-tokens`` or ``--max-usd``.
 """
 
 from __future__ import annotations
@@ -205,6 +206,17 @@ def cmd_gather(args: argparse.Namespace) -> int:
     return 0 if result["status"] == "done" else 2
 
 
+def cmd_look(args: argparse.Namespace) -> int:
+    from beril_wiki.kb import look, workflow
+
+    try:
+        result = look.look(args.root, args.pages, config_from(args))
+    except workflow.Stop as exc:
+        raise SystemExit(f"look: {exc}") from None
+    print(json.dumps(result, ensure_ascii=False, indent=None if args.json else 1))
+    return 0 if result["status"] == "done" else 2
+
+
 def cmd_runs(args: argparse.Namespace) -> int:
     runs = args.root / ".agentic" / "runs"
     for path in sorted(runs.glob("*/run.json")) if runs.is_dir() else []:
@@ -355,6 +367,16 @@ def main(argv: list[str] | None = None) -> int:
     )
     model_flags(p)
     p.set_defaults(run=cmd_gather)
+
+    p = sub.add_parser("look", help="check summaries against their whole reports")
+    p.add_argument("pages", nargs="+", help="summary page ids, such as summaries/x__REPORT")
+    p.add_argument(
+        "--quota-wait",
+        type=float,
+        help="seconds to keep waiting when a vendor is out of quota (default: stop at once)",
+    )
+    model_flags(p)
+    p.set_defaults(run=cmd_look)
 
     p = sub.add_parser("records", help="ask again for the records the wiki still lacks")
     p.add_argument("--stages", default="", help="record stages, comma separated (default: all)")
