@@ -15,11 +15,11 @@ Mycobacterium tuberculosis (strain H37Rv) has 44 AMR clusters, 40 of them access
 
 ## Literature coverage
 
-M. tuberculosis H37Rv has 9,079 papers in PaperBLAST. [src: paperblast_explorer] The top 3 bacteria there are all well-known pathogens or model organisms: M. tuberculosis H37Rv, E. coli K-12 (8,860 papers) and P. aeruginosa PAO1 (5,928 papers). [src: paperblast_explorer] See [[entities/pseudomonas-aeruginosa-pao1]] and [[concepts/literature-coverage-bias-and-text-mining-limits]].
+M. tuberculosis H37Rv has 9,079 papers in PaperBLAST. The top 3 bacteria there are all well-known pathogens or model organisms: M. tuberculosis H37Rv, E. coli K-12 (8,860 papers) and P. aeruginosa PAO1 (5,928 papers). [src: paperblast_explorer] See [[entities/pseudomonas-aeruginosa-pao1]] and [[concepts/literature-coverage-bias-and-text-mining-limits]].
 
 ## Dark gene covering set
 
-In the extended dark gene covering set, M. tuberculosis ranks #6 and is the first Actinomycetota. [src: discoveries] H37Rv contributes 131 new ortholog groups (OGs) from Actinomycetota. [src: functional_dark_matter] The same report lists it among 16 non-Fitness-Browser organisms selected. [src: functional_dark_matter] See [[concepts/organism-selection-and-taxonomic-coverage-bias-for-experimental-characterization-of-dark-genes]].
+In the extended dark gene covering set, M. tuberculosis ranks #6 and is the first Actinomycetota. [src: discoveries] H37Rv contributes 131 new ortholog groups (OGs) from Actinomycetota. The same report lists it among 16 non-Fitness-Browser organisms selected. [src: functional_dark_matter] See [[concepts/organism-selection-and-taxonomic-coverage-bias-for-experimental-characterization-of-dark-genes]].
 
 ## Marker-cohort misclassification
 
@@ -27,4 +27,4 @@ The refined plant-microbiome marker cohorts misclassified M. tuberculosis, a neu
 
 ## Metabolic model and thermodynamics
 
-The H37Rv model is listed as Actinobacteria with a GramPos template, 879 genes and 1,150 reactions. Its growth is 0.5000. [src: thermodynamic_impact] In the thermodynamics-based metabolic flux analysis (TMFA) impact table, 797 of 1,150 reactions were constrained. The table reports 0 flux-changed, 0 newly blocked, 0 newly active and 0 reversed reactions. It also reports 0 Marvin-versus-OPAM2 differences. This is a null result for this organism. [src: thermodynamic_impact] See [[concepts/effect-of-pka-source-on-flux-predictions-across-diverse-organisms]].
+The H37Rv model is listed as Actinobacteria with a GramPos template, 879 genes and 1,150 reactions. Its growth is 0.5000. In the thermodynamics-based metabolic flux analysis (TMFA) impact table, 797 of 1,150 reactions were constrained. The table reports 0 flux-changed, 0 newly blocked, 0 newly active and 0 reversed reactions. It also reports 0 Marvin-versus-OPAM2 differences. This is a null result for this organism. [src: thermodynamic_impact] See [[concepts/effect-of-pka-source-on-flux-predictions-across-diverse-organisms]].

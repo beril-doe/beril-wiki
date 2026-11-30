@@ -1,20 +1,6 @@
 {
  "sections": {
-  "codon-usage-bias-as-the-proposed-next-feature": {
-   "claims": {
-    "genotype_to_phenotype_enigma:n298": "edit",
-    "genotype_to_phenotype_enigma:n432": "edit",
-    "genotype_to_phenotype_enigma:n433": "edit",
-    "genotype_to_phenotype_enigma:n434": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "evidence-for-non-predictability": {
+  "direct-test-enigma-growth-parameters": {
    "claims": {
     "genotype_to_phenotype_enigma:n101": "edit",
     "genotype_to_phenotype_enigma:n147": "edit",
@@ -23,61 +9,72 @@
     "genotype_to_phenotype_enigma:n150": "edit",
     "genotype_to_phenotype_enigma:n151": "edit",
     "genotype_to_phenotype_enigma:n152": "edit",
-    "genotype_to_phenotype_enigma:n153": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "features-that-were-not-tested": {
-   "claims": {
-    "genotype_to_phenotype_enigma:n147": "edit",
-    "genotype_to_phenotype_enigma:n156": "edit",
+    "genotype_to_phenotype_enigma:n153": "edit",
     "genotype_to_phenotype_enigma:n226": "edit",
     "genotype_to_phenotype_enigma:n227": "edit",
-    "genotype_to_phenotype_enigma:n228": "edit",
-    "genotype_to_phenotype_enigma:n229": "edit",
-    "genotype_to_phenotype_enigma:n230": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "lead": {
-   "claims": {
     "genotype_to_phenotype_enigma:n284": "edit",
     "genotype_to_phenotype_enigma:n295": "edit",
     "genotype_to_phenotype_enigma:n7": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "tensions": {
+  "features-not-yet-tried": {
    "claims": {
-    "genotype_to_phenotype_enigma:n147": "edit",
+    "genotype_to_phenotype_enigma:n156": "edit",
     "genotype_to_phenotype_enigma:n226": "edit",
     "genotype_to_phenotype_enigma:n227": "edit",
+    "genotype_to_phenotype_enigma:n228": "edit",
+    "genotype_to_phenotype_enigma:n229": "edit",
+    "genotype_to_phenotype_enigma:n230": "edit",
+    "genotype_to_phenotype_enigma:n298": "edit",
+    "genotype_to_phenotype_enigma:n432": "edit",
+    "genotype_to_phenotype_enigma:n433": "edit",
+    "genotype_to_phenotype_enigma:n434": "edit",
     "pitfalls:n518": "edit",
     "pitfalls:n520": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "why-the-report-calls-it-biological": {
+  "lead": {
+   "claims": {
+    "genotype_to_phenotype_enigma:n101": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "related-evidence-from-other-projects": {
+   "claims": {
+    "adp1_triple_essentiality:n121": "edit",
+    "adp1_triple_essentiality:n157": "edit",
+    "adp1_triple_essentiality:n184": "edit",
+    "adp1_triple_essentiality:n187": "edit",
+    "cf_formulation_design:n87": "edit",
+    "metal_cross_resistance:n80": "edit",
+    "metal_fitness_atlas:n101": "edit",
+    "metal_fitness_atlas:n111": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "why-gene-content-may-fail": {
    "claims": {
     "genotype_to_phenotype_enigma:n154": "edit",
     "genotype_to_phenotype_enigma:n155": "edit",
@@ -86,9 +83,9 @@
     "genotype_to_phenotype_enigma:n8": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

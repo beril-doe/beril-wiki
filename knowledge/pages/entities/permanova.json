@@ -1,6 +1,24 @@
 {
  "sections": {
-  "examples-across-projects": {
+  "how-the-test-was-used": {
+   "claims": {
+    "harvard_forest_warming:n11": "edit",
+    "lignin_community_enrichment:n78": "edit",
+    "neon_mag_functional_discovery:n139": "edit",
+    "plant_microbiome_ecotypes:n1": "edit",
+    "plant_microbiome_ecotypes:n267": "edit",
+    "plant_microbiome_ecotypes:n268": "edit",
+    "prophage_ecology:n11": "edit",
+    "pseudomonas_carbon_ecology:n68": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "results-by-project": {
    "claims": {
     "comprehensive_metal_ecology:n337": "edit",
     "comprehensive_metal_ecology:n338": "edit",
@@ -23,7 +41,7 @@
     "harvard_forest_warming:n21": "edit",
     "harvard_forest_warming:n22": "edit",
     "harvard_forest_warming:n23": "edit",
-    "lignin_community_enrichment:n78": "edit",
+    "lignin_community_enrichment:n45": "edit",
     "lignin_community_enrichment:n79": "edit",
     "lignin_community_enrichment:n80": "edit",
     "lignin_community_enrichment:n81": "edit",
@@ -36,62 +54,9 @@
     "neon_mag_functional_discovery:n35": "edit",
     "neon_mag_functional_discovery:n36": "edit",
     "neon_mag_functional_discovery:n37": "edit",
-    "prophage_ecology:n11": "edit",
-    "prophage_ecology:n12": "edit",
-    "prophage_ecology:n13": "edit",
-    "prophage_ecology:n14": "edit",
-    "pseudomonas_carbon_ecology:n16": "edit",
-    "pseudomonas_carbon_ecology:n68": "edit",
-    "pseudomonas_carbon_ecology:n99": "edit",
-    "soil_metal_functional_genomics:n15": "edit",
-    "soil_metal_functional_genomics:n16": "edit",
-    "soil_metal_functional_genomics:n28": "edit",
-    "soil_metal_functional_genomics:n7": "edit",
-    "soil_metal_functional_genomics:n9": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "key-facts": {
-   "claims": {
-    "lignin_community_enrichment:n45": "edit",
-    "neon_mag_functional_discovery:n37": "edit",
-    "prophage_ecology:n11": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "lead": {
-   "claims": {
-    "enigma_sso_asv_ecology:n18": "edit",
-    "harvard_forest_warming:n11": "edit",
-    "neon_mag_functional_discovery:n24": "edit",
-    "neon_mag_functional_discovery:n37": "edit",
-    "plant_microbiome_ecotypes:n276": "edit",
-    "plant_microbiome_ecotypes:n327": "edit",
-    "soil_metal_functional_genomics:n15": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "plant-compartments-location-versus-dispersion": {
-   "claims": {
     "plant_microbiome_ecotypes:n1": "edit",
     "plant_microbiome_ecotypes:n2": "edit",
     "plant_microbiome_ecotypes:n266": "edit",
-    "plant_microbiome_ecotypes:n267": "edit",
     "plant_microbiome_ecotypes:n268": "edit",
     "plant_microbiome_ecotypes:n269": "edit",
     "plant_microbiome_ecotypes:n270": "edit",
@@ -103,33 +68,31 @@
     "plant_microbiome_ecotypes:n343": "edit",
     "plant_microbiome_ecotypes:n5": "edit",
     "plant_microbiome_ecotypes:n534": "edit",
+    "plant_microbiome_ecotypes:n537": "edit",
     "plant_microbiome_ecotypes:n548": "edit",
+    "plant_microbiome_ecotypes:n549": "edit",
     "plant_microbiome_ecotypes:n570": "edit",
     "plant_microbiome_ecotypes:n575": "edit",
-    "plant_microbiome_ecotypes:n6": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "tensions": {
-   "claims": {
-    "enigma_sso_asv_ecology:n19": "edit",
-    "enigma_sso_asv_ecology:n74": "edit",
-    "plant_microbiome_ecotypes:n266": "edit",
-    "plant_microbiome_ecotypes:n268": "edit",
-    "plant_microbiome_ecotypes:n276": "edit",
+    "plant_microbiome_ecotypes:n576": "edit",
+    "plant_microbiome_ecotypes:n6": "edit",
+    "prophage_ecology:n11": "edit",
+    "prophage_ecology:n12": "edit",
+    "prophage_ecology:n13": "edit",
+    "prophage_ecology:n14": "edit",
+    "prophage_ecology:n150": "edit",
+    "pseudomonas_carbon_ecology:n16": "edit",
+    "pseudomonas_carbon_ecology:n68": "edit",
+    "pseudomonas_carbon_ecology:n99": "edit",
     "soil_metal_functional_genomics:n15": "edit",
     "soil_metal_functional_genomics:n16": "edit",
+    "soil_metal_functional_genomics:n28": "edit",
+    "soil_metal_functional_genomics:n7": "edit",
     "soil_metal_functional_genomics:n9": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

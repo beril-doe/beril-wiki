@@ -34,7 +34,7 @@ The discoveries digest gives the same results rounded: anchor_deep 56% (was 11%)
 
 ## Proposed reuse
 
-The bacillota_b_subsurface_accessory report proposes this triple-signal pattern as a reusable KBase Data Lakehouse method for cases where KEGG KO assignment is unreliable. [src: bacillota_b_subsurface_accessory] The report says it applies across the pangenome whenever iron-reduction or extracellular-electron-transfer questions arise. [src: bacillota_b_subsurface_accessory] This is a proposal from one re-analysis.
+The bacillota_b_subsurface_accessory report proposes this triple-signal pattern as a reusable KBase Data Lakehouse method for cases where KEGG KO assignment is unreliable. The report says it applies across the pangenome whenever iron-reduction or extracellular-electron-transfer questions arise. [src: bacillota_b_subsurface_accessory] This is a proposal from one re-analysis.
 
 ## Related pages
 

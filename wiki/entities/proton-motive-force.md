@@ -6,7 +6,7 @@ aliases: ["PMF"]
 ---
 # Proton motive force
 
-Proton motive force (PMF) is the energy source that efflux pumps and flagella are said to share. [src: amr_cofitness_networks] It is proposed as the reason efflux genes show cofitness with flagellar genes. [src: amr_cofitness_networks] The support is interpretive, and shared dispensability could produce the same signal. [src: amr_cofitness_networks]
+Proton motive force (PMF) is the energy source that efflux pumps and flagella are said to share. It is proposed as the reason efflux genes show cofitness with flagellar genes. The support is interpretive, and shared dispensability could produce the same signal. [src: amr_cofitness_networks]
 
 ## Key facts
 
@@ -15,6 +15,6 @@ Proton motive force (PMF) is the energy source that efflux pumps and flagella ar
 
 ## Proposed role in efflux–flagellar cofitness
 
-The PMF competition model would explain why efflux genes correlate with flagellar genes, since both use PMF. [src: amr_cofitness_networks] This links [[entities/efflux-pumps]] to [[entities/flagellar-motility-genes]]. [src: amr_cofitness_networks]
+The PMF competition model would explain why efflux genes correlate with flagellar genes, since both use PMF. This links [[entities/efflux-pumps]] to [[entities/flagellar-motility-genes]]. [src: amr_cofitness_networks]
 
 Caveat: shared dispensability could produce the same signal, so the cofitness pattern does not by itself favour the PMF model. [src: amr_cofitness_networks] See [[concepts/shared-dispensability-as-a-confound-in-cofitness-enrichment]]. Related context is in [[summaries/amr_cofitness_networks__REPORT]] and [[summaries/discoveries]].

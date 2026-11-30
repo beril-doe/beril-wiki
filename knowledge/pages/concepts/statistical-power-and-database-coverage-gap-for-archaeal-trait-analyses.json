@@ -1,49 +1,24 @@
 {
  "sections": {
-  "coverage-of-archaea-in-the-data": {
-   "claims": {
-    "gene_function_ecological_agora:n308": "edit",
-    "gene_function_ecological_agora:n724": "edit",
-    "microbeatlas_metal_ecology:n269": "edit",
-    "microbeatlas_metal_ecology:n271": "edit",
-    "microbeatlas_metal_ecology:n522": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
   "lead": {
    "claims": {
-    "gene_function_ecological_agora:n308": "edit",
-    "microbeatlas_metal_ecology:n268": "edit",
+    "comprehensive_metal_ecology:n6": "edit",
+    "comprehensive_metal_ecology:n7": "edit",
     "microbeatlas_metal_ecology:n269": "edit",
-    "microbeatlas_metal_ecology:n523": "edit",
-    "microbeatlas_metal_ecology:n534": "edit"
+    "microbeatlas_metal_ecology:n534": "edit",
+    "microbeatlas_metal_ecology:n62": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "power-of-the-archaeal-pgls": {
+  "power-analysis": {
    "claims": {
-    "microbeatlas_metal_ecology:n266": "edit",
     "microbeatlas_metal_ecology:n267": "edit",
-    "microbeatlas_metal_ecology:n268": "edit",
-    "microbeatlas_metal_ecology:n270": "edit",
-    "microbeatlas_metal_ecology:n272": "edit",
-    "microbeatlas_metal_ecology:n273": "edit",
     "microbeatlas_metal_ecology:n470": "edit",
-    "microbeatlas_metal_ecology:n516": "edit",
-    "microbeatlas_metal_ecology:n518": "edit",
-    "microbeatlas_metal_ecology:n519": "edit",
-    "microbeatlas_metal_ecology:n520": "edit",
-    "microbeatlas_metal_ecology:n521": "edit",
     "microbeatlas_metal_ecology:n523": "edit",
     "microbeatlas_metal_ecology:n525": "edit",
     "microbeatlas_metal_ecology:n526": "edit",
@@ -53,48 +28,84 @@
     "microbeatlas_metal_ecology:n530": "edit",
     "microbeatlas_metal_ecology:n531": "edit",
     "microbeatlas_metal_ecology:n532": "edit",
-    "microbeatlas_metal_ecology:n533": "edit",
-    "microbeatlas_metal_ecology:n534": "edit",
-    "microbeatlas_metal_ecology:n541": "edit",
-    "microbeatlas_metal_ecology:n61": "edit",
-    "microbeatlas_metal_ecology:n62": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "tensions": {
-   "claims": {
-    "microbeatlas_metal_ecology:n273": "edit",
-    "microbeatlas_metal_ecology:n527": "edit",
     "microbeatlas_metal_ecology:n533": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "what-the-archaeal-data-still-show": {
+  "sampling-bias-toward-cultured-lineages": {
+   "claims": {
+    "alphafold_msa_annotation:n28": "edit",
+    "bacdive_metal_validation:n56": "edit",
+    "bacdive_metal_validation:n64": "edit",
+    "enigma_sso_asv_ecology:n148": "edit",
+    "essential_genome:n70": "edit",
+    "gene_function_ecological_agora:n308": "edit",
+    "gene_function_ecological_agora:n724": "edit",
+    "lab_field_ecology:n20": "edit",
+    "microbeatlas_metal_ecology:n271": "edit",
+    "microbeatlas_metal_ecology:n522": "edit",
+    "neon_mag_functional_discovery:n245": "edit",
+    "phage_defense_arsenal:n134": "edit",
+    "plant_microbiome_ecotypes:n191": "edit",
+    "truly_dark_genes:n133": "edit",
+    "truly_dark_genes:n72": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "the-archaeal-tests-that-were-run": {
+   "claims": {
+    "comprehensive_metal_ecology:n370": "edit",
+    "comprehensive_metal_ecology:n378": "edit",
+    "comprehensive_metal_ecology:n6": "edit",
+    "comprehensive_metal_ecology:n7": "edit",
+    "microbeatlas_metal_ecology:n266": "edit",
+    "microbeatlas_metal_ecology:n268": "edit",
+    "microbeatlas_metal_ecology:n270": "edit",
+    "microbeatlas_metal_ecology:n272": "edit",
+    "microbeatlas_metal_ecology:n516": "edit",
+    "microbeatlas_metal_ecology:n518": "edit",
+    "microbeatlas_metal_ecology:n519": "edit",
+    "microbeatlas_metal_ecology:n520": "edit",
+    "microbeatlas_metal_ecology:n521": "edit",
+    "microbeatlas_metal_ecology:n534": "edit",
+    "microbeatlas_metal_ecology:n541": "edit",
+    "microbeatlas_metal_ecology:n61": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "what-the-data-can-support": {
    "claims": {
     "microbeatlas_metal_ecology:n16": "edit",
     "microbeatlas_metal_ecology:n18": "edit",
+    "microbeatlas_metal_ecology:n188": "edit",
     "microbeatlas_metal_ecology:n20": "edit",
     "microbeatlas_metal_ecology:n24": "edit",
     "microbeatlas_metal_ecology:n241": "edit",
     "microbeatlas_metal_ecology:n242": "edit",
     "microbeatlas_metal_ecology:n243": "edit",
+    "microbeatlas_metal_ecology:n244": "edit",
     "microbeatlas_metal_ecology:n513": "edit",
     "microbeatlas_metal_ecology:n515": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

@@ -16,7 +16,7 @@ Distance-decay (also called distance decay of similarity) is a biogeographic pat
 
 ## Sediment communities at meter scale
 
-Sediment-associated microbial communities across the 9 SSO wells (3×3 grid, ~6 m span) show significant distance-decay of similarity (Mantel test: Spearman ρ = 0.323, p = 0.029, 9,999 permutations). [src: enigma_sso_asv_ecology] The same analysis reported mean Bray-Curtis = 0.747. [src: enigma_sso_asv_ecology] See [[entities/mantel-test]] and [[summaries/enigma_sso_asv_ecology__REPORT]].
+Sediment-associated microbial communities across the 9 SSO wells (3×3 grid, ~6 m span) show significant distance-decay of similarity (Mantel test: Spearman ρ = 0.323, p = 0.029, 9,999 permutations). The same analysis reported mean Bray-Curtis = 0.747. [src: enigma_sso_asv_ecology] See [[entities/mantel-test]] and [[summaries/enigma_sso_asv_ecology__REPORT]].
 
 ## Embedding distance across genomes
 
@@ -31,8 +31,8 @@ The gradient differs by source:
 
 The report quantifies the geographic signal as 3.4x for environmental and 2.0x for human-associated samples. [src: env_embedding_explorer]
 
-The relationship is strongest below 2,000 km and plateaus above 5,000 km. [src: env_embedding_explorer] The report suggests the embeddings capture spatially autocorrelated local conditions (climate, vegetation, land use). [src: env_embedding_explorer] It also suggests they capture environmental features more than raw distance. [src: env_embedding_explorer]
+The relationship is strongest below 2,000 km and plateaus above 5,000 km. The report suggests the embeddings capture spatially autocorrelated local conditions (climate, vegetation, land use). It also suggests they capture environmental features more than raw distance. [src: env_embedding_explorer]
 
 ## Interpretation (the report's, not tested here)
 
-The report finds the stronger decay in environmental samples consistent with environmental selection. [src: env_embedding_explorer] It reads the weaker decay in human-associated samples as echoing the idea that dispersal limitation generates stronger geographic patterns than deterministic selection alone. [src: env_embedding_explorer] See also [[summaries/env_embedding_explorer__REPORT]].
+The report finds the stronger decay in environmental samples consistent with environmental selection. It reads the weaker decay in human-associated samples as echoing the idea that dispersal limitation generates stronger geographic patterns than deterministic selection alone. [src: env_embedding_explorer] See also [[summaries/env_embedding_explorer__REPORT]].

@@ -11,9 +11,11 @@
     "env_embedding_explorer:n129": "edit",
     "env_embedding_explorer:n131": "edit",
     "env_embedding_explorer:n35": "edit",
-    "env_embedding_explorer:n4": "edit",
     "env_embedding_explorer:n45": "edit",
+    "env_embedding_explorer:n49": "edit",
+    "env_embedding_explorer:n5": "edit",
     "env_embedding_explorer:n63": "edit",
+    "env_embedding_explorer:n64": "edit",
     "env_embedding_explorer:n95": "edit",
     "env_embedding_explorer:n96": "edit",
     "env_embedding_explorer:n97": "edit",
@@ -21,9 +23,9 @@
     "env_embedding_explorer:n99": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-015826-e61df2-rewrite-3199be7fdd",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -33,7 +35,14 @@
     "env_embedding_explorer:n10": "edit",
     "env_embedding_explorer:n102": "edit",
     "env_embedding_explorer:n103": "edit",
+    "env_embedding_explorer:n104": "edit",
+    "env_embedding_explorer:n105": "edit",
+    "env_embedding_explorer:n106": "edit",
+    "env_embedding_explorer:n107": "edit",
+    "env_embedding_explorer:n108": "edit",
+    "env_embedding_explorer:n109": "edit",
     "env_embedding_explorer:n11": "edit",
+    "env_embedding_explorer:n110": "edit",
     "env_embedding_explorer:n12": "edit",
     "env_embedding_explorer:n127": "edit",
     "env_embedding_explorer:n13": "edit",
@@ -116,42 +125,31 @@
     "env_embedding_explorer:n94": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-015826-e61df2-rewrite-3199be7fdd",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "lead": {
    "claims": {
     "env_embedding_explorer:n1": "edit",
+    "env_embedding_explorer:n10": "edit",
+    "env_embedding_explorer:n11": "edit",
+    "env_embedding_explorer:n12": "edit",
+    "env_embedding_explorer:n13": "edit",
+    "env_embedding_explorer:n14": "edit",
+    "env_embedding_explorer:n15": "edit",
     "env_embedding_explorer:n2": "edit",
-    "env_embedding_explorer:n5": "edit",
-    "env_embedding_explorer:n91": "edit"
+    "env_embedding_explorer:n7": "edit",
+    "env_embedding_explorer:n9": "edit",
+    "env_embedding_explorer:n91": "edit",
+    "env_embedding_explorer:n92": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "slots-into": {
-   "claims": {
-    "env_embedding_explorer:n1": "edit",
-    "env_embedding_explorer:n17": "edit",
-    "env_embedding_explorer:n2": "edit",
-    "env_embedding_explorer:n29": "edit",
-    "env_embedding_explorer:n54": "edit",
-    "env_embedding_explorer:n62": "edit",
-    "env_embedding_explorer:n69": "edit",
-    "env_embedding_explorer:n78": "edit",
-    "env_embedding_explorer:n79": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-015826-e61df2-rewrite-3199be7fdd",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

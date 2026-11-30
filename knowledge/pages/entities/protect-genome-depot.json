@@ -1,9 +1,39 @@
 {
  "sections": {
-  "annotation-and-query-caveats": {
+  "key-facts": {
    "claims": {
-    "cf_formulation_design:n268": "edit",
-    "cf_formulation_design:n275": "edit",
+    "berdl_data_atlas:n10": "edit",
+    "berdl_data_atlas:n142": "edit",
+    "berdl_data_atlas:n156": "edit",
+    "berdl_data_atlas:n205": "edit",
+    "berdl_data_atlas:n34": "edit",
+    "berdl_data_atlas:n96": "edit",
+    "cf_formulation_design:n427": "edit",
+    "discoveries:n168": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "berdl_data_atlas:n164": "edit",
+    "berdl_data_atlas:n205": "edit",
+    "berdl_data_atlas:n62": "edit",
+    "cf_formulation_design:n271": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "pitfalls": {
+   "claims": {
     "cf_formulation_design:n280": "edit",
     "pitfalls:n534": "edit",
     "pitfalls:n535": "edit",
@@ -11,75 +41,58 @@
     "pitfalls:n617": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "key-facts": {
+  "platform-reuse": {
    "claims": {
-    "berdl_data_atlas:n205": "edit",
-    "berdl_data_atlas:n96": "edit",
-    "cf_formulation_design:n425": "edit",
-    "cf_formulation_design:n427": "edit",
-    "discoveries:n168": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "lead": {
-   "claims": {
-    "berdl_data_atlas:n205": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "place-in-the-platform": {
-   "claims": {
-    "berdl_data_atlas:n10": "edit",
-    "berdl_data_atlas:n142": "edit",
-    "berdl_data_atlas:n156": "edit",
     "berdl_data_atlas:n164": "edit",
     "berdl_data_atlas:n20": "edit",
-    "berdl_data_atlas:n34": "edit",
     "berdl_data_atlas:n62": "edit",
     "berdl_data_atlas:n68": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "the-protect-cystic-fibrosis-isolate-collection": {
+  "protect-cf-synbiotic-cocktail-study-data": {
    "claims": {
     "cf_formulation_design:n25": "edit",
+    "cf_formulation_design:n267": "edit",
+    "cf_formulation_design:n268": "edit",
+    "cf_formulation_design:n271": "edit",
+    "cf_formulation_design:n272": "edit",
+    "cf_formulation_design:n273": "edit",
+    "cf_formulation_design:n274": "edit",
+    "cf_formulation_design:n275": "edit",
+    "cf_formulation_design:n276": "edit",
+    "cf_formulation_design:n277": "edit",
     "cf_formulation_design:n28": "edit",
+    "cf_formulation_design:n286": "edit",
     "cf_formulation_design:n29": "edit",
     "cf_formulation_design:n3": "edit",
     "cf_formulation_design:n30": "edit",
     "cf_formulation_design:n31": "edit",
     "cf_formulation_design:n32": "edit",
+    "cf_formulation_design:n321": "edit",
+    "cf_formulation_design:n322": "edit",
     "cf_formulation_design:n34": "edit",
     "cf_formulation_design:n39": "edit",
     "cf_formulation_design:n40": "edit",
     "cf_formulation_design:n41": "edit",
-    "cf_formulation_design:n42": "edit"
+    "cf_formulation_design:n42": "edit",
+    "cf_formulation_design:n425": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

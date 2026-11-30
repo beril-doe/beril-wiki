@@ -22,12 +22,14 @@
     "amr_strain_variation:n7": "edit",
     "amr_strain_variation:n8": "edit",
     "discoveries:n248": "edit",
-    "discoveries:n249": "edit"
+    "discoveries:n249": "edit",
+    "microbeatlas_metal_ecology:n469": "edit",
+    "prophage_amr_comobilization:n71": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -52,31 +54,40 @@
     "cazyme_pangenome_ecology:n83": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "environmental-versus-phylogenetic-structuring": {
+  "environment-versus-phylogeny": {
    "claims": {
+    "amr_environmental_resistome:n85": "edit",
     "discoveries:n302": "edit",
     "discoveries:n303": "edit",
     "discoveries:n603": "edit",
+    "ecotype_analysis:n14": "edit",
+    "ecotype_analysis:n9": "edit",
+    "ecotype_env_reanalysis:n1": "edit",
+    "env_embedding_explorer:n78": "edit",
+    "essential_metabolome:n82": "edit",
+    "gene_function_ecological_agora:n1095": "edit",
+    "gene_function_ecological_agora:n1096": "edit",
     "gene_function_ecological_agora:n1099": "edit",
     "gene_function_ecological_agora:n1100": "edit",
     "gene_function_ecological_agora:n1101": "edit",
     "gene_function_ecological_agora:n1102": "edit",
     "gene_function_ecological_agora:n1103": "edit",
+    "gene_function_ecological_agora:n1105": "edit",
     "gene_function_ecological_agora:n1106": "edit",
     "gene_function_ecological_agora:n1107": "edit",
     "gene_function_ecological_agora:n1108": "edit",
+    "gene_function_ecological_agora:n1109": "edit",
     "gene_function_ecological_agora:n1110": "edit",
+    "gene_function_ecological_agora:n1111": "edit",
+    "gene_function_ecological_agora:n1112": "edit",
     "pangenome_openness:n0": "edit",
     "pangenome_openness:n1": "edit",
-    "pangenome_openness:n11": "edit",
-    "pangenome_openness:n13": "edit",
-    "pangenome_openness:n14": "edit",
     "pangenome_openness:n15": "edit",
     "pangenome_openness:n16": "edit",
     "pangenome_openness:n17": "edit",
@@ -87,62 +98,54 @@
     "pangenome_openness:n7": "edit",
     "pangenome_openness:n9": "edit",
     "pathway_capability_dependency:n143": "edit",
-    "pathway_capability_dependency:n43": "edit"
+    "pathway_capability_dependency:n43": "edit",
+    "prophage_ecology:n124": "edit",
+    "prophage_ecology:n49": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "lead": {
    "claims": {
-    "amr_pangenome_atlas:n18": "edit",
     "amr_pangenome_atlas:n21": "edit",
     "cazyme_pangenome_ecology:n13": "edit",
     "cazyme_pangenome_ecology:n14": "edit",
-    "cazyme_pangenome_ecology:n15": "edit",
-    "discoveries:n302": "edit",
-    "discoveries:n303": "edit",
-    "discoveries:n599": "edit",
-    "gene_function_ecological_agora:n1107": "edit",
-    "metabolic_capability_dependency:n68": "edit",
+    "discoveries:n601": "edit",
+    "pangenome_openness:n2": "edit",
+    "pathway_capability_dependency:n35": "edit",
     "pgp_pangenome_ecology:n40": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "lifestyle-and-specialization": {
-   "claims": {
-    "pgp_pangenome_ecology:n101": "edit",
-    "pgp_pangenome_ecology:n40": "edit",
-    "pgp_pangenome_ecology:n41": "edit",
-    "pgp_pangenome_ecology:n82": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "limits-of-single-metric-summaries": {
    "claims": {
+    "amr_environmental_resistome:n119": "edit",
+    "cazyme_pangenome_ecology:n13": "edit",
     "cazyme_pangenome_ecology:n14": "edit",
+    "cazyme_pangenome_ecology:n15": "edit",
     "cazyme_pangenome_ecology:n72": "edit",
     "cazyme_pangenome_ecology:n89": "edit",
     "cazyme_pangenome_ecology:n97": "edit",
-    "pangenome_openness:n12": "edit"
+    "discoveries:n599": "edit",
+    "discoveries:n600": "edit",
+    "pangenome_openness:n11": "edit",
+    "pangenome_openness:n12": "edit",
+    "pangenome_openness:n13": "edit",
+    "pangenome_openness:n14": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -186,32 +189,48 @@
     "pathway_capability_dependency:n93": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "pgp-gene-richness": {
+   "claims": {
+    "pgp_pangenome_ecology:n101": "edit",
+    "pgp_pangenome_ecology:n40": "edit",
+    "pgp_pangenome_ecology:n41": "edit",
+    "pgp_pangenome_ecology:n82": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "tensions": {
    "claims": {
     "amr_pangenome_atlas:n18": "edit",
-    "amr_pangenome_atlas:n21": "edit",
     "amr_strain_variation:n7": "edit",
-    "cazyme_pangenome_ecology:n14": "edit",
+    "amr_strain_variation:n8": "edit",
+    "cazyme_pangenome_ecology:n13": "edit",
+    "cazyme_pangenome_ecology:n15": "edit",
+    "discoveries:n302": "edit",
+    "discoveries:n303": "edit",
     "discoveries:n551": "edit",
-    "discoveries:n600": "edit",
+    "discoveries:n599": "edit",
     "gene_function_ecological_agora:n1099": "edit",
     "gene_function_ecological_agora:n1106": "edit",
-    "metabolic_capability_dependency:n68": "edit",
-    "pangenome_openness:n0": "edit",
-    "pangenome_openness:n1": "edit",
+    "pathway_capability_dependency:n100": "edit",
     "pathway_capability_dependency:n35": "edit",
-    "pgp_pangenome_ecology:n40": "edit"
+    "pathway_capability_dependency:n38": "edit",
+    "pathway_capability_dependency:n93": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

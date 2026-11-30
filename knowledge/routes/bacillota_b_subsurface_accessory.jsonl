@@ -8,6 +8,7 @@
 {"claim": "bacillota_b_subsurface_accessory:n100", "page": "concepts/limits-of-keyword-and-marker-based-functional-annotation", "by": "propose"}
 {"claim": "bacillota_b_subsurface_accessory:n101", "page": "concepts/cultivation-bias-toward-porewater-versus-rock-attached-subsurface-communities", "by": "route"}
 {"claim": "bacillota_b_subsurface_accessory:n101", "page": "concepts/iron-and-sulfate-reduction-signatures-in-clay-subsurface-porewater-versus-rock-attached-communities", "by": "propose"}
+{"claim": "bacillota_b_subsurface_accessory:n101", "page": "concepts/porewater-bias-as-a-general-signature-of-cultivation-based-subsurface-collections", "by": "gather"}
 {"claim": "bacillota_b_subsurface_accessory:n102", "page": "entities/kbase-ke-pangenome", "by": "propose"}
 {"claim": "bacillota_b_subsurface_accessory:n103", "page": "entities/kbase-ke-pangenome", "by": "propose"}
 {"claim": "bacillota_b_subsurface_accessory:n104", "page": "concepts/small-cohort-and-phylogenetic-confounding-in-lineage-level-comparisons", "by": "propose"}
@@ -37,6 +38,7 @@
 {"claim": "bacillota_b_subsurface_accessory:n131", "page": "entities/bacillota-b", "by": "route"}
 {"claim": "bacillota_b_subsurface_accessory:n132", "page": "concepts/accessory-gene-content-enrichment-in-subsurface-lineages-relative-to-soil-congeners", "by": "propose"}
 {"claim": "bacillota_b_subsurface_accessory:n133", "page": "concepts/accessory-gene-content-enrichment-in-subsurface-lineages-relative-to-soil-congeners", "by": "propose"}
+{"claim": "bacillota_b_subsurface_accessory:n133", "page": "concepts/genome-type-and-sampling-bias-in-metagenome-assembled-genome-surveys", "by": "gather"}
 {"claim": "bacillota_b_subsurface_accessory:n133", "page": "concepts/small-cohort-and-phylogenetic-confounding-in-lineage-level-comparisons", "by": "propose"}
 {"claim": "bacillota_b_subsurface_accessory:n134", "page": "concepts/genome-streamlining-and-genome-size-in-ecological-specialists", "by": "propose"}
 {"claim": "bacillota_b_subsurface_accessory:n135", "page": "concepts/genome-streamlining-and-genome-size-in-ecological-specialists", "by": "propose"}
@@ -99,6 +101,7 @@
 {"claim": "bacillota_b_subsurface_accessory:n43", "page": "concepts/iron-and-sulfate-reduction-signatures-in-clay-subsurface-porewater-versus-rock-attached-communities", "by": "propose"}
 {"claim": "bacillota_b_subsurface_accessory:n44", "page": "concepts/iron-and-sulfate-reduction-signatures-in-clay-subsurface-porewater-versus-rock-attached-communities", "by": "propose"}
 {"claim": "bacillota_b_subsurface_accessory:n45", "page": "concepts/iron-and-sulfate-reduction-signatures-in-clay-subsurface-porewater-versus-rock-attached-communities", "by": "propose"}
+{"claim": "bacillota_b_subsurface_accessory:n46", "page": "concepts/clay-content-as-a-protective-modifier-of-soil-microbial-functional-potential", "by": "gather"}
 {"claim": "bacillota_b_subsurface_accessory:n46", "page": "concepts/iron-and-sulfate-reduction-signatures-in-clay-subsurface-porewater-versus-rock-attached-communities", "by": "propose"}
 {"claim": "bacillota_b_subsurface_accessory:n46", "page": "concepts/reliability-of-kegg-ortholog-markers-for-multi-heme-cytochrome-iron-reduction", "by": "route"}
 {"claim": "bacillota_b_subsurface_accessory:n47", "page": "concepts/cultivation-bias-toward-porewater-versus-rock-attached-subsurface-communities", "by": "route"}
@@ -134,7 +137,10 @@
 {"claim": "bacillota_b_subsurface_accessory:n62", "page": "concepts/limits-of-keyword-and-marker-based-functional-annotation", "by": "propose"}
 {"claim": "bacillota_b_subsurface_accessory:n63", "page": "concepts/limits-of-keyword-and-marker-based-functional-annotation", "by": "propose"}
 {"claim": "bacillota_b_subsurface_accessory:n64", "page": "concepts/limits-of-keyword-and-marker-based-functional-annotation", "by": "propose"}
+{"claim": "bacillota_b_subsurface_accessory:n65", "page": "concepts/carrier-weighted-versus-binary-metrics-for-sparse-pangenome-events", "by": "gather"}
 {"claim": "bacillota_b_subsurface_accessory:n65", "page": "concepts/limits-of-keyword-and-marker-based-functional-annotation", "by": "propose"}
+{"claim": "bacillota_b_subsurface_accessory:n66", "page": "concepts/annotation-based-prophage-detection-prevalence-and-domesticated-remnants", "by": "gather"}
+{"claim": "bacillota_b_subsurface_accessory:n66", "page": "concepts/carrier-weighted-versus-binary-metrics-for-sparse-pangenome-events", "by": "gather"}
 {"claim": "bacillota_b_subsurface_accessory:n66", "page": "concepts/limits-of-keyword-and-marker-based-functional-annotation", "by": "propose"}
 {"claim": "bacillota_b_subsurface_accessory:n66", "page": "entities/multi-heme-cytochrome-detector", "by": "propose"}
 {"claim": "bacillota_b_subsurface_accessory:n67", "page": "concepts/accessory-gene-content-enrichment-in-subsurface-lineages-relative-to-soil-congeners", "by": "propose"}
@@ -155,6 +161,7 @@
 {"claim": "bacillota_b_subsurface_accessory:n78", "page": "concepts/genome-streamlining-and-genome-size-in-ecological-specialists", "by": "propose"}
 {"claim": "bacillota_b_subsurface_accessory:n78", "page": "entities/patescibacteria", "by": "route"}
 {"claim": "bacillota_b_subsurface_accessory:n79", "page": "concepts/genome-streamlining-and-genome-size-in-ecological-specialists", "by": "propose"}
+{"claim": "bacillota_b_subsurface_accessory:n79", "page": "concepts/porewater-bias-as-a-general-signature-of-cultivation-based-subsurface-collections", "by": "gather"}
 {"claim": "bacillota_b_subsurface_accessory:n8", "page": "concepts/accessory-gene-content-enrichment-in-subsurface-lineages-relative-to-soil-congeners", "by": "propose"}
 {"claim": "bacillota_b_subsurface_accessory:n80", "page": "concepts/accessory-gene-content-enrichment-in-subsurface-lineages-relative-to-soil-congeners", "by": "propose"}
 {"claim": "bacillota_b_subsurface_accessory:n80", "page": "entities/desulfosporosinus", "by": "propose"}
@@ -187,6 +194,7 @@
 {"claim": "bacillota_b_subsurface_accessory:n95", "page": "concepts/small-cohort-and-phylogenetic-confounding-in-lineage-level-comparisons", "by": "propose"}
 {"claim": "bacillota_b_subsurface_accessory:n95", "page": "entities/fisher-s-exact-test-with-benjamini-hochberg-fdr", "by": "propose"}
 {"claim": "bacillota_b_subsurface_accessory:n96", "page": "concepts/accessory-gene-content-enrichment-in-subsurface-lineages-relative-to-soil-congeners", "by": "route"}
+{"claim": "bacillota_b_subsurface_accessory:n96", "page": "concepts/genus-level-aggregation-tree-choice-and-trait-distribution-assumptions-in-phylogenetic-comparative-analyses", "by": "gather"}
 {"claim": "bacillota_b_subsurface_accessory:n96", "page": "concepts/small-cohort-and-phylogenetic-confounding-in-lineage-level-comparisons", "by": "propose"}
 {"claim": "bacillota_b_subsurface_accessory:n97", "page": "concepts/accessory-gene-content-enrichment-in-subsurface-lineages-relative-to-soil-congeners", "by": "route"}
 {"claim": "bacillota_b_subsurface_accessory:n97", "page": "concepts/cultivation-bias-toward-porewater-versus-rock-attached-subsurface-communities", "by": "route"}

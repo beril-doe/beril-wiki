@@ -1,50 +1,78 @@
 {
  "sections": {
+  "annotation-conventions-and-gaps": {
+   "claims": {
+    "amr_cofitness_networks:n14": "edit",
+    "amr_pangenome_atlas:n24": "edit",
+    "caulobacter_fur_lipida_loss:n153": "edit",
+    "ecotype_functional_differentiation:n26": "edit",
+    "enigma_sso_asv_ecology:n148": "edit",
+    "gene_function_ecological_agora:n1068": "edit",
+    "lanthanide_methylotrophy_atlas:n154": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "genus-aggregation-and-rank-dependence": {
+   "claims": {
+    "gene_function_ecological_agora:n1458": "edit",
+    "microbeatlas_metal_ecology:n261": "edit",
+    "nmdc_community_metabolic_ecology:n112": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
   "lead": {
    "claims": {
+    "caulobacter_fur_lipida_loss:n153": "edit",
     "enigma_contamination_functional_potential:n72": "edit",
-    "enigma_contamination_functional_potential:n73": "edit"
+    "enigma_contamination_functional_potential:n73": "edit",
+    "enigma_contamination_functional_potential:n79": "edit",
+    "enigma_contamination_functional_potential:n84": "edit",
+    "gene_function_ecological_agora:n1458": "edit",
+    "lanthanide_methylotrophy_atlas:n154": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "proposed-remedy": {
+  "other-coarse-measures": {
    "claims": {
-    "enigma_contamination_functional_potential:n110": "edit"
+    "functional_dark_matter:n111": "edit",
+    "lanthanide_methylotrophy_atlas:n69": "edit",
+    "metabolic_capability_dependency:n72": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "the-null-result-and-its-readings": {
+  "the-enigma-null-result-and-its-limits": {
    "claims": {
+    "enigma_contamination_functional_potential:n110": "edit",
     "enigma_contamination_functional_potential:n72": "edit",
-    "enigma_contamination_functional_potential:n73": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "why-coarse-proxies-can-hide-effects": {
-   "claims": {
+    "enigma_contamination_functional_potential:n73": "edit",
     "enigma_contamination_functional_potential:n79": "edit",
     "enigma_contamination_functional_potential:n82": "edit",
     "enigma_contamination_functional_potential:n84": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

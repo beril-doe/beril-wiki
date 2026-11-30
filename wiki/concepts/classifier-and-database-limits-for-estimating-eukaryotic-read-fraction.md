@@ -1,11 +1,11 @@
 ---
 type: "Concept"
 description: "Which read classifiers and reference databases can measure eukaryotic fraction, and how far values are calibrated or comparable across data sources."
-sources: ["summaries/euk_in_prok_correlates__REPORT.md"]
+sources: ["summaries/euk_in_prok_correlates__REPORT.md", "summaries/ibd_phage_targeting__REPORT.md", "summaries/lignin_community_enrichment__REPORT.md"]
 ---
 # Classifier and database limits for estimating eukaryotic read fraction
 
-In NMDC prokaryote-targeted metagenomes, only GOTTCHA2 gives a usable eukaryotic read fraction, and its values are relative rather than calibrated. The evidence comes from one report, [[summaries/euk_in_prok_correlates__REPORT]], and no other classifier or on-system data source fills the gap. [src: euk_in_prok_correlates]
+This page covers which read classifiers and reference databases can measure eukaryotic read fraction, and how comparable the values are across data sources. In the NMDC prokaryote-targeted metagenomes, only GOTTCHA2 gives a usable eukaryotic fraction, and its values are relative, not calibrated. [src: euk_in_prok_correlates] The evidence comes mainly from one report, with three smaller classifier- or database-limit caveats from other projects.
 
 ## Literature Context
 
@@ -19,21 +19,26 @@ The proposed remedies, calibration against a spike-in or SPF estimate and a many
 
 ## Which classifiers work
 
-Kraken2 and Centrifuge show domain-level Eukaryota signals of about 0. Their NMDC reference databases are restricted to prokaryotes, so GOTTCHA2 is the only usable eukaryotic estimator. [src: euk_in_prok_correlates] Kraken's only eukaryotic kingdom in the NMDC reference database is Metazoa/human. [src: euk_in_prok_correlates] See [[entities/kraken2]] for that classifier.
+GOTTCHA2 is plastid- and eukaryote-aware, and the euk_in_prok_correlates report recommends it for measuring NMDC eukaryotic fraction. Its response variable is GOTTCHA2 relative eukaryotic abundance (Eukaryota + plastid) at superkingdom rank, per ReadbasedAnalysis run. [src: euk_in_prok_correlates]
 
-The report recommends GOTTCHA2, which is plastid- and eukaryote-aware, to measure eukaryotic fraction. [src: euk_in_prok_correlates] Its response variable is GOTTCHA2 relative eukaryotic abundance (Eukaryota plus plastid) at superkingdom rank, per ReadbasedAnalysis run. [src: euk_in_prok_correlates]
+Other classifiers fail for database reasons. Kraken's only eukaryotic kingdom is Metazoa/human. Kraken2 (see [[entities/kraken2]]) and Centrifuge show domain-level Eukaryota signals of ≈0, because their NMDC reference databases are prokaryote-restricted. This leaves GOTTCHA2 as the only usable estimator there. [src: euk_in_prok_correlates]
 
 ## Calibration and comparability
 
-GOTTCHA2 values depend on the classifier and its database. The report says to read them as relative or ordinal, not as calibrated absolute contamination. [src: euk_in_prok_correlates]
+GOTTCHA2 values depend on the database. The report says to read them as relative/ordinal, not as calibrated absolute contamination. It proposes calibrating against a spike-in or an SPF estimate to move to calibrated estimates. [src: euk_in_prok_correlates]
 
-The report's data-landscape scan found no on-system source with per-sample eukaryotic read fraction across many studies. MGnify is a MAG (metagenome assembled genomes) catalog here. SPIRE, GEM and Tara are MAG collections. EMP (Earth Microbiome Project) is 16S. [src: euk_in_prok_correlates] Within the [[entities/kbase-data-lakehouse]], cross-source comparison of eukaryotic fraction therefore has no ready reference. [src: euk_in_prok_correlates]
+No on-system source supplies per-sample eukaryotic read fraction across many studies. MGnify is a MAG (metagenome assembled genomes) catalog, SPIRE, GEM and Tara are MAG collections, and EMP (Earth Microbiome Project) is 16S. The report therefore suggests the SPF corpus, with 136K metagenomes across thousands of studies, as a possible many-study raw-read resource. [src: euk_in_prok_correlates] See [[summaries/euk_in_prok_correlates__REPORT]] and [[entities/kbase-data-lakehouse]].
 
-## Proposed remedies
+## Similar limits in other projects
 
-The report proposes absolute calibration of GOTTCHA2 eukaryotic fraction against a spike-in or SPF estimate, to move from ordinal to calibrated contamination estimates. [src: euk_in_prok_correlates] It also proposes importing a many-study raw-read resource, such as the SPF corpus with 136K metagenomes across thousands of studies, or computing eukaryotic fraction across a broader collection. This would break the batch confound and allow a properly powered cross-study correlate analysis. [src: euk_in_prok_correlates]
+These are separate caveats on classifier or database coverage, not eukaryote measurements.
+
+- In HMP2, VirMAP classifies 80 % of phages as Unknown family. This limits per-family differential-abundance and correlation power. [src: ibd_phage_targeting]
+- A Kaiju versus MetaPhlAn3 classifier mismatch limits confidence in UC Davis ecotype calls. LDA is more trustworthy than GMM (Gaussian mixture model) there. [src: ibd_phage_targeting] See [[summaries/ibd_phage_targeting__REPORT]].
+- In the lignin project, the standard ITS (internal transcribed spacer) database UNITE could not be downloaded. The NCBI RefSeq alternative gives reliable genus-level classification but may miss rare or novel taxa. [src: lignin_community_enrichment] See [[summaries/lignin_community_enrichment__REPORT]].
 
 ## Open Directions
 
-- Calibrate GOTTCHA2 against a spike-in or SPF estimate, to close the ordinal-only gap. [src: euk_in_prok_correlates]
-- Compute eukaryotic fraction across the SPF corpus, to break the batch confound and allow a properly powered cross-study analysis. [src: euk_in_prok_correlates]
+- Compute GOTTCHA2 eukaryotic fraction on a many-study raw-read collection such as SPF. This would break the batch confound and allow a cross-study correlate analysis.
+- Calibrate GOTTCHA2 eukaryotic fraction against spike-in samples or SPF estimates. This would turn ordinal values into absolute contamination estimates.
+- Run the same samples through a classifier with a eukaryote-inclusive database. This would test how database-dependent the GOTTCHA2 values are.

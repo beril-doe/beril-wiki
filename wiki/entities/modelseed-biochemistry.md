@@ -19,11 +19,11 @@ ModelSEED biochemistry (also ModelSEED, kbase_msd_biochemistry) is the biochemis
 
 ## Match coverage
 
-In the ADP1 connection scan, 1,210 of 1,330 database reactions matched biochemistry (91%). [src: acinetobacter_adp1_explorer] All 230 database compounds matched (100%). [src: acinetobacter_adp1_explorer] The 120 unmatched reactions (9%) may be custom or draft reactions not yet in ModelSEED. [src: acinetobacter_adp1_explorer] This is a hypothesis, not a tested result.
+In the ADP1 connection scan, 1,210 of 1,330 database reactions matched biochemistry (91%). All 230 database compounds matched (100%). The 120 unmatched reactions (9%) may be custom or draft reactions not yet in ModelSEED. [src: acinetobacter_adp1_explorer] This is a hypothesis, not a tested result.
 
-Separately, the WoM report matched its identified compounds to ModelSEED. Of 257 identified (non-unknown) WoM compounds, 69 (26.8%) have definitive links by exact name match, and this is a high-confidence 1:1 mapping. [src: webofmicrobes_explorer] Another 107 (41.6%) match by formula only. This is low confidence, with an average 1:8.4 expansion to 900 ModelSEED molecules. [src: webofmicrobes_explorer] In all, 176 compounds (68.5%) have a link of mixed confidence [src: webofmicrobes_explorer], and 81 (31.5%) are unmatched. [src: webofmicrobes_explorer]
+Separately, the WoM report matched its identified compounds to ModelSEED. Of 257 identified (non-unknown) WoM compounds, 69 (26.8%) have definitive links by exact name match, and this is a high-confidence 1:1 mapping. Another 107 (41.6%) match by formula only. This is low confidence, with an average 1:8.4 expansion to 900 ModelSEED molecules. In all, 176 compounds (68.5%) have a link of mixed confidence, and 81 (31.5%) are unmatched. [src: webofmicrobes_explorer]
 
-Formula matches are ambiguous. For example, C5H11NO2 matches valine, norvaline, betaine, 5-aminopentanoate and others. [src: webofmicrobes_explorer] Such matches give candidate sets for manual curation, not definitive identifications. [src: webofmicrobes_explorer] See [[concepts/compound-identifier-ambiguity-in-linking-metabolites-to-metabolic-models]].
+Formula matches are ambiguous. For example, C5H11NO2 matches valine, norvaline, betaine, 5-aminopentanoate and others. Such matches give candidate sets for manual curation, not definitive identifications. [src: webofmicrobes_explorer] See [[concepts/compound-identifier-ambiguity-in-linking-metabolites-to-metabolic-models]].
 
 ## Usage pitfalls
 

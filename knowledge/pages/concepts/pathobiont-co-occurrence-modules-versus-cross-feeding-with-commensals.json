@@ -1,112 +1,111 @@
 {
  "sections": {
-  "collateral-depletion": {
+  "consequences-for-cocktails-and-collateral-depletion": {
    "claims": {
     "discoveries:n54": "edit",
-    "ibd_phage_targeting:n1634": "edit",
-    "ibd_phage_targeting:n1635": "edit",
-    "ibd_phage_targeting:n1636": "edit",
-    "ibd_phage_targeting:n832": "edit",
-    "ibd_phage_targeting:n833": "edit",
-    "ibd_phage_targeting:n834": "edit",
-    "ibd_phage_targeting:n986": "edit"
+    "functional_dark_matter:n553": "edit",
+    "ibd_phage_targeting:n1558": "edit",
+    "ibd_phage_targeting:n1838": "edit",
+    "ibd_phage_targeting:n666": "edit",
+    "ibd_phage_targeting:n670": "edit",
+    "ibd_phage_targeting:n672": "edit",
+    "ibd_phage_targeting:n834": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "cross-feeding-or-shared-environment": {
+  "cross-feeding-with-butyrate-producing-commensals": {
    "claims": {
-    "ibd_phage_targeting:n116": "edit",
-    "ibd_phage_targeting:n127": "edit",
     "ibd_phage_targeting:n128": "edit",
     "ibd_phage_targeting:n129": "edit",
-    "ibd_phage_targeting:n160": "edit",
+    "ibd_phage_targeting:n146": "edit",
+    "ibd_phage_targeting:n1502": "edit",
+    "ibd_phage_targeting:n1503": "edit",
+    "ibd_phage_targeting:n1563": "edit",
     "ibd_phage_targeting:n161": "edit",
-    "ibd_phage_targeting:n162": "edit",
     "ibd_phage_targeting:n163": "edit",
     "ibd_phage_targeting:n1631": "edit",
-    "ibd_phage_targeting:n1632": "edit",
     "ibd_phage_targeting:n1633": "edit",
-    "ibd_phage_targeting:n164": "edit",
+    "ibd_phage_targeting:n1635": "edit",
+    "ibd_phage_targeting:n1636": "edit",
     "ibd_phage_targeting:n165": "edit",
-    "ibd_phage_targeting:n670": "edit",
-    "ibd_phage_targeting:n671": "edit",
-    "ibd_phage_targeting:n672": "edit",
-    "ibd_phage_targeting:n804": "edit",
+    "ibd_phage_targeting:n1826": "edit",
+    "ibd_phage_targeting:n1838": "edit",
     "ibd_phage_targeting:n805": "edit",
+    "ibd_phage_targeting:n807": "edit",
+    "ibd_phage_targeting:n808": "edit",
     "ibd_phage_targeting:n810": "edit",
-    "ibd_phage_targeting:n811": "edit",
+    "ibd_phage_targeting:n812": "edit",
     "ibd_phage_targeting:n813": "edit",
-    "ibd_phage_targeting:n814": "edit",
     "ibd_phage_targeting:n815": "edit",
+    "ibd_phage_targeting:n817": "edit",
+    "ibd_phage_targeting:n818": "edit",
     "ibd_phage_targeting:n832": "edit",
-    "ibd_phage_targeting:n959": "edit",
+    "ibd_phage_targeting:n932": "edit",
+    "ibd_phage_targeting:n934": "edit",
+    "ibd_phage_targeting:n951": "edit",
+    "ibd_phage_targeting:n957": "edit",
     "ibd_phage_targeting:n961": "edit",
-    "ibd_phage_targeting:n962": "edit",
-    "ibd_phage_targeting:n971": "edit",
+    "ibd_phage_targeting:n969": "edit",
+    "ibd_phage_targeting:n970": "edit",
     "ibd_phage_targeting:n985": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "do-pathobionts-co-cluster-in-one-module": {
-   "claims": {
-    "ibd_phage_targeting:n112": "edit",
-    "ibd_phage_targeting:n113": "edit",
-    "ibd_phage_targeting:n114": "edit",
-    "ibd_phage_targeting:n115": "edit",
-    "ibd_phage_targeting:n1486": "edit",
-    "ibd_phage_targeting:n653": "edit",
-    "ibd_phage_targeting:n654": "edit",
-    "ibd_phage_targeting:n660": "edit",
-    "ibd_phage_targeting:n661": "edit",
-    "ibd_phage_targeting:n662": "edit",
-    "ibd_phage_targeting:n663": "edit",
-    "ibd_phage_targeting:n665": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "lead": {
    "claims": {
     "ibd_phage_targeting:n113": "edit",
-    "ibd_phage_targeting:n160": "edit",
     "ibd_phage_targeting:n1631": "edit",
-    "ibd_phage_targeting:n654": "edit",
+    "ibd_phage_targeting:n1633": "edit",
+    "ibd_phage_targeting:n797": "edit",
     "ibd_phage_targeting:n985": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "tensions": {
+  "pathobionts-co-cluster-in-one-module": {
    "claims": {
-    "ibd_phage_targeting:n160": "edit",
-    "ibd_phage_targeting:n1631": "edit",
-    "ibd_phage_targeting:n671": "edit",
-    "ibd_phage_targeting:n833": "edit",
-    "ibd_phage_targeting:n971": "edit",
-    "ibd_phage_targeting:n986": "edit"
+    "genotype_to_phenotype_enigma:n332": "edit",
+    "ibd_phage_targeting:n112": "edit",
+    "ibd_phage_targeting:n113": "edit",
+    "ibd_phage_targeting:n115": "edit",
+    "ibd_phage_targeting:n1181": "edit",
+    "ibd_phage_targeting:n1190": "edit",
+    "ibd_phage_targeting:n1216": "edit",
+    "ibd_phage_targeting:n1556": "edit",
+    "ibd_phage_targeting:n1818": "edit",
+    "ibd_phage_targeting:n243": "edit",
+    "ibd_phage_targeting:n244": "edit",
+    "ibd_phage_targeting:n648": "edit",
+    "ibd_phage_targeting:n650": "edit",
+    "ibd_phage_targeting:n651": "edit",
+    "ibd_phage_targeting:n653": "edit",
+    "ibd_phage_targeting:n655": "edit",
+    "ibd_phage_targeting:n656": "edit",
+    "ibd_phage_targeting:n658": "edit",
+    "ibd_phage_targeting:n660": "edit",
+    "ibd_phage_targeting:n661": "edit",
+    "ibd_phage_targeting:n663": "edit",
+    "ibd_phage_targeting:n665": "edit",
+    "ibd_phage_targeting:n797": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

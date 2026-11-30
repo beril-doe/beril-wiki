@@ -24,7 +24,7 @@ The ecotype report calls the effect of L large. It sees this as consistent with 
 
 Across the tested bacterial species, L has a species-level median multi-copy rate of 1.12%. The other medians are V (defense) 0.11%, M (cell wall) 0.11% and K (transcription) 0.12%. For comparison, F (nucleotide metabolism) is 0.062% and H (coenzyme metabolism) is 0.041%. [src: gene_copy_number_variation]
 
-The report states that adaptive COGs, especially L at 1.12%, showed 20–30× the housekeeping multi-copy rate. [src: gene_copy_number_variation] It reads the L dominance and adaptive-accessory enrichment as consistent with the same transposable-element expansion mechanism operating across the bacterial tree of life. This is an interpretation, not a direct test. [src: gene_copy_number_variation]
+The report states that adaptive COGs, especially L at 1.12%, showed 20–30× the housekeeping multi-copy rate. It reads the L dominance and adaptive-accessory enrichment as consistent with the same transposable-element expansion mechanism operating across the bacterial tree of life. This is an interpretation, not a direct test. [src: gene_copy_number_variation]
 
 ## Caveats and proposed tests
 

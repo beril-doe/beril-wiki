@@ -6,30 +6,38 @@ aliases: ["CMD", "CMD_HEALTHY", "CMD_IBD", "cMD"]
 ---
 # curatedMetagenomicData
 
-curatedMetagenomicData (cMD; also CMD, with CMD_HEALTHY and CMD_IBD buckets) is a curated collection of MetaPhlAn3 metagenomes. In the ibd_phage_targeting analysis it was used to derive four gut ecotypes that separate disease from healthy samples. [src: discoveries] Its main hazard is that disease status is nested inside source studies, so healthy and Crohn's disease (CD) samples never share a study. [src: ibd_phage_targeting, pitfalls]
+This page covers curatedMetagenomicData (also CMD, cMD, CMD_HEALTHY, CMD_IBD), the MetaPhlAn3 metagenome collection used to derive four gut ecotypes. The report trained four reproducible IBD ecotypes on 8,489 of its samples. [src: ibd_phage_targeting] See [[summaries/ibd_phage_targeting__REPORT]], [[summaries/discoveries]] and [[summaries/pitfalls]].
 
 ## Key facts
 
-- cMD pools samples across ≈ 51 source studies. [src: ibd_phage_targeting] Another report describes it as bundling ~50+ published studies into CMD_HEALTHY and CMD_IBD buckets. [src: pitfalls]
-- K=4 LDA-GMM consensus on 8,489 cMD MetaPhlAn3 samples (5,333 healthy controls (HC) + 3,156 inflammatory bowel disease (IBD)/other) gave four ecotypes. They align with published gut enterotype structure and separate disease from healthy samples. [src: discoveries]
-- External replication used HMP_2019_ibdmdb, pulled live via curatedMetagenomicData v3.18. It was not in the cMD_IBD training set. [src: ibd_phage_targeting]
+- The collection pools samples across ≈ 51 source studies. [src: ibd_phage_targeting] Another digest describes it as bundling ~50+ published studies into CMD_HEALTHY and CMD_IBD buckets. [src: pitfalls]
+- Every CMD_HEALTHY sample comes from a healthy-cohort study, such as LifeLinesDeep_2016, AsnicarF_2021, YachidaS_2019 and HansenLBS_2018. [src: pitfalls, ibd_phage_targeting]
+- Every CMD_IBD Crohn's disease (CD) sample comes from an IBD-cohort study: HallAB_2017, VilaAV_2018, LiJ_2014, IjazUZ_2017 or NielsenHB_2014. [src: pitfalls, ibd_phage_targeting]
+- The report trained ecotype models on 8,489 MetaPhlAn3 samples from fact_taxon_abundance (CMD_HEALTHY + CMD_IBD). It used LDA on pseudo-counts and a Gaussian mixture model (GMM) on centered log-ratio (CLR) + PCA-20, across K ∈ {2..8}. [src: ibd_phage_targeting]
+- The 8,489 samples comprise 5,333 healthy controls (HC) and 3,156 IBD/other samples. [src: ibd_phage_targeting]
 
 ## The four ecotypes
 
-| Ecotype | Samples | Defining taxa | Composition |
+K=4 LDA-GMM consensus gave four ecotypes. They align with published gut enterotype literature and separate disease from healthy samples. Healthy samples concentrate in E0 + E2 (84 % combined). [src: discoveries]
+
+| Ecotype | n | Defining taxa | Sample composition |
 |---|---|---|---|
-| E0 Diverse commensal | 3,604 | F. prausnitzii, R. bromii, B. uniformis, Bifidobacterium, balanced | 66.8 % of HC [src: discoveries] |
-| E1 Bacteroides2 transitional | 2,601 | P. vulgatus, B. uniformis, B. dorei | 48 % CD, 58 % UC, 100 % T1D, 97 % T2D, 67 % nonIBD [src: discoveries] |
-| E2 Prevotella copri enterotype | 920 | P. copri 28 % | 16.9 % of HC, ~0 % disease (non-Western healthy) [src: discoveries] |
-| E3 Severe Bacteroides-expanded | 1,364 | P. vulgatus 14 % + B. fragilis 3.6 % | 50 % CD, 40 % UC, 67 % IBD acute flare, 38 % CDI [src: discoveries] |
+| E0 Diverse commensal | 3,604 | F. prausnitzii 6.8 %, R. bromii 4.5 %, B. uniformis 4.6 %, P. vulgatus 4.4 % [src: ibd_phage_targeting] | 66.8 % of HC [src: discoveries, ibd_phage_targeting] |
+| E1 Bacteroides2 transitional | 2,601 | P. vulgatus 9.8 %, B. uniformis 7.2 %, Phocaeicola dorei 3.5 % [src: ibd_phage_targeting] | 48 % CD, 58 % UC, 100 % T1D, 97 % T2D, 67 % nonIBD [src: discoveries, ibd_phage_targeting] |
+| E2 Prevotella copri | 920 | P. copri 28 %, F. prausnitzii 6 % [src: ibd_phage_targeting] | 16.9 % HC, ~0 % disease (non-Western healthy) [src: discoveries, ibd_phage_targeting] |
+| E3 Severe Bacteroides-expanded | 1,364 | P. vulgatus 14.2 %, B. fragilis 3.6 % [src: ibd_phage_targeting] | 50 % CD, 40 % UC, 67 % IBD acute, 38 % CDI, donor 2708 [src: discoveries, ibd_phage_targeting] |
 
-Healthy samples concentrate in E0 + E2 (84 % combined). [src: discoveries] CD and UC patients spread across E1 and E3 rather than sitting in one ecotype. The report treats this as a patient-stratification signal for downstream within-ecotype analyses. [src: discoveries] The report reads the link of the Bacteroides2 ecotype to both metabolic disease (T1D, T2D) and IBD as echoing the "low-diversity disease state" hypothesis. This is an interpretation, not a measured result. [src: discoveries]
+CD and UC patients spread across E1 and E3 rather than sitting in one ecotype. The report calls this the patient-stratification signal for later within-ecotype analyses. The report reads the link between the Bacteroides2 ecotype and both metabolic disease (T1D, T2D) and IBD as echoing the broader "low-diversity disease state" hypothesis. This is an interpretation, not a test. [src: discoveries]
 
-## Study nesting confound
+## Robustness limits
 
-Disease status is confounded with source study. In the 8,489-sample ecotype-assigned slice, 45 sub-studies have ≥ 10 HC and 5 have ≥ 10 CD, but zero sub-studies contain both. [src: ibd_phage_targeting] The pitfalls digest states the same: no sub-study contains both CD and HC samples. [src: pitfalls] HC samples come from healthy-cohort studies such as LifeLinesDeep_2016, AsnicarF_2021, YachidaS_2019 and HansenLBS_2018. [src: pitfalls] CD samples come from IBD-cohort studies HallAB_2017, VilaAV_2018, LiJ_2014, IjazUZ_2017 and NielsenHB_2014. [src: pitfalls, ibd_phage_targeting] Healthy-versus-CD contrasts therefore cannot separate disease from study effects. See [[concepts/substudy-nesting-and-feature-leakage-in-pooled-cohort-microbiome-comparisons]].
+Ecotype alignment varies across sub-studies. LifeLinesDeep (0.21 / 85 % agreement) and HansenLBS (65 %) align well. AsnicarF (38 %) and VilaAV (17 %) do not. Refitting K=4 LDA on 2,000 top-variance HUMAnN3 pathways recovered the ecotypes only partly: ARI (adjusted Rand index) was 0.113 against the taxon-based consensus on 3,145 CMD_IBD samples. [src: ibd_phage_targeting] For wider context see [[concepts/cross-cohort-portability-and-batch-dominance-in-microbiome-and-metabolomic-stratification]].
 
-The identifiable confound-free contrast is CD versus nonIBD within IBD sub-studies. Four studies have ≥ 10 of each, with CD/nonIBD counts as follows. [src: ibd_phage_targeting]
+## Sub-study structure and confounding
+
+Disease status is fully nested in source study. In the ecotype-assigned slice, 45 sub-studies have ≥ 10 HC and 5 have ≥ 10 CD, but none has both. [src: ibd_phage_targeting, pitfalls] A pooled CD-versus-HC mixed-effects model with a sub-study random effect is therefore structurally unidentifiable. statsmodels.mixedlm silently failed to converge on every battery species. [src: ibd_phage_targeting] See [[concepts/substudy-nesting-and-feature-leakage-in-pooled-cohort-microbiome-comparisons]].
+
+The report's confound-free alternative is a within-IBD-sub-study CD-versus-nonIBD contrast. [src: ibd_phage_targeting] Four studies have ≥ 10 of each group (CD/nonIBD counts): [src: pitfalls]
 
 - HallAB_2017: 89/73 [src: ibd_phage_targeting]
 - LiJ_2014: 76/10 [src: ibd_phage_targeting]
@@ -38,14 +46,10 @@ The identifiable confound-free contrast is CD versus nonIBD within IBD sub-studi
 
 The aggregate is 242 CD / 369 nonIBD. [src: pitfalls]
 
-## Resolving the sub-study
+Sub-study resolution depends on where the label is stored. For IBD samples, participant_id such as CMD:HallAB_2017:SKST006 holds the sub-study in its middle colon-separated token. For HC samples, it sits under the "study" key of the dim_samples.external_ids JSON blob. Together these cover ≈ 80 % of samples. A short-prefix regex on sample IDs covers < 20 % and produces mostly noise categories. [src: pitfalls]
 
-For IBD samples, participant_id such as CMD:HallAB_2017:SKST006 encodes the sub-study in its middle colon-separated token. [src: pitfalls] For HC samples, the sub-study is in the dim_samples.external_ids JSON blob under the key "study", for example AsnicarF_2021. [src: pitfalls] Together these cover ≈ 80 % of cMD samples. A short-prefix regex on sample IDs covers < 20 % and yields mostly noise categories. [src: pitfalls]
+## External replication with HMP2
 
-## Related pages
+The Human Microbiome Project 2 (HMP2) MetaPhlAn3 profiles were pulled live from curatedMetagenomicData v3.18. They were not in the training set. The pull gave 1,627 samples, 130 subjects and 582 species, with 255/335 training-feature overlap after synonymy. The notebooks were NB04f, NB04g and NB04h. [src: ibd_phage_targeting]
 
-- [[summaries/ibd_phage_targeting__REPORT]]
-- [[summaries/discoveries]]
-- [[summaries/pitfalls]]
-- [[concepts/gut-microbiome-ecotype-stability-and-cross-study-reproducibility]]
-- [[concepts/cross-cohort-portability-and-batch-dominance-in-microbiome-and-metabolomic-stratification]]
+For paired analysis, 468 of 546 HMP2 metabolomics samples (86 %) match cMD metagenomics samples by sample-ID code. They cover 106 diagnosed subjects (50 CD + 30 UC + 26 nonIBD). NB09c uses these 468 paired samples under plan v1.9's no-raw-reads scope. [src: ibd_phage_targeting]

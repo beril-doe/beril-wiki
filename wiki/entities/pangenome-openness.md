@@ -16,11 +16,11 @@ This page covers pangenome openness, a species-level metric computed from core g
 
 ## Relationship to environment and phylogeny
 
-Openness did not predict whether environment or phylogeny dominates gene content. [src: pangenome_openness] Across species with pangenome statistics and ecotype results, Spearman rho against the environment effect was -0.05 (p = 0.54). [src: pangenome_openness, discoveries] Against the phylogeny effect it was 0.03 (p = 0.73). [src: pangenome_openness, discoveries] See [[concepts/environmental-versus-phylogenetic-drivers-of-gene-content]].
+Openness did not predict whether environment or phylogeny dominates gene content. [src: pangenome_openness] Across species with pangenome statistics and ecotype results, Spearman rho against the environment effect was -0.05 (p = 0.54). Against the phylogeny effect it was 0.03 (p = 0.73). [src: pangenome_openness, discoveries] See [[concepts/environmental-versus-phylogenetic-drivers-of-gene-content]].
 
 ## Relationship to latent capabilities
 
-This is a positive result in a small sample. The report aggregated 41 Fitness Browser organisms to 22 unique species clades, because strains in one clade share a single openness value. [src: metabolic_capability_dependency] The fraction of latent capabilities per clade then correlated positively with openness (Spearman ρ = 0.69, p = 0.0004, n = 22 clades). [src: metabolic_capability_dependency] See [[concepts/gene-loss-and-black-queen-hypothesis-tests]].
+This is a positive result in a small sample. The report aggregated 41 Fitness Browser organisms to 22 unique species clades, because strains in one clade share a single openness value. The fraction of latent capabilities per clade then correlated positively with openness (Spearman ρ = 0.69, p = 0.0004, n = 22 clades). [src: metabolic_capability_dependency] See [[concepts/gene-loss-and-black-queen-hypothesis-tests]].
 
 ## Caveats
 

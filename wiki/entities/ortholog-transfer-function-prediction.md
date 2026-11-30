@@ -10,19 +10,19 @@ This page covers ortholog transfer function prediction, also called BBH ortholog
 
 ## Benchmark performance
 
-Ortholog transfer was the strongest of four methods in the held-out KEGG KO (KEGG ortholog) test. That test withheld 20% of KEGG-annotated genes and asked four methods to predict KO groups. [src: fitness_modules] Ortholog transfer reached 95.8% strict precision, 91.2% coverage and F1 of 0.934. [src: fitness_modules] The domain-based method reached 29.1% strict precision, 66.6% coverage and F1 of 0.401. [src: fitness_modules] Module-ICA (independent component analysis) had <1% strict precision and 23.3% coverage. [src: fitness_modules] Cofitness voting had <1% strict precision and 73.0% coverage. [src: fitness_modules] No F1 was reported for the last two.
+Ortholog transfer was the strongest of four methods in the held-out KEGG KO (KEGG ortholog) test. That test withheld 20% of KEGG-annotated genes and asked four methods to predict KO groups. Ortholog transfer reached 95.8% strict precision, 91.2% coverage and F1 of 0.934. The domain-based method reached 29.1% strict precision, 66.6% coverage and F1 of 0.401. Module-ICA (independent component analysis) had <1% strict precision and 23.3% coverage. Cofitness voting had <1% strict precision and 73.0% coverage. [src: fitness_modules] No F1 was reported for the last two.
 
-The report attributes the near-zero strict precision of Module-ICA and cofitness to KEGG KO groups being gene-level assignments, averaging ~1.2 genes per unique KO. [src: fitness_modules] It concludes that Module-ICA should not be used to predict specific molecular functions, where ortholog transfer is far superior. [src: fitness_modules] The cross-organism module alignment used 1.15M BBH (bidirectional best hit) pairs across 32 organisms, giving 13,402 ortholog groups. [src: fitness_modules] See [[entities/independent-component-analysis-fitness-modules]] and [[entities/kegg]].
+The report attributes the near-zero strict precision of Module-ICA and cofitness to KEGG KO groups being gene-level assignments, averaging ~1.2 genes per unique KO. It concludes that Module-ICA should not be used to predict specific molecular functions, where ortholog transfer is far superior. The cross-organism module alignment used 1.15M BBH (bidirectional best hit) pairs across 32 organisms, giving 13,402 ortholog groups. [src: fitness_modules] See [[entities/independent-component-analysis-fitness-modules]] and [[entities/kegg]].
 
 ## Module transfer for essential genes
 
 The essential-genome report uses ortholog-module transfer to give functional context to essential genes. Essential genes lack fitness data, so ICA cannot see them. Their non-essential orthologs in other organisms do have fitness data and can sit in modules. The method transfers that module context across organisms. [src: essential_genome] See [[concepts/essential-genes-as-a-blind-spot-of-transposon-fitness-screens]].
 
-Of the hypothetical essential genes, 3,912 have orthologs and are predictable, and 4,385 are orphans that this method cannot predict. [src: essential_genome] The method generated 1,382 function predictions, covering 35.3% of predictable targets. [src: essential_genome] All of these predictions are family-backed. [src: essential_genome]
+Of the hypothetical essential genes, 3,912 have orthologs and are predictable, and 4,385 are orphans that this method cannot predict. The method generated 1,382 function predictions, covering 35.3% of predictable targets. All of these predictions are family-backed. [src: essential_genome]
 
 ## Caveats
 
-Module-transfer predictions are indirect. They come from non-essential orthologs in other organisms, and the essential gene's function may have diverged. [src: essential_genome] The report proposes testing the 1,382 predictions by CRISPRi (CRISPR interference) knockdown under conditions the module context predicts. [src: essential_genome]
+Module-transfer predictions are indirect. They come from non-essential orthologs in other organisms, and the essential gene's function may have diverged. The report proposes testing the 1,382 predictions by CRISPRi (CRISPR interference) knockdown under conditions the module context predicts. [src: essential_genome]
 
 ## Independent agreement
 

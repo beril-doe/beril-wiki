@@ -1,34 +1,62 @@
 {
  "sections": {
-  "in-place-execution-that-loses-outputs": {
+  "document-structure-conventions": {
    "claims": {
-    "pitfalls:n239": "edit",
-    "pitfalls:n240": "edit",
-    "pitfalls:n241": "edit",
-    "pitfalls:n242": "edit"
+    "pitfalls:n355": "edit",
+    "pitfalls:n357": "edit",
+    "pitfalls:n358": "edit",
+    "pitfalls:n359": "edit",
+    "pitfalls:n360": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "lead": {
    "claims": {
     "pitfalls:n15": "edit",
-    "pitfalls:n239": "edit",
-    "pitfalls:n29": "edit"
+    "pitfalls:n17": "edit",
+    "pitfalls:n30": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "results-without-producing-code": {
+  "notebook-execution-failures": {
    "claims": {
+    "gene_copy_number_variation:n37": "edit",
+    "pitfalls:n239": "edit",
+    "pitfalls:n240": "edit",
+    "pitfalls:n241": "edit",
+    "pitfalls:n242": "edit",
+    "pitfalls:n384": "edit",
+    "pitfalls:n385": "edit",
+    "pitfalls:n386": "edit",
+    "pitfalls:n387": "edit",
+    "pitfalls:n412": "edit",
+    "pitfalls:n413": "edit",
+    "pitfalls:n479": "edit",
+    "pitfalls:n480": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "results-without-committed-code": {
+   "claims": {
+    "gene_function_ecological_agora:n30": "edit",
+    "harvard_forest_warming:n124": "edit",
+    "ibd_phage_targeting:n1816": "edit",
+    "ibd_phage_targeting:n645": "edit",
     "pitfalls:n15": "edit",
     "pitfalls:n16": "edit",
     "pitfalls:n17": "edit",
@@ -37,40 +65,31 @@
     "pitfalls:n20": "edit",
     "pitfalls:n21": "edit",
     "pitfalls:n22": "edit",
-    "pitfalls:n384": "edit",
-    "pitfalls:n385": "edit",
-    "pitfalls:n386": "edit",
-    "pitfalls:n387": "edit",
-    "pitfalls:n412": "edit",
-    "pitfalls:n413": "edit",
-    "pitfalls:n479": "edit",
-    "pitfalls:n480": "edit",
     "plant_microbiome_ecotypes:n346": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "review-and-synthesis-workflows": {
+  "review-workflows": {
    "claims": {
+    "gene_function_ecological_agora:n223": "edit",
+    "ibd_phage_targeting:n1551": "edit",
+    "ibd_phage_targeting:n46": "edit",
+    "pitfalls:n16": "edit",
     "pitfalls:n348": "edit",
-    "pitfalls:n355": "edit",
-    "pitfalls:n357": "edit",
-    "pitfalls:n358": "edit",
-    "pitfalls:n359": "edit",
-    "pitfalls:n360": "edit",
     "pitfalls:n361": "edit",
     "pitfalls:n362": "edit",
     "pitfalls:n363": "edit",
     "pitfalls:n364": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -85,9 +104,9 @@
     "pitfalls:n35": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

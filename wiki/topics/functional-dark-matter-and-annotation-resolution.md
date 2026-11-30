@@ -1,13 +1,11 @@
 ---
 type: "Topic"
 description: "In this corpus, \"dark\" genes are genes that lack functional annotation: hypothetical proteins, DUFs (domains of unknown function) and uncharacterized proteins ."
-sources: []
+sources: ["summaries/alphafold_msa_annotation__REPORT.md", "summaries/amr_cofitness_networks__REPORT.md", "summaries/amr_pangenome_atlas__REPORT.md", "summaries/annotation_gap_discovery__REPORT.md", "summaries/caulobacter_fur_lipida_loss__REPORT.md", "summaries/comprehensive_metal_ecology__REPORT.md", "summaries/discoveries.md", "summaries/ecotype_functional_differentiation__REPORT.md", "summaries/enigma_carbon_census_1__REPORT.md", "summaries/essential_genome__REPORT.md", "summaries/euk_in_prok_correlates__REPORT.md", "summaries/fitness_modules__REPORT.md", "summaries/functional_dark_matter__REPORT.md", "summaries/metal_fitness_atlas__REPORT.md", "summaries/oak_ridge_cultivation_gap__REPORT.md", "summaries/paperblast_explorer__REPORT.md", "summaries/phage_defense_arsenal__REPORT.md", "summaries/plant_microbiome_ecotypes__REPORT.md", "summaries/truly_dark_genes__REPORT.md"]
 ---
 # Functional Dark Matter and Annotation Resolution
 
-In this corpus, "dark" genes are genes that lack functional annotation: hypothetical proteins, DUFs (domains of unknown function) and uncharacterized proteins .
-
-No overview of this topic has passed review. Its concept pages follow.
+In this corpus, "dark" genes are genes that lack functional annotation: hypothetical proteins, DUFs (domains of unknown function) and uncharacterized proteins. The corpus speaks to the topic from two sides. Census projects count dark genes and ask how much of the darkness is real. Method projects show how the choice of annotation source, detection domain or database changes what can be seen at all. The central census finds 57,011 of 228,709 genes (24.9%) across 48 Fitness Browser organisms lacking functional annotation [src: functional_dark_matter]. Read together, the member pages argue that darkness is partly a property of the genes and partly a property of the tools used to look at them.
 
 ## Literature Context
 
@@ -19,62 +17,33 @@ The corpus's census and tiering of dark genes, and its finding that annotation c
 
 ## What the Corpus Shows
 
-- [[concepts/annotation-based-false-negatives-in-comparative-presence-absence-searches|Annotation-based false negatives in comparative presence/absence searches]]: How text-matching (PaperBLAST) and curated-annotation (NCBI) searches differ in false-negative rates for presence/absence claims, and how naming conventions and unannotated paralogs limit them; stops at screening-method validity.
-- [[concepts/annotation-coverage-and-resolution-in-genome-wide-cofitness-analysis|Annotation coverage and resolution in genome-wide cofitness analysis]]: How the coverage and uniformity of functional annotations (legacy SEED/KEGG versus InterProScan GO or Pfam) determine whether cofitness enrichment is detectable.
-- [[concepts/annotation-pipeline-concordance-for-kegg-ortholog-calls|Annotation pipeline concordance for KEGG ortholog calls]]: How consistent KO assignments are between different annotation pipelines (Genome Depot versus eggNOG-mapper versus bakta) and how that limits cross-cohort comparisons.
-- [[concepts/annotation-source-disagreement-and-coverage|Annotation source disagreement and coverage]]: How annotation sources (Bakta, eggNOG, UniRef50 bridges, KO assignments) differ in coverage and reliability, including false positives for specialty marker genes, and which source to use for which analysis; stops at dark-gene biology.
-- [[concepts/census-and-evidence-depth-classification-of-functionally-dark-genes|Census and evidence-depth classification of functionally dark genes]]: How many bacterial genes lack functional annotation, how much residual evidence each carries (darkness tiers, partial clues), and how multi-evidence scoring ranks them for follow-up; stops short of the specific inference layers.
-- [[concepts/classifier-and-database-limits-for-estimating-eukaryotic-read-fraction|Classifier and database limits for estimating eukaryotic read fraction]]: Which read classifiers and reference databases can measure eukaryotic fraction, and how far values are calibrated or comparable across data sources.
-- [[concepts/conserved-metal-phenotype-gene-families-and-novel-metal-tolerance-candidates|Conserved metal-phenotype gene families and novel metal-tolerance candidates]]: Ortholog families with metal fitness phenotypes across organisms, whether specificity classes match metal-resistance annotations, and how unannotated candidate families differ in specificity, pleiotropy and pangenome conservation; stops at predictions awaiting validation.
-- [[concepts/domain-based-marker-detection-and-annotation-method-bias|Domain-based marker detection and annotation-method bias]]: How the choice of detection evidence (eggNOG descriptions, specific or broad Pfam/InterPro domains, versioned domain IDs) changes marker-gene and defense prevalence estimates or produces false absences, and how to detect and recover them.
-- [[concepts/function-prediction-for-uncharacterized-genes-by-guilt-by-association-and-ortholog-transfer|Function prediction for uncharacterized genes by guilt-by-association and ortholog transfer]]: How cofitness, module enrichment and fitness-module context transferred from orthologs are used to assign function to hypothetical or unannotated (including essential) genes, how far they reach and how they benchmark; stops at group construction.
-- [[concepts/functional-annotation-of-amr-genes-and-mechanism-classification|Functional annotation of AMR genes and mechanism classification]]: How AMR genes are annotated and classified (COG categories, keyword mechanism classes, annotation depth, CARD ontology) and the limits of that classification.
-- [[concepts/functional-characterization-of-plant-enriched-gene-families|Functional characterization of plant-enriched gene families]]: What the orthologous groups enriched in plant-associated species do, whether they are dark or characterized, and which mechanistic hypotheses they suggest.
-- [[concepts/multi-evidence-triangulation-of-metabolic-annotation-gaps|Multi-evidence triangulation of metabolic annotation gaps]]: Whether combining gapfilling, fitness, pangenome conservation, GapMind and sequence homology can assign genes to gapfilled reactions, including dark reactions lacking EC numbers and how confidence tiers are set; stops at experimental validation.
-- [[concepts/reannotation-lag-versus-genuinely-unannotatable-dark-genes|Reannotation lag versus genuinely unannotatable dark genes]]: How many genes labelled hypothetical are resolved by newer annotation pipelines versus remain unannotated, the properties of those that resist, and where archaeal and database-coverage bias enters; stops short of experimental function assignment.
-- [[concepts/resource-darkness-of-compound-catabolism|Resource-darkness of compound catabolism]]: Covers how many candidate carbon compounds lack a linkable utilization determinant in queried resources, why they are dark, and how to prioritize them; it stops at the claim that dark means unlinked, not unknown to science.
-- [[concepts/sequence-clustering-resolution-and-protein-family-definition|Sequence clustering resolution and protein family definition]]: How clustering thresholds (90/50/30% identity) shape the redundancy and family structure of a protein sequence collection, including the arbitrariness of cutoffs.
-- [[concepts/sequence-composition-and-conservation-of-unannotatable-genes|Sequence composition and conservation of unannotatable genes]]: Comparison of length, GC, core/accessory status, essentiality and ortholog breadth between persistently unannotated and later-annotated genes, including confounds such as gene length.
-- [[concepts/shallow-alphafold-msa-depth-and-annotation-of-conserved-core-genes|Shallow AlphaFold MSA depth and annotation of conserved core genes]]: Covers how AlphaFold multiple-sequence-alignment (MSA) depth relates to annotation richness (InterPro hits and families) across pangenome classes, including universally conserved but unannotated core genes with shallow MSAs; stops short of experimental characterisation of function.
-- [[concepts/taxonomic-resolution-and-reference-database-limits-in-amplicon-profiling|Taxonomic resolution and reference database limits in amplicon profiling]]: How OTU versus exact-variant clustering and choice of 16S/ITS reference databases limit taxonomic assignment in amplicon studies.
-- [[concepts/unknown-function-genes-in-niche-differentiated-accessory-genomes|Unknown-function genes in niche-differentiated accessory genomes]]: The large share of ecotype differentiation attributable to COG S (unknown function) genes and annotation gaps in niche-specific genes.
-- [[concepts/unstudied-protein-families-and-the-literature-defined-dark-proteome|Unstudied protein families and the literature-defined dark proteome]]: How many protein families, defined by sequence clustering, have little or no literature, and how family size relates to literature coverage; stops at dark-family identification, not function assignment.
-- [[concepts/validity-of-curated-metal-gene-annotation|Validity of curated metal-gene annotation]]: How reliable curated KEGG-ortholog lists and curated HMMs are for annotating metal processing and resistance genes, including cross-reactivity, weak 'other' categories, category overlaps, substrate-binding transporter gaps and absence of manual validation.
+**How much is dark, and how it is spread.** The census counts 57,011 dark genes. Of these, 7,787 (13.7%) show strong fitness effects and 9,557 (16.8%) are essential. The report calls the 17,344 genes with measurable phenotypes the experimentally actionable dark matter: genes of clear biological importance but unknown function [src: functional_dark_matter]. See [[concepts/census-and-evidence-depth-classification-of-functionally-dark-genes]]. Darkness is uneven: some species have >35% hypothetical genes and others <15%, which the report attributes to annotation depth and not to true functional content [src: functional_dark_matter]. Orphan essentials number 7,084, 58.7% of them hypothetical. The essential_genome report reads this as showing that unknown essential functions are universal across bacteria and not specific to Mycoplasma [src: essential_genome]. Unknown-function genes (COG category S, clusters of orthologous groups) also carry a large share of ecotype differentiation. The effects are significant but small [src: ecotype_functional_differentiation]. See [[concepts/unknown-function-genes-in-niche-differentiated-accessory-genomes]].
+
+**Lag versus real darkness.** Bakta v1.12.0 reclassifies 33,105 (83.7%) of 39,532 dark genes that have pangenome links. 6,427 stay hypothetical in both pipelines, and 17,479 unlinked genes could not be assessed [src: truly_dark_genes]. This suggests that much darkness is reannotation lag in databases and not a lack of any signal. See [[concepts/reannotation-lag-versus-genuinely-unannotatable-dark-genes]]. Truly dark genes differ from lag genes in length, GC, core status and ortholog breadth, and gene length is a stated confound [src: truly_dark_genes]. See [[concepts/sequence-composition-and-conservation-of-unannotatable-genes]]. Conserved core genes can also be poorly annotated. MSA (multiple sequence alignment) depth tracks domain annotation, with Spearman rho 0.756 across 38,051,842 gene cluster–UniProt pairs. The report treats MSA depth as a proxy for how deeply a protein is embedded in existing knowledge [src: alphafold_msa_annotation]. See [[concepts/shallow-alphafold-msa-depth-and-annotation-of-conserved-core-genes]].
+
+**Annotation source decides what is visible.** eggNOG-mapper beats Bakta on COG (51% vs 8.2%), KEGG (38.5% vs 17.3%) and Pfam (63% vs 7.7%). Bakta wins on GO at 15% vs 7.4% and rescues 11.2M clusters that eggNOG misses entirely [src: discoveries]. See [[concepts/annotation-source-disagreement-and-coverage]]. The source also decides whether a signal is detectable. In amr_cofitness_networks, legacy annotations found 0/280 significant enrichment tests, and InterProScan GO found 35/3,193 [src: amr_cofitness_networks]. See [[concepts/annotation-coverage-and-resolution-in-genome-wide-cofitness-analysis]]. For KO (KEGG ortholog) calls on 147 ENIGMA genomes, pooled Jaccard similarity is 0.777 but per-genome median Jaccard is 0.140. The report reads this as pipeline sensitivity differences, not systematic disagreement [src: oak_ridge_cultivation_gap]. See [[concepts/annotation-pipeline-concordance-for-kegg-ortholog-calls]].
+
+**Detection method creates false positives and negatives.** In Caulobacter, PaperBLAST text matching returned 0 hits for LpxC against 15 from NCBI, yet the cross-species absence claims held [src: caulobacter_fur_lipida_loss]. See [[concepts/annotation-based-false-negatives-in-comparative-presence-absence-searches]]. In the opposite direction, permissive eggNOG description matching gave 96% CRISPR species prevalence versus ~55% with the specific Cas1 Pfam [src: phage_defense_arsenal]. See [[concepts/domain-based-marker-detection-and-annotation-method-bias]]. Curated metal KO lists have thin structural support: 10/140 primary KOs were confirmed by metal-binding clan or singleton Pfams [src: comprehensive_metal_ecology]. See [[concepts/validity-of-curated-metal-gene-annotation]]. For antimicrobial resistance genes, classification is useful but leaves a sizeable unclassified fraction [src: amr_pangenome_atlas]. See [[concepts/functional-annotation-of-amr-genes-and-mechanism-classification]].
+
+**Inferring function for the dark remainder.** In a held-out benchmark across 32 organisms, ortholog transfer was far more precise than Module-ICA (independent component analysis) at KO level, while modules give process-level context [src: discoveries]. See [[concepts/function-prediction-for-uncharacterized-genes-by-guilt-by-association-and-ortholog-transfer]]. Multi-evidence triangulation assigned candidate genes to 96 (47.8%) of 201 gapfilled reaction-organism pairs. Dark reactions resolved less often (8 of 50, 16%) [src: annotation_gap_discovery]. See [[concepts/multi-evidence-triangulation-of-metabolic-annotation-gaps]]. Cross-species metal families offer unannotated candidates, resting on fitness data alone [src: metal_fitness_atlas]. See [[concepts/conserved-metal-phenotype-gene-families-and-novel-metal-tolerance-candidates]]. Plant-enriched families, by contrast, turned out mostly characterized, not dark [src: plant_microbiome_ecotypes]. See [[concepts/functional-characterization-of-plant-enriched-gene-families]].
+
+**Darkness defined by other resources.** In PaperBLAST, 5,218 multi-member families have zero literature coverage at 50% identity [src: paperblast_explorer]. See [[concepts/unstudied-protein-families-and-the-literature-defined-dark-proteome]] and [[concepts/sequence-clustering-resolution-and-protein-family-definition]]. The Carbon Census calls 74 of 83 compounds (89%) organism-dark, meaning not linkable in the queried resources, not unknown to science [src: enigma_carbon_census_1]. See [[concepts/resource-darkness-of-compound-catabolism]]. Database limits recur in other fields: NMDC prokaryote-targeted metagenomes give about 0 domain-level Eukaryota signal in Kraken2 and Centrifuge, which the report attributes to prokaryote-only databases [src: euk_in_prok_correlates]. See [[concepts/classifier-and-database-limits-for-estimating-eukaryotic-read-fraction]] and [[concepts/taxonomic-resolution-and-reference-database-limits-in-amplicon-profiling]].
 
 ## Tensions and Caveats
 
-Each concept page above states the tensions and caveats of its own evidence.
+**Which source to prefer.** One report notes that Bakta covers more clusters than eggNOG yet still prefers eggNOG for COG/KEGG/Pfam enrichment. Another prefers InterProScan for accession-based Pfam queries [src: discoveries, plant_microbiome_ecotypes]. See [[conflicts/conflict--annotation-coverage-and-annotation-density-bias-in-functional-enrichment--f3d8681d]].
+
+**How to read module predictions.** Module methods score <1% at KO level [src: fitness_modules], yet they add predictions for essential genes [src: discoveries] and dark genes [src: functional_dark_matter]. See [[conflicts/conflict--function-prediction-for-uncharacterized-genes-by-guilt-by-association-and-ortholog-transfer--4236116d]]. The module-based predictions are guilt-by-association inferences, not direct experimental validation [src: functional_dark_matter].
+
+**Load-bearing limits.** Most census numbers come from the Fitness Browser alone, so they describe that collection and not bacteria in general [src: functional_dark_matter]. The InterProScan GO coverage is given as both 68% and 60% uniform, and the report does not reconcile them [src: amr_cofitness_networks]. NCBI annotation also misses genes under non-canonical names, such as MsbA [src: caulobacter_fur_lipida_loss]. The 50% identity family cutoff is conventional and arbitrary [src: paperblast_explorer]. The triangulation result has no experimental validation yet [src: annotation_gap_discovery]. Pipeline differences can bias cultured-versus-MAG (metagenome-assembled genome) comparisons [src: oak_ridge_cultivation_gap].
 
 ## Where to Go Deeper
 
-- [[summaries/acinetobacter_adp1_explorer__REPORT]]
-- [[summaries/alphafold_msa_annotation__REPORT]]
-- [[summaries/amr_cofitness_networks__REPORT]]
-- [[summaries/amr_environmental_resistome__REPORT]]
-- [[summaries/amr_fitness_cost__REPORT]]
-- [[summaries/amr_pangenome_atlas__REPORT]]
-- [[summaries/annotation_gap_discovery__REPORT]]
-- [[summaries/bacillota_b_subsurface_accessory__REPORT]]
-- [[summaries/caulobacter_fur_lipida_loss__REPORT]]
-- [[summaries/comprehensive_metal_ecology__REPORT]]
-- [[summaries/discoveries]]
-- [[summaries/ecotype_functional_differentiation__REPORT]]
-- [[summaries/enigma_carbon_census_1__REPORT]]
-- [[summaries/enigma_sso_asv_ecology__REPORT]]
-- [[summaries/essential_genome__REPORT]]
-- [[summaries/euk_in_prok_correlates__REPORT]]
-- [[summaries/fitness_modules__REPORT]]
-- [[summaries/functional_dark_matter__REPORT]]
-- [[summaries/lanthanide_methylotrophy_atlas__REPORT]]
-- [[summaries/lignin_community_enrichment__REPORT]]
-- [[summaries/metal_fitness_atlas__REPORT]]
-- [[summaries/metal_specificity__REPORT]]
-- [[summaries/microbeatlas_metal_ecology__REPORT]]
-- [[summaries/oak_ridge_cultivation_gap__REPORT]]
-- [[summaries/paperblast_explorer__REPORT]]
-- [[summaries/phage_defense_arsenal__REPORT]]
-- [[summaries/phb_granule_ecology__REPORT]]
-- [[summaries/pitfalls]]
-- [[summaries/plant_microbiome_ecotypes__REPORT]]
-- [[summaries/snipe_defense_system__REPORT]]
-- [[summaries/truly_dark_genes__REPORT]]
+- [[concepts/census-and-evidence-depth-classification-of-functionally-dark-genes]] — start here for the size and evidence depth of the dark set.
+- [[concepts/reannotation-lag-versus-genuinely-unannotatable-dark-genes]] — how much darkness newer pipelines resolve.
+- [[concepts/annotation-source-disagreement-and-coverage]] — choosing between Bakta and eggNOG.
+- [[concepts/function-prediction-for-uncharacterized-genes-by-guilt-by-association-and-ortholog-transfer]] — methods for assigning function.
+- [[concepts/domain-based-marker-detection-and-annotation-method-bias]] — how detection choices bias prevalence.
+- [[concepts/multi-evidence-triangulation-of-metabolic-annotation-gaps]] — combined evidence for metabolic gaps.
+
+Key entities: [[entities/fitness-browser]], [[entities/bakta]], [[entities/paperblast]], [[entities/interproscan-go-annotations]]. Reports: [[summaries/functional_dark_matter__REPORT]], [[summaries/truly_dark_genes__REPORT]], [[summaries/paperblast_explorer__REPORT]].

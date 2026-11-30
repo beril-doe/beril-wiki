@@ -1,11 +1,11 @@
 ---
 type: "Concept"
 description: "Evidence that type IV secretion system (T4SS) and conjugative machinery co-localise with carbohydrate-active enzyme (CAZy) genes, especially GT2 glycosyltransferases, and that this reflects cross-phylum horizontal gene transfer; stops at mechanism, which is untested experimentally."
-sources: ["summaries/t4ss_cazy_environmental_hgt__REPORT.md"]
+sources: ["summaries/gene_function_ecological_agora__REPORT.md", "summaries/oak_ridge_cultivation_gap__REPORT.md", "summaries/phb_granule_ecology__REPORT.md", "summaries/t4ss_cazy_environmental_hgt__REPORT.md", "summaries/truly_dark_genes__REPORT.md"]
 ---
 # Horizontal transfer of carbohydrate-active enzymes via conjugative machinery
 
-This page covers the evidence that type IV secretion system (T4SS) and conjugative machinery co-localise with carbohydrate-active enzyme (CAZy) genes, especially GT2 glycosyltransferases, and that this reflects cross-phylum horizontal gene transfer (HGT). The evidence comes from one preliminary environmental analysis. It is observational, and the mechanism is untested experimentally. [src: t4ss_cazy_environmental_hgt]
+This page covers the evidence that type IV secretion system (T4SS) and conjugative machinery sit next to carbohydrate-active enzyme (CAZy) genes, especially GT2 glycosyltransferases, and that this reflects cross-phylum horizontal gene transfer (HGT). The main evidence is one preliminary, observational report on environmental metagenome assembled genomes (MAGs). Mechanism is untested experimentally. [src: t4ss_cazy_environmental_hgt]
 
 ## Literature Context
 
@@ -19,30 +19,38 @@ Other papers show only that conjugative elements are present. A Brevibacterium c
 
 Overall, the hub's findings are consistent with the literature that MGEs, conjugative machinery and CAZymes co-occur. The cross-phylum GT2 signal and the T4SS-GT2 syntenic co-localisation are novel relative to these candidates. The integrative mechanism remains an untested hypothesis. See [[concepts/environmental-biome-enrichment-of-mobile-cazy-gene-content]].
 
-## Prevalence of T4SS machinery and co-occurrence with CAZy genes
+## Prevalence and co-localisation
 
-T4SS/conjugative machinery is common in environmental metagenome assembled genomes (MAGs), and GT2 is the CAZy family most often found near it. The report finds it in 21.8% of 30,497 high-quality environmental MAGs (6,652 MAGs), using a multi-marker definition. [src: t4ss_cazy_environmental_hgt] Ninety-two CAZy families show elevated co-occurrence with T4SS loci at ≤10 kb, but threshold validation is pending. [src: t4ss_cazy_environmental_hgt] GT2 glycosyltransferases ([[entities/glycosyl-transferases]]) are the top hit, at 767 genomes with an average of 5,041 bp. [src: t4ss_cazy_environmental_hgt] The report states that T4SS machinery is significantly co-localised with GT2 glycosyltransferase cassettes. [src: t4ss_cazy_environmental_hgt] See also [[entities/type-iv-secretion-system]].
+T4SS and conjugative machinery is common in environmental MAGs, and it is significantly co-localised with GT2 glycosyltransferase cassettes. The report finds it in 21.8% of 30,497 high-quality environmental MAGs (6,652 MAGs), using a multi-marker definition. The markers are VirB4/6/8/9/10/11, VirD4, TraI/D, TrwB and TraG. [src: t4ss_cazy_environmental_hgt] See also [[entities/type-iv-secretion-system]] and [[entities/glycosyl-transferases]].
 
-In GT2 neighbourhoods, list-format parsing finds T4SS in 503 entries and GT2 in 495. The report reads this as confirming syntenic co-localisation at the contig level. [src: t4ss_cazy_environmental_hgt] GH23 (murein lytic transglycosylase) is the second most common CAZy family in these neighbourhoods, with 106 occurrences. [src: t4ss_cazy_environmental_hgt] The report suggests from this that cell wall remodelling genes cluster with GT2–T4SS syntenic loci. [src: t4ss_cazy_environmental_hgt]
+In the same report, 92 CAZy families show elevated co-occurrence with T4SS loci at ≤10 kb, and the threshold validation is pending. GT2 is the top hit, with 767 genomes and an average of 5,041 bp. Neighbourhood parsing finds T4SS in 503 GT2 neighbourhood entries and GT2 in 495. The report reads this as confirming contig-level syntenic co-localisation. GH23 (murein lytic transglycosylase) is the second most common CAZy family in these neighbourhoods, with 106 occurrences. The report suggests that cell wall remodelling genes cluster with GT2–T4SS syntenic loci. [src: t4ss_cazy_environmental_hgt] See [[entities/glycoside-hydrolases]].
 
-## Cross-phylum transfer events in the GT2 gene tree
+## Phylogenetic evidence for cross-phylum transfer
 
-Phylogenetic incongruence in the GT2 gene tree gives positive evidence for cross-phylum transfer. The tree contains 77 detected HGT events, and 32 are high-confidence cross-phylum events (normalised). [src: t4ss_cazy_environmental_hgt] In the events file, 65 events span 2 phyla and 12 span ≥3 phyla (15.6%). [src: t4ss_cazy_environmental_hgt]
+Incongruence in the GT2 gene tree gives positive evidence for 32 cross-phylum HGT events. The tree contains 77 detected events, and 32 are high-confidence cross-phylum events (normalised). [src: t4ss_cazy_environmental_hgt]
 
-The strongest event is Node_4915, with max divergence 4.843. [src: t4ss_cazy_environmental_hgt] It contains 35 genes, 82.9% of them syntenic. [src: t4ss_cazy_environmental_hgt] It spans 8 phyla: WOR-3, Desulfobacterota, Patescibacteria, Bacteroidota, Firmicutes_A, Methanobacteriota, Bdellovibrionota and Acidobacteriota. [src: t4ss_cazy_environmental_hgt] BLAST validation of Node_4915 against NCBI nr is still pending. [src: t4ss_cazy_environmental_hgt]
+In Detected_HGT_Events.csv, 65 events span 2 phyla and 12 span ≥3 phyla (15.6%). The strongest event is Node_4915, which spans 8 phyla at max divergence 4.843. It contains 35 genes, 82.9% of them syntenic. The phyla are WOR-3, Desulfobacterota, Patescibacteria, Bacteroidota, Firmicutes_A, Methanobacteriota, Bdellovibrionota and Acidobacteriota. BLAST validation of Node_4915 against NCBI nr is still pending. [src: t4ss_cazy_environmental_hgt]
 
-The phyla most involved across events are Firmicutes_A (27), Pseudomonadota (22), Bacillota_A (19) and Actinomycetota (10). [src: t4ss_cazy_environmental_hgt]
+The most-involved phyla across events are Firmicutes_A (27), Pseudomonadota (22), Bacillota_A (19) and Actinomycetota (10). [src: t4ss_cazy_environmental_hgt]
 
-Divergence and syntenic percentage are negatively correlated (Spearman ρ = −0.615, p<0.001). [src: t4ss_cazy_environmental_hgt] The report reads this as sequence divergence after transfer, which it calls the expected biological pattern. [src: t4ss_cazy_environmental_hgt]
+Divergence and syntenic percentage are negatively correlated (Spearman ρ = −0.615, p<0.001). The report calls this the expected biological pattern, consistent with sequence divergence after transfer. [src: t4ss_cazy_environmental_hgt]
 
-## Mechanism: consistent with integrative transfer, not established
+## Which transfer mechanism
 
-The data do not establish the transfer route. T4SS+ genomes have 10× higher mobile genetic element (MGE) density (p<0.001). [src: t4ss_cazy_environmental_hgt] ICEfinder found no plasmid-borne CAZy genes. [src: t4ss_cazy_environmental_hgt] The report reads this null result together with the MGE elevation as consistent with chromosomal or integrative transfer (IMEs/ICEs) rather than plasmid mobilisation. [src: t4ss_cazy_environmental_hgt] That is an interpretation. It does not prove integrative transfer or rule out plasmid mobilisation. The report concludes that the results support the hypothesis that T4SS machinery mediates environmental dissemination of CAZy diversity across phylogenetically distant bacteria. [src: t4ss_cazy_environmental_hgt] All associations are observational, and the analysis is preliminary: threshold validation (NB05) and manuscript figures (NB06) are pending. [src: t4ss_cazy_environmental_hgt] For the broader context, see [[concepts/environmental-biome-enrichment-of-mobile-cazy-gene-content]] and [[summaries/t4ss_cazy_environmental_hgt__REPORT]].
+T4SS+ genomes have 10× higher MGE density (p<0.001). ICEfinder found no plasmid-borne CAZy genes. The report reads these two results together as consistent with chromosomal or integrative transfer (IMEs/ICEs) rather than plasmid mobilisation. The report concludes that its results support the hypothesis that T4SS machinery mediates environmental dissemination of CAZy diversity across distant bacteria. [src: t4ss_cazy_environmental_hgt]
+
+Two other reports touch on related ideas, but neither tests the GT2–T4SS link. One deferred a PUL (polysaccharide utilization locus) gene-neighborhood scan because of scale. It cited literature consensus on Integrative Conjugative Element-mediated transfer. [src: gene_function_ecological_agora] Another hypothesises that cultured genomes keep genomically integrated conjugation machinery while episomal MGEs are lost during cultivation. [src: oak_ridge_cultivation_gap] See [[concepts/mobile-genetic-element-retention-in-cultured-isolates-versus-episomal-loss]].
+
+A third report interprets elevated phaC accessory rate in phylogenetically discordant species (60.1% vs 32.3%) as pangenome-scale evidence for ongoing HGT. That is a different gene class, but the inference is similar. [src: phb_granule_ecology] See [[concepts/horizontal-transfer-of-storage-pathway-genes-inferred-from-pangenome-core-accessory-status]].
+
+## Caveats
+
+The environmental analysis is preliminary. Core analyses (NB01–NB04) are complete, but threshold validation (NB05) and manuscript figures (NB06) are pending. All associations are observational, and mechanistic confirmation requires experimental validation. [src: t4ss_cazy_environmental_hgt] A separate report notes that GC deviation is an imperfect HGT proxy. It can also reflect gene-specific composition biases, such as membrane proteins, or amelioration over time. [src: truly_dark_genes]
 
 ## Open Directions
 
-- Run the pending BLAST of Node_4915 against NCBI nr to check the 8-phylum event independently of the gene tree.
-- Complete the threshold validation, testing whether the 92 families at ≤10 kb hold at other distance cut-offs.
-- Test whether T4SS-adjacent GT2 genes sit within IME/ICE boundaries. This would test the integrative interpretation against other mechanisms, including plasmid mobilisation.
-- Check whether GH23 and other cell wall remodelling genes co-locate with GT2–T4SS loci more often than in matched control neighbourhoods.
-- Test transfer experimentally, for example by conjugation assays with a candidate GT2 cassette, since all current evidence is observational.
+- Run the pending BLAST of Node_4915 against NCBI nr. This would test whether the 8-phylum event holds up outside the MAG set.
+- Finish the NB05 threshold validation. Vary the ≤10 kb window to see whether the 92 CAZy families and the GT2 top hit survive.
+- Test the integrative-element model directly. Map IME/ICE boundaries around GT2–T4SS loci, since ICEfinder found no plasmid-borne CAZy genes.
+- Check whether GH23 and other cell wall remodelling genes fall inside the same mobile units as GT2–T4SS loci.
+- Test the mechanism experimentally, for example by transferring a GT2 locus in a conjugation assay. All current associations are observational.

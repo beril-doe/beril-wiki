@@ -5,60 +5,91 @@
     "bacillota_b_subsurface_accessory:n97": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "cohort-size-and-statistical-power": {
-   "claims": {
-    "bacillota_b_subsurface_accessory:n104": "edit",
-    "bacillota_b_subsurface_accessory:n133": "edit",
-    "bacillota_b_subsurface_accessory:n57": "edit",
-    "bacillota_b_subsurface_accessory:n95": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "genus-clumping-and-phylogenetic-confounding": {
    "claims": {
+    "annotation_gap_discovery:n91": "edit",
     "bacillota_b_subsurface_accessory:n131": "edit",
-    "bacillota_b_subsurface_accessory:n52": "edit",
-    "bacillota_b_subsurface_accessory:n56": "edit",
-    "bacillota_b_subsurface_accessory:n96": "edit"
+    "bacillota_b_subsurface_accessory:n96": "edit",
+    "essential_metabolome:n54": "edit",
+    "genotype_to_phenotype_enigma:n153": "edit",
+    "metabolic_capability_dependency:n103": "edit",
+    "microbeatlas_metal_ecology:n213": "edit",
+    "pathway_capability_dependency:n101": "edit",
+    "plant_microbiome_ecotypes:n100": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "lead": {
    "claims": {
     "bacillota_b_subsurface_accessory:n131": "edit",
-    "bacillota_b_subsurface_accessory:n95": "edit"
+    "bacillota_b_subsurface_accessory:n95": "edit",
+    "bacillota_b_subsurface_accessory:n97": "edit",
+    "bacillota_b_subsurface_accessory:n99": "edit",
+    "clay_confined_subsurface:n102": "edit",
+    "plant_microbiome_ecotypes:n100": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "taxonomy-tier-mismatch": {
+  "small-cohorts-and-statistical-power": {
    "claims": {
-    "bacillota_b_subsurface_accessory:n99": "edit"
+    "bacdive_metal_validation:n56": "edit",
+    "bacillota_b_subsurface_accessory:n104": "edit",
+    "bacillota_b_subsurface_accessory:n133": "edit",
+    "bacillota_b_subsurface_accessory:n52": "edit",
+    "bacillota_b_subsurface_accessory:n56": "edit",
+    "bacillota_b_subsurface_accessory:n95": "edit",
+    "clay_confined_subsurface:n102": "edit",
+    "lab_field_ecology:n20": "edit",
+    "pangenome_openness:n14": "edit",
+    "pathway_capability_dependency:n42": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "taxonomy-and-identifier-mismatches": {
+   "claims": {
+    "bacillota_b_subsurface_accessory:n57": "edit",
+    "bacillota_b_subsurface_accessory:n99": "edit",
+    "plant_microbiome_ecotypes:n185": "edit",
+    "plant_microbiome_ecotypes:n191": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "tensions": {
+   "claims": {
+    "metabolic_capability_dependency:n103": "edit",
+    "plant_microbiome_ecotypes:n100": "edit",
+    "prophage_amr_comobilization:n28": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

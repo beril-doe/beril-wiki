@@ -1,11 +1,11 @@
 ---
 type: "Concept"
 description: "Whether genomes with T4SS-proximal GT2 neighbourhoods carry more metal resistance genes, and how that links to the metal resistance niche-breadth hypothesis; stops at association."
-sources: ["summaries/metal_resistance_global_biogeography__REPORT.md", "summaries/t4ss_cazy_environmental_hgt__REPORT.md"]
+sources: ["summaries/amr_environmental_resistome__REPORT.md", "summaries/amr_pangenome_atlas__REPORT.md", "summaries/comprehensive_metal_ecology__REPORT.md", "summaries/field_vs_lab_fitness__REPORT.md", "summaries/lab_field_ecology__REPORT.md", "summaries/metal_resistance_global_biogeography__REPORT.md", "summaries/metal_specificity__REPORT.md", "summaries/microbeatlas_metal_ecology__REPORT.md", "summaries/prophage_amr_comobilization__REPORT.md", "summaries/t4ss_cazy_environmental_hgt__REPORT.md"]
 ---
 # Metal resistance co-occurrence with mobile gene-transfer hubs
 
-One observational report finds that environmental genomes with GT2 in T4SS-proximal neighbourhoods carry more metal resistance genes than other genomes. The evidence comes from a single report, and the page stops at association. A second report finds that metal resistance and T4SS are distinct features, not uniformly co-distributed, across a different set of MAGs (metagenome assembled genomes). [src: t4ss_cazy_environmental_hgt, metal_resistance_global_biogeography]
+Environmental genomes with glycosyl transferase family 2 (GT2) genes near type IV secretion system (T4SS) genes carry more metal resistance genes than other environmental genomes. One report links this to the metal resistance niche-breadth hypothesis. [src: t4ss_cazy_environmental_hgt] The evidence is one observational association, and another report shows metal resistance and T4SS are not uniformly co-distributed, so the page stops at association. [src: t4ss_cazy_environmental_hgt, metal_resistance_global_biogeography] See [[summaries/t4ss_cazy_environmental_hgt__REPORT]].
 
 ## Literature Context
 
@@ -17,25 +17,40 @@ The corpus finding that genomes with GT2 in T4SS-proximal neighbourhoods carry m
 
 The corpus's global biogeography result is a partial tension. It reports 2.8% metal resistance prevalence against 21.8% T4SS prevalence in 22,356 MAGs, and concludes the two are distinct features that are not uniformly co-distributed. The literature above reports co-occurrence in specific contexts such as wastewater, selected consortia and sludge, not uniform co-distribution. The two views can therefore coexist. Linkage may hold on particular elements while the genome-wide features stay distinct. The candidate papers do not settle this.
 
-## The GT2 neighbourhood association
+## The GT2–T4SS association
 
-The t4ss_cazy_environmental_hgt report ran a GT2 neighbourhood analysis covering 376 environmental genomes. [src: t4ss_cazy_environmental_hgt] In it, GT2-neighbourhood MAGs (n=376) have mean 0.045 metal resistance types versus 0.004 for non-GT2 MAGs (n=260,276), with Mann-Whitney p=8.6e-27. [src: t4ss_cazy_environmental_hgt] Separately, the report states that genomes with GT2 in T4SS-proximal neighbourhoods carry 11× more metal resistance genes. [src: t4ss_cazy_environmental_hgt] The two statements use different comparisons and measures, so this page does not equate them. The same report finds that environmental T4SS+ genomes have 10× higher MGE (mobile genetic element) density (p<0.001). [src: t4ss_cazy_environmental_hgt] See [[concepts/horizontal-transfer-of-carbohydrate-active-enzymes-via-conjugative-machinery]] and [[entities/type-iv-secretion-system]] for the transfer context. T4SS means type IV secretion system.
+The report's GT2 neighbourhood analysis covers 376 environmental genomes. GT2-neighbourhood environmental MAGs (metagenome assembled genomes; n=376) have mean 0.045 metal resistance types versus 0.004 for non-GT2 MAGs (n=260,276), with Mann-Whitney p=8.6e-27. The report states that genomes with GT2 in T4SS-proximal neighbourhoods carry 11× more metal resistance genes. Environmental T4SS+ genomes also have 10× higher MGE (mobile genetic element) density (p<0.001). [src: t4ss_cazy_environmental_hgt]
 
-## Link to the niche-breadth hypothesis
+The report reads this as an independent link between CAZy–T4SS synteny and the metal resistance niche-breadth hypothesis. In its view, genomes that act as hubs for GT2 horizontal transfer are also enriched for metal resistance functions. The report cautions that all associations are observational and that mechanistic confirmation needs experimental validation. [src: t4ss_cazy_environmental_hgt]
 
-The report reads the enrichment as an independent link between CAZy–T4SS synteny and the metal resistance niche breadth hypothesis. In this reading, genomes that serve as hubs for GT2 horizontal transfer are also enriched for metal resistance functions. [src: t4ss_cazy_environmental_hgt] This is the report's interpretation, not a tested mechanism. [src: t4ss_cazy_environmental_hgt]
+## Related evidence on mobility and niche breadth
 
-## Limits
+- The AlphaEarth correlation between environmental diversity and AMR (antimicrobial resistance) count (rho=0.466) suggests the hypothesis that niche breadth enables resistance accumulation through more horizontal-transfer opportunities. [src: amr_pangenome_atlas]
+- Metal and antibiotic resistance are described as genomically intertwined and often co-located on mobile elements, as reflected in COG (clusters of orthologous groups) P enrichment. [src: amr_pangenome_atlas]
+- Specialized metal resistance genes are slightly more likely to be accessory than general stress genes. [src: metal_specificity] The DvH pattern suggests resistance functions are disproportionately accessory, consistent with recently acquired traits on mobile elements. [src: field_vs_lab_fitness]
+- A prophage report proposes that species with many prophages may have high recombination potential and acquire genes more readily from other mobile elements. [src: prophage_amr_comobilization]
+- Intermediate metal AMR λ (0.26–0.44) is considered consistent with Hemme et al. (2016) on lateral-gene-transfer hotspots for metal resistance. [src: microbeatlas_metal_ecology]
 
-All associations in that report are observational. Mechanistic confirmation needs experimental validation. [src: t4ss_cazy_environmental_hgt]
+## Limits on the link
+
+The global biogeography report found 2.8% metal-resistance prevalence in 22,356 MAGs with coordinates, against 21.8% T4SS prevalence. It concludes that AMRFinderPlus metal-resistance genes and T4SS machinery are distinct features that are not uniformly co-distributed. [src: metal_resistance_global_biogeography] This **limits** a general link between T4SS and metal resistance. It was measured in a different dataset from the GT2 analysis, so it does not directly test the GT2 result. [src: metal_resistance_global_biogeography, t4ss_cazy_environmental_hgt]
+
+Niche-breadth results are also mixed. Resistance/detoxification genes (106 KOs, KEGG orthologs) show no niche-breadth association (β ≈ 0, p = 0.66). The report reads this as consistent with their ubiquity and susceptibility to HGT (horizontal gene transfer), which decouples abundance from ecological specialisation. It describes HGT-mobile resistance genes as decoupled from specialisation at both the niche-breadth and individual-KO levels. [src: comprehensive_metal_ecology]
+
+A positive association exists for metal type diversity: β = +0.021 SD (standard deviation) per SD, Bonferroni-corrected, consistent with a metabolic versatility hypothesis. Total AMR gene cluster count and core AMR fraction do not predict niche breadth in PGLS (phylogenetic generalized least squares) models, so breadth of the repertoire, not depth, is associated with versatility. [src: microbeatlas_metal_ecology]
+
+## Accessory status and ecology
+
+Core efflux genes are attributed to constitutive service in host-associated organisms. Accessory metal resistance is attributed to variable environmental metal exposure. [src: amr_environmental_resistome] Another report states that its costly_dispensable_genes project found metal resistance genes enriched in the accessory genome. [src: lab_field_ecology] See [[concepts/horizontal-transfer-signatures-of-metal-resistance-genes]] and [[concepts/metal-resistance-repertoire-breadth-and-ecological-niche-breadth]].
 
 ## Tensions
 
-- Within the GT2 neighbourhood analysis, metal resistance is higher in GT2 genomes. [src: t4ss_cazy_environmental_hgt] The metal_resistance_global_biogeography report reports 2.8% global metal resistance prevalence in the 22,356 MAGs with coordinates, against 21.8% T4SS prevalence. It concludes that AMRFinderPlus metal resistance genes and T4SS horizontal-gene-transfer machinery are distinct features not uniformly co-distributed. [src: metal_resistance_global_biogeography] The two reports use different datasets and comparisons, and the cited claims do not reconcile them. See [[concepts/geographic-and-biome-distribution-of-environmental-metal-resistance]] and [[entities/amrfinderplus]].
+- The GT2 report links transfer hubs to metal resistance and niche breadth. [src: t4ss_cazy_environmental_hgt] The comprehensive metal ecology report finds no niche-breadth association for resistance genes. [src: comprehensive_metal_ecology]
+- GT2–T4SS genomes carry 11× more metal resistance genes. [src: t4ss_cazy_environmental_hgt] Across the 22,356 coordinate MAGs, metal resistance and T4SS are not uniformly co-distributed. [src: metal_resistance_global_biogeography]
 
 ## Open Directions
 
-- Test whether the GT2-hub enrichment holds in the 22,356 coordinate-bearing MAGs. Compare metal resistance in GT2–T4SS genomes with T4SS+ genomes that lack GT2 neighbours. This would separate a GT2-hub effect from a general T4SS effect.
-- Control the 376-versus-260,276 comparison for biome and genome completeness. This would show whether the difference comes from environment or assembly quality.
-- Check whether metal resistance genes lie on the same MGEs as the GT2–T4SS loci. This would test the hub interpretation directly.
-- Test the niche-breadth hypothesis with biome range per genome against metal resistance count in hub and non-hub genomes.
+- Test whether the GT2–T4SS enrichment holds after controlling for phylogeny, since the 376-genome result is a raw Mann-Whitney comparison.
+- Check whether metal resistance genes lie physically near T4SS or GT2 loci, to separate co-location from genome-level enrichment.
+- Compare GT2-hub genomes with the metal type diversity measure used in the niche-breadth PGLS, to see if hubs have broader repertoires.
+- Repeat the comparison in the 22,356 MAGs with coordinates to see if the enrichment tracks biogeography.

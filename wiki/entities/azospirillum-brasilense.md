@@ -16,7 +16,7 @@ Azospirillum brasilense (short name azobra) has all 18 amino acid pathways compl
 
 ## Fitness Browser membership
 
-A. brasilense is one of the Fitness Browser organisms studied in [[summaries/pathway_capability_dependency__REPORT]]. The others are Desulfovibrio vulgaris Hildenborough, Shewanella oneidensis MR-1, Pseudomonas putida, Pseudomonas stutzeri, Caulobacter crescentus and Sinorhizobium meliloti. [src: pathway_capability_dependency] See [[entities/caulobacter-crescentus]] and [[entities/sinorhizobium-meliloti]]. The Tier 1 analysis covers 7 Fitness Browser organisms with GapMind pathway data available, and azobra is one of them. [src: pathway_capability_dependency]
+A. brasilense is one of the Fitness Browser organisms studied in [[summaries/pathway_capability_dependency__REPORT]]. The others are Desulfovibrio vulgaris Hildenborough, Shewanella oneidensis MR-1, Pseudomonas putida, Pseudomonas stutzeri, Caulobacter crescentus and Sinorhizobium meliloti. See [[entities/caulobacter-crescentus]] and [[entities/sinorhizobium-meliloti]]. The Tier 1 analysis covers 7 Fitness Browser organisms with GapMind pathway data available, and azobra is one of them. [src: pathway_capability_dependency]
 
 ## Related concepts
 

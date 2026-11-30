@@ -1,63 +1,60 @@
 ---
 type: "Concept"
 description: "Whether genera with more diverse metal-resistance gene repertoires occupy broader ecological ranges after phylogenetic control, and which direction of causation the data allow; stops at robustness checks, which have their own pages."
-sources: ["summaries/microbeatlas_metal_ecology__REPORT.md"]
+sources: ["summaries/amr_environmental_resistome__REPORT.md", "summaries/amr_pangenome_atlas__REPORT.md", "summaries/cazyme_pangenome_ecology__REPORT.md", "summaries/comprehensive_metal_ecology__REPORT.md", "summaries/metal_fitness_atlas__REPORT.md", "summaries/microbeatlas_metal_ecology__REPORT.md", "summaries/phb_granule_ecology__REPORT.md", "summaries/t4ss_cazy_environmental_hgt__REPORT.md"]
 ---
 # Metal resistance repertoire breadth and ecological niche breadth
 
-Genera with more diverse metal-resistance repertoires tend to have broader ecological ranges, even after phylogenetic control. The evidence is one cross-sectional study, microbeatlas_metal_ecology (see [[summaries/microbeatlas_metal_ecology__REPORT]]). It supports a correlation, not a direction of causation. [src: microbeatlas_metal_ecology]
+Genera with more diverse metal-resistance repertoires tend to occupy broader ecological ranges after phylogenetic control, but the data cannot say which way causation runs. The main evidence is one analysis of 606 bacterial genera. A separate analysis of 1,574 genera finds a negative sign for a related density metric. [src: comprehensive_metal_ecology] Every association here is correlational. [src: microbeatlas_metal_ecology]
 
-## The association after phylogenetic control
+## The positive association with repertoire breadth
 
-The raw ordinary least squares (OLS) correlation between mean metal type diversity and Levins' B_std is modest (r ≈ 0.21). The report says this reflects baseline phylogenetic structure in both variables. [src: microbeatlas_metal_ecology] See [[entities/levins-niche-breadth]] for the niche-breadth measure and [[entities/phylogenetic-generalized-least-squares]] for the method.
+The MicrobeAtlas analysis links genus-level metal type diversity, inferred from pangenome AMR (antimicrobial resistance) annotations across 6,789 species, to niche breadth from a 464K-sample 16S atlas. It uses PGLS (phylogenetic generalized least squares) for phylogenetic control. The report states that genera with broader metal type repertoires have broader ranges beyond phylogeny. It also states that the result is robust to genome size, species richness, prevalence filtering, OTU (operational taxonomic unit) abundance filtering, and all 13 environment categories. [src: microbeatlas_metal_ecology]
 
-The phylogenetic generalized least squares (PGLS) effect is the extra covariation left after removing shared ancestry, as estimated by the λ-transformed variance-covariance matrix. [src: microbeatlas_metal_ecology] In the simple bacterial model, Levins' B_std against z-scored metal types gave n = 606, λ_PGLS = 0.708, β = +0.021, SE = 0.0056, p = 1.5×10⁻⁴ and ΔAIC = −12.4. This meets Bonferroni significance. [src: microbeatlas_metal_ecology] A Benjamini-Hochberg false discovery rate (BH-FDR) adjustment also left it significant (β = +0.0215, q = 0.003). [src: microbeatlas_metal_ecology]
+The raw OLS (ordinary least squares) correlation is modest (r ≈ 0.21). The report attributes this to baseline phylogenetic structure in both variables. The PGLS coefficient is the covariation left after removing shared ancestry. [src: microbeatlas_metal_ecology]
 
-In the multi-predictor model (λ = 0.706, AIC = −743.67), metal types stayed significant (β = +0.023, SE = 0.0067, p = 5.5×10⁻⁴). [src: microbeatlas_metal_ecology] The BH-FDR q was 0.004. [src: microbeatlas_metal_ecology] The report says the association is robust to genome size, species richness, prevalence filtering, OTU (operational taxonomic unit) abundance filtering and all 13 environment categories. [src: microbeatlas_metal_ecology] Those checks have their own pages.
+In the simple model, Levins' B_std against z-scored metal types gives n = 606, λ_PGLS = 0.708, β = +0.021, SE = 0.0056, p = 1.5×10⁻⁴ and ΔAIC = −12.4. This meets Bonferroni significance. Under BH-FDR (Benjamini-Hochberg false discovery rate) the simple model gives β = +0.0215 with q = 0.003. The multi-predictor model gives β = +0.0231 with q = 0.004. In that model, metal types give β = +0.023, SE = 0.0067, p = 5.5×10⁻⁴. Adding genome size as a covariate leaves metal type diversity significant (β = +0.022, p = 3.6×10⁻⁴). The report reads this as ruling out genome size as the primary confounder. [src: microbeatlas_metal_ecology]
 
 ## Breadth, not depth
 
-Metal type diversity is the only bacterial metal AMR (antimicrobial resistance) predictor that survives Bonferroni correction in the simple PGLS models. [src: microbeatlas_metal_ecology] Other predictors did not reach Bonferroni significance against Levins' B_std:
+Metal type diversity is the only bacterial metal AMR predictor that survives Bonferroni correction in the simple models. [src: microbeatlas_metal_ecology] Its competitors are null:
 
-- AMR clusters: β = +0.010, p = 0.090. [src: microbeatlas_metal_ecology]
-- Core fraction: β = +0.003, p = 0.523. [src: microbeatlas_metal_ecology]
+- AMR cluster count against Levins' B_std: β = +0.010, p = 0.090. [src: microbeatlas_metal_ecology]
+- Core fraction against Levins' B_std: β = +0.003, p = 0.523. [src: microbeatlas_metal_ecology]
+- In the multi-predictor model, AMR clusters (β = −0.002, p = 0.789) and core fraction (β = +0.006, p = 0.288) are non-significant. [src: microbeatlas_metal_ecology]
 
-In the multi-predictor model, AMR clusters (β = −0.002, p = 0.789) and core fraction (β = +0.006, p = 0.288) were also non-significant. [src: microbeatlas_metal_ecology]
+The report concludes that breadth of repertoire, not depth (many genes for few metals), is associated with versatility. Genera with many genes for one metal type are not generalists, but genera spanning several resistance families are. It compares this to other stress domains, where breadth of response predicts range. It also says the non-significant cluster count slightly disfavours a simple genome-size-only explanation. [src: microbeatlas_metal_ecology]
 
-For number of environments as the response, no predictor was Bonferroni-significant:
+One limit applies. Number of environments as the outcome shows no Bonferroni-significant association with any predictor. Metal types give β = −0.007, p = 0.923. AMR clusters give p = 0.290. Core fraction gives p = 0.038, which is not Bonferroni-significant. [src: microbeatlas_metal_ecology]
 
-- Metal types: β = −0.007, p = 0.923. [src: microbeatlas_metal_ecology]
-- AMR clusters: β = −0.071, p = 0.290. [src: microbeatlas_metal_ecology]
-- Core fraction: β = +0.142, p = 0.038. [src: microbeatlas_metal_ecology]
+## A conflicting sign in a related analysis
 
-The report reads this as a link between ecological versatility and the breadth of the repertoire, not its depth (many genes for few metals). [src: microbeatlas_metal_ecology] It says this parallels other stress domains, where breadth of response predicts biogeographic range. [src: microbeatlas_metal_ecology] It also says the PGLS result indicates that HGT-driven (horizontal gene transfer) expansion of metal types covaries with niche breadth beyond phylogenetic relatedness. [src: microbeatlas_metal_ecology] See [[concepts/horizontal-transfer-signatures-of-metal-resistance-genes]].
+A different analysis measured metal-gene KO (KEGG ortholog) density per Mb across 1,574 genera. That density negatively predicts standardised Levins' niche breadth (β = −0.021, FDR p = 6.4×10⁻⁸, PGLS λ = 0.757), after correction for genome size, GC content, isolation source and dominant biome. Resistance and detoxification genes (106 KOs) show no association (p = 0.66) in that analysis. [src: comprehensive_metal_ecology] This differs in sign and metric from the diversity result above. The two reports measure different things (density per Mb versus count of distinct metal types), and the claims do not reconcile them. See [[concepts/metal-gene-density-and-ecological-niche-breadth]].
 
-## Consistency with other studies
+## What direction of causation is possible
 
-Qi et al. (2022) independently found that multiple heavy metal contamination favours microbial generalists as soil network keystones. The report treats this as consistent. [src: microbeatlas_metal_ecology] It also treats the result as consistent with Ma et al. (2025), who reported broader metal tolerance repertoires in coastal-sediment generalists. [src: microbeatlas_metal_ecology] Those site-specific studies could not tell whether total gene burden, core resistance or breadth of metal type coverage was the relevant variable. The report says its global PGLS points to metal type diversity. [src: microbeatlas_metal_ecology] The report claims this is the first PGLS-controlled link between genus-level metal type diversity and global niche breadth. [src: microbeatlas_metal_ecology] See [[entities/microbeatlas]] and [[concepts/phylogenetic-confounding-of-environment-amr-associations]].
+The report offers three scenarios and cannot choose among them [src: microbeatlas_metal_ecology]:
 
-## What direction of causation the data allow
+1. Metal tolerance enables habitat expansion into chemically diverse environments. [src: microbeatlas_metal_ecology]
+2. Ecological generalism enables gene acquisition, through more environments, HGT (horizontal gene transfer) donors and metal concentrations. [src: microbeatlas_metal_ecology]
+3. A shared driver, such as genome size, metabolic versatility or biofilm capacity, promotes both. [src: microbeatlas_metal_ecology]
 
-The data allow no direction. The cross-sectional comparison of genera, using observational global survey data, cannot establish the direction. [src: microbeatlas_metal_ecology] Genome-size adjustment does not change this: the association stays correlational. [src: microbeatlas_metal_ecology] The report states that its PGLS coefficient is a partial correlation, not a causal estimate. [src: microbeatlas_metal_ecology] It also states that the coefficient reflects covariation of inferred niche breadth and inferred metal tolerance capacity, not confirmed physiology. [src: microbeatlas_metal_ecology] The report says it directly addressed three scenarios, none distinguishable, and removed causal phrasing from its Key Findings and Interpretation. [src: microbeatlas_metal_ecology] It names two ways to tell them apart: time-series genomic data tracking metal resistance alongside range shifts, or longitudinal metal-enrichment experiments in defined microbial communities. [src: microbeatlas_metal_ecology]
+The report names two ways to distinguish these scenarios: time-series genomic data tracking metal resistance and range shifts, or longitudinal metal-enrichment experiments in defined communities. [src: microbeatlas_metal_ecology]
 
-The three scenarios are:
+A related AMR atlas suggests, as a hypothesis, that niche breadth enables resistance accumulation. It rests on an AlphaEarth correlation of rho=0.466 between environmental diversity and AMR count. [src: amr_pangenome_atlas] A separate family-level analysis finds within-family environment effects in 20/141 families. That report reads this as ecology acting independently of phylogeny, but it also stresses correlation, not causation. [src: amr_environmental_resistome] Two other reports bear on this. A CAZyme (carbohydrate-active enzyme) study says its data cannot separate environment shaping repertoire from repertoire determining environment. [src: cazyme_pangenome_ecology] A PHB (polyhydroxybutyrate) study found a niche-breadth association that was largely explained by genome size (partial rho = −0.047), with genome size correlating with niche breadth at rho = 0.302. [src: phb_granule_ecology] That is a warning about genome-size confounding, though the metal analysis reports surviving it. [src: microbeatlas_metal_ecology]
 
-1. Metal tolerance enables habitat expansion, because taxa with diverse resistance can colonise chemically diverse environments. [src: microbeatlas_metal_ecology]
-2. Ecological generalism enables gene acquisition, because broad-niche genera meet more environments, HGT donors and metal concentrations. [src: microbeatlas_metal_ecology]
-3. A shared driver, such as genome size, metabolic versatility or biofilm capacity, promotes both broad niches and diverse tolerance. [src: microbeatlas_metal_ecology]
+The report adds that the association is plausibly a proxy. Environments with multi-metal stress are also complex in redox, salinity and organic carbon, so metal tolerance may mark overall tolerance. It describes the result as consistent with a metabolic versatility hypothesis. It also cites two site-specific studies as consistent: Qi et al. (2022) on generalists as keystones under metal contamination, and Ma et al. (2025) on coastal sediment. Those studies could not tell which variable mattered, gene burden, core resistance or type breadth. [src: microbeatlas_metal_ecology] A separate report links metal resistance enrichment in GT2 (glycosyltransferase family 2) transfer hubs to this hypothesis. [src: t4ss_cazy_environmental_hgt]
 
-The report says one result slightly favours scenario 1 or 3 over a genome-size-only driver. Total AMR cluster count is non-significant while metal type diversity is significant. A sole genome-size driver would predict that cluster count is also significant, because it scales more directly with genome size. [src: microbeatlas_metal_ecology]
+## Limits
 
-The report also offers a metabolic versatility hypothesis. It links diverse repertoires, such as Hg detoxification, As efflux and Cu oxidation, to broader ranges. [src: microbeatlas_metal_ecology] It suggests that broad metal tolerance may proxy overall environmental tolerance. Multi-metal-stress environments are also chemically complex in redox gradients, salinity and organic carbon variation. [src: microbeatlas_metal_ecology]
-
-## Tensions
-
-- The report asserts that the HGT-labile diversity component is what covaries with ecological range. [src: microbeatlas_metal_ecology] The same report says direction cannot be established. [src: microbeatlas_metal_ecology] The first statement is a stronger reading than the design supports.
-- The report claims novelty for its phylogenetic partitioning of core versus type diversity. [src: microbeatlas_metal_ecology] That is a claim by the report and has not been checked against other work.
+- The PGLS coefficient is a partial correlation, not a causal estimate. [src: microbeatlas_metal_ecology]
+- It reflects inferred niche breadth and inferred tolerance capacity, not confirmed physiology. [src: microbeatlas_metal_ecology]
+- Genome-size adjustment does not remove the correlational limit. [src: microbeatlas_metal_ecology]
+- A separate report found that simple gene presence/absence does not predict metal tolerance. [src: metal_fitness_atlas]
 
 ## Open Directions
 
-- Use time-series genomic data that track metal resistance evolution alongside range shifts. This would test whether repertoire expansion precedes or follows range expansion.
-- Run longitudinal metal-enrichment experiments on defined communities. This would separate scenario 1 from scenario 2.
-- Add candidate shared drivers (metabolic versatility, biofilm capacity) as covariates beyond genome size. This would test scenario 3.
-- Validate the inferred metal tolerance against measured physiology in a subset of genera. This would close the gap noted in the caveat on inferred traits.
+- Analyse time-series genomes of metal resistance alongside range shifts, or run longitudinal metal-enrichment experiments on defined communities. This would separate expansion-driven from acquisition-driven scenarios.
+- Reconcile the positive type-diversity result with the negative per-Mb KO density result. Compute both metrics on the same genera and tree.
+- Test shared-driver candidates such as metabolic versatility and biofilm capacity as explicit covariates in PGLS.
+- Test whether measured metal tolerance phenotypes track repertoire breadth. Gene presence alone failed validation elsewhere.

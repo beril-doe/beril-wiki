@@ -1,0 +1,35 @@
+{
+ "sections": {
+  "key-facts": {
+   "claims": {
+    "gene_function_ecological_agora:n92": "edit",
+    "pitfalls:n349": "edit",
+    "pitfalls:n350": "edit",
+    "pitfalls:n604": "edit",
+    "pitfalls:n605": "edit",
+    "pitfalls:n606": "edit",
+    "pitfalls:n607": "edit",
+    "pitfalls:n608": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "pitfalls:n349": "edit",
+    "pitfalls:n350": "edit",
+    "pitfalls:n606": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

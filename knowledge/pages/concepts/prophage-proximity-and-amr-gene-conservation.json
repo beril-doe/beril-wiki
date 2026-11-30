@@ -1,15 +1,50 @@
 {
  "sections": {
-  "caveats": {
+  "aggregate-association": {
    "claims": {
-    "prophage_amr_comobilization:n66": "edit",
-    "prophage_amr_comobilization:n68": "edit",
-    "prophage_amr_comobilization:n69": "edit"
+    "prophage_amr_comobilization:n10": "edit",
+    "prophage_amr_comobilization:n45": "edit",
+    "prophage_amr_comobilization:n46": "edit",
+    "prophage_amr_comobilization:n47": "edit",
+    "prophage_amr_comobilization:n53": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "caveats": {
+   "claims": {
+    "phage_defense_arsenal:n132": "edit",
+    "phage_defense_arsenal:n64": "edit",
+    "prophage_amr_comobilization:n66": "edit",
+    "prophage_amr_comobilization:n68": "edit",
+    "prophage_ecology:n103": "edit",
+    "prophage_ecology:n129": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "context-from-related-reports": {
+   "claims": {
+    "amr_environmental_resistome:n86": "edit",
+    "amr_environmental_resistome:n91": "edit",
+    "amr_fitness_cost:n79": "edit",
+    "amr_pangenome_atlas:n82": "edit",
+    "amr_pangenome_atlas:n91": "edit",
+    "amr_strain_variation:n25": "edit",
+    "metal_specificity:n96": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -26,20 +61,21 @@
     "prophage_amr_comobilization:n42": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "heterogeneity-across-species": {
    "claims": {
-    "prophage_amr_comobilization:n16": "edit"
+    "prophage_amr_comobilization:n16": "edit",
+    "prophage_amr_comobilization:n69": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -51,40 +87,9 @@
     "prophage_amr_comobilization:n53": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "proximity-and-accessory-status": {
-   "claims": {
-    "prophage_amr_comobilization:n10": "edit",
-    "prophage_amr_comobilization:n45": "edit",
-    "prophage_amr_comobilization:n46": "edit",
-    "prophage_amr_comobilization:n47": "edit",
-    "prophage_amr_comobilization:n53": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "tensions": {
-   "claims": {
-    "prophage_amr_comobilization:n10": "edit",
-    "prophage_amr_comobilization:n12": "edit",
-    "prophage_amr_comobilization:n13": "edit",
-    "prophage_amr_comobilization:n14": "edit",
-    "prophage_amr_comobilization:n15": "edit",
-    "prophage_amr_comobilization:n16": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -99,9 +104,9 @@
     "prophage_amr_comobilization:n65": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

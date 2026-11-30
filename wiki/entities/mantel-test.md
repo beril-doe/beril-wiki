@@ -18,19 +18,19 @@ A Mantel test finds that cosine distance of AlphaEarth embeddings predicts Bray-
 
 ## Phylogenetic signal of AMR genes
 
-Mantel tests compared ANI distance matrices with AMR Jaccard distance matrices across 1,261 species. [src: amr_strain_variation] Of these, 55.6% (701 species) show significant phylogenetic signal (FDR, false discovery rate, < 0.05). [src: amr_strain_variation] The median Mantel r is 0.247. [src: amr_strain_variation] 87.8% of species show a positive correlation. [src: amr_strain_variation]
+Mantel tests compared ANI distance matrices with AMR Jaccard distance matrices across 1,261 species. Of these, 55.6% (701 species) show significant phylogenetic signal (FDR, false discovery rate, < 0.05). The median Mantel r is 0.247. 87.8% of species show a positive correlation. [src: amr_strain_variation]
 
 Non-core (putatively acquired) AMR genes show stronger signal (median r = 0.222) than core (intrinsic) genes (median r = 0.117). The paired t-test gave t = -8.35, p = 7.0e-16, n = 489. [src: amr_strain_variation, discoveries] The report calls this counter-intuitive. It also notes that core genes are nearly universal (>=95% prevalence by definition). Their Jaccard distances are near zero with little variance, which suppresses distance-based metrics such as Mantel r. This artifact partially explains the lower signal independently of biology. [src: amr_strain_variation] See [[concepts/intrinsic-versus-acquired-resistance-gene-conservation]] and [[concepts/phylogenetic-signal-of-gene-content-and-traits]].
 
 ## Spatial structure in subsurface communities
 
-Sediment communities across the 9 SSO wells (3×3 grid, ~6 m span) show significant distance-decay of similarity (Mantel Spearman ρ = 0.323, p = 0.029, 9,999 permutations). [src: enigma_sso_asv_ecology] Turnover is not aligned with the hillslope (uphill-downhill ρ = −0.049, p = 0.580). [src: enigma_sso_asv_ecology] Turnover is larger along the east-west axis (ρ = 0.227) than uphill-downhill (ρ = −0.049). [src: enigma_sso_asv_ecology] The east-west column Mantel ρ = 0.227 has p = 0.092. The report reads this as pointing to a lateral structuring force rather than topography-driven hydrology. [src: enigma_sso_asv_ecology] See [[entities/distance-decay]] and [[concepts/meter-scale-spatial-structure-and-distance-decay-of-subsurface-communities]].
+Sediment communities across the 9 SSO wells (3×3 grid, ~6 m span) show significant distance-decay of similarity (Mantel Spearman ρ = 0.323, p = 0.029, 9,999 permutations). Turnover is not aligned with the hillslope (uphill-downhill ρ = −0.049, p = 0.580). Turnover is larger along the east-west axis (ρ = 0.227) than uphill-downhill (ρ = −0.049). The east-west column Mantel ρ = 0.227 has p = 0.092. The report reads this as pointing to a lateral structuring force rather than topography-driven hydrology. [src: enigma_sso_asv_ecology] See [[entities/distance-decay]] and [[concepts/meter-scale-spatial-structure-and-distance-decay-of-subsurface-communities]].
 
 For groundwater, distance matrices from two sampling dates correlated at ρ = 0.867 (p = 0.001). Between-well similarity patterns were nearly identical across dates. [src: enigma_sso_asv_ecology] See [[concepts/temporal-stability-of-groundwater-communities]].
 
 ## Metal cross-resistance
 
-Mantel tests across 351 organism pairs gave mean r = 0.23 with 62% positive. The report describes this as moderate but consistent conservation of cross-resistance architecture. [src: metal_cross_resistance] The pairwise results are in data/mantel_test_results.csv (351 rows). [src: metal_cross_resistance] See universal positivity and chemistry specific magnitude of metal cross resistance.
+Mantel tests across 351 organism pairs gave mean r = 0.23 with 62% positive. The report describes this as moderate but consistent conservation of cross-resistance architecture. The pairwise results are in data/mantel_test_results.csv (351 rows). [src: metal_cross_resistance] See universal positivity and chemistry specific magnitude of metal cross resistance.
 
 ## Sources
 

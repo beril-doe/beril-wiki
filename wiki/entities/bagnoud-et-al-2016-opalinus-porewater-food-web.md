@@ -15,7 +15,7 @@ Bagnoud et al. 2016 is the Mont Terri Opalinus porewater study that the clay_con
 
 ## Relation to the clay_confined_subsurface report
 
-The report's anchor_deep genera include the lineages Bagnoud identified as recurrent across 7 Mont Terri boreholes: Desulfosporosinus (×2), BRH-c8a (×2), BRH-c4a, Lutibacter, BRH-c54, Roseovarius, and Stenotrophomonas. [src: clay_confined_subsurface] See [[entities/desulfosporosinus]] and [[entities/dissimilatory-sulfate-reduction-pathway]]. The report interprets its H3 result as directly replicating the Bagnoud (2016) Mont Terri porewater paradigm at population-genome level. [src: clay_confined_subsurface] See [[summaries/clay_confined_subsurface__REPORT]].
+The report's anchor_deep genera include the lineages Bagnoud identified as recurrent across 7 Mont Terri boreholes: Desulfosporosinus (×2), BRH-c8a (×2), BRH-c4a, Lutibacter, BRH-c54, Roseovarius, and Stenotrophomonas. See [[entities/desulfosporosinus]] and [[entities/dissimilatory-sulfate-reduction-pathway]]. The report interprets its H3 result as directly replicating the Bagnoud (2016) Mont Terri porewater paradigm at population-genome level. [src: clay_confined_subsurface] See [[summaries/clay_confined_subsurface__REPORT]].
 
 ## Porewater versus rock-attached paradigm
 

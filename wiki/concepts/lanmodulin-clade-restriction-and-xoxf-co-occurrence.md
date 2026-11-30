@@ -1,11 +1,11 @@
 ---
 type: "Concept"
 description: "Phylogenetic distribution of lanmodulin-carrying genomes and their co-occurrence with xoxF; stops at marker calibration."
-sources: ["summaries/lanthanide_methylotrophy_atlas__REPORT.md"]
+sources: ["summaries/caulobacter_fur_lipida_loss__REPORT.md", "summaries/gene_function_ecological_agora__REPORT.md", "summaries/lanthanide_methylotrophy_atlas__REPORT.md"]
 ---
 # Lanmodulin clade restriction and xoxF co-occurrence
 
-This page covers the phylogenetic distribution of lanmodulin-carrying genomes and their co-occurrence with xoxF. Carriage is restricted to three α-Proteobacterial families, and xoxF co-occurrence falls just under the pre-registered threshold. [src: lanthanide_methylotrophy_atlas] The lanmodulin counts come from one report's 62 lanmodulin-positive genomes, and its conclusion about breadth is limited to that resolution. [src: lanthanide_methylotrophy_atlas] See [[entities/lanmodulin]] and [[summaries/lanthanide_methylotrophy_atlas__REPORT]].
+In the lanthanide methylotrophy atlas, every genome carrying [[entities/lanmodulin]] falls in three α-Proteobacterial families. Co-occurrence with xoxF is 79.0 %, just under a pre-registered 80 % threshold. The evidence comes from one report with a 62-genome set. [src: lanthanide_methylotrophy_atlas] See [[summaries/lanthanide_methylotrophy_atlas__REPORT]].
 
 ## Literature Context
 
@@ -19,33 +19,38 @@ The corpus's xoxF co-occurrence result is novel relative to this candidate. Lanm
 
 ## Clade restriction
 
-Bakta-validated `product = 'Lanmodulin'` is detected in 62 genomes representing 10 species. [src: lanthanide_methylotrophy_atlas] All 62 (62 / 62 = 100 %) fall within Beijerinckiaceae, Acetobacteraceae or Hyphomicrobiaceae, the three α-Proteobacterial methylotroph families pre-specified in hypothesis H3. [src: lanthanide_methylotrophy_atlas] A one-sided binomial test against the 80 % threshold gives p = 9.8 × 10⁻⁷, so H3a is strongly supported. [src: lanthanide_methylotrophy_atlas] The report says this tightens the restriction substantially compared with Cotruvo's small-scale survey. [src: lanthanide_methylotrophy_atlas]
+Bakta-validated lanmodulin is detected in 62 genomes representing 10 species. All 62 (62 / 62 = 100 %) fall within Beijerinckiaceae, Acetobacteraceae or Hyphomicrobiaceae, the three families pre-specified in H3. A one-sided binomial test against the 80 % threshold gave p = 9.8 × 10⁻⁷, so H3a is strongly supported. [src: lanthanide_methylotrophy_atlas]
 
-The report calls this restriction unusual for a protein supposedly "central to bacterial REE biology". It concludes that lanmodulin is not a phylogenetically widespread REE handler, but only at the 62-genome resolution. [src: lanthanide_methylotrophy_atlas]
+The report says this restriction is unusual for a protein supposedly central to bacterial rare earth element (REE) biology. It concludes that lanmodulin is not a phylogenetically widespread REE handler at the 62-genome resolution. That conclusion is limited to this resolution. The report says its restriction at KBase Data Lakehouse scale tightens the restriction substantially compared with Cotruvo's small-scale survey. [src: lanthanide_methylotrophy_atlas]
 
-### Who carries it
+### Carriers by taxon
 
-[[entities/methylobacterium-extorquens]] is the dominant carrier, with 22 genomes and 1 lanmodulin copy each, so there is no paralog story. [src: lanthanide_methylotrophy_atlas] The report proposes aligning representative lanmodulin cluster proteins in this species to test whether the protein has diversified within a single operon-defined locus or is invariant across the species. [src: lanthanide_methylotrophy_atlas] Other contributors are listed below.
-
-| Taxon | Lanmodulin genomes |
+| Taxon | Lanmodulin-carrying genomes |
 |---|---|
-| g__BOG-930 (uncharacterised Acetobacteraceae genus) | 12 [src: lanthanide_methylotrophy_atlas] |
+| [[entities/methylobacterium-extorquens]] | 22 [src: lanthanide_methylotrophy_atlas] |
+| uncharacterised Acetobacteraceae genus g__BOG-930 | 12 [src: lanthanide_methylotrophy_atlas] |
 | Methylobacterium thiocyanatum | 6 [src: lanthanide_methylotrophy_atlas] |
 | Methylobacterium rhodesianum | 6 [src: lanthanide_methylotrophy_atlas] |
 | Methylobacterium aminovorans | 4 [src: lanthanide_methylotrophy_atlas] |
 | Hyphomicrobium_B | 2 [src: lanthanide_methylotrophy_atlas] |
 | Methylocella | 2 [src: lanthanide_methylotrophy_atlas] |
 
-Among 209 Methylobacterium genomes, 102 carry xoxF and 46 carry lanmodulin. The report calls this consistent with the lanthanide-switch model. [src: lanthanide_methylotrophy_atlas]
+M. extorquens is the dominant carrier. Each of its genomes has one lanmodulin copy, so there is no paralog story. The report proposes a multiple-sequence alignment of representative cluster proteins to test whether the protein has diversified within one operon-defined locus or is invariant across the species. The report also finds 46/209 Methylobacterium genomes with lanmodulin, which it calls consistent with the lanthanide-switch model. [src: lanthanide_methylotrophy_atlas]
 
-## xoxF co-occurrence
+## Co-occurrence with xoxF
 
-Lanmodulin and xoxF (from any source) co-occur in 49 / 62 = 79.0 % of lanmodulin-positive genomes. This is just under the 80 % threshold (one-sided binomial p = 0.65), so H3b is not formally supported. [src: lanthanide_methylotrophy_atlas]
+Co-occurrence from any source is 49 / 62 = 79.0 %, just under the 80 % threshold (one-sided binomial p = 0.65). The report therefore says H3b is not formally supported. [src: lanthanide_methylotrophy_atlas]
 
-The report reads the mismatches in both directions as suggestive. Lanmodulin may have binding or transport roles decoupled from methanol-oxidation operons. Some XoxF-bearing genomes may handle REEs without lanmodulin's small-protein chelation pathway. [src: lanthanide_methylotrophy_atlas] The 13/62 lanmodulin-without-xoxF genomes may reflect annotation incompleteness or genuine alternative lanthanide-handling pathways, because lanmodulin can bind REEs without being co-located with a lanthanide-MDH operon. [src: lanthanide_methylotrophy_atlas] These are interpretations, not tested results.
+The report reads the mismatches in both directions as suggestive. Lanmodulin may have binding or transport roles decoupled from methanol-oxidation operons. Some XoxF-bearing genomes may handle REEs without lanmodulin's small-protein chelation pathway. The 13/62 lanmodulin-without-xoxF genomes may reflect annotation incompleteness or real alternative lanthanide-handling pathways. Lanmodulin can bind REEs without sitting in a lanthanide-MDH operon. [src: lanthanide_methylotrophy_atlas]
+
+## Marker calibration
+
+In the gene_function_ecological_agora report, median order-rank K = 1 for both positive HGT (horizontal gene transfer) UniRefs and negative housekeeping UniRefs. UniRefs are clade-restricted regardless of class. That report recommends calibrating atlas-level criteria against empirical negative-control or housekeeping baselines, not absolute zero. [src: gene_function_ecological_agora] See [[concepts/horizontal-gene-transfer-inference-metrics-and-control-class-calibration]]. The caulobacter_fur_lipida_loss report likewise recommends calibrating pre-registered fitness-phenotype thresholds against the genome-wide background rate, not a fixed percentage. [src: caulobacter_fur_lipida_loss] See [[concepts/calibration-of-fitness-phenotype-thresholds-against-genome-background]].
 
 ## Open Directions
 
-- Run the multiple-sequence alignment of M. extorquens lanmodulin proteins described above, to settle diversification versus invariance.
-- Re-survey lanmodulin in a much larger genome set. This would test whether the 100 % clade restriction survives beyond 62 genomes.
-- Inspect the 13 lanmodulin-without-xoxF genomes for missed xoxF calls or other lanthanide-handling genes. This would separate annotation incompleteness from alternative pathways.
+- Compute the clade-restriction rate for housekeeping and other marker families at the same 62-genome resolution. This would show whether 100 % restriction for lanmodulin is unusual against an empirical baseline.
+- Repeat the lanmodulin survey on a larger genome set. This would test whether the restriction holds beyond the 62-genome resolution.
+- Inspect the 13 lanmodulin-without-xoxF genomes for missed xoxF annotations and other lanthanide-handling genes. This would separate annotation incompleteness from alternative pathways.
+- Align representative lanmodulin proteins from the 22 M. extorquens genomes, as the report proposes.
+- Recompute the 79.0 % co-occurrence with a baseline-calibrated threshold in place of the fixed 80 %. This would show whether the H3b null result depends on the threshold.

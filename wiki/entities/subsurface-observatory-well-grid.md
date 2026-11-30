@@ -6,7 +6,7 @@ aliases: ["SSO"]
 ---
 # Subsurface Observatory well grid
 
-The Subsurface Observatory (SSO) well grid is a nine-well 3×3 groundwater grid, used to delineate contamination plume flow paths from 16S community data. The report concludes that 16S community data can delineate subsurface contamination flow paths at sub-decameter resolution. [src: discoveries] The plume model is inferred from community data. The report names geochemistry measurements as the key validation dataset, and those measurements were never ingested. [src: discoveries]
+The Subsurface Observatory (SSO) well grid is a nine-well 3×3 groundwater grid, used to delineate contamination plume flow paths from 16S community data. The report concludes that 16S community data can delineate subsurface contamination flow paths at sub-decameter resolution. The plume model is inferred from community data. The report names geochemistry measurements as the key validation dataset, and those measurements were never ingested. [src: discoveries]
 
 ## Key facts
 
@@ -16,7 +16,7 @@ The Subsurface Observatory (SSO) well grid is a nine-well 3×3 groundwater grid,
 
 ## Plume model
 
-The report proposes one explanatory model. A contamination plume enters from the northeast and flows southwest through the saturated zone, and this governs the spatial structure of the communities. [src: enigma_sso_asv_ecology] The plume enters near U3 (upper-east) and flows diagonally toward L7 (lower-west). This creates the Column 3 corridor. [src: enigma_sso_asv_ecology] Wells U3-M6-L7 share community composition along that path. [src: discoveries] The report says this corridor, identified purely from Bray-Curtis dissimilarity, matches the expected plume trajectory. It concludes that 16S similarity can map subsurface hydrology at meter scale. [src: enigma_sso_asv_ecology] See [[concepts/geochemical-and-contamination-plume-control-of-subsurface-community-structure]].
+The report proposes one explanatory model. A contamination plume enters from the northeast and flows southwest through the saturated zone, and this governs the spatial structure of the communities. The plume enters near U3 (upper-east) and flows diagonally toward L7 (lower-west). This creates the Column 3 corridor. [src: enigma_sso_asv_ecology] Wells U3-M6-L7 share community composition along that path. [src: discoveries] The report says this corridor, identified purely from Bray-Curtis dissimilarity, matches the expected plume trajectory. It concludes that 16S similarity can map subsurface hydrology at meter scale. [src: enigma_sso_asv_ecology] See [[concepts/geochemical-and-contamination-plume-control-of-subsurface-community-structure]].
 
 ## Process mapping
 

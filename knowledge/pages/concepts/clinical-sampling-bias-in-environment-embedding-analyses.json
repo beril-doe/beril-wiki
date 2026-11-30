@@ -2,73 +2,58 @@
  "sections": {
   "caveats": {
    "claims": {
-    "ecotype_env_reanalysis:n32": "edit",
-    "ecotype_env_reanalysis:n33": "edit",
+    "amr_environmental_resistome:n119": "edit",
+    "amr_environmental_resistome:n33": "edit",
     "ecotype_env_reanalysis:n34": "edit",
     "ecotype_env_reanalysis:n43": "edit",
     "ecotype_env_reanalysis:n58": "edit",
-    "env_embedding_explorer:n95": "edit",
-    "env_embedding_explorer:n96": "edit"
+    "gc_ecotype_ecology:n122": "edit",
+    "gc_ecotype_ecology:n128": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "hypothesis-bias-dilutes-the-environment-signal": {
-   "claims": {
-    "discoveries:n492": "edit",
-    "env_embedding_explorer:n126": "edit",
-    "env_embedding_explorer:n78": "edit",
-    "env_embedding_explorer:n79": "edit",
-    "env_embedding_explorer:n80": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "lead": {
    "claims": {
-    "discoveries:n480": "edit",
     "ecotype_env_reanalysis:n15": "edit",
     "ecotype_env_reanalysis:n38": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "test-in-the-ecotype-reanalysis": {
+  "related-evidence-on-classification-choice": {
    "claims": {
-    "discoveries:n480": "edit",
-    "discoveries:n481": "edit",
-    "discoveries:n482": "edit",
-    "discoveries:n483": "edit",
-    "discoveries:n484": "edit",
-    "discoveries:n485": "edit",
-    "discoveries:n486": "edit",
-    "ecotype_env_reanalysis:n12": "edit",
-    "ecotype_env_reanalysis:n13": "edit",
-    "ecotype_env_reanalysis:n14": "edit",
-    "ecotype_env_reanalysis:n15": "edit",
-    "ecotype_env_reanalysis:n25": "edit",
-    "ecotype_env_reanalysis:n28": "edit",
-    "ecotype_env_reanalysis:n36": "edit",
-    "ecotype_env_reanalysis:n37": "edit",
-    "ecotype_env_reanalysis:n38": "edit",
-    "ecotype_env_reanalysis:n7": "edit"
+    "amr_environmental_resistome:n35": "edit",
+    "amr_environmental_resistome:n58": "edit",
+    "amr_strain_variation:n39": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "tensions": {
+   "claims": {
+    "ecotype_env_reanalysis:n15": "edit",
+    "ecotype_env_reanalysis:n32": "edit",
+    "ecotype_env_reanalysis:n33": "edit",
+    "ecotype_env_reanalysis:n38": "edit",
+    "env_embedding_explorer:n79": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -88,12 +73,45 @@
     "env_embedding_explorer:n3": "edit",
     "env_embedding_explorer:n4": "edit",
     "env_embedding_explorer:n89": "edit",
-    "env_embedding_explorer:n90": "edit"
+    "env_embedding_explorer:n90": "edit",
+    "env_embedding_explorer:n95": "edit",
+    "env_embedding_explorer:n96": "edit",
+    "pathway_capability_dependency:n136": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "the-hypothesis-and-its-test": {
+   "claims": {
+    "discoveries:n480": "edit",
+    "discoveries:n481": "edit",
+    "discoveries:n482": "edit",
+    "discoveries:n483": "edit",
+    "discoveries:n484": "edit",
+    "discoveries:n485": "edit",
+    "discoveries:n486": "edit",
+    "discoveries:n492": "edit",
+    "ecotype_env_reanalysis:n12": "edit",
+    "ecotype_env_reanalysis:n13": "edit",
+    "ecotype_env_reanalysis:n14": "edit",
+    "ecotype_env_reanalysis:n25": "edit",
+    "ecotype_env_reanalysis:n28": "edit",
+    "ecotype_env_reanalysis:n36": "edit",
+    "ecotype_env_reanalysis:n37": "edit",
+    "ecotype_env_reanalysis:n7": "edit",
+    "env_embedding_explorer:n126": "edit",
+    "env_embedding_explorer:n78": "edit",
+    "env_embedding_explorer:n79": "edit",
+    "env_embedding_explorer:n80": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

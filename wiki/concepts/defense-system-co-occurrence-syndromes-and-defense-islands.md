@@ -1,11 +1,11 @@
 ---
 type: "Concept"
 description: "Whether anti-phage defense systems co-occur in species more than expected under a phylum-preserving null, including the R-M Type II × Gabija pairing; stops at mechanism."
-sources: ["summaries/phage_defense_arsenal__REPORT.md"]
+sources: ["summaries/amr_strain_variation__REPORT.md", "summaries/cog_analysis__REPORT.md", "summaries/ecotype_functional_differentiation__REPORT.md", "summaries/phage_defense_arsenal__REPORT.md", "summaries/prophage_ecology__REPORT.md", "summaries/snipe_defense_system__REPORT.md"]
 ---
 # Defense-system co-occurrence syndromes and defense islands
 
-Defense systems in bacteria co-occur in species far more often than a phylum-preserving null predicts. In the one report behind this page, 27 of 28 tested pairs were significant, and R-M Type II × Gabija was the strongest. The evidence comes from a single pan-bacterial analysis ([[summaries/phage_defense_arsenal__REPORT]]), and its mechanistic reading is a hypothesis. [src: phage_defense_arsenal]
+Anti-phage defense systems co-occur in bacterial species far more often than a phylum-preserving null predicts. [src: phage_defense_arsenal] The evidence comes from one pan-bacterial analysis. Other reports mention defense islands, but the claims here do not show that they ran this co-occurrence test. [src: phage_defense_arsenal, ecotype_functional_differentiation, snipe_defense_system] The strongest pairing, R-M Type II × Gabija, is a statistical association, and the report treats its mechanism as a hypothesis to test. [src: phage_defense_arsenal] See also [[concepts/pan-bacterial-prevalence-phylum-distribution-and-mobility-of-anti-phage-defense-systems]].
 
 ## Literature Context
 
@@ -15,40 +15,54 @@ This paper is consistent with the corpus's broad premise that defense genes are 
 
 The paper is also relevant to the hub's mechanistic hypothesis for R-M Type II × Gabija. The hub notes that Gabija is triggered by nucleotide-pool depletion, and it proposes layered defense. The candidate paper shows that depleting deoxynucleotides is a defense strategy in its own right [PMID 35817890](https://pubmed.ncbi.nlm.nih.gov/35817890/). That gives some plausibility to nucleotide-pool-based defenses, but it does not bear on the R-M Type II pairing itself. It does not mention Gabija or restriction-modification in its abstract. The corpus's findings are therefore novel relative to this candidate. The 27 of 28 significant pairs, the R-M Type II × Gabija pairing (OR = 24, z = 46), and the CRISPR-Cas × CBASS null result (z = 0.21) are neither confirmed nor contradicted by it. The layered-defense reading stays a hypothesis, and the phage-challenge experiments the report proposes would still be needed to test it. The CBASS link in the candidate also does not conflict with the CRISPR-Cas × CBASS null. The candidate describes co-occurrence of dncV with avcD, not with CRISPR-Cas.
 
-## Background: defense islands
+## Co-occurrence beyond a phylum-preserving null
 
-Rocha and Bikard proposed defense islands as the ecological unit of defense diversity. [src: phage_defense_arsenal] Tesson et al. reported that defense systems tend to co-cluster in prokaryotic genomes. [src: phage_defense_arsenal] The report reads its 27/28 significant pairs at pan-bacterial scale as direct support for this framework. [src: phage_defense_arsenal]
+Under a phylum-stratified column-permutation null (N = 1,000 permutations), 27 of 28 tested defense-system pairs showed significant positive co-occurrence at BH-FDR (Benjamini-Hochberg false discovery rate) q < 0.05. The report reads this as direct support for the defense-island framework. Rocha and Bikard proposed defense islands as the ecological unit of defense diversity. Tesson et al. reported that defense systems tend to co-cluster in prokaryotic genomes. [src: phage_defense_arsenal]
 
-## Pairwise co-occurrence under a phylum-stratified null
+The table gives eight pairs from the report's bacterial panel, with observed and null-mean co-occurrence counts. [src: phage_defense_arsenal]
 
-Under a phylum-stratified column-permutation null (N = 1,000 permutations), 27 of 28 tested defense-system pairs showed significant positive co-occurrence at BH-FDR (Benjamini-Hochberg false discovery rate) q < 0.05. [src: phage_defense_arsenal]
+| Pair | Observed | Null mean | z | OR |
+|---|---|---|---|---|
+| R-M Type II × Gabija | 2,429 | 1,555 | 46.1 | 24.0 [src: phage_defense_arsenal] |
+| BREX × DISARM | 4,968 | 4,629 | 31.1 | 8.2 [src: phage_defense_arsenal] |
+| BREX × Retron | 5,021 | 4,681 | 29.7 | 8.6 [src: phage_defense_arsenal] |
+| DISARM × Retron | 4,280 | 3,844 | 28.4 | 5.2 [src: phage_defense_arsenal] |
+| R-M Type I × DISARM | 4,970 | 4,673 | 27.5 | 8.4 [src: phage_defense_arsenal] |
+| R-M Type I × BREX | 5,963 | 5,732 | 26.9 | 8.7 [src: phage_defense_arsenal] |
+| R-M Type II × DISARM | 3,424 | 2,981 | 24.4 | 4.1 [src: phage_defense_arsenal] |
+| R-M Type II × BREX | 3,929 | 3,637 | 23.0 | 6.4 [src: phage_defense_arsenal] |
 
-| Pair | Observed | Null mean | z | OR | Claim |
-|---|---|---|---|---|---|
-| R-M Type II × Gabija | 2,429 | 1,555 | 46.1 | 24.0 | [src: phage_defense_arsenal] |
-| BREX × DISARM | 4,968 | 4,629 | 31.1 | 8.2 | [src: phage_defense_arsenal] |
-| BREX × Retron | 5,021 | 4,681 | 29.7 | 8.6 | [src: phage_defense_arsenal] |
-| DISARM × Retron | 4,280 | 3,844 | 28.4 | 5.2 | [src: phage_defense_arsenal] |
-| R-M Type I × DISARM | 4,970 | 4,673 | 27.5 | 8.4 | [src: phage_defense_arsenal] |
-| R-M Type I × BREX | 5,963 | 5,732 | 26.9 | 8.7 | [src: phage_defense_arsenal] |
-| R-M Type II × DISARM | 3,424 | 2,981 | 24.4 | 4.1 | [src: phage_defense_arsenal] |
-| R-M Type II × BREX | 3,929 | 3,637 | 23.0 | 6.4 | [src: phage_defense_arsenal] |
-| R-M Type I × R-M Type II | 3,948 | 3,665 | 22.5 | 7.6 | [src: phage_defense_arsenal] |
+R-M Type I × R-M Type II was also significant: observed 3,948, null mean 3,665, z = 22.5, OR 7.6. [src: phage_defense_arsenal] OR is odds ratio.
 
-The report calls the BREX × DISARM syndrome (OR = 8.2) consistent with the defense-island pattern documented by Doron et al. (2018) and Tesson et al. (2022). It also calls it consistent with the Rocha and Bikard framework, which predicts co-clustering of defense systems on mobile genetic elements. [src: phage_defense_arsenal]
-
-The one null result is CRISPR-Cas × CBASS (z = 0.21, p_emp = 0.98). These two systems have the largest prevalence gap (96 % vs 7 %), and CBASS is essentially independent of CRISPR-Cas presence. [src: phage_defense_arsenal]
+The one exception is CRISPR-Cas × CBASS (z = 0.21, p_emp = 0.98). It pairs the systems with the largest prevalence gap (96 % vs 7 %), and CBASS is essentially independent of CRISPR-Cas presence. The report interprets BREX × DISARM (OR = 8.2) as consistent with published defense-island patterns and with a framework predicting co-clustering on mobile genetic elements. [src: phage_defense_arsenal]
 
 ## R-M Type II × Gabija
 
-The report describes this as its strongest syndrome (OR = 24, z = 46) and, to its knowledge, a novel pan-bacterial finding at this scale. [src: phage_defense_arsenal] The two systems co-occur in 2,429 of 4,096 R-M Type II-carrying species (59 %), against an expected 1,555 (38 %). [src: phage_defense_arsenal]
+R-M Type II × Gabija is the strongest syndrome in the panel, with OR = 24 and z = 46. The two systems co-occur in 2,429 of 4,096 R-M Type II-carrying species (59 %), against an expected 1,555 (38 %). The report calls this, to its knowledge, a novel pan-bacterial finding at this scale. It says the specific pairing has not been named in the defense-syndrome literature. [src: phage_defense_arsenal]
 
-This page stops at mechanism. The report notes that both systems act on double-stranded DNA (deoxyribonucleic acid). Type II R-M uses sequence-specific cleavage. Gabija uses a nuclease/helicase pair triggered by nucleotide-pool depletion. [src: phage_defense_arsenal] It hypothesizes that the pairing may reflect complementary layered defense against different phage life-cycle stages. [src: phage_defense_arsenal]
+The report suggests the pairing may reflect complementary layered defense against different phage life-cycle stages. To test this, it proposes comparing species with only R-M Type II against those with both systems. It would then run phage-challenge experiments in Escherichia coli or Bacillus subtilis to see whether Gabija adds a quantitative fitness advantage. [src: phage_defense_arsenal]
 
-The report proposes mechanistic follow-up: identify species carrying only R-M Type II versus both systems, then run phage-challenge experiments in E. coli or B. subtilis to test whether adding Gabija gives a quantitative fitness advantage. [src: phage_defense_arsenal]
+## Related mentions of defense islands in other reports
+
+The following reports invoke defense islands in other ways. Their quotes do not say whether they tested co-occurrence under the phylum-preserving null. [src: cog_analysis, ecotype_functional_differentiation, snipe_defense_system]
+
+- The ecotype report finds that defense COG (clusters of orthologous groups) category V differentiates gene-content ecotypes in 11/12 species. It relates this to defense islands co-localized with mobile genetic elements, as described by Millman et al. (2022). [src: ecotype_functional_differentiation]
+- The cog_analysis report suggests that composite COG enrichment reflects functional modules such as mobile defense islands. [src: cog_analysis]
+- In SNIPE clusters, 86.7% are accessory or singleton. The report reads this as strong support for defense island mobility, with typical gain or loss rather than vertical inheritance. [src: snipe_defense_system] See [[concepts/horizontal-gene-transfer-and-mobile-elements-as-a-source-of-novel-and-dark-genes]].
+
+## Related co-occurrence outside defense
+
+Resistance islands show very tight within-island co-occurrence, with a mean phi coefficient of 0.827. The report suggests that selection favors co-maintaining complementary resistance strategies, and 88% of islands combine multiple mechanisms. [src: amr_strain_variation] See [[concepts/resistance-islands-and-co-occurrence-of-amr-genes]].
+
+Prophage modules show a mixed picture. In 15 phylogenetically stratified species, 44/95 module-species tests (46.3%) were significantly above chance (z > 1.96, one-tailed). The E. Integration module did not co-occur: 1/15 species tests were significant and the mean Z-score was -1.93, which the report expects for integrases. [src: prophage_ecology] See [[concepts/modular-architecture-and-co-occurrence-of-prophage-genes]].
+
+## Tensions
+
+- Nearly all defense pairs co-occur, yet CRISPR-Cas × CBASS does not. [src: phage_defense_arsenal]
 
 ## Open Directions
 
-- Run the proposed comparison of R-M Type II-only species against species with both systems, then phage-challenge experiments in E. coli or B. subtilis. This would test the layered-defense hypothesis.
-- Check whether the co-occurring pairs sit physically near each other in genomes. Species-level co-occurrence does not show co-location, so this would link the syndromes to defense islands.
-- Repeat the CRISPR-Cas × CBASS test at finer taxonomic levels. This would show whether the lack of association holds beyond phylum-level stratification.
+- Identify species carrying only R-M Type II versus both R-M Type II and Gabija, then run phage-challenge experiments in a tractable host. This would test whether Gabija adds a fitness advantage.
+- Test whether co-occurring pairs sit within a short genomic distance of each other. This would separate true defense islands from species-level co-presence.
+- Rerun the null with finer taxonomic strata than phylum, to check whether the odds ratios survive.
+- Compare CRISPR-Cas × CBASS with the other pairs after controlling for prevalence, to explain the lone non-significant pair.

@@ -17,7 +17,7 @@ The canonical GIY-YIG nuclease family is Pfam PF01541 (InterPro IPR000305), cove
 
 ## No co-occurrence with DUF4041
 
-No gene clusters contained both DUF4041 and PF01541 in their eggNOG Pfam annotations. [src: snipe_defense_system] The snipe_defense_system report attributes the zero hits to genuinely different Pfam families, not to annotation artifacts. [src: snipe_defense_system] The discoveries digest makes the same attribution and calls it biological truth. [src: discoveries] The co-occurrence analysis found zero DUF4041+PF01541 overlaps. [src: snipe_defense_system] For the wider issue of domain-based detection, see [[concepts/domain-based-marker-detection-and-annotation-method-bias]].
+No gene clusters contained both DUF4041 and PF01541 in their eggNOG Pfam annotations. The snipe_defense_system report attributes the zero hits to genuinely different Pfam families, not to annotation artifacts. [src: snipe_defense_system] The discoveries digest makes the same attribution and calls it biological truth. [src: discoveries] The co-occurrence analysis found zero DUF4041+PF01541 overlaps. [src: snipe_defense_system] For the wider issue of domain-based detection, see [[concepts/domain-based-marker-detection-and-annotation-method-bias]].
 
 ## Outputs
 

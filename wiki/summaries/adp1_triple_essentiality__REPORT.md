@@ -6,91 +6,231 @@ full_text: "sources/adp1_triple_essentiality__REPORT.md"
 ---
 # Triple Essentiality Concordance Analysis for *Acinetobacter baylyi* ADP1
 
-This report asks how well flux balance analysis (FBA), random barcode transposon sequencing (RB-TnSeq), knockout phenotypes, mutant growth rates and proteomics agree as predictors of gene essentiality in *Acinetobacter baylyi* ADP1. [src: adp1_triple_essentiality] Its main answer is that the methods capture different biology: FBA agrees moderately with knockout essentiality but does not predict growth defects among TnSeq-dispensable genes, and TnSeq measures fitness cost rather than lethality. [src: adp1_triple_essentiality] All results concern this one organism, and several are clear null results from statistical tests. The report includes an original study (Dehal, 2026-02-18) that asks whether FBA predicts growth defects among TnSeq-dispensable genes. [src: adp1_triple_essentiality] It also reports a refined analysis. [src: adp1_triple_essentiality]
+This report asks how well flux balance analysis (FBA), random barcode transposon sequencing (RB-TnSeq), knockout phenotypes, mutant growth rates and proteomics agree as predictors of gene essentiality in *Acinetobacter baylyi* ADP1. Its main answer is that the methods measure different biology, so none is ground truth. The evidence comes from one organism, in an original study and a refined study (Henry, 2026-02-19). [src: adp1_triple_essentiality]
 
 ## Key Findings
 
-### Predictors of essentiality
+### FBA is moderately concordant with knockouts but blind to growth variation
 
-Continuous measures predict knockout essentiality better than binary ones. Fitness is the best predictor in the report's summary (AUC=0.70-0.73, where AUC is area under curve), and binary essentiality_fraction is worse than random (AUC<0.5). [src: adp1_triple_essentiality] In the refined study, inverted fitness gave ROC AUC 0.700 in rich media across 1,933 genes. [src: adp1_triple_essentiality] Log2 proteomics gave ROC AUC 0.743 in minimal media across 2,288 genes, the best overall continuous predictor. [src: adp1_triple_essentiality] Essentiality fraction gave 0.403 in minimal media across 2,011 genes. [src: adp1_triple_essentiality] The report also states that proteomics correlates with essentiality (r=0.35, AUC=0.74) and treats it as independent validation of knockout essentiality. [src: adp1_triple_essentiality] It recommends continuous fitness scores over binary classifications for TnSeq analysis. [src: adp1_triple_essentiality]
+FBA agrees moderately with knockout essentiality (κ≈0.49, F1≈0.62-0.67). It does better in minimal media (F1=0.67) than rich media (F1=0.62). It does not predict growth defects among TnSeq-dispensable genes (p=0.63). That null result covers 478 genes (chi-squared = 0.93, p = 0.63) and is reported as robust across Q10–Q35 thresholds. Only at Q40 did a marginal association appear (p = 0.048). The report explains the null by FBA being a threshold classifier that predicts zero growth, not growth magnitude. Condition-specific flux correlations are also weak (ρ = -0.26 to +0.25). The null is limited because all 478 genes are TnSeq-dispensable, so it says nothing about essential genes. The report states that FBA predictions need experimental validation. [src: adp1_triple_essentiality]
 
-### TnSeq versus knockouts
+See [[concepts/concordance-of-genome-scale-metabolic-model-predictions-with-experimental-data]] and [[concepts/metabolic-model-prediction-of-growth-defects-among-dispensable-genes]].
 
-RB-TnSeq systematically disagrees with knockout experiments (κ<0 across all thresholds). The report attributes this to TnSeq measuring fitness cost rather than lethality. [src: adp1_triple_essentiality] At the optimal threshold, TnSeq catches only 7.9% (18/229) of knockout-essential genes. [src: adp1_triple_essentiality] In addition, 293 knockout-dispensable genes are TnSeq-essential, which the report calls fitness-important but not lethal. [src: adp1_triple_essentiality] In the refined study this category is 15.2% of genes, with mean fitness -0.34 (SD 0.66). [src: adp1_triple_essentiality] The both-essential category has 18 genes (0.9%) and mean fitness -1.18 (SD 1.49). [src: adp1_triple_essentiality] The report hypothesizes that knockout-essential, TnSeq-dispensable genes tolerate partial function from transposon-disrupted alleles. [src: adp1_triple_essentiality] It also notes that transposon insertion is not the same as gene deletion. [src: adp1_triple_essentiality]
+### Aromatic degradation is a systematic FBA gap
 
-### FBA and growth defects
+Aromatic degradation genes are enriched among FBA-discordant genes (OR=9.7). The test used Fisher's exact test with BH-FDR correction across 157 discordant genes. Almost all discordant aromatic genes were blocked in FBA yet showed growth defects. The report reads this as a gap in the model's environmental assumptions, not in network topology, and notes that FBA lacks aromatic substrates. This explanation is the report's interpretation. Separately, the report suggests that experimental media may contain trace aromatics from yeast extract or agar impurities. Lipid metabolism, by contrast, is well captured (OR = 0.34). [src: adp1_triple_essentiality]
 
-FBA shows moderate concordance with experimental knockout essentiality (κ≈0.49, F1≈0.62-0.67). [src: adp1_triple_essentiality] Among 478 triple-covered, TnSeq-dispensable genes, however, FBA class is not significantly associated with growth defects (chi-squared = 0.93, p = 0.63, 2 df). [src: adp1_triple_essentiality] Defect rates are 73.1% (57/78) for FBA-essential genes and 69.4% (136/196) for FBA-blocked genes. [src: adp1_triple_essentiality] The FBA-essential rate matches the 72% background across all 478 genes. [src: adp1_triple_essentiality] The report concludes that growth measurements do not differentially validate FBA-essential versus FBA-blocked predictions. [src: adp1_triple_essentiality]
+### RB-TnSeq disagrees with knockouts, while continuous measures do better
 
-The null result is robust across Q10–Q35 thresholds. [src: adp1_triple_essentiality] The list gives the overall defect rate, then the essential/variable/blocked rates and the chi-squared p-value.
+RB-TnSeq disagrees systematically with knockout experiments (κ<0 at all thresholds), which the report attributes to TnSeq measuring fitness cost rather than lethality. No threshold fixed this. Of knockout-essential genes, only 7.9% (18/229) are caught by TnSeq at the 0.05 threshold. Continuous essentiality fraction performs worse than random (AUC 0.344 in rich media), while inverted fitness reaches AUC 0.700. The report therefore recommends continuous fitness scores. [src: adp1_triple_essentiality] See [[concepts/transposon-insertion-fitness-versus-gene-deletion-lethality]] and [[concepts/continuous-versus-binary-predictors-of-gene-essentiality]].
 
-- Q10: 41% (41%/42%/41%), p = 0.985 [src: adp1_triple_essentiality]
-- Q20: 65% (65%/68%/62%), p = 0.405 [src: adp1_triple_essentiality]
-- Q30: 77% (79%/79%/73%), p = 0.313 [src: adp1_triple_essentiality]
-- Q35: 82% (85%/85%/77%), p = 0.058 [src: adp1_triple_essentiality]
+### Proteomics adds an independent signal
 
-Only at Q40 did a marginal association appear (p = 0.048), driven by FBA-essential versus FBA-blocked defect rates of 90% versus 81%. [src: adp1_triple_essentiality] Growth measurements therefore provide independent information and do not act as a tie-breaker for FBA. [src: adp1_triple_essentiality]
+Averaged proteomics across 7 *Acinetobacter* strains correlates with essentiality (r=0.35, AUC=0.74), and essential genes are expressed 6.5-fold higher. The report presents this as independent validation, absent from the original study. [src: adp1_triple_essentiality]
 
-### Condition-specific growth
+### Growth importance is condition-dependent
 
-Growth importance is condition-dependent and continuous, and neither FBA class nor TnSeq essentiality captures this variation. [src: adp1_triple_essentiality] Of 478 genes, 333 (70%) had condition-specific growth defects and 135 (28%) had no defect on any condition. [src: adp1_triple_essentiality]
+Of 478 genes, 333 (70%) show condition-specific growth defects, and mean pairwise defect correlation across conditions is 0.38. The report concludes that neither FBA nor TnSeq captures this continuous variation. Together, these results support the report's view that each method captures a different phenomenon. [src: adp1_triple_essentiality]
 
-FBA flux correlates only weakly with measured mutant growth. Acetate shows a weak negative correlation (n = 352, ρ = -0.153, p = 0.004). [src: adp1_triple_essentiality] Butanediol (n = 137, ρ = -0.145, p = 0.092) and lactate (n = 135, ρ = -0.160, p = 0.065) are non-significant weak trends. [src: adp1_triple_essentiality] Glucarate has a positive correlation (ρ = +0.246), opposite to prediction, which suggests condition-specific model inaccuracies. [src: adp1_triple_essentiality]
+## Continuous fitness versus essentiality fraction as essentiality predictors
 
-### Where the model fails
+In *Acinetobacter baylyi* ADP1, continuous fitness predicts essentiality better than the continuous essentiality fraction does. The report recommends continuous fitness scores for TnSeq analysis. [src: adp1_triple_essentiality] The evidence comes from ROC analyses in one organism, in rich and minimal media. See [[concepts/continuous-versus-binary-predictors-of-gene-essentiality]] for the wider question.
 
-Aromatic degradation genes are enriched among FBA-discordant genes (OR=9.7, odds ratio), which the report reads as systematic model gaps. [src: adp1_triple_essentiality] Nine of 11 aromatic degradation genes are discordant, including the beta-ketoadipate pathway enzymes 4-carboxymuconolactone decarboxylase and beta-ketoadipate enol-lactone hydrolase. [src: adp1_triple_essentiality] Almost all are FBA-under-predicted: the model assigns zero flux, yet deletion impairs growth. [src: adp1_triple_essentiality] Lipid metabolism is depleted among discordant genes (OR = 0.34, q = 0.042), which the report suggests means FBA handles lipid pathways better than aromatic catabolism. [src: adp1_triple_essentiality] Pangenome status was not enriched in discordant genes (Fisher OR = 0.89, p = 0.80). [src: adp1_triple_essentiality]
+### Fitness beats essentiality fraction
 
-## Executive Summary; Part I: Original Triple Essentiality Study
+Inverted fitness reached AUC (area under curve) 0.70-0.73, while essentiality_fraction scored AUC<0.5. The refined analysis tested both predictors and gave essentiality_fraction AUC=0.34-0.40, worse than random. The report calls fitness the best TnSeq predictor across both media types. [src: adp1_triple_essentiality]
 
-This part of the report covers the executive summary and the original study. The original study asks whether flux balance analysis (FBA) predicts growth defects among transposon sequencing (TnSeq)-dispensable *Acinetobacter baylyi* ADP1 genes. Its main result is that FBA class was not significantly associated with growth-defect status (p = 0.63). [src: adp1_triple_essentiality]
+The refined study inverted fitness (fitness × -1). Negative fitness indicates a defect, so higher inverted fitness, meaning more negative original fitness, should predict essentiality. [src: adp1_triple_essentiality]
 
-### Scope and the two studies
+| Predictor | Media | AUC | Genes | Report's label |
+|---|---|---|---|---|
+| Fitness (inverted) | Rich | 0.700 | 1,933 | Fair, best predictor [src: adp1_triple_essentiality] |
+| Fitness (inverted) | Minimal | 0.725 | 2,011 | Fair, best TnSeq-based predictor [src: adp1_triple_essentiality] |
+| Proteomics (log2) | Minimal | 0.743 | 2,288 | Fair to very good, best overall continuous predictor [src: adp1_triple_essentiality] |
+| Essentiality fraction | Rich | 0.344 | 1,933 | Worse than random [src: adp1_triple_essentiality] |
+| Essentiality fraction | Minimal | 0.403 | 2,011 | Worse than random [src: adp1_triple_essentiality] |
 
-The report compares FBA, random barcode transposon sequencing (RB-TnSeq), knockout phenotypes, mutant growth rates and proteomics as predictors of gene essentiality in ADP1. [src: adp1_triple_essentiality] The original study (Dehal, 2026-02-18) asks whether FBA predicts growth defects among TnSeq-dispensable genes. It also asks whether growth measurements resolve FBA–TnSeq disagreements. [src: adp1_triple_essentiality] The refined study (Henry, 2026-02-19) compares FBA, RB-TnSeq at multiple thresholds, knockout experiments and proteomics across rich and minimal media. [src: adp1_triple_essentiality]
+### Proposed explanations
 
-The report's headline conclusions cover both studies:
-- Continuous fitness is the best predictor of essentiality (AUC=0.70-0.73, where AUC is area under curve). It outperforms binary essentiality_fraction (AUC<0.5). [src: adp1_triple_essentiality] See [[concepts/continuous-versus-binary-predictors-of-gene-essentiality]].
-- FBA shows moderate concordance with experimental knockouts (κ≈0.49, F1≈0.62-0.67). [src: adp1_triple_essentiality]
-- RB-TnSeq disagrees systematically with knockout experiments (κ<0 across all thresholds). The report attributes this to RB-TnSeq measuring fitness cost rather than lethality. [src: adp1_triple_essentiality]
-- Proteomics correlates with essentiality (r=0.35, AUC=0.74). Essential genes are expressed 6.5-fold higher. [src: adp1_triple_essentiality]
-- Aromatic degradation genes are enriched among FBA-discordant genes (OR=9.7, where OR is odds ratio). The report reads this as systematic model gaps. [src: adp1_triple_essentiality]
-- The report argues that each method measures different biology: FBA measures metabolic necessity, knockouts measure lethality, TnSeq measures fitness cost, proteomics indicates expression requirement, and growth measurements capture condition-specific optimization. [src: adp1_triple_essentiality]
+The report offers these as suggestions about why essentiality fraction fails.
 
-### Data and design of the original study
+- An AUC below 0.5 suggests that essentiality fraction measures something orthogonal to lethality. [src: adp1_triple_essentiality]
+- Essentiality fraction may aggregate across too many diverse conditions. [src: adp1_triple_essentiality]
+- Fitness may capture growth cost more directly than essentiality fraction. [src: adp1_triple_essentiality]
 
-The original analysis used these inputs:
-- Binary TnSeq essentiality calls from Fitness Browser in minimal media. [src: adp1_triple_essentiality]
-- Essential, variable or blocked FBA predictions from a ModelSEED metabolic model in minimal media. [src: adp1_triple_essentiality]
-- Deletion mutant growth on 8 carbon sources (glucose, acetate, asparagine, butanediol, glucarate, lactate, pyruvate, succinate) from de Berardinis et al. (2008). [src: adp1_triple_essentiality]
-- Gene annotations from COG categories (clusters of orthologous groups), KEGG pathways, RAST functions and pangenome cluster assignments. [src: adp1_triple_essentiality]
-- Per-condition FBA flux from the gene_phenotypes table for 6 matched carbon sources. [src: adp1_triple_essentiality]
+The report concludes that both ADP1 studies show continuous growth or fitness metrics capture biology that binary classifications miss. [src: adp1_triple_essentiality]
 
-Its methods were:
-- Growth defects were defined as the 25th percentile (Q25) per condition. [src: adp1_triple_essentiality]
-- FBA class versus growth defect was tested with chi-squared and Kruskal-Wallis tests. [src: adp1_triple_essentiality]
-- Condition-specific FBA flux was correlated with growth rate using Spearman correlations. [src: adp1_triple_essentiality]
-- Discordant genes were characterized with Fisher's exact test and BH-FDR (Benjamini-Hochberg false discovery rate). [src: adp1_triple_essentiality]
+## FBA concordance with knockout essentiality in rich and minimal media
 
-A structural limit applies to everything below. All 478 genes with TnSeq, FBA and growth data are TnSeq-dispensable on minimal media. [src: adp1_triple_essentiality] This is expected, because TnSeq-essential genes have no viable deletion mutants and so have no growth rates. [src: adp1_triple_essentiality] The analysis therefore tests growth effects among dispensable genes only.
+Flux balance analysis (FBA) shows moderate concordance with experimental knockout essentiality in *Acinetobacter baylyi* ADP1, and it does somewhat better in minimal media than in rich media. The evidence is a single organism, scored as confusion-matrix statistics against knockout calls in the refined study. The report states that FBA predictions need experimental validation. [src: adp1_triple_essentiality]
 
-### FBA class and growth defects
+### Headline concordance
 
-Among the 478 triple-covered genes, FBA class was not significantly associated with growth defect status (chi-squared = 0.93, p = 0.63, 2 df). [src: adp1_triple_essentiality] Defect rates were similar across classes:
+The report summarises FBA agreement with experimental knockouts as moderate, with Cohen's kappa of about 0.49 and F1 of about 0.62-0.67. It says the moderate concordance applies at the essential/dispensable boundary. The reported recall for essential genes is 60.8% in rich media and 65.6% in minimal media. The refined study found this moderate concordance with knockout lethality (κ≈0.49). [src: adp1_triple_essentiality]
+
+The report names Durot et al. (2008) as the source of an original report of about 75% FBA-TnSeq concordance. The refined study's binary essential/non-essential FBA calls come from ModelSEED predictions. The refined study classified 866 genes by FBA in rich media and 866 genes in minimal media. The FBA-versus-knockout comparisons below used 724 genes in rich media and 833 genes in minimal media. [src: adp1_triple_essentiality]
+
+### Rich versus minimal media
+
+FBA scored higher in minimal media (F1=0.673) than in rich media (F1=0.624). Kappa was 0.486 in rich media and 0.493 in minimal media. [src: adp1_triple_essentiality]
+
+| Measure | Rich media (N = 724 genes) | Minimal media (N = 833 genes) |
+|---|---|---|
+| True positives | 164 [src: adp1_triple_essentiality] | 229 [src: adp1_triple_essentiality] |
+| False positives | 92 [src: adp1_triple_essentiality] | 102 [src: adp1_triple_essentiality] |
+| False negatives | 106 [src: adp1_triple_essentiality] | 120 [src: adp1_triple_essentiality] |
+| True negatives | 362 [src: adp1_triple_essentiality] | 382 [src: adp1_triple_essentiality] |
+| Recall | 60.8% [src: adp1_triple_essentiality] | 65.6% [src: adp1_triple_essentiality] |
+| Precision | 64.0% [src: adp1_triple_essentiality] | 69.2% [src: adp1_triple_essentiality] |
+| Specificity | 79.7% [src: adp1_triple_essentiality] | 78.9% [src: adp1_triple_essentiality] |
+| F1 | 0.624 [src: adp1_triple_essentiality] | 0.673 [src: adp1_triple_essentiality] |
+| Cohen's kappa | 0.486 [src: adp1_triple_essentiality] | 0.493 [src: adp1_triple_essentiality] |
+
+The report describes kappa in both media as moderate agreement. In rich media, FBA caught 61% of truly essential genes, and its essential calls had a precision of 64.0%. [src: adp1_triple_essentiality]
+
+### Interpretation and use
+
+The report reads FBA as a reasonable predictor with moderate concordance. It tentatively attributes the better minimal-media result to tighter metabolic constraints and to FBA assumptions that better match reality. This is the report's explanation, not a tested result. For essentiality prediction, it recommends FBA as a first-pass computational screen, with moderate agreement (κ≈0.49) to expect. The report also says FBA does not predict growth defects among TnSeq-dispensable genes (p=0.63). [src: adp1_triple_essentiality]
+
+For wider context, see [[concepts/concordance-of-genome-scale-metabolic-model-predictions-with-experimental-data]] and [[entities/flux-balance-analysis]].
+
+## Systematic disagreement between RB-TnSeq and knockout essentiality
+
+In *Acinetobacter baylyi* ADP1, RB-TnSeq calls disagree systematically with knockout essentiality calls: kappa is below zero at every threshold tested. The report attributes this to RB-TnSeq measuring fitness cost rather than lethality. [src: adp1_triple_essentiality] See also [[concepts/transposon-insertion-fitness-versus-gene-deletion-lethality]].
+
+### Threshold choice does not rescue concordance
+
+None of the 5 thresholds tested (0.01, 0.025, 0.05, 0.10, 0.20) gave a positive kappa, so threshold choice did not resolve the discordance. The essentiality_fraction distribution had mean=0.026 and median=0.0. The report reads the negative kappa as systematic disagreement, worse than random chance. [src: adp1_triple_essentiality]
+
+The table gives the rich-media threshold scan (N=1,933 genes), one row per threshold [src: adp1_triple_essentiality]:
+
+| Threshold | Recall | Precision | F1 | Kappa | Report's reading |
+|---|---|---|---|---|---|
+| 0.01 | 18.8% | 4.8% | 0.076 | -0.139 | Poor [src: adp1_triple_essentiality] |
+| 0.025 | 15.3% | 5.1% | 0.077 | -0.122 | Optimal F1 [src: adp1_triple_essentiality] |
+| 0.05 | 7.9% | 5.8% | 0.067 | -0.081 | Poor [src: adp1_triple_essentiality] |
+| 0.10 | 2.6% | 7.5% | 0.039 | -0.024 | Very poor [src: adp1_triple_essentiality] |
+| 0.20 | 0.4% | 4.3% | 0.008 | -0.014 | Very poor [src: adp1_triple_essentiality] |
+
+Even the F1-optimal threshold gave an F1 of only 0.077. Elsewhere the report states that at the optimal threshold TnSeq catches only 7.9% (18/229) of knockout-essential genes. That 7.9% matches the recall in the 0.05 row of the table, whereas the table labels 0.025 as the F1-optimal threshold. [src: adp1_triple_essentiality]
+
+### Concordance breakdown at cutoff 0.05
+
+Only 18 genes were essential by both methods. Most genes were dispensable by both, and the discordant genes outnumber the concordant essential ones. The counts below are from the rich-media comparison (TnSeq at 0.05 versus knockout) [src: adp1_triple_essentiality]:
+
+- Both essential: 18 genes (0.9%). [src: adp1_triple_essentiality]
+- Both dispensable: 1,411 genes (73.0%). [src: adp1_triple_essentiality]
+- Knockout-essential but TnSeq-dispensable: 211 genes (10.9%), called false negatives. [src: adp1_triple_essentiality]
+- Knockout-dispensable but TnSeq-essential: 293 genes (15.2%), called false positives. [src: adp1_triple_essentiality]
+
+Further metrics at this cutoff were recall 7.9%, precision 5.8% and specificity 82.8%. F1 was 0.067 and kappa -0.081. [src: adp1_triple_essentiality]
+
+### Profile of each category
+
+The report characterized mean essentiality_fraction and fitness for each category. Essentiality fraction is the fraction of conditions with a fitness defect. Fitness is the growth-rate cost of disruption. [src: adp1_triple_essentiality]
+
+| Category | Genes | Mean essentiality_fraction (SD) | Mean fitness (SD) |
+|---|---|---|---|
+| Knockout-essential, TnSeq-dispensable | 211 (10.9%) | 0.0034 (0.010) [src: adp1_triple_essentiality] | -0.79 (0.93) [src: adp1_triple_essentiality] |
+| Knockout-dispensable, TnSeq-essential | 293 (15.2%) | 0.1023 (0.118) [src: adp1_triple_essentiality] | -0.34 (0.66) [src: adp1_triple_essentiality] |
+| Both dispensable | 1,411 (73.0%) | 0.0116 (0.016) [src: adp1_triple_essentiality] | -0.32 (0.60) [src: adp1_triple_essentiality] |
+| Both essential | 18 (0.9%) | 0.0969 (0.041) [src: adp1_triple_essentiality] | -1.18 (1.49) [src: adp1_triple_essentiality] |
+
+The report calls the 18 genes essential by both methods the unambiguous "true positives". They have the highest fitness cost of any category. [src: adp1_triple_essentiality]
+
+### Proposed explanations
+
+The report words these explanations as likely or possible. [src: adp1_triple_essentiality]
+
+- **Transposon insertion is not gene deletion.** The report says RB-TnSeq captures different biology than complete gene deletion. [src: adp1_triple_essentiality] A knockout deletion removes the gene completely and gives zero protein. [src: adp1_triple_essentiality] A transposon insertion may still allow partial or truncated protein, read-through transcription, or functional domains upstream of the insertion. [src: adp1_triple_essentiality]
+- **Partial function.** The report suggests that the 211 knockout-essential, TnSeq-dispensable genes tolerate partial function from transposon-disrupted alleles. [src: adp1_triple_essentiality] It uses this to explain their mean essentiality_fraction of 0.0034. [src: adp1_triple_essentiality] It reads them as truly essential genes that rarely show fitness defects in TnSeq conditions. [src: adp1_triple_essentiality]
+- **Fitness cost without lethality.** The report suggests that the 293 knockout-dispensable, TnSeq-essential genes are fitness-important but not lethal. [src: adp1_triple_essentiality] It explains their mean essentiality_fraction of 0.10 by defects that slow growth without stopping it. [src: adp1_triple_essentiality] It describes them as important for competitive fitness but not for viability. Their mean fitness of -0.34 is a lower cost than in the knockout-essential genes. [src: adp1_triple_essentiality]
+- **Different conditions.** Knockout experiments use defined LB or minimal media. [src: adp1_triple_essentiality] Fitness Browser TnSeq spans diverse conditions across many studies. [src: adp1_triple_essentiality] Essentiality_fraction aggregates across conditions. [src: adp1_triple_essentiality] A gene could therefore be essential under the knockout conditions yet dispensable under most TnSeq conditions. It would then have a low essentiality_fraction despite high lethality. [src: adp1_triple_essentiality]
+- **Magnitude over breadth.** The report states that the magnitude of growth cost correlates with lethality better than the fraction of conditions with any fitness defect. [src: adp1_triple_essentiality] It concludes that RB-TnSeq likely measures fitness importance rather than lethality. [src: adp1_triple_essentiality]
+
+The knockout side asks whether the organism can survive without the gene. [src: adp1_triple_essentiality]
+
+## Proteomic expression as a predictor of essentiality
+
+In *Acinetobacter baylyi* ADP1, protein expression separates essential genes from dispensable ones. The report presents this as a new, independent line of evidence, using proteomics averaged across 7 *Acinetobacter* strains. Essential genes are expressed 6.5-fold higher, with Pearson r=0.35 and AUC (area under curve)=0.74. [src: adp1_triple_essentiality]
+
+### What was added and tested
+
+The refined study added average log2 proteomics expression across 7 *Acinetobacter* strains. It covers 2,383 genes from the KBase Data Lakehouse. It tested the hypothesis that essential genes require robust expression. Locus tags were parsed from feature IDs by searching for `[locus_tag=` and extracting up to `]`. The report describes proteomics as protein abundance across strains or conditions, used as a continuous measure of expression. [src: adp1_triple_essentiality]
+
+### Expression difference
+
+The minimal-media comparison used 2,288 genes: 464 essential and 1,824 dispensable. Essential genes had mean log2 expression 28.43 ± 2.94. Dispensable genes had 25.73 ± 2.96. The difference was 2.70 log2 units, or 6.5-fold. A [[entities/mann-whitney-u-test|Mann-Whitney U test]] gave p = 9.91×10⁻⁵⁹. [src: adp1_triple_essentiality]
+
+### Correlation and prediction
+
+Expression correlated positively with essentiality. Pearson r was 0.345 (p = 5.32×10⁻⁶⁵). Spearman ρ was 0.338 (p = 3.28×10⁻⁶²). The ROC AUC was 0.743, which the report calls a fair-to-good predictor. [src: adp1_triple_essentiality]
+
+The report compares this AUC with other predictors. It calls proteomics comparable to fitness (AUC=0.70-0.73) and better than FBA (flux balance analysis, ~60-70% accuracy). It also calls proteomics a best continuous predictor alongside fitness. [src: adp1_triple_essentiality] See [[concepts/continuous-versus-binary-predictors-of-gene-essentiality]].
+
+### Interpretation
+
+These points are the report's interpretation, not separate measurements.
+- It treats proteomics as independent validation of knockout essentiality. [src: adp1_triple_essentiality]
+- It says the analysis was not part of the original study. [src: adp1_triple_essentiality]
+- It calls this the first integration of proteomics into ADP1 essentiality analysis. It says this strongly supports knockout essentiality as a meaningful biological category. [src: adp1_triple_essentiality]
+- It reasons that essential functions need robust expression for viability. [src: adp1_triple_essentiality]
+- It says dispensable genes can function at lower expression. [src: adp1_triple_essentiality]
+- It says expression reflects functional importance independently of growth or fitness. [src: adp1_triple_essentiality]
+
+For minimal-media studies, the report calls proteomics and FBA complementary. Proteomics validates essentiality (AUC=0.74). FBA predicts metabolic requirement (F1=0.67). [src: adp1_triple_essentiality]
+
+## Aromatic degradation genes as systematic FBA discordance
+
+The report found that aromatic degradation genes are enriched among the *Acinetobacter baylyi* ADP1 genes where flux balance analysis (FBA) disagrees with experiment (OR = 9.7, where OR is the odds ratio), and it reads this as a systematic model gap. The enrichment comes from a Fisher's exact test with Benjamini-Hochberg false discovery rate (BH-FDR) correction on one organism. The environmental explanation is the report's interpretation, and the report recommends testing it in future work. [src: adp1_triple_essentiality]
+
+### Enrichment result
+
+The test used RAST function annotations with 100% gene coverage on the 157 discordant genes. Two functional categories showed significant enrichment among them. Aromatic degradation was strongly enriched (OR = 9.70, q = 0.012). Of 11 aromatic degradation genes, 9 were discordant. Lipid metabolism was depleted (OR = 0.34, q = 0.042), and only 7 of 46 lipid metabolism genes were discordant. The report suggests the model handles lipid pathways more accurately than aromatic catabolism. [src: adp1_triple_essentiality]
+
+Pangenome status was overwhelmingly core across all concordance classes (93–100%). It showed no significant enrichment in discordant genes (Fisher OR = 0.89, p = 0.80). [src: adp1_triple_essentiality]
+
+### Direction of the discordance
+
+Almost all discordant aromatic degradation genes were FBA-under-predicted. The model assigned them zero flux (blocked), yet deleting them impaired growth. A directional analysis gave OR = 12.0, q = 0.004 for FBA-under-prediction. The refined study confirms this under-prediction for genes that are blocked in FBA but KO-essential or show a growth defect. The report calls aromatic genes systematically under-predicted and aromatic degradation the main source of FBA discordance. [src: adp1_triple_essentiality]
+
+The discordant genes include enzymes of the beta-ketoadipate pathway: 4-carboxymuconolactone decarboxylase and beta-ketoadipate enol-lactone hydrolase. The report presents these as central to ADP1's well-characterized aromatic catabolism. It describes ADP1 as renowned for aromatic compound metabolism (Barbe et al. 2004) and the pathway as a signature feature. [src: adp1_triple_essentiality]
+
+### Proposed explanation
+
+The report attributes the zero-flux predictions to the model's minimal medium, which lacks aromatic substrates. It therefore calls the problem a systematic gap in environmental assumptions, not in network topology. For the observed growth defects, it offers two explanations: trace aromatics in the experimental media, or moonlighting gene functions. It suggests the trace aromatics could come from yeast extract or agar impurities. [src: adp1_triple_essentiality] These are proposed explanations.
+
+### Proposed follow-up
+
+The report recommends adding trace aromatic compounds to the minimal-media definition. It would then test whether aromatic degradation discordance resolves, and match the in silico environment to experimental reality. Its future-work item adds a test of the beta-ketoadipate pathway and an update based on measured media composition. The OR = 9.7 comes from the original study. [src: adp1_triple_essentiality]
+
+## FBA class and growth defects among TnSeq-dispensable genes
+
+In *Acinetobacter baylyi* ADP1, flux balance analysis (FBA) class does not predict growth defects among transposon sequencing (TnSeq)-dispensable genes. The null result is stated for 478 genes and held across most defect thresholds, so it rests on direct tests, though only in one organism and one gene set. [src: adp1_triple_essentiality]
+
+### The constraint on the gene set
+
+All 478 genes with TnSeq, FBA and growth data are TnSeq-dispensable on minimal media. This restricts the original analysis to growth effects among dispensable genes. The report calls this constraint limiting, because TnSeq misses most truly essential genes. It cites 7.9% (18/229) of KO-essential genes caught by TnSeq at the 0.05 threshold in its refined study. [src: adp1_triple_essentiality]
+
+### Main test
+
+The original analysis set a growth defect at the 25th percentile (Q25) of each condition's growth-rate distribution. Each condition is thresholded independently, and a gene is flagged if it has a defect on at least one of 8 conditions. The background rate is 72% of 478 genes. The report says 90% would be expected if conditions were independent, and attributes the lower observed rate to inter-condition correlation. The study tested FBA class against defects with chi-squared and Kruskal-Wallis tests. [src: adp1_triple_essentiality]
+
+FBA class was not significantly associated with defect status (chi-squared = 0.93, p = 0.63, 2 df). The Kruskal-Wallis test on mean growth rates was also non-significant (H = 1.67, p = 0.43). [src: adp1_triple_essentiality] The defect rates by class were:
 
 | FBA class | Genes with growth defects |
 |---|---|
-| Essential | 73.1% (57/78) [src: adp1_triple_essentiality] |
-| Variable | 73.5% (150/204) [src: adp1_triple_essentiality] |
-| Blocked | 69.4% (136/196) [src: adp1_triple_essentiality] |
+| FBA-essential | 73.1% (57/78) [src: adp1_triple_essentiality] |
+| FBA-variable | 73.5% (150/204) [src: adp1_triple_essentiality] |
+| FBA-blocked | 69.4% (136/196) [src: adp1_triple_essentiality] |
 
-The Kruskal-Wallis test on mean growth rates was also non-significant (H = 1.67, p = 0.43). [src: adp1_triple_essentiality]
+The report describes the rate as uniform (~70-73%) across classes. [src: adp1_triple_essentiality]
 
 ### Threshold sensitivity
 
-The sensitivity analysis shows no significant association at Q10 to Q35, and only a marginal one at Q40. [src: adp1_triple_essentiality] The table gives the share of genes with defects overall, then for FBA-essential, variable and blocked genes, then the chi-squared p-value.
+The study repeated the test at Q10, Q15, Q20, Q25, Q30, Q35 and Q40. The null result held from Q10 through Q35, and the report notes Q25 as the standard choice. Only at Q40 did a marginal association appear, which the report attributes to a slight divergence between FBA-essential and FBA-blocked rates (90% vs 81%). [src: adp1_triple_essentiality]
 
-| Threshold | All | Essential | Variable | Blocked | p |
+| Threshold | All genes | Essential | Variable | Blocked | Chi-squared p |
 |---|---|---|---|---|---|
 | Q10 | 41% | 41% | 42% | 41% | 0.985 [src: adp1_triple_essentiality] |
 | Q15 | 56% | 55% | 57% | 55% | 0.887 [src: adp1_triple_essentiality] |
@@ -100,428 +240,187 @@ The sensitivity analysis shows no significant association at Q10 to Q35, and onl
 | Q35 | 82% | 85% | 85% | 77% | 0.058 [src: adp1_triple_essentiality] |
 | Q40 | 85% | 90% | 88% | 81% | 0.048 [src: adp1_triple_essentiality] |
 
-The report attributes the Q40 result to a slight divergence between FBA-essential and FBA-blocked defect rates (90% vs 81%). [src: adp1_triple_essentiality]
+### Growth data cannot break FBA–TnSeq ties
 
-### Discordant genes
+Because all 478 genes are TnSeq-dispensable, the discordant genes are the 78 FBA-essential ones. Of these, 57/78 (73%) show growth defects, which matches the 72% background rate. The other 21/78 (27%) grow normally, which the report calls FBA over-prediction. [src: adp1_triple_essentiality]
 
-Since all 478 genes are TnSeq-dispensable, the discordant genes are the 78 FBA-essential ones. [src: adp1_triple_essentiality] Of these, 57/78 (73%) showed growth defects, which matches the background rate of 72% of all 478 genes. [src: adp1_triple_essentiality] The other 21/78 (27%) grew normally, which the report calls FBA over-prediction. [src: adp1_triple_essentiality]
+FBA-blocked genes have zero predicted flux (n=196). Of these, 136/196 (69%) show defects, which the report calls FBA under-prediction. The other 60/196 (31%) grow normally, consistent with FBA. Defect rates are uniform across classes, so growth measurements do not differentially validate FBA-essential versus FBA-blocked predictions. The report concludes that growth measurements do not work as a tie-breaker for FBA predictions and give independent information. [src: adp1_triple_essentiality]
 
-FBA-blocked genes have zero predicted flux (n=196). [src: adp1_triple_essentiality] Of these, 136/196 (69%) showed growth defects, which the report calls FBA under-prediction. [src: adp1_triple_essentiality] The other 60/196 (31%) grew normally, consistent with FBA. [src: adp1_triple_essentiality] Growth measurements therefore do not differentially validate FBA-essential versus FBA-blocked predictions, because the defect rate is uniform across FBA classes. [src: adp1_triple_essentiality] See [[concepts/metabolic-model-prediction-of-growth-defects-among-dispensable-genes]].
+### Report's explanation
 
-### Condition-specific flux versus growth
+The following is the report's interpretation, not a separate measurement. It says FBA is a threshold classifier. It predicts whether a knockout reduces growth to zero, not how much growth falls. A gene with 95% of wild-type growth and one with 5% are both "dispensable", and FBA cannot tell them apart. Among dispensable genes, growth rates vary from 10% to 100% of wild-type. The report attributes this variation to condition-specific pathway usage, not core essentiality. Within the non-lethal space, FBA gives no growth-rate information. The same p=0.63 result is restated across the report. [src: adp1_triple_essentiality]
 
-Across carbon sources, the correlations between FBA flux and measured mutant growth are weak and vary in sign. [src: adp1_triple_essentiality]
+See also [[concepts/metabolic-model-prediction-of-growth-defects-among-dispensable-genes]] and [[entities/flux-balance-analysis]].
 
-| Carbon source | n genes | Spearman ρ | p |
-|---|---|---|---|
-| Glucose | 387 | -0.021 | 0.677 [src: adp1_triple_essentiality] |
-| Acetate | 352 | -0.153 | 0.004 [src: adp1_triple_essentiality] |
-| Asparagine | 286 | -0.257 | <0.001 [src: adp1_triple_essentiality] |
-| Butanediol | 137 | -0.145 | 0.092 [src: adp1_triple_essentiality] |
-| Glucarate | 127 | +0.246 | 0.005 [src: adp1_triple_essentiality] |
-| Lactate | 135 | -0.160 | 0.065 [src: adp1_triple_essentiality] |
+## Condition-specific growth defects and FBA flux correlations
 
-Glucose shows no correlation. Butanediol and lactate show non-significant weak trends. [src: adp1_triple_essentiality] Asparagine gave the strongest correlation. The report calls its negative direction biologically expected, since higher FBA flux through a gene implies a greater growth impact when the gene is deleted. [src: adp1_triple_essentiality] Glucarate was positive, opposite to prediction. The report suggests this reflects condition-specific model inaccuracies. [src: adp1_triple_essentiality]
+FBA (flux balance analysis) flux explains little of the condition-specific growth of *Acinetobacter baylyi* ADP1 mutants. Across six matched carbon sources the Spearman correlations are weak and mixed in sign, and most genes show growth defects on some conditions but not others. The evidence comes from one organism and one original analysis. [src: adp1_triple_essentiality]
 
-### Breadth of growth defects
+### FBA flux versus mutant growth
 
-Of the 478 genes, 333 (70%) showed condition-specific growth defects, meaning defects on some but not all conditions. [src: adp1_triple_essentiality] Only 10 (2%) had defects across all 8 conditions. [src: adp1_triple_essentiality]
+The original analysis took per-condition FBA flux from the `gene_phenotypes` table for 6 matched carbon sources. It correlated flux with growth rate using Spearman correlations. The report summarises the range as ρ = -0.26 to +0.25. [src: adp1_triple_essentiality] In the table, acetate, asparagine and glucarate have p ≤ 0.005. Glucose, butanediol and lactate are non-significant.
 
-## Part I: Original Triple Essentiality Study; Part II: Refined Comprehensive Analysis
+| Carbon source | n genes | Spearman ρ | p | Note |
+|---|---|---|---|---|
+| Glucose | 387 | -0.021 | 0.677 | no correlation [src: adp1_triple_essentiality] |
+| Acetate | 352 | -0.153 | 0.004 | weak negative [src: adp1_triple_essentiality] |
+| Asparagine | 286 | -0.257 | <0.001 | strongest reported [src: adp1_triple_essentiality] |
+| Butanediol | 137 | -0.145 | 0.092 | non-significant weak trend [src: adp1_triple_essentiality] |
+| Glucarate | 127 | +0.246 | 0.005 | positive [src: adp1_triple_essentiality] |
+| Lactate | 135 | -0.160 | 0.065 | non-significant weak trend [src: adp1_triple_essentiality] |
 
-The original study covered only TnSeq-dispensable genes (n=478) with a single binary TnSeq classification. [src: adp1_triple_essentiality] It set TnSeq, FBA and growth measurements side by side as methods that measure different aspects of gene function. [src: adp1_triple_essentiality] The refined study covered all genes (n=5,852) and asked how FBA, RB-TnSeq and proteomics agree with experimental knockout truth. [src: adp1_triple_essentiality]
+The report reads the negative asparagine correlation as biologically expected. Higher FBA flux through a gene should mean a larger growth impact when the gene is deleted. The positive glucarate correlation is opposite to that prediction. The report suggests it reflects condition-specific model inaccuracies. That explanation is a suggestion, not a tested result. [src: adp1_triple_essentiality]
 
-In the original study, 333 of 478 genes (70%) had condition-specific growth defects. [src: adp1_triple_essentiality] FBA did not predict growth defects among TnSeq-dispensable genes (p = 0.63). [src: adp1_triple_essentiality] In the refined study, no RB-TnSeq threshold gave positive kappa. [src: adp1_triple_essentiality] Of the genes compared, 211 (10.9%) were knockout-essential but TnSeq-dispensable, and 293 (15.2%) were knockout-dispensable but TnSeq-essential. [src: adp1_triple_essentiality]
+### Condition-specific growth defects
 
-### Part I: Original study
+Most of the 478 genes have defects on some conditions but not all. Of these genes, 333 (70%) showed condition-specific growth defects. Ten (2%) had defects across all 8 conditions, and 135 (28%) had no defect on any condition. The mean pairwise defect correlation across conditions was 0.38 (range: -0.03 to 1.0). The report reads this as moderate but incomplete overlap in the genes required on different carbon sources. [src: adp1_triple_essentiality]
 
-**Growth defects are widespread and condition-specific.** Of 478 genes, 333 (70%) had defects on some but not all conditions, 10 (2%) had defects on all 8, and 135 (28%) had none. [src: adp1_triple_essentiality] Mean pairwise defect correlation across conditions was 0.38 (range: -0.03 to 1.0), which indicates moderate but incomplete overlap in the genes needed on different carbon sources. [src: adp1_triple_essentiality] One caveat applies: the Q25 threshold flags about 25% of genes per condition. Aggregating "any defect" across 8 conditions therefore gives a high background rate by design. Independence would predict 1 − 0.75⁸ = 90%, and the observed rate was 72%. [src: adp1_triple_essentiality]
+One caveat limits the "any defect" figure. The Q25 threshold flags ~25% of genes per condition, so aggregating over 8 conditions gives a high background rate by design. Under independence the expected rate is 1 − 0.75⁸ = 90%, against 72% observed. [src: adp1_triple_essentiality]
 
-**FBA does not predict growth defects.** Among TnSeq-dispensable genes, FBA did not predict growth defects (p = 0.63), and the null result held across Q10–Q35 thresholds. [src: adp1_triple_essentiality] Defect rates were uniform (~70-73%) across all FBA classes. [src: adp1_triple_essentiality] The report concludes that growth measurements do not validate FBA predictions as a tie-breaker. It says the three methods capture different biology and that growth data carry independent information. [src: adp1_triple_essentiality] It describes TnSeq as measuring lethal or severe fitness impairment, FBA as measuring in-silico flux requirement, and growth measurements as measuring condition-specific growth-rate optimization. [src: adp1_triple_essentiality] It also concludes that growth importance is condition-dependent and continuous, and that neither FBA nor TnSeq captures this. [src: adp1_triple_essentiality] A limit of the original study is that it had no direct lethality measurements and used TnSeq as a proxy. [src: adp1_triple_essentiality]
+### What this means
 
-**Discordant genes.** Enrichment among the 157 discordant genes used RAST function annotations (100% gene coverage), Fisher's exact test and Benjamini-Hochberg false discovery rate (BH-FDR) correction. [src: adp1_triple_essentiality] Two functional categories were significant. [src: adp1_triple_essentiality]
+The report concludes that growth importance is condition-dependent and continuous. Mutant growth rates vary by condition in ways that FBA class does not capture. Neither FBA class nor TnSeq (transposon sequencing) essentiality captures this variation. The report attributes the variation to metabolic pathway usage that varies by substrate. It measures the outcome as substrate-specific growth rates and condition-dependent growth defect magnitudes. [src: adp1_triple_essentiality]
 
-- Aromatic degradation was strongly enriched (OR = 9.70, q = 0.012), and 9 of 11 of its genes were discordant. [src: adp1_triple_essentiality] These genes include the beta-ketoadipate pathway enzymes 4-carboxymuconolactone decarboxylase and beta-ketoadipate enol-lactone hydrolase. [src: adp1_triple_essentiality] The report calls them central to ADP1's well-characterized aromatic catabolism. [src: adp1_triple_essentiality]
-- Almost all of these genes were FBA-under-predicted: the model assigned zero flux, yet deletion impaired growth. [src: adp1_triple_essentiality] The directional analysis gave OR = 12.0, q = 0.004. [src: adp1_triple_essentiality]
-- The report names aromatic degradation the main source of FBA discordance. It points to the model's environmental assumptions, specifically a lack of aromatic substrates. [src: adp1_triple_essentiality]
-- Lipid metabolism was depleted (OR = 0.34, q = 0.042), with only 7 of 46 genes discordant. [src: adp1_triple_essentiality] The report suggests that the FBA model handles lipid pathways better than aromatic catabolism. [src: adp1_triple_essentiality]
+### Proposed follow-up
 
-Pangenome status was overwhelmingly core across all classes (93–100%). It was not enriched in discordant genes (Fisher OR = 0.89, p = 0.80). [src: adp1_triple_essentiality]
+For dispensable genes, the report recommends growth assays on specific carbon sources, because FBA cannot predict their growth defects. It proposes using continuous flux values instead of a binary essentiality class, with linear or rank regression against growth rate, which may capture quantitative growth effects. It also proposes condition-specific FBA simulations that match each carbon source to its growth assay, to test whether per-condition predictions improve. [src: adp1_triple_essentiality] See also [[concepts/condition-specific-fitness-correlation-across-carbon-sources]] and [[concepts/metabolic-model-prediction-of-growth-defects-among-dispensable-genes]].
 
-### Part II: Refined analysis
+The report states that this analysis supports the finding that 70% of genes show condition-specific defects. [src: adp1_triple_essentiality]
 
-**Design.** The refined study asked how FBA, RB-TnSeq (random barcode transposon sequencing) and proteomics agree with experimental knockout truth across all genes. It also asked what continuous predictors reveal that binary classifications miss. [src: adp1_triple_essentiality] It covered all genes (n=5,852), including TnSeq-essential ones, and used RB-TnSeq thresholds 0.01, 0.025, 0.05, 0.10 and 0.20. [src: adp1_triple_essentiality] Ground truth came from de Berardinis et al. (2008). [src: adp1_triple_essentiality] The rich-media (LB) set tested 2,953 genes (346 essential, 2,607 dispensable). [src: adp1_triple_essentiality] The minimal-media set tested 3,092 genes (499 essential). [src: adp1_triple_essentiality] Proteomics added average log2 expression across 7 *Acinetobacter* strains for 2,383 genes from the KBase Data Lakehouse. [src: adp1_triple_essentiality] This tested the hypothesis that essential genes require robust expression. [src: adp1_triple_essentiality] The analysis used ROC (receiver operating characteristic) curves for fitness, essentiality_fraction and proteomics expression. It also used Pearson and Spearman correlations, Mann-Whitney U tests, and AUC (area under curve). [src: adp1_triple_essentiality]
+## Study scope, collaborators and the distinct biology each method measures
 
-**TnSeq and knockout calls disagree.** None of the 5 thresholds gave positive kappa, so threshold choice did not resolve the discordance. [src: adp1_triple_essentiality] The essentiality_fraction distribution had mean=0.026 and median=0.0. [src: adp1_triple_essentiality] Knockout versus TnSeq classes were:
+This section covers what the report set out to compare in *Acinetobacter baylyi* ADP1, who did the work, and what each method measures. The report argues that the methods measure different biology, so no single one is ground truth. [src: adp1_triple_essentiality] The evidence is a comparison within one organism.
 
-| Class | Genes |
-|---|---|
-| Both essential | 18 (0.9%) [src: adp1_triple_essentiality] |
-| Both dispensable | 1,411 (73.0%) [src: adp1_triple_essentiality] |
-| Knockout essential, TnSeq dispensable (false negatives) | 211 (10.9%) [src: adp1_triple_essentiality] |
-| Knockout dispensable, TnSeq essential (false positives) | 293 (15.2%) [src: adp1_triple_essentiality] |
+### Scope of the two studies
 
-The study also characterized mean essentiality_fraction and fitness for each discordance category. [src: adp1_triple_essentiality]
+The report evaluates how well flux balance analysis (FBA), random barcode transposon sequencing (RB-TnSeq), knockout phenotypes, mutant growth rates and proteomics agree as predictors of gene essentiality. The original study (Dehal, 2026-02-18) asked whether FBA correctly predicts growth defects among transposon sequencing (TnSeq)-dispensable genes. It also asked whether growth measurements can resolve FBA–TnSeq disagreements. The refined study (Henry, 2026-02-19) compared FBA, RB-TnSeq at several thresholds, knockout experiments and proteomics across rich and minimal media. It asked how well FBA, RB-TnSeq and proteomics agree with experimental knockout truth across all genes. It also asked what continuous predictors (fitness, expression) show that binary classifications miss. [src: adp1_triple_essentiality]
 
-**Predictor performance.** FBA performed better in minimal media (F1=0.67) than rich media (F1=0.62). The report tentatively attributes this to tighter metabolic constraints. [src: adp1_triple_essentiality] Inverted fitness predicted essentiality much better (AUC=0.70-0.73) than essentiality_fraction (AUC=0.34-0.40), which performed worse than random. [src: adp1_triple_essentiality]
+The refined study widened the gene set and added ground truth:
 
-## Part II: Refined Comprehensive Analysis: Results
-
-This part of the report refines the *Acinetobacter baylyi* ADP1 analysis. It uses knockout (KO) essentiality as ground truth and scores flux balance analysis (FBA), random barcode transposon sequencing (RB-TnSeq) and proteomics against it, in rich and minimal media. FBA agrees moderately with knockouts, RB-TnSeq agrees poorly, and proteomics and fitness are the best continuous predictors. [src: adp1_triple_essentiality]
-
-### Inputs and statistical methods
-
-Rich-media inputs were FBA `rich_media_class` for 866 genes and ground-truth `essentiality_lb` for 2,953 genes (346 essential, 2,607 dispensable). The RB-TnSeq signal was continuous fitness, inverted for ROC (receiver operating characteristic) analysis. [src: adp1_triple_essentiality]
-
-Minimal-media inputs were FBA `minimal_media_class` for 866 genes and a merged ground truth of 3,092 genes, 499 of them essential. The merge prioritized `essentiality_minimal` and fell back to `essentiality_lb`. RB-TnSeq used `essentiality_fraction` plus fitness-based classification. [src: adp1_triple_essentiality]
-
-The methods were:
-- Binary concordance: confusion matrices, sensitivity, specificity, precision, F1 and Cohen's kappa. [src: adp1_triple_essentiality]
-- Continuous correlation: Pearson r and Spearman ρ. [src: adp1_triple_essentiality]
-- Group comparison: Mann-Whitney U test of expression, essential versus dispensable genes. [src: adp1_triple_essentiality]
-- ROC area under the curve (AUC) for continuous predictors. [src: adp1_triple_essentiality]
-- Discordant genes, broken down by concordance category with mean metrics. [src: adp1_triple_essentiality]
-
-### FBA against knockouts
-
-FBA showed moderate agreement with knockout lethality in both media, and minimal media scored slightly better. [src: adp1_triple_essentiality]
-
-- Rich media (N = 724 genes): recall 60.8%, precision 64.0%, F1 0.624, Cohen's kappa 0.486 (moderate). [src: adp1_triple_essentiality]
-- Minimal media (N = 833 genes): recall 65.6%, precision 69.2%, F1 0.673, Cohen's kappa 0.493 (moderate). [src: adp1_triple_essentiality]
-
-This differs from the original study, which found that FBA did not predict growth defects among TnSeq-dispensable genes (p=0.63). The refined study found moderate concordance with knockout lethality (κ≈0.49). [src: adp1_triple_essentiality] The report adds that FBA still cannot predict growth-rate variation within dispensable genes. [src: adp1_triple_essentiality]
-
-### RB-TnSeq against knockouts
-
-RB-TnSeq agreed poorly with knockout essentiality at every threshold tested in rich media (N=1,933 genes). F1 peaked at 0.077 at threshold 0.025. [src: adp1_triple_essentiality]
-
-- Threshold 0.01: recall 18.8%, precision 4.8%, F1 0.076, kappa -0.139. [src: adp1_triple_essentiality]
-- Threshold 0.025: recall 15.3%, precision 5.1%, F1 0.077, kappa -0.122. [src: adp1_triple_essentiality]
-- Threshold 0.05: recall 7.9%, precision 5.8%, F1 0.067, kappa -0.081. [src: adp1_triple_essentiality]
-- Threshold 0.10: recall 2.6%, precision 7.5%, F1 0.039, kappa -0.024. [src: adp1_triple_essentiality]
-- Threshold 0.20: recall 0.4%, precision 4.3%, F1 0.008, kappa -0.014. [src: adp1_triple_essentiality]
-
-All kappas were negative. The report reads this as systematic disagreement worse than random chance. [src: adp1_triple_essentiality]
-
-At cutoff=0.05, the two methods agreed on dispensable genes but overlapped little on essential genes (only 18/229 agreement):
-- Both essential: 18 genes (0.9%). [src: adp1_triple_essentiality]
-- Both dispensable: 1,411 genes (73.0%). [src: adp1_triple_essentiality]
-- KO-essential but TnSeq-dispensable (false negatives): 211 genes (10.9%). [src: adp1_triple_essentiality]
-- KO-dispensable but TnSeq-essential (false positives): 293 genes (15.2%). [src: adp1_triple_essentiality]
-
-The report proposes that RB-TnSeq captures different biology from complete deletion, because transposon insertion is not gene deletion. [src: adp1_triple_essentiality] It suggests the 211 false negatives tolerate partial function from transposon-disrupted genes. [src: adp1_triple_essentiality] It suggests the 293 false positives may be fitness-important but not lethal. [src: adp1_triple_essentiality] See [[concepts/limits-of-transposon-based-essentiality-calls]].
-
-The report links this to the original study, which analyzed only TnSeq-dispensable genes (n=478). Among KO-essential genes, only 7.9% (18/229) were caught by TnSeq at the optimal threshold. The report therefore calls the original constraint limiting, because TnSeq misses most truly essential genes. [src: adp1_triple_essentiality]
-
-### Proteomics and expression
-
-In minimal media (N=2,288 genes), essential genes had higher protein expression than dispensable genes. The report presents this as independent validation of essentiality, and it was absent from the original study. [src: adp1_triple_essentiality]
-
-- Essential genes (n=464) had mean log2 expression 28.43 ± 2.94. [src: adp1_triple_essentiality]
-- Dispensable genes (n=1,824) had mean log2 expression 25.73 ± 2.96. [src: adp1_triple_essentiality]
-- The difference was 2.70 log2 units, or 6.5-fold, with Mann-Whitney U p = 9.91×10⁻⁵⁹. [src: adp1_triple_essentiality]
-- Expression correlated positively with essentiality: Pearson r = 0.345 (p = 5.32×10⁻⁶⁵) and Spearman ρ = 0.338 (p = 3.28×10⁻⁶²). [src: adp1_triple_essentiality]
-- The ROC AUC was 0.743, called fair-to-good. [src: adp1_triple_essentiality]
-
-### Continuous predictors compared
-
-Inverted fitness and proteomics were the best continuous predictors. The essentiality fraction scored below 0.5. [src: adp1_triple_essentiality]
-
-- Fitness (inverted), rich media: AUC 0.700, fair, best predictor. [src: adp1_triple_essentiality]
-- Fitness (inverted), minimal media: AUC 0.725, fair, best predictor. [src: adp1_triple_essentiality]
-- Proteomics (log2), minimal media: AUC 0.743, fair to very good. [src: adp1_triple_essentiality]
-- Essentiality fraction, rich media: AUC 0.344, worse than random. [src: adp1_triple_essentiality]
-- Essentiality fraction, minimal media: AUC 0.403, worse than random. [src: adp1_triple_essentiality]
-
-The report names fitness the best TnSeq predictor across both media (AUC=0.70-0.73). [src: adp1_triple_essentiality] See [[concepts/continuous-versus-binary-predictors-of-gene-essentiality]].
-
-## Part II: Refined Comprehensive Analysis; Integrated Discussion
-
-This part of the report integrates the original and refined studies of [[entities/acinetobacter-baylyi-adp1]]. It argues that different experimental methods measure different aspects of gene importance, and it describes five distinct biological phenomena. [src: adp1_triple_essentiality] Both studies show that continuous growth or fitness metrics capture biology that binary classifications miss. [src: adp1_triple_essentiality] The explanations below are the report's interpretations of its analyses, not new direct measurements.
-
-### Five phenomena
-
-The original study used mutant growth rates on 8 carbon sources as a continuous predictor. The refined study uses fitness from TnSeq (transposon sequencing) data. [src: adp1_triple_essentiality]
-
-| Phenomenon | Measured by | Biology |
-|---|---|---|
-| Lethality | Complete gene deletion and viable colony formation; a binary outcome [src: adp1_triple_essentiality] | Absolute requirement for cellular viability, for example DNA replication, cell division and core metabolic pathways [src: adp1_triple_essentiality] |
-| Metabolic necessity | In silico FBA (flux balance analysis); asks whether flux through the gene is required for growth in defined media [src: adp1_triple_essentiality] | Metabolic network requirement given environmental constraints [src: adp1_triple_essentiality] |
-| Fitness cost | Transposon-insertion fitness and mutant growth rates; a continuous outcome [src: adp1_triple_essentiality] | Growth-rate optimization and competitive fitness [src: adp1_triple_essentiality] |
-| Protein expression | Protein abundance across strains or conditions; a continuous outcome [src: adp1_triple_essentiality] | How highly a gene is expressed [src: adp1_triple_essentiality] |
-| Condition-specific growth | Growth rate on specific substrates [src: adp1_triple_essentiality] | Metabolic pathway usage varies by substrate [src: adp1_triple_essentiality] |
-
-The report stresses that fitness cost is not lethality, because many genes impose a fitness cost without being lethal. [src: adp1_triple_essentiality] Proteomics reaches AUC (area under curve) = 0.74, with essential genes showing 6.5-fold higher expression. The report calls it the best continuous predictor alongside fitness. [src: adp1_triple_essentiality] For mutant growth, 70% of genes show condition-specific growth defects. [src: adp1_triple_essentiality] Correlations with FBA flux are weak (ρ = -0.26 to +0.25). [src: adp1_triple_essentiality] FBA essentiality class does not capture these growth defects (p=0.63). [src: adp1_triple_essentiality]
-
-### Why TnSeq and knockouts disagree
-
-The refined study reports systematic discordance (κ<0) between TnSeq and knockout experiments. [src: adp1_triple_essentiality] The report offers two mechanisms.
-
-First, the two methods perturb the gene differently. KO deletion removes the gene completely and yields zero protein. [src: adp1_triple_essentiality] A TnSeq insertion may still allow partial or truncated protein, read-through transcription, or functional domains upstream of the insertion. [src: adp1_triple_essentiality] The report explains the 211 KO-essential/TnSeq-dispensable genes (mean essentiality_fraction = 0.0034) this way: partial function suffices. [src: adp1_triple_essentiality]
-
-Second, the conditions differ. KO experiments use defined LB or minimal media. [src: adp1_triple_essentiality] Fitness Browser TnSeq spans diverse conditions across many studies. [src: adp1_triple_essentiality] Essentiality_fraction aggregates across conditions. [src: adp1_triple_essentiality] A gene can therefore be essential under KO conditions but dispensable in most TnSeq conditions. That gives a low essentiality_fraction despite high lethality. [src: adp1_triple_essentiality]
-
-The report also says that essentiality fraction measures the fraction of conditions with a fitness defect. [src: adp1_triple_essentiality] Fitness measures the growth-rate cost of disruption. [src: adp1_triple_essentiality] KO essentiality asks whether the organism can survive without the gene. [src: adp1_triple_essentiality] Many genes cause slower growth without being lethal. The report uses this to explain the 293 KO-dispensable/TnSeq-essential genes (mean essentiality_fraction = 0.10). [src: adp1_triple_essentiality]
-
-### Continuous versus binary predictors
-
-Continuous fitness values (AUC=0.70-0.73) outperform binary essentiality_fraction (AUC=0.34-0.40) for essentiality prediction. [src: adp1_triple_essentiality] Essentiality fraction performs worse than random (AUC<0.5). The report suggests this means it measures something orthogonal to lethality. [src: adp1_triple_essentiality] The report suggests that it aggregates across too many diverse conditions. [src: adp1_triple_essentiality] It also suggests that fitness captures growth cost more directly. [src: adp1_triple_essentiality] Fitness captures the magnitude of growth cost, which correlates with lethality better than the fraction of conditions with any fitness defect. [src: adp1_triple_essentiality]
-
-### Why FBA misses growth defects
-
-The original study found that FBA class does not predict growth defects among TnSeq-dispensable genes (p=0.63). The report says the refined results explain this. [src: adp1_triple_essentiality] It gives these reasons.
-
-- FBA is a threshold classifier. It predicts whether a knockout reduces growth to zero, not the magnitude of the reduction. [src: adp1_triple_essentiality] A gene with 95% wild-type growth and one with 5% are both "dispensable", and FBA cannot distinguish them. [src: adp1_triple_essentiality]
-- Among dispensable genes, growth rates vary from 10% to 100% of wild-type. [src: adp1_triple_essentiality] The report attributes this variation to condition-specific pathway usage, not core essentiality. [src: adp1_triple_essentiality]
-- FBA's moderate concordance (κ=0.49) applies at the essential/dispensable boundary. [src: adp1_triple_essentiality] There it distinguishes lethal from non-lethal knockouts with ~65% accuracy. [src: adp1_triple_essentiality] Within the non-lethal space, FBA provides no information about growth rate. [src: adp1_triple_essentiality]
-- Aromatic degradation genes are systematically under-predicted by FBA. [src: adp1_triple_essentiality] FBA predicts zero flux because minimal media lacks aromatic substrates. [src: adp1_triple_essentiality] The report notes that environmental assumptions, including missing aromatic substrates, limit FBA. [src: adp1_triple_essentiality] Experimental media may contain trace aromatics, or the genes may have moonlighting functions. Either would explain growth defects despite predicted dispensability. [src: adp1_triple_essentiality]
-
-## Integrated Discussion; Integrated Conclusions
-
-This part of the report draws its conclusions from four lines of evidence: aromatic-catabolism discordance with flux balance analysis (FBA), how FBA and transposon sequencing (TnSeq) compare with knockout experiments, proteomics, and condition-specific growth. FBA is moderately concordant with knockouts, while RB-TnSeq disagrees with them systematically. Its main message is that no single method is ground truth and that the methods are complementary. [src: adp1_triple_essentiality]
-
-### Aromatic degradation is mis-modeled by FBA
-
-Almost all of them are FBA-blocked, with zero predicted flux, yet show growth defects. [src: adp1_triple_essentiality] The refined study confirms this under-prediction for genes that are blocked in FBA but KO-essential or associated with growth defects. [src: adp1_triple_essentiality] In contrast, lipid metabolism is well captured by FBA (OR = 0.34). [src: adp1_triple_essentiality]
-
-The case study names 4-carboxymuconolactone decarboxylase and beta-ketoadipate enol-lactone hydrolase as beta-ketoadipate pathway genes. [src: adp1_triple_essentiality] The report notes that ADP1 is renowned for aromatic compound metabolism (Barbe et al. 2004) and that the beta-ketoadipate pathway is a signature feature. [src: adp1_triple_essentiality]
-
-The report explains the discordance by the environment, not the network. The FBA model assumes minimal media without aromatic compounds. [src: adp1_triple_essentiality] Experimental media may contain trace aromatics from yeast extract or agar impurities. [src: adp1_triple_essentiality] The report therefore reads the discordance as a systematic gap in model assumptions, not in network topology. [src: adp1_triple_essentiality] This is an interpretation, not a tested result. The report recommends adding trace aromatics to the media definition and testing whether the discordance resolves. [src: adp1_triple_essentiality]
-
-### FBA and TnSeq against knockout experiments
-
-FBA shows moderate concordance with experimental knockout truth (κ≈0.49, F1≈0.62-0.67). [src: adp1_triple_essentiality] It does better in minimal media (F1=0.67) than in rich media (F1=0.62). [src: adp1_triple_essentiality] FBA does not predict growth defects among TnSeq-dispensable genes (p=0.63). [src: adp1_triple_essentiality] The report says its essentiality predictions need experimental validation. [src: adp1_triple_essentiality]
-
-At the optimal threshold, TnSeq catches only 7.9% (18/229) of KO-essential genes. [src: adp1_triple_essentiality] Also, 211 KO-essential genes are TnSeq-dispensable, which the report reads as tolerance of partial function. [src: adp1_triple_essentiality] And 293 KO-dispensable genes are TnSeq-essential, which it calls fitness-important but not lethal. [src: adp1_triple_essentiality] The report suggests that RB-TnSeq likely measures fitness importance, not lethality, and that transposon insertion is not the same as gene deletion. [src: adp1_triple_essentiality]
-
-Continuous fitness (AUC=0.70-0.73, where AUC is area under curve) beats essentiality_fraction (AUC=0.34-0.40). [src: adp1_triple_essentiality] Essentiality fraction performs worse than random (AUC<0.5). [src: adp1_triple_essentiality] The report recommends continuous fitness values as the primary TnSeq metric. [src: adp1_triple_essentiality]
-
-### Proteomics
-
-In the refined study, essential genes are expressed 6.5-fold higher than dispensable genes (p = 9.91×10⁻⁵⁹). [src: adp1_triple_essentiality] Proteomics correlates with essentiality (r=0.35, AUC=0.74). [src: adp1_triple_essentiality] The report describes this AUC as comparable to fitness (AUC=0.70-0.73) and better than FBA (~60-70% accuracy). [src: adp1_triple_essentiality] It treats proteomics as independent validation of knockout essentiality and as a best continuous predictor alongside fitness. [src: adp1_triple_essentiality] The report claims this is the first integration of proteomics into ADP1 essentiality analysis. It also claims strong support for knockout essentiality as a meaningful biological category. [src: adp1_triple_essentiality]
-
-The report's explanations are interpretive. Essential functions need robust expression for viability, and dispensable genes can work at lower expression. [src: adp1_triple_essentiality] It also holds that expression reflects functional importance independent of growth or fitness. [src: adp1_triple_essentiality]
-
-### Condition-specific growth
-
-In the original study, 70% of genes show condition-specific growth defects, and the mean inter-condition correlation is 0.38. [src: adp1_triple_essentiality] Growth importance is condition-dependent and continuous. [src: adp1_triple_essentiality] Mutant growth rates vary by condition in ways FBA class does not capture. [src: adp1_triple_essentiality] Neither FBA class nor TnSeq essentiality captures this variation. [src: adp1_triple_essentiality]
+- The original analysis covered only TnSeq-dispensable genes (n=478) with a single binary TnSeq classification. The refined study covered all genes (n=5,852), including TnSeq-essential genes, at RB-TnSeq thresholds 0.01, 0.025, 0.05, 0.10 and 0.20. [src: adp1_triple_essentiality]
+- The original study had no direct lethality measurements and used TnSeq as a proxy. [src: adp1_triple_essentiality] The refined study used experimental knockout data from de Berardinis et al. (2008) as biological ground truth. [src: adp1_triple_essentiality]
+- The original study used mutant growth rates on 8 carbon sources as a continuous predictor. The refined study used fitness from TnSeq data. [src: adp1_triple_essentiality]
 
 ### What each method measures
 
-The report characterizes each method by what it measures, as below. Its table labels knockouts "ground truth for essentiality" [src: adp1_triple_essentiality], but its own conclusion says no single method is ground truth. [src: adp1_triple_essentiality] It also calls knockouts only the best proxy for lethality. [src: adp1_triple_essentiality] These statements conflict in wording. The more cautious conclusion (best proxy, not ground truth) is the report's stated summary position. [src: adp1_triple_essentiality]
+The report says the experimental methods measure fundamentally different aspects of gene importance, and it names five distinct biological phenomena. In the original study, TnSeq captured lethal or severe fitness impairment. FBA captured metabolic flux requirement in silico, and growth measurements captured condition-specific growth-rate optimization. The summary view assigns FBA to metabolic necessity, knockouts to lethality, TnSeq to fitness cost, proteomics to expression requirement and growth to condition-specific optimization. [src: adp1_triple_essentiality]
 
-| Method | Measures | Output | Use |
+| Method | Measures | Output | Use stated by report |
 |---|---|---|---|
-| KO | Lethality | Binary (lethal/viable) | Labeled "ground truth for essentiality" in the report's table; see the caveat above [src: adp1_triple_essentiality] |
+| Knockout | Lethality | Binary (lethal/viable) | Ground truth for essentiality [src: adp1_triple_essentiality] |
 | FBA | Metabolic necessity | Binary (essential/dispensable) | First-pass computational screen [src: adp1_triple_essentiality] |
 | TnSeq (fitness) | Growth rate cost | Continuous | Fitness effects, gene importance [src: adp1_triple_essentiality] |
-| TnSeq (ess. fraction) | Cross-condition fitness | Continuous (poor for lethality) | Condition-dependent importance [src: adp1_triple_essentiality] |
+| TnSeq (essentiality fraction) | Cross-condition fitness | Continuous (poor for lethality) | Condition-dependent importance [src: adp1_triple_essentiality] |
 | Proteomics | Expression requirement | Continuous | Validates essentiality [src: adp1_triple_essentiality] |
 | Growth assays | Condition-specific optimization | Continuous per condition | Metabolic pathway usage [src: adp1_triple_essentiality] |
 
-The report says fitness, expression and growth rates reveal additional biology beyond lethality. [src: adp1_triple_essentiality] Integrating complementary methods gives the most complete picture. [src: adp1_triple_essentiality]
+Knockout lethality is the absolute requirement for viability. It is measured by complete gene deletion and viable colony formation, and DNA replication, cell division and core metabolic pathways are examples. FBA metabolic necessity asks whether flux through a gene is required for growth in defined media, given environmental constraints. The report cautions that FBA depends on environmental assumptions, such as missing aromatic substrates. Fitness cost is growth-rate optimization and competitive fitness, measured continuously by transposon-insertion fitness and mutant growth rates. The report stresses that fitness cost is not lethality, because many genes impose a fitness cost without being lethal. [src: adp1_triple_essentiality]
 
-## Recommendations; Data Availability
+The report says no single method is ground truth, and that integrating complementary methods gives the most complete picture. It calls knockouts the best proxy for lethality, while fitness, expression and growth rates reveal additional biology. In its revision summary, TnSeq systematically disagrees with knockouts (κ<0). Fitness predicts essentiality better (AUC=0.70-0.73, area under curve) than essentiality fraction (AUC=0.34-0.40). [src: adp1_triple_essentiality] See [[concepts/continuous-versus-binary-predictors-of-gene-essentiality]] and [[concepts/transposon-insertion-fitness-versus-gene-deletion-lethality]].
 
-This part of the report gives recommendations and proposed follow-up analyses for [[entities/acinetobacter-baylyi-adp1]] essentiality work. It also names the project's data products. [src: adp1_triple_essentiality]
+### Interpretation advice for TnSeq
 
-### Recommendations
+The report recommends allowing for partial gene function in transposon mutants, through truncated proteins or read-through transcription. It notes this differs mechanistically from complete gene deletion. It also cautions that essentiality fraction mixes diverse conditions, so condition-matched comparisons are more informative. [src: adp1_triple_essentiality]
 
-The report recommends using flux balance analysis (FBA) as a first-pass computational screen, and it expects about 60-70% accuracy (κ≈0.49). [src: adp1_triple_essentiality] For dispensable genes it states that FBA cannot predict growth defects, so it recommends growth assays on specific carbon sources. [src: adp1_triple_essentiality] See [[concepts/metabolic-model-prediction-of-growth-defects-among-dispensable-genes]] for that point.
+### Proposed follow-up work
 
-Two cautions go with these recommendations. Transposon insertion may leave partial gene function through truncated proteins or read-through transcription. That is a different mechanism from complete gene deletion. [src: adp1_triple_essentiality] See [[concepts/transposon-insertion-fitness-versus-gene-deletion-lethality]]. The essentiality fraction also mixes diverse conditions, so condition-matched comparisons are more informative. [src: adp1_triple_essentiality]
-
-The first recommendation is to add trace aromatic compounds to the minimal-media definition. This would test whether the discordance in aromatic degradation genes resolves, and it would match in silico environmental assumptions to experimental reality. [src: adp1_triple_essentiality]
-
-### Interpretation of the media results
-
-The report calls proteomics (essentiality area under curve, AUC=0.74) and FBA (metabolic requirement F1=0.67) complementary for minimal-media studies. [src: adp1_triple_essentiality] It explains FBA's better performance in minimal media by tighter metabolic constraints and by FBA assumptions that better match reality. [src: adp1_triple_essentiality] It also states that robust expression is critical for essential functions. [src: adp1_triple_essentiality]
-
-### Proposed follow-up analyses
-
-- Use continuous FBA flux instead of the binary essentiality class. Linear or rank regression between flux and growth rate may capture quantitative growth effects. [src: adp1_triple_essentiality] See [[concepts/continuous-versus-binary-predictors-of-gene-essentiality]].
-- Run condition-specific FBA simulations that match the FBA carbon source to the growth-assay carbon source. This would test whether per-condition predictions improve. [src: adp1_triple_essentiality]
-- Investigate the 211 knockout-essential, TnSeq-dispensable genes to understand tolerance of partial function. [src: adp1_triple_essentiality] TnSeq is transposon sequencing.
+- Investigate the 211 knockout-essential/TnSeq-dispensable genes to understand tolerance of partial function. [src: adp1_triple_essentiality]
 - Analyze N-terminal versus C-terminal insertion effects, and test whether transposon position affects phenotype. [src: adp1_triple_essentiality]
-- Develop a combined predictor from FBA, fitness and proteomics by machine learning. It may perform better than any single method. [src: adp1_triple_essentiality]
-- Test predictions experimentally in ADP1. This would validate high-confidence FBA predictions, confirm proteomics-based predictions and resolve ambiguous cases. [src: adp1_triple_essentiality]
-- Refine the FBA environmental assumptions. This means adding aromatic compounds to the minimal-media definition, testing whether the β-ketoadipate pathway discordance resolves, and updating from measured media composition. [src: adp1_triple_essentiality]
-- Run TnSeq in media identical to the knockout experiments. This would test whether condition matching improves concordance and would separate condition effects from method effects. [src: adp1_triple_essentiality]
-- Expand to other *Acinetobacter* species. This would test whether the FBA-growth relationship holds across the pangenome, compare species with different aromatic degradation capabilities, and identify species-specific versus universal patterns. [src: adp1_triple_essentiality]
+- Develop a machine-learning predictor combining FBA, fitness and proteomics, which may outperform any single method. [src: adp1_triple_essentiality]
+- Test predictions experimentally in ADP1: validate high-confidence FBA predictions, confirm proteomics-based predictions and resolve ambiguous cases. [src: adp1_triple_essentiality]
+- Run TnSeq in media identical to the knockout experiments. This would test whether condition matching improves concordance and separate condition effects from method effects. [src: adp1_triple_essentiality]
+- Expand to other *Acinetobacter* species across the pangenome. This would compare species with different aromatic degradation capabilities and identify species-specific versus universal patterns. [src: adp1_triple_essentiality]
 
-### Data availability
+### Collaborators, resources and funding
 
-The report states that all analysis code, data and figures are in the project directory. [src: adp1_triple_essentiality]
+Paramvir Dehal (ORCID 0000-0001-5810-2497, Lawrence Berkeley National Laboratory, US Department of Energy) conducted the original study dated 2026-02-18. Christopher Henry (ORCID 0000-0001-8058-9123, same institution) conducted the refined analysis and integration dated 2026-02-19. The report builds on the de Berardinis et al. (2008) knockout collection and the Durot et al. (2008) FBA metabolic model. It uses Fitness Browser RB-TnSeq aggregation (fit.genomics.lbl.gov) and acknowledges the KBase Data Lakehouse infrastructure. Funding came from the U.S. Department of Energy, Office of Science, Biological and Environmental Research. [src: adp1_triple_essentiality]
 
-#### Original study
+## Data sources, ground truth definitions and statistical methods
 
-The original study built a 478-gene triple table from SQLite in its first notebook. [src: adp1_triple_essentiality] A second notebook covers the triple concordance matrix, threshold sensitivity, and FBA flux versus growth correlations. [src: adp1_triple_essentiality] A third covers RAST functional enrichment and pangenome status. [src: adp1_triple_essentiality] The main data tables are:
+The ground truth for the ADP1 triple-essentiality report is the de Berardinis et al. (2008) knockout collection. The report compares it with transposon sequencing (TnSeq) and flux balance analysis (FBA) predictions. [src: adp1_triple_essentiality]
 
-- `data/triple_gene_table.csv` has 478 genes. It integrates TnSeq, FBA, growth and annotations. [src: adp1_triple_essentiality]
-- `data/cluster_id_mapping.csv` has 4,891 mappings from the KBase Data Lakehouse to ADP1 pangenome cluster identifiers (IDs). [src: adp1_triple_essentiality]
+### Data sources: original study
 
-#### Refined study
+The original analysis used binary TnSeq essentiality classifications from the [[entities/fitness-browser]], measured in minimal media. It used essential, variable or blocked FBA predictions from a ModelSEED metabolic model in minimal media. Mutant growth data came from de Berardinis et al. (2008). They cover deletion mutants on 8 carbon sources: glucose, acetate, asparagine, butanediol, glucarate, lactate, pyruvate and succinate. Gene annotations were COG categories, KEGG pathways, RAST functions and pangenome cluster assignments. [src: adp1_triple_essentiality]
 
-The refined study provides notebooks for essentiality-vector construction, binary concordance, proteomics correlation, receiver operating characteristic (ROC) analysis of continuous predictors, and discordant-gene characterization. [src: adp1_triple_essentiality] Its outputs are:
+### Primary sources and provenance
 
-| File | Contents |
-|---|---|
-| `data/essentiality_vectors.csv` | 5,852 genes × 19 columns [src: adp1_triple_essentiality] |
-| `data/concordance_summary.csv` | 8 rows of performance metrics for all methods [src: adp1_triple_essentiality] |
-| `data/roc_summary.csv` | 6 rows of ROC AUC values for continuous predictors [src: adp1_triple_essentiality] |
-| `data/proteomics_correlation.csv` | 1 row of expression correlation statistics [src: adp1_triple_essentiality] |
-| `data/discordance_summary.csv` | 4 rows, a summary by concordance category [src: adp1_triple_essentiality] |
-| `data/discordant_ko_essential_tnseq_dispensable.csv` | 211 genes [src: adp1_triple_essentiality] |
-| `data/discordant_ko_dispensable_tnseq_essential.csv` | 293 genes [src: adp1_triple_essentiality] |
+The knockout collection supplied mutant growth rates on 8 carbon sources for the original study. It supplied essentiality ground truth, as calls in rich (LB) and minimal media, for the refined study. See [[entities/de-berardinis-et-al-2008-adp1-deletion-mutant-collection]]. The refined study took these calls from `user_data/berdl_tables.db`, which was first assembled in the `acinetobacter_adp1_explorer` project. That database integrates ADP1 genome features, experimental phenotypes, FBA predictions and pangenome annotations from the [[entities/kbase-data-lakehouse]]. [src: adp1_triple_essentiality] See also [[entities/adp1-sqlite-database-berdl-tables-db]].
 
-#### Shared database
+Durot et al. (2008) is the source of the FBA metabolic-model predictions for both studies. See [[entities/durot-et-al-2008-adp1-metabolic-model]]. Barbe et al. (2004) is cited for genome annotation and aromatic degradation pathways, and as context for the aromatic-catabolism findings. [src: adp1_triple_essentiality]
 
-The shared database is `user_data/berdl_tables.db`, a 136 MB SQLite file that is not stored in git. [src: adp1_triple_essentiality] Its `genome_features` table has 5,852 genes and 51 columns. [src: adp1_triple_essentiality] Its `gene_phenotypes` table has 239,584 rows. [src: adp1_triple_essentiality]
+The Fitness Browser supplies RB-TnSeq data aggregated across multiple studies. The original study used it for binary TnSeq essentiality. The refined study used it for essentiality fraction and fitness. The Lakehouse supplies proteomics expression across 7 Acinetobacter strains for the refined study. It also supplies genome features and annotations for both studies, and pangenome cluster assignments for the original study. [src: adp1_triple_essentiality]
 
-## Methods: Essentiality Vector Construction (Refined Study)
+Four methodological references are cited:
+- Price et al. (2018) for Fitness Browser and RB-TnSeq methodology, and as context for TnSeq essentiality metrics. [src: adp1_triple_essentiality]
+- Monk et al. (2013) for FBA model reconstruction. [src: adp1_triple_essentiality]
+- Guzman et al. (2018) as a conceptual framework for condition-dependent essentiality. [src: adp1_triple_essentiality]
+- Suárez et al. (2020) as context for combining FBA and TnSeq in ADP1 genome engineering. [src: adp1_triple_essentiality]
 
-This part of the report describes how the refined study built its per-gene essentiality vectors (flux balance analysis, knockout, transposon sequencing and proteomics). It also lists the statistics used and the settings of the original study that the report reuses. [src: adp1_triple_essentiality]
+### Ground-truth definitions
 
-### Flux balance analysis and knockout vectors
+The knockout data cover two media. The rich-media (LB) set tested 2,953 genes: 346 essential and 2,607 dispensable. The minimal-media set tested 3,092 genes, of which 499 were essential. The two sets are merged by prioritizing `essentiality_minimal` and falling back to `essentiality_lb`. [src: adp1_triple_essentiality]
 
-The refined study uses binary essential versus non-essential flux balance analysis (FBA) calls from ModelSEED predictions. It classifies 866 genes in rich media and 866 genes in minimal media. [src: adp1_triple_essentiality]
+| Condition | FBA predictions | Knockout ground truth | Other predictors |
+|---|---|---|---|
+| Rich media | `rich_media_class`, 866 genes [src: adp1_triple_essentiality] | `essentiality_lb`, 2,953 genes: 346 essential, 2,607 dispensable [src: adp1_triple_essentiality] | Continuous fitness, inverted for ROC analysis [src: adp1_triple_essentiality] |
+| Minimal media | `minimal_media_class`, 866 genes [src: adp1_triple_essentiality] | Merged `essentiality_minimal` + `essentiality_lb`, 3,092 genes with 499 essential [src: adp1_triple_essentiality] | RB-TnSeq: `essentiality_fraction` plus fitness-based classification [src: adp1_triple_essentiality] |
 
-Experimental knockout calls come from the de Berardinis et al. (2008) knockout collection. They were extracted from user_data/berdl_tables.db, which was originally assembled in the acinetobacter_adp1_explorer project. [src: adp1_triple_essentiality] That database integrates ADP1 genome features with experimental phenotypes, FBA predictions and KBase Data Lakehouse pangenome annotations. [src: adp1_triple_essentiality] See [[entities/de-berardinis-et-al-2008-adp1-deletion-mutant-collection]].
+For TnSeq, the refined study built binary vectors at 5 thresholds (0.01–0.20). It also kept continuous essentiality_fraction and fitness. The thresholds were chosen from the essentiality_fraction distribution, which has mean=0.026 and median=0.0. [src: adp1_triple_essentiality]
 
-The rich-media (LB) data cover 2,953 genes, of which 346 are essential and 2,607 are dispensable. [src: adp1_triple_essentiality] The minimal-media data cover 3,092 genes, of which 499 are essential. [src: adp1_triple_essentiality] The study merges the two by prioritizing essentiality_minimal and falling back to essentiality_lb. [src: adp1_triple_essentiality]
+### Statistical methods
 
-### TnSeq vectors
+The refined analysis used ROC curves for continuous predictors (fitness, essentiality_fraction, proteomics expression), Pearson and Spearman correlations, Mann-Whitney U tests, and area under the curve (AUC). [src: adp1_triple_essentiality] It carried out five groups of analysis:
+- Binary concordance used confusion matrices, sensitivity (recall), specificity, precision (PPV), F1 score and Cohen's kappa (κ). [src: adp1_triple_essentiality]
+- Continuous correlation used parametric Pearson r and non-parametric Spearman ρ. [src: adp1_triple_essentiality]
+- Group comparison used the [[entities/mann-whitney-u-test]] on expression of essential versus dispensable genes. [src: adp1_triple_essentiality]
+- ROC analysis used AUC for continuous predictors. [src: adp1_triple_essentiality]
+- Discordant genes were broken down by concordance category with mean metrics. [src: adp1_triple_essentiality]
 
-The study builds binary transposon sequencing (TnSeq) vectors at 5 thresholds (0.01-0.20). It also keeps the continuous essentiality_fraction and fitness. [src: adp1_triple_essentiality] It chose the thresholds from the essentiality_fraction distribution, which has mean=0.026 and median=0.0. [src: adp1_triple_essentiality] For receiver operating characteristic (ROC) analysis, continuous fitness is inverted (fitness × -1). [src: adp1_triple_essentiality]
+The report defines its metrics as follows:
+- Sensitivity = TP / (TP + FN), the fraction of essential genes caught. [src: adp1_triple_essentiality]
+- Precision = TP / (TP + FP), the accuracy when predicting essential. [src: adp1_triple_essentiality]
+- F1 = 2 × (Precision × Recall) / (Precision + Recall), a harmonic mean. [src: adp1_triple_essentiality]
+- Pearson is used for linear relationships and Spearman for monotonic ones, with P-values reported for significance. [src: adp1_triple_essentiality]
 
-The five thresholds were tested without formal multiple-testing correction. [src: adp1_triple_essentiality] The report argues that correction would not change the conclusion, because all thresholds show negative Cohen's kappa. In its words, this is systematic disagreement of TnSeq with the knockout experiments across all reasonable threshold choices. [src: adp1_triple_essentiality] See [[concepts/transposon-insertion-fitness-versus-gene-deletion-lethality]].
+The report reads κ > 0.6 as substantial agreement, κ 0.4–0.6 as moderate agreement and κ < 0 as systematic disagreement. For AUC, it reads > 0.7 as a fair predictor, > 0.8 as a good predictor and < 0.5 as worse than random. Sensitivity, specificity, precision and F1 are the performance measures. [src: adp1_triple_essentiality]
 
-### Proteomics
+Two tests belong to the original study only. A non-parametric Kruskal-Wallis test compared growth rate by FBA class. Fisher's exact test with Benjamini-Hochberg FDR correction tested functional-category enrichment in discordant genes. It reported odds ratios and adjusted q-values. [src: adp1_triple_essentiality] See [[entities/kruskal-wallis-test-with-eta-squared-effect-size]] and [[entities/fisher-s-exact-test-with-benjamini-hochberg-fdr]].
 
-Expression is log2 proteomics averaged across 7 *Acinetobacter* strains. [src: adp1_triple_essentiality] Locus tags are parsed from the complex feature IDs by searching for `[locus_tag=` and extracting up to `]`. [src: adp1_triple_essentiality] Expression data exist for 2,383 genes. [src: adp1_triple_essentiality]
+### Multiple testing caveat
 
-### Original-study growth-defect definition
-
-The original study thresholds each condition independently at the 25th percentile (Q25) of its growth-rate distribution. This classifies the bottom 25% as growth defects. [src: adp1_triple_essentiality] It then flags "any defect" as a defect on at least one of 8 conditions. [src: adp1_triple_essentiality]
-
-The any-defect background rate is 72% of 478 genes. The report expected 90% if conditions were independent and attributes the observed 72% to inter-condition correlation. [src: adp1_triple_essentiality]
-
-For sensitivity, the original study tested Q10, Q15, Q20, Q25, Q30, Q35 and Q40. [src: adp1_triple_essentiality] Its null result holds across Q10–Q35, although Q25 is the standard choice. [src: adp1_triple_essentiality]
-
-### Statistics
-
-- **Concordance:** confusion matrices and Cohen's kappa (κ). κ > 0.6 is read as substantial agreement, κ 0.4-0.6 as moderate agreement, and κ < 0 as systematic disagreement. [src: adp1_triple_essentiality]
-- **Performance:** sensitivity (recall), specificity, precision (PPV) and F1 score. [src: adp1_triple_essentiality] Sensitivity is TP / (TP + FN), the fraction of essential genes caught. [src: adp1_triple_essentiality] Precision is TP / (TP + FP), the accuracy when predicting essential. [src: adp1_triple_essentiality] F1 is 2 × (Precision × Recall) / (Precision + Recall), a harmonic mean. [src: adp1_triple_essentiality]
-- **Correlation:** Pearson r for linear relationships and Spearman ρ for monotonic ones, with P-values reported. [src: adp1_triple_essentiality]
-- **Group comparisons:** the refined study uses a Mann-Whitney U test of expression in essential versus dispensable genes. [src: adp1_triple_essentiality] The original study uses a Kruskal-Wallis test of growth rate by FBA class. [src: adp1_triple_essentiality]
-- **Classification:** ROC curves and area under curve (AUC). AUC > 0.7 is fair, AUC > 0.8 is good, and AUC < 0.5 is worse than random. [src: adp1_triple_essentiality]
-- **Enrichment:** the original study tests functional-category enrichment in discordant genes with Fisher's exact test and Benjamini-Hochberg false discovery rate (FDR) correction. It reports odds ratios (OR) and adjusted q-values. [src: adp1_triple_essentiality]
+Five TnSeq thresholds were tested without formal multiple-testing correction. The report argues that correction would not change its conclusion. All thresholds show negative Cohen's kappa, which it reads as systematic disagreement of TnSeq with the knockout experiments. [src: adp1_triple_essentiality]
 
 ### Software
 
-The report lists Python 3.11+ and pandas 2.0+ for data manipulation. [src: adp1_triple_essentiality] It lists scikit-learn 1.3+ for ROC curves and confusion matrices. [src: adp1_triple_essentiality] It lists scipy 1.11+ for the Mann-Whitney, Spearman, chi-squared and Kruskal-Wallis tests. [src: adp1_triple_essentiality] Plotting uses matplotlib 3.7+ and seaborn 0.12+. [src: adp1_triple_essentiality] Database queries use sqlite3. [src: adp1_triple_essentiality]
+The report lists these tools:
+- Python 3.11+ and pandas 2.0+; pandas is for data manipulation. [src: adp1_triple_essentiality]
+- scikit-learn 1.3+ for ROC curves and confusion matrices. [src: adp1_triple_essentiality]
+- scipy 1.11+ for Mann-Whitney, Spearman, chi-squared and Kruskal-Wallis tests. [src: adp1_triple_essentiality]
+- matplotlib 3.7+ for plotting and seaborn 0.12+ for statistical visualization. [src: adp1_triple_essentiality]
+- sqlite3 for database queries. [src: adp1_triple_essentiality]
 
-## References; Supplementary Information
+## Data files, notebooks and scripts
 
-### References and what each supplies
+The report provides its analysis code, data and figures in the project directory. It gives notebooks for an original study and for a refined study. It also gives data tables for both. [src: adp1_triple_essentiality]
 
-The knockout collection of de Berardinis et al. (2008) is the essentiality ground truth in both studies. The original study used mutant growth rates on 8 carbon sources. The refined study used rich (LB) and minimal-media essentiality calls. [src: adp1_triple_essentiality] See [[entities/de-berardinis-et-al-2008-adp1-deletion-mutant-collection]].
+The original study's notebook `notebooks/01_data_assembly.ipynb` builds a 478-gene triple table from SQLite, and that table is saved as `data/triple_gene_table.csv`. The refined study's `data/essentiality_vectors.csv` holds 5,852 genes × 19 columns. Its notebooks cover essentiality vectors, binary concordance, proteomics correlation, ROC (receiver operating characteristic) analysis of continuous predictors, and discordant genes. [src: adp1_triple_essentiality]
 
-Durot et al. (2008) is the source of the flux balance analysis (FBA) model predictions for both studies. [src: adp1_triple_essentiality] The report attributes an original ~75% FBA-TnSeq concordance to this paper. [src: adp1_triple_essentiality] See [[entities/durot-et-al-2008-adp1-metabolic-model]].
-
-Fitness Browser random barcode transposon sequencing (RB-TnSeq) data, aggregated across multiple studies, supply the transposon sequencing (TnSeq) data. The original study used binary TnSeq essentiality. The refined study used essentiality fraction and fitness. [src: adp1_triple_essentiality] Price et al. (2018) is cited for the Fitness Browser, RB-TnSeq and TnSeq essentiality metrics. [src: adp1_triple_essentiality]
-
-The KBase Data Lakehouse supplies three things:
-- proteomics expression across 7 Acinetobacter strains (refined study); [src: adp1_triple_essentiality]
-- genome features and annotations (both studies); [src: adp1_triple_essentiality]
-- pangenome cluster assignments (original study). [src: adp1_triple_essentiality]
-
-The remaining citations give context:
-- Barbe et al. (2004) is cited for genome annotation and aromatic degradation pathways, and as context for the aromatic-catabolism findings. [src: adp1_triple_essentiality]
-- Monk et al. (2013) is cited for FBA model reconstruction methodology. [src: adp1_triple_essentiality]
-- Guzman et al. (2018) is cited as a conceptual framework for condition-dependent essentiality. [src: adp1_triple_essentiality]
-- The report says this framework supports its finding that 70% of genes show condition-specific defects. [src: adp1_triple_essentiality]
-- Suárez et al. (2020) is cited as context for combining FBA and TnSeq in ADP1 genome engineering. [src: adp1_triple_essentiality]
-
-### Refined study: knockout versus TnSeq categories
-
-The 1,933 genes split into four categories. Most are dispensable by both methods, and only 18 are essential by both. [src: adp1_triple_essentiality]
-
-| Category | Genes | Share | Mean essentiality_fraction (SD) | Mean fitness (SD) | Claim |
-|---|---|---|---|---|---|
-| KO essential, TnSeq dispensable | 211 | 10.9% | 0.0034 (0.010) | -0.79 (0.93) | [src: adp1_triple_essentiality] |
-| KO dispensable, TnSeq essential | 293 | 15.2% | 0.1023 (0.118) | -0.34 (0.66) | [src: adp1_triple_essentiality] |
-| Both dispensable | 1,411 | 73.0% | 0.0116 (0.016) | -0.32 (0.60) | [src: adp1_triple_essentiality] |
-| Both essential | 18 | 0.9% | 0.0969 (0.041) | -1.18 (1.49) | [src: adp1_triple_essentiality] |
-
-The report offers these interpretations:
-- KO-essential/TnSeq-dispensable genes are truly essential but rarely show fitness defects in TnSeq conditions. [src: adp1_triple_essentiality]
-- It hypothesizes that these genes tolerate partial function from transposon-disrupted alleles. [src: adp1_triple_essentiality]
-- KO-dispensable/TnSeq-essential genes are important for competitive fitness but not viability. [src: adp1_triple_essentiality]
-- The 18 genes essential by both methods are the unambiguous true positives, with the highest fitness cost of all categories (mean=-1.18). [src: adp1_triple_essentiality]
-
-See [[concepts/transposon-insertion-fitness-versus-gene-deletion-lethality]] and [[concepts/limits-of-transposon-based-essentiality-calls]].
-
-### Confusion matrices against knockout essentiality
-
-FBA agreed with knockout calls moderately. RB-TnSeq at the 0.05 threshold agreed poorly in rich media, with negative kappa. [src: adp1_triple_essentiality]
-
-| Comparison | Genes | TP | FP | FN | TN | Recall | Precision | Specificity | F1 | Kappa | Claims |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| FBA vs KO, rich | 724 | 164 | 92 | 106 | 362 | 60.8% | 64.0% | 79.7% | 0.624 | 0.486 | [src: adp1_triple_essentiality] |
-| FBA vs KO, minimal | 833 | 229 | 102 | 120 | 382 | 65.6% | 69.2% | 78.9% | 0.673 | 0.493 | [src: adp1_triple_essentiality] |
-| RB-TnSeq (0.05) vs KO, rich | 1,933 | 18 | 293 | 211 | 1,411 | 7.9% | 5.8% | 82.8% | 0.067 | -0.081 | [src: adp1_triple_essentiality] |
-
-See [[concepts/concordance-of-genome-scale-metabolic-model-predictions-with-experimental-data]].
-
-### ROC AUC of continuous predictors
-
-Proteomics was the best continuous predictor of knockout essentiality. Inverted fitness was the best TnSeq-based predictor, and essentiality fraction was worse than random. [src: adp1_triple_essentiality] Fitness was multiplied by -1 because negative fitness indicates a defect, so higher inverted fitness should predict essentiality. [src: adp1_triple_essentiality]
-
-| Predictor | Medium | ROC AUC | Genes | Claim |
-|---|---|---|---|---|
-| Fitness (inverted) | Rich | 0.700 | 1,933 | [src: adp1_triple_essentiality] |
-| Fitness (inverted) | Minimal | 0.725 | 2,011 | [src: adp1_triple_essentiality] |
-| Proteomics (log2) | Minimal | 0.743 | 2,288 | [src: adp1_triple_essentiality] |
-| Essentiality fraction | Rich | 0.344 | 1,933 | [src: adp1_triple_essentiality] |
-| Essentiality fraction | Minimal | 0.403 | 2,011 | [src: adp1_triple_essentiality] |
-
-See [[concepts/continuous-versus-binary-predictors-of-gene-essentiality]].
-
-### Proteomics statistics
-
-Essential genes had higher proteomics expression than dispensable genes. The analysis included 2,288 genes: 464 essential and 1,824 dispensable. [src: adp1_triple_essentiality] Mean log2 expression was 28.43 (SD 2.94) for essential genes [src: adp1_triple_essentiality] and 25.73 (SD 2.96) for dispensable genes. [src: adp1_triple_essentiality] The difference was 2.70 log2 units, a 6.5× fold change, with Mann-Whitney p=9.91×10⁻⁵⁹. [src: adp1_triple_essentiality] Expression correlated with essentiality at Pearson r=0.345 (p=5.32×10⁻⁶⁵) [src: adp1_triple_essentiality] and Spearman ρ=0.338 (p=3.28×10⁻⁶²). [src: adp1_triple_essentiality]
-
-## Authors; Acknowledgments; Revision History
-
-This part of the report lists the authors and funding. [src: adp1_triple_essentiality] It also lists the resources the report builds on. [src: adp1_triple_essentiality] Its revision history separates the original study from the refined analysis. [src: adp1_triple_essentiality]
-
-### Authors and funding
-
-Paramvir Dehal (ORCID 0000-0001-5810-2497, Lawrence Berkeley National Laboratory, US Department of Energy) conducted the original triple essentiality study, dated 2026-02-18. [src: adp1_triple_essentiality] Christopher Henry (ORCID 0000-0001-8058-9123, same institution) conducted the refined comprehensive analysis and integration, dated 2026-02-19. [src: adp1_triple_essentiality] The study was funded by the U.S. Department of Energy, Office of Science, Biological and Environmental Research. [src: adp1_triple_essentiality]
-
-### Acknowledged resources
-
-The report builds on the [[entities/de-berardinis-et-al-2008-adp1-deletion-mutant-collection|de Berardinis et al. (2008) knockout collection]]. [src: adp1_triple_essentiality] It also builds on the [[entities/durot-et-al-2008-adp1-metabolic-model|Durot et al. (2008) FBA metabolic model]], where FBA is flux balance analysis. [src: adp1_triple_essentiality] It uses the [[entities/fitness-browser]] random barcode transposon sequencing (RB-TnSeq) aggregation at fit.genomics.lbl.gov. [src: adp1_triple_essentiality] It acknowledges the [[entities/kbase-data-lakehouse]] infrastructure. [src: adp1_triple_essentiality]
-
-### Revision history
-
-The original study reported two results. FBA did not predict growth defects among transposon sequencing (TnSeq)-dispensable genes (p=0.63). [src: adp1_triple_essentiality] Aromatic degradation was enriched among discordant genes (odds ratio, OR=9.7). [src: adp1_triple_essentiality]
-
-The refined analysis added multiple RB-TnSeq thresholds (0.01-0.20). [src: adp1_triple_essentiality] Its revision summary states that TnSeq systematically disagrees with KO (KEGG ortholog) (κ<0). It also states that fitness predicts essentiality better (area under curve, AUC=0.70-0.73) than essentiality_fraction (AUC=0.34-0.40). [src: adp1_triple_essentiality]
+The refined study's discordant-gene lists hold 211 genes (KO essential, TnSeq dispensable) and 293 genes (KO dispensable, TnSeq essential). The report names a shared data source, `user_data/berdl_tables.db`, a 136 MB SQLite database that is not in git. Its `genome_features` table has 5,852 genes and 51 columns. [src: adp1_triple_essentiality] See [[entities/adp1-sqlite-database-berdl-tables-db]].
 
 ## Caveats and Open Work
 
-- The Q25 threshold flags about 25% of genes per condition, so aggregating "any defect" over 8 conditions gives a high background rate by design. The expected rate is 1 − 0.75⁸ = 90% if conditions were independent, against 72% observed. [src: adp1_triple_essentiality]
-- The glucarate result runs opposite to prediction, so the weak flux–growth trends are not uniform across conditions. [src: adp1_triple_essentiality]
-- The report states that FBA essentiality predictions require experimental validation. [src: adp1_triple_essentiality]
-- The report calls knockouts the best proxy for lethality, but notes that fitness, expression and growth rates reveal additional biology. [src: adp1_triple_essentiality]
-- Aromatic enrichment (OR = 9.7) and the 70% figure come from the original study. [src: adp1_triple_essentiality]
+- The original study covers only TnSeq-dispensable genes (n=478). [src: adp1_triple_essentiality]
+- The Q25 "any defect" aggregation over 8 conditions has a high background rate by design (expected 90% under independence, observed 72%). [src: adp1_triple_essentiality]
+- Essentiality fraction mixes diverse conditions, and the report says condition-matched TnSeq comparisons are more informative. [src: adp1_triple_essentiality]
+- Transposon insertion is not gene deletion; the report hypothesizes that knockout-essential, TnSeq-dispensable genes tolerate partial function from disrupted alleles. [src: adp1_triple_essentiality]
+- Proposed future work: add aromatic compounds to the FBA minimal-media definition, test whether β-ketoadipate pathway discordance resolves, and update assumptions from measured media composition. [src: adp1_triple_essentiality]
 
 ## Slots Into
 
-- [[concepts/continuous-versus-binary-predictors-of-gene-essentiality]]: continuous fitness and proteomics outperform binary essentiality fraction. [src: adp1_triple_essentiality]
-- [[concepts/transposon-insertion-fitness-versus-gene-deletion-lethality]]: TnSeq tracks fitness cost, not lethality (κ<0). [src: adp1_triple_essentiality]
-- [[concepts/metabolic-model-prediction-of-growth-defects-among-dispensable-genes]]: FBA class does not predict growth defects (p = 0.63). [src: adp1_triple_essentiality]
-- [[concepts/systematic-blind-spots-of-flux-balance-models-for-condition-specific-requirements]]: aromatic degradation genes are enriched among discordant genes. [src: adp1_triple_essentiality]
-- [[concepts/condition-specific-gene-importance-across-carbon-sources]]: 70% of genes show condition-specific defects. [src: adp1_triple_essentiality]
+- [[concepts/continuous-versus-binary-predictors-of-gene-essentiality]]: continuous fitness (AUC 0.700 in rich media) beat essentiality fraction (AUC 0.344). [src: adp1_triple_essentiality]
+- [[concepts/transposon-insertion-fitness-versus-gene-deletion-lethality]]: κ<0 between RB-TnSeq and knockouts at all thresholds. [src: adp1_triple_essentiality]
+- [[concepts/metabolic-model-prediction-of-growth-defects-among-dispensable-genes]]: FBA class does not predict growth defects among 478 dispensable genes (p=0.63). [src: adp1_triple_essentiality]
+- [[concepts/concordance-of-genome-scale-metabolic-model-predictions-with-experimental-data]]: moderate FBA concordance (κ≈0.49). [src: adp1_triple_essentiality]
+- [[concepts/systematic-blind-spots-of-flux-balance-models-for-condition-specific-requirements]]: aromatic degradation enrichment among discordant genes (OR=9.7). [src: adp1_triple_essentiality]
+- [[concepts/condition-specific-fitness-correlation-across-carbon-sources]]: mean pairwise defect correlation of 0.38 across carbon sources. [src: adp1_triple_essentiality]

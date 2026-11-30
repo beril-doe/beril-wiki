@@ -1,11 +1,11 @@
 ---
 type: "Concept"
 description: "How keyword, Pfam or eggNOG annotation-proxy detection of prophage genes, rather than dedicated callers, shapes prevalence, false positives and domesticated remnants; stops at executed tool comparisons."
-sources: ["summaries/phage_defense_arsenal__REPORT.md", "summaries/prophage_amr_comobilization__REPORT.md", "summaries/prophage_ecology__REPORT.md"]
+sources: ["summaries/bacillota_b_subsurface_accessory__REPORT.md", "summaries/caulobacter_fur_lipida_loss__REPORT.md", "summaries/costly_dispensable_genes__REPORT.md", "summaries/gene_function_ecological_agora__REPORT.md", "summaries/lanthanide_methylotrophy_atlas__REPORT.md", "summaries/phage_defense_arsenal__REPORT.md", "summaries/plant_microbiome_ecotypes__REPORT.md", "summaries/prophage_amr_comobilization__REPORT.md", "summaries/prophage_ecology__REPORT.md"]
 ---
 # Annotation-based prophage detection, prevalence and domesticated remnants
 
-The prophage_ecology report says this likely inflates prevalence by including domesticated remnants and bacterial homologs, and that the false positive rate is uncharacterized. [src: prophage_ecology] The prophage_amr_comobilization report says its keyword/Pfam approach may include false positives such as phage-defense systems and miss divergent prophages. [src: prophage_amr_comobilization]
+Several reports in the KBase Data Lakehouse detect prophage genes from annotations (keywords, Pfam domains or eggNOG descriptions) instead of dedicated callers. This approach gives very high prevalence, partly because it counts domesticated remnants and bacterial homologs of phage genes. No report here ran a tool comparison, so the false positive rate stays uncharacterized. [src: prophage_ecology] The evidence is descriptive counts plus the authors' stated caveats.
 
 ## Literature Context
 
@@ -17,50 +17,50 @@ The review also gives one concrete class of remnant that could be present in the
 
 The corpus's proposals to run geNomad, VIBRANT or PHASTER on representative genomes are not addressed by the candidate paper. The review gives no false-positive rates or tool comparisons. The hub's prevalence figures therefore stay unvalidated against the literature here. They are consistent with the review's cautions but are not confirmed or contradicted by it.
 
-## How annotation-proxy detection was done
+## How the proxies work
 
-The prophage_ecology report used eggNOG functional annotations as proxies for prophage genes, not tools such as geNomad or VIBRANT. [src: prophage_ecology] It queried 93M eggNOG annotations with 112 WHERE clause conditions. This found 4,005,537 prophage-associated gene clusters across 27,702 species. [src: prophage_ecology]
+The prophage_ecology report used eggNOG functional annotations as proxies for prophage genes, not tools such as geNomad or VIBRANT. It queried 93M eggNOG annotations with 112 WHERE clause conditions and found 4,005,537 prophage-associated gene clusters across 27,702 species. [src: prophage_ecology] The phage_defense_arsenal report classified 4,005,537 gene-cluster hits into 4,228,150 module-hits across 7 modules. [src: phage_defense_arsenal] The prophage_amr_comobilization report used keyword/Pfam matching on bakta_annotations. It defined strict markers as terminase, phage structural proteins and holin/lysin. Its census found 1,261,929 strict and 3,465,244 broad prophage marker clusters. [src: prophage_amr_comobilization]
 
-The prophage_amr_comobilization report used keyword/Pfam matching on bakta_annotations. [src: prophage_amr_comobilization] It counted 1,261,929 strict and 3,465,244 broad prophage marker clusters. [src: prophage_amr_comobilization] Its strict markers were terminase, phage structural proteins, and holin/lysin. [src: prophage_amr_comobilization] The report says its full inventory has 83,008 AMR (antimicrobial resistance) gene clusters. [src: prophage_amr_comobilization]
+Annotation proxies are not specific to prophages elsewhere either. Bakta product-keyword matching finds mobile genetic element (MGE) machinery genes but not cargo genes without synteny analysis. [src: gene_function_ecological_agora] In another case, CXXCH motif counting on cluster sequences carried most of the iron-reduction (IR) signal, so PFAM-only detection would give far lower rates. [src: bacillota_b_subsurface_accessory] Naming conventions also cause false negatives: MsbA and LptA looked absent in Caulobacter because of CCNA_* locus tags. [src: caulobacter_fur_lipida_loss] An eggNOG lanM false-positive pattern in unrelated gut Bacillota is suspected to come from one propagated seed-ortholog label. [src: lanthanide_methylotrophy_atlas]
 
-The prophage_ecology report claims the first systematic module-level analysis across >27,000 species and 10 environment categories. [src: prophage_ecology] It says earlier studies examined whole-prophage presence/absence or specific phage types. [src: prophage_ecology]
+## Prevalence and false positives
 
-## Prevalence and what it means
+All 27,702 species carried prophage annotations. This far exceeds the ~46% of bacterial genomes with prophages estimated by Touchon et al. (2016). The report attributes the gap to its broader definition: it counts individual prophage-associated clusters, including domesticated remnants, not intact prophages. It says annotation-based identification likely inflates prevalence through remnants and bacterial homologs such as integrases. [src: prophage_ecology]
 
-Every one of the 27,702 species carried prophage annotations. [src: prophage_ecology] The report notes this far exceeds the estimate of Touchon et al. (2016) that ~46% of bacterial genomes harbor prophages. [src: prophage_ecology] It attributes the gap likely to its broader definition. It identifies individual prophage-associated gene clusters, including domesticated remnants, not intact prophages. [src: prophage_ecology]
+The phage_defense_arsenal report agrees on over-counting. Its classifier matches host integrases and cell-wall lysins, so it over-counts by design. n_prophage_modules saturates at 7 for 35% of species and is not a specific prophage count. [src: phage_defense_arsenal] The prophage_ecology report gives 34.9% of species carrying all 7 modules. [src: prophage_ecology] The arms-race regression therefore uses n_prophage_clusters, an unbounded continuous count, as its primary predictor. [src: phage_defense_arsenal] A similar threshold effect appears for T3SS (type III secretion system): requiring ≥3 module genes cut positive species from 10,300 to 1,661. [src: plant_microbiome_ecotypes]
 
-Three modules were near-universal: packaging (A, 100%), lysis (D, 99.9%) and lysogenic regulation (F, 100%). [src: prophage_ecology] The report suggests modules A, D and F likely include many domesticated prophage remnants. These are defective prophages under purifying selection that keep packaging, lysis and regulatory genes. [src: prophage_ecology] It describes this as consistent with Bobay et al. (2014). [src: prophage_ecology]
+The prophage_amr_comobilization report adds that keyword matching may include phage-defense systems and miss divergent prophages. [src: prophage_amr_comobilization] A broader reading of costly dispensable genes treats them as horizontal-gene-transfer debris, including prophage remnants. [src: costly_dispensable_genes]
 
-Only 34.9% of species carry all 7 modules. [src: prophage_ecology]
+## Module prevalence and domesticated remnants
 
-Per-module gene clusters and share of species:
+Three modules are near-universal: packaging (A, 100%), lysis (D, 99.9%) and lysogenic regulation (F, 100%). [src: prophage_ecology] Per module, with gene clusters and share of species:
 
-- A. Packaging: 707,217 clusters, 100.0% of species. [src: prophage_ecology]
-- B. Head Morphogenesis: 87,336 clusters, 56.1% of species. [src: prophage_ecology]
-- C. Tail: 189,271 clusters, 55.6% of species. [src: prophage_ecology]
-- D. Lysis: 724,499 clusters, 99.9% of species. [src: prophage_ecology]
-- E. Integration: 773,417 clusters, 99.1% of species. [src: prophage_ecology]
-- F. Lysogenic Regulation: 1,682,902 clusters, 100.0% of species. [src: prophage_ecology]
-- G. Anti-Defense: 63,508 clusters, 64.3% of species. [src: prophage_ecology]
+- A. Packaging: 707,217 gene clusters, 100.0% of species. [src: prophage_ecology]
+- B. Head Morphogenesis: 87,336 gene clusters, 56.1% of species. [src: prophage_ecology]
+- C. Tail: 189,271 gene clusters, 55.6% of species. [src: prophage_ecology]
+- D. Lysis: 724,499 gene clusters, 99.9% of species. [src: prophage_ecology]
+- E. Integration: 773,417 gene clusters, 99.1% of species. [src: prophage_ecology]
+- F. Lysogenic Regulation: 1,682,902 gene clusters, 100.0% of species. [src: prophage_ecology]
+- G. Anti-Defense: 63,508 gene clusters, 64.3% of species. [src: prophage_ecology]
 
-Conservation is reported separately from the remnant interpretation. Lysis D was 62.6% core and packaging A 57.0% core. Integration E was 59.3% singleton and head B 56.0% singleton. [src: prophage_ecology] Prophage marker clusters in the amr_comobilization inventory were 83.8% accessory and 53.8% singleton. AMR clusters were 69.7% accessory and 36.1% singleton. [src: prophage_amr_comobilization]
+The report reads this near-universality as consistent with Bobay et al. (2014), who showed that defective prophages under purifying selection often retain core regulatory and lysis functions. It suggests modules A, D and F likely include many such domesticated remnants. It considers the head, tail and anti-defense modules (B, C, G) more informative, because their presence indicates more complete prophage elements. [src: prophage_ecology]
 
-## False positives and saturation
+Separately, the report's conservation analysis found lysis D 62.6% core and packaging A 57.0% core, while integration E was 59.3% singleton and head morphogenesis B 56.0% singleton. [src: prophage_ecology]
 
-The phage_defense_arsenal report says its module classifier over-counts by design. Integrase, holin and endolysin terms also match non-phage genes, such as host integrases and cell-wall lysins. [src: phage_defense_arsenal] The prophage_ecology report likewise names bacterial integrases as homologs that may inflate prevalence. [src: prophage_ecology] The amr_comobilization report adds that phage-defense systems may be false positives and divergent prophages may be missed. [src: prophage_amr_comobilization]
+In the pangenome inventory, prophage marker clusters were 83.8% accessory and 53.8% singleton. AMR (antimicrobial resistance) clusters were 69.7% accessory and 36.1% singleton. The inventory held 83,008 AMR gene clusters and 3.47 million prophage marker clusters. [src: prophage_amr_comobilization]
 
-The module count saturates at 7 for 35% of species. The eggNOG-description classifier is deliberately broad, so the count is not a specific prophage count. [src: phage_defense_arsenal] For this reason the arms-race regression uses n_prophage_clusters, an unbounded continuous count, as its primary predictor. n_prophage_modules is a coarse categorical secondary predictor. [src: phage_defense_arsenal]
+## Validation and limits
 
-Validation detected all 7 modules in each of 8 well-characterized prophage-carrying species. [src: prophage_ecology] The module definitions are validated for the core backbone (A, D, F) and less for accessory functions (E, G). [src: prophage_ecology]
+Validation detected all 7 modules in each of 8 well-characterized prophage-carrying species. This shows sensitivity in known carriers, not specificity. Module definitions are validated for the backbone modules A, D and F but less so for accessory E and G. The report also claims the first systematic module-level analysis across >27,000 species and 10 environment categories, against earlier work on whole-prophage presence/absence or specific phage types. [src: prophage_ecology]
 
-## Proposed validation
-
-The prophage_ecology report proposes running geNomad or VIBRANT on representative genomes to estimate false positive and negative rates and calibrate module prevalence. [src: prophage_ecology] The amr_comobilization report proposes applying geNomad or PHASTER to Lakehouse genomes and ingesting a new table. This would replace keyword detection with a validated tool. [src: prophage_amr_comobilization] It also proposes using scaffoldseq contig sequences to compute true genomic distances instead of ordinal gene positions. [src: prophage_amr_comobilization]
+The prophage_amr_comobilization report itself proposes two fixes. One is applying geNomad or PHASTER to Lakehouse genomes and ingesting a new table, to replace keyword detection and reduce false positives. The other is using contig sequences (scaffoldseq) to calculate true genomic distances instead of ordinal gene positions. [src: prophage_amr_comobilization]
 
 ## Open Directions
 
-- Run geNomad or VIBRANT on representative genomes and compare calls per module with the annotation proxy. This would close the uncharacterized false positive rate and test whether A, D and F prevalence reflects remnants.
-- Ingest geNomad or PHASTER output as a Lakehouse table and recompute the AMR-prophage co-location with base-pair distances.
-- Repeat the arms-race regression using only strict markers. This would test whether over-counting by broad terms changes the result.
+- Run geNomad or VIBRANT on representative genomes to estimate false positive and negative rates of the annotation proxies and calibrate module prevalence.
+- Ingest geNomad or PHASTER calls as a table and compare them with the keyword-based calls.
+- Compute base-pair distances from contig sequences to retest prophage-AMR proximity.
+- Test whether modules A, D and F are remnants by checking co-occurrence with the structural modules B and C.
+- Audit eggNOG preferred names for other propagated labels, as for lanM.
 
-See also [[concepts/limits-of-keyword-and-marker-based-functional-annotation]] and [[concepts/modular-architecture-and-co-occurrence-of-prophage-genes]].
+See also [[concepts/limits-of-keyword-and-marker-based-functional-annotation]] and [[summaries/prophage_ecology__REPORT]].

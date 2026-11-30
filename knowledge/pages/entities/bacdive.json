@@ -1,10 +1,8 @@
 {
  "sections": {
-  "caveats": {
+  "caveats-and-pending-work": {
    "claims": {
     "bacdive_metal_validation:n64": "edit",
-    "bacdive_metal_validation:n84": "edit",
-    "bacdive_phenotype_metal_tolerance:n95": "edit",
     "comprehensive_metal_ecology:n605": "edit",
     "comprehensive_metal_ecology:n628": "edit",
     "comprehensive_metal_ecology:n719": "edit",
@@ -13,46 +11,59 @@
     "comprehensive_metal_ecology:n791": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "environment-classification-for-amr": {
+   "claims": {
+    "amr_strain_variation:n101": "edit",
+    "amr_strain_variation:n41": "edit",
+    "amr_strain_variation:n85": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "key-facts": {
    "claims": {
     "bacdive_phenotype_metal_tolerance:n97": "edit",
-    "berdl_data_atlas:n105": "edit",
     "berdl_data_atlas:n152": "edit",
     "berdl_data_atlas:n192": "edit",
     "fw300_metabolic_consistency:n99": "edit",
     "gene_function_ecological_agora:n94": "edit",
+    "lanthanide_methylotrophy_atlas:n171": "edit",
     "metal_cross_resistance:n96": "edit",
     "plant_microbiome_ecotypes:n710": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "lead": {
    "claims": {
+    "amr_strain_variation:n41": "edit",
+    "bacdive_metal_validation:n64": "edit",
+    "bacdive_phenotype_metal_tolerance:n95": "edit",
     "berdl_data_atlas:n105": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "linking-bacdive-to-pangenomes": {
    "claims": {
-    "amr_strain_variation:n101": "edit",
-    "amr_strain_variation:n41": "edit",
-    "amr_strain_variation:n85": "edit",
     "bacdive_metal_validation:n16": "edit",
     "bacdive_metal_validation:n17": "edit",
     "bacdive_phenotype_metal_tolerance:n100": "edit",
@@ -70,59 +81,20 @@
     "gene_function_ecological_agora:n1151": "edit",
     "gene_function_ecological_agora:n1152": "edit",
     "gene_function_ecological_agora:n1166": "edit",
+    "gene_function_ecological_agora:n1261": "edit",
     "gene_function_ecological_agora:n1281": "edit",
-    "metal_cross_resistance:n48": "edit",
     "pitfalls:n473": "edit",
     "pitfalls:n474": "edit",
     "pitfalls:n475": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "metal-tolerance-validation": {
-   "claims": {
-    "bacdive_metal_validation:n22": "edit",
-    "bacdive_metal_validation:n9": "edit",
-    "bacdive_phenotype_metal_tolerance:n26": "edit",
-    "bacdive_phenotype_metal_tolerance:n90": "edit",
-    "discoveries:n660": "edit",
-    "discoveries:n661": "edit",
-    "discoveries:n667": "edit",
-    "discoveries:n711": "edit",
-    "discoveries:n712": "edit",
-    "discoveries:n713": "edit",
-    "lanthanide_methylotrophy_atlas:n171": "edit",
-    "lanthanide_methylotrophy_atlas:n172": "edit",
-    "metal_cross_resistance:n44": "edit",
-    "metal_cross_resistance:n45": "edit",
-    "metal_cross_resistance:n46": "edit",
-    "metal_cross_resistance:n47": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "plant-association-cross-validation": {
-   "claims": {
-    "plant_microbiome_ecotypes:n356": "edit",
-    "plant_microbiome_ecotypes:n37": "edit",
-    "plant_microbiome_ecotypes:n552": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "pseudomonas-fluorescens-utilization": {
+  "metabolite-utilization": {
    "claims": {
     "discoveries:n625": "edit",
     "fw300_metabolic_consistency:n103": "edit",
@@ -131,16 +103,68 @@
     "fw300_metabolic_consistency:n78": "edit",
     "fw300_metabolic_consistency:n8": "edit",
     "fw300_metabolic_consistency:n84": "edit",
-    "fw300_metabolic_consistency:n85": "edit"
+    "fw300_metabolic_consistency:n85": "edit",
+    "lanthanide_methylotrophy_atlas:n171": "edit",
+    "lanthanide_methylotrophy_atlas:n172": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "table-semantics-and-join-pitfalls": {
+  "metal-tolerance-validation": {
+   "claims": {
+    "bacdive_metal_validation:n22": "edit",
+    "bacdive_metal_validation:n84": "edit",
+    "bacdive_metal_validation:n9": "edit",
+    "discoveries:n660": "edit",
+    "discoveries:n661": "edit",
+    "discoveries:n667": "edit",
+    "metal_cross_resistance:n44": "edit",
+    "metal_cross_resistance:n45": "edit",
+    "metal_cross_resistance:n46": "edit",
+    "metal_cross_resistance:n47": "edit",
+    "metal_cross_resistance:n48": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "phenotypes-as-metal-tolerance-predictors": {
+   "claims": {
+    "bacdive_phenotype_metal_tolerance:n26": "edit",
+    "bacdive_phenotype_metal_tolerance:n90": "edit",
+    "bacdive_phenotype_metal_tolerance:n95": "edit",
+    "discoveries:n711": "edit",
+    "discoveries:n712": "edit",
+    "discoveries:n713": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "plant-association-and-gapmind-cross-validation": {
+   "claims": {
+    "plant_microbiome_ecotypes:n356": "edit",
+    "plant_microbiome_ecotypes:n37": "edit",
+    "plant_microbiome_ecotypes:n552": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "schema-and-join-pitfalls": {
    "claims": {
     "pitfalls:n423": "edit",
     "pitfalls:n424": "edit",
@@ -157,9 +181,9 @@
     "pitfalls:n592": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

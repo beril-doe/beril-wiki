@@ -1,5 +1,30 @@
 {
  "sections": {
+  "compositional-bias-test-in-crohn-s-disease-data": {
+   "claims": {
+    "ibd_phage_targeting:n1470": "edit",
+    "ibd_phage_targeting:n1471": "edit",
+    "ibd_phage_targeting:n447": "edit",
+    "ibd_phage_targeting:n448": "edit",
+    "ibd_phage_targeting:n449": "edit",
+    "ibd_phage_targeting:n450": "edit",
+    "ibd_phage_targeting:n451": "edit",
+    "ibd_phage_targeting:n452": "edit",
+    "ibd_phage_targeting:n453": "edit",
+    "ibd_phage_targeting:n454": "edit",
+    "ibd_phage_targeting:n455": "edit",
+    "ibd_phage_targeting:n456": "edit",
+    "ibd_phage_targeting:n457": "edit",
+    "ibd_phage_targeting:n460": "edit",
+    "ibd_phage_targeting:n67": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
   "key-facts": {
    "claims": {
     "ibd_phage_targeting:n1470": "edit",
@@ -7,48 +32,34 @@
     "lignin_community_enrichment:n94": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "lead": {
    "claims": {
-    "ibd_phage_targeting:n447": "edit",
+    "ibd_phage_targeting:n448": "edit",
     "ibd_phage_targeting:n67": "edit",
-    "lignin_community_enrichment:n212": "edit",
     "lignin_community_enrichment:n93": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "use-in-ibd-phage-targeting": {
-   "claims": {
-    "ibd_phage_targeting:n1470": "edit",
-    "ibd_phage_targeting:n447": "edit",
-    "ibd_phage_targeting:n67": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "use-in-lignin-community-enrichment": {
+  "small-sample-limit-in-lignin-enrichment": {
    "claims": {
     "lignin_community_enrichment:n44": "edit",
     "lignin_community_enrichment:n93": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

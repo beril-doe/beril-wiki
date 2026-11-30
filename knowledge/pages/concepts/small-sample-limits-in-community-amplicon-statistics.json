@@ -1,43 +1,74 @@
 {
  "sections": {
-  "candidate-causes-of-its-noise": {
+  "detection-limits-and-design-for-a-planned-experiment": {
    "claims": {
-    "lignin_community_enrichment:n161": "edit",
-    "lignin_community_enrichment:n162": "edit",
-    "lignin_community_enrichment:n163": "edit",
-    "lignin_community_enrichment:n179": "edit",
-    "lignin_community_enrichment:n181": "edit",
-    "lignin_community_enrichment:n244": "edit"
+    "microbeatlas_metal_ecology:n385": "edit",
+    "microbeatlas_metal_ecology:n386": "edit",
+    "microbeatlas_metal_ecology:n387": "edit",
+    "microbeatlas_metal_ecology:n388": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "fungal-its-the-same-design-gives-weaker-inference": {
+  "its-replicate-variability-diversity-and-depth": {
    "claims": {
     "lignin_community_enrichment:n153": "edit",
     "lignin_community_enrichment:n154": "edit",
     "lignin_community_enrichment:n155": "edit",
     "lignin_community_enrichment:n157": "edit",
     "lignin_community_enrichment:n158": "edit",
+    "lignin_community_enrichment:n161": "edit",
+    "lignin_community_enrichment:n162": "edit",
+    "lignin_community_enrichment:n163": "edit",
     "lignin_community_enrichment:n171": "edit",
     "lignin_community_enrichment:n178": "edit",
-    "lignin_community_enrichment:n29": "edit",
-    "lignin_community_enrichment:n47": "edit",
-    "lignin_community_enrichment:n86": "edit",
-    "lignin_community_enrichment:n88": "edit"
+    "lignin_community_enrichment:n179": "edit",
+    "lignin_community_enrichment:n181": "edit",
+    "lignin_community_enrichment:n244": "edit",
+    "lignin_community_enrichment:n29": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "how-pooled-and-factorial-designs-recover-power": {
+  "lead": {
+   "claims": {
+    "lignin_community_enrichment:n161": "edit",
+    "lignin_community_enrichment:n162": "edit",
+    "lignin_community_enrichment:n238": "edit",
+    "lignin_community_enrichment:n29": "edit",
+    "lignin_community_enrichment:n46": "edit",
+    "lignin_community_enrichment:n47": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "other-power-limits-in-other-reports": {
+   "claims": {
+    "clay_confined_subsurface:n102": "edit",
+    "comprehensive_metal_ecology:n7": "edit",
+    "harvard_forest_warming:n104": "edit",
+    "ibd_phage_targeting:n1326": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "pooled-and-factorial-designs-recover-power": {
    "claims": {
     "lignin_community_enrichment:n174": "edit",
     "lignin_community_enrichment:n180": "edit",
@@ -45,30 +76,17 @@
     "lignin_community_enrichment:n47": "edit",
     "lignin_community_enrichment:n48": "edit",
     "lignin_community_enrichment:n83": "edit",
+    "lignin_community_enrichment:n84": "edit",
+    "lignin_community_enrichment:n86": "edit",
+    "lignin_community_enrichment:n88": "edit",
     "lignin_community_enrichment:n89": "edit",
-    "lignin_community_enrichment:n90": "edit"
+    "lignin_community_enrichment:n90": "edit",
+    "plant_microbiome_ecotypes:n327": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "lead": {
-   "claims": {
-    "lignin_community_enrichment:n153": "edit",
-    "lignin_community_enrichment:n161": "edit",
-    "lignin_community_enrichment:n162": "edit",
-    "lignin_community_enrichment:n173": "edit",
-    "lignin_community_enrichment:n238": "edit",
-    "lignin_community_enrichment:n46": "edit",
-    "lignin_community_enrichment:n47": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -81,9 +99,9 @@
     "lignin_community_enrichment:n93": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

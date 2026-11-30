@@ -16,7 +16,7 @@ Aluminum (Al) is a trivalent metal studied in several metal-fitness projects. It
 
 ## Cross-resistance
 
-Aluminum was the most independent metal in the consensus analysis (mean r = 0.34), consistent with its unique trivalent toxicity mechanism. [src: metal_cross_resistance] Al-Co and Al-Ni were the weakest pairs (median r ≈ 0.30). [src: metal_cross_resistance] See universal positivity and chemistry specific magnitude of metal cross resistance. Consensus matrix values:
+Aluminum was the most independent metal in the consensus analysis (mean r = 0.34), consistent with its unique trivalent toxicity mechanism. Al-Co and Al-Ni were the weakest pairs (median r ≈ 0.30). [src: metal_cross_resistance] See universal positivity and chemistry specific magnitude of metal cross resistance. Consensus matrix values:
 
 - Al-Zn: mean Pearson r = 0.44 across 13 organisms, 100% sign consistency. [src: metal_cross_resistance]
 - Al-Cu: mean Pearson r = 0.34 across 17 organisms, 94% sign consistency. [src: metal_cross_resistance]
@@ -29,7 +29,7 @@ In the Pan-Bacterial Metal Fitness Atlas, aluminum (toxic) has 1,381 important g
 
 ## Salt and counter-ion effects
 
-In the counter-ion analysis, the aluminum core fraction changed from 0.897 to 0.866 against baseline 0.799. The delta weakened from +0.099 to +0.068. [src: counter_ion_effects] The report describes this as a modest decrease after shared-stress correction. [src: counter_ion_effects] Aluminum (chloride) had mean sodium chloride (NaCl) overlap of 46.1% across 12 organisms, with mean maximum Cl⁻ of 8 mM. [src: counter_ion_effects] In DvH, the whole-genome fitness correlation between aluminum and NaCl was r=0.420. [src: counter_ion_effects] See [[concepts/counter-ion-confounding-in-metal-fitness-assays]].
+In the counter-ion analysis, the aluminum core fraction changed from 0.897 to 0.866 against baseline 0.799. The delta weakened from +0.099 to +0.068. The report describes this as a modest decrease after shared-stress correction. Aluminum (chloride) had mean sodium chloride (NaCl) overlap of 46.1% across 12 organisms, with mean maximum Cl⁻ of 8 mM. In DvH, the whole-genome fitness correlation between aluminum and NaCl was r=0.420. [src: counter_ion_effects] See [[concepts/counter-ion-confounding-in-metal-fitness-assays]].
 
 ## Niche breadth
 

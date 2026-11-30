@@ -1,11 +1,11 @@
 ---
 type: "Concept"
 description: "How reliably a biosynthetic pathway can be called from eggNOG/KEGG KO annotations, including pleiotropic precursor enzymes, missing regulators and failed domain-class assignment."
-sources: ["summaries/phb_granule_ecology__REPORT.md"]
+sources: ["summaries/acinetobacter_adp1_explorer__REPORT.md", "summaries/annotation_gap_discovery__REPORT.md", "summaries/clay_confined_subsurface__REPORT.md", "summaries/essential_metabolome__REPORT.md", "summaries/lanthanide_methylotrophy_atlas__REPORT.md", "summaries/neon_mag_functional_discovery__REPORT.md", "summaries/oak_ridge_cultivation_gap__REPORT.md", "summaries/pathway_capability_dependency__REPORT.md", "summaries/phb_granule_ecology__REPORT.md", "summaries/snipe_defense_system__REPORT.md"]
 ---
 # Pathway completeness inference from KO annotations and pleiotropic enzymes
 
-This page covers how reliably a biosynthetic pathway can be called from eggNOG/KEGG KO annotations. KO means KEGG ortholog. In the polyhydroxybutyrate (PHB) case study, five of the six KOs were detected, and the regulator phaR never was. [src: phb_granule_ecology] The precursor enzymes inflate partial-pathway counts, and the synthase class assignment failed. [src: phb_granule_ecology] All evidence comes from one report, [[summaries/phb_granule_ecology__REPORT]], which used [[entities/eggnog-orthologous-groups]] annotations. See also [[concepts/annotation-based-gene-detection-limits-in-pangenome-trait-surveys]] and [[concepts/domain-based-marker-detection-and-annotation-method-bias]].
+This page covers how reliably a biosynthetic pathway can be called from eggNOG/KEGG KO (KEGG ortholog) annotations, including pleiotropic precursor enzymes, missing regulators and failed domain-class assignment. In the PHB (polyhydroxybutyrate) survey, pleiotropic precursor enzymes, a regulator with no detections and a failed domain-class step each limit the call. [src: phb_granule_ecology] Other reports add independent single-project cautions, so the evidence is a set of caveats, not one controlled test. [src: clay_confined_subsurface, neon_mag_functional_discovery]
 
 ## Literature Context
 
@@ -21,39 +21,49 @@ These are reported by one project, and the candidate paper neither supports nor 
 
 The literature retrieved here therefore gives only background support for the method. The hub's caution about pathway inference rests on the corpus's own observations. Testing it against other work would need papers that benchmark KO-based pathway completeness, or that examine annotation of shared enzymes such as beta-ketothiolases. See also [[concepts/annotation-based-gene-detection-limits-in-pangenome-trait-surveys]] and [[concepts/domain-based-marker-detection-and-annotation-method-bias]].
 
-## What the annotations detected
+## The PHB case: what annotation detected
 
-Querying the KBase Data Lakehouse pangenome eggNOG annotations for six PHB pathway KOs identified 118,513 gene clusters across 19,496 species. [src: phb_granule_ecology] Five of the six KOs were detected, as the table shows. [src: phb_granule_ecology]
+Querying the KBase Data Lakehouse pangenome eggNOG annotations for six PHB pathway KOs found 118,513 gene clusters across 19,496 species. Detection varied widely by gene. The synthase phaC (11,792 clusters) was far less often detected than phaA (86,318 clusters) but more often than phaB (9,617 clusters). [src: phb_granule_ecology]
 
-| Gene | KO | Role | Clusters | Species |
+| Gene | KO | Clusters | Species | Role |
 |---|---|---|---|---|
-| phaA | K00626 | beta-ketothiolase (pleiotropic) | 86,318 | 17,969 [src: phb_granule_ecology] |
-| phaB | K00023 | acetoacetyl-CoA reductase (pleiotropic) | 9,617 | 6,977 [src: phb_granule_ecology] |
-| phaC | K03821 | PHA synthase, committed step | 11,792 | 6,067 [src: phb_granule_ecology] |
-| phaP | K14205 | phasin granule protein | 6,130 | 4,571 [src: phb_granule_ecology] |
-| phaZ | K05973 | PHB depolymerase | 4,656 | 3,151 [src: phb_granule_ecology] |
+| phaA | K00626 | 86,318 | 17,969 | pleiotropic beta-ketothiolase [src: phb_granule_ecology] |
+| phaB | K00023 | 9,617 | 6,977 | pleiotropic acetoacetyl-CoA reductase [src: phb_granule_ecology] |
+| phaC | K03821 | 11,792 | 6,067 | PHA synthase, committed step [src: phb_granule_ecology] |
+| phaP | K14205 | 6,130 | 4,571 | phasin granule protein [src: phb_granule_ecology] |
+| phaZ | K05973 | 4,656 | 3,151 | PHB depolymerase [src: phb_granule_ecology] |
+| phaR | K18080 | 0 | 0 | transcriptional regulator [src: phb_granule_ecology] |
 
-PHA is polyhydroxyalkanoate. The regulator phaR (K18080) had 0 detected clusters and 0 species. [src: phb_granule_ecology] It was absent from all 27K species. The report suggests this reflects poor annotation coverage or misassignment of the gene. [src: phb_granule_ecology] The 5/6 detection rate suggests K18080 may be underrepresented in eggNOG annotations. [src: phb_granule_ecology]
+## Pleiotropic precursors inflate partial calls
 
-## Pleiotropic precursors distort completeness calls
+The report classified species by pathway completeness. Counts were 6,005 complete (phaC plus phaA/phaB), 62 synthase-only, 12,869 precursors-only, 555 accessory-only and 8,199 absent. The large precursors-only class (46.5%) reflects phaA and phaB, which also act in general fatty acid and thiolase metabolism. The report therefore says this class likely overestimates partial PHB capability. phaA and phaB participate in general metabolism beyond PHB. [src: phb_granule_ecology]
 
-Species were classed by completeness. The counts were:
+A related lesson comes from the NEON MAG (metagenome assembled genomes) report. Module-level enrichment should be cross-checked with per-KO step assignment, because one broad-substrate housekeeping enzyme shared by dozens of pathways can drive spurious module enrichment alone. [src: neon_mag_functional_discovery] In the pathway capability and dependency report, missing or incorrect KEGG annotations cause genes to be missed and may underestimate genes per pathway. [src: pathway_capability_dependency]
 
-- complete (phaC plus phaA/phaB): 6,005 species [src: phb_granule_ecology]
-- synthase-only: 62 species [src: phb_granule_ecology]
-- precursors-only: 12,869 species [src: phb_granule_ecology]
-- accessory-only: 555 species [src: phb_granule_ecology]
-- absent: 8,199 species [src: phb_granule_ecology]
+## Missing regulators and failed class assignment
 
-The precursors-only class is the largest partial class. The report attributes this to phaA and phaB acting in general fatty acid and thiolase metabolism beyond PHB synthesis. [src: phb_granule_ecology] The report states that phaA and phaB participate in general metabolism beyond PHB. [src: phb_granule_ecology] It says the precursors-only category, 46.5% of species, likely overestimates partial PHB capability. [src: phb_granule_ecology]
+phaR was absent from all 27K species in the eggNOG annotations. The report suggests poor annotation coverage or misassignment. The 5/6 detection rate for PHB KOs suggests K18080 may be underrepresented in eggNOG. [src: phb_granule_ecology]
 
-## Failed domain-class assignment
+PHA (polyhydroxyalkanoate) synthase class analysis also failed. All 11,792 phaC clusters fell into "other_pfam", because eggNOG gives domain names (Abhydrolase_1, PhaC_N) and the code expected Pfam accession IDs (PF00561, PF07167). The report proposes mapping PF00561 to Abhydrolase_1 for Class I/II and PF07167 to PhaC_N for Class III/IV. The report calls this a remaining limitation. [src: phb_granule_ecology]
 
-The PHA synthase class analysis assigned all 11,792 phaC clusters to "other_pfam". eggNOG supplies domain names (Abhydrolase_1, PhaC_N) rather than the Pfam accession IDs (PF00561, PF07167) that the classification code expected. [src: phb_granule_ecology] The report calls this a remaining limitation. [src: phb_granule_ecology] It proposes mapping PF00561 to Abhydrolase_1 for Class I/II and PF07167 to PhaC_N for Class III/IV. This would enable proper classification of the 11,792 phaC clusters. [src: phb_granule_ecology]
+## Wider limits on KO-based calls
+
+- In Acinetobacter ADP1, 92% of essential genes have KEGG KO assignments versus 53% of dispensable genes, so KO coverage differs by gene class. [src: acinetobacter_adp1_explorer]
+- A sister project flagged KEGG KO assignment as unreliable for niche genes without canonical KOs, such as omcS, mtrCAB and MGE-borne resistance cassettes. [src: clay_confined_subsurface]
+- eggNOG annotations propagate within ≥90% AAI clusters, so a single non-functional dsrA in an otherwise complete operon may be missed. [src: clay_confined_subsurface]
+- The lanthanide atlas is bounded by eggNOG and bakta annotations, so it would not detect genuinely novel rare-earth-element-handling enzymes that lack KEGG/RefSeq homologs. [src: lanthanide_methylotrophy_atlas] In the SNIPE defense report, eggNOG Pfam annotations may also miss divergent SNIPE homologues. [src: snipe_defense_system]
+- In the lanthanide atlas, 13/62 genomes had lanmodulin without xoxF. The report suggests annotation incompleteness or genuine alternative lanthanide handling. [src: lanthanide_methylotrophy_atlas]
+- In MAGs, mean completeness was 78.7% in one QC-filtered cohort, so some KOs scored absent may lie in the missing 20% of the genome. [src: oak_ridge_cultivation_gap]
+- The serine pathway in Desulfovibrio vulgaris may use divergent enzymes below GapMind's homology threshold. [src: essential_metabolome] That analysis used only complete and likely_complete categories and may miss partial pathways. [src: essential_metabolome]
+
+## Where triangulation helps
+
+In the annotation-gap report, sequential branched-chain amino acid biosynthesis enzymes consistently co-resolved. The report reads this as validating triangulation, since one found pathway gene typically leads to the adjacent step's gene. [src: annotation_gap_discovery] See [[concepts/multi-evidence-triangulation-of-metabolic-annotation-gaps]] and [[concepts/reliability-and-coverage-limits-of-gapmind-pathway-predictions]].
 
 ## Open Directions
 
-- Re-run the class assignment after mapping Pfam accessions to eggNOG domain names. This would show whether Class I–IV can be recovered for the 11,792 phaC clusters.
-- Search for phaR by sequence homology or domain in a sample of complete-pathway genomes. This would separate true absence from annotation failure for K18080.
-- Test whether requiring phaC and excluding phaA/phaB-only calls changes downstream ecological associations. This would measure the effect of the precursors-only inflation.
-- Examine the 62 synthase-only species for missing precursor annotations. This would show whether they are real exceptions or gaps.
+- Re-run the phaC class analysis after mapping Pfam accessions to eggNOG domain names, to assign Class I-IV across all 11,792 clusters.
+- Test phaR with an independent search, such as profile HMMs, to separate annotation failure from true absence.
+- Check whether precursors-only species carry phaC-adjacent genes or genomic context, to split true partial PHB capability from housekeeping thiolase and reductase hits.
+- Repeat module enrichment with per-KO step assignment, to measure how often one shared enzyme drives a call.
+- Compare KO-based pathway calls with GapMind calls for the same genomes, to quantify missed divergent enzymes.

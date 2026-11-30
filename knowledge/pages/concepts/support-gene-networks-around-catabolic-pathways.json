@@ -1,76 +1,27 @@
 {
  "sections": {
-  "biochemical-reasons-for-each-subsystem": {
-   "claims": {
-    "aromatic_catabolism_network:n10": "edit",
-    "aromatic_catabolism_network:n37": "edit",
-    "aromatic_catabolism_network:n38": "edit",
-    "aromatic_catabolism_network:n49": "edit",
-    "aromatic_catabolism_network:n51": "edit",
-    "aromatic_catabolism_network:n59": "edit",
-    "aromatic_catabolism_network:n98": "edit",
-    "discoveries:n354": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
   "caveats": {
    "claims": {
+    "amr_cofitness_networks:n98": "edit",
     "aromatic_catabolism_network:n66": "edit",
     "aromatic_catabolism_network:n67": "edit",
     "aromatic_catabolism_network:n69": "edit",
-    "aromatic_catabolism_network:n97": "edit"
+    "aromatic_catabolism_network:n97": "edit",
+    "respiratory_chain_wiring:n59": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "how-co-fitness-assigns-genes": {
-   "claims": {
-    "aromatic_catabolism_network:n1": "edit",
-    "aromatic_catabolism_network:n24": "edit",
-    "aromatic_catabolism_network:n3": "edit",
-    "aromatic_catabolism_network:n4": "edit",
-    "aromatic_catabolism_network:n45": "edit",
-    "aromatic_catabolism_network:n5": "edit",
-    "aromatic_catabolism_network:n6": "edit",
-    "aromatic_catabolism_network:n7": "edit",
-    "aromatic_catabolism_network:n8": "edit",
-    "discoveries:n346": "edit",
-    "discoveries:n347": "edit",
-    "discoveries:n348": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "lead": {
-   "claims": {
-    "aromatic_catabolism_network:n0": "edit",
-    "aromatic_catabolism_network:n1": "edit",
-    "aromatic_catabolism_network:n66": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "recovering-uncharacterized-genes": {
+  "how-well-co-fitness-works-here": {
    "claims": {
     "aromatic_catabolism_network:n22": "edit",
     "aromatic_catabolism_network:n23": "edit",
+    "aromatic_catabolism_network:n24": "edit",
+    "aromatic_catabolism_network:n45": "edit",
     "aromatic_catabolism_network:n46": "edit",
     "aromatic_catabolism_network:n63": "edit",
     "aromatic_catabolism_network:n64": "edit",
@@ -78,21 +29,93 @@
     "pitfalls:n411": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "size-of-the-support-network": {
+  "lead": {
    "claims": {
+    "aromatic_catabolism_network:n0": "edit",
+    "aromatic_catabolism_network:n1": "edit",
+    "aromatic_catabolism_network:n66": "edit",
+    "aromatic_catabolism_network:n69": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "related-observations": {
+   "claims": {
+    "adp1_deletion_phenotypes:n33": "edit",
+    "adp1_triple_essentiality:n204": "edit",
+    "adp1_triple_essentiality:n77": "edit",
+    "fw300_metabolic_consistency:n93": "edit",
+    "genotype_to_phenotype_enigma:n294": "edit",
+    "respiratory_chain_wiring:n100": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "subsystems-assigned-by-co-fitness": {
+   "claims": {
+    "aromatic_catabolism_network:n1": "edit",
+    "aromatic_catabolism_network:n10": "edit",
+    "aromatic_catabolism_network:n3": "edit",
+    "aromatic_catabolism_network:n37": "edit",
+    "aromatic_catabolism_network:n38": "edit",
+    "aromatic_catabolism_network:n4": "edit",
+    "aromatic_catabolism_network:n5": "edit",
+    "aromatic_catabolism_network:n51": "edit",
+    "aromatic_catabolism_network:n59": "edit",
+    "aromatic_catabolism_network:n6": "edit",
+    "aromatic_catabolism_network:n7": "edit",
+    "aromatic_catabolism_network:n8": "edit",
+    "aromatic_catabolism_network:n98": "edit",
+    "discoveries:n346": "edit",
+    "discoveries:n347": "edit",
+    "discoveries:n348": "edit",
+    "discoveries:n354": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "tensions": {
+   "claims": {
+    "aromatic_catabolism_network:n57": "edit",
     "aromatic_catabolism_network:n58": "edit",
     "discoveries:n345": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "the-size-of-the-support-requirement": {
+   "claims": {
+    "aromatic_catabolism_network:n49": "edit",
+    "aromatic_catabolism_network:n57": "edit",
+    "aromatic_catabolism_network:n58": "edit",
+    "discoveries:n345": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

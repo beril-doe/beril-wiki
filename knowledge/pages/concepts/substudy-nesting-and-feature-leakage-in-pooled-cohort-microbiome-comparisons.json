@@ -1,8 +1,9 @@
 {
  "sections": {
-  "feature-leakage-in-cluster-stratified-differential-abundance": {
+  "feature-leakage-in-cluster-stratified-testing": {
    "claims": {
     "discoveries:n104": "edit",
+    "discoveries:n109": "edit",
     "discoveries:n118": "edit",
     "discoveries:n75": "edit",
     "discoveries:n87": "edit",
@@ -10,21 +11,28 @@
     "discoveries:n98": "edit",
     "ibd_phage_targeting:n1448": "edit",
     "ibd_phage_targeting:n1546": "edit",
-    "ibd_phage_targeting:n1547": "edit",
     "ibd_phage_targeting:n1548": "edit",
-    "ibd_phage_targeting:n1551": "edit",
+    "ibd_phage_targeting:n1628": "edit",
     "ibd_phage_targeting:n463": "edit",
     "ibd_phage_targeting:n464": "edit",
+    "ibd_phage_targeting:n465": "edit",
     "ibd_phage_targeting:n466": "edit",
     "ibd_phage_targeting:n467": "edit",
     "ibd_phage_targeting:n468": "edit",
+    "ibd_phage_targeting:n469": "edit",
+    "ibd_phage_targeting:n470": "edit",
     "ibd_phage_targeting:n471": "edit",
     "ibd_phage_targeting:n472": "edit",
     "ibd_phage_targeting:n473": "edit",
-    "ibd_phage_targeting:n478": "edit",
     "ibd_phage_targeting:n506": "edit",
     "ibd_phage_targeting:n507": "edit",
+    "ibd_phage_targeting:n508": "edit",
     "ibd_phage_targeting:n549": "edit",
+    "ibd_phage_targeting:n550": "edit",
+    "ibd_phage_targeting:n551": "edit",
+    "ibd_phage_targeting:n552": "edit",
+    "ibd_phage_targeting:n553": "edit",
+    "ibd_phage_targeting:n554": "edit",
     "ibd_phage_targeting:n557": "edit",
     "ibd_phage_targeting:n558": "edit",
     "ibd_phage_targeting:n562": "edit",
@@ -47,55 +55,67 @@
     "pitfalls:n92": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "lead": {
    "claims": {
-    "ibd_phage_targeting:n1447": "edit",
+    "euk_in_prok_correlates:n16": "edit",
+    "ibd_phage_targeting:n1543": "edit",
     "ibd_phage_targeting:n1546": "edit",
-    "pitfalls:n54": "edit",
-    "pitfalls:n57": "edit",
-    "pitfalls:n74": "edit"
+    "ibd_phage_targeting:n1548": "edit",
+    "ibd_phage_targeting:n483": "edit",
+    "ibd_phage_targeting:n484": "edit",
+    "ibd_phage_targeting:n550": "edit",
+    "ibd_phage_targeting:n551": "edit",
+    "ibd_phage_targeting:n552": "edit",
+    "ibd_phage_targeting:n553": "edit",
+    "ibd_phage_targeting:n554": "edit",
+    "ibd_phage_targeting:n557": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "proposed-repairs-still-open": {
+  "review-and-detection": {
    "claims": {
-    "discoveries:n109": "edit",
-    "discoveries:n110": "edit",
-    "pitfalls:n87": "edit",
-    "pitfalls:n88": "edit",
-    "pitfalls:n91": "edit"
+    "gc_ecotype_ecology:n99": "edit",
+    "ibd_phage_targeting:n1551": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "substudy-nesting-makes-diagnosis-collinear-with-study": {
    "claims": {
+    "euk_in_prok_correlates:n111": "edit",
+    "euk_in_prok_correlates:n16": "edit",
+    "euk_in_prok_correlates:n44": "edit",
     "ibd_phage_targeting:n1447": "edit",
+    "ibd_phage_targeting:n1469": "edit",
+    "ibd_phage_targeting:n1543": "edit",
+    "ibd_phage_targeting:n1544": "edit",
+    "ibd_phage_targeting:n1702": "edit",
     "ibd_phage_targeting:n445": "edit",
+    "ibd_phage_targeting:n446": "edit",
     "ibd_phage_targeting:n459": "edit",
     "ibd_phage_targeting:n460": "edit",
-    "ibd_phage_targeting:n478": "edit",
+    "ibd_phage_targeting:n461": "edit",
     "ibd_phage_targeting:n480": "edit",
     "ibd_phage_targeting:n483": "edit",
     "ibd_phage_targeting:n484": "edit",
-    "ibd_phage_targeting:n508": "edit",
-    "ibd_phage_targeting:n557": "edit",
+    "ibd_phage_targeting:n50": "edit",
     "ibd_phage_targeting:n67": "edit",
+    "ibd_phage_targeting:n68": "edit",
     "pitfalls:n54": "edit",
     "pitfalls:n55": "edit",
     "pitfalls:n56": "edit",
@@ -115,35 +135,50 @@
     "pitfalls:n73": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "within-study-designs-that-repair-both-problems": {
    "claims": {
+    "discoveries:n110": "edit",
     "discoveries:n76": "edit",
     "discoveries:n95": "edit",
-    "ibd_phage_targeting:n1628": "edit",
+    "euk_in_prok_correlates:n57": "edit",
+    "euk_in_prok_correlates:n58": "edit",
+    "euk_in_prok_correlates:n80": "edit",
+    "euk_in_prok_correlates:n85": "edit",
+    "ibd_phage_targeting:n1550": "edit",
     "ibd_phage_targeting:n1629": "edit",
+    "ibd_phage_targeting:n1707": "edit",
     "ibd_phage_targeting:n465": "edit",
-    "ibd_phage_targeting:n489": "edit",
     "ibd_phage_targeting:n491": "edit",
+    "ibd_phage_targeting:n511": "edit",
+    "ibd_phage_targeting:n512": "edit",
+    "ibd_phage_targeting:n513": "edit",
+    "ibd_phage_targeting:n514": "edit",
+    "ibd_phage_targeting:n515": "edit",
+    "ibd_phage_targeting:n516": "edit",
+    "ibd_phage_targeting:n535": "edit",
     "ibd_phage_targeting:n547": "edit",
     "ibd_phage_targeting:n563": "edit",
-    "ibd_phage_targeting:n68": "edit",
-    "ibd_phage_targeting:n72": "edit",
+    "ibd_phage_targeting:n71": "edit",
+    "microbeatlas_metal_ecology:n463": "edit",
     "pitfalls:n65": "edit",
     "pitfalls:n66": "edit",
     "pitfalls:n68": "edit",
+    "pitfalls:n87": "edit",
+    "pitfalls:n88": "edit",
     "pitfalls:n89": "edit",
-    "pitfalls:n90": "edit"
+    "pitfalls:n90": "edit",
+    "pitfalls:n91": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

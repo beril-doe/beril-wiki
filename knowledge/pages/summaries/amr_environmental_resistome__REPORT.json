@@ -2,6 +2,7 @@
  "sections": {
   "caveats-and-open-work": {
    "claims": {
+    "amr_environmental_resistome:n110": "edit",
     "amr_environmental_resistome:n116": "edit",
     "amr_environmental_resistome:n117": "edit",
     "amr_environmental_resistome:n118": "edit",
@@ -12,25 +13,23 @@
     "amr_environmental_resistome:n123": "edit",
     "amr_environmental_resistome:n124": "edit",
     "amr_environmental_resistome:n125": "edit",
-    "amr_environmental_resistome:n126": "edit",
     "amr_environmental_resistome:n147": "edit",
     "amr_environmental_resistome:n148": "edit",
     "amr_environmental_resistome:n149": "edit",
     "amr_environmental_resistome:n150": "edit",
     "amr_environmental_resistome:n151": "edit",
-    "amr_environmental_resistome:n22": "edit",
-    "amr_environmental_resistome:n25": "edit",
+    "amr_environmental_resistome:n17": "edit",
+    "amr_environmental_resistome:n27": "edit",
+    "amr_environmental_resistome:n29": "edit",
     "amr_environmental_resistome:n30": "edit",
     "amr_environmental_resistome:n33": "edit",
     "amr_environmental_resistome:n38": "edit",
-    "amr_environmental_resistome:n49": "edit",
-    "amr_environmental_resistome:n59": "edit",
-    "amr_environmental_resistome:n90": "edit"
+    "amr_environmental_resistome:n59": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-015826-e61df2-rewrite-3199be7fdd",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -53,12 +52,13 @@
     "amr_environmental_resistome:n61": "edit",
     "amr_environmental_resistome:n62": "edit",
     "amr_environmental_resistome:n63": "edit",
-    "amr_environmental_resistome:n64": "edit"
+    "amr_environmental_resistome:n64": "edit",
+    "amr_environmental_resistome:n75": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-015826-e61df2-rewrite-3199be7fdd",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -66,22 +66,15 @@
    "claims": {
     "amr_environmental_resistome:n1": "edit",
     "amr_environmental_resistome:n10": "edit",
-    "amr_environmental_resistome:n100": "edit",
-    "amr_environmental_resistome:n101": "edit",
-    "amr_environmental_resistome:n102": "edit",
-    "amr_environmental_resistome:n103": "edit",
-    "amr_environmental_resistome:n105": "edit",
-    "amr_environmental_resistome:n106": "edit",
-    "amr_environmental_resistome:n107": "edit",
+    "amr_environmental_resistome:n104": "edit",
     "amr_environmental_resistome:n108": "edit",
-    "amr_environmental_resistome:n109": "edit",
     "amr_environmental_resistome:n11": "edit",
-    "amr_environmental_resistome:n110": "edit",
     "amr_environmental_resistome:n111": "edit",
     "amr_environmental_resistome:n112": "edit",
     "amr_environmental_resistome:n113": "edit",
     "amr_environmental_resistome:n114": "edit",
     "amr_environmental_resistome:n115": "edit",
+    "amr_environmental_resistome:n116": "edit",
     "amr_environmental_resistome:n117": "edit",
     "amr_environmental_resistome:n12": "edit",
     "amr_environmental_resistome:n124": "edit",
@@ -132,12 +125,14 @@
     "amr_environmental_resistome:n56": "edit",
     "amr_environmental_resistome:n57": "edit",
     "amr_environmental_resistome:n58": "edit",
+    "amr_environmental_resistome:n59": "edit",
     "amr_environmental_resistome:n6": "edit",
     "amr_environmental_resistome:n65": "edit",
     "amr_environmental_resistome:n66": "edit",
     "amr_environmental_resistome:n67": "edit",
     "amr_environmental_resistome:n68": "edit",
     "amr_environmental_resistome:n69": "edit",
+    "amr_environmental_resistome:n70": "edit",
     "amr_environmental_resistome:n71": "edit",
     "amr_environmental_resistome:n72": "edit",
     "amr_environmental_resistome:n73": "edit",
@@ -152,10 +147,9 @@
     "amr_environmental_resistome:n82": "edit",
     "amr_environmental_resistome:n83": "edit",
     "amr_environmental_resistome:n84": "edit",
-    "amr_environmental_resistome:n86": "edit",
-    "amr_environmental_resistome:n87": "edit",
     "amr_environmental_resistome:n88": "edit",
     "amr_environmental_resistome:n89": "edit",
+    "amr_environmental_resistome:n9": "edit",
     "amr_environmental_resistome:n90": "edit",
     "amr_environmental_resistome:n91": "edit",
     "amr_environmental_resistome:n92": "edit",
@@ -164,26 +158,81 @@
     "amr_environmental_resistome:n95": "edit",
     "amr_environmental_resistome:n96": "edit",
     "amr_environmental_resistome:n97": "edit",
-    "amr_environmental_resistome:n98": "edit",
-    "amr_environmental_resistome:n99": "edit"
+    "amr_environmental_resistome:n98": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-015826-e61df2-rewrite-3199be7fdd",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "lead": {
    "claims": {
-    "amr_environmental_resistome:n116": "edit",
+    "amr_environmental_resistome:n1": "edit",
+    "amr_environmental_resistome:n118": "edit",
+    "amr_environmental_resistome:n122": "edit",
     "amr_environmental_resistome:n123": "edit",
-    "amr_environmental_resistome:n85": "edit"
+    "amr_environmental_resistome:n125": "edit",
+    "amr_environmental_resistome:n15": "edit",
+    "amr_environmental_resistome:n17": "edit",
+    "amr_environmental_resistome:n19": "edit",
+    "amr_environmental_resistome:n2": "edit",
+    "amr_environmental_resistome:n27": "edit",
+    "amr_environmental_resistome:n46": "edit",
+    "amr_environmental_resistome:n49": "edit",
+    "amr_environmental_resistome:n5": "edit",
+    "amr_environmental_resistome:n54": "edit",
+    "amr_environmental_resistome:n85": "edit",
+    "amr_environmental_resistome:n86": "edit",
+    "amr_environmental_resistome:n87": "edit",
+    "amr_environmental_resistome:n9": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-015826-e61df2-rewrite-3199be7fdd",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "relation-to-prior-literature": {
+   "claims": {
+    "amr_environmental_resistome:n100": "edit",
+    "amr_environmental_resistome:n101": "edit",
+    "amr_environmental_resistome:n102": "edit",
+    "amr_environmental_resistome:n103": "edit",
+    "amr_environmental_resistome:n104": "edit",
+    "amr_environmental_resistome:n105": "edit",
+    "amr_environmental_resistome:n106": "edit",
+    "amr_environmental_resistome:n107": "edit",
+    "amr_environmental_resistome:n108": "edit",
+    "amr_environmental_resistome:n109": "edit",
+    "amr_environmental_resistome:n110": "edit",
+    "amr_environmental_resistome:n99": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-015826-e61df2-rewrite-3199be7fdd",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "slots-into": {
+   "claims": {
+    "amr_environmental_resistome:n1": "edit",
+    "amr_environmental_resistome:n118": "edit",
+    "amr_environmental_resistome:n19": "edit",
+    "amr_environmental_resistome:n2": "edit",
+    "amr_environmental_resistome:n20": "edit",
+    "amr_environmental_resistome:n39": "edit",
+    "amr_environmental_resistome:n46": "edit",
+    "amr_environmental_resistome:n49": "edit",
+    "amr_environmental_resistome:n9": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-015826-e61df2-rewrite-3199be7fdd",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

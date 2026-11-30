@@ -1,6 +1,20 @@
 {
  "sections": {
-  "coverage-compared-with-eggnog": {
+  "alternative-annotations-for-dark-reactions": {
+   "claims": {
+    "annotation_gap_discovery:n103": "edit",
+    "annotation_gap_discovery:n104": "edit",
+    "annotation_gap_discovery:n52": "edit",
+    "annotation_gap_discovery:n53": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "bakta-versus-eggnog-coverage": {
    "claims": {
     "discoveries:n270": "edit",
     "discoveries:n273": "edit",
@@ -15,54 +29,22 @@
     "discoveries:n284": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "dark-gene-reannotation": {
-   "claims": {
-    "functional_dark_matter:n316": "edit",
-    "functional_dark_matter:n317": "edit",
-    "functional_dark_matter:n323": "edit",
-    "functional_dark_matter:n324": "edit",
-    "functional_dark_matter:n330": "edit",
-    "functional_dark_matter:n333": "edit",
-    "truly_dark_genes:n0": "edit",
-    "truly_dark_genes:n50": "edit",
-    "truly_dark_genes:n88": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "dark-reactions": {
-   "claims": {
-    "annotation_gap_discovery:n103": "edit",
-    "annotation_gap_discovery:n104": "edit",
-    "annotation_gap_discovery:n52": "edit",
-    "annotation_gap_discovery:n53": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "key-facts": {
    "claims": {
     "discoveries:n269": "edit",
-    "functional_dark_matter:n315": "edit"
+    "functional_dark_matter:n315": "edit",
+    "lanthanide_methylotrophy_atlas:n136": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -75,20 +57,45 @@
     "lanthanide_methylotrophy_atlas:n153": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "lead": {
    "claims": {
-    "lanthanide_methylotrophy_atlas:n136": "edit"
+    "annotation_gap_discovery:n52": "edit",
+    "functional_dark_matter:n316": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "reclassifying-dark-genes": {
+   "claims": {
+    "functional_dark_matter:n316": "edit",
+    "functional_dark_matter:n317": "edit",
+    "functional_dark_matter:n318": "edit",
+    "functional_dark_matter:n319": "edit",
+    "functional_dark_matter:n320": "edit",
+    "functional_dark_matter:n321": "edit",
+    "functional_dark_matter:n322": "edit",
+    "functional_dark_matter:n323": "edit",
+    "functional_dark_matter:n324": "edit",
+    "functional_dark_matter:n330": "edit",
+    "functional_dark_matter:n333": "edit",
+    "truly_dark_genes:n0": "edit",
+    "truly_dark_genes:n50": "edit",
+    "truly_dark_genes:n88": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

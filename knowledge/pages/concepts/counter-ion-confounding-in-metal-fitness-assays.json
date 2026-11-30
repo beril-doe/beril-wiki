@@ -1,53 +1,20 @@
 {
  "sections": {
-  "chloride-free-salts-as-natural-controls": {
+  "caveats": {
    "claims": {
-    "counter_ion_effects:n116": "edit",
-    "counter_ion_effects:n68": "edit",
-    "counter_ion_effects:n69": "edit",
-    "counter_ion_effects:n9": "edit",
-    "counter_ion_effects:n94": "edit",
-    "counter_ion_effects:n95": "edit",
-    "discoveries:n612": "edit",
-    "metal_cross_resistance:n83": "edit"
+    "counter_ion_effects:n120": "edit",
+    "counter_ion_effects:n91": "edit",
+    "metal_fitness_atlas:n108": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "interpretation-and-scope": {
+  "chloride-free-salts": {
    "claims": {
-    "counter_ion_effects:n111": "edit",
-    "counter_ion_effects:n112": "edit",
-    "counter_ion_effects:n92": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "lead": {
-   "claims": {
-    "counter_ion_effects:n11": "edit",
-    "counter_ion_effects:n124": "edit",
-    "counter_ion_effects:n8": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "overlap-does-not-scale-with-chloride": {
-   "claims": {
-    "counter_ion_effects:n10": "edit",
-    "counter_ion_effects:n11": "edit",
     "counter_ion_effects:n54": "edit",
     "counter_ion_effects:n55": "edit",
     "counter_ion_effects:n56": "edit",
@@ -62,50 +29,101 @@
     "counter_ion_effects:n65": "edit",
     "counter_ion_effects:n66": "edit",
     "counter_ion_effects:n67": "edit",
-    "counter_ion_effects:n8": "edit",
-    "counter_ion_effects:n89": "edit",
-    "counter_ion_effects:n96": "edit",
-    "discoveries:n611": "edit"
+    "counter_ion_effects:n68": "edit",
+    "counter_ion_effects:n69": "edit",
+    "counter_ion_effects:n9": "edit",
+    "counter_ion_effects:n94": "edit",
+    "counter_ion_effects:n95": "edit",
+    "discoveries:n612": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "proposed-controls": {
+  "cross-report-check": {
+   "claims": {
+    "metal_specificity:n105": "edit",
+    "metal_specificity:n57": "edit",
+    "metal_specificity:n58": "edit",
+    "metal_specificity:n59": "edit",
+    "metal_specificity:n60": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "dose-response-test": {
+   "claims": {
+    "counter_ion_effects:n10": "edit",
+    "counter_ion_effects:n8": "edit",
+    "counter_ion_effects:n89": "edit",
+    "counter_ion_effects:n96": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "interpretation": {
+   "claims": {
+    "counter_ion_effects:n11": "edit",
+    "counter_ion_effects:n111": "edit",
+    "counter_ion_effects:n112": "edit",
+    "counter_ion_effects:n116": "edit",
+    "counter_ion_effects:n92": "edit",
+    "discoveries:n611": "edit",
+    "metal_cross_resistance:n83": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "counter_ion_effects:n116": "edit",
+    "counter_ion_effects:n124": "edit",
+    "counter_ion_effects:n61": "edit",
+    "counter_ion_effects:n8": "edit",
+    "counter_ion_effects:n9": "edit",
+    "counter_ion_effects:n92": "edit",
+    "counter_ion_effects:n96": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "proposed-follow-ups-in-the-reports": {
    "claims": {
     "counter_ion_effects:n150": "edit",
     "counter_ion_effects:n153": "edit",
     "counter_ion_effects:n154": "edit",
     "counter_ion_effects:n155": "edit",
     "counter_ion_effects:n156": "edit",
-    "counter_ion_effects:n157": "edit"
+    "counter_ion_effects:n157": "edit",
+    "metal_specificity:n126": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "tensions": {
-   "claims": {
-    "counter_ion_effects:n116": "edit",
-    "counter_ion_effects:n120": "edit",
-    "counter_ion_effects:n124": "edit",
-    "counter_ion_effects:n91": "edit",
-    "counter_ion_effects:n92": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "within-metal-copper-comparison": {
+  "within-metal-comparison-in-psrch2": {
    "claims": {
     "counter_ion_effects:n124": "edit",
     "counter_ion_effects:n47": "edit",
@@ -115,9 +133,9 @@
     "counter_ion_effects:n97": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

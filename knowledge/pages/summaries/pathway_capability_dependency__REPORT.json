@@ -1,15 +1,10 @@
 {
  "sections": {
-  "accessory-dependence-of-amino-acid-biosynthesis": {
+  "amino-acid-pathways-depend-on-the-accessory-genome": {
    "claims": {
     "pathway_capability_dependency:n112": "edit",
     "pathway_capability_dependency:n113": "edit",
     "pathway_capability_dependency:n114": "edit",
-    "pathway_capability_dependency:n116": "edit",
-    "pathway_capability_dependency:n117": "edit",
-    "pathway_capability_dependency:n118": "edit",
-    "pathway_capability_dependency:n119": "edit",
-    "pathway_capability_dependency:n150": "edit",
     "pathway_capability_dependency:n46": "edit",
     "pathway_capability_dependency:n48": "edit",
     "pathway_capability_dependency:n49": "edit",
@@ -24,16 +19,16 @@
     "pathway_capability_dependency:n98": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-015826-e61df2-rewrite-3199be7fdd",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "caveats-and-open-work": {
    "claims": {
+    "pathway_capability_dependency:n11": "edit",
     "pathway_capability_dependency:n120": "edit",
-    "pathway_capability_dependency:n121": "edit",
     "pathway_capability_dependency:n122": "edit",
     "pathway_capability_dependency:n124": "edit",
     "pathway_capability_dependency:n126": "edit",
@@ -47,17 +42,19 @@
     "pathway_capability_dependency:n134": "edit",
     "pathway_capability_dependency:n135": "edit",
     "pathway_capability_dependency:n136": "edit",
-    "pathway_capability_dependency:n24": "edit",
+    "pathway_capability_dependency:n27": "edit",
+    "pathway_capability_dependency:n28": "edit",
     "pathway_capability_dependency:n29": "edit",
     "pathway_capability_dependency:n36": "edit",
+    "pathway_capability_dependency:n38": "edit",
     "pathway_capability_dependency:n42": "edit",
     "pathway_capability_dependency:n71": "edit",
-    "pathway_capability_dependency:n9": "edit"
+    "pathway_capability_dependency:n92": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-015826-e61df2-rewrite-3199be7fdd",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -67,13 +64,42 @@
     "pathway_capability_dependency:n153": "edit",
     "pathway_capability_dependency:n154": "edit",
     "pathway_capability_dependency:n155": "edit",
+    "pathway_capability_dependency:n156": "edit",
     "pathway_capability_dependency:n157": "edit",
-    "pathway_capability_dependency:n160": "edit"
+    "pathway_capability_dependency:n158": "edit",
+    "pathway_capability_dependency:n160": "edit",
+    "pathway_capability_dependency:n18": "edit",
+    "pathway_capability_dependency:n45": "edit",
+    "pathway_capability_dependency:n5": "edit",
+    "pathway_capability_dependency:n63": "edit",
+    "pathway_capability_dependency:n64": "edit",
+    "pathway_capability_dependency:n65": "edit",
+    "pathway_capability_dependency:n66": "edit",
+    "pathway_capability_dependency:n67": "edit",
+    "pathway_capability_dependency:n68": "edit",
+    "pathway_capability_dependency:n69": "edit",
+    "pathway_capability_dependency:n70": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-015826-e61df2-rewrite-3199be7fdd",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "evolutionary-interpretation": {
+   "claims": {
+    "pathway_capability_dependency:n109": "edit",
+    "pathway_capability_dependency:n115": "edit",
+    "pathway_capability_dependency:n116": "edit",
+    "pathway_capability_dependency:n117": "edit",
+    "pathway_capability_dependency:n118": "edit",
+    "pathway_capability_dependency:n119": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-015826-e61df2-rewrite-3199be7fdd",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -81,7 +107,6 @@
    "claims": {
     "pathway_capability_dependency:n10": "edit",
     "pathway_capability_dependency:n108": "edit",
-    "pathway_capability_dependency:n109": "edit",
     "pathway_capability_dependency:n11": "edit",
     "pathway_capability_dependency:n110": "edit",
     "pathway_capability_dependency:n111": "edit",
@@ -91,6 +116,7 @@
     "pathway_capability_dependency:n123": "edit",
     "pathway_capability_dependency:n125": "edit",
     "pathway_capability_dependency:n13": "edit",
+    "pathway_capability_dependency:n132": "edit",
     "pathway_capability_dependency:n133": "edit",
     "pathway_capability_dependency:n137": "edit",
     "pathway_capability_dependency:n138": "edit",
@@ -102,6 +128,7 @@
     "pathway_capability_dependency:n146": "edit",
     "pathway_capability_dependency:n149": "edit",
     "pathway_capability_dependency:n15": "edit",
+    "pathway_capability_dependency:n150": "edit",
     "pathway_capability_dependency:n151": "edit",
     "pathway_capability_dependency:n156": "edit",
     "pathway_capability_dependency:n16": "edit",
@@ -117,11 +144,7 @@
     "pathway_capability_dependency:n29": "edit",
     "pathway_capability_dependency:n30": "edit",
     "pathway_capability_dependency:n31": "edit",
-    "pathway_capability_dependency:n66": "edit",
-    "pathway_capability_dependency:n67": "edit",
-    "pathway_capability_dependency:n68": "edit",
-    "pathway_capability_dependency:n69": "edit",
-    "pathway_capability_dependency:n70": "edit",
+    "pathway_capability_dependency:n7": "edit",
     "pathway_capability_dependency:n71": "edit",
     "pathway_capability_dependency:n72": "edit",
     "pathway_capability_dependency:n73": "edit",
@@ -141,9 +164,9 @@
     "pathway_capability_dependency:n9": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-015826-e61df2-rewrite-3199be7fdd",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -153,16 +176,13 @@
     "pathway_capability_dependency:n1": "edit",
     "pathway_capability_dependency:n107": "edit",
     "pathway_capability_dependency:n132": "edit",
-    "pathway_capability_dependency:n33": "edit",
-    "pathway_capability_dependency:n7": "edit",
-    "pathway_capability_dependency:n71": "edit",
-    "pathway_capability_dependency:n79": "edit",
-    "pathway_capability_dependency:n8": "edit"
+    "pathway_capability_dependency:n133": "edit",
+    "pathway_capability_dependency:n29": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-015826-e61df2-rewrite-3199be7fdd",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -171,6 +191,8 @@
     "pathway_capability_dependency:n103": "edit",
     "pathway_capability_dependency:n104": "edit",
     "pathway_capability_dependency:n105": "edit",
+    "pathway_capability_dependency:n135": "edit",
+    "pathway_capability_dependency:n136": "edit",
     "pathway_capability_dependency:n3": "edit",
     "pathway_capability_dependency:n4": "edit",
     "pathway_capability_dependency:n57": "edit",
@@ -181,17 +203,16 @@
     "pathway_capability_dependency:n62": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-015826-e61df2-rewrite-3199be7fdd",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "pan-bacterial-pathway-variation-and-pangenome-openness": {
+  "pathway-variation-and-pangenome-openness-across-bacteria": {
    "claims": {
     "pathway_capability_dependency:n100": "edit",
     "pathway_capability_dependency:n101": "edit",
-    "pathway_capability_dependency:n115": "edit",
     "pathway_capability_dependency:n121": "edit",
     "pathway_capability_dependency:n142": "edit",
     "pathway_capability_dependency:n143": "edit",
@@ -220,29 +241,30 @@
     "pathway_capability_dependency:n99": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-015826-e61df2-rewrite-3199be7fdd",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "slots-into": {
    "claims": {
-    "pathway_capability_dependency:n112": "edit",
+    "pathway_capability_dependency:n21": "edit",
     "pathway_capability_dependency:n3": "edit",
     "pathway_capability_dependency:n35": "edit",
+    "pathway_capability_dependency:n48": "edit",
+    "pathway_capability_dependency:n49": "edit",
+    "pathway_capability_dependency:n50": "edit",
+    "pathway_capability_dependency:n51": "edit",
+    "pathway_capability_dependency:n52": "edit",
     "pathway_capability_dependency:n54": "edit",
     "pathway_capability_dependency:n61": "edit",
-    "pathway_capability_dependency:n79": "edit",
-    "pathway_capability_dependency:n8": "edit",
-    "pathway_capability_dependency:n80": "edit",
-    "pathway_capability_dependency:n9": "edit",
-    "pathway_capability_dependency:n91": "edit"
+    "pathway_capability_dependency:n8": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-015826-e61df2-rewrite-3199be7fdd",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

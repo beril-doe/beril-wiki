@@ -1,67 +1,75 @@
 ---
 type: "Concept"
 description: "What literature, experimental host-range and in-vivo viromic evidence exists for phages against Crohn's-disease-associated pathobionts, how a cocktail is designed from it for E. coli, and where coverage gaps remain; stops at per-patient assignment."
-sources: ["summaries/ibd_phage_targeting__REPORT.md"]
+sources: ["summaries/ibd_phage_targeting__REPORT.md", "summaries/snipe_defense_system__REPORT.md"]
 ---
 # Phage availability for gut pathobionts and the gut-anaerobe phage gap
 
-Phage availability for Crohn's-disease-associated pathobionts is uneven. Evidence from one project (ibd_phage_targeting) supports a concrete 5-phage cocktail for E. coli, while the anaerobic pathobionts have little or no usable phage evidence. The evidence has three layers: curated literature, experimental host-range data and in-vivo viromics. The report treats all three as necessary and none as sufficient. [src: ibd_phage_targeting] See also [[summaries/ibd_phage_targeting__REPORT]].
+Phage options for Crohn's disease (CD) pathobionts are rich for adherent-invasive Escherichia coli (AIEC) and thin for the dominant gut anaerobes. One project, ibd_phage_targeting (see [[summaries/ibd_phage_targeting__REPORT]]), combined literature curation, experimental host-range data and in-vivo viromics. It designed a 5-phage E. coli cocktail from [[entities/phagefoundry]] data and found the anaerobe gap confirmed in all three layers. The evidence comes from a single project. Its 95 % cocktail coverage figure concerns 188 PhageFoundry-tested strains, not patient isolates. [src: ibd_phage_targeting] A second project, snipe_defense_system (see [[summaries/snipe_defense_system__REPORT]]), adds phage-family host-range rates in an E. coli phage-host dataset, which bear on how broad a cocktail member can be. [src: snipe_defense_system]
 
-## Three evidence layers
+## Literature layer: which targets have phages
 
-The project stacks three notebooks for the 6 actionable Tier-A core pathobionts: NB12 (curated literature), NB13 (experimental susceptibility) and NB14 (in-vivo phageome). [src: ibd_phage_targeting] NB12 scores 12 organisms for phage availability on a 0-3 scale from ref_phage_biology, a literature-curated synthesis. [src: ibd_phage_targeting] The report says the convergence across layers rests on directional concordance, not matched effect sizes. [src: ibd_phage_targeting]
+The literature layer sorts actionable targets into four classes: clinical-trial-stage (E. coli, EcoActive), lytic-literature (E. lenta PMBT5, E. bolteae PMBT24), temperate-only (M. gnavus, 6 temperate phages) and gap (H. hathewayi, F. plautii). Galtier 2017 (PubMed identifier 28130329) showed that AIEC-specific phages targeting CEACAM6-bound E. coli can reduce AIEC-associated intestinal mucosal signal in CD models. [src: ibd_phage_targeting]
 
-## Literature classes among the actionable pathobionts
-
-The 6 actionable species fall into four classes. [src: ibd_phage_targeting]
-
-| Class | Species | Evidence |
+| Species | NB05 score | Phage evidence |
 |---|---|---|
-| 3, clinical | E. coli | EcoActive precedent [src: ibd_phage_targeting] |
-| 2, lytic literature | E. lenta, E. bolteae | PMBT5 and PMBT24 [src: ibd_phage_targeting] |
-| 1, temperate-limited | M. gnavus | 6 temperate phages [src: ibd_phage_targeting] |
-| 0, gap | H. hathewayi, F. plautii | none [src: ibd_phage_targeting] |
+| H. hathewayi | 4.0 | No known phages, not in PhageFoundry, no detectable in-vivo phage correlation; external-database query priority [src: ibd_phage_targeting] |
+| M. gnavus | 3.8 | Phage score 1; all 6 known phages temperate; lytic-locked engineering or a glucorhamnan-synthesis target proposed [src: ibd_phage_targeting] |
+| E. lenta | 3.3 | Phage score 2; PMBT5 siphovirus characterized; Tier-2 [src: ibd_phage_targeting] |
+| E. bolteae | 2.8 | Phage score 2; PMBT24 virulent, 99,962 bp Kielviridae phage, best-characterized lytic phage among gut-anaerobe Tier-A targets; Tier-2 [src: ibd_phage_targeting] |
 
-Three of the six therefore have no lytic phage in the KBase Data Lakehouse ref_phage_biology curation. [src: ibd_phage_targeting] The 2 gap species also have the highest NB05 scores, 4.0 and 3.3. [src: ibd_phage_targeting]
+E. bolteae is absent from PhageFoundry but shows a +0.12 Myoviridae correlation in vivo. F. plautii is also a gap target absent from ref_phage_biology; see [[entities/flavonifractor-plautii]]. The report states that only 3 of the 5 E1 module species have direct lytic phage options: E. lenta PMBT5, E. bolteae PMBT24 and E. coli AIEC if present. M. gnavus is near-universal in the UC Davis cohort but has only temperate options [src: ibd_phage_targeting]; see [[entities/mediterraneibacter-gnavus]].
 
-## Experimental host range and the E. coli cocktail
+The gap falls on the highest-priority targets. The two highest-NB05-scored species, H. hathewayi at 4.0 and M. gnavus at 3.8, have the weakest phage availability. Another passage names H. hathewayi 4.0 and F. plautii 3.3 as the two gap species and notes M. gnavus is temperate-only. [src: ibd_phage_targeting]
 
-The PhageFoundry dataset (see [[entities/phagefoundry]]) holds 96 phages × 188 E. coli strains × 17,672 experimentally tested susceptibility pairs, from Gaborieau 2025-10-02. [src: ibd_phage_targeting] It shows a 22 % susceptibility rate. [src: ibd_phage_targeting] Of 94 phages, 65 (69 %) were isolated against B2/D phylogroup hosts, described as predominantly AIEC (adherent-invasive E. coli). Top phages include those isolated on the reference AIEC strains LF82, LF73 and 536. [src: ibd_phage_targeting]
+## Experimental host range: PhageFoundry and the E. coli cocktail
 
-Greedy minimum-set-cover gives a 5-phage cocktail covering 94.7 % of the 188 strains. The phages are DIJ07_P2, LF73_P1, AL505_Ev3, 55989_P2 and LF110_P2. The report calls it comparable in size to the 7-phage EcoActive clinical-trial cocktail. [src: ibd_phage_targeting] The remaining 26 strains (14 %) are resistant at ≤5 % susceptibility and are escape candidates. [src: ibd_phage_targeting]
+PhageFoundry holds 96 phages × 188 E. coli strains × 17,672 susceptibility pairs, which the report judges sufficient for a 5-phage AIEC cocktail at 95 % strain coverage. The susceptibility rate is 22 %. Of the phages, 65 / 94 (69 %) were isolated against B2/D phylogroup hosts, predominantly AIEC per Dogan 2014 and Dubinsky 2022. [src: ibd_phage_targeting]
 
-Caveats on this cocktail:
-- The 95 % figure concerns PhageFoundry strains, not UC Davis patient isolates. Patient applicability needs AIEC strain-resolution diagnostics on stool isolates. [src: ibd_phage_targeting]
-- PhageFoundry has no explicit AIEC-versus-commensal annotation. Accurate AIEC coverage needs cross-reference to literature isolate annotations, even though the 188 strains include LF82, LF73, 536, NIC06 and BCH953 as phage isolation hosts. [src: ibd_phage_targeting]
-- The clinical significance of the 26 escape strains needs cross-reference to AIEC pks-island annotation. [src: ibd_phage_targeting]
-- The report requires per-patient detection of pks-island, Yersiniabactin and Enterobactin genes before cocktail selection. The cocktail covers broad E. coli diversity but does not separate AIEC from commensals. [src: ibd_phage_targeting]
-- The susceptibility matrix is binary, with no titer or burst size. Dosing factors such as burst size, receptor binding and gastric survival are out of project scope. [src: ibd_phage_targeting]
-- The other 5 actionable species are absent from phagefoundry_strain_modelling, so their availability rests on literature curation alone. [src: ibd_phage_targeting]
+A single phage covers much of the panel. DIJ07_P2 (Phapecoctavirus) alone lyses 63.8 % of strains. LF82_P8 (Mosigvirus), isolated against the AIEC reference LF82, has a 60.1 % host range. By phylogroup, A had 10 phages with median host range 16.5 % and maximum 39.4 %, and was labeled predominantly commensal. The Other (C/0/G) group had 10 phages and was labeled rare. [src: ibd_phage_targeting]
+
+### Host range by phage family
+
+In the snipe_defense_system phage-host dataset, host range differs sharply by family. Myoviridae infect 43.4% (2,531/5,828) of tested pairs, read as broad host range using tail fibers rather than ManYZ dependence. Podoviridae infect 13.0% (978/7,520), read as moderate. Siphoviridae infect 9.7% (420/4,324), read as narrow. The extreme narrow case is Lambdavirus 411_P1, which infects only 1 of 188 Escherichia coli strains (NILS06), a 0.5% infection rate and the lowest of any phage in that dataset; see [[entities/bacteriophage-lambda]]. That report cites the Gaborieau paper as identifying adsorption factors (surface receptors), not antiphage defense systems, as the primary predictors of phage-host interaction [src: snipe_defense_system]; see [[concepts/adsorption-receptors-versus-defense-systems-as-determinants-of-phage-host-range]]. These are separate analyses from the cocktail design, so the rates are not directly comparable with the per-phage coverage figures above.
+
+### Cocktail design
+
+Greedy minimum-set-cover gives the 5-phage cocktail DIJ07_P2 + LF73_P1 + AL505_Ev3 + 55989_P2 + LF110_P2. The detailed output states 94.7 % strain coverage, which the headline rounds to 95 %. The report also records a formal cocktail design verdict with AIEC phylogroup B2/D coverage. [src: ibd_phage_targeting]
+
+| Coverage target | Phages | Strains covered | Added phages |
+|---|---|---|---|
+| ≥50 % | 1 | 63.8 % | DIJ07_P2 [src: ibd_phage_targeting] |
+| ≥90 % | 4 | 92.6 % | + AL505_Ev3 + 55989_P2 [src: ibd_phage_targeting] |
+| ≥99 % | 8 | 98.4 % | + NIC06_P2 + LF73_P4 + BCH953_P4 [src: ibd_phage_targeting] |
+
+The report recommends the 8-phage Extended Tier-1+ cocktail, stated as 99 % strain coverage and comparable in size to EcoActive. [src: ibd_phage_targeting] For the receptor and defense factors behind host range, see [[concepts/adsorption-receptors-versus-defense-systems-as-determinants-of-phage-host-range]]. For the iron-acquisition traits of AIEC, see [[concepts/iron-acquisition-as-an-aiec-specific-genomic-specialization-in-crohn-s-disease]].
 
 ## In-vivo viromics
 
-HMP2 fact_viromics contains observations of 16 unique E. coli phages and 13 unique Klebsiella phages. [src: ibd_phage_targeting] NB14 reports E. coli Spearman correlations of +0.18 with Podoviridae and +0.13 with Myoviridae. The report interprets these as endogenous carriage by T7-like and T4-like Caudovirales families. [src: ibd_phage_targeting] Gokushovirus WZ-2015a is lower in Crohn's disease (CD) across ecotypes (E1 cliff=-0.358, false discovery rate (FDR) 5e-7, n_CD=231 vs n_HC=125). This is consistent with Norman 2015 and Clooney 2019 on Microviridae depletion. [src: ibd_phage_targeting]
+HMP2 viromic data are consistent with E. coli phage carriage and with the anaerobe gap. The phage-host correlations are modest, while the Gokushovirus CD-down association is strong in ecotype E1. HMP2 fact_viromics has no observations of phages targeting H. hathewayi, M. gnavus, F. plautii, E. lenta or E. bolteae, which the report says confirms the literature gap. The ecotype-called samples number 27 (E0), 484 (E1), 55 (E2) and 50 (E3). [src: ibd_phage_targeting]
 
-HMP2 shows no observations of phages targeting H. hathewayi, M. gnavus, F. plautii, E. lenta or E. bolteae. The report says this confirms the literature-side gut-anaerobe gap. [src: ibd_phage_targeting] No strong (|ρ|>0.30) endogenous phage candidate targets a Tier-A pathobiont, and all correlations have |ρ|≤0.18. [src: ibd_phage_targeting] The report calls the endogenous phageome a noisier channel than species-level taxonomy, where |CLR-Δ| is routinely >1.0. [src: ibd_phage_targeting]
+- E. coli correlates with Podoviridae (Spearman ρ +0.183, p 4e-6). [src: ibd_phage_targeting] The report reads this as endogenous phage carriage or lysogenic co-occurrence, confirming in-vivo carriage. [src: ibd_phage_targeting]
+- M. gnavus correlates with the Unknown phage family (ρ -0.134, p 7e-4). [src: ibd_phage_targeting] The report reads negative H. hathewayi and M. gnavus correlations as pathobiont blooms displacing unclassified phages, consistent with reduced phage diversity in CD. [src: ibd_phage_targeting]
+- Gokushovirus WZ-2015a is CD-down across ecotypes; in E1 the cliff δ is -0.358, FDR 5e-7, n_CD=231 vs n_HC=125, consistent with Norman 2015 and Clooney 2019. [src: ibd_phage_targeting]
+- In E2, human feces pecovirus is CD-depleted (cliff δ −0.300, 21 vs 20, FDR 0.056). [src: ibd_phage_targeting]
 
-Limits on this layer:
-- 80 % of observations have an "Unknown" family (a VirMAP classification gap), so most phage observations cannot be linked to a host. [src: ibd_phage_targeting]
-- The 7 unique E. coli phages in HMP2 (D108, EC6, ECML-117, Murica, slur16, vB_EcoM-VpaE1, vB_EcoM_AYO145A) do not name-overlap with PhageFoundry phages. [src: ibd_phage_targeting] The project's data therefore do not validate in-vivo gut delivery of the cocktail phages, which would need in-vivo testing. [src: ibd_phage_targeting]
+The report treats agreement of the three layers on the same per-target classes as its rigor signal and gives a high feasibility verdict for E. coli. It also says the gap is the structural ceiling on cocktail completeness. Pure cocktails suit Enterobacteriaceae-dominated dysbiosis, and H. hathewayi, M. gnavus and F. plautii need alternative or hybrid strategies. The 3 gap species require non-phage strategies. [src: ibd_phage_targeting]
 
-## Gut-anaerobe gap by species
+## Caveats
 
-- **M. gnavus** ([[entities/mediterraneibacter-gnavus]]) has 6 temperate siphoviruses. It is not in PhageFoundry and has weak in-vivo signal. The report rates it limited and says alternatives are needed. [src: ibd_phage_targeting]
-- **H. hathewayi** has no known phages, is not in PhageFoundry and has no detectable in-vivo correlation. The report makes it an external-database query priority. [src: ibd_phage_targeting]
-- **F. plautii** ([[entities/flavonifractor-plautii]]) is absent from literature curation and PhageFoundry and has no detectable in-vivo correlation. The report prefers alternatives because it also has the highest bile-acid-coupling cost. [src: ibd_phage_targeting]
-
-The report calls this gap the structural ceiling on cocktail completeness. Pure phage cocktails suit Enterobacteriaceae-dominated dysbiosis, such as the E. coli AIEC subset with high phage diversity. The dominant gut-anaerobe pathobionts need alternative or hybrid strategies. [src: ibd_phage_targeting]
-
-The report ranks INPHARED and IMG/VR external database queries as the highest-priority follow-up before clinical translation. [src: ibd_phage_targeting] Its Lakehouse-internal scope excluded them. [src: ibd_phage_targeting]
+- The 95 % coverage applies to 188 PhageFoundry-tested strains, not UC Davis patient isolates. Patient applicability needs an AIEC strain-resolution diagnostic on stool isolates. [src: ibd_phage_targeting] Clinical use also needs per-patient genotyping for pks-island, Yersiniabactin and Enterobactin genes by PCR or amplicon panel. [src: ibd_phage_targeting]
+- PhageFoundry has no explicit AIEC-versus-commensal annotation. The 188 strains include LF82, LF73, 536, NIC06 and BCH953 as named isolation hosts, but literature cross-reference is needed for accurate AIEC coverage. [src: ibd_phage_targeting]
+- HMP2 viromics and PhageFoundry share no phage names. The 7 unique E. coli phages in HMP2 are D108, EC6, ECML-117, Murica, slur16, vB_EcoM-VpaE1 and vB_EcoM_AYO145A. [src: ibd_phage_targeting] In-vivo gut delivery of the cocktail is therefore not validated and would need in-vivo testing. [src: ibd_phage_targeting]
+- Correlations are modest, with |ρ|≤0.18. [src: ibd_phage_targeting] The E. coli correlations with Podoviridae (+0.18) and Myoviridae (+0.13) cover only the classifiable 20 % of phage observations. [src: ibd_phage_targeting] The VirMAP family-level gap leaves 80 % of observations Unknown, which the report calls a methodological limit, not biology. [src: ibd_phage_targeting]
+- The 3-layer convergence rests on directional concordance, not matched effect sizes. [src: ibd_phage_targeting]
+- Per-ecotype power is asymmetric: E1 has 231 CD samples, while E0, E2 and E3 have 12-30. Gokushovirus in E0 (cliff δ -0.55) misses FDR<0.10 for that reason. [src: ibd_phage_targeting] See [[concepts/small-sample-limits-in-community-amplicon-statistics]].
+- HMP2 viromics has no CRISPR-spacer host predictions, so finding phages for Tier-A hosts would need IMG/VR cross-reference. [src: ibd_phage_targeting] INPHARED and IMG/VR queries are the report's highest-priority extension, but they were out of scope because the project was limited to data inside the KBase Data Lakehouse. [src: ibd_phage_targeting]
 
 ## Open Directions
 
-- Query INPHARED and IMG/VR for H. hathewayi, F. plautii and M. gnavus phages, to close the external-data gap the report left out of scope.
-- Cross-reference the 188 PhageFoundry strains with literature AIEC annotation and pks-island status. This would give true AIEC coverage and show whether the 26 escape strains matter clinically.
-- Run AIEC strain-resolution diagnostics on patient stool isolates and test the 5-phage cocktail against them. This closes the gap between PhageFoundry and patient strains.
-- Reclassify the 80 % "Unknown"-family HMP2 phage observations to link them to hosts.
-- Test lytic activity and burst size for the cocktail phages, and test in-vivo delivery, since the HMP2-PhageFoundry overlap is 0.
+- Query INPHARED and IMG/VR for phages of H. hathewayi, F. plautii and lytic M. gnavus, to test whether the gap is real or reflects curation (see also [[concepts/literature-coverage-bias-and-text-mining-limits]]).
+- Screen the 5- and 8-phage cocktails against AIEC isolates from patient stool, to replace PhageFoundry strain coverage with patient coverage.
+- Check whether the cocktail members are tail-fiber-driven Myoviridae or narrow Siphoviridae, using the family host-range rates, to judge how robust coverage is to receptor variation.
+- Add CRISPR-spacer host prediction to the HMP2 viromes, to assign the 80 % Unknown fraction to hosts.
+- Test the cocktail in vivo, since no HMP2 phage name matches PhageFoundry.
+- Evaluate lytic-locked engineering of M. gnavus phages or the glucorhamnan-synthesis target as non-cocktail routes.

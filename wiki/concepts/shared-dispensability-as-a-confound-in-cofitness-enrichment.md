@@ -1,49 +1,53 @@
 ---
 type: "Concept"
 description: "Whether functional enrichment in cofitness neighborhoods reflects genuine co-regulation or shared laboratory dispensability of genes, and the permutation tests that would separate them; stops at AMR-specific mechanism comparisons."
-sources: ["summaries/amr_cofitness_networks__REPORT.md"]
+sources: ["summaries/amr_cofitness_networks__REPORT.md", "summaries/cofitness_coinheritance__REPORT.md", "summaries/counter_ion_effects__REPORT.md"]
 ---
 # Shared dispensability as a confound in cofitness enrichment
 
-Functional enrichment in cofitness neighborhoods may reflect genes that are all dispensable in laboratory conditions, not genuine co-regulation. The evidence comes from one report, [[summaries/amr_cofitness_networks__REPORT]], on antimicrobial resistance (AMR) genes. It raises the confound and proposes tests, but it has not run them. [src: amr_cofitness_networks]
+Cofitness enrichment may reflect shared laboratory dispensability rather than co-regulation. The evidence comes from one report, [[summaries/amr_cofitness_networks__REPORT]], on antimicrobial resistance (AMR) genes. It raises the confound as an unresolved caveat and proposes tests, but it did not run them. [src: amr_cofitness_networks] Related reports offer parallel cautions about shared-stress and phylogenetic confounds. [src: counter_ion_effects, cofitness_coinheritance]
 
 ## The confound
 
-AMR cofitness neighborhoods are enriched for flagellar motility and amino acid biosynthesis. The report cautions that shared dispensability under laboratory conditions may explain this, and it calls the point a key caveat for all cofitness-based functional inference. [src: amr_cofitness_networks] The report offers two readings of the enrichment in AMR support networks. [src: amr_cofitness_networks] (See also [[concepts/functional-composition-of-antimicrobial-resistance-cofitness-support-networks]] and [[entities/cofitness-analysis]].)
+AMR cofitness neighborhoods are enriched for flagellar motility and amino acid biosynthesis. The report cautions that this may reflect shared dispensability under lab conditions rather than mechanistic co-regulation. It offers two competing interpretations of the enrichment. [src: amr_cofitness_networks]
 
-- **Interpretation A, co-regulation.** AMR genes sit in regulatory programs that co-control resistance, motility and biosynthesis. Shared transcription factors or signaling cascades would then produce condition-specific cofitness. [src: amr_cofitness_networks]
-- **Interpretation B, shared dispensability.** AMR, flagellar and biosynthetic genes are all metabolic burdens under standard laboratory conditions. Their knockouts give modestly positive fitness across most experiments. [src: amr_cofitness_networks] The cofitness signal would then reflect membership in a "dispensable under lab conditions" class, not a mechanistic connection. [src: amr_cofitness_networks]
+**Interpretation A (co-regulation).** The report hypothesizes that AMR genes are embedded in regulatory programs that co-control resistance, motility and biosynthesis, through shared transcription factors or signaling cascades. [src: amr_cofitness_networks]
 
-The report says nearly all [[entities/fitness-browser]] experiments use shaken liquid culture, where flagella are useless because there is no surface to swim on and no gradient to follow. [src: amr_cofitness_networks] It says most use rich or defined media with amino acid supplements, where biosynthesis is redundant. [src: amr_cofitness_networks] It describes AMR genes (no antibiotics present), flagellar genes (shaken liquid culture) and amino acid biosynthesis genes (supplemented media) as metabolic burdens under these conditions. [src: amr_cofitness_networks]
+**Interpretation B (shared dispensability).** AMR, flagellar and biosynthetic genes are metabolic burdens under standard lab conditions, so knockouts give modestly positive fitness across most experiments. On this view, the signal reflects membership in a lab-dispensable gene class, not a mechanistic link. [src: amr_cofitness_networks]
 
-The report argues that the enriched categories are the ones that would be dispensable in shaken flask culture. [src: amr_cofitness_networks] Energy metabolism was not enriched: 0/25 organisms, fold 0.91 from the permutation test. The report attributes this to energy metabolism being useful in laboratory conditions. [src: amr_cofitness_networks]
+The report grounds B in the [[entities/fitness-browser]] (FB) conditions. Nearly all FB experiments use shaken liquid culture, where flagella are useless. Most use rich or defined media with amino acid supplements, where biosynthesis is redundant. The report holds that AMR genes are similarly dispensable without antibiotics. [src: amr_cofitness_networks]
 
-## Why the existing permutation does not settle it
+The enriched categories are the ones expected to be dispensable in shaken flask culture: motility, chemotaxis and amino acid biosynthesis. Energy metabolism was not enriched (0/25 organisms, fold 0.91 from the permutation test). The report attributes this to energy metabolism being useful in lab conditions. The PMF (proton motive force) competition model would also explain efflux–flagellar correlation, but shared dispensability could produce the same signal. [src: amr_cofitness_networks]
 
-The AMR permutation test matched random genes by conservation class but not by mean fitness level. [src: amr_cofitness_networks] The report suggests the flagellar enrichment might disappear if random genes were drawn from the same slightly positive fitness distribution as AMR genes. [src: amr_cofitness_networks]
+### Why the confound is not obviously fatal
 
-Pearson r subtracts each gene's mean fitness, so uniformly slightly positive genes alone would show zero correlation. [src: amr_cofitness_networks] Even so, dispensable genes may share condition-responsive patterns without being co-regulated. For example, both may be more dispensable in nutrient-rich conditions and less dispensable under starvation. [src: amr_cofitness_networks]
+Pearson r subtracts each gene's mean fitness, so uniformly slightly positive fitness alone would give zero correlation. Cofitness therefore needs condition-specific covariation. Dispensable genes could still covary without co-regulation, for example by responding alike to nutrient richness or starvation. Even without this confound, high cofitness implies shared fitness phenotypes, not direct transcriptional co-regulation. [src: amr_cofitness_networks]
 
-The report adds that even without this confound, high cofitness implies shared fitness phenotypes, not direct transcriptional co-regulation. [src: amr_cofitness_networks] It also notes that a proposed [[entities/proton-motive-force]] competition model would explain efflux–flagellar cofitness, but shared dispensability could produce the same signal. [src: amr_cofitness_networks]
+## What the existing permutation did not control
 
-The report generalizes the concern. Genes that are dispensable under experimental conditions may show artifactual co-regulation in any cofitness study of laboratory-grown organisms. [src: amr_cofitness_networks]
+The AMR support-network permutation matched random genes by conservation class but not by mean fitness level. The report suggests flagellar enrichment might disappear if random genes shared the slightly-positive fitness distribution of AMR genes. It calls a fitness-matched permutation the key unresolved test. [src: amr_cofitness_networks]
 
-## Tests the report proposes
+## Tests that would separate the interpretations
 
-The report names a fitness-matched permutation as the key unresolved test. [src: amr_cofitness_networks] It would draw random non-AMR genes matched on mean fitness level, with mean fitness between −0.05 and +0.05. [src: amr_cofitness_networks]
+- **Fitness-matched permutation.** Draw random non-AMR genes matched on mean fitness (−0.05 to +0.05). If they also show flagellar or biosynthesis enrichment, the enrichment is a shared-dispensability artifact. [src: amr_cofitness_networks]
+- **Reading the result.** Enrichment unique to AMR genes among fitness-matched genes would support co-regulation. [src: amr_cofitness_networks]
+- **Condition split.** Compute cofitness separately for antibiotic conditions and standard growth. Antibiotic-specific elevation of AMR–flagella cofitness would support a regulatory connection. [src: amr_cofitness_networks]
+- **Flagellar knockout fitness.** Check mean fitness of flagellar knockouts across FB experiments. Positive values make shared dispensability plausible. Near-zero or negative values strengthen co-regulation. [src: amr_cofitness_networks]
+- **Other gene classes.** Test phage defense, secondary metabolite and other condition-specific genes for AMR-like patterns. A match would make the signal general to lab-dispensable genes, not AMR-specific. [src: amr_cofitness_networks]
 
-- If random slightly positive genes also show flagellar enrichment in their cofitness neighborhoods, shared dispensability is correct. [src: amr_cofitness_networks]
-- If AMR genes uniquely enrich for flagella among fitness-matched genes, co-regulation is supported. [src: amr_cofitness_networks]
+## Wider implications
 
-The report proposes three further checks.
+The report generalizes the caveat. Functional enrichment in cofitness neighborhoods can reflect shared experimental context rather than biological co-regulation. Genes dispensable under experimental conditions may show artifactual co-regulation in any cofitness study of lab-grown organisms. The report says its cofitness analysis identifies functional categories, but whether the AMR–motility signal is regulation or shared dispensability stays open. [src: amr_cofitness_networks]
 
-- Compute cofitness separately for antibiotic conditions and standard growth. If AMR–flagella cofitness is specifically elevated under antibiotic stress, it would support a regulatory connection. [src: amr_cofitness_networks]
-- Check whether flagellar knockouts show positive mean fitness across Fitness Browser experiments. If so, shared dispensability is plausible. If they are near zero or negative, co-regulation is strengthened. [src: amr_cofitness_networks]
-- Test phage defense, secondary metabolite and other condition-specific gene classes for AMR-like cofitness. If they match, the signal is general to laboratory-dispensable genes and not AMR-specific. [src: amr_cofitness_networks]
+Other reports show the same pattern of a shared-condition confound, with different outcomes. In the metal work, shared osmotic-stress machinery could in principle inflate core enrichment. After removing about 40% shared-stress genes, core enrichment was fully preserved for 12 of 14 metals. The report concludes the finding is not an artifact. That classification was not formally tested for functional enrichment, and the SEED annotation comparison is descriptive. [src: counter_ion_effects] See [[concepts/metal-tolerance-determinants-and-shared-stress-confounding]]. For the phylogenetic analogue, the cofitness–coinheritance report notes that the lack of a far stratum limits separating functional coupling from phylogenetic signal. [src: cofitness_coinheritance]
+
+## Tensions
+
+- Co-regulation is hypothesized to link resistance, motility and biosynthesis through shared regulators. [src: amr_cofitness_networks] The shared-dispensability reading predicts the same enrichment from lab-useless gene classes alone. [src: amr_cofitness_networks] The report leaves this unresolved. [src: amr_cofitness_networks]
 
 ## Open Directions
 
-- Run the mean-fitness-matched permutation (−0.05 to +0.05) on the AMR support networks. This closes the gap left by matching on conservation class only.
-- Split cofitness by antibiotic and standard-growth experiments. This tests whether AMR–flagella cofitness depends on the condition.
-- Tabulate flagellar knockout mean fitness across Fitness Browser experiments. This checks the premise of the dispensability reading.
-- Apply the same cofitness and permutation analysis to other condition-specific gene classes. This tests whether the signal is specific to AMR.
+- Run the mean-fitness-matched permutation (−0.05 to +0.05) on the AMR support networks. This would show whether flagellar and biosynthesis enrichment is AMR-specific.
+- Split cofitness by antibiotic versus standard conditions. This would test whether AMR–flagella cofitness is elevated only under antibiotic stress.
+- Summarize flagellar knockout mean fitness across FB experiments. This would check whether the dispensability premise holds.
+- Apply the same matched-permutation design to phage defense and secondary metabolite genes. This would show whether the signal is general to dispensable genes.

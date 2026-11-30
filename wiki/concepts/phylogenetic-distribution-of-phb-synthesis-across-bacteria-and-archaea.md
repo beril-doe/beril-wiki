@@ -9,11 +9,11 @@ This page covers where the polyhydroxybutyrate (PHB) pathway occurs across bacte
 
 ## Overall prevalence
 
-Across 27,690 GTDB species, 21.9% carry phaC, the committed step for PHB biosynthesis, and 21.7% have a complete pathway (phaC + phaA/phaB). [src: phb_granule_ecology] The report reads the near-identical values as showing that virtually all phaC-carrying species also have the upstream biosynthetic enzymes. [src: phb_granule_ecology] It calls this the first precise estimate across the full tree and the first comprehensive pangenome-scale survey of PHB distribution. [src: phb_granule_ecology] It says earlier work was qualitative, limited to single clades, focused on degradation, or confined to single-species horizontal gene transfer (HGT) case studies. [src: phb_granule_ecology]
+Across 27,690 GTDB species, 21.9% carry phaC, the committed step for PHB biosynthesis, and 21.7% have a complete pathway (phaC + phaA/phaB). The report reads the near-identical values as showing that virtually all phaC-carrying species also have the upstream biosynthetic enzymes. It calls this the first precise estimate across the full tree and the first comprehensive pangenome-scale survey of PHB distribution. It says earlier work was qualitative, limited to single clades, focused on degradation, or confined to single-species horizontal gene transfer (HGT) case studies. [src: phb_granule_ecology]
 
 ## Phylum-level distribution
 
-The 6,067 phaC-carrying species span 95 of 142 GTDB phyla, but they cluster in a few lineages. [src: phb_granule_ecology] Five phyla hold 85.5% of phaC-positive species while making up 30.4% of total species diversity: Pseudomonadota, Myxococcota, Halobacteriota, Thermoproteota and Desulfobacterota. [src: phb_granule_ecology]
+The 6,067 phaC-carrying species span 95 of 142 GTDB phyla, but they cluster in a few lineages. Five phyla hold 85.5% of phaC-positive species while making up 30.4% of total species diversity: Pseudomonadota, Myxococcota, Halobacteriota, Thermoproteota and Desulfobacterota. [src: phb_granule_ecology]
 
 | Phylum | Prevalence | Species |
 |---|---|---|
@@ -24,9 +24,9 @@ The 6,067 phaC-carrying species span 95 of 142 GTDB phyla, but they cluster in a
 | Desulfobacterota | 21.9% | 70/319 [src: phb_granule_ecology] |
 | [[entities/actinomycetota]] | 18.5% | 587/3,172 [src: phb_granule_ecology] |
 
-Pseudomonadota alone accounts for 74.9% of phaC-carrying species (4,544/6,067). This reflects high prevalence across Alpha- and Gammaproteobacteria orders. [src: phb_granule_ecology] The report presents the Halobacteriota figure as quantifying the scale of archaeal PHA capacity. [src: phb_granule_ecology]
+Pseudomonadota alone accounts for 74.9% of phaC-carrying species (4,544/6,067). This reflects high prevalence across Alpha- and Gammaproteobacteria orders. The report presents the Halobacteriota figure as quantifying the scale of archaeal PHA capacity. [src: phb_granule_ecology]
 
-Several phyla have no PHB at all: Campylobacterota (0/271), Gemmatimonadota (0/102), Nanoarchaeota (0/135) and Marinisomatota (0/90). [src: phb_granule_ecology] [[entities/patescibacteria]] is near zero at 0.4% (4/981). The report calls this consistent with reduced genomes and limited metabolic capacity. [src: phb_granule_ecology]
+Several phyla have no PHB at all: Campylobacterota (0/271), Gemmatimonadota (0/102), Nanoarchaeota (0/135) and Marinisomatota (0/90). [[entities/patescibacteria]] is near zero at 0.4% (4/981). The report calls this consistent with reduced genomes and limited metabolic capacity. [src: phb_granule_ecology]
 
 The report also cites Pieja et al. (2011) for lineage-specific capacity within methanotrophs: all Type II positive, all Type I negative. [src: phb_granule_ecology]
 
@@ -34,11 +34,11 @@ The report also cites Pieja et al. (2011) for lineage-specific capacity within m
 
 Prevalence varies widely between orders. 23 orders with more than 20 species exceed 50% phaC prevalence, and 117 orders fall below 10%. [src: phb_granule_ecology]
 
-The top orders are Azospirillales and Rhodospirillales (both 100%), Caulobacterales (99.3%) and Sphingomonadales (95.9%). [src: phb_granule_ecology] Within Pseudomonadota, order prevalence runs from 100% in Azospirillales and Rhodospirillales down to several orders below 10%. [src: phb_granule_ecology]
+The top orders are Azospirillales and Rhodospirillales (both 100%), Caulobacterales (99.3%) and Sphingomonadales (95.9%). Within Pseudomonadota, order prevalence runs from 100% in Azospirillales and Rhodospirillales down to several orders below 10%. [src: phb_granule_ecology]
 
 ## Family-level enrichment and depletion
 
-Within-phylum Fisher's exact tests covered 248 families with at least 10 species. They used Bonferroni correction at alpha = 0.05. [src: phb_granule_ecology] The result was 41 enriched, 62 depleted and 145 not significant families. [src: phb_granule_ecology]
+Within-phylum Fisher's exact tests covered 248 families with at least 10 species. They used Bonferroni correction at alpha = 0.05. The result was 41 enriched, 62 depleted and 145 not significant families. [src: phb_granule_ecology]
 
 Enriched families are concentrated in Pseudomonadota. They include Burkholderiaceae, Burkholderiaceae_B, Rhodocyclaceae, Caulobacteraceae, Sphingomonadaceae, Xanthobacteraceae, Rhodanobacteraceae and Legionellaceae. [src: phb_granule_ecology] Other phyla also contain enriched families:
 
@@ -48,7 +48,7 @@ Enriched families are concentrated in Pseudomonadota. They include Burkholderiac
 - Cyanobacteriota: Microcystaceae. [src: phb_granule_ecology]
 - Bacillota: Bacillaceae_G. [src: phb_granule_ecology]
 
-Enriched families skew toward freshwater (5/41) and wastewater (3/41) environments. Depleted families skew toward marine (18/62) and host-associated (12/62) environments. [src: phb_granule_ecology] This reading is limited by the dominant "other_unknown" category (30/41 enriched, 26/62 depleted), which reflects sparse environmental metadata. [src: phb_granule_ecology] See also [[concepts/metadata-and-annotation-coverage-gaps-biasing-environmental-genome-cohorts]].
+Enriched families skew toward freshwater (5/41) and wastewater (3/41) environments. Depleted families skew toward marine (18/62) and host-associated (12/62) environments. This reading is limited by the dominant "other_unknown" category (30/41 enriched, 26/62 depleted), which reflects sparse environmental metadata. [src: phb_granule_ecology] See also [[concepts/metadata-and-annotation-coverage-gaps-biasing-environmental-genome-cohorts]].
 
 ## Open Directions
 

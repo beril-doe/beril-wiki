@@ -1,11 +1,11 @@
 ---
 type: "Concept"
 description: "Where metal-resistance genes are enriched or depleted across environmental genomes, by grid cell and by biome; stops at causes of the patterns."
-sources: ["summaries/metal_resistance_global_biogeography__REPORT.md", "summaries/soil_metal_functional_genomics__REPORT.md"]
+sources: ["summaries/amr_environmental_resistome__REPORT.md", "summaries/ecotype_analysis__REPORT.md", "summaries/metal_resistance_global_biogeography__REPORT.md", "summaries/soil_metal_functional_genomics__REPORT.md", "summaries/t4ss_cazy_environmental_hgt__REPORT.md"]
 ---
 # Geographic and biome distribution of environmental metal resistance
 
-Metal-resistance genes are rare across georeferenced environmental metagenome assembled genomes (MAGs), but they cluster in specific grid cells and biomes. [src: metal_resistance_global_biogeography] The evidence comes from one report ([[summaries/metal_resistance_global_biogeography__REPORT]]), with one supporting line from a second. Hotspot patterns are not yet corrected for sampling effort or single-study clustering, so they are descriptive. [src: metal_resistance_global_biogeography]
+Metal-resistance genes are rare across georeferenced environmental metagenome assembled genomes (MAGs), but they are unevenly distributed. They are enriched in a few grid cells and in soil, and depleted in marine genomes. The grid and biome results come from [[summaries/metal_resistance_global_biogeography__REPORT]]. That report still has to rule out sampling and single-study artefacts. [src: metal_resistance_global_biogeography] This page stops at the patterns and does not cover their causes.
 
 ## Literature Context
 
@@ -19,29 +19,38 @@ The hub's biome contrasts are not covered by these candidates. The contrasts are
 
 ## Overall prevalence
 
-In the georeferenced set, 2.8% of 22,356 MAGs with coordinates carry at least one metal resistance type. [src: metal_resistance_global_biogeography] The report says this is substantially lower than implied by reporting on the 30,497 filtered MAG set. [src: metal_resistance_global_biogeography] It also contrasts this figure with 21.8% type IV secretion system (T4SS) prevalence. It concludes that metal-resistance genes (called with [[entities/amrfinderplus]]) and horizontal gene transfer (HGT) machinery are distinct features that are not uniformly co-distributed. [src: metal_resistance_global_biogeography] See also [[concepts/metal-resistance-co-occurrence-with-mobile-gene-transfer-hubs]]. The report states that metal-resistant genomes are not uniformly distributed. [src: metal_resistance_global_biogeography]
+Metal resistance is rare in the global environmental MAG pool. In the georeferenced set, 2.8% of 22,356 MAGs with coordinates carry at least one metal resistance type. The report notes that this is substantially lower than the figure implied by reporting on the 30,497 filtered MAG set. The report states that metal-resistant genomes are not uniformly distributed. [src: metal_resistance_global_biogeography]
 
-## Grid-cell hotspots
+The 2.8% figure is much lower than the 21.8% prevalence of type IV secretion system (T4SS) genes. The report reads this as showing that [[entities/amrfinderplus]] metal-resistance genes and T4SS horizontal-gene-transfer machinery are distinct features that are not uniformly co-distributed. [src: metal_resistance_global_biogeography] A separate report states that genomes with GT2 in T4SS-proximal neighbourhoods carry 11× more metal resistance genes. [src: t4ss_cazy_environmental_hgt] See [[concepts/metal-resistance-co-occurrence-with-mobile-gene-transfer-hubs]].
 
-The analysis used a 5° grid with 289 cells containing at least 5 MAGs. It applied Fisher's exact test with Benjamini–Hochberg (BH) false discovery rate (FDR) correction. [src: metal_resistance_global_biogeography] It found 11 significant hotspots (odds ratio, OR, above 2, q<0.05). [src: metal_resistance_global_biogeography] It also found 3 coldspots (OR below 0.5, q<0.05). [src: metal_resistance_global_biogeography]
+## Geographic hotspots
+
+A 5° grid analysis used 289 cells with at least 5 MAGs. It applied Fisher's exact test with Benjamini–Hochberg (BH) false discovery rate (FDR) correction. It found 11 significant hotspots (odds ratio, OR, above 2, q below 0.05) and 3 coldspots (OR below 0.5, q below 0.05). [src: metal_resistance_global_biogeography]
 
 - The top hotspot is the Atacama/Andean region of Chile (lat=-25°, lon=-70°). It has 21.8% prevalence, OR=9.83, q=7.6e-12 and n=101 MAGs. [src: metal_resistance_global_biogeography]
-- Clusters in the eastern and central USA (lat=40°, lon=-80° and -90°) have OR=7.9 and 6.3. [src: metal_resistance_global_biogeography]
+- Eastern and central USA clusters (lat=40°, lon=-80° and -90°) have OR=7.9 and 6.3. [src: metal_resistance_global_biogeography]
 - An East/Southeast Asia cluster (lat=25-30°, lon=105-120°) has OR=4.4–5.9. [src: metal_resistance_global_biogeography]
 
-## Biome contrasts
+## Biome patterns
 
-Biome prevalence was tested against the global baseline with Fisher's exact test and BH FDR correction. [src: metal_resistance_global_biogeography] Soil is significantly enriched (n=7,939 MAGs, prevalence 5.8%, OR=5.05, q=1.8e-82). [src: metal_resistance_global_biogeography] Marine is significantly depleted (n=13,995, prevalence 1.2%, OR=0.20, q=9.2e-80). [src: metal_resistance_global_biogeography] Rhizosphere does not differ significantly from the baseline (n=422, prevalence 1.9%, OR=0.66, q=0.30, not significant). [src: metal_resistance_global_biogeography]
+Biome-stratified prevalence was tested against the global baseline with Fisher's exact test and BH FDR. Soil MAGs are strongly enriched. Marine MAGs are strongly depleted. Rhizosphere MAGs do not differ significantly from the baseline. [src: metal_resistance_global_biogeography]
 
-A separate report used biome-stratified phylogenetic generalized least squares (PGLS). It found distinct metal–COG relationships in soil, marine and wastewater. It reads this as environment-specific functional responses, not a universal resistance programme. [src: soil_metal_functional_genomics] See [[summaries/soil_metal_functional_genomics__REPORT]].
+- Soil: n=7,939 MAGs, prevalence 5.8%, OR=5.05, q=1.8e-82. [src: metal_resistance_global_biogeography]
+- Rhizosphere: n=422 MAGs, prevalence 1.9%, OR=0.66, q=0.30 (not significant, NS). [src: metal_resistance_global_biogeography]
+- Marine: n=13,995 MAGs, prevalence 1.2%, OR=0.20, q=9.2e-80. [src: metal_resistance_global_biogeography]
+
+Other reports point the same way on a different footing. A phylogenetic generalized least squares (PGLS) analysis found distinct metal-COG relationships in soil, marine and wastewater. The report reads this as environment-specific responses rather than a universal resistance programme. [src: soil_metal_functional_genomics] The antimicrobial-resistance resistome report replicates ecology-clustered resistomes across 14,723 species. It finds efflux and metal resistance to be the most environment-discriminating mechanisms. [src: amr_environmental_resistome] This is a species-level result and not a grid-cell result. See [[concepts/amr-ecotypes-and-environmental-association]].
 
 ## Caveats
 
-The report says hotspot identification and sampling-effort correction are required before regional patterns can be interpreted. [src: metal_resistance_global_biogeography] Expedition-level clustering checks are still pending for the Atacama and USA clusters. [src: metal_resistance_global_biogeography] The report plans to test whether the Atacama hotspot (OR=9.8) and USA clusters are single-study artefacts by checking distinct sample_accession prefixes per hotspot. [src: metal_resistance_global_biogeography] Hotspots have not yet been confirmed to persist after normalising by log(n_MAGs). [src: metal_resistance_global_biogeography]
+- Regional patterns cannot yet be interpreted. The report requires hotspot identification and sampling-effort correction first. [src: metal_resistance_global_biogeography]
+- The report has not yet confirmed that hotspots persist after normalising by log(n_MAGs). [src: metal_resistance_global_biogeography]
+- Expedition-level clustering checks are pending for the Atacama and USA clusters. [src: metal_resistance_global_biogeography] The report plans to test whether they are single-study artefacts by checking distinct sample_accession prefixes per hotspot. [src: metal_resistance_global_biogeography]
+- In the ecotype analysis, geographic coordinates from NCBI metadata are often missing or imprecise. This reduces the quality of environmental associations. [src: ecotype_analysis] See [[concepts/coordinate-quality-and-institutional-address-artifacts-in-genome-geolocation]].
 
 ## Open Directions
 
-- Count distinct sample_accession prefixes per hotspot, to test whether the Atacama and USA clusters are single-study artefacts.
-- Re-run the grid test with sampling-effort normalisation by log(n_MAGs), to see which hotspots and coldspots survive.
-- Check whether the soil enrichment holds within grid cells, to separate biome effects from geography.
-- Check how metadata gaps shape the cohort (see [[concepts/metadata-and-annotation-coverage-gaps-biasing-environmental-genome-cohorts]]).
+- Count distinct sample_accession prefixes in each of the 11 hotspots, starting with Atacama and the USA clusters. This would show whether the hotspots are single-study artefacts.
+- Re-run the grid test with log(n_MAGs) normalisation. This would show whether the hotspots reflect sampling effort.
+- Test whether soil enrichment holds within grid cells. This would separate biome effects from geography, because soil dominates some cells.
+- Compare the grid results with the coordinate-quality filters used for the ecotype analysis. This would show how missing coordinates change the hotspot set.

@@ -1,7 +1,53 @@
 {
  "sections": {
-  "coverage-of-genes": {
+  "data-types-the-database-contributes": {
    "claims": {
+    "acinetobacter_adp1_explorer:n68": "edit",
+    "acinetobacter_adp1_explorer:n69": "edit",
+    "acinetobacter_adp1_explorer:n70": "edit",
+    "acinetobacter_adp1_explorer:n71": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "key-facts": {
+   "claims": {
+    "acinetobacter_adp1_explorer:n0": "edit",
+    "acinetobacter_adp1_explorer:n54": "edit",
+    "acinetobacter_adp1_explorer:n55": "edit",
+    "adp1_triple_essentiality:n278": "edit",
+    "adp1_triple_essentiality:n280": "edit",
+    "adp1_triple_essentiality:n303": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "acinetobacter_adp1_explorer:n0": "edit",
+    "acinetobacter_adp1_explorer:n78": "edit",
+    "adp1_deletion_phenotypes:n76": "edit",
+    "aromatic_catabolism_network:n71": "edit",
+    "respiratory_chain_wiring:n75": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "the-genome-features-table": {
+   "claims": {
+    "acinetobacter_adp1_explorer:n1": "edit",
     "acinetobacter_adp1_explorer:n10": "edit",
     "acinetobacter_adp1_explorer:n2": "edit",
     "acinetobacter_adp1_explorer:n3": "edit",
@@ -9,74 +55,28 @@
     "acinetobacter_adp1_explorer:n5": "edit",
     "acinetobacter_adp1_explorer:n6": "edit",
     "acinetobacter_adp1_explorer:n7": "edit",
-    "acinetobacter_adp1_explorer:n9": "edit"
+    "acinetobacter_adp1_explorer:n9": "edit",
+    "adp1_triple_essentiality:n279": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "data-not-available-elsewhere-in-the-kbase-data-lakehouse": {
+  "use-in-projects": {
    "claims": {
-    "acinetobacter_adp1_explorer:n68": "edit",
-    "acinetobacter_adp1_explorer:n69": "edit",
-    "acinetobacter_adp1_explorer:n70": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "key-facts": {
-   "claims": {
-    "acinetobacter_adp1_explorer:n1": "edit",
-    "acinetobacter_adp1_explorer:n54": "edit",
-    "acinetobacter_adp1_explorer:n55": "edit",
-    "acinetobacter_adp1_explorer:n78": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "lead": {
-   "claims": {
-    "acinetobacter_adp1_explorer:n0": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "other-supplied-data": {
-   "claims": {
-    "acinetobacter_adp1_explorer:n71": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "use-in-other-projects": {
-   "claims": {
+    "acinetobacter_adp1_explorer:n78": "edit",
     "adp1_deletion_phenotypes:n76": "edit",
+    "adp1_triple_essentiality:n278": "edit",
     "aromatic_catabolism_network:n71": "edit",
     "respiratory_chain_wiring:n75": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

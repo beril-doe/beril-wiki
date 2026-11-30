@@ -16,7 +16,7 @@ This page covers ortholog inference by bidirectional best BLAST hits (BBH), with
 
 ## Sensitivity to organism set
 
-The ortholog graph depends on which organisms are included. The fitness_modules comparison used BBH pairs from 5 organisms (10K pairs, 1,861 OGs) and from all 32 organisms (1.15M pairs, 13,402 OGs). [src: discoveries] The report says this produced radically different results. [src: discoveries] It advises extracting orthologs for all organisms in the analysis, not a pilot subset, because the graph is not additive: adding organisms creates new transitive connections. [src: discoveries] See [[concepts/conservation-of-cofitness-modules-across-genomes-and-organisms]] for the related cofitness work.
+The ortholog graph depends on which organisms are included. The fitness_modules comparison used BBH pairs from 5 organisms (10K pairs, 1,861 OGs) and from all 32 organisms (1.15M pairs, 13,402 OGs). The report says this produced radically different results. It advises extracting orthologs for all organisms in the analysis, not a pilot subset, because the graph is not additive: adding organisms creates new transitive connections. [src: discoveries] See [[concepts/conservation-of-cofitness-modules-across-genomes-and-organisms]] for the related cofitness work.
 
 ## Caveats
 

@@ -1,7 +1,15 @@
 {
  "sections": {
-  "false-absences-from-identifier-format-and-table-coverage": {
+  "false-absences-from-the-wrong-table-or-identifier": {
    "claims": {
+    "gene_function_ecological_agora:n919": "edit",
+    "gene_function_ecological_agora:n920": "edit",
+    "gene_function_ecological_agora:n921": "edit",
+    "gene_function_ecological_agora:n922": "edit",
+    "gene_function_ecological_agora:n923": "edit",
+    "gene_function_ecological_agora:n924": "edit",
+    "gene_function_ecological_agora:n925": "edit",
+    "gene_function_ecological_agora:n926": "edit",
     "phage_defense_arsenal:n69": "edit",
     "phage_defense_arsenal:n74": "edit",
     "phb_granule_ecology:n182": "edit",
@@ -43,6 +51,7 @@
     "plant_microbiome_ecotypes:n319": "edit",
     "plant_microbiome_ecotypes:n320": "edit",
     "plant_microbiome_ecotypes:n321": "edit",
+    "plant_microbiome_ecotypes:n323": "edit",
     "plant_microbiome_ecotypes:n341": "edit",
     "plant_microbiome_ecotypes:n342": "edit",
     "plant_microbiome_ecotypes:n375": "edit",
@@ -51,37 +60,47 @@
     "plant_microbiome_ecotypes:n577": "edit",
     "plant_microbiome_ecotypes:n578": "edit",
     "plant_microbiome_ecotypes:n630": "edit",
-    "plant_microbiome_ecotypes:n631": "edit"
+    "plant_microbiome_ecotypes:n631": "edit",
+    "plant_microbiome_ecotypes:n718": "edit",
+    "plant_microbiome_ecotypes:n768": "edit",
+    "plant_microbiome_ecotypes:n769": "edit",
+    "plant_microbiome_ecotypes:n778": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "lead": {
    "claims": {
-    "phage_defense_arsenal:n121": "edit",
+    "phage_defense_arsenal:n120": "edit",
+    "phage_defense_arsenal:n123": "edit",
     "phage_defense_arsenal:n65": "edit",
     "plant_microbiome_ecotypes:n290": "edit",
     "plant_microbiome_ecotypes:n300": "edit",
-    "snipe_defense_system:n148": "edit",
-    "snipe_defense_system:n149": "edit"
+    "plant_microbiome_ecotypes:n341": "edit",
+    "plant_microbiome_ecotypes:n525": "edit",
+    "plant_microbiome_ecotypes:n577": "edit",
+    "snipe_defense_system:n109": "edit",
+    "snipe_defense_system:n163": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "over-counting-from-broad-descriptions-and-broad-domains": {
+  "over-counting-from-broad-evidence": {
    "claims": {
-    "lanthanide_methylotrophy_atlas:n152": "edit",
-    "lanthanide_methylotrophy_atlas:n88": "edit",
+    "essential_metabolome:n60": "edit",
+    "functional_dark_matter:n52": "edit",
+    "pgp_pangenome_ecology:n91": "edit",
     "phage_defense_arsenal:n120": "edit",
     "phage_defense_arsenal:n121": "edit",
+    "phage_defense_arsenal:n122": "edit",
     "phage_defense_arsenal:n123": "edit",
     "phage_defense_arsenal:n126": "edit",
     "phage_defense_arsenal:n127": "edit",
@@ -94,39 +113,38 @@
     "phage_defense_arsenal:n66": "edit",
     "phage_defense_arsenal:n75": "edit",
     "phage_defense_arsenal:n76": "edit",
-    "phage_defense_arsenal:n90": "edit"
+    "phage_defense_arsenal:n90": "edit",
+    "prophage_ecology:n175": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "recovery-approaches": {
+  "remedies": {
    "claims": {
-    "lanthanide_methylotrophy_atlas:n88": "edit",
     "phage_defense_arsenal:n124": "edit",
     "phage_defense_arsenal:n130": "edit",
     "phage_defense_arsenal:n167": "edit",
     "phage_defense_arsenal:n168": "edit",
     "phage_defense_arsenal:n169": "edit",
     "phage_defense_arsenal:n75": "edit",
-    "phb_granule_ecology:n226": "edit",
-    "plant_microbiome_ecotypes:n291": "edit",
-    "plant_microbiome_ecotypes:n300": "edit",
-    "plant_microbiome_ecotypes:n315": "edit",
+    "phage_defense_arsenal:n76": "edit",
     "plant_microbiome_ecotypes:n323": "edit",
-    "snipe_defense_system:n12": "edit"
+    "plant_microbiome_ecotypes:n526": "edit",
+    "snipe_defense_system:n15": "edit",
+    "snipe_defense_system:n163": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "wrong-family-and-domain-level-detection-the-snipe-case": {
+  "sensitivity-limits-of-eggnog-pfam-annotation-the-snipe-case": {
    "claims": {
     "snipe_defense_system:n10": "edit",
     "snipe_defense_system:n103": "edit",
@@ -154,6 +172,7 @@
     "snipe_defense_system:n139": "edit",
     "snipe_defense_system:n14": "edit",
     "snipe_defense_system:n147": "edit",
+    "snipe_defense_system:n148": "edit",
     "snipe_defense_system:n149": "edit",
     "snipe_defense_system:n15": "edit",
     "snipe_defense_system:n150": "edit",
@@ -165,9 +184,23 @@
     "snipe_defense_system:n9": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "source-specific-unreliability-for-individual-markers": {
+   "claims": {
+    "alphafold_msa_annotation:n36": "edit",
+    "comprehensive_metal_ecology:n169": "edit",
+    "lanthanide_methylotrophy_atlas:n152": "edit",
+    "lanthanide_methylotrophy_atlas:n88": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

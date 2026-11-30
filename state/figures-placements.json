@@ -1,53 +1,91 @@
 {
-  "conflicts/conflict--accessory-conservation-of-metal-and-antibiotic-resistance-genes--9f990a0b.md": {
+  "conflicts/conflict--accessory-conservation-of-metal-and-antibiotic-resistance-genes--63150f66.md": {
     "csv_flags": [],
-    "page_hash": "486cb128f1de73f8",
+    "page_hash": "3e1d7944d9c13eaf",
     "placements": [
       {
-        "after_paragraph": 3,
-        "caption": "Core genome percentage for genes important under each condition class, with baseline",
-        "file": "figures/fig_conservation_by_condition_class.png",
-        "project": "field_vs_lab_fitness"
+        "after_paragraph": 4,
+        "caption": "Core genome fraction by metal",
+        "file": "figures/core_fraction_by_metal.png",
+        "project": "metal_fitness_atlas"
       }
     ]
   },
-  "conflicts/conflict--adversarial-review-pre-registration-and-multiple-testing-discipline--8182f8cb.md": {
+  "conflicts/conflict--accessory-conservation-of-metal-and-antibiotic-resistance-genes--ec236ea3.md": {
     "csv_flags": [],
-    "page_hash": "7a714a945554fa4f",
-    "placements": []
-  },
-  "conflicts/conflict--annotation-and-pangenome-correlates-of-gene-essentiality--141c9f62.md": {
-    "csv_flags": [],
-    "page_hash": "c0e16c304ffcaa9b",
-    "placements": [
-      {
-        "after_paragraph": 3,
-        "caption": "Essential vs Core Forest Plot",
-        "file": "figures/essential_vs_core_forest_plot.png",
-        "project": "conservation_vs_fitness"
-      }
-    ]
-  },
-  "conflicts/conflict--annotation-coverage-and-resolution-in-genome-wide-cofitness-analysis--25579b23.md": {
-    "csv_flags": [],
-    "page_hash": "f0f1016804c39e84",
-    "placements": []
-  },
-  "conflicts/conflict--biosynthetic-self-sufficiency-as-a-deep-subsurface-adaptation--168908de.md": {
-    "csv_flags": [],
-    "page_hash": "2dd09b4db7bcc9b8",
+    "page_hash": "e53a45ce20fc63bc",
     "placements": [
       {
         "after_paragraph": 6,
+        "caption": "Core genome fraction by metal",
+        "file": "figures/core_fraction_by_metal.png",
+        "project": "metal_fitness_atlas"
+      }
+    ]
+  },
+  "conflicts/conflict--annotation-and-pangenome-correlates-of-gene-essentiality--c63246d7.md": {
+    "csv_flags": [],
+    "page_hash": "38b144c0bd01f7ed",
+    "placements": []
+  },
+  "conflicts/conflict--annotation-coverage-and-annotation-density-bias-in-functional-enrichment--b06be6b7.md": {
+    "csv_flags": [
+      "Visualize annotation density versus producer and consumer scores in separate panels, with fitted trends and the reported R\u00b2 values (0.000 and 0.053), to show the null versus small bias underlying the atlas side of the tension; no candidate directly covers this test."
+    ],
+    "page_hash": "dd2f0ed80dcd277c",
+    "placements": [
+      {
+        "after_paragraph": 4,
+        "caption": "Confounder beta comparison",
+        "file": "figures/04_confounder_beta_comparison.png",
+        "project": "comprehensive_metal_ecology"
+      }
+    ]
+  },
+  "conflicts/conflict--annotation-coverage-and-annotation-density-bias-in-functional-enrichment--f3d8681d.md": {
+    "csv_flags": [],
+    "page_hash": "69387dc354f92626",
+    "placements": []
+  },
+  "conflicts/conflict--biosynthetic-self-sufficiency-as-a-deep-subsurface-adaptation--c7886090.md": {
+    "csv_flags": [],
+    "page_hash": "00a64cf64041c2fc",
+    "placements": [
+      {
+        "after_paragraph": 8,
         "caption": "Self-sufficiency violin",
         "file": "figures/h1_self_sufficiency_violin.png",
         "project": "clay_confined_subsurface"
       }
     ]
   },
-  "conflicts/conflict--clinical-and-human-associated-sampling-bias-in-genome-collections--2e525286.md": {
+  "conflicts/conflict--black-queen-dynamics-in-amino-acid-biosynthesis--3246872a.md": {
     "csv_flags": [],
-    "page_hash": "cbafaf7c3db7308f",
+    "page_hash": "d63fcf5907c5aa5b",
+    "placements": [
+      {
+        "after_paragraph": 6,
+        "caption": "H1 BQH correlation barplot",
+        "file": "figures/h1_bqh_barplot.png",
+        "project": "nmdc_community_metabolic_ecology"
+      }
+    ]
+  },
+  "conflicts/conflict--clinical-and-human-associated-sampling-bias-in-genome-collections--2ed6830f.md": {
+    "csv_flags": [],
+    "page_hash": "bb7c4c6e67c52309",
+    "placements": [
+      {
+        "after_paragraph": 4,
+        "caption": "Harmonized environment categories showing human clinical and gut dominance",
+        "file": "figures/env_categories.png",
+        "project": "env_embedding_explorer"
+      }
+    ]
+  },
+  "conflicts/conflict--clinical-sampling-bias-in-environment-embedding-analyses--82ca4aa7.md": {
+    "csv_flags": [],
+    "page_hash": "fdbd97a533629298",
     "placements": [
       {
         "after_paragraph": 6,
@@ -57,23 +95,63 @@
       }
     ]
   },
-  "conflicts/conflict--concordance-of-genome-scale-metabolic-model-predictions-with-experimental-data--c0666023.md": {
+  "conflicts/conflict--co-occurrence-network-structure-and-metal-tolerance-guilds--e14a6e84.md": {
     "csv_flags": [],
-    "page_hash": "7ac5506236bac0ff",
+    "page_hash": "33386a448946c50b",
+    "placements": []
+  },
+  "conflicts/conflict--condition-dependent-fitness-trade-offs-of-core-versus-accessory-genes--d53ec169.md": {
+    "csv_flags": [
+      "Visualize the measured fitness costs of core AMR versus non-AMR core genes, identifying the cost metric and sample sizes; none of the candidates shows the comparison underlying Side B, which is needed to assess whether it conflicts with the core-gene burden finding."
+    ],
+    "page_hash": "f0b09b65d219a4dd",
     "placements": [
       {
-        "after_paragraph": 6,
-        "caption": "FBA class vs growth defect contingency table and defect rates",
-        "file": "figures/fba_growth_concordance.png",
-        "project": "adp1_triple_essentiality"
+        "after_paragraph": 4,
+        "caption": "Burden Genes by Conservation",
+        "file": "figures/burden_genes_by_conservation.png",
+        "project": "fitness_effects_conservation"
       }
     ]
   },
-  "conflicts/conflict--condition-specific-fitness-of-dark-genes--b17a82af.md": {
+  "conflicts/conflict--condition-dependent-respiratory-chain-configuration--7a23447a.md": {
+    "csv_flags": [],
+    "page_hash": "11c4bc2f343f88f7",
+    "placements": [
+      {
+        "after_paragraph": 4,
+        "caption": "Respiratory chain growth ratios by carbon source",
+        "file": "figures/respiratory_chain_heatmap.png",
+        "project": "respiratory_chain_wiring"
+      }
+    ]
+  },
+  "conflicts/conflict--condition-specific-fitness-correlation-across-carbon-sources--0b3602ca.md": {
     "csv_flags": [
-      "Visualize stress, nutrient, and community condition counts and shares for strong-effect truly dark versus annotation-lag genes, with explicit denominators and a shared strong-effect threshold. No candidate explicitly covers this subgroup contrast; it is needed to distinguish relative stress depletio"
+      "Visualize the two projects' per-condition-pair correlations side by side, with measure definitions, gene/condition sets, and reported means (0.44 and 0.38). Neither candidate alone compares the estimates; a matched comparison would show whether the discrepancy is widespread or driven by particular p"
     ],
-    "page_hash": "ace4afa0b29035a5",
+    "page_hash": "6dbfbb869377dce5",
+    "placements": []
+  },
+  "conflicts/conflict--condition-specific-fitness-correlation-across-carbon-sources--ab65ba8f.md": {
+    "csv_flags": [
+      "Visualize the observed 72% 'any defect' rate against the 90% independence expectation from adp1_triple_essentiality; the candidate captions do not cover this central comparison, which is needed to understand the apparent tension with moderate pairwise correlation."
+    ],
+    "page_hash": "ed7cc11c80da19ec",
+    "placements": [
+      {
+        "after_paragraph": 4,
+        "caption": "Condition correlation heatmap with hierarchical clustering",
+        "file": "figures/condition_clustermap.png",
+        "project": "adp1_deletion_phenotypes"
+      }
+    ]
+  },
+  "conflicts/conflict--condition-specific-fitness-of-dark-genes--3e2ee625.md": {
+    "csv_flags": [
+      "Visualize stress-condition enrichment or depletion for truly dark versus annotation-lag genes, with group denominators and a stated reference baseline; no candidate explicitly covers the comparison underlying Side B."
+    ],
+    "page_hash": "b9edb770736ab245",
     "placements": [
       {
         "after_paragraph": 4,
@@ -83,21 +161,107 @@
       }
     ]
   },
-  "conflicts/conflict--conservation-of-cofitness-modules-across-genomes-and-organisms--daff4d3a.md": {
+  "conflicts/conflict--condition-specific-gene-phenotypes-and-functional-annotation-yield--b6b0e449.md": {
     "csv_flags": [],
-    "page_hash": "c3d21c5076e13ef5",
+    "page_hash": "adaa82c58dbc6fe8",
+    "placements": []
+  },
+  "conflicts/conflict--conservation-of-amino-acid-biosynthesis-pathways-across-bacteria--564c8702.md": {
+    "csv_flags": [],
+    "page_hash": "011921a17571d401",
     "placements": [
       {
         "after_paragraph": 4,
+        "caption": "Pathway completeness visualization",
+        "file": "figures/pathway_completeness.png",
+        "project": "essential_metabolome"
+      }
+    ]
+  },
+  "conflicts/conflict--conservation-of-cofitness-modules-across-genomes-and-organisms--0160b907.md": {
+    "csv_flags": [],
+    "page_hash": "11bf9be76cfefeab",
+    "placements": [
+      {
+        "after_paragraph": 4,
+        "caption": "Family Breadth vs Conservation",
+        "file": "figures/family_breadth_vs_conservation.png",
+        "project": "module_conservation"
+      }
+    ]
+  },
+  "conflicts/conflict--conservation-of-cofitness-modules-across-genomes-and-organisms--8450d844.md": {
+    "csv_flags": [],
+    "page_hash": "c7fdaf9ca1d7af97",
+    "placements": [
+      {
+        "after_paragraph": 6,
         "caption": "Module Co-inheritance",
         "file": "figures/fig5_module_coinheritance.png",
         "project": "cofitness_coinheritance"
       }
     ]
   },
-  "conflicts/conflict--core-versus-accessory-partitioning-of-gene-functions-and-trait-genes--5cc5b57d.md": {
+  "conflicts/conflict--contamination-and-metal-gradients-as-drivers-of-community-functional-potential--a39d0c33.md": {
+    "csv_flags": [
+      "Visualize the coverage-adjusted ENIGMA defense-model results in a side-by-side table of effect estimates, nominal p-values, and global-FDR-adjusted q-values, identifying the test family and coverage-adjustment specification. This is needed to distinguish nominal significance from attenuation after m"
+    ],
+    "page_hash": "7d15acc172d09d6c",
+    "placements": []
+  },
+  "conflicts/conflict--contamination-and-metal-gradients-as-drivers-of-community-functional-potential--fe822885.md": {
     "csv_flags": [],
-    "page_hash": "cf74b3af043050c6",
+    "page_hash": "9744aa67badfb095",
+    "placements": [
+      {
+        "after_paragraph": 6,
+        "caption": "Confirmatory defense score vs contamination index by mapping mode",
+        "file": "figures/confirmatory_defense_vs_contamination.png",
+        "project": "enigma_contamination_functional_potential"
+      }
+    ]
+  },
+  "conflicts/conflict--core-genome-enrichment-of-metal-stress-fitness-genes--a11a1fa9.md": {
+    "csv_flags": [],
+    "page_hash": "2682f255a25c5022",
+    "placements": [
+      {
+        "after_paragraph": 3,
+        "caption": "Core genome percentage for genes important under each condition class, with baseline",
+        "file": "figures/fig_conservation_by_condition_class.png",
+        "project": "field_vs_lab_fitness"
+      }
+    ]
+  },
+  "conflicts/conflict--core-versus-accessory-partitioning-of-gene-functions-and-trait-genes--2d110151.md": {
+    "csv_flags": [],
+    "page_hash": "07817e4c2ba5b22e",
+    "placements": [
+      {
+        "after_paragraph": 6,
+        "caption": "Core genome fraction by metal",
+        "file": "figures/core_fraction_by_metal.png",
+        "project": "metal_fitness_atlas"
+      }
+    ]
+  },
+  "conflicts/conflict--core-versus-accessory-partitioning-of-gene-functions-and-trait-genes--5f3dc1c8.md": {
+    "csv_flags": [],
+    "page_hash": "0e19063bc98cae0e",
+    "placements": [
+      {
+        "after_paragraph": 6,
+        "caption": "Core/auxiliary/singleton fractions per PGP gene (genome-wide baseline: 46.8% core)",
+        "file": "figures/pgp_core_accessory_pie.png",
+        "project": "pgp_pangenome_ecology"
+      }
+    ]
+  },
+  "conflicts/conflict--core-versus-accessory-partitioning-of-gene-functions-and-trait-genes--c067364c.md": {
+    "csv_flags": [
+      "Visualize phaC core/accessory status among the 311 discordant species, highlighting the reported 60.1% accessory share and explicitly labeling the denominator. No candidate shows this central evidence for Side B; keep it distinct from the PGP species denominator rather than implying directly compara"
+    ],
+    "page_hash": "927189ea5adecc55",
     "placements": [
       {
         "after_paragraph": 4,
@@ -107,112 +271,237 @@
       }
     ]
   },
-  "conflicts/conflict--cross-cohort-portability-and-batch-dominance-in-microbiome-and-metabolomic-stratification--9b9f6f4e.md": {
+  "conflicts/conflict--cross-cohort-portability-and-batch-dominance-in-microbiome-and-metabolomic-stratification--12aab51b.md": {
     "csv_flags": [
-      "Visualize the opposing polyamine associations side by side: pathway 06_polyamine_urea CD-DOWN (OR=0.42) versus metabolomic polyamines CD-UP (OR=14.6), clearly labeling production capacity versus steady-state pool size and the distinct assays. No candidate figure shows this central quantitative tensi"
+      "Visualize a candidate-level comparison of the 18 repaired E1 candidates and 51 Tier-A candidates, showing set overlap, each of the three filter outcomes, and cohort-specific CD direction. This is needed to determine whether zero passing all filters and 45/51 CD\u2191 in both cohorts reflect different can"
     ],
-    "page_hash": "b2ecbc1b109e9251",
+    "page_hash": "e315b7fc152e0718",
     "placements": []
   },
-  "conflicts/conflict--environment-dependent-resistance-mechanism-composition--2c5e72a8.md": {
+  "conflicts/conflict--cross-cohort-portability-and-batch-dominance-in-microbiome-and-metabolomic-stratification--19f68284.md": {
     "csv_flags": [
-      "Create a source-by-source comparison table of the conflicting efflux and target-modification shares, retaining environment labels, exact percentages or ranges, and efflux \u03b7\u00b2 values. Distinguish the report table, narrative, summary line, and discoveries digest; the available mechanism-composition fig"
+      "Visualize the ecotype evidence in a compact comparison table: permutation p = 0.000 for divergence, 48.9 % cross-method agreement, and bootstrap ARI = 0.16 against the > 0.30 criterion, with external replication marked absent. Distinguish target-set divergence from assignment stability; the candidat"
     ],
-    "page_hash": "255bd5894170f0e6",
+    "page_hash": "40eeaec845814980",
     "placements": []
   },
-  "conflicts/conflict--environmental-enrichment-of-plant-growth-promoting-genes-in-soil-and-rhizosphere--0aad5f55.md": {
+  "conflicts/conflict--cross-cohort-portability-and-batch-dominance-in-microbiome-and-metabolomic-stratification--873f92a1.md": {
     "csv_flags": [
-      "Create a labeled comparison table of nifH in soil (OR 0.60) versus the nitrogen-fixation category in plant-associated genomes (OR 2.71), alongside raw versus phylum-controlled ipdC results. Explicitly identify each contrast, tested unit, and adjustment; these non-equivalent tests and the ipdC signif"
+      "Visualize per-theme HMP2\u2013Franzosa effect-direction concordance against a stated chance null alongside pooled-panel cluster membership by cohort and LOSO ARI (0.000), to distinguish single-theme replication from failed multivariate portability; none of the candidate figures covers this comparison."
     ],
-    "page_hash": "824b9a0a3b41a9ef",
+    "page_hash": "dbc203c0712b1571",
+    "placements": []
+  },
+  "conflicts/conflict--cross-organism-fitness-concordance-of-dark-gene-orthologs--96e36db8.md": {
+    "csv_flags": [
+      "Visualize the dark-versus-annotated cross-organism fitness concordance distributions for the 65 tested ortholog groups, with group counts and an estimated difference with confidence interval (reported p=0.17). Label truly dark membership to expose its representation. No candidate directly shows the "
+    ],
+    "page_hash": "e8ca131c827ff609",
+    "placements": []
+  },
+  "conflicts/conflict--dual-nature-plant-associated-bacteria-and-the-validity-of-marker-based-cohorts--c0376389.md": {
+    "csv_flags": [
+      "Visualize the NB07 composite dual-nature rate (25.2%) and refined-panel rate among plant-associated species (78.7%) in a comparison table that explicitly labels each classification scheme and population. No candidate covers this central quantitative contrast; avoid implying matched populations or at"
+    ],
+    "page_hash": "7a6d258b941d93d6",
+    "placements": []
+  },
+  "conflicts/conflict--ecological-memory-and-historical-contingency-in-serially-passaged-communities--7339b14d.md": {
+    "csv_flags": [],
+    "page_hash": "ca11de385d9e03de",
     "placements": [
       {
-        "after_paragraph": 3,
-        "caption": "Environmental enrichment of PGP genes: prevalence comparison and log2 odds ratios",
-        "file": "figures/env_enrichment_barplot.png",
-        "project": "pgp_pangenome_ecology"
+        "after_paragraph": 6,
+        "caption": "16S ecological memory PCoA",
+        "file": "figures/16S_ecological_memory_pcoa.png",
+        "project": "lignin_community_enrichment"
       }
     ]
   },
-  "conflicts/conflict--environmental-structuring-of-antimicrobial-resistance-gene-content--e8c6f0c6.md": {
-    "csv_flags": [
-      "Visualize the two reports' environment-level summaries in separate, clearly labeled panels: medians of 5 versus 2 (2.5\u00d7) and reported clusters per species of 10.6 versus 3.0\u20134.6 (2.7\u00d7). No candidate covers the second comparison; keeping statistics and comparison groups distinct is essential to under"
-    ],
-    "page_hash": "9d3fbdf7fbd67231",
+  "conflicts/conflict--environmental-structuring-of-prophage-gene-modules-beyond-host-phylogeny--d4226863.md": {
+    "csv_flags": [],
+    "page_hash": "9c1059acf72f49f4",
     "placements": [
       {
-        "after_paragraph": 3,
-        "caption": "AMR diversity by environment",
-        "file": "figures/h1_amr_by_environment.png",
-        "project": "amr_environmental_resistome"
+        "after_paragraph": 6,
+        "caption": "Genome size confound analysis: size distributions (left), size vs niche breadth colored by PHB status (center), and PHB enrichment by environment within genome size quartiles (right)",
+        "file": "figures/genome_size_confound.png",
+        "project": "phb_granule_ecology"
       }
     ]
   },
-  "conflicts/conflict--environmental-versus-phylogenetic-drivers-of-gene-content--3f19e23b.md": {
-    "csv_flags": [
-      "Visualize embedding-derived niche breadth versus pathway completeness with a scatterplot and the reported r=0.392; no candidate shows the quantitative evidence for Side B. Keep its response variable and species set explicit so it is not mistaken for a direct comparison with the gene-content partial "
-    ],
-    "page_hash": "09703f355c0386aa",
+  "conflicts/conflict--environmental-structuring-of-prophage-gene-modules-beyond-host-phylogeny--e392596f.md": {
+    "csv_flags": [],
+    "page_hash": "fadfb331071c11c2",
     "placements": [
       {
-        "after_paragraph": 3,
-        "caption": "Partial correlations by species group",
-        "file": "figures/partial_corr_by_group.png",
+        "after_paragraph": 4,
+        "caption": "Variance partitioning and module prevalence by environment",
+        "file": "figures/variance_partitioning.png",
+        "project": "prophage_ecology"
+      }
+    ]
+  },
+  "conflicts/conflict--environmental-versus-phylogenetic-drivers-of-gene-content--03cf7e59.md": {
+    "csv_flags": [],
+    "page_hash": "a96a3731da7f1705",
+    "placements": [
+      {
+        "after_paragraph": 6,
+        "caption": "Continuous analysis: fraction environmental vs partial correlation",
+        "file": "figures/frac_env_vs_partial_corr.png",
         "project": "ecotype_env_reanalysis"
       }
     ]
   },
-  "conflicts/conflict--gene-loss-and-black-queen-hypothesis-tests--59d3cb46.md": {
+  "conflicts/conflict--environmental-versus-phylogenetic-drivers-of-gene-content--1093d87e.md": {
     "csv_flags": [],
-    "page_hash": "320a6446f93e617c",
+    "page_hash": "e8d599cd9adeae13",
+    "placements": []
+  },
+  "conflicts/conflict--environmental-versus-phylogenetic-drivers-of-gene-content--1df09257.md": {
+    "csv_flags": [
+      "Visualize the species-level partial correlations for environment and phylogeny (reported medians 0.0025 and 0.0143), alongside a separate panel of within-family AMR environment-test results across 141 families, identifying the 20 with effects. These are the two key quantitative evidence sides; none "
+    ],
+    "page_hash": "a93f200bd4fa3796",
+    "placements": []
+  },
+  "conflicts/conflict--environmental-versus-phylogenetic-drivers-of-gene-content--ce1800f0.md": {
+    "csv_flags": [],
+    "page_hash": "90b3159072ad74ca",
+    "placements": []
+  },
+  "conflicts/conflict--function-prediction-for-uncharacterized-genes-by-guilt-by-association-and-ortholog-transfer--4236116d.md": {
+    "csv_flags": [],
+    "page_hash": "ee0c32aea2a3316a",
     "placements": [
       {
         "after_paragraph": 4,
-        "caption": "Pangenome openness vs latent capability rate",
-        "file": "figures/nb04_openness_scatter.png",
-        "project": "metabolic_capability_dependency"
+        "caption": "Strict benchmarking: precision and coverage by method",
+        "file": "figures/benchmark_strict.png",
+        "project": "fitness_modules"
       }
     ]
   },
-  "conflicts/conflict--genome-encoded-metal-resistance-repertoire-versus-phenotype-as-predictor-of-metal-tolerance--36943839.md": {
+  "conflicts/conflict--functional-redundancy-versus-complementarity-among-co-occurring-genera--dd89408f.md": {
+    "csv_flags": [
+      "Visualize the original d=-7.54 and corrected |d| \u2248 0.4 side by side, labeling the permutation-mean versus raw pair-level SD denominators; this magnitude discrepancy is the page's central quantitative claim and none of the candidate figures covers it."
+    ],
+    "page_hash": "d939361eacda3313",
+    "placements": []
+  },
+  "conflicts/conflict--gene-fitness-importance-as-a-predictor-of-pangenome-conservation--058dc0f9.md": {
     "csv_flags": [],
-    "page_hash": "0f2e2ef0e24e8af2",
+    "page_hash": "ab4a86778b00c391",
+    "placements": []
+  },
+  "conflicts/conflict--gene-fitness-importance-as-a-predictor-of-pangenome-conservation--9ddbf07a.md": {
+    "csv_flags": [],
+    "page_hash": "db693642e96c3cfb",
+    "placements": [
+      {
+        "after_paragraph": 6,
+        "caption": "Box plot comparing core vs accessory AMR gene fitness",
+        "file": "figures/h3_core_vs_accessory.png",
+        "project": "amr_fitness_cost"
+      }
+    ]
+  },
+  "conflicts/conflict--gene-fitness-importance-as-a-predictor-of-pangenome-conservation--ab3ed898.md": {
+    "csv_flags": [],
+    "page_hash": "7d0a8d1ec6547188",
+    "placements": [
+      {
+        "after_paragraph": 7,
+        "caption": "Fitness-Conservation Gradient",
+        "file": "figures/fitness_conservation_gradient.png",
+        "project": "conservation_fitness_synthesis"
+      }
+    ]
+  },
+  "conflicts/conflict--genome-encoded-metal-resistance-repertoire-versus-phenotype-as-predictor-of-metal-tolerance--228a1c60.md": {
+    "csv_flags": [],
+    "page_hash": "a160305b025f75eb",
+    "placements": []
+  },
+  "conflicts/conflict--genome-encoded-metal-resistance-repertoire-versus-phenotype-as-predictor-of-metal-tolerance--b6baa6e7.md": {
+    "csv_flags": [],
+    "page_hash": "f924d808c4b17065",
+    "placements": [
+      {
+        "after_paragraph": 6,
+        "caption": "PGLS forest plot: all simple models + multi-predictor",
+        "file": "figures/fig2_pgls_forest.png",
+        "project": "microbeatlas_metal_ecology"
+      }
+    ]
+  },
+  "conflicts/conflict--genome-gc-content-as-an-ecological-signal--783cf1e1.md": {
+    "csv_flags": [],
+    "page_hash": "49e5b82d436a6fc4",
+    "placements": []
+  },
+  "conflicts/conflict--genome-sampling-depth-genome-size-and-phylogeny-as-confounders-of-gene-content-and-pangenome-associations--97db0322.md": {
+    "csv_flags": [
+      "Visualize the unadjusted and covariate-adjusted associations side by side for each project, labeling the predictor, openness measure, species set, and covariates. Highlight CAZyme density\u2013cloud fraction adjusted \u03c1 = 0.101 (genome size and genome count) versus pathway\u2013openness adjusted rho=0.530 (gen"
+    ],
+    "page_hash": "6df8afd06e961dcb",
+    "placements": []
+  },
+  "conflicts/conflict--genome-sampling-depth-genome-size-and-phylogeny-as-confounders-of-gene-content-and-pangenome-associations--bf17931f.md": {
+    "csv_flags": [],
+    "page_hash": "983ad961a1182898",
+    "placements": []
+  },
+  "conflicts/conflict--genome-sampling-depth-genome-size-and-phylogeny-as-confounders-of-gene-content-and-pangenome-associations--d09d2da1.md": {
+    "csv_flags": [],
+    "page_hash": "ffebfa6f9a7f9164",
     "placements": [
       {
         "after_paragraph": 4,
-        "caption": "Model comparison",
-        "file": "figures/model_comparison.png",
-        "project": "bacdive_phenotype_metal_tolerance"
+        "caption": "Genome size confound analysis: size distributions (left), size vs niche breadth colored by PHB status (center), and PHB enrichment by environment within genome size quartiles (right)",
+        "file": "figures/genome_size_confound.png",
+        "project": "phb_granule_ecology"
       }
     ]
   },
-  "conflicts/conflict--genome-streamlining-and-genome-size-in-ecological-specialists--d368c777.md": {
-    "csv_flags": [
-      "Visualize genome size against niche breadth across genera alongside the deep-clay versus soil Bacillota_B genome-size comparison, retaining taxonomic scale and sample sizes; none of the candidate captions explicitly shows the opposing genome-size results central to this conflict.",
-      "Plot the coreness-matched null distribution of metal-gene \u03b2 with the observed \u03b2 (emp_p = 0.298), alongside the reported 30\u201360% gap from housekeeping genes; the supplied candidates do not explicitly show these distinct comparisons, which are needed to understand the null-versus-content tension."
-    ],
-    "page_hash": "e2d89f2809775b1f",
-    "placements": []
-  },
-  "conflicts/conflict--gut-microbiome-ecotype-stability-and-cross-study-reproducibility--54262c04.md": {
-    "csv_flags": [
-      "Visualize bootstrap ARI (0.13\u20130.17) alongside study-specific LOSO ARI (mean 0.113, range 0.000\u20130.282) to expose study-dependent instability; none of the candidates covers this comparison.",
-      "Create an evidence table separating framework agreement (48.9%), operational Tier-A HMP2 sign-concordance (88.2%), leakage-check Jaccard overlap (E1 0.230, E3 0.064), and candidate-list shrinkage (33 to 3), with candidate sets and denominators stated. This is needed to assess whether the apparently "
-    ],
-    "page_hash": "b0df9033d9ce6ad9",
-    "placements": []
-  },
-  "conflicts/conflict--horizontal-gene-transfer-inference-metrics-and-control-class-calibration--17c57e0a.md": {
-    "csv_flags": [
-      "Visualize the HGT control-class calibration in two separate panels: reported recent-to-ancient gain ratios (CRISPR-Cas 24.5\u00d7, strict housekeeping ~1\u00d7 in prose versus 2.3\u20136.4 in the atlas table), and Cohen's d at UniRef50 (0.15) versus KO (0.665\u20133.558), with the pre-registered d \u2265 0.3 threshold only "
-    ],
-    "page_hash": "3f0f78e59f467c0c",
-    "placements": []
-  },
-  "conflicts/conflict--intrinsic-versus-acquired-resistance-gene-conservation--ff874151.md": {
+  "conflicts/conflict--genome-sampling-depth-genome-size-and-phylogeny-as-confounders-of-gene-content-and-pangenome-associations--dceb46d0.md": {
     "csv_flags": [],
-    "page_hash": "f507b7444dda485f",
+    "page_hash": "fbb7e889641f8493",
+    "placements": []
+  },
+  "conflicts/conflict--horizontal-gene-transfer-and-mobile-elements-as-a-source-of-novel-and-dark-genes--adf411e3.md": {
+    "csv_flags": [],
+    "page_hash": "4de02da21affa6b8",
+    "placements": [
+      {
+        "after_paragraph": 6,
+        "caption": "Phylogenetic signal showing Mantel r distribution, core vs non-core, and signal vs diversity",
+        "file": "figures/nb04_phylogenetic_signal.png",
+        "project": "amr_strain_variation"
+      }
+    ]
+  },
+  "conflicts/conflict--horizontal-transfer-signatures-of-metal-resistance-genes--716ef285.md": {
+    "csv_flags": [],
+    "page_hash": "9f366b936865ce2c",
+    "placements": []
+  },
+  "conflicts/conflict--horizontal-transfer-signatures-of-metal-resistance-genes--f1c319b2.md": {
+    "csv_flags": [],
+    "page_hash": "788e987c66350ccf",
+    "placements": [
+      {
+        "after_paragraph": 4,
+        "caption": "Functional category forest plot",
+        "file": "figures/03_category_forest_plot.png",
+        "project": "comprehensive_metal_ecology"
+      }
+    ]
+  },
+  "conflicts/conflict--intrinsic-versus-acquired-resistance-gene-conservation--a23b37dc.md": {
+    "csv_flags": [],
+    "page_hash": "80d4f1255d7469ce",
     "placements": [
       {
         "after_paragraph": 4,
@@ -222,44 +511,141 @@
       }
     ]
   },
-  "conflicts/conflict--latent-metabolic-capability-versus-fitness-dependency--199fd6c8.md": {
+  "conflicts/conflict--intrinsic-versus-acquired-resistance-gene-conservation--b3b713ce.md": {
     "csv_flags": [],
-    "page_hash": "ce49dde22ca7e932",
+    "page_hash": "abe00190cc1b6665",
     "placements": [
       {
-        "after_paragraph": 4,
-        "caption": "Condition-type shifts",
-        "file": "figures/fig5_condition_type_shifts.png",
-        "project": "pathway_capability_dependency"
-      }
-    ]
-  },
-  "conflicts/conflict--metal-tolerance-determinants-and-shared-stress-confounding--ad08f7a4.md": {
-    "csv_flags": [
-      "Visualize pooled and taxonomic-class-stratified urease\u2013nickel tolerance effects, with sample sizes and uncertainty, to show whether the pooled association disappears within lineages; the supplied candidates do not explicitly cover this confounding comparison."
-    ],
-    "page_hash": "c73ae736fdd02e31",
-    "placements": [
-      {
-        "after_paragraph": 10,
-        "caption": "Functional comparison",
-        "file": "figures/functional_comparison.png",
+        "after_paragraph": 6,
+        "caption": "Conservation by specificity",
+        "file": "figures/conservation_by_specificity.png",
         "project": "metal_specificity"
       }
     ]
   },
-  "conflicts/conflict--multi-criterion-design-of-protective-microbiome-formulations--0ac33ecb.md": {
+  "conflicts/conflict--intrinsic-versus-acquired-resistance-gene-conservation--ed42b380.md": {
+    "csv_flags": [],
+    "page_hash": "879c97946efa29c8",
+    "placements": [
+      {
+        "after_paragraph": 6,
+        "caption": "Core genome percentage for genes important under each condition class, with baseline",
+        "file": "figures/fig_conservation_by_condition_class.png",
+        "project": "field_vs_lab_fitness"
+      }
+    ]
+  },
+  "conflicts/conflict--iron-and-sulfate-reduction-signatures-in-clay-subsurface-porewater-versus-rock-attached-communities--038b1ca6.md": {
     "csv_flags": [
-      "Visualize the k=2 versus k=3 formulation trade-off in a side-by-side table or paired chart: niche coverage (18% versus 100%) and engraftability (0.820 versus 0.140). This is the central quantitative tension; none of the candidate figures depicts it."
+      "Visualize shallow versus deep IR prevalence before and after detector correction (original: 50% versus 11%; corrected: 40% versus 55.6%), explicitly marking the corrected comparison as nonsignificant. No candidate explicitly shows this detector-dependent reversal, which is the central conflict."
     ],
-    "page_hash": "2836c487994208be",
+    "page_hash": "d5c7fee4ac4c77ca",
+    "placements": [
+      {
+        "after_paragraph": 7,
+        "caption": "SR vs IR signature by cohort",
+        "file": "figures/h3_porewater_vs_rock.png",
+        "project": "clay_confined_subsurface"
+      }
+    ]
+  },
+  "conflicts/conflict--iron-and-sulfate-reduction-signatures-in-clay-subsurface-porewater-versus-rock-attached-communities--e94338fa.md": {
+    "csv_flags": [],
+    "page_hash": "4d06ad4d64848fbe",
     "placements": []
   },
-  "conflicts/conflict--pangenome-openness-and-its-correlates--472ee9fe.md": {
+  "conflicts/conflict--lineage-novelty-and-reference-database-culture-bias-across-environmental-gradients--411c3cb9.md": {
+    "csv_flags": [],
+    "page_hash": "208fed62a652bd5b",
+    "placements": [
+      {
+        "after_paragraph": 6,
+        "caption": "NEON soil novelty vs pH",
+        "file": "figures/02_novelty_vs_ph.png",
+        "project": "neon_mag_functional_discovery"
+      }
+    ]
+  },
+  "conflicts/conflict--linking-exometabolic-phenotypes-to-pangenome-gene-content--f9e46699.md": {
+    "csv_flags": [],
+    "page_hash": "65135a53c925cf47",
+    "placements": [
+      {
+        "after_paragraph": 4,
+        "caption": "Pangenome Openness vs Effects",
+        "file": "figures/pangenome_vs_effects.png",
+        "project": "pangenome_openness"
+      }
+    ]
+  },
+  "conflicts/conflict--metabolic-guild-co-occurrence-and-redox-driven-segregation--32c8a8d4.md": {
+    "csv_flags": [],
+    "page_hash": "15f6dac9c306f151",
+    "placements": []
+  },
+  "conflicts/conflict--metabolic-versatility-oxygen-tolerance-and-metal-tolerance--368b8f7c.md": {
+    "csv_flags": [],
+    "page_hash": "2c4b4462bfc92628",
+    "placements": [
+      {
+        "after_paragraph": 4,
+        "caption": "Univariate effect sizes",
+        "file": "figures/univariate_effect_sizes.png",
+        "project": "bacdive_phenotype_metal_tolerance"
+      }
+    ]
+  },
+  "conflicts/conflict--metal-gene-density-and-ecological-niche-breadth--bf98df82.md": {
+    "csv_flags": [],
+    "page_hash": "16940116ecabea86",
+    "placements": [
+      {
+        "after_paragraph": 4,
+        "caption": "Primary PGLS scatter: metal-gene density vs Levins' niche breadth",
+        "file": "figures/01_pgls_primary_scatter.png",
+        "project": "comprehensive_metal_ecology"
+      }
+    ]
+  },
+  "conflicts/conflict--metal-resistance-co-occurrence-with-mobile-gene-transfer-hubs--8a4221e1.md": {
+    "csv_flags": [],
+    "page_hash": "6413bdb5f7dc9d14",
+    "placements": [
+      {
+        "after_paragraph": 6,
+        "caption": "Primary PGLS scatter: metal-gene density vs Levins' niche breadth",
+        "file": "figures/01_pgls_primary_scatter.png",
+        "project": "comprehensive_metal_ecology"
+      }
+    ]
+  },
+  "conflicts/conflict--metal-resistance-genes-within-amr-catalogs--4bae210d.md": {
+    "csv_flags": [],
+    "page_hash": "a673570b8aa8a7e6",
+    "placements": [
+      {
+        "after_paragraph": 7,
+        "caption": "Functional category forest plot",
+        "file": "figures/03_category_forest_plot.png",
+        "project": "comprehensive_metal_ecology"
+      }
+    ]
+  },
+  "conflicts/conflict--ontology-versus-name-pattern-categorization-in-pathway-enrichment-tests--485b4714.md": {
     "csv_flags": [
-      "Create a cross-report comparison table of openness correlations (AMR pooled and within phyla, AMR variability, pathway variability, niche breadth, PGP richness, and genome-count confounding), preserving reported coefficients and identifying openness definitions, datasets, and adjustment variables. N"
+      "Visualize the reported coverage counts side by side: 357/409 entries with class data (discoveries) versus 514/575 categorized pathways and the separately reported 90 % of 575 (ibd_phage_targeting). Explicitly label the differing denominators and unresolved pathway-set/coverage definitions; this comp"
     ],
-    "page_hash": "25d8fd5090db1a2e",
+    "page_hash": "a14adc57ab03c7d5",
+    "placements": []
+  },
+  "conflicts/conflict--ontology-versus-name-pattern-categorization-in-pathway-enrichment-tests--d9c2aa63.md": {
+    "csv_flags": [],
+    "page_hash": "c90f1b489aabae59",
+    "placements": []
+  },
+  "conflicts/conflict--pangenome-openness-and-its-correlates--18df8a62.md": {
+    "csv_flags": [],
+    "page_hash": "3b6daef6870c2368",
     "placements": [
       {
         "after_paragraph": 4,
@@ -269,30 +655,108 @@
       }
     ]
   },
-  "conflicts/conflict--pathobiont-target-prioritization-for-ibd-phage-therapy--c44f44dc.md": {
+  "conflicts/conflict--pangenome-openness-and-its-correlates--19eeff7c.md": {
     "csv_flags": [
-      "Visualize NB05 candidate scores alongside reported phage-availability categories to show the score\u2013availability mismatch, and separately show per-ecotype repair pass counts (E3: 3/15; E1: 0/18). The available figure captions do not establish coverage of these key quantitative claims; do not imply a "
+      "Visualize unadjusted and genome-count-adjusted pathway\u2013openness and CAZyme\u2013openness correlations side by side, with sample sizes and uncertainty where available. None of the candidate captions covers the before/after control comparison central to this conflict; show missing CAZyme effect sizes as un"
     ],
-    "page_hash": "4d2d20aa3c528ee7",
+    "page_hash": "acd46d789cb4ae67",
     "placements": []
   },
-  "conflicts/conflict--phylogenetic-signal-of-gene-content-and-traits--b132d581.md": {
-    "csv_flags": [],
-    "page_hash": "11bc6b6531245b12",
+  "conflicts/conflict--pangenome-openness-and-its-correlates--b79f04f0.md": {
+    "csv_flags": [
+      "Visualize genus-level M22 gains versus pangenome openness and species-level pathway variability versus openness as separate scatterplots, with reported correlation estimates, uncertainty, taxon counts, and covariate handling where available. These are the two central quantitative claims; the candida"
+    ],
+    "page_hash": "1c7f35e023526995",
+    "placements": []
+  },
+  "conflicts/conflict--pangenome-scale-prediction-of-metal-tolerance-from-gene-content--47afc9ec.md": {
+    "csv_flags": [
+      "Visualize repertoire-predicted metal tolerance against measured metal fitness in the validation set, with validation performance and a null baseline, to show the failed validation underlying Side B; no candidate figure covers this comparison."
+    ],
+    "page_hash": "205667d82cce47b2",
     "placements": [
       {
         "after_paragraph": 4,
+        "caption": "Model comparison",
+        "file": "figures/model_comparison.png",
+        "project": "bacdive_phenotype_metal_tolerance"
+      }
+    ]
+  },
+  "conflicts/conflict--pangenome-scale-prediction-of-metal-tolerance-from-gene-content--c09450e9.md": {
+    "csv_flags": [
+      "Visualize normalized gene-content metal scores for bioleaching versus other genera, showing individual genera and group distributions with sample sizes and the reported enrichment test, to assess the null group result alongside high-ranking specialists; no candidate figure covers this comparison."
+    ],
+    "page_hash": "6cb189e9cd4d78b4",
+    "placements": [
+      {
+        "after_paragraph": 4,
+        "caption": "Metal score by environment",
+        "file": "figures/metal_score_by_environment.png",
+        "project": "bacdive_metal_validation"
+      }
+    ]
+  },
+  "conflicts/conflict--paralog-expansion-and-gene-copy-number-constraint--2752a5a1.md": {
+    "csv_flags": [],
+    "page_hash": "df5637d70cdc8dd9",
+    "placements": [
+      {
+        "after_paragraph": 4,
+        "caption": "COG differentiation rates by category, colored by adaptive (red) vs housekeeping (blue) vs other (gray)",
+        "file": "figures/cog_differentiation_rates.png",
+        "project": "ecotype_functional_differentiation"
+      }
+    ]
+  },
+  "conflicts/conflict--phylogenetic-confounding-of-gene-co-occurrence--fe78616e.md": {
+    "csv_flags": [],
+    "page_hash": "5f2c3c439126229d",
+    "placements": [
+      {
+        "after_paragraph": 8,
+        "caption": "Phylogenetic Control",
+        "file": "figures/fig3_phylo_control.png",
+        "project": "cofitness_coinheritance"
+      }
+    ]
+  },
+  "conflicts/conflict--phylogenetic-confounding-of-phenotype-metal-tolerance-associations--b65a3917.md": {
+    "csv_flags": [
+      "Visualize within-class catalase and urease associations alongside pooled associations, and the validation report's within-phylum score deltas with uncertainty and sample sizes. These stratified results are central to assessing Simpson's paradox and the claimed signal beyond phylogeny, but no candida"
+    ],
+    "page_hash": "56dc6ba300977de8",
+    "placements": [
+      {
+        "after_paragraph": 4,
+        "caption": "Model comparison",
+        "file": "figures/model_comparison.png",
+        "project": "bacdive_phenotype_metal_tolerance"
+      }
+    ]
+  },
+  "conflicts/conflict--phylogenetic-signal-of-gene-content-and-traits--2d244a47.md": {
+    "csv_flags": [],
+    "page_hash": "fa914819ae7e6ef9",
+    "placements": []
+  },
+  "conflicts/conflict--phylogenetic-signal-of-gene-content-and-traits--82e746d3.md": {
+    "csv_flags": [],
+    "page_hash": "9f414c06f8cb9f36",
+    "placements": [
+      {
+        "after_paragraph": 6,
         "caption": "Phylogenetic signal showing Mantel r distribution, core vs non-core, and signal vs diversity",
         "file": "figures/nb04_phylogenetic_signal.png",
         "project": "amr_strain_variation"
       }
     ]
   },
-  "conflicts/conflict--phylogenetic-structure-versus-ecological-adaptation-in-gene-content-patterns--0196954d.md": {
+  "conflicts/conflict--phylogenetic-structure-versus-ecological-adaptation-in-gene-content-patterns--0e9fc86a.md": {
     "csv_flags": [
-      "Visualize the fraction of testable species retaining significant GC\u2013isolation-category associations after continuous phylogenetic control (82%), with the testable-species denominator and significance criterion from gc_ecotype_ecology. No candidate covers this key counterpoint; keep it distinct from "
+      "Visualize the within-species GC phylogenetic-control results, showing the 82% of testable species with ecological effects and the tested-species denominator. No candidate covers this central evidence side; keep it distinct from the gene-content correlation summary because the designs and response va"
     ],
-    "page_hash": "884b37b25b315b89",
+    "page_hash": "f5aefac66771309d",
     "placements": [
       {
         "after_paragraph": 4,
@@ -302,57 +766,76 @@
       }
     ]
   },
-  "conflicts/conflict--predictability-of-continuous-growth-kinetics-from-gene-content--88ca39ac.md": {
-    "csv_flags": [],
-    "page_hash": "e762355ec15492d7",
-    "placements": []
-  },
-  "conflicts/conflict--reannotation-lag-versus-genuinely-unannotatable-dark-genes--58fe0e09.md": {
-    "csv_flags": [],
-    "page_hash": "1a2311f68667dac5",
-    "placements": []
-  },
-  "conflicts/conflict--single-metal-dominance-versus-distributed-metal-type-diversity-effects--3e64aa34.md": {
+  "conflicts/conflict--phylogenetic-structure-versus-ecological-adaptation-in-gene-content-patterns--30ebee07.md": {
     "csv_flags": [
-      "Visualize the full and each leave-one-metal-out MicrobeAtlas model alongside the MAG metal-specific tests, with effect estimates, confidence intervals, sample sizes, and significance thresholds. No candidate explicitly covers these central comparisons; distinguish the different test designs so loss "
+      "Visualize plant-association effect sizes before and after phylum-level control, with uncertainty, to show the reported attenuation and persistence; none of the candidate figures shows the controlled comparison."
     ],
-    "page_hash": "c2baa6d35c462fcc",
-    "placements": []
-  },
-  "conflicts/conflict--spark-query-scale-limits-and-notebook-session-constraints-in-lakehouse-analyses--694138ce.md": {
-    "csv_flags": [],
-    "page_hash": "c1e7d752f38a863c",
-    "placements": []
-  },
-  "conflicts/conflict--taxonomic-distribution-of-aromatic-compound-catabolism--e8c99f99.md": {
-    "csv_flags": [],
-    "page_hash": "34dae42c27e9733b",
+    "page_hash": "415cad8f8548db6c",
     "placements": [
       {
         "after_paragraph": 6,
-        "caption": "16S genus bar plot",
-        "file": "figures/16S_genus_barplot.png",
-        "project": "lignin_community_enrichment"
+        "caption": "Pathway completeness heatmap across Pseudomonas species ordered by subgenus and lifestyle",
+        "file": "figures/pathway_heatmap.png",
+        "project": "pseudomonas_carbon_ecology"
       }
     ]
   },
-  "conflicts/conflict--within-species-metabolic-ecotypes-from-pathway-variation--dc402e43.md": {
+  "conflicts/conflict--phylogenetic-structure-versus-ecological-adaptation-in-gene-content-patterns--648de363.md": {
     "csv_flags": [],
-    "page_hash": "20126b0607132f35",
+    "page_hash": "3c31e56aadf58ddc",
+    "placements": []
+  },
+  "conflicts/conflict--production-versus-consumption-coverage-in-exometabolomic-databases--cfb2b1cc.md": {
+    "csv_flags": [],
+    "page_hash": "231f919c5739d214",
+    "placements": []
+  },
+  "conflicts/conflict--pseudomonas-aeruginosa-strain-diversity-and-representativeness-of-reference-strains--aa66437c.md": {
+    "csv_flags": [],
+    "page_hash": "93b258410bfcac87",
+    "placements": []
+  },
+  "conflicts/conflict--small-cohort-and-phylogenetic-confounding-in-lineage-level-comparisons--317a66f8.md": {
+    "csv_flags": [],
+    "page_hash": "8dd35f3d386d2e9a",
+    "placements": []
+  },
+  "conflicts/conflict--substrate-dependent-complex-i-requirement-and-ndh-2-compensation--4ee2cef5.md": {
+    "csv_flags": [],
+    "page_hash": "66317d2f9f3df2b1",
     "placements": [
       {
-        "after_paragraph": 4,
-        "caption": "Ecotype count vs openness",
-        "file": "figures/fig4_ecotype_openness.png",
-        "project": "pathway_capability_dependency"
+        "after_paragraph": 6,
+        "caption": "Complex I fitness: aromatic vs non-aromatic by NDH-2 status",
+        "file": "figures/ndh2_vs_complex_I.png",
+        "project": "respiratory_chain_wiring"
       }
     ]
+  },
+  "conflicts/conflict--support-gene-networks-around-catabolic-pathways--f177e7ee.md": {
+    "csv_flags": [
+      "Visualize a denominator-audit table using the stated 51 total genes and 8 core genes: distinguish total/core (51/8) from support/core ((51\u22128)/8), and compare both with the reported \u201cover 8\u00d7\u201d and \u201c7:1\u201d claims. Explicit count definitions and computed ratios are needed to expose the discrepancy without"
+    ],
+    "page_hash": "9394089f6fbdffd1",
+    "placements": []
+  },
+  "conflicts/conflict--within-species-metabolic-ecotypes-from-pathway-variation--2d6602ca.md": {
+    "csv_flags": [
+      "Visualize the two evidence sets in separate, explicitly labeled panels: 60.5% of species with phylogeny-dominated gene content, and 40 of 108 species (37%) with isolation-source-associated GC content after ANI-cluster control at FDR < 0.05. Include the 59% overlap between environmental definitions a"
+    ],
+    "page_hash": "a1b7c4054f6e987b",
+    "placements": []
+  },
+  "conflicts/conflict--within-species-metabolic-ecotypes-from-pathway-variation--90ebef49.md": {
+    "csv_flags": [],
+    "page_hash": "d0bd8a6cf99661c9",
+    "placements": []
   },
   "summaries/acinetobacter_adp1_explorer__REPORT.md": {
     "csv_flags": [
-      "Visualize gapfilled-reaction counts by growth-prediction outcome (including false negatives and correct predictions), with sample sizes, to assess the reported association between gapfilling burden and prediction reliability."
+      "Visualize gapfilled-reaction counts by growth-prediction outcome (false negatives versus correct predictions), including distributions and sample sizes, to assess the claim that false negatives have higher gap counts and the resulting dependence of prediction reliability on gapfilling."
     ],
-    "page_hash": "e098c1af8b6bb53d",
+    "page_hash": "5fa3fcc4fa8532ee",
     "placements": [
       {
         "after_paragraph": 21,
@@ -369,10 +852,8 @@
     ]
   },
   "summaries/adp1_deletion_phenotypes__REPORT.md": {
-    "csv_flags": [
-      "Visualize deletion-collection coverage bias with a grouped comparison of missing versus present dispensable genes: pangenome-core membership (76.5% vs 93.3%), RAST annotation (91% vs 100%), and KO annotation (49% vs 59%). No candidate shows the conservation and annotation bias underlying the collect"
-    ],
-    "page_hash": "7f6066b13e1d33b0",
+    "csv_flags": [],
+    "page_hash": "1dcb9ab10a335fd2",
     "placements": [
       {
         "after_paragraph": 6,
@@ -382,27 +863,26 @@
       },
       {
         "after_paragraph": 8,
-        "caption": "Silhouette analysis for gene clustering",
-        "file": "figures/silhouette_analysis.png",
+        "caption": "Growth profiles of all 2,034 genes ordered by hierarchical clustering",
+        "file": "figures/gene_heatmap.png",
         "project": "adp1_deletion_phenotypes"
       }
     ]
   },
   "summaries/adp1_triple_essentiality__REPORT.md": {
     "csv_flags": [
-      "Visualize ROC curves or AUC comparisons from data/roc_summary.csv, separated by medium and labeled with gene counts, to show how inverted fitness and proteomics outperform essentiality_fraction relative to the 0.5 chance baseline.",
-      "Visualize knockout-versus-FBA and knockout-versus-RB-TnSeq confusion matrices from data/concordance_summary.csv, with sample sizes and recall/kappa labels, to show moderate FBA agreement versus the very small overlap of TnSeq-essential and knockout-essential genes."
+      "Visualize ROC curves for inverted fitness, essentiality fraction and proteomics, separated by rich and minimal media and labeled with AUC and gene counts; no candidate shows the central contrast between useful continuous predictors and below-chance essentiality fraction."
     ],
-    "page_hash": "26b719e55e67804b",
+    "page_hash": "9a25b8f2a330331c",
     "placements": [
       {
-        "after_paragraph": 8,
+        "after_paragraph": 4,
         "caption": "FBA class vs growth defect contingency table and defect rates",
         "file": "figures/fba_growth_concordance.png",
         "project": "adp1_triple_essentiality"
       },
       {
-        "after_paragraph": 16,
+        "after_paragraph": 7,
         "caption": "RAST functional category enrichment in discordant genes",
         "file": "figures/rast_enrichment_discordant.png",
         "project": "adp1_triple_essentiality"
@@ -411,9 +891,9 @@
   },
   "summaries/alphafold_msa_annotation__REPORT.md": {
     "csv_flags": [
-      "Visualize MSA depth versus domain annotation richness using the 38,051,842 cluster\u2013UniProt pairs (e.g. a density plot), with the reported Spearman correlation and class-stratified binned trends. The available figure does not show this central association; the six core-depth bins also provide mean do"
+      "Visualize mean domain hits and distinct IPR families across MSA-depth bins, stratified by pangenome class, to show the annotation-richness gradient and distinguish within-class trends from the pooled Spearman correlation (\u03c1 = 0.7563). The available figure covers class differences, not this central r"
     ],
-    "page_hash": "cb4aa8a5b2520a75",
+    "page_hash": "1c2eb139d4c0647c",
     "placements": [
       {
         "after_paragraph": 6,
@@ -425,16 +905,16 @@
   },
   "summaries/amr_cofitness_networks__REPORT.md": {
     "csv_flags": [],
-    "page_hash": "10c688c80f56979e",
+    "page_hash": "bedbc62ff0e73471",
     "placements": [
       {
-        "after_paragraph": 18,
+        "after_paragraph": 10,
         "caption": "GO term enrichment in AMR support networks",
         "file": "figures/go_enrichment_interproscan.png",
         "project": "amr_cofitness_networks"
       },
       {
-        "after_paragraph": 30,
+        "after_paragraph": 17,
         "caption": "Jaccard comparison showing organism-specificity",
         "file": "figures/jaccard_go_comparison.png",
         "project": "amr_cofitness_networks"
@@ -443,7 +923,7 @@
   },
   "summaries/amr_environmental_resistome__REPORT.md": {
     "csv_flags": [],
-    "page_hash": "a6cca283f4174bf4",
+    "page_hash": "2e57c64808b54283",
     "placements": [
       {
         "after_paragraph": 4,
@@ -452,7 +932,7 @@
         "project": "amr_environmental_resistome"
       },
       {
-        "after_paragraph": 11,
+        "after_paragraph": 13,
         "caption": "Mechanism composition by environment",
         "file": "figures/h3_mechanism_by_environment.png",
         "project": "amr_environmental_resistome"
@@ -461,7 +941,7 @@
   },
   "summaries/amr_fitness_cost__REPORT.md": {
     "csv_flags": [],
-    "page_hash": "30c05e8ba9e5adbc",
+    "page_hash": "efbf9503f4c3b94a",
     "placements": [
       {
         "after_paragraph": 4,
@@ -479,10 +959,11 @@
   },
   "summaries/amr_pangenome_atlas__REPORT.md": {
     "csv_flags": [
-      "Visualize AMR counts and core fractions by isolation-source category, with sample sizes, and environmental-diversity versus AMR count and core fraction for the 2,684 AlphaEarth-covered species. No candidate covers these central ecological comparisons or correlations; show distributions and metadata ",
-      "Visualize Fitness Browser fitness distributions for AMR versus non-AMR genes and by AMR conservation class, including medians and sample sizes. No candidate covers the fitness-cost claim, whose statistically significant median difference is small."
+      "Visualize AMR counts and core fractions by isolation-source category, with sample sizes and count distributions; this supports the central clinical-versus-environmental contrast while exposing imbalance and within-category variation.",
+      "Plot AlphaEarth environmental diversity against AMR count and AMR core fraction for the 2,684 eligible species; the reported correlations need scatterplots to show spread, outliers and possible confounding.",
+      "Compare AMR and non-AMR fitness distributions, also stratifying AMR by conservation class and mechanism; the very small median differences and large measurement count require distributional context rather than p-values alone."
     ],
-    "page_hash": "f897ff4e8bf994cf",
+    "page_hash": "1f19f68af8a384d9",
     "placements": [
       {
         "after_paragraph": 4,
@@ -491,7 +972,7 @@
         "project": "amr_pangenome_atlas"
       },
       {
-        "after_paragraph": 9,
+        "after_paragraph": 5,
         "caption": "Conservation by AMR mechanism",
         "file": "figures/amr_mechanism_conservation.png",
         "project": "amr_pangenome_atlas"
@@ -500,10 +981,10 @@
   },
   "summaries/amr_strain_variation__REPORT.md": {
     "csv_flags": [
-      "Visualize AMR gene-count distributions by environment under both classifiers, with sample sizes, to support the reported host-associated burden difference and expose unequal coverage.",
-      "Provide the case-study AMR Jaccard UMAPs for K. pneumoniae, S. aureus and S. enterica, colored by ecotype and isolation source (including missing metadata), to assess the claimed visible environmental structuring without implying a confirmed association."
+      "Visualize case-study AMR Jaccard-distance UMAPs for K. pneumoniae, S. aureus and S. enterica, colored by ecotype and isolation environment with missing metadata explicit, to assess the claimed visible environmental structuring without implying a supported association.",
+      "Plot species-level AMR genes per genome by environmental category for both classifiers, including sample sizes and unclassified species, to show the burden distributions underlying the host-associated enrichment and unequal metadata coverage."
     ],
-    "page_hash": "d6b1277a23bb1550",
+    "page_hash": "c8ca7aaaf5603b25",
     "placements": [
       {
         "after_paragraph": 9,
@@ -521,7 +1002,7 @@
   },
   "summaries/annotation_gap_discovery__REPORT.md": {
     "csv_flags": [],
-    "page_hash": "96768a238373ef76",
+    "page_hash": "2be418f4dca013a5",
     "placements": [
       {
         "after_paragraph": 5,
@@ -539,21 +1020,27 @@
   },
   "summaries/aromatic_catabolism_network__REPORT.md": {
     "csv_flags": [
-      "Visualize ortholog-transferred Complex I fitness versus background for each of the 13 conditions, with substrate labels and sample sizes, to show that the largest relative defects occur on non-aromatic acetate and succinate and assess the high-NADH rather than aromatic-specific interpretation."
+      "Visualize the 13-condition Complex I-versus-background fitness comparison, distinguishing aromatic from non-aromatic substrates. The per-condition effects, especially acetate (-1.55) and succinate (-1.39), are essential to understanding why the pooled aromatic comparison does not establish aromatic "
     ],
-    "page_hash": "9ea00bb6723a2275",
+    "page_hash": "7a70a3c15bd05693",
     "placements": [
       {
-        "after_paragraph": 9,
+        "after_paragraph": 10,
         "caption": "Co-fitness heatmap among 51 quinate-specific genes",
         "file": "figures/cofitness_heatmap.png",
+        "project": "aromatic_catabolism_network"
+      },
+      {
+        "after_paragraph": 16,
+        "caption": "Chromosome map of quinate-specific genes",
+        "file": "figures/chromosome_map.png",
         "project": "aromatic_catabolism_network"
       }
     ]
   },
   "summaries/bacdive_metal_validation__REPORT.md": {
     "csv_flags": [],
-    "page_hash": "f0919c41d373fc49",
+    "page_hash": "03589775044f3971",
     "placements": [
       {
         "after_paragraph": 5,
@@ -564,8 +1051,10 @@
     ]
   },
   "summaries/bacdive_phenotype_metal_tolerance__REPORT.md": {
-    "csv_flags": [],
-    "page_hash": "4191a8049fde3918",
+    "csv_flags": [
+      "Visualize pooled versus class-stratified catalase and urease effect sizes, with sample sizes and uncertainty where available, to show the catalase sign reversal and the Actinomycetes-driven urease association; these are key evidence for phylogenetic confounding not covered by the candidate figures."
+    ],
+    "page_hash": "12240dc567bca1fc",
     "placements": [
       {
         "after_paragraph": 7,
@@ -574,7 +1063,7 @@
         "project": "bacdive_phenotype_metal_tolerance"
       },
       {
-        "after_paragraph": 29,
+        "after_paragraph": 25,
         "caption": "Model comparison",
         "file": "figures/model_comparison.png",
         "project": "bacdive_phenotype_metal_tolerance"
@@ -583,10 +1072,10 @@
   },
   "summaries/bacillota_b_subsurface_accessory__REPORT.md": {
     "csv_flags": [],
-    "page_hash": "c0bb081b9e1272a5",
+    "page_hash": "374f9e03735589db",
     "placements": [
       {
-        "after_paragraph": 22,
+        "after_paragraph": 1,
         "caption": "4-panel synthesis figure",
         "file": "figures/summary_figure.png",
         "project": "bacillota_b_subsurface_accessory"
@@ -595,47 +1084,51 @@
   },
   "summaries/berdl_data_atlas__REPORT.md": {
     "csv_flags": [
-      "Visualize theoretical shared-key counts alongside realized project counts for tenant pairs using the bridge and realized-use audit CSVs. A paired heatmap would show the dominant kbase\u2013kescience axis and high-key, zero-use bridges; the candidate tenant-frequency chart does not show pairwise reuse."
+      "Compare shared-key counts and realized project counts by tenant pair using cross_tenant_bridges.csv, realized_use.csv and untapped_bridges.csv; distinguish schema-level opportunity from observed reuse and highlight the five zero-use bridges. Tenant reuse frequency alone does not show this contrast."
     ],
-    "page_hash": "b7b92d359ef676b2",
+    "page_hash": "c2fe34ff8d55d34d",
     "placements": [
       {
-        "after_paragraph": 6,
-        "caption": "Per-entity-class data volume (log scale)",
-        "file": "figures/nb05_volume_by_entity_class.png",
+        "after_paragraph": 8,
+        "caption": "BERIL tenant reuse frequency across 66 audited projects",
+        "file": "figures/nb03_tenant_frequency.png",
         "project": "berdl_data_atlas"
       },
       {
-        "after_paragraph": 9,
-        "caption": "Agency \u00d7 biological topic coverage",
-        "file": "figures/nb01_agency_topic_heatmap.png",
+        "after_paragraph": 12,
+        "caption": "Per-entity-class data volume (log scale)",
+        "file": "figures/nb05_volume_by_entity_class.png",
         "project": "berdl_data_atlas"
       }
     ]
   },
   "summaries/caulobacter_fur_lipida_loss__REPORT.md": {
     "csv_flags": [
-      "Visualize ChvI gene expression in the early versus lipid-A-loss contrasts, with induction thresholds and the disjoint 20 early-only, 10 both-phase and 49 late-only cohorts; this is the quantitative basis of the phase-structure claim, which no specific candidate figure covers.",
-      "Visualize matched transcript and protein log2 changes for canonical Lpt components and lptC2, distinguishing intermediate and wild-type protein baselines and labeling proteins as single-replicate observations; the transcript-only candidate heatmaps cannot convey the key discordance or baseline depen"
+      "Visualize envelope-stress phenotype-bearing rates for Path A (17/32, 53.1%), Path B (9/26, 34.6%) and genome background (1311/3943, 33.25%), with enrichment statistics and the original 10% threshold, to show why only Path A is enriched.",
+      "Visualize paired transcript and protein changes for LptD, LptE and lptC2, distinguishing intermediate-to-rescued from wild-type-to-rescued protein contrasts. This is needed to show transcript\u2013protein discordance and lptC2's partial recovery from an intermediate decrease; label protein measurements a"
     ],
-    "page_hash": "2990c2bafb4ac34c",
+    "page_hash": "4fce9a559f95c86b",
     "placements": [
       {
-        "after_paragraph": 26,
+        "after_paragraph": 13,
         "caption": "Leaden \u0394fur logFC vs our 4584-vs-4580 logFC; concordant_strong in dark blue, buffered set in orange, discordant in red",
         "file": "figures/NB01_fur_signature_scatter.png",
+        "project": "caulobacter_fur_lipida_loss"
+      },
+      {
+        "after_paragraph": 57,
+        "caption": "Sphingolipid biosynthesis cluster heatmap \u2014 flat-to-slightly-decreasing across strain series",
+        "file": "figures/NB04_sphingolipid_locus_heatmap.png",
         "project": "caulobacter_fur_lipida_loss"
       }
     ]
   },
   "summaries/cazyme_pangenome_ecology__REPORT.md": {
-    "csv_flags": [
-      "Plot pangenome cloud fraction against species genome count (n = 9,347 species), alongside the CAZyme-density association before and after genome-size and genome-count controls, to show the dominant sampling confound (\u03c1 = 0.913) and attenuation from \u03c1 = 0.153 to \u03c1 = 0.101."
-    ],
-    "page_hash": "34f465bfde91b818",
+    "csv_flags": [],
+    "page_hash": "3a3e062f2d30a557",
     "placements": [
       {
-        "after_paragraph": 9,
+        "after_paragraph": 6,
         "caption": "Mean CAZy gene count by biome and class",
         "file": "figures/cazy_biome_heatmap.png",
         "project": "cazyme_pangenome_ecology"
@@ -650,13 +1143,13 @@
   },
   "summaries/cf_formulation_design__REPORT.md": {
     "csv_flags": [
-      "Plot metabolic overlap versus PA14 inhibition for the 142-isolate cohort, identifying the strongest positive residuals; show training and cross-validated model performance separately to distinguish partial metabolic prediction from candidate direct antagonism.",
-      "Visualize the k=1\u20135 strict-safe formulations with species membership, niche coverage, inhibition, engraftability and bootstrap composite-score confidence intervals. This is needed to explain the 18% to 100% coverage jump at k=3, overlapping score intervals, and the coverage\u2013engraftability tradeoff b"
+      "Plot weighted metabolic overlap versus PA14 inhibition for the 142-isolate cohort, highlighting candidate direct-antagonist residuals; show training versus cross-validated R\u00b2 to convey the limited predictive power and overfitting.",
+      "Visualize recommended strict-safe formulations by community size (k=1\u20135), comparing niche coverage, mean inhibition and engraftability alongside bootstrap composite-score confidence intervals. This exposes the coverage\u2013engraftability tradeoff and overlapping uncertainty behind the k=2 versus k=3 cho"
     ],
-    "page_hash": "45c4401a1df8408c",
+    "page_hash": "08faaa9fe649b670",
     "placements": [
       {
-        "after_paragraph": 33,
+        "after_paragraph": 29,
         "caption": "PA14 carbon source utilization profile",
         "file": "figures/01_pa14_carbon_profile.png",
         "project": "cf_formulation_design"
@@ -664,20 +1157,17 @@
     ]
   },
   "summaries/clay_confined_subsurface__REPORT.md": {
-    "csv_flags": [
-      "Visualize pooled versus within-Bacillota_B carriage of Wood\u2013Ljungdahl, [NiFe]-hydrogenase, and sulfate-reduction modules, with denominators and adjusted p-values, to show that only sulfate reduction survives phylogenetic control; the cohort-only toolkit figure does not show this distinction.",
-      "Plot original versus corrected iron-reduction marker rates across the three cohorts, labeling the original markers as invalid and the corrected comparisons as nonsignificant (all Fisher p \u2265 0.46). The available SR-versus-IR figure risks perpetuating the withdrawn iron-reduction result."
-    ],
-    "page_hash": "4c5012af6f01b32b",
+    "csv_flags": [],
+    "page_hash": "9ff29681596a19c9",
     "placements": [
       {
-        "after_paragraph": 31,
+        "after_paragraph": 18,
         "caption": "Toolkit score by cohort",
         "file": "figures/h2_toolkit_by_cohort.png",
         "project": "clay_confined_subsurface"
       },
       {
-        "after_paragraph": 35,
+        "after_paragraph": 25,
         "caption": "Self-sufficiency violin",
         "file": "figures/h1_self_sufficiency_violin.png",
         "project": "clay_confined_subsurface"
@@ -686,7 +1176,7 @@
   },
   "summaries/cofitness_coinheritance__REPORT.md": {
     "csv_flags": [],
-    "page_hash": "6525568e6e65b338",
+    "page_hash": "82332afeb8ef9570",
     "placements": [
       {
         "after_paragraph": 6,
@@ -695,7 +1185,7 @@
         "project": "cofitness_coinheritance"
       },
       {
-        "after_paragraph": 16,
+        "after_paragraph": 13,
         "caption": "Module Co-inheritance",
         "file": "figures/fig5_module_coinheritance.png",
         "project": "cofitness_coinheritance"
@@ -704,25 +1194,25 @@
   },
   "summaries/comprehensive_metal_ecology__REPORT.md": {
     "csv_flags": [],
-    "page_hash": "9515edd4708bcdd6",
+    "page_hash": "3e4ae0b9fbc6f8d5",
     "placements": [
       {
-        "after_paragraph": 4,
+        "after_paragraph": 1,
         "caption": "Primary PGLS scatter: metal-gene density vs Levins' niche breadth",
         "file": "figures/01_pgls_primary_scatter.png",
         "project": "comprehensive_metal_ecology"
       },
       {
-        "after_paragraph": 38,
-        "caption": "Functional landscape forest plot",
-        "file": "figures/functional_landscape_forest.png",
+        "after_paragraph": 9,
+        "caption": "Functional category forest plot",
+        "file": "figures/03_category_forest_plot.png",
         "project": "comprehensive_metal_ecology"
       }
     ]
   },
   "summaries/conservation_fitness_synthesis__REPORT.md": {
     "csv_flags": [],
-    "page_hash": "8244a89a7dcbe326",
+    "page_hash": "40dfd8cea5e03a32",
     "placements": [
       {
         "after_paragraph": 4,
@@ -731,7 +1221,7 @@
         "project": "conservation_fitness_synthesis"
       },
       {
-        "after_paragraph": 12,
+        "after_paragraph": 11,
         "caption": "Selection Signature",
         "file": "figures/selection_signature.png",
         "project": "conservation_fitness_synthesis"
@@ -740,7 +1230,7 @@
   },
   "summaries/conservation_vs_fitness__REPORT.md": {
     "csv_flags": [],
-    "page_hash": "c0a4117e0701b4b2",
+    "page_hash": "6357475b7ff4e1c5",
     "placements": [
       {
         "after_paragraph": 8,
@@ -758,7 +1248,7 @@
   },
   "summaries/core_gene_tradeoffs__REPORT.md": {
     "csv_flags": [],
-    "page_hash": "790e4f3624e28d31",
+    "page_hash": "670993472380eccd",
     "placements": [
       {
         "after_paragraph": 5,
@@ -776,16 +1266,16 @@
   },
   "summaries/costly_dispensable_genes__REPORT.md": {
     "csv_flags": [],
-    "page_hash": "908061fe9ca4e42a",
+    "page_hash": "67e574016aaa1abf",
     "placements": [
       {
-        "after_paragraph": 3,
+        "after_paragraph": 5,
         "caption": "SEED top-level category enrichment in costly+dispensable vs costly+conserved",
         "file": "figures/fig_seed_enrichment.png",
         "project": "costly_dispensable_genes"
       },
       {
-        "after_paragraph": 5,
+        "after_paragraph": 8,
         "caption": "Ortholog group breadth and orphan gene fraction by quadrant",
         "file": "figures/fig_ortholog_breadth.png",
         "project": "costly_dispensable_genes"
@@ -794,7 +1284,7 @@
   },
   "summaries/counter_ion_effects__REPORT.md": {
     "csv_flags": [],
-    "page_hash": "81d306568e9edea2",
+    "page_hash": "9f28f8512c8ef013",
     "placements": [
       {
         "after_paragraph": 9,
@@ -812,10 +1302,10 @@
   },
   "summaries/ecotype_analysis__REPORT.md": {
     "csv_flags": [],
-    "page_hash": "57fc65fdbf083d29",
+    "page_hash": "43e096486185da1a",
     "placements": [
       {
-        "after_paragraph": 6,
+        "after_paragraph": 4,
         "caption": "Ecotype correlation summary",
         "file": "figures/ecotype_correlation_summary.png",
         "project": "ecotype_analysis"
@@ -824,7 +1314,7 @@
   },
   "summaries/ecotype_env_reanalysis__REPORT.md": {
     "csv_flags": [],
-    "page_hash": "c1732b37d608a75b",
+    "page_hash": "83915356c07ea28c",
     "placements": [
       {
         "after_paragraph": 5,
@@ -842,10 +1332,10 @@
   },
   "summaries/ecotype_functional_differentiation__REPORT.md": {
     "csv_flags": [],
-    "page_hash": "1d48623522eedc65",
+    "page_hash": "62641a4094c4e4d1",
     "placements": [
       {
-        "after_paragraph": 13,
+        "after_paragraph": 11,
         "caption": "COG differentiation rates by category, colored by adaptive (red) vs housekeeping (blue) vs other (gray)",
         "file": "figures/cog_differentiation_rates.png",
         "project": "ecotype_functional_differentiation"
@@ -859,28 +1349,30 @@
     ]
   },
   "summaries/enigma_carbon_census_1__REPORT.md": {
-    "csv_flags": [],
-    "page_hash": "11c1cea80b229fdc",
+    "csv_flags": [
+      "Visualize callable versus organism-dark physicochemical descriptor distributions (especially Complexity, molecular weight and heavy-atom count), showing all compounds and group sizes; medians alone conceal overlap and the uncertainty from only 9 callable compounds. Treat the contrasts as descriptive"
+    ],
+    "page_hash": "af1b5577711d904f",
     "placements": [
       {
-        "after_paragraph": 25,
-        "caption": "Discovery funnel",
-        "file": "figures/08_funnel.png",
+        "after_paragraph": 51,
+        "caption": "Odds-ratio forest plot",
+        "file": "figures/05b_odds_ratio_forest.png",
         "project": "enigma_carbon_census_1"
       },
       {
-        "after_paragraph": 37,
-        "caption": "Odds-ratio forest plot",
-        "file": "figures/05b_odds_ratio_forest.png",
+        "after_paragraph": 72,
+        "caption": "Phylogenetic order map",
+        "file": "figures/06_phylo_order_map.png",
         "project": "enigma_carbon_census_1"
       }
     ]
   },
   "summaries/enigma_contamination_functional_potential__REPORT.md": {
     "csv_flags": [
-      "Visualize defense-effect estimates and bootstrap confidence intervals across coverage-adjusted and fraction-aware models in both mapping modes, annotated with global FDR q-values, alongside within-fraction null tests. This comparison is needed to show how the exploratory signal depends on model spec"
+      "Visualize exploratory defense-model coefficients and bootstrap 95% CIs by mapping mode for coverage-adjusted and fraction-aware models, with p-values and global FDR q-values annotated. This comparison is central to the specification-dependent positive associations and shows that only the relaxed cov"
     ],
-    "page_hash": "7a6f94f3a4efa87d",
+    "page_hash": "3ea7672998d4cea4",
     "placements": [
       {
         "after_paragraph": 3,
@@ -897,19 +1389,17 @@
     ]
   },
   "summaries/enigma_sso_asv_ecology__REPORT.md": {
-    "csv_flags": [
-      "Visualize groundwater Bray\u2013Curtis dissimilarity distributions for temporal, filter-size and between-well comparisons, alongside PERMANOVA variance explained by well, filter, depth and date, to show the evidence for short-term stability relative to spatial and sampling-fraction differences."
-    ],
-    "page_hash": "cacd2ddba643a525",
+    "csv_flags": [],
+    "page_hash": "15b78e346c31e349",
     "placements": [
       {
-        "after_paragraph": 6,
-        "caption": "Residual analysis and row-separation effects",
-        "file": "figures/residual_analysis.png",
+        "after_paragraph": 8,
+        "caption": "NMDS ordination vs physical grid showing nearest community neighbor",
+        "file": "figures/nmds_vs_grid.png",
         "project": "enigma_sso_asv_ecology"
       },
       {
-        "after_paragraph": 14,
+        "after_paragraph": 19,
         "caption": "Genus-inferred biogeochemical processes across the SSO grid",
         "file": "figures/genus_process_grid.png",
         "project": "enigma_sso_asv_ecology"
@@ -918,34 +1408,34 @@
   },
   "summaries/env_embedding_explorer__REPORT.md": {
     "csv_flags": [],
-    "page_hash": "5e5f3794bbce37ed",
+    "page_hash": "208f9353da52d5a9",
     "placements": [
       {
-        "after_paragraph": 7,
-        "caption": "Geographic distance vs embedding distance stratified by environment group",
-        "file": "figures/geo_vs_embedding_by_env_group.png",
+        "after_paragraph": 5,
+        "caption": "Mean embedding distance increases monotonically with geographic distance",
+        "file": "figures/geo_vs_embedding_binned.png",
         "project": "env_embedding_explorer"
       },
       {
-        "after_paragraph": 22,
-        "caption": "UMAP of AlphaEarth embeddings colored by environment category",
-        "file": "figures/umap_by_env_category.png",
+        "after_paragraph": 6,
+        "caption": "Geographic distance vs embedding distance stratified by environment group",
+        "file": "figures/geo_vs_embedding_by_env_group.png",
         "project": "env_embedding_explorer"
       }
     ]
   },
   "summaries/essential_genome__REPORT.md": {
     "csv_flags": [],
-    "page_hash": "fd295bfac1d68170",
+    "page_hash": "3fa9ba9364dfc5ae",
     "placements": [
       {
-        "after_paragraph": 5,
+        "after_paragraph": 6,
         "caption": "Essential Families Overview",
         "file": "figures/essential_families_overview.png",
         "project": "essential_genome"
       },
       {
-        "after_paragraph": 10,
+        "after_paragraph": 12,
         "caption": "Conservation Architecture",
         "file": "figures/conservation_architecture.png",
         "project": "essential_genome"
@@ -954,7 +1444,7 @@
   },
   "summaries/essential_metabolome__REPORT.md": {
     "csv_flags": [],
-    "page_hash": "4796de6e1ac34ed1",
+    "page_hash": "e84bfe68700daa45",
     "placements": [
       {
         "after_paragraph": 14,
@@ -966,16 +1456,16 @@
   },
   "summaries/euk_in_prok_correlates__REPORT.md": {
     "csv_flags": [],
-    "page_hash": "d058fd6f327e6c69",
+    "page_hash": "86a3a6d808854fa3",
     "placements": [
       {
-        "after_paragraph": 11,
+        "after_paragraph": 13,
         "caption": "Variance partition and predictor importance",
         "file": "figures/fig03_variance_partition.png",
         "project": "euk_in_prok_correlates"
       },
       {
-        "after_paragraph": 15,
+        "after_paragraph": 18,
         "caption": "Eukaryotic fraction by within-study environment",
         "file": "figures/fig04_within_study_env.png",
         "project": "euk_in_prok_correlates"
@@ -983,17 +1473,19 @@
     ]
   },
   "summaries/field_vs_lab_fitness__REPORT.md": {
-    "csv_flags": [],
-    "page_hash": "6ddc025f73af78ff",
+    "csv_flags": [
+      "Plot percent core versus fitness threshold (-3.0, -2.0, -1.5, -1.0) for all six condition classes, with the 76.3% baseline, to show threshold robustness and the lab-antibiotic dip that the single-threshold conservation figure cannot show."
+    ],
+    "page_hash": "0c7237614d45f3dc",
     "placements": [
       {
-        "after_paragraph": 9,
+        "after_paragraph": 7,
         "caption": "Core genome percentage for genes important under each condition class, with baseline",
         "file": "figures/fig_conservation_by_condition_class.png",
         "project": "field_vs_lab_fitness"
       },
       {
-        "after_paragraph": 16,
+        "after_paragraph": 13,
         "caption": "Scatter plot of mean field fitness vs mean lab fitness per gene, colored by core/auxiliary status",
         "file": "figures/fig_field_vs_lab_specificity.png",
         "project": "field_vs_lab_fitness"
@@ -1002,7 +1494,7 @@
   },
   "summaries/fitness_effects_conservation__REPORT.md": {
     "csv_flags": [],
-    "page_hash": "5b229268684aa6fa",
+    "page_hash": "d3aa58044476f935",
     "placements": [
       {
         "after_paragraph": 5,
@@ -1012,63 +1504,63 @@
       },
       {
         "after_paragraph": 10,
-        "caption": "Cost-Benefit Portrait",
-        "file": "figures/cost_benefit_portrait.png",
+        "caption": "Burden Genes by Conservation",
+        "file": "figures/burden_genes_by_conservation.png",
         "project": "fitness_effects_conservation"
       }
     ]
   },
   "summaries/fitness_modules__REPORT.md": {
     "csv_flags": [],
-    "page_hash": "7d5975cb22cba073",
+    "page_hash": "8a3773c251589d0c",
     "placements": [
       {
-        "after_paragraph": 4,
+        "after_paragraph": 5,
         "caption": "Cofitness validation: within-module vs background correlation distributions",
         "file": "figures/validation_summary.png",
         "project": "fitness_modules"
       },
       {
-        "after_paragraph": 10,
-        "caption": "Strict benchmarking: precision and coverage by method",
-        "file": "figures/benchmark_strict.png",
+        "after_paragraph": 15,
+        "caption": "Cross-organism module families: size distribution and taxonomic span",
+        "file": "figures/module_families.png",
         "project": "fitness_modules"
       }
     ]
   },
   "summaries/functional_dark_matter__REPORT.md": {
     "csv_flags": [
-      "Visualize dark-gene counts by pangenome conservation tier and hypothesis status, alongside conservation \u00d7 ignorance priority; none of the candidates covers this central distinction between broadly conserved knowledge gaps and hypothesis-ready genes.",
-      "Plot cumulative priority coverage versus organisms selected for Routes A and B, marking the first 10 organisms and the 95% thresholds, to show the experimental coverage trade-off."
+      "Visualize full-pangenome conservation as ortholog-group counts or shares by taxonomic tier, distinguishing gene-level fallback assignments and the superseded eggNOG classification; this is needed to interpret the claim that 55.9% of dark-gene groups are kingdom-level.",
+      "Plot cumulative coverage versus number of selected organisms for the FB-only and extended covering sets, with their coverage denominators explicit; this would clarify the reported early-coverage gains and why 98.7% extended coverage is not directly comparable to 100% FB-only coverage."
     ],
-    "page_hash": "9cbed91756fd61f6",
+    "page_hash": "e6b4430c38538662",
     "placements": [
       {
-        "after_paragraph": 1,
-        "caption": "Dark gene evidence coverage",
-        "file": "figures/fig03_dark_gene_coverage.png",
+        "after_paragraph": 13,
+        "caption": "Annotation breakdown by organism",
+        "file": "figures/fig01_annotation_breakdown.png",
         "project": "functional_dark_matter"
       },
       {
-        "after_paragraph": 60,
-        "caption": "Domain matching analysis",
-        "file": "figures/fig28_domain_matching.png",
+        "after_paragraph": 20,
+        "caption": "Dark gene evidence coverage",
+        "file": "figures/fig03_dark_gene_coverage.png",
         "project": "functional_dark_matter"
       }
     ]
   },
   "summaries/fw300_metabolic_consistency__REPORT.md": {
     "csv_flags": [],
-    "page_hash": "cf255b3701cd3e86",
+    "page_hash": "3b744ae127cff8e5",
     "placements": [
       {
-        "after_paragraph": 8,
+        "after_paragraph": 5,
         "caption": "Concordance categories and cross-database coverage for 58 WoM-produced metabolites",
         "file": "figures/concordance_summary.png",
         "project": "fw300_metabolic_consistency"
       },
       {
-        "after_paragraph": 16,
+        "after_paragraph": 26,
         "caption": "Consistency heatmap across WoM, Fitness Browser, BacDive, and GapMind",
         "file": "figures/consistency_heatmap.png",
         "project": "fw300_metabolic_consistency"
@@ -1077,16 +1569,16 @@
   },
   "summaries/gene_copy_number_variation__REPORT.md": {
     "csv_flags": [],
-    "page_hash": "d9ab5743bc1dc5f1",
+    "page_hash": "56ce8a2688495487",
     "placements": [
       {
-        "after_paragraph": 7,
+        "after_paragraph": 6,
         "caption": "Species-level rate by COG category",
         "file": "figures/cog_species_rates.png",
         "project": "gene_copy_number_variation"
       },
       {
-        "after_paragraph": 14,
+        "after_paragraph": 13,
         "caption": "Core vs accessory interaction",
         "file": "figures/core_accessory_interaction.png",
         "project": "gene_copy_number_variation"
@@ -1095,47 +1587,34 @@
   },
   "summaries/gene_function_ecological_agora__REPORT.md": {
     "csv_flags": [
-      "Visualize KO acquisition-depth distributions by control class and recent-to-ancient ratios; these central atlas signatures are not covered by the available UniRef50 pilot figures.",
-      "Plot PSII producer and consumer effect sizes across taxonomic ranks, including sample sizes and uncertainty where available, to show the class-only support and reversals obscured by the headline verdict."
+      "Visualize producer and consumer Cohen's d with reported confidence intervals by taxonomic rank for the Mycobacteriaceae mycolic-acid and Cyanobacteria PSII tests, including the mycolic-positive sub-clade recomputation and the d \u2265 0.3 threshold. The headline confirmations depend on rank and sub-clade",
+      "Visualize the Sankoff control-comparison effect sizes at UniRef50 (d=0.146) and strict-class KO resolution (d=0.665\u20133.558), labeling the control pairs and sample sizes. This central amplification claim needs a comparison that makes the changed control definitions explicit; the available score-distri"
     ],
-    "page_hash": "d7c6c8bce05eaa4e",
-    "placements": [
-      {
-        "after_paragraph": 4,
-        "caption": "Per-rank score distributions by control class",
-        "file": "figures/p1a_scores_by_class_per_rank.png",
-        "project": "gene_function_ecological_agora"
-      },
-      {
-        "after_paragraph": 18,
-        "caption": "Bacteroidota PUL position vs other phyla CAZymes per rank",
-        "file": "figures/p1b_bacteroidota_pul_position.png",
-        "project": "gene_function_ecological_agora"
-      }
-    ]
+    "page_hash": "c68fa3f6f8a65b0f",
+    "placements": []
   },
   "summaries/genotype_to_phenotype_enigma__REPORT.md": {
     "csv_flags": [
-      "Visualize genus-blocked holdout AUC by condition class and the per-condition AUC distribution across 343 conditions, marking chance performance and AUC > 0.75. This is the central evidence for which binary growth phenotypes gene content predicts; none of the candidate figures covers model performanc",
-      "Visualize held-out R\u00b2 for mumax, lag and yield for the full KO model and bulk-feature regression, with a zero-performance reference. This directly supports the key contrast between predictable binary growth and unpredicted continuous kinetics, which no candidate figure shows."
+      "Visualize genus-blocked predictive performance: condition-class AUCs with pair counts and a chance reference, alongside held-out R\u00b2 for \u00b5max, lag and yield for KO and bulk-feature models. None of the candidates shows the central contrast between class-dependent binary prediction and failed kinetic p",
+      "Visualize the genus \u00d7 condition-class distribution of high-confidence errors, including cell denominators, to show the concentration underlying the active-learning proposal; no candidate covers this evidence."
     ],
-    "page_hash": "7fc6cc7402c223dc",
+    "page_hash": "0969a799985b56ff",
     "placements": []
   },
   "summaries/harvard_forest_warming__REPORT.md": {
     "csv_flags": [
-      "Visualize treatment R\u00b2 for the paired DNA/RNA subset alongside the direct-only strata, labeling sample sizes, p-values, horizon and incubation status. The paired comparison (11.9% DNA versus 3.2% RNA) changes to comparable direct-only effects (12.7%, 11.4%, 10.0%); this confound-sensitive comparison"
+      "Visualize treatment R\u00b2 for the confounded paired DNA/RNA subset alongside the direct-only DNA \u00d7 mineral, RNA \u00d7 mineral, and RNA \u00d7 organic analyses, labeling sample sizes and p-values. This is the central H1 result: the apparent DNA\u2013RNA imbalance disappears after removing the horizon \u00d7 incubation con"
     ],
-    "page_hash": "79933869df8284c2",
+    "page_hash": "b194f967c8348466",
     "placements": [
       {
-        "after_paragraph": 6,
-        "caption": "Phylum-level relative abundance and warming response",
-        "file": "figures/03_phylum_bars.png",
+        "after_paragraph": 22,
+        "caption": "Spotlight on pmoA/pmoB and glyoxylate cycle in RNA pool",
+        "file": "figures/08_synthesis.png",
         "project": "harvard_forest_warming"
       },
       {
-        "after_paragraph": 21,
+        "after_paragraph": 28,
         "caption": "Per-KO log2 FC scatter: organic vs mineral, with C-cycling KOs highlighted",
         "file": "figures/06_horizon_interaction.png",
         "project": "harvard_forest_warming"
@@ -1144,37 +1623,37 @@
   },
   "summaries/ibd_phage_targeting__REPORT.md": {
     "csv_flags": [
-      "Visualize NB13 cumulative strain coverage versus cocktail size from the set-cover results, marking the five-phage 94.7 % coverage of 188 strains; no candidate shows the quantitative basis or shortfall relative to the \u226595 % target.",
-      "Visualize NB09c paired species\u2013metabolite correlations as a heatmap for SCFAs and primary/secondary bile acids; this is needed to distinguish the unsupported cross-feeding hypothesis from the bile-acid coupling cost that changes target priorities."
+      "Visualize the joint taxonomy\u2013metabolomics CC1 scores by diagnosis and species/metabolite loadings to show the claimed dominant CD axis and its contributors; no candidate covers this evidence.",
+      "Visualize the paired HMP2 species\u2013bile-acid correlations as a substrate/product heatmap to show the contrasting target signatures underlying bile-acid coupling costs; no candidate covers these correlations."
     ],
-    "page_hash": "c4e89725e211c580",
+    "page_hash": "c872dc50efd9bb73",
     "placements": [
       {
-        "after_paragraph": 35,
-        "caption": "NB17 \u2014 Cross-cutting synthesis: target decision matrix + per-patient design map + clinical-translation roadmap",
-        "file": "figures/NB17_synthesis.png",
+        "after_paragraph": 30,
+        "caption": "Ecotype-defining species (mean abundance per ecotype)",
+        "file": "figures/NB01b_ecotype_species_heatmap.png",
         "project": "ibd_phage_targeting"
       },
       {
-        "after_paragraph": 41,
-        "caption": "Ecotype-defining species (mean abundance per ecotype)",
-        "file": "figures/NB01b_ecotype_species_heatmap.png",
+        "after_paragraph": 47,
+        "caption": "NB17 \u2014 Cross-cutting synthesis: target decision matrix + per-patient design map + clinical-translation roadmap",
+        "file": "figures/NB17_synthesis.png",
         "project": "ibd_phage_targeting"
       }
     ]
   },
   "summaries/lab_field_ecology__REPORT.md": {
     "csv_flags": [],
-    "page_hash": "b2d0bc5b5e6224fc",
+    "page_hash": "48e4fc8eb49ad23e",
     "placements": [
       {
-        "after_paragraph": 19,
+        "after_paragraph": 9,
         "caption": "Abundance vs Uranium",
         "file": "figures/fig_abundance_vs_uranium.png",
         "project": "lab_field_ecology"
       },
       {
-        "after_paragraph": 23,
+        "after_paragraph": 12,
         "caption": "Metal Tolerance Score",
         "file": "figures/fig_metal_tolerance_score.png",
         "project": "lab_field_ecology"
@@ -1182,37 +1661,37 @@
     ]
   },
   "summaries/lanthanide_methylotrophy_atlas__REPORT.md": {
-    "csv_flags": [],
-    "page_hash": "e2bb6c991938da2b",
+    "csv_flags": [
+      "Visualize PQQ support categories among xoxF-bearing genomes (complete/partial eggNOG, Bakta-only strong/partial, and neither source), showing counts and percentages to distinguish annotation-source rescue from the unresolved no-PQQ-evidence remainder; these quantitative categories are currently pros"
+    ],
+    "page_hash": "91b4dd94e0e1ecad",
     "placements": [
       {
-        "after_paragraph": 28,
-        "caption": "Phylogenetic-correction strategies \u2014 95% CI comparison",
-        "file": "figures/h1_phylogenetic_validation.png",
+        "after_paragraph": 29,
+        "caption": "xoxF vs mxaF by phylum (log scale)",
+        "file": "figures/xoxF_vs_mxaF_by_phylum.png",
         "project": "lanthanide_methylotrophy_atlas"
       },
       {
-        "after_paragraph": 32,
-        "caption": "xoxF vs mxaF by phylum (log scale)",
-        "file": "figures/xoxF_vs_mxaF_by_phylum.png",
+        "after_paragraph": 51,
+        "caption": "Cassette presence by environment class",
+        "file": "figures/h2_cassette_by_environment.png",
         "project": "lanthanide_methylotrophy_atlas"
       }
     ]
   },
   "summaries/lignin_community_enrichment__REPORT.md": {
-    "csv_flags": [
-      "Visualize observed OTU richness and Shannon diversity across treatment groups for 16S and ITS, with replicate values and marker-specific scales, to show the enrichment-associated diversity collapse and fungal variability not covered by the candidate figures."
-    ],
-    "page_hash": "1096eff15016a0b0",
+    "csv_flags": [],
+    "page_hash": "c091dd825e04f66f",
     "placements": [
       {
-        "after_paragraph": 4,
+        "after_paragraph": 17,
         "caption": "16S genus bar plot",
         "file": "figures/16S_genus_barplot.png",
         "project": "lignin_community_enrichment"
       },
       {
-        "after_paragraph": 8,
+        "after_paragraph": 36,
         "caption": "16S ecological memory PCoA",
         "file": "figures/16S_ecological_memory_pcoa.png",
         "project": "lignin_community_enrichment"
@@ -1221,7 +1700,7 @@
   },
   "summaries/metabolic_capability_dependency__REPORT.md": {
     "csv_flags": [],
-    "page_hash": "736223968d47efca",
+    "page_hash": "0262c5c75848df15",
     "placements": [
       {
         "after_paragraph": 8,
@@ -1230,7 +1709,7 @@
         "project": "metabolic_capability_dependency"
       },
       {
-        "after_paragraph": 14,
+        "after_paragraph": 13,
         "caption": "Pangenome openness vs latent capability rate",
         "file": "figures/nb04_openness_scatter.png",
         "project": "metabolic_capability_dependency"
@@ -1239,10 +1718,16 @@
   },
   "summaries/metal_cross_resistance__REPORT.md": {
     "csv_flags": [
-      "Visualize the three gene tiers with aligned bars for gene counts (1,484 general-stress, 2,306 metal-shared, 4,372 metal-specific) and fully core percentages (57.2%, 50.4%, 45.7%); no candidate covers the tier composition and conservation gradient central to the proposed evolutionary framework."
+      "Visualize the three gene tiers with gene counts and fully core percentages (general stress: 1,484, 57.2%; metal-shared: 2,306, 50.4%; metal-specific: 4,372, 45.7%) to show the tier-size differences and the conservation gradient underlying the evolutionary interpretation; no candidate figure covers t"
     ],
-    "page_hash": "40473be9c60d7729",
+    "page_hash": "15725b8beaafd0ef",
     "placements": [
+      {
+        "after_paragraph": 17,
+        "caption": "Multi-organism panel",
+        "file": "figures/cross_resistance_panel.png",
+        "project": "metal_cross_resistance"
+      },
       {
         "after_paragraph": 23,
         "caption": "Conservation across organisms",
@@ -1253,25 +1738,25 @@
   },
   "summaries/metal_fitness_atlas__REPORT.md": {
     "csv_flags": [],
-    "page_hash": "e0176fe3483ab88b",
+    "page_hash": "d52b8cade22b0d88",
     "placements": [
       {
-        "after_paragraph": 5,
-        "caption": "Per-organism conservation delta",
-        "file": "figures/metal_conservation_by_organism.png",
+        "after_paragraph": 11,
+        "caption": "Core genome fraction by metal",
+        "file": "figures/core_fraction_by_metal.png",
         "project": "metal_fitness_atlas"
       },
       {
-        "after_paragraph": 7,
-        "caption": "Core genome fraction by metal",
-        "file": "figures/core_fraction_by_metal.png",
+        "after_paragraph": 16,
+        "caption": "Organism x metal experiment matrix",
+        "file": "figures/organism_metal_matrix.png",
         "project": "metal_fitness_atlas"
       }
     ]
   },
   "summaries/metal_specificity__REPORT.md": {
     "csv_flags": [],
-    "page_hash": "311e3c3e60871c71",
+    "page_hash": "6c278462690f7fe6",
     "placements": [
       {
         "after_paragraph": 4,
@@ -1289,25 +1774,25 @@
   },
   "summaries/microbeatlas_metal_ecology__REPORT.md": {
     "csv_flags": [],
-    "page_hash": "f3479ba241202f90",
+    "page_hash": "7714e69f0b721f7f",
     "placements": [
       {
-        "after_paragraph": 24,
+        "after_paragraph": 17,
         "caption": "Synthesis figure: Pagel's \u03bb heatmap (Panel A) and PGLS forest plot (Panel B)",
         "file": "figures/fig3_synthesis.png",
         "project": "microbeatlas_metal_ecology"
       },
       {
-        "after_paragraph": 37,
-        "caption": "Robustness summary: Panel A \u2014 \u03b2 across 5 analysis scenarios; Panel B \u2014 rarefied \u03b2 distribution (200 iterations); Panel C \u2014 archaeal power curve",
-        "file": "figures/fig5_robustness.png",
+        "after_paragraph": 78,
+        "caption": "ENIGMA Track B figure: CWM by well, CWM vs time, Sulfurimonas decline",
+        "file": "figures/fig_enigma_trackB.png",
         "project": "microbeatlas_metal_ecology"
       }
     ]
   },
   "summaries/module_conservation__REPORT.md": {
     "csv_flags": [],
-    "page_hash": "5889310fa7c10434",
+    "page_hash": "3502810c672e2c2e",
     "placements": [
       {
         "after_paragraph": 7,
@@ -1324,17 +1809,19 @@
     ]
   },
   "summaries/neon_mag_functional_discovery__REPORT.md": {
-    "csv_flags": [],
-    "page_hash": "564e8e79cccd8dbc",
+    "csv_flags": [
+      "Visualize limonene-pathway KO presence by MAG or genus, ordered by pathway step and annotated with pathway-class counts and field-only status, to show why K00128-only cyanobacteria are false positives and K14731 carriers lack the entry enzyme."
+    ],
+    "page_hash": "01f40bb720012aa3",
     "placements": [
       {
-        "after_paragraph": 9,
-        "caption": "Functional PCoA by habitat",
-        "file": "figures/03_pcoa_habitat.png",
+        "after_paragraph": 16,
+        "caption": "NEON soil novelty vs pH",
+        "file": "figures/02_novelty_vs_ph.png",
         "project": "neon_mag_functional_discovery"
       },
       {
-        "after_paragraph": 13,
+        "after_paragraph": 49,
         "caption": "Per-MAG field-only KO count by genus + top enriched modules",
         "file": "figures/05_synthesis.png",
         "project": "neon_mag_functional_discovery"
@@ -1343,16 +1830,16 @@
   },
   "summaries/nmdc_community_metabolic_ecology__REPORT.md": {
     "csv_flags": [],
-    "page_hash": "553b6f662de658bf",
+    "page_hash": "691e299fa0d58397",
     "placements": [
       {
-        "after_paragraph": 9,
+        "after_paragraph": 8,
         "caption": "H1 BQH correlation barplot",
         "file": "figures/h1_bqh_barplot.png",
         "project": "nmdc_community_metabolic_ecology"
       },
       {
-        "after_paragraph": 21,
+        "after_paragraph": 15,
         "caption": "H2 PCA by ecosystem type",
         "file": "figures/h2_pca.png",
         "project": "nmdc_community_metabolic_ecology"
@@ -1361,7 +1848,7 @@
   },
   "summaries/nmdc_context_audit__REPORT.md": {
     "csv_flags": [],
-    "page_hash": "d8b787432fec3311",
+    "page_hash": "da18d1b1083b4e18",
     "placements": [
       {
         "after_paragraph": 9,
@@ -1379,10 +1866,10 @@
   },
   "summaries/oak_ridge_cultivation_gap__REPORT.md": {
     "csv_flags": [],
-    "page_hash": "78777c2744ec4f74",
+    "page_hash": "1d934cb1f615fc27",
     "placements": [
       {
-        "after_paragraph": 11,
+        "after_paragraph": 13,
         "caption": "Distribution of per-KO cultivation bias, marker category comparison, and prevalence scatter",
         "file": "figures/synthesis_panel.png",
         "project": "oak_ridge_cultivation_gap"
@@ -1391,7 +1878,7 @@
   },
   "summaries/pangenome_openness__REPORT.md": {
     "csv_flags": [],
-    "page_hash": "724100bd5af709c6",
+    "page_hash": "83e47ddc7cf29788",
     "placements": [
       {
         "after_paragraph": 4,
@@ -1403,16 +1890,16 @@
   },
   "summaries/paperblast_explorer__REPORT.md": {
     "csv_flags": [],
-    "page_hash": "c60e8d3c80309f3c",
+    "page_hash": "6c6f285bc2618f47",
     "placements": [
       {
-        "after_paragraph": 20,
-        "caption": "Lorenz inequality curves for organisms and genes",
-        "file": "figures/lorenz_curves.png",
+        "after_paragraph": 4,
+        "caption": "Cumulative coverage of organisms by paper count and top 20 organisms bar chart",
+        "file": "figures/organism_coverage_skew.png",
         "project": "paperblast_explorer"
       },
       {
-        "after_paragraph": 32,
+        "after_paragraph": 18,
         "caption": "Literature coverage landscape of protein families",
         "file": "figures/literature_coverage_landscape.png",
         "project": "paperblast_explorer"
@@ -1421,27 +1908,27 @@
   },
   "summaries/pathway_capability_dependency__REPORT.md": {
     "csv_flags": [
-      "Visualize variable pathway count versus accessory gene-cluster fraction across the 2,810 species, including genome-count-adjusted association (raw Spearman rho=0.327; partial rho=0.530). This central pan-bacterial relationship and its sampling-depth confounder are not covered by the candidate figure"
+      "Visualize variable pathway count versus accessory gene-cluster fraction across 2,810 species, showing genome-count effects and the genome-count-adjusted association (raw Spearman rho=0.327; partial rho=0.530). No candidate covers this central pan-bacterial correlation, and a plot is needed to assess"
     ],
-    "page_hash": "0d35962c5cc14189",
+    "page_hash": "77ac6eff38df4e24",
     "placements": [
       {
-        "after_paragraph": 7,
+        "after_paragraph": 6,
         "caption": "Classification heatmap",
         "file": "figures/tier1_classification_heatmap.png",
         "project": "pathway_capability_dependency"
       },
       {
-        "after_paragraph": 29,
-        "caption": "Ecotype count vs openness",
-        "file": "figures/fig4_ecotype_openness.png",
+        "after_paragraph": 13,
+        "caption": "Condition-type shifts",
+        "file": "figures/fig5_condition_type_shifts.png",
         "project": "pathway_capability_dependency"
       }
     ]
   },
   "summaries/pgp_pangenome_ecology__REPORT.md": {
     "csv_flags": [],
-    "page_hash": "9f0816c91d15395c",
+    "page_hash": "d77c73696670e13b",
     "placements": [
       {
         "after_paragraph": 4,
@@ -1450,21 +1937,21 @@
         "project": "pgp_pangenome_ecology"
       },
       {
-        "after_paragraph": 12,
-        "caption": "Tryptophan pathway completeness vs ipdC presence (contingency heatmap and prevalence by environment)",
-        "file": "figures/trp_iaa_contingency.png",
+        "after_paragraph": 10,
+        "caption": "Core/auxiliary/singleton fractions per PGP gene (genome-wide baseline: 46.8% core)",
+        "file": "figures/pgp_core_accessory_pie.png",
         "project": "pgp_pangenome_ecology"
       }
     ]
   },
   "summaries/phage_defense_arsenal__REPORT.md": {
     "csv_flags": [],
-    "page_hash": "152654cb65216d92",
+    "page_hash": "0326097142ac4bd1",
     "placements": [
       {
-        "after_paragraph": 14,
-        "caption": "Per-phylum partial correlation",
-        "file": "figures/partial_correlation_barplot.png",
+        "after_paragraph": 10,
+        "caption": "Arms-race scatter \u2014 defense count vs prophage cluster burden by phylum",
+        "file": "figures/arms_race_scatter.png",
         "project": "phage_defense_arsenal"
       },
       {
@@ -1477,16 +1964,16 @@
   },
   "summaries/phb_granule_ecology__REPORT.md": {
     "csv_flags": [],
-    "page_hash": "346ecbb0c2aa5016",
+    "page_hash": "21b360478c83c13a",
     "placements": [
       {
-        "after_paragraph": 6,
-        "caption": "PHB pathway prevalence across 20 major bacterial phyla, showing Pseudomonadota, Myxococcota, and Halobacteriota as the most enriched",
-        "file": "figures/phb_prevalence_by_phylum.png",
+        "after_paragraph": 30,
+        "caption": "PHB prevalence by environment type, color-coded by expected temporal variability: high-variability environments (plant, soil, wastewater) show 34-44% prevalence, while low-variability environments (marine, clinical, animal) show 3-19%",
+        "file": "figures/phb_by_environment.png",
         "project": "phb_granule_ecology"
       },
       {
-        "after_paragraph": 14,
+        "after_paragraph": 49,
         "caption": "Genome size confound analysis: size distributions (left), size vs niche breadth colored by PHB status (center), and PHB enrichment by environment within genome size quartiles (right)",
         "file": "figures/genome_size_confound.png",
         "project": "phb_granule_ecology"
@@ -1495,13 +1982,13 @@
   },
   "summaries/plant_microbiome_ecotypes__REPORT.md": {
     "csv_flags": [
-      "Visualize the compartment-effect sensitivity and decomposition: original 25-marker R\u00b2=0.527, exclude-top-3-species R\u00b2=0.072, refined-panel PERMANOVA R\u00b2=0.071 and location-only db-RDA R\u00b2=0.060. Label the different panels and estimands explicitly; none of the candidates shows the central correction to",
-      "Plot genus-cluster-robust marker odds ratios with Wald 95% confidence intervals and BH-FDR significance, alongside within-genus permutation verdicts, to distinguish the three species-level robust markers from cassette-level and non-robust associations. Existing candidates do not show these confounde"
+      "Visualize the refined 607-species, 17-marker compartment analysis: show compartment centroids and dispersion alongside PERMANOVA R\u00b2=0.071 and location-only R\u00b2=0.060. The available enrichment heatmap does not show the corrected small compartment effect or distinguish location from dispersion.",
+      "Plot the 14 cluster-robust marker odds ratios with 95% confidence intervals, BH-FDR significance and within-genus permutation survival. This makes the dense quantitative results and the distinction between genus-scale association and the three species-level survivors interpretable."
     ],
-    "page_hash": "86d75d69660dfeda",
+    "page_hash": "6c592e3ce4a8d7a0",
     "placements": [
       {
-        "after_paragraph": 21,
+        "after_paragraph": 37,
         "caption": "Core vs accessory distribution by functional cohort",
         "file": "figures/core_vs_pathogenic.png",
         "project": "plant_microbiome_ecotypes"
@@ -1510,16 +1997,16 @@
   },
   "summaries/prophage_amr_comobilization__REPORT.md": {
     "csv_flags": [],
-    "page_hash": "e8e5b53a8f6d29bb",
+    "page_hash": "8fa83ea6c899cfa3",
     "placements": [
       {
-        "after_paragraph": 6,
+        "after_paragraph": 12,
         "caption": "Contingency table and threshold sensitivity for H1",
         "file": "figures/nb03_h1_contingency.png",
         "project": "prophage_amr_comobilization"
       },
       {
-        "after_paragraph": 10,
+        "after_paragraph": 15,
         "caption": "Prophage density vs AMR breadth regression",
         "file": "figures/nb04_h2_breadth_regression.png",
         "project": "prophage_amr_comobilization"
@@ -1528,10 +2015,10 @@
   },
   "summaries/prophage_ecology__REPORT.md": {
     "csv_flags": [],
-    "page_hash": "1f65e843eff1861b",
+    "page_hash": "63bd305fe520f94f",
     "placements": [
       {
-        "after_paragraph": 9,
+        "after_paragraph": 10,
         "caption": "Variance partitioning and module prevalence by environment",
         "file": "figures/variance_partitioning.png",
         "project": "prophage_ecology"
@@ -1546,7 +2033,7 @@
   },
   "summaries/pseudomonas_carbon_ecology__REPORT.md": {
     "csv_flags": [],
-    "page_hash": "52df065c66470cd2",
+    "page_hash": "b3410dfc8da0b23c",
     "placements": [
       {
         "after_paragraph": 8,
@@ -1555,25 +2042,25 @@
         "project": "pseudomonas_carbon_ecology"
       },
       {
-        "after_paragraph": 13,
-        "caption": "PCA of all Pseudomonas species colored by lifestyle",
-        "file": "figures/pathway_pca_by_lifestyle.png",
+        "after_paragraph": 14,
+        "caption": "PCA of pathway profiles colored by isolation environment",
+        "file": "figures/pathway_pca_by_environment.png",
         "project": "pseudomonas_carbon_ecology"
       }
     ]
   },
   "summaries/respiratory_chain_wiring__REPORT.md": {
     "csv_flags": [],
-    "page_hash": "1181ed5d7a886420",
+    "page_hash": "f1720ed7ff7f4f7d",
     "placements": [
       {
-        "after_paragraph": 4,
+        "after_paragraph": 5,
         "caption": "Respiratory chain growth ratios by carbon source",
         "file": "figures/respiratory_chain_heatmap.png",
         "project": "respiratory_chain_wiring"
       },
       {
-        "after_paragraph": 10,
+        "after_paragraph": 23,
         "caption": "Complex I fitness: aromatic vs non-aromatic by NDH-2 status",
         "file": "figures/ndh2_vs_complex_I.png",
         "project": "respiratory_chain_wiring"
@@ -1582,92 +2069,117 @@
   },
   "summaries/truly_dark_genes__REPORT.md": {
     "csv_flags": [
-      "Visualize condition-category frequencies for strong-fitness truly dark versus annotation-lag genes to show stress depletion and nutrient/community enrichment. Keep the two reported stress comparisons (28.7% vs 43.2% and 43.3% vs 54.7%) separate and identify their denominators and filtering criteria "
+      "Visualize condition-category frequencies for truly dark versus annotation-lag genes with strong fitness, highlighting stress depletion and community/iron enrichment. Keep the reported stress comparisons (28.7% vs 43.2% and 43.3% vs 54.7%) separate with explicit denominators or mark their unresolved "
     ],
-    "page_hash": "b21322d5ee5726e5",
+    "page_hash": "960346e5358aaf1d",
     "placements": [
       {
-        "after_paragraph": 9,
-        "caption": "Summary comparison",
-        "file": "figures/fig03_summary_comparison.png",
+        "after_paragraph": 8,
+        "caption": "Organism distribution of truly dark genes",
+        "file": "figures/fig01_organism_distribution.png",
         "project": "truly_dark_genes"
       },
       {
-        "after_paragraph": 17,
-        "caption": "Annotation tiers",
-        "file": "figures/fig05_annotation_tiers.png",
+        "after_paragraph": 12,
+        "caption": "Summary comparison",
+        "file": "figures/fig03_summary_comparison.png",
         "project": "truly_dark_genes"
       }
     ]
   },
   "summaries/webofmicrobes_explorer__REPORT.md": {
     "csv_flags": [
-      "Visualize ModelSEED linkage coverage among the 257 identified compounds: 69 exact-name matches, 107 ambiguous formula-only matches and 81 unmatched. Distinguish confidence classes and show the formula-only expansion from 107 WoM compounds to 900 ModelSEED molecules, so apparent coverage is not mista"
+      "Visualize ModelSEED linkage confidence for the 257 identified compounds: 69 definitive exact-name links, 107 formula-only ambiguous links, and 81 unmatched; show separately that formula matches expand to 900 candidate molecules (8.4 per formula on average). This distinguishes apparent coverage from "
     ],
-    "page_hash": "c6cd2495877fd8b9",
+    "page_hash": "636c0140a64e6ab8",
     "placements": []
   },
   "topics/data-infrastructure-provenance-and-research-practice.md": {
     "csv_flags": [
-      "Visualize the NMDC-label audit as a provenance crosswalk: 20 database names mapped to 7 real resources, grouped by tenant and provenance class, with sample counts and snapshot ages. This would expose distinctions hidden by the shared label, including 16,640 genuine NMDC biosamples versus 51.7M in th",
-      "Visualize NEON annotation coverage and habitat-stratified cohort retention: 1,799 of 3,137 workflows annotated, and the H4 cohort reduced from 246 to 73 MAGs across 19 genera. Show habitat-specific denominators where available to make the reported selection bias visible."
+      "Visualize the NMDC audit's mapping of 20 database names to 7 real resources, grouped by tenant and inferred provenance class, with resource sample counts; this would make the label overloading and genuine-NMDC versus NCBI-mirror scale contrast inspectable.",
+      "Visualize MAG cohort retention from 246 to 73 by habitat, showing before-and-after counts and retention rates; an overall attrition count alone cannot show the claimed bias toward water habitats."
     ],
-    "page_hash": "66a6ae5dba7a98db",
+    "page_hash": "c5710b578eab7c88",
     "placements": [
       {
-        "after_paragraph": 11,
-        "caption": "Global coordinate quality assessment",
-        "file": "figures/coord_quality_map.png",
-        "project": "env_embedding_explorer"
+        "after_paragraph": 8,
+        "caption": "BERIL tenant reuse frequency across 66 audited projects",
+        "file": "figures/nb03_tenant_frequency.png",
+        "project": "berdl_data_atlas"
       }
     ]
+  },
+  "topics/distributed-computation-and-analysis-execution.md": {
+    "csv_flags": [
+      "Visualize the execution timings as a workload- and source-labeled table: Smeli baseline ~300s, BROADCAST ~274s and two-stage ~310s; separately reported ~210s per organism; and 94s\u20131642s per species under cluster load. Keep distinct projects separate rather than implying a shared benchmark, so reader"
+    ],
+    "page_hash": "fcc1aca519eae22a",
+    "placements": []
   },
   "topics/ecotypes-and-environmental-gene-content-differentiation.md": {
     "csv_flags": [],
-    "page_hash": "04123c254d294eaf",
+    "page_hash": "ed2631696d65ed05",
     "placements": [
       {
-        "after_paragraph": 9,
-        "caption": "Effect size distributions for adaptive vs housekeeping COG categories",
-        "file": "figures/effect_size_distributions.png",
-        "project": "ecotype_functional_differentiation"
+        "after_paragraph": 8,
+        "caption": "Distribution of partial correlations",
+        "file": "figures/partial_corr_distributions.png",
+        "project": "ecotype_env_reanalysis"
       },
       {
-        "after_paragraph": 10,
-        "caption": "Ecotype correlation summary",
-        "file": "figures/ecotype_correlation_summary.png",
-        "project": "ecotype_analysis"
+        "after_paragraph": 9,
+        "caption": "COG differentiation rates by category, colored by adaptive (red) vs housekeeping (blue) vs other (gray)",
+        "file": "figures/cog_differentiation_rates.png",
+        "project": "ecotype_functional_differentiation"
       }
     ]
   },
+  "topics/functional-dark-matter-and-annotation-resolution.md": {
+    "csv_flags": [
+      "Visualize the functional_dark_matter census by evidence tier and organism: 57,011 of 228,709 genes are dark, including 7,787 with strong fitness effects and 9,557 essential genes. Show per-organism dark fractions to make the reported >35% versus <15% heterogeneity visible.",
+      "Visualize the truly_dark_genes reannotation flow from 57,011 dark genes into 17,479 unlinked/unassessed genes and 39,532 linked genes, then 33,105 reclassified and 6,427 still hypothetical. This distinguishes reannotation lag from persistent darkness without treating unassessed genes as resolved.",
+      "Visualize the paired eggNOG-mapper versus Bakta annotation coverage for COG, KEGG, Pfam and GO reported in discoveries. The reversal across annotation types is central to the claim that annotation source determines what is visible."
+    ],
+    "page_hash": "b25c1fe48a3a2296",
+    "placements": []
+  },
   "topics/gene-essentiality-and-perturbation-assay-validity.md": {
     "csv_flags": [
-      "Visualize the ADP1 RB-TnSeq versus deletion-knockout essentiality contingency table at the 0.05 threshold and agreement across all five thresholds, showing the 18 of 229 knockout-essential genes detected and the negative Cohen's kappa values; the candidate figures do not explicitly cover this centra",
-      "Compare ADP1 essentiality predictors with ROC curves or an AUC plot: inverted fitness (0.700 rich, 0.725 minimal), proteomics (0.743), and essentiality fraction (0.344 rich, 0.403 minimal). Mark chance performance and distinguish the gene sets used, so the continuous-versus-binary comparison and its"
+      "Plot NaCl gene-set overlap against delivered chloride for the 86 organism \u00d7 metal pairs, distinguishing metal salts and highlighting zinc sulfate at 0 mM chloride, to assess the claimed absence of chloride scaling and organism-level variability."
     ],
-    "page_hash": "8b8dac64e56aad88",
-    "placements": []
+    "page_hash": "7ea5a2feccb1fab6",
+    "placements": [
+      {
+        "after_paragraph": 8,
+        "caption": "Essential vs Core Forest Plot",
+        "file": "figures/essential_vs_core_forest_plot.png",
+        "project": "conservation_vs_fitness"
+      },
+      {
+        "after_paragraph": 10,
+        "caption": "Threshold sensitivity analysis",
+        "file": "figures/threshold_sensitivity.png",
+        "project": "adp1_triple_essentiality"
+      }
+    ]
   },
   "topics/gene-fitness-landscapes-and-cofitness-modules.md": {
     "csv_flags": [
-      "Visualize ICA module-validation metrics before and after membership thresholding (100\u2013280 genes per module versus a 50-gene cap; cofitness enrichment 59% versus 94.2%), alongside within-module versus background mean |r| (0.34 versus 0.12). No candidate directly shows the page's central threshold-val",
-      "Visualize module-family coverage across organisms, showing the distribution of organisms per family and contrasting the 5-organism pilot with the 32-organism analysis. This would make the conservation and ortholog-sampling claims interpretable; no candidate covers them."
+      "Visualize module membership size and cofitness enrichment under normality-based versus absolute-correlation thresholding (100\u2013280 versus 5\u201350 genes; 59% versus 94.2% enrichment). No candidate shows this central evidence that membership rules determine module validity."
     ],
-    "page_hash": "894c20101967506d",
+    "page_hash": "3abbb8f7e4f2f591",
     "placements": [
       {
-        "after_paragraph": 6,
-        "caption": "Condition correlation heatmap with hierarchical clustering",
-        "file": "figures/condition_clustermap.png",
+        "after_paragraph": 5,
+        "caption": "Growth profiles of all 2,034 genes ordered by hierarchical clustering",
+        "file": "figures/gene_heatmap.png",
         "project": "adp1_deletion_phenotypes"
       }
     ]
   },
   "topics/laboratory-fitness-versus-natural-selection-and-gene-conservation.md": {
-    "csv_flags": [
-      "Visualize the Desulfovibrio vulgaris Hildenborough field-versus-laboratory comparison: core fractions for field-specific and lab-specific fitness genes and the genome baseline, with group sizes and uncertainty. Show the reported p=0.27 comparison so readers can distinguish enrichment relative to bas"
-    ],
-    "page_hash": "380b47f3b68bd184",
+    "csv_flags": [],
+    "page_hash": "03e28bf3c825d9cd",
     "placements": [
       {
         "after_paragraph": 8,
@@ -1685,9 +2197,9 @@
   },
   "topics/lanthanide-dependent-methylotrophy.md": {
     "csv_flags": [
-      "Visualize PQQ annotation support among the 3,690 xoxF-bearing genomes, distinguishing eggNOG support, bakta-only rescue (1,288 genomes), and no evidence from either source (897 genomes); show the 33 complete eggNOG pqqA\u2013E cassettes separately as a subset. This clarifies how annotation-source gaps di"
+      "Visualize the PQQ annotation reconciliation in paragraph 12 as a count-flow diagram or compact table: distinguish the 2,320-genome pilot from the 2,185-genome comparison, then show 1,288 Bakta-rescued annotations and 897 residual genomes. This is needed to distinguish annotation gaps from unresolved"
     ],
-    "page_hash": "372642cb8328ebe0",
+    "page_hash": "79bdf90ad2596ac9",
     "placements": [
       {
         "after_paragraph": 9,
@@ -1703,94 +2215,115 @@
       }
     ]
   },
-  "topics/metabolic-traits-auxotrophy-and-community-dependence.md": {
+  "topics/metabolic-models-and-pathway-level-evidence.md": {
     "csv_flags": [
-      "Visualize pathway capability versus fitness dependency for the 7-organism and 48-organism analyses in separate panels, showing category counts and each study's importance definition. This would support the central capability\u2013dependency distinction while making clear why the 41.0% and 15.8% latent fr"
+      "Visualize the thermodynamic formulation and input-source comparisons: growth under hard deltaG cutoffs versus concentration-aware TMFA, flux changes with Marvin versus OPAM2 across 10 organisms, and reaction-sign disagreement for eQuilibrator versus dGPredictor versus pKa-source changes. These disti"
     ],
-    "page_hash": "80a7d3027d45f781",
+    "page_hash": "25c93e72b78e946d",
+    "placements": [
+      {
+        "after_paragraph": 3,
+        "caption": "FBA class vs growth defect contingency table and defect rates",
+        "file": "figures/fba_growth_concordance.png",
+        "project": "adp1_triple_essentiality"
+      }
+    ]
+  },
+  "topics/metabolic-traits-auxotrophy-and-community-dependence.md": {
+    "csv_flags": [],
+    "page_hash": "642313ca0a431cd2",
     "placements": [
       {
         "after_paragraph": 3,
         "caption": "Pathway completeness visualization",
         "file": "figures/pathway_completeness.png",
         "project": "essential_metabolome"
+      },
+      {
+        "after_paragraph": 4,
+        "caption": "Mean CAZy gene count by biome and class",
+        "file": "figures/cazy_biome_heatmap.png",
+        "project": "cazyme_pangenome_ecology"
       }
     ]
   },
   "topics/pangenome-structure-and-genome-evolution.md": {
     "csv_flags": [
-      "Visualize COG functional enrichment in core versus accessory/novel/singleton clusters across the 32 species (cog_analysis), using a category-by-compartment effect-size heatmap. No candidate covers the central two-speed-genome claim or shows its cross-species consistency."
+      "Visualize pathway variability versus pangenome openness across species, showing both the raw relationship and the relationship adjusted for genome count (partial Spearman rho 0.530). This is the page's strongest openness correlate, and the available AMR and CAZyme figures do not show it."
     ],
-    "page_hash": "a485fe07218fec12",
+    "page_hash": "0ba29f0ce4edb5dc",
     "placements": [
       {
-        "after_paragraph": 10,
-        "caption": "AMR vs pangenome openness by phylum",
-        "file": "figures/amr_openness_by_phylum.png",
+        "after_paragraph": 8,
+        "caption": "AMR conservation vs pangenome baseline",
+        "file": "figures/amr_conservation_vs_baseline.png",
         "project": "amr_pangenome_atlas"
       },
       {
-        "after_paragraph": 14,
-        "caption": "Phylogenetic signal showing Mantel r distribution, core vs non-core, and signal vs diversity",
-        "file": "figures/nb04_phylogenetic_signal.png",
-        "project": "amr_strain_variation"
+        "after_paragraph": 9,
+        "caption": "AMR vs pangenome openness by phylum",
+        "file": "figures/amr_openness_by_phylum.png",
+        "project": "amr_pangenome_atlas"
       }
     ]
   },
   "topics/resistance-defense-systems-and-mobile-elements.md": {
     "csv_flags": [
-      "Visualize defense-system burden versus prophage-cluster count, with genome-size and phylum adjustment (partial rho 0.301), alongside observed versus phylum-stratified-null defense-pair co-occurrence (27 of 28 significant). No candidate shows the central defense clustering and prophage-load evidence.",
-      "Plot prophage marker density versus AMR repertoire breadth across 4,770 species (Spearman rho=0.572), showing the distribution of observations rather than only the correlation coefficient; no candidate covers this central resistance\u2013mobile-element association."
+      "Visualize defense-system burden versus prophage-cluster load and prophage marker density versus AMR repertoire breadth, with sample sizes, reported correlations and adjustment status. No candidate covers these central mobility-proxy associations; show the distributions and confounding limits rather "
     ],
-    "page_hash": "ac6cabc31eb3a4f0",
+    "page_hash": "96127e5721a23c9d",
     "placements": [
       {
         "after_paragraph": 8,
-        "caption": "Variation landscape showing prevalence classes, variability vs openness, Jaccard diversity by phylum, and prevalence by mechanism",
-        "file": "figures/nb02_variation_landscape.png",
-        "project": "amr_strain_variation"
+        "caption": "AMR conservation vs pangenome baseline",
+        "file": "figures/amr_conservation_vs_baseline.png",
+        "project": "amr_pangenome_atlas"
+      },
+      {
+        "after_paragraph": 9,
+        "caption": "Mechanism composition by environment",
+        "file": "figures/h3_mechanism_by_environment.png",
+        "project": "amr_environmental_resistome"
       }
     ]
   },
   "topics/sampling-coverage-and-statistical-confounding.md": {
     "csv_flags": [
-      "Plot pooled versus habitat-stratified embedding distance against geographic distance from env_embedding_explorer; the environmental means of 0.27 at <100 km and 0.90 at >10,000 km illustrate the sampling mixture hidden by the pooled curve, and no candidate covers this comparison.",
-      "Visualize sampling-depth confounding and sensitivity in separate panels: genome count versus cloud fraction (\u03c1 = 0.913; cazyme_pangenome_ecology), and median partial correlation with all genomes versus diversity-maximizing downsampling (0.081 versus 0.003; ecotype_env_reanalysis). These central quan"
+      "Visualize NMDC sample counts by study and biome as a study-by-biome heatmap or stacked proportions, showing the reported roughly 80\u2013100% nesting of each biome within one study; this is needed to see why biome and batch effects cannot be separated."
     ],
-    "page_hash": "3f19cc2aff7cd8ca",
-    "placements": []
-  },
-  "topics/subsurface-and-soil-community-ecology.md": {
-    "csv_flags": [],
-    "page_hash": "07faecfe26170d91",
+    "page_hash": "5b24c1e328549185",
     "placements": [
       {
-        "after_paragraph": 3,
-        "caption": "Sample-level ordination colored by zone and well",
-        "file": "figures/nmds_samples_zone_well.png",
-        "project": "enigma_sso_asv_ecology"
+        "after_paragraph": 4,
+        "caption": "Annotation coverage by essentiality",
+        "file": "figures/annotation_by_essentiality.png",
+        "project": "acinetobacter_adp1_explorer"
       },
       {
         "after_paragraph": 5,
-        "caption": "Confirmatory defense score vs contamination index by mapping mode",
-        "file": "figures/confirmatory_defense_vs_contamination.png",
-        "project": "enigma_contamination_functional_potential"
+        "caption": "Confounder beta comparison",
+        "file": "figures/04_confounder_beta_comparison.png",
+        "project": "comprehensive_metal_ecology"
+      }
+    ]
+  },
+  "topics/subsurface-and-soil-community-ecology.md": {
+    "csv_flags": [],
+    "page_hash": "71c719d5f3e61f7b",
+    "placements": [
+      {
+        "after_paragraph": 8,
+        "caption": "Sample-level ordination colored by zone and well",
+        "file": "figures/nmds_samples_zone_well.png",
+        "project": "enigma_sso_asv_ecology"
       }
     ]
   },
   "topics/translational-microbiome-and-phage-therapeutics.md": {
     "csv_flags": [
-      "Visualize CF formulation niche coverage versus engraftability for k=2\u20135, with bootstrap uncertainty and community composition; the k=2 recommendation despite 18 % coverage versus k=3's 100 % coverage is a central translational tradeoff, and overlapping intervals limit ranking confidence.",
-      "Plot measured PA14 inhibition against metabolic overlap, highlighting FDA-safe inhibitors and their model residuals; this would show the partial correlation (r = 0.384) and the 57\u201374 % excess inhibition underlying the proposed direct-antagonism mechanism."
+      "Visualize the CF metabolic-overlap\u2013PA14-inhibition relationship with genus labels and residuals, alongside training R\u00b2 = 0.274 and cross-validated R\u00b2 = 0.145 \u00b1 0.142. None of the candidates shows the central evidence distinguishing metabolic competition from additional antagonism or its out-of-sampl"
     ],
-    "page_hash": "30f27f34fe07b6fa",
-    "placements": [
-      {
-        "after_paragraph": 5,
-        "caption": "NB17 \u2014 Cross-cutting synthesis: target decision matrix + per-patient design map + clinical-translation roadmap",
-        "file": "figures/NB17_synthesis.png",
-        "project": "ibd_phage_targeting"
-      }
-    ]
+    "page_hash": "ef1d722dbd54c85c",
+    "placements": []
   }
 }

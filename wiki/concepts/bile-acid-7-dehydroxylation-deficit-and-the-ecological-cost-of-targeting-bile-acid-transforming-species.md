@@ -5,53 +5,70 @@ sources: ["summaries/discoveries.md", "summaries/ibd_phage_targeting__REPORT.md"
 ---
 # Bile-acid 7α-dehydroxylation deficit and the ecological cost of targeting bile-acid-transforming species
 
-Some Crohn's disease (CD)-associated pathobionts, notably Flavonifractor plautii, Eggerthella lenta and Enterocloster bolteae, appear to carry out bile-acid 7α-dehydroxylation in paired HMP2 samples. The ibd_phage_targeting report therefore predicts that depleting them by phage would carry an ecological cost. The evidence is correlational and ecotype-level, and it rests mostly on within-cohort paired samples plus literature mechanism. The report supports the cost as a precaution, not as a clinically validated result. [src: discoveries, ibd_phage_targeting]
+This page covers evidence from the ibd_phage_targeting project, plus the central discoveries digest, that some Crohn's disease (CD)-associated pathobionts carry out bile-acid 7α-dehydroxylation, and what depleting them is predicted to cost. The evidence converges from pathway, metabolite and paired-sample data in one project (HMP2 paired samples). The report also cites the literature on a 7α-dehydroxylation deficit as a canonical IBD finding. [src: discoveries, ibd_phage_targeting] The cost is stated as a prediction: the report predicts that phage depletion of F. plautii shifts the bile-acid pool toward primary inflammatory forms. [src: ibd_phage_targeting]
 
-## Pathway and metabolite evidence
+## Convergent evidence for the deficit
 
-The report calls F. plautii, E. lenta and E. bolteae active 7α-dehydroxylating species in the CD pathobiont module. [src: ibd_phage_targeting] It describes a six-line convergence narrative: NB07b F420-pathway, NB09a tauro-muricholate, NB09c paired correlation, NB05 actionable status, Franzosa 2019, and Devlin/Fischbach mechanism literature. [src: ibd_phage_targeting]
+The report describes a six-line convergence narrative: NB07b F420-pathway, NB09a tauro-muricholate, NB09c paired correlation, NB05 actionable status, Franzosa 2019, and Devlin/Fischbach mechanism literature. [src: ibd_phage_targeting] The discoveries digest summarises the same chain as pathway differential abundance, then metabolite differential abundance, then paired substrate-product signature, then a strain-level informative null, then mechanism literature. [src: discoveries]
 
-- NB07b finds F420-bile-acid metabolism among the within-carrier CD-up biosynthesis pathways of F. plautii (see [[entities/flavonifractor-plautii]]). [src: ibd_phage_targeting]
-- In HMP2, only 3 of 21 bile-acid-theme metabolites are CD-up (OR 0.56, FDR 1.0), so the theme as a whole is not supported. [src: ibd_phage_targeting] The three are free taurine, tauro-α-muricholate and tauro-β-muricholate. [src: ibd_phage_targeting]
-- NB09a reads the tauro-muricholate and taurine elevation at subject level as substrate-pool elevation. [src: ibd_phage_targeting] The report takes it as consistent with reduced microbial 7α-dehydroxylation in CD. It also says it corroborates F. plautii's mechanistic role. [src: ibd_phage_targeting]
+- NB05 places F. plautii, E. lenta and E. bolteae in actionable Tier-A. [src: ibd_phage_targeting]
+- NB07b finds that within-carrier CD-up biosynthesis pathways in F. plautii include F420-bile-acid metabolism. [src: ibd_phage_targeting] These are F420-dependent bile-acid metabolism pathways. [src: ibd_phage_targeting]
+- In HMP2, only 3 of 21 bile-acid-theme members are CD-up, and all three are tauro-conjugated: free taurine, tauro-α-muricholate and tauro-β-muricholate. [src: ibd_phage_targeting]
+- NB09a reports tauro-α/β-muricholate and free taurine as CD-up at subject level, consistent with reduced microbial 7α-dehydroxylation in CD. [src: ibd_phage_targeting]
+- NB09a reports that tauro-muricholate confirms an F. plautii 7α-dehydroxylation deficit. [src: ibd_phage_targeting]
+- The report reads this as consistent with reduced microbial 7α-dehydroxylation in CD, and as corroborating the role of actionable F. plautii. [src: ibd_phage_targeting]
+- Its convergence table marks F. plautii 7α-dehydroxylation as confirmed at metabolite level. [src: ibd_phage_targeting]
+- The report cites Franzosa 2019 and Devlin & Fischbach 2015 for the bile-acid 7α-dehydroxylation deficit as a canonical IBD finding. [src: ibd_phage_targeting]
+- Urobilin and secondary bile acids load CD-negative on the dominant HMP2 cross-modality axis. [src: ibd_phage_targeting]
 
 ## Paired-sample substrate–product signature
 
-NB09c used 468 paired CSM* HMP2 samples, 8 species and 583 metabolites, with Spearman ρ. F. plautii, E. lenta and E. bolteae show the predicted signature: negative with primary tauro-bile acids and positive with secondary bile acids. [src: ibd_phage_targeting] The report calls this direct sample-level confirmation of the network in HMP2. [src: ibd_phage_targeting]
+NB09c tested 468 paired CSM* HMP2 samples × 8 species × 583 metabolites with Spearman ρ. F. plautii, E. lenta and E. bolteae show the predicted signature: negative with primary tauro-bile acids and positive with secondary bile acids. The report calls this direct sample-level confirmation of the 7α-dehydroxylation network, and names the three species as active in the actionable Tier-A set. It also presents the paired correlations as independent of and stronger than the NB07b pathway result. In its words, pathway differential abundance confirms genomic capability, while paired correlation confirms active in vivo activity. [src: ibd_phage_targeting]
 
-| Species | Correlations (ρ) |
-|---|---|
-| F. plautii | cholate −0.26; lithocholate +0.15 [src: ibd_phage_targeting] |
-| E. bolteae | deoxycholate +0.17; lithocholate +0.18 [src: ibd_phage_targeting] |
-| E. lenta | ketodeoxycholate −0.14; cholate −0.13 [src: ibd_phage_targeting] |
+Selected correlations (asterisks as in the report's table, where flagged):
 
-Mediterraneibacter gnavus and Escherichia coli show the opposite pattern. Their correlations are positive with primary tauro-bile acids and negative with secondary ones, so the report places them outside the network. [src: ibd_phage_targeting] Separately, the report describes C. scindens as a protective 7α-dehydroxylating species. [src: discoveries] See also [[entities/clostridium-scindens]], [[entities/eggerthella-lenta]] and [[entities/mediterraneibacter-gnavus]].
+| Species | Metabolite | ρ |
+|---|---|---|
+| F. plautii | cholate | −0.26 [src: ibd_phage_targeting] |
+| F. plautii | lithocholate | +0.15 [src: ibd_phage_targeting] |
+| E. bolteae | lithocholate | +0.18 [src: ibd_phage_targeting] |
+| E. bolteae | deoxycholate | +0.17 [src: ibd_phage_targeting] |
+| E. lenta | cholate | −0.13 [src: ibd_phage_targeting] |
+| E. lenta | ketodeoxycholate | −0.14 [src: ibd_phage_targeting] |
 
-## Predicted cost of depletion
+The report describes the E. lenta pattern as a partial 7α-dehydroxylation pattern, consistent with Eggerthellaceae bile-acid metabolism (Devlin & Fischbach 2015, PMID 26412091). [src: ibd_phage_targeting]
 
-The report predicts that phage targeting of F. plautii, E. lenta and E. bolteae would shift the bile-acid pool toward inflammatory primary tauro-conjugated forms. [src: ibd_phage_targeting, discoveries] For the NB05 actionable Tier-A targets, it replaces "metabolic-coupling cost" with bile-acid coupling cost as the primary per-target ecological-cost annotation. [src: ibd_phage_targeting]
+The full NB09c rows show the contrast with species the report treats as non-dehydroxylators. M. gnavus correlates +0.20 with tauro-α/β-muricholate, −0.10 with deoxycholate and −0.20 with lithocholate. E. coli correlates −0.13 with lithocholate. [src: ibd_phage_targeting] The digest states that M. gnavus and E. coli do not actively 7α-dehydroxylate. [src: discoveries] E. lenta is classed as a partial 7α-dehydroxylator, with its primary CD association attributed to drug metabolism. [src: ibd_phage_targeting]
 
-- F. plautii: highest cost. [src: ibd_phage_targeting] It is Tier-2 phage priority, and the report suggests considering UDCA or a bile-acid-binding agent. [src: ibd_phage_targeting]
-- E. bolteae: moderate cost, as a secondary 7α-dehydroxylation contributor. [src: ibd_phage_targeting]
-- E. lenta: moderate cost, a partial pattern consistent with Eggerthellaceae bile-acid metabolism. [src: ibd_phage_targeting]
-- H. hathewayi, M. gnavus and E. coli: low cost, because they are outside the network in this dataset. [src: ibd_phage_targeting, discoveries]
+For context, the digest describes C. scindens as a protective species that makes secondary bile acids by 7α-dehydroxylation. [src: discoveries] In NB04c's within-substudy CD-versus-nonIBD meta-analysis, C. scindens has pooled CLR-Δ +1.18, FDR (false discovery rate) 1e-8 and sign concordance 4/4. [src: ibd_phage_targeting] See [[entities/clostridium-scindens]].
 
-The report recommends avoiding F. plautii and using UDCA or cholestyramine co-therapy to maintain the secondary bile-acid pool. [src: ibd_phage_targeting]
+### Limits on the signature
 
-The strain-level analyses returned nulls for F. plautii: zero FDR<0.10 strain-adaptation genes among 3,245 tested in Kumbhari, and 0 FDR-passing genes in NB10a. [src: ibd_phage_targeting] The report reads this as species-abundance-mediated CD association. [src: ibd_phage_targeting] From that it infers that phage depletion would reduce 7α-dehydroxylation proportionally, with no escape route via within-species gene-content selection. [src: ibd_phage_targeting] This is an inference, and it rests on the hypothesis that the activity is encoded by core bai-operon genes present in essentially all strains. [src: ibd_phage_targeting]
+The paired result is a species × metabolite correlation, not a CD-versus-Control aggregate differential abundance. The report argues that bile-acid pool sizes are more susceptible to dietary and antibiotic confounding than within-cohort correlation. It interprets the within-sample signature as preserved despite that confounding. It adds that cohort-aggregate and within-cohort evidence are different streams, so one can be weaker without invalidating the other. [src: ibd_phage_targeting]
 
-The general rule is not to treat "depletes target species" as the sole optimization criterion for microbiome interventions. Incidental loss of beneficial activity such as 7α-dehydroxylation or butyrogenesis changes the net inflammatory balance. [src: discoveries]
+## Strain-level null and predicted cost
 
-## Caveats and evidence streams
+F. plautii had zero FDR<0.10 strain-adaptation genes among 3,245 genes tested in the Kumbhari analysis. See [[entities/kumbhari-strain-adaptation-gene-inference-dataset]]. The report interprets this as a species-abundance-mediated CD association, not strain-level adaptation. It infers that phage depletion would reduce 7α-dehydroxylation activity in proportion to abundance, with no within-species escape route through gene-content selection. It presumes, as a hypothesis, that the activity is encoded by core bai-operon genes present in essentially all strains. [src: ibd_phage_targeting]
 
-Cohort-aggregate cross-cohort bile-acid differential abundance is weaker. Sign-concordance is 57% for primary and 40% for secondary bile acids. [src: ibd_phage_targeting] The report ranks the paired HMP2 signature as the more robust stream, because aggregate metabolite differential abundance is dominated by batch effects. [src: ibd_phage_targeting] It also says bile-acid pool sizes are more susceptible to dietary and antibiotic confounding than within-cohort species × metabolite correlation. [src: ibd_phage_targeting] The two are different evidence streams, and one can be weaker without invalidating the other. [src: ibd_phage_targeting] The signature is a species × metabolite correlation, not a CD-vs-Control aggregate differential abundance. [src: ibd_phage_targeting] For the batch problem, see [[concepts/cross-cohort-portability-and-batch-dominance-in-microbiome-and-metabolomic-stratification]].
+The predicted cost is that depleting active 7α-dehydroxylators shifts the bile-acid pool toward inflammatory primary tauro-conjugated forms. [src: discoveries, ibd_phage_targeting] For F. plautii the report specifically predicts that phage depletion shifts the bile-acid pool toward primary inflammatory forms. [src: ibd_phage_targeting] The digest generalises this: target depletion should not be the sole optimization criterion for FMT, antibiotics, phage cocktails or diet, because beneficial activities such as 7α-dehydroxylation or butyrogenesis may be lost. [src: discoveries]
 
-The UC Davis cohort has no per-patient bile-acid measurements. The F. plautii annotation is therefore ecotype-level, from paired HMP2 samples. [src: ibd_phage_targeting] Clinical translation needs per-patient bile-acid panels for monitoring and dosing. [src: ibd_phage_targeting]
+## Consequences for target prioritization
+
+NB09c identifies the bile-acid 7α-dehydroxylation network as the dominant per-target ecological-cost axis. The report replaces "metabolic-coupling cost" (NB07c §10) with bile-acid coupling cost as the primary per-target ecological-cost annotation for the NB05 actionable Tier-A targets. It reframes NB07c coupling as shared-environment co-occurrence and makes "bile-acid coupling cost" the primary Pillar 4 annotation. The report also treats this network and iron acquisition as orthogonal six-line sub-mechanisms within one CD axis. [src: ibd_phage_targeting] See [[concepts/iron-acquisition-as-an-aiec-specific-genomic-specialization-in-crohn-s-disease]] and [[concepts/pathobiont-target-prioritization-for-ibd-phage-therapy]].
+
+For F. plautii, the report assigns a Tier-2 phage target with the highest bile-acid coupling cost, and suggests considering UDCA (ursodeoxycholic acid) or a bile-acid-binding agent. It gives lowest Pillar-5 priority and suggests considering deprioritizing it or co-administering the agent. F. plautii is present in 78 % of UC Davis patients and in all 9 E1 patients. Its bile-acid cost is the dominant E1 design constraint. The NB17 matrix lists a "triple penalty": highest bile-acid cost, phage GAP tier and 78 % prevalence. The report recommends deprioritizing it despite NB05-actionable status. See [[entities/flavonifractor-plautii]] and [[entities/eggerthella-lenta]]. E. lenta gets a Tier-2 phage target with moderate bile-acid coupling cost. [src: ibd_phage_targeting]
+
+The report also suggests that shared conditions, likely bile-acid dysregulation and low-oxygen inflammation, make multi-target cocktails suitable for pathobiont-module members. Other Tier-A species show weak iron coupling, which the report reads as non-iron specializations: bile-acid 7α-dehydroxylation in F. plautii, TMA (trimethylamine)/choline in H. hathewayi, and glucorhamnan/mucin in M. gnavus. [src: ibd_phage_targeting] See [[concepts/pathobiont-co-occurrence-modules-versus-cross-feeding-with-commensals]].
+
+## Caveats
+
+- NB15 and the UC Davis cohort have no per-patient bile-acid measurements. The bile-acid cost is ecotype-level, drawn from paired HMP2 samples. [src: ibd_phage_targeting]
+- F. plautii deprioritization is precautionary and mechanism-based. Clinical validation and monitoring or dosing decisions need per-patient bile-acid panels. [src: ibd_phage_targeting]
+- The abundance-mediated interpretation rests on a null result, and the bai-operon encoding is presumed. [src: ibd_phage_targeting]
 
 ## Open Directions
 
-- Measure per-patient bile-acid panels in a CD cohort that also has taxon abundances. This would test the ecotype-level cost prediction at patient level.
-- Check bai-operon presence and expression across F. plautii strains. This would test the core-gene hypothesis behind the "no strain escape" inference.
-- Repeat the paired substrate–product correlations in a second paired cohort with diet and antibiotic covariates. This would address confounding and the single-cohort limit.
-- Model a phage-depletion scenario with and without UDCA or cholestyramine on the tauro-conjugated:secondary bile-acid ratio.
-- Relate the network to [[concepts/pathobiont-co-occurrence-modules-versus-cross-feeding-with-commensals]] to ask whether commensal 7α-dehydroxylators could compensate.
+- Collect per-patient bile-acid panels in a cohort with F. plautii abundance, to test whether the ecotype-level cost holds per patient (closes the gap in [src: ibd_phage_targeting]).
+- Check the paired correlations in a second paired stool-metabolomics cohort with diet and antibiotic covariates, to test the claimed robustness to confounding.
+- Search F. plautii genomes for bai-operon genes, to test the presumed core encoding behind the strain-level null.
+- Model the expected bile-acid pool shift for phage cocktails with and without F. plautii, using the paired correlations as effect sizes.

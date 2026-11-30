@@ -1,23 +1,23 @@
 {
  "sections": {
-  "coverage-aware-models-produce-a-signal": {
+  "enigma-primary-null-then-coverage-aware-signal": {
    "claims": {
+    "discoveries:n503": "edit",
     "discoveries:n504": "edit",
+    "discoveries:n505": "edit",
     "enigma_contamination_functional_potential:n10": "edit",
     "enigma_contamination_functional_potential:n11": "edit",
-    "enigma_contamination_functional_potential:n12": "edit",
-    "enigma_contamination_functional_potential:n9": "edit"
+    "enigma_contamination_functional_potential:n12": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "fraction-aware-and-high-coverage-models": {
    "claims": {
-    "discoveries:n505": "edit",
     "enigma_contamination_functional_potential:n1": "edit",
     "enigma_contamination_functional_potential:n13": "edit",
     "enigma_contamination_functional_potential:n14": "edit",
@@ -27,85 +27,90 @@
     "enigma_contamination_functional_potential:n2": "edit",
     "enigma_contamination_functional_potential:n21": "edit",
     "enigma_contamination_functional_potential:n22": "edit",
+    "enigma_contamination_functional_potential:n23": "edit",
+    "enigma_contamination_functional_potential:n24": "edit",
+    "enigma_contamination_functional_potential:n25": "edit",
     "enigma_contamination_functional_potential:n3": "edit",
     "enigma_contamination_functional_potential:n4": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "lead": {
    "claims": {
-    "discoveries:n503": "edit",
-    "discoveries:n504": "edit",
-    "discoveries:n515": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "limits-on-site-covariates": {
-   "claims": {
-    "enigma_contamination_functional_potential:n112": "edit",
-    "enigma_contamination_functional_potential:n114": "edit",
-    "enigma_contamination_functional_potential:n86": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "primary-and-confirmatory-results-are-null": {
-   "claims": {
-    "discoveries:n503": "edit",
-    "discoveries:n514": "edit",
-    "discoveries:n518": "edit",
-    "discoveries:n519": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "standing-after-multiple-testing-control": {
-   "claims": {
     "discoveries:n506": "edit",
     "discoveries:n515": "edit",
+    "enigma_contamination_functional_potential:n71": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "other-reports-with-covariate-checks": {
+   "claims": {
+    "comprehensive_metal_ecology:n122": "edit",
+    "comprehensive_metal_ecology:n434": "edit",
+    "comprehensive_metal_ecology:n544": "edit",
+    "enigma_carbon_census_1:n279": "edit",
+    "gene_function_ecological_agora:n1033": "edit",
+    "harvard_forest_warming:n101": "edit",
+    "ibd_phage_targeting:n1071": "edit",
+    "ibd_phage_targeting:n1083": "edit",
+    "microbeatlas_metal_ecology:n164": "edit",
+    "microbeatlas_metal_ecology:n166": "edit",
+    "microbeatlas_metal_ecology:n438": "edit",
+    "microbeatlas_metal_ecology:n507": "edit",
+    "phb_granule_ecology:n122": "edit",
+    "soil_metal_functional_genomics:n13": "edit",
+    "soil_metal_functional_genomics:n21": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "standing-under-multiple-testing-control": {
+   "claims": {
+    "discoveries:n514": "edit",
+    "discoveries:n515": "edit",
     "discoveries:n516": "edit",
-    "discoveries:n517": "edit",
+    "discoveries:n518": "edit",
+    "discoveries:n519": "edit",
     "enigma_contamination_functional_potential:n69": "edit",
     "enigma_contamination_functional_potential:n71": "edit",
-    "enigma_contamination_functional_potential:n85": "edit",
+    "enigma_contamination_functional_potential:n9": "edit",
     "pitfalls:n373": "edit",
     "pitfalls:n374": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "within-fraction-tests-are-null": {
+  "what-the-enigma-evidence-supports": {
    "claims": {
-    "enigma_contamination_functional_potential:n23": "edit",
-    "enigma_contamination_functional_potential:n24": "edit",
-    "enigma_contamination_functional_potential:n25": "edit"
+    "discoveries:n506": "edit",
+    "discoveries:n517": "edit",
+    "enigma_contamination_functional_potential:n112": "edit",
+    "enigma_contamination_functional_potential:n114": "edit",
+    "enigma_contamination_functional_potential:n85": "edit",
+    "enigma_contamination_functional_potential:n86": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

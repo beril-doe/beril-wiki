@@ -1,31 +1,65 @@
 {
  "sections": {
-  "caveats": {
+  "design-limits": {
    "claims": {
     "harvard_forest_warming:n103": "edit",
     "harvard_forest_warming:n104": "edit",
     "harvard_forest_warming:n105": "edit",
     "harvard_forest_warming:n108": "edit",
-    "harvard_forest_warming:n76": "edit"
+    "harvard_forest_warming:n76": "edit",
+    "nmdc_community_metabolic_ecology:n103": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "direct-only-sensitivity-analysis": {
+   "claims": {
+    "harvard_forest_warming:n17": "edit",
+    "harvard_forest_warming:n18": "edit",
+    "harvard_forest_warming:n19": "edit",
+    "harvard_forest_warming:n21": "edit",
+    "harvard_forest_warming:n22": "edit",
+    "harvard_forest_warming:n23": "edit",
+    "harvard_forest_warming:n24": "edit",
+    "harvard_forest_warming:n79": "edit",
+    "harvard_forest_warming:n80": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "lead": {
    "claims": {
-    "harvard_forest_warming:n101": "edit",
+    "harvard_forest_warming:n103": "edit",
+    "harvard_forest_warming:n104": "edit",
     "harvard_forest_warming:n17": "edit",
-    "harvard_forest_warming:n24": "edit",
+    "harvard_forest_warming:n79": "edit",
     "harvard_forest_warming:n80": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "literature-comparison": {
+   "claims": {
+    "harvard_forest_warming:n90": "edit",
+    "harvard_forest_warming:n91": "edit",
+    "harvard_forest_warming:n92": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -40,42 +74,37 @@
     "harvard_forest_warming:n32": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "relation-to-prior-work": {
+  "tensions": {
    "claims": {
-    "harvard_forest_warming:n90": "edit",
+    "harvard_forest_warming:n24": "edit",
     "harvard_forest_warming:n91": "edit",
     "harvard_forest_warming:n92": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "the-comparison-and-its-confound": {
+  "the-paired-sample-comparison-and-its-confound": {
    "claims": {
     "harvard_forest_warming:n100": "edit",
-    "harvard_forest_warming:n17": "edit",
+    "harvard_forest_warming:n101": "edit",
     "harvard_forest_warming:n18": "edit",
     "harvard_forest_warming:n19": "edit",
-    "harvard_forest_warming:n20": "edit",
-    "harvard_forest_warming:n21": "edit",
-    "harvard_forest_warming:n22": "edit",
-    "harvard_forest_warming:n23": "edit",
-    "harvard_forest_warming:n79": "edit",
-    "harvard_forest_warming:n80": "edit"
+    "harvard_forest_warming:n20": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

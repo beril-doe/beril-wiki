@@ -1,13 +1,11 @@
 ---
 type: "Topic"
 description: "This topic covers how analyses actually run against the KBase Data Lakehouse: Spark (the distributed query engine behind the Lakehouse), the pandas frames and notebooks where results are examined, and the sessions, credentials and access paths between them."
-sources: []
+sources: ["summaries/amr_environmental_resistome__REPORT.md", "summaries/cazyme_pangenome_ecology__REPORT.md", "summaries/cofitness_coinheritance__REPORT.md", "summaries/discoveries.md", "summaries/ecotype_functional_differentiation__REPORT.md", "summaries/euk_in_prok_correlates__REPORT.md", "summaries/gc_ecotype_ecology__REPORT.md", "summaries/gene_function_ecological_agora__REPORT.md", "summaries/nmdc_context_audit__REPORT.md", "summaries/pitfalls.md", "summaries/snipe_defense_system__REPORT.md"]
 ---
 # Distributed Computation and Analysis Execution
 
-This topic covers how analyses actually run against the KBase Data Lakehouse: Spark (the distributed query engine behind the Lakehouse), the pandas frames and notebooks where results are examined, and the sessions, credentials and access paths between them.
-
-No overview of this topic has passed review. Its concept pages follow.
+This topic covers how analyses actually run against the KBase Data Lakehouse. Spark is the distributed query engine behind the Lakehouse. Pandas is the in-memory Python table library where results are examined, usually in Jupyter notebooks. Between them sit sessions, credentials and access paths. The corpus speaks to this topic because several projects ran billion-row queries, hit practical limits and recorded them. Two central digests, discoveries and pitfalls, collect many of these cases. The two member concept pages split into scale and session limits, and access surfaces.
 
 ## Literature Context
 
@@ -21,21 +19,36 @@ The corpus's own findings are the driver result-size caps, join and explode blow
 
 ## What the Corpus Shows
 
-- [[concepts/metadata-introspection-versus-data-read-access-in-spark-based-catalogs|Metadata introspection versus data-read access in Spark-based catalogs]]: Covers how Iceberg metadata queries, namespace aliases and permission surfaces behave when auditing lakehouse databases; stops at this access pattern.
-- [[concepts/spark-query-scale-limits-and-notebook-session-constraints-in-lakehouse-analyses|Spark query scale limits and notebook-session constraints in Lakehouse analyses]]: Covers driver result-size caps, join and explode blow-ups, kernel and Spark Connect session timeouts, unpartitioned billion-row scans and string/decimal/numpy type surprises when moving data between Spark and pandas, with workarounds; stops at schema-specific gotchas and at catalog metadata access.
+**A Spark query can succeed while the analysis still fails at collection.** The best-documented limit is the driver result cap. In the Bacteroidota polysaccharide utilization locus (PUL) analysis, 723K focal features × 210K contigs gave a 1.3GB serialized result that exceeded spark.driver.maxResultSize [src: gene_function_ecological_agora]. The pitfalls digest reports the cap as 1024 MB. It says the property is read-only after session start, so SET cannot raise it at runtime [src: pitfalls]. Other projects hit the same wall. Examples are K. pneumoniae gene-cluster memberships in ecotype_env_reanalysis and species×OG matrices from the 93M row eggnog_mapper_annotations table in plant_microbiome_ecotypes [src: pitfalls]. A planned COG V defense-gene comparison in snipe_defense_system could not be done via REST API, because the 93M × 132M row join needs Spark Connect [src: snipe_defense_system]. The shared advice is to filter, join and aggregate in Spark before calling .toPandas(), or to stage results through MinIO parquet [src: pitfalls, gene_function_ecological_agora]. See [[concepts/spark-query-scale-limits-and-notebook-session-constraints-in-lakehouse-analyses]].
+
+**Unpartitioned billion-row tables make every join a full scan.** Joining gene_genecluster_junction (~1B rows) with gene (~1B rows) for genome × cluster presence matrices takes 3-5 minutes per species, because neither table is partitioned by gene_cluster_id or genome_id [src: pitfalls]. In Smeli profiling (241 genomes, 6K target clusters), extraction without BROADCAST took ~300s per organism. BROADCAST hints took ~274s, an 8% improvement. A two-stage approach took ~310s [src: pitfalls]. Partitioning would help but requires rebuilding the Lakehouse tables [src: pitfalls]. A separate report found BROADCAST hints on small filter tables brought presence-matrix extraction to ~210s per organism [src: cofitness_coinheritance]. Heavy per-species work also showed variable times: 94s–1642s per species under cluster load, with 2 species lost to S3 read errors [src: ecotype_functional_differentiation].
+
+**Design changes are often the practical response.** The resistome report avoided billion-row joins by using a species-level proxy instead of a per-genome Fisher's exact test, and its clinical-exposure analysis is likewise a proxy [src: amr_environmental_resistome]. Per-species IN-clause queries scaled to ~5,000 genomes on the Spark Connect kernel [src: gc_ecotype_ecology]. An 833M-row scan over 10,750 KOs (KEGG orthologs) was infeasible in practical time, so Phase 3 was scoped to focused subsets [src: gene_function_ecological_agora]. Aggregating the ~29M-row NMDC kraken2_classification_report to one row per workflow_run_id before joining metadata is another case of reshaping before scale bites [src: euk_in_prok_correlates]. Small reshaping needs no Spark: pivoting 49K genomes × 7 CAZy classes took seconds in pandas [src: cazyme_pangenome_ecology].
+
+**Pandas has its own ceiling.** Pandas spatial-range merges run out of memory at ~10M+ rows and need batching. Sampling 309 random Bacteroidota species still gave a ~24M row × 9 col merge and an out-of-memory failure on a 9GB DataFrame, so the PUL and mycolic gene-neighborhood analyses were deferred [src: gene_function_ecological_agora]. The pitfalls digest also lists kernel idle timeouts and type surprises between Spark and pandas [src: pitfalls]. One JupyterHub instance silently killed long sessions [src: gene_function_ecological_agora].
+
+**Access has two separate surfaces.** In the NMDC audit, row counts on all NMDC tables returned instantly through Iceberg metadata with SELECT COUNT(*), including a 1.83B-row table. DESCRIBE DATABASE EXTENDED raised ForbiddenException for the same principal [src: nmdc_context_audit]. The audit concluded that metadata introspection and data reads have different access surfaces, so some metadata, such as steward-authored notes, could not be captured [src: nmdc_context_audit]. get_databases() also returns both dotted (nmdc.metadata) and underscore (nmdc_metadata) aliases, so results must be deduplicated or the audit double-counts [src: nmdc_context_audit]. The pitfalls digest advises live, access-aware catalog discovery rather than hardcoding either form [src: pitfalls]. It also advises reading S3 access denied, 403 Forbidden, Token denied or AccessControlException as a permissions prompt, not an error condition [src: pitfalls]. See [[concepts/metadata-introspection-versus-data-read-access-in-spark-based-catalogs]] and [[concepts/lakehouse-namespace-migration-tenancy-and-authentication]]. Catalog checks can also show absence: genomad_mobile_elements was found not to be ingested [src: gene_function_ecological_agora].
+
+**Published Spark tools do not cover these failure modes.** The scale page compares the corpus with abstracts of Spark tool papers (DIAMIN, scSPARKL, Thunder, PyBDA and Avishkar). These abstracts present scalability as a design aim or demonstration. They do not describe driver result caps, session timeouts or type conversions. The corpus therefore adds operational detail and does not contradict them. This comparison rests on abstracts only, not full text.
 
 ## Tensions and Caveats
 
-Each concept page above states the tensions and caveats of its own evidence.
+**autoBroadcastJoinThreshold has opposite outcomes.** For joins touching kbase_uniprot.uniprot_identifier (2.5B rows), SET spark.sql.autoBroadcastJoinThreshold = -1 was the recommended fix, since broadcast exchange could exceed the 1 GB driver cap [src: discoveries]. In gene_function_ecological_agora the same setting made an NB10 KO atlas job hang for 17+ minutes on a 13.7M × 18K join. The 18,989-row species_tax table was below the default 10MB broadcast threshold and would otherwise have been auto-broadcast [src: gene_function_ecological_agora, pitfalls]. The reports do not reconcile this. The setting is workload-dependent, and the corpus gives no rule for choosing.
+
+**Timing figures come from different projects and are not interchangeable.** The ~210s per organism [src: cofitness_coinheritance] and ~300s baseline [src: pitfalls] describe different reports. Per-species IN-clause queries ran in seconds for 50–500 genomes and ~5,000 genomes were feasible [src: gc_ecotype_ecology]. The digest warns that amr_strain_variation species with >500 genomes can take 30+ minutes and may time out connections, and that IN clauses with 14K+ IDs overwhelm the planner [src: pitfalls]. These are separate measurements, not a single contradicted number.
+
+**Evidence on access is thin.** The introspection finding rests mainly on one audit with one principal (kesciencero/microbialdiscoveryforge) plus the pitfalls digest. It describes this access pattern, not a general rule for every catalog [src: nmdc_context_audit, pitfalls]. It is not known whether the ForbiddenException is specific to that principal.
+
+**Several limits are workarounds, not fixes.** Proxy analyses and focused subsets trade completeness for feasibility. Scaling from 15 to all 456 eligible species needs off-peak runs or optimized queries that were proposed but not shown [src: ecotype_functional_differentiation].
 
 ## Where to Go Deeper
 
-- [[summaries/cofitness_coinheritance__REPORT]]
-- [[summaries/discoveries]]
-- [[summaries/ecotype_functional_differentiation__REPORT]]
-- [[summaries/euk_in_prok_correlates__REPORT]]
-- [[summaries/functional_dark_matter__REPORT]]
-- [[summaries/gc_ecotype_ecology__REPORT]]
-- [[summaries/gene_function_ecological_agora__REPORT]]
-- [[summaries/nmdc_context_audit__REPORT]]
-- [[summaries/pitfalls]]
+- [[concepts/spark-query-scale-limits-and-notebook-session-constraints-in-lakehouse-analyses]] — start here for result caps, unpartitioned scans, pandas blow-ups and session kills.
+- [[concepts/metadata-introspection-versus-data-read-access-in-spark-based-catalogs]] — read next for how counts and DESCRIBE differ and how to read permission errors.
+- [[concepts/lakehouse-namespace-migration-tenancy-and-authentication]] — the dotted versus underscore namespace history and credentials background.
+- [[concepts/environmental-and-clinical-distribution-of-antimicrobial-resistance]] — an example where scale forced proxy analyses.
+- [[concepts/mobile-genetic-element-context-of-horizontally-acquired-gene-families]] — the gene-neighborhood work deferred by pandas memory limits.
+
+Key entities: [[entities/spark-connect]], [[entities/kbase-data-lakehouse]], [[entities/nmdc-integrated-collections]], [[entities/jupyter-nbconvert]], [[entities/kraken2]].
+
+Reports: [[summaries/nmdc_context_audit__REPORT]], [[summaries/gene_function_ecological_agora__REPORT]], [[summaries/cofitness_coinheritance__REPORT]], [[summaries/amr_environmental_resistome__REPORT]], [[summaries/ecotype_functional_differentiation__REPORT]].

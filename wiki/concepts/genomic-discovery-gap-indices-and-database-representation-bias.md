@@ -1,11 +1,11 @@
 ---
 type: "Concept"
 description: "Covers how to quantify which biomes and environments are under-represented in public genome databases using indices such as GDI, including the index's construction caveats and sampling-bias checks; stops at specific biome ranking."
-sources: ["summaries/soil_frontier_genomics__REPORT.md"]
+sources: ["summaries/cazyme_pangenome_ecology__REPORT.md", "summaries/comprehensive_metal_ecology__REPORT.md", "summaries/ecotype_env_reanalysis__REPORT.md", "summaries/env_embedding_explorer__REPORT.md", "summaries/gc_ecotype_ecology__REPORT.md", "summaries/metal_resistance_global_biogeography__REPORT.md", "summaries/microbeatlas_metal_ecology__REPORT.md", "summaries/neon_mag_functional_discovery__REPORT.md", "summaries/oak_ridge_cultivation_gap__REPORT.md", "summaries/pathway_capability_dependency__REPORT.md", "summaries/soil_frontier_genomics__REPORT.md"]
 ---
 # Genomic discovery gap indices and database representation bias
 
-The Genomic Discovery Index (GDI) is one way to quantify which environments are under-represented in public genome databases. The evidence here comes from a single report, [[summaries/soil_frontier_genomics__REPORT]], on soil biomes. That report defines GDI as OTU (operational taxonomic unit) richness divided by (mean genome completeness + 1), computed at 1° spatial bins. [src: soil_frontier_genomics] The report itself calls the index novel, with no published precedent, and lists several construction and sampling-bias caveats. [src: soil_frontier_genomics]
+This page covers how to quantify which biomes and environments are under-represented in public genome databases, using indices such as the Genomic Discovery Index (GDI). The main evidence is one report, soil_frontier_genomics, which defines GDI and also lists serious limits on it. Other reports supply sampling-bias checks. The GDI is a single-project index with no published precedent, so its values are best read as exploratory. [src: soil_frontier_genomics]
 
 ## Literature Context
 
@@ -17,37 +17,44 @@ The corpus's caveats sit consistently with this paper. The report concedes that 
 
 The literature here neither supports nor contradicts the report's central claims. These include the +0.8 pH unit gap, the near-tie between Forest GDI (902.36) and Cropland GDI (890.82), and the novelty of the index. The report's call for rarefaction and bootstrap confidence intervals remains untested against this evidence. Its self-described novelty, with no published precedent, is not contradicted by the candidate paper. Testing GDI's robustness to extraction method would be a sensible further open direction.
 
-## How the index is built
+## How the GDI is built
 
-GDI = OTU Richness / (Mean Genome Completeness + 1), computed at 1° spatial bins. [src: soil_frontier_genomics] The report states that the index is novel and has no published precedent. [src: soil_frontier_genomics] The report labels forest and cropland soils, which have the highest GDI values, as genomic-frontier biomes. [src: soil_frontier_genomics]
+The report defines GDI as OTU richness divided by (mean genome completeness + 1), computed at 1° spatial bins. Here OTU means operational taxonomic unit. The report calls this a novel index without published precedent. [src: soil_frontier_genomics] See also [[summaries/soil_frontier_genomics__REPORT]].
+
+## Soil values from the report
+
+Forest soils (GDI 902.36) and cropland soils (890.82) are among the highest-GDI genomic-frontier biomes. The report recommends describing them as jointly the highest-GDI biomes, with no ranked ordering. Grassland (503.42) and wetland (525.13) have lower GDI and are described as relatively well-mapped. The report concludes that forest and cropland soils are diverse but poorly represented at the genomic level. It says this matters for any functional inference drawn from genome reference databases in those biomes. [src: soil_frontier_genomics]
+
+Frontier areas (GDI > 1000) have mean pH 6.74, against 5.94 in mapped areas. The report reads this +0.8 pH unit gap as systematic under-sampling of alkaline soil microbiomes in public genomic databases. [src: soil_frontier_genomics]
 
 ## Construction caveats
 
-- The formula gives a GDI of 902 even with zero genomes (completeness = 0, denominator = 1). [src: soil_frontier_genomics]
-- GDI conflates two dimensions, sampling gap and OTU richness. The report says it could be dominated by the richness term alone. [src: soil_frontier_genomics]
-- The report proposes that reporting richness and completeness separately, as a 2D scatter, would be more interpretable than a scalar index. [src: soil_frontier_genomics]
+- With zero genomes, completeness is 0 and the denominator is 1, so the formula still gives a GDI of 902. [src: soil_frontier_genomics]
+- GDI mixes sampling gap with OTU richness. The richness term alone could dominate it. [src: soil_frontier_genomics]
+- The report suggests that reporting richness and completeness separately, as a 2D scatter, would be more interpretable than a scalar index. [src: soil_frontier_genomics]
+- Forest (902.36) and cropland (890.82) differ by 1.3%. Without bootstrap CIs (confidence intervals), the report considers them not meaningfully distinguishable. [src: soil_frontier_genomics]
+- The pH result needs a reverse-causality check. Alkaline soils may have fewer database genomes because fewer samples from those pH ranges were ever sequenced. That would be a sampling-effort effect, not harder assembly or less-studied microbes. [src: soil_frontier_genomics]
 
-## Sampling-bias checks
+Four checks remain pending in the report: rarefaction-corrected GDI with uniform 16S sequencing depth before the richness calculation, bootstrap 95% CIs on biome-level GDI rankings (which need a raw-data rerun), control of the pH discovery bias for the number of 16S samples per pH bin, and reporting Forest versus Cropland GDI with uncertainty before claiming a ranked ordering. Controlling for 16S sample number in each pH bin before computing GDI would distinguish true assembly or annotation gaps from sampling gaps. [src: soil_frontier_genomics]
 
-The report found that frontier areas (GDI > 1000) have mean pH = 6.74, against mean pH = 5.94 in mapped areas. This is a +0.8 pH unit gap, which the report reads as systematic under-sampling of alkaline soil microbiomes in public genomic databases. [src: soil_frontier_genomics]
+## Sampling-bias checks used elsewhere
 
-The report limits this reading with a reverse-causality caveat. Alkaline soils may have fewer database genomes simply because fewer samples from those pH ranges were ever sequenced. That would be a sampling-effort bias, not a sign that alkaline microbes are harder to assemble or less studied. [src: soil_frontier_genomics]
+Clinical and pathogen skew is a known database bias. One report cites Saha et al., 2023 for public genome databases being heavily skewed toward pathogens and clinical isolates. The same report says the clinical bias had not been quantified for satellite-derived environmental embeddings. It attributes the bias to NCBI's pathogen-sequencing focus and to the good geographic metadata of clinical isolates. [src: env_embedding_explorer] A reanalysis found that this bias, while real and significant for embedding-based analyses, does not confound the ecotype environment–gene content relationship. [src: ecotype_env_reanalysis] See [[concepts/clinical-sampling-bias-in-environment-embedding-analyses]] and [[concepts/clinical-and-human-associated-sampling-bias-in-genome-collections]].
 
-The report proposes controlling for the number of 16S samples in each pH bin before computing GDI. This would separate true assembly or annotation gaps from sampling gaps. [src: soil_frontier_genomics]
+Biome composition is also uneven within datasets. Soil (34%) and marine (23%) genomes dominate the bacterial CAZyme (carbohydrate-active enzyme) dataset. [src: cazyme_pangenome_ecology] Another dataset has 57K clinical genomes against 384 plant_microbiome genomes. [src: gc_ecotype_ecology] Within biomes, isolate and MAG (metagenome assembled genomes) types show no significant difference in total CAZyme counts (all Cohen's d < 0.21). The report treats this as showing that MAG incompleteness does not drive its biome patterns. [src: cazyme_pangenome_ecology] See [[concepts/genome-type-and-sampling-bias-in-metagenome-assembled-genome-surveys]].
 
-Ranking differences also need uncertainty. Forest GDI (902.36) and Cropland GDI (890.82) differ by 1.3%. Without bootstrap CIs (confidence intervals), the report considers them not meaningfully distinguishable. [src: soil_frontier_genomics] It recommends describing the two as jointly the highest-GDI biomes, not as a ranked ordering. [src: soil_frontier_genomics]
+Genome count is a further confounder. Species with more sequenced genomes are more likely to show pathway variation and more ecotypes. Partial correlations controlling for genome count mitigate this but do not fully eliminate it. [src: pathway_capability_dependency]
 
-## Pending checks
+Environmental over-representation can bias associations. In one report, aquatic environments make up 40.8% of OTUs and are a potential source of downward bias when included. Excluding aquatic weakens β (+0.0085 vs +0.021). The report reads this as aquatic OTUs contributing disproportionately to the association. [src: microbeatlas_metal_ecology] Independent niche metrics from EMP (Earth Microbiome Project) and MicrobeAtlas co-vary significantly. The report takes this to mean MicrobeAtlas captures genuine ecological breadth, not idiosyncratic database bias. [src: comprehensive_metal_ecology]
 
-The report lists these analyses as not yet done:
-- Rarefaction-corrected GDI, using uniform 16S sequencing depth before richness calculation. [src: soil_frontier_genomics]
-- Bootstrap 95% CIs on biome-level GDI rankings, which require a raw-data rerun. [src: soil_frontier_genomics]
-- Control of the pH discovery bias for the number of 16S samples per pH bin. [src: soil_frontier_genomics]
-- Forest versus Cropland GDI reported with uncertainty before any ranked ordering is claimed. [src: soil_frontier_genomics]
+Taxonomic and culture bias also shape representation. The report proposes GTDB culture-mining bias as the most parsimonious explanation for a reversed NEON soil novelty pattern. It points to the mature representation of groups such as Acidobacteriota and Verrucomicrobia, which have had decades of cultivation effort. [src: neon_mag_functional_discovery] In subsurface genomics, about 40% Patescibacteria in MAGs against near-zero in cultured collections is called the single largest taxonomic bias in cultivation-based work. [src: oak_ridge_cultivation_gap] See [[concepts/lineage-novelty-and-reference-database-culture-bias-across-environmental-gradients]].
+
+One question stays open. A report on metal resistance biogeography says which biomes are most underrepresented is a key open question. [src: metal_resistance_global_biogeography]
 
 ## Open Directions
 
-- Rerun GDI from raw data with rarefied 16S depth and bootstrap CIs. This would show whether the biome differences exceed the noise in the index.
-- Plot richness against completeness per 1° bin as a 2D scatter. This would show whether the richness term alone drives the high-GDI bins.
-- Stratify by the number of 16S samples per pH bin before computing GDI. This would test whether the alkaline gap reflects sampling effort or real assembly gaps.
-- Test the index on a case with zero genomes to define its floor behaviour. This addresses the formula's value of 902 at zero completeness.
+- Compute bootstrap 95% CIs on biome-level GDI. This needs a raw-data rerun, and it would show whether Forest and Cropland can be ranked.
+- Recompute GDI with rarefaction to a uniform 16S sequencing depth before the richness step. This would test whether richness alone drives the index.
+- Control for the number of 16S samples per pH bin, then recompute GDI and the pH gap. This would separate assembly or annotation gaps from sampling-effort gaps.
+- Report richness and completeness as a 2D scatter by biome and compare it with the scalar ranking. This would show which biomes the zero-genome behaviour of GDI misplaces.
+- Apply a completeness-aware index to other biomes (marine, aquatic, subsurface). This could answer which biomes are most underrepresented.

@@ -1,54 +1,61 @@
 ---
 type: "Concept"
 description: "How matrix decomposition yields cofitness gene groups, how thresholds, experiment counts, adjacency and missing-data or operon handling affect their validity; stops at conservation."
-sources: ["summaries/amr_cofitness_networks__REPORT.md", "summaries/discoveries.md", "summaries/fitness_modules__REPORT.md", "summaries/module_conservation__REPORT.md", "summaries/pitfalls.md"]
+sources: ["summaries/amr_cofitness_networks__REPORT.md", "summaries/annotation_gap_discovery__REPORT.md", "summaries/discoveries.md", "summaries/fitness_modules__REPORT.md", "summaries/functional_dark_matter__REPORT.md", "summaries/metal_cross_resistance__REPORT.md", "summaries/module_conservation__REPORT.md", "summaries/pitfalls.md", "summaries/truly_dark_genes__REPORT.md"]
 ---
 # Construction and validity of cofitness gene groups
 
-This page covers how cofitness gene groups are built and checked. Robust ICA (independent component analysis, run 30-50 times with DBSCAN clustering) finds 17-52 stable modules per organism across 32 bacteria. [src: discoveries] The membership threshold matters most. [src: pitfalls] Experiment counts and component caps set practical limits. [src: discoveries, fitness_modules] The AMR (antimicrobial resistance) analysis handles operons and missing data only by approximation. [src: amr_cofitness_networks] The page stops before conservation. See [[entities/independent-component-analysis-fitness-modules]] and [[entities/cofitness-analysis]] for background.
+This page covers how matrix decomposition yields cofitness gene groups and what affects their validity. Independent component analysis (ICA) applied to Fitness Browser (FB) data across 32 bacteria found 17-52 stable modules per organism. [src: discoveries] The fitness_modules report gives 1,116 stable modules across 32 organisms. [src: fitness_modules] The antimicrobial resistance (AMR) analysis handles operons with a heuristic that its report flags as possibly unreliable. It also approximates missing-data handling. [src: amr_cofitness_networks] See [[entities/independent-component-analysis-fitness-modules]] and [[entities/cofitness-analysis]] for background.
 
-## Building groups by matrix decomposition
+## How the groups are built
 
-The fitness ICA decomposition yielded 1,116 stable modules across 32 organisms, all with >=100 experiments. [src: fitness_modules] The work extends the transcriptomic ICA framework of Sastry et al. (2019), who showed that the *E. coli* transcriptome consists largely of independently regulated modules recoverable by ICA. [src: fitness_modules] Cofitness (within-module correlation) is the main validation metric. It builds on Price et al. (2018), who showed that mutant fitness data across thousands of conditions reveals gene function at scale. [src: fitness_modules]
+The fitness ICA decomposition yielded 1,116 stable modules across 32 organisms, all with >=100 experiments. [src: fitness_modules] Robust ICA, using 30-50 FastICA runs plus DBSCAN clustering, finds 17-52 stable modules per organism. [src: discoveries] The report extends transcriptomic ICA to fitness data and reports biologically coherent co-regulation structure. It builds on Sastry et al. (2019), who showed that the Escherichia coli transcriptome consists largely of independently regulated modules recoverable by ICA. Its use of cofitness (within-module correlation) as the main validation metric builds on the finding that genes with correlated fitness profiles share biological function. Price et al. (2018) showed that mutant fitness data across thousands of conditions reveals gene function at scale. [src: fitness_modules]
 
-## The membership threshold
+Two numerical details matter in practice. The report recommends n_components ≤ 40% of n_experiments, because higher ratios cause frequent FastICA convergence failures and each failed run reaches max_iter. [src: pitfalls, discoveries] For an organism with 150 experiments, that means at most 60 components. Pairwise cosine distances defined as 1 - |cosine_similarity| can become slightly negative through floating-point error, and DBSCAN with metric="precomputed" rejects them. The recommended fix is np.clip(cos_dist, 0, 1, out=cos_dist) before clustering. [src: pitfalls]
 
-Membership selection, not the ICA components, caused the early failure, and an absolute weight threshold fixed it. [src: discoveries, fitness_modules] The initial D'Agostino K-squared approach gave 100-280 genes per module with weak cofitness signal: 59% enriched and 1-17x correlation. [src: discoveries, fitness_modules] The pitfalls report explains why. ICA weights are intentionally heavy-tailed, so the normality test always rejects normality and falls back to a permissive z-threshold of 2.5. [src: pitfalls]
+## Membership threshold
 
-Switching to |Pearson r| ≥ 0.3 with the module profile and a maximum of 50 genes reduced modules to 5-50 genes. [src: discoveries, fitness_modules] Cofitness enrichment rose from 59% to 94.2%. Within-module |r| rose from 0.047 to 0.34, as a mean across 32 organisms. [src: discoveries] The pitfalls report calls this the single most impactful parameter in the pipeline. [src: pitfalls] Median module size was 7-50 genes, described as a biologically correct range. [src: fitness_modules]
+The choice of membership rule was the decisive step. The initial D'Agostino K² normality-based thresholding gave 100-280 genes per module, which the report calls biologically meaningless. [src: discoveries] Those modules had weak cofitness signal: 59% enriched and 1-17x correlation. [src: fitness_modules] The report attributes the problem to membership selection, not to the ICA components. [src: discoveries] ICA weights are intentionally heavy-tailed and non-Gaussian, so the normality test always rejects and falls back to a permissive z-threshold of 2.5. [src: pitfalls]
 
-The final modules show the following:
-- 94.2% have significantly elevated within-module cofitness (Mann-Whitney U, p < 0.05). [src: discoveries, fitness_modules]
-- Within-module mean |r| is 0.34 against a background of 0.12, a 2.8x enrichment. [src: discoveries, fitness_modules]
-- Genomic adjacency enrichment is 22.7x on average. The reports read this as modules capturing operon-like co-regulated groups. [src: discoveries, fitness_modules]
+Switching to an absolute threshold (|Pearson r| ≥ 0.3 with the module profile, max 50 genes) reduced modules to 5-50 genes. [src: discoveries, fitness_modules] Cofitness enrichment rose from 59% to 94.2%. Within-module |r| rose from 0.047 to 0.34, averaged across 32 organisms. [src: discoveries] The pitfalls digest calls this the single most impactful parameter in the pipeline. [src: pitfalls] Median module sizes were 7-50 genes, which the report describes as a biologically correct range. [src: fitness_modules]
 
-The threshold also limits downstream use. It decides which genes are "in" a module and could influence conservation composition. [src: module_conservation]
+Validity checks on the final modules:
+- 94.2% of modules show significantly elevated within-module cofitness (Mann-Whitney U, p < 0.05). [src: discoveries, fitness_modules]
+- Within-module mean |r| was 0.34 against a background of 0.12, a 2.8x enrichment. [src: discoveries, fitness_modules]
+- Genomic adjacency enrichment averages 22.7× across organisms, which the report reads as modules capturing operon-like co-regulated groups. [src: discoveries, fitness_modules]
 
-## Experiment counts and component caps
+The downstream module-conservation analysis notes that the |Pearson r| >= 0.3, max 50 genes criterion affects which genes are in a module and could influence conservation composition. [src: module_conservation]
 
-Ponti, with 104 experiments, still produced stable modules. [src: discoveries] The fitness_modules report says organisms with fewer than ~100 experiments produce weaker modules. It cites Caulo as its example. [src: fitness_modules]
+## Experiment counts
 
-Capping ICA components at 40% of experiments avoids FastICA convergence failures and extreme slowness. [src: discoveries] The cap may miss some modules in low-experiment organisms. [src: fitness_modules] Failed runs each reach max_iter, so the pitfalls report recommends n_components ≤ 40% of n_experiments. [src: pitfalls] For 150 experiments, that means at most 60 components. [src: pitfalls]
+Group quality depends on how many experiments an organism has. Organisms with fewer than ~100 experiments produce weaker modules. The report cites Caulo, with 198 experiments and only 2.9x correlation enrichment. [src: fitness_modules] The discoveries digest gives the same case against 31x for DvH. Even so, organisms down to 104 experiments (Ponti) still produced stable modules. [src: discoveries] The 40% component cap is needed to avoid convergence failures but may miss some modules in low-experiment organisms. [src: fitness_modules] A related caveat applies to metal data: organisms range from 3 to 112 metal experiments, which affects the reliability of per-organism matrices. [src: metal_cross_resistance] In a separate analysis, fitness significance depends on the chosen |fitness| threshold and experiment count, with less power for organisms with fewer carbon source experiments. [src: annotation_gap_discovery]
 
-DBSCAN needs a numerical fix. Cosine distances defined as 1 - |cosine_similarity| can become slightly negative from floating-point error. DBSCAN with a precomputed metric rejects them. [src: pitfalls] The fix is to clip distances to [0, 1] before clustering. [src: pitfalls]
+## Which genes can enter
 
-## Essential genes and annotation
+ICA modules contain 0 essential genes. They capture only non-essential genes with measurable fitness variation and transposon insertions, so essential genes are invisible because they have no fitness data. [src: module_conservation] See [[concepts/essential-genes-as-a-blind-spot-of-transposon-fitness-screens]].
 
-No essential gene appears in any module. ICA modules capture only non-essential genes with measurable fitness variation, because essential genes have no fitness data. [src: module_conservation] See [[concepts/limits-of-transposon-based-essentiality-calls]].
+## Adjacency, operons and missing data
 
-Module annotation also depends on a threshold. Using min_annotated=3 with KEGG KOs (~1.2 genes per KO) enriched only 8% of modules. Almost no KEGG term has 3+ genes in a 5-50 gene module. [src: pitfalls] Lowering to 2 with false discovery rate (FDR) correction and adding PFam domains (814 terms with 2+ genes) and TIGRFam (88 terms) raised annotation from 8% to 80%. [src: pitfalls]
+In the AMR analysis the 5-ORF exclusion removes only 0.6% of pairs. That analysis has 180,370 total cofitness partners and 179,375 extra-operon partners. The heuristic uses matrix row index as a proxy for genomic proximity, which may not reliably reflect chromosomal gene order. Genomic coordinate columns (begin, end, strand) are loaded and could support proper coordinate-based exclusion. [src: amr_cofitness_networks] Among truly dark genes in ICA organisms, 25.9% show operon-like cofitness (|r| ≥ 0.3) with adjacent genes. [src: truly_dark_genes]
 
-## Adjacency, operons and missing data in AMR networks
+The AMR cofitness computation also treats missing fitness values as zero in z-score space (np.nan_to_num). This approximates but does not equal pairwise-complete Pearson correlation. The report considers this unlikely to affect conclusions because the FB matrices are relatively dense. [src: amr_cofitness_networks]
 
-The AMR cofitness analysis handles operons and missing values with approximations. Its 5-ORF exclusion zone uses matrix row index as a proxy for genomic proximity, which may not reliably reflect chromosomal gene order. [src: amr_cofitness_networks] The annotation data already include begin, end and strand columns that could support coordinate-based exclusion. [src: amr_cofitness_networks] The heuristic excludes only 0.6% of pairs. Of 180,370 total cofitness partners, 179,375 are extra-operon. [src: amr_cofitness_networks]
+## Correlation thresholds for networks
 
-Missing fitness values are set to zero in z-score space with np.nan_to_num. This approximates but does not equal pairwise-complete Pearson correlation. [src: amr_cofitness_networks] The report considers this unlikely to affect conclusions, because Fitness Browser matrices are relatively dense. [src: amr_cofitness_networks]
+Mean AMR support-network size falls steeply with the correlation cutoff: 233 genes at |r|>0.3, 110 at |r|>0.4 and 71 at |r|>0.5. At |r| > 0.3 the networks include many weak associations, so confirmation at |r| > 0.4 is needed. [src: amr_cofitness_networks]
 
-The cutoff also changes network size. Mean support-network size is 233 genes at |r|>0.3, 110 at |r|>0.4 and 71 at |r|>0.5. [src: amr_cofitness_networks] At |r|>0.3 the networks include many weak associations, so confirmation at |r|>0.4 is needed. [src: amr_cofitness_networks] See [[concepts/functional-composition-of-antimicrobial-resistance-cofitness-support-networks]].
+## Independent support from operon pairs
+
+In the dark gene study, 32,075 non-essential operon pairs were tested against the FB cofit table (top-20 partners, 13.6M rows). Of these, 2,899 pairs show co-fitness evidence at rank ≤ 20. Among them, 1,129 are mutual top-5 cofit pairs, which the report calls the strongest possible co-expression signal from the FB. [src: functional_dark_matter]
+
+## Annotation of modules
+
+Annotation settings change how many modules look functionally coherent. With min_annotated=3 and KEGG KOs (KEGG orthologs, ~1.2 genes per KO), only 8% of modules got any enrichment. Lowering to min_annotated=2 with FDR (false discovery rate) correction and adding PFam domains (814 terms with 2+ genes) alongside TIGRFam (88 terms) raises module annotation from 8% to 80%. [src: pitfalls]
 
 ## Open Directions
 
-- Replace the row-index operon exclusion with a begin/end/strand-based one. Then test whether the 0.6% excluded fraction and the AMR partner counts change.
-- Recompute AMR cofitness with pairwise-complete Pearson correlation on a few organisms. This would check the claim that zero-filling does not affect conclusions.
-- Test the 40% component cap on organisms with fewer than ~100 experiments, for example by comparing module recovery at several ratios. This would show how many modules the cap misses.
-- Repeat the threshold comparison (|r| ≥ 0.3 against other cutoffs) and record how module membership shifts. This would show how sensitive downstream conservation results are to it.
+- Replace the row-index operon exclusion in the AMR analysis with an exclusion based on the begin, end and strand columns. Then check whether the 0.6% excluded share changes.
+- Recompute AMR cofitness with pairwise-complete Pearson correlation for a few sparse organisms. Compare the results with the zero-fill approach to test the density assumption.
+- Rerun the AMR support networks at |r| > 0.4 and compare their membership with the |r| > 0.3 networks.
+- Plot module quality (correlation enrichment) against experiment count, including organisms near 100 experiments. Test whether the 40% component cap, not data size, explains weak cases such as Caulo.
+- Vary the 0.3 weight cutoff and 50-gene cap, and measure the effect on conservation composition.

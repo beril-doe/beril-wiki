@@ -11,7 +11,6 @@
   "alphafold_msa_annotation:n76",
   "alphafold_msa_annotation:n77",
   "alphafold_msa_annotation:n78",
-  "alphafold_msa_annotation:n79",
   "alphafold_msa_annotation:n80",
   "alphafold_msa_annotation:n81",
   "alphafold_msa_annotation:n83",
@@ -31,11 +30,6 @@
   "amr_cofitness_networks:n122",
   "amr_cofitness_networks:n123",
   "amr_cofitness_networks:n124"
- ],
- "amr_environmental_resistome": [
-  "amr_environmental_resistome:n45",
-  "amr_environmental_resistome:n60",
-  "amr_environmental_resistome:n7"
  ],
  "amr_fitness_cost": [
   "amr_fitness_cost:n119",
@@ -129,7 +123,6 @@
   "aromatic_catabolism_network:n84"
  ],
  "bacdive_phenotype_metal_tolerance": [
-  "bacdive_phenotype_metal_tolerance:n102",
   "bacdive_phenotype_metal_tolerance:n103",
   "bacdive_phenotype_metal_tolerance:n104",
   "bacdive_phenotype_metal_tolerance:n105",
@@ -148,6 +141,7 @@
   "bacillota_b_subsurface_accessory:n112",
   "bacillota_b_subsurface_accessory:n114",
   "bacillota_b_subsurface_accessory:n116",
+  "bacillota_b_subsurface_accessory:n120",
   "bacillota_b_subsurface_accessory:n121",
   "bacillota_b_subsurface_accessory:n122",
   "bacillota_b_subsurface_accessory:n20",
@@ -381,13 +375,10 @@
   "functional_dark_matter:n459",
   "functional_dark_matter:n460",
   "functional_dark_matter:n461",
-  "functional_dark_matter:n470",
   "functional_dark_matter:n471",
-  "functional_dark_matter:n479",
   "functional_dark_matter:n480",
   "functional_dark_matter:n481",
   "functional_dark_matter:n499",
-  "functional_dark_matter:n500",
   "functional_dark_matter:n501",
   "functional_dark_matter:n525",
   "functional_dark_matter:n526",
@@ -419,7 +410,6 @@
   "functional_dark_matter:n698"
  ],
  "fw300_metabolic_consistency": [
-  "fw300_metabolic_consistency:n101",
   "fw300_metabolic_consistency:n106",
   "fw300_metabolic_consistency:n107",
   "fw300_metabolic_consistency:n108",
@@ -461,7 +451,6 @@
   "harvard_forest_warming:n121",
   "harvard_forest_warming:n122",
   "harvard_forest_warming:n123",
-  "harvard_forest_warming:n124",
   "harvard_forest_warming:n125",
   "harvard_forest_warming:n126",
   "harvard_forest_warming:n127",
@@ -640,14 +629,10 @@
   "pgp_pangenome_ecology:n111",
   "pgp_pangenome_ecology:n112",
   "pgp_pangenome_ecology:n113",
-  "pgp_pangenome_ecology:n115",
-  "pgp_pangenome_ecology:n116",
   "pgp_pangenome_ecology:n117",
   "pgp_pangenome_ecology:n118",
   "pgp_pangenome_ecology:n119",
   "pgp_pangenome_ecology:n120",
-  "pgp_pangenome_ecology:n121",
-  "pgp_pangenome_ecology:n122",
   "pgp_pangenome_ecology:n123",
   "pgp_pangenome_ecology:n124",
   "pgp_pangenome_ecology:n15",
@@ -682,14 +667,12 @@
   "plant_microbiome_ecotypes:n791",
   "plant_microbiome_ecotypes:n792",
   "plant_microbiome_ecotypes:n793",
-  "plant_microbiome_ecotypes:n794",
   "plant_microbiome_ecotypes:n795",
   "plant_microbiome_ecotypes:n796",
   "plant_microbiome_ecotypes:n797",
   "plant_microbiome_ecotypes:n798",
   "plant_microbiome_ecotypes:n799",
   "plant_microbiome_ecotypes:n800",
-  "plant_microbiome_ecotypes:n801",
   "plant_microbiome_ecotypes:n802",
   "plant_microbiome_ecotypes:n803",
   "plant_microbiome_ecotypes:n804",
@@ -702,7 +685,6 @@
   "prophage_ecology:n147",
   "prophage_ecology:n148",
   "prophage_ecology:n149",
-  "prophage_ecology:n150",
   "prophage_ecology:n151",
   "prophage_ecology:n152",
   "prophage_ecology:n153",
@@ -723,7 +705,6 @@
   "pseudomonas_carbon_ecology:n112",
   "pseudomonas_carbon_ecology:n113",
   "pseudomonas_carbon_ecology:n114",
-  "pseudomonas_carbon_ecology:n115",
   "pseudomonas_carbon_ecology:n116",
   "pseudomonas_carbon_ecology:n117",
   "pseudomonas_carbon_ecology:n118",
@@ -742,7 +723,6 @@
   "respiratory_chain_wiring:n87"
  ],
  "snipe_defense_system": [
-  "snipe_defense_system:n172",
   "snipe_defense_system:n173",
   "snipe_defense_system:n174",
   "snipe_defense_system:n175"
@@ -796,11 +776,7 @@
   "truly_dark_genes:n99"
  ],
  "webofmicrobes_explorer": [
-  "webofmicrobes_explorer:n100",
-  "webofmicrobes_explorer:n101",
-  "webofmicrobes_explorer:n103",
   "webofmicrobes_explorer:n106",
-  "webofmicrobes_explorer:n107",
-  "webofmicrobes_explorer:n99"
+  "webofmicrobes_explorer:n107"
  ]
 }

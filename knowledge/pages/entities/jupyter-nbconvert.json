@@ -4,27 +4,29 @@
    "claims": {
     "discoveries:n722": "edit",
     "gene_copy_number_variation:n37": "edit",
-    "pitfalls:n237": "edit",
+    "gene_function_ecological_agora:n679": "edit",
+    "gene_function_ecological_agora:n680": "edit",
     "pitfalls:n239": "edit",
     "pitfalls:n240": "edit",
-    "pitfalls:n241": "edit",
-    "pitfalls:n304": "edit"
+    "pitfalls:n241": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "key-facts": {
    "claims": {
-    "pitfalls:n236": "edit"
+    "pitfalls:n236": "edit",
+    "pitfalls:n237": "edit",
+    "pitfalls:n304": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -36,33 +38,24 @@
     "pitfalls:n239": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "use-in-projects": {
-   "claims": {
-    "ecotype_functional_differentiation:n93": "edit",
-    "gene_copy_number_variation:n110": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "workarounds": {
    "claims": {
     "discoveries:n723": "edit",
+    "ecotype_functional_differentiation:n93": "edit",
+    "gene_copy_number_variation:n110": "edit",
+    "gene_function_ecological_agora:n681": "edit",
     "pitfalls:n242": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

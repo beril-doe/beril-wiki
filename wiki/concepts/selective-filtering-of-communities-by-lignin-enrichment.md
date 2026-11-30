@@ -1,11 +1,11 @@
 ---
 type: "Concept"
 description: "How a single lignin enrichment round collapses diversity and replaces a base community with a few aromatic-tolerant taxa; limited to bacterial community-level responses."
-sources: ["summaries/lignin_community_enrichment__REPORT.md"]
+sources: ["summaries/lignin_community_enrichment__REPORT.md", "summaries/microbeatlas_metal_ecology__REPORT.md"]
 ---
 # Selective filtering of communities by lignin enrichment
 
-A single round of lignin enrichment replaces a diverse, largely unclassified bacterial base community with a few aromatic-tolerant genera, chiefly [[entities/pseudomonas|Pseudomonas]] and Acinetobacter. The evidence comes from one project (see [[summaries/lignin_community_enrichment__REPORT]]), is limited to bacterial 16S community-level responses, and rests on direct measurement with strong PERMANOVA statistics. The report reads the turnover as lignin acting as a selective filter. [src: lignin_community_enrichment]
+A single round of lignin enrichment sharply reduces bacterial diversity and replaces the unclassified-dominated base community with a few taxa, mainly Pseudomonas and Acinetobacter. The evidence comes from one report, [[summaries/lignin_community_enrichment__REPORT]], and is strong statistically, with consistent replicates. [src: lignin_community_enrichment] This page covers bacterial community-level responses only. A second report offers a loosely analogous interpretation in groundwater, but that case is a hypothesis. [src: microbeatlas_metal_ecology]
 
 ## Literature Context
 
@@ -17,42 +17,45 @@ The corpus finding that one lignin round lets Pseudomonas (39.3%) and Acinetobac
 
 The corpus extends the literature in the size of the diversity collapse. It reports Shannon diversity falling from 6.46 to 3.16 and observed OTUs falling from 1,594 to 163, a 90% reduction, with PERMANOVA R²=0.979. The candidates give no matching quantification. The coastal study, which reports diversity rising over time, differs in setting and design, so it is not a direct contradiction [PMID 37417747](https://pubmed.ncbi.nlm.nih.gov/37417747/). The lack of Sphingomonas enrichment, despite its known aromatic catabolism, is not addressed by any candidate and is novel here. The soil microcosm study also cautions that effects of lignin may reflect regulation of the wider microbiome, not individual taxa [PMID 37356789](https://pubmed.ncbi.nlm.nih.gov/37356789/). This supports the corpus's open call for isolate growth tests and no-lignin passage controls before taxon-level metabolism is inferred.
 
-## Community turnover
+## Turnover of the base community
 
-The base community is dominated by unclassified taxa (Incertae Sedis, 44.3%), and Pseudomonas is below 0.1%. [src: lignin_community_enrichment] After one lignin round, Pseudomonas (39.3%) and Acinetobacter (25.2%) together make up more than 64% of 16S reads. [src: lignin_community_enrichment] The report calls this near-complete turnover and takes it as strong support for lignin as a selective filter. [src: lignin_community_enrichment] The shift is consistent across replicates. [src: lignin_community_enrichment]
+The base community is dominated by unclassified taxa (Incertae Sedis, 44.3%), with Pseudomonas below 0.1%. After one lignin round, [[entities/pseudomonas|Pseudomonas]] (39.3%) and Acinetobacter (25.2%) together make up more than 64% of 16S reads. The report reads this near-complete turnover as strong support for lignin acting as a selective filter. The shift is consistent across replicates. [src: lignin_community_enrichment]
 
-Mean relative abundances of Pseudomonas, Acinetobacter, Aeromonas, Enterobacter, Flavobacterium and Comamonas, in that order:
+| Genus | Base | L |
+|---|---|---|
+| Pseudomonas | <0.1% | 39.3% [src: lignin_community_enrichment] |
+| Acinetobacter | <0.1% | 25.2% [src: lignin_community_enrichment] |
+| Aeromonas | <0.1% | 0.1% [src: lignin_community_enrichment] |
+| Enterobacter | <0.1% | 0.5% [src: lignin_community_enrichment] |
+| Flavobacterium | 0.1% | 14.1% [src: lignin_community_enrichment] |
+| Comamonas | 0.1% | 1.7% [src: lignin_community_enrichment] |
 
-- Base: <0.1%, <0.1%, <0.1%, <0.1%, 0.1%, 0.1%. [src: lignin_community_enrichment]
-- L: 39.3%, 25.2%, 0.1%, 0.5%, 14.1%, 1.7%. [src: lignin_community_enrichment]
+Pseudomonas is dominant in all enriched bacterial conditions (23–53%). In the Base-versus-Lignin differential-abundance table, Acinetobacter rose from <0.1% to 17.0% (CLR effect +12.3), Pseudomonas from <0.1% to 7.5% (+11.5) and Flavobacterium from <0.1% to 9.0% (+11.2). [src: lignin_community_enrichment]
 
-Pseudomonas is absent in base (<0.1%) but dominant in all enriched conditions (23–53%). [src: lignin_community_enrichment]
-
-A separate Base-versus-Lignin differential-abundance table gives these increases:
-
-- Acinetobacter: from <0.1% to 17.0%, centered log-ratio (CLR) effect +12.3. [src: lignin_community_enrichment]
-- Pseudomonas: from <0.1% to 7.5%, CLR effect +11.5. [src: lignin_community_enrichment]
-- Flavobacterium: from <0.1% to 9.0%, CLR effect +11.2. [src: lignin_community_enrichment]
-
-Sphingomonas does not follow the pattern. It is higher in base (1.74%) than in enriched conditions. This suggests lignin enrichment does not select it, despite its known aromatic catabolism. [src: lignin_community_enrichment] See [[entities/sphingomonas]].
+[[entities/sphingomonas|Sphingomonas]] does not follow this pattern. It is higher in base (1.74%) than in enriched conditions, so lignin enrichment does not appear to select it despite its known aromatic catabolism. [src: lignin_community_enrichment] See [[concepts/taxonomic-distribution-of-aromatic-compound-catabolism]] for the wider picture of who degrades aromatics.
 
 ## Diversity collapse
 
-Bacterial diversity falls sharply. Shannon diversity drops from 6.46 (Base) to 3.16 (L), and observed operational taxonomic units (OTUs) drop from 1,594 to 163, a 90% reduction. [src: lignin_community_enrichment] The report reads this as consistent with strong selection for a few taxa able to metabolize lignin-derived aromatics. [src: lignin_community_enrichment] Kruskal-Wallis tests across all 7 groups were significant for all metrics (16S: p=0.006–0.010; ITS: p=0.015–0.041). [src: lignin_community_enrichment]
+Bacterial Shannon diversity falls from 6.46 (Base) to 3.16 (L). Observed OTUs (operational taxonomic units) fall from 1,594 to 163, a 90% reduction. The report reads this as consistent with strong selection for a few taxa able to metabolize lignin-derived aromatics. This is an interpretation, not a tested mechanism. [src: lignin_community_enrichment]
 
-- Base bacteria: 1,594 ± 12 observed OTUs, Shannon 6.46 ± 0.02, Pielou evenness 0.88 ± 0.00. [src: lignin_community_enrichment]
-- L bacteria: 163 ± 3 observed OTUs, Shannon 3.16 ± 0.01, Pielou evenness 0.62 ± 0.00. [src: lignin_community_enrichment]
+| Group | Bacterial OTUs | Shannon | Pielou evenness | Fungal OTUs | Fungal Shannon |
+|---|---|---|---|---|---|
+| Base | 1,594 ± 12 | 6.46 ± 0.02 | 0.88 ± 0.00 | 253 ± 20 | 3.50 ± 0.33 [src: lignin_community_enrichment] |
+| L | 163 ± 3 | 3.16 ± 0.01 | 0.62 ± 0.00 | 8 ± 1 | 1.37 ± 0.49 [src: lignin_community_enrichment] |
 
-Fungal communities (internal transcribed spacer, ITS) fell too, from 253 ± 20 observed OTUs and Shannon 3.50 ± 0.33 in Base [src: lignin_community_enrichment] to 8 ± 1 and 1.37 ± 0.49 in L. [src: lignin_community_enrichment] Fungal replicates were far less consistent than bacterial ones (within-group Bray-Curtis 0.65, against 0.09 for 16S), so this page does not rely on them. [src: lignin_community_enrichment]
+Kruskal-Wallis tests across all 7 groups were significant for all metrics (16S: p=0.006–0.010; ITS: p=0.015–0.041). The fungal figures are shown for comparison only. Bacterial 16S communities keep interpretable structure with excellent replicate consistency (within-group Bray-Curtis = 0.09). [src: lignin_community_enrichment]
 
-## Statistical support
+## Community-level statistics
 
-Replicate consistency is excellent for 16S, with within-group Bray-Curtis (BC) dissimilarity of 0.09. [src: lignin_community_enrichment] Principal coordinates analysis (PCoA) separates all treatment groups. PC1 and PC2 together explain 81.1% of 16S variance and 34.0% of ITS variance. [src: lignin_community_enrichment] [[entities/permanova]] (permutational multivariate analysis of variance) shows treatment explaining 97.9% of bacterial community variance (R²=0.979, p=0.001). [src: lignin_community_enrichment] The model with all 7 groups gave F=111.35, R²=0.979, p=0.001. [src: lignin_community_enrichment] The Base-versus-R1 comparison gave F=394.42, R²=0.992, p=0.008. [src: lignin_community_enrichment]
+Principal coordinates analysis separates all treatment groups. The first two axes explain 81.1% of 16S variance and 34.0% of ITS variance. PERMANOVA ([[entities/permanova]]) shows treatment explains 97.9% of bacterial community variance (R²=0.979, p=0.001). The all-7-group model gave F=111.35, R²=0.979, p=0.001. The Base versus R1 model gave F=394.42, R²=0.992, p=0.008. [src: lignin_community_enrichment]
+
+## Related selection ideas elsewhere
+
+A different report suggests that carbon amendment progressively selects metal-diverse communities in PRJNA1084851, possibly by creating reducing conditions that shift speciation of redox-active U, Fe and S. It interprets the temporal rise in community weighted mean as active ecological selection under geochemical stress. This is a different system, metal diversity rather than aromatic tolerance, and it is a suggestion, not a measured filter. [src: microbeatlas_metal_ecology] See [[concepts/geochemical-and-contamination-plume-control-of-subsurface-community-structure]]. For effects of added labile carbon on lignin degraders, see [[concepts/labile-carbon-effects-on-lignin-degrading-community-structure]].
 
 ## Open Directions
 
-- Test whether the Pseudomonas/Acinetobacter takeover persists or changes over further rounds. Only one round is characterized here, and a multi-round time series would show it.
-- Run a no-lignin carrier or passage control to separate lignin selection from selection by serial transfer alone.
-- Isolate Pseudomonas, Acinetobacter and Flavobacterium and test growth on lignin-derived aromatics. This would check the inferred aromatic metabolism against [[concepts/taxonomic-distribution-of-aromatic-compound-catabolism]].
-- Explain why Sphingomonas is not enriched, for example by competition or by growth conditions. Compare with [[concepts/labile-carbon-effects-on-lignin-degrading-community-structure]].
-- Reconcile the Lignin-condition percentages in the differential-abundance table with the group L means.
+- Test whether the Pseudomonas/Acinetobacter takeover is lignin-specific. Enrich the same base community on a non-aromatic carbon source and compare 16S profiles. This would separate aromatic selection from general selection for fast growers.
+- Resolve the Sphingomonas result. Measure aromatic catabolic gene content and abundance across rounds to see why a known aromatic degrader declines.
+- Track the 163 surviving OTUs across rounds to learn whether the filter tightens further or stabilizes after the first passage.
+- Check the base community's rare Pseudomonas and Acinetobacter for lignin-derived aromatic catabolism genes, which would show whether selection acts on pre-existing rare members.

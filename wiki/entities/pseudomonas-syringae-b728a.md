@@ -18,4 +18,4 @@ For the wider question, see [[concepts/concordance-between-laboratory-fitness-ph
 
 ## Co-fitness and co-inheritance
 
-The extracted SyringaeB728a dataset contained 126 genomes, 4,999 clusters and 371,004 cofit pairs, with a phylogenetic tree. [src: cofitness_coinheritance] In this dataset, 129,385 cofit pairs had mean phi 0.049, against 0.043 for random pairs. The delta was +0.006 and the two-sided p-value was 2.9e-4. [src: cofitness_coinheritance] See [[concepts/co-fitness-as-a-predictor-of-gene-co-inheritance-in-pangenomes]].
+The extracted SyringaeB728a dataset contained 126 genomes, 4,999 clusters and 371,004 cofit pairs, with a phylogenetic tree. In this dataset, 129,385 cofit pairs had mean phi 0.049, against 0.043 for random pairs. The delta was +0.006 and the two-sided p-value was 2.9e-4. [src: cofitness_coinheritance] See [[concepts/co-fitness-as-a-predictor-of-gene-co-inheritance-in-pangenomes]].

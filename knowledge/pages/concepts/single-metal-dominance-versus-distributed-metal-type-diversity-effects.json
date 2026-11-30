@@ -4,18 +4,18 @@
    "claims": {
     "comprehensive_metal_ecology:n331": "edit",
     "microbeatlas_metal_ecology:n103": "edit",
-    "microbeatlas_metal_ecology:n104": "edit",
     "microbeatlas_metal_ecology:n106": "edit",
-    "microbeatlas_metal_ecology:n107": "edit"
+    "microbeatlas_metal_ecology:n107": "edit",
+    "microbeatlas_metal_ecology:n503": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "leave-one-metal-out-in-genus-level-pgls": {
+  "leave-one-metal-out-tests-in-genera": {
    "claims": {
     "microbeatlas_metal_ecology:n100": "edit",
     "microbeatlas_metal_ecology:n101": "edit",
@@ -25,6 +25,7 @@
     "microbeatlas_metal_ecology:n105": "edit",
     "microbeatlas_metal_ecology:n106": "edit",
     "microbeatlas_metal_ecology:n107": "edit",
+    "microbeatlas_metal_ecology:n187": "edit",
     "microbeatlas_metal_ecology:n219": "edit",
     "microbeatlas_metal_ecology:n220": "edit",
     "microbeatlas_metal_ecology:n221": "edit",
@@ -45,28 +46,41 @@
     "microbeatlas_metal_ecology:n99": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "related-single-driver-checks-in-other-reports": {
+   "claims": {
+    "counter_ion_effects:n5": "edit",
+    "gc_ecotype_ecology:n103": "edit",
+    "metal_fitness_atlas:n17": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "tensions": {
    "claims": {
-    "comprehensive_metal_ecology:n331": "edit",
     "microbeatlas_metal_ecology:n103": "edit",
     "microbeatlas_metal_ecology:n104": "edit",
-    "microbeatlas_metal_ecology:n105": "edit",
-    "microbeatlas_metal_ecology:n107": "edit"
+    "microbeatlas_metal_ecology:n107": "edit",
+    "phage_defense_arsenal:n173": "edit",
+    "soil_metal_functional_genomics:n13": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "uniform-effect-across-metals-in-mags": {
+  "uniformity-across-metals-in-mags": {
    "claims": {
     "comprehensive_metal_ecology:n331": "edit",
     "comprehensive_metal_ecology:n74": "edit",
@@ -81,9 +95,9 @@
     "comprehensive_metal_ecology:n83": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -99,9 +113,9 @@
     "microbeatlas_metal_ecology:n565": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

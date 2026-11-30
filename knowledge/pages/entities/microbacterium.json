@@ -1,0 +1,56 @@
+{
+ "sections": {
+  "key-facts": {
+   "claims": {
+    "genotype_to_phenotype_enigma:n160": "edit",
+    "genotype_to_phenotype_enigma:n194": "edit",
+    "genotype_to_phenotype_enigma:n206": "edit",
+    "genotype_to_phenotype_enigma:n289": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "genotype_to_phenotype_enigma:n206": "edit",
+    "plant_microbiome_ecotypes:n430": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "plant-association": {
+   "claims": {
+    "plant_microbiome_ecotypes:n430": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "role-in-active-learning": {
+   "claims": {
+    "genotype_to_phenotype_enigma:n206": "edit",
+    "genotype_to_phenotype_enigma:n290": "edit",
+    "genotype_to_phenotype_enigma:n313": "edit",
+    "genotype_to_phenotype_enigma:n325": "edit",
+    "genotype_to_phenotype_enigma:n443": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

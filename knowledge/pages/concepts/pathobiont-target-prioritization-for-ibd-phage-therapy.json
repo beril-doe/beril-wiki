@@ -1,107 +1,94 @@
 {
  "sections": {
-  "actionable-targets-and-their-evidence": {
+  "gates-meta-analysis-engraftment-protective-analog-exclusion": {
    "claims": {
-    "ibd_phage_targeting:n103": "edit",
-    "ibd_phage_targeting:n104": "edit",
-    "ibd_phage_targeting:n105": "edit",
-    "ibd_phage_targeting:n106": "edit",
-    "ibd_phage_targeting:n107": "edit",
-    "ibd_phage_targeting:n108": "edit",
-    "ibd_phage_targeting:n109": "edit",
-    "ibd_phage_targeting:n632": "edit",
-    "ibd_phage_targeting:n633": "edit",
-    "ibd_phage_targeting:n634": "edit",
-    "ibd_phage_targeting:n635": "edit",
-    "ibd_phage_targeting:n636": "edit",
-    "ibd_phage_targeting:n637": "edit",
-    "ibd_phage_targeting:n638": "edit",
-    "ibd_phage_targeting:n639": "edit",
-    "ibd_phage_targeting:n640": "edit",
-    "ibd_phage_targeting:n641": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "annotation-axes-beyond-the-score": {
-   "claims": {
-    "discoveries:n47": "edit",
-    "discoveries:n48": "edit",
-    "discoveries:n52": "edit",
-    "discoveries:n53": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "ecotype-specific-meta-analysis": {
-   "claims": {
-    "ibd_phage_targeting:n518": "edit",
-    "ibd_phage_targeting:n529": "edit",
+    "ibd_phage_targeting:n1481": "edit",
+    "ibd_phage_targeting:n1615": "edit",
+    "ibd_phage_targeting:n492": "edit",
+    "ibd_phage_targeting:n495": "edit",
+    "ibd_phage_targeting:n498": "edit",
+    "ibd_phage_targeting:n501": "edit",
+    "ibd_phage_targeting:n504": "edit",
+    "ibd_phage_targeting:n517": "edit",
+    "ibd_phage_targeting:n520": "edit",
+    "ibd_phage_targeting:n523": "edit",
+    "ibd_phage_targeting:n526": "edit",
     "ibd_phage_targeting:n531": "edit",
-    "ibd_phage_targeting:n538": "edit",
-    "ibd_phage_targeting:n567": "edit",
-    "ibd_phage_targeting:n73": "edit",
-    "ibd_phage_targeting:n74": "edit",
+    "ibd_phage_targeting:n537": "edit",
+    "ibd_phage_targeting:n540": "edit",
+    "ibd_phage_targeting:n543": "edit",
+    "ibd_phage_targeting:n546": "edit",
+    "ibd_phage_targeting:n556": "edit",
+    "ibd_phage_targeting:n566": "edit",
+    "ibd_phage_targeting:n619": "edit",
+    "ibd_phage_targeting:n69": "edit",
+    "ibd_phage_targeting:n76": "edit",
+    "ibd_phage_targeting:n79": "edit",
     "ibd_phage_targeting:n82": "edit",
-    "ibd_phage_targeting:n83": "edit"
+    "ibd_phage_targeting:n84": "edit",
+    "ibd_phage_targeting:n87": "edit",
+    "ibd_phage_targeting:n88": "edit",
+    "ibd_phage_targeting:n89": "edit",
+    "ibd_phage_targeting:n92": "edit",
+    "ibd_phage_targeting:n942": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "lead": {
    "claims": {
-    "discoveries:n96": "edit",
-    "discoveries:n99": "edit",
-    "ibd_phage_targeting:n103": "edit",
+    "discoveries:n107": "edit",
     "ibd_phage_targeting:n1630": "edit",
-    "ibd_phage_targeting:n538": "edit",
-    "ibd_phage_targeting:n611": "edit",
-    "pitfalls:n86": "edit"
+    "ibd_phage_targeting:n1935": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "nb05-scoring": {
+  "per-target-annotation-axes": {
    "claims": {
-    "ibd_phage_targeting:n537": "edit",
-    "ibd_phage_targeting:n611": "edit",
-    "ibd_phage_targeting:n612": "edit",
-    "ibd_phage_targeting:n614": "edit",
-    "ibd_phage_targeting:n615": "edit",
-    "ibd_phage_targeting:n616": "edit",
-    "ibd_phage_targeting:n617": "edit",
-    "ibd_phage_targeting:n618": "edit",
-    "ibd_phage_targeting:n619": "edit",
-    "ibd_phage_targeting:n620": "edit",
-    "ibd_phage_targeting:n625": "edit",
-    "ibd_phage_targeting:n631": "edit",
-    "ibd_phage_targeting:n95": "edit",
-    "ibd_phage_targeting:n96": "edit"
+    "discoveries:n47": "edit",
+    "discoveries:n48": "edit",
+    "discoveries:n52": "edit",
+    "discoveries:n53": "edit",
+    "ibd_phage_targeting:n1008": "edit",
+    "ibd_phage_targeting:n1504": "edit",
+    "ibd_phage_targeting:n1558": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "rigor-repair-a-confound-free-filter": {
+  "per-target-profiles": {
+   "claims": {
+    "ibd_phage_targeting:n1067": "edit",
+    "ibd_phage_targeting:n1231": "edit",
+    "ibd_phage_targeting:n231": "edit",
+    "ibd_phage_targeting:n236": "edit",
+    "ibd_phage_targeting:n240": "edit",
+    "ibd_phage_targeting:n269": "edit",
+    "ibd_phage_targeting:n368": "edit",
+    "ibd_phage_targeting:n371": "edit",
+    "ibd_phage_targeting:n374": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "rigor-repair-what-survives": {
    "claims": {
     "discoveries:n100": "edit",
     "discoveries:n101": "edit",
@@ -112,41 +99,52 @@
     "discoveries:n96": "edit",
     "discoveries:n97": "edit",
     "discoveries:n99": "edit",
-    "ibd_phage_targeting:n89": "edit",
-    "ibd_phage_targeting:n90": "edit",
-    "ibd_phage_targeting:n91": "edit",
-    "ibd_phage_targeting:n92": "edit",
-    "ibd_phage_targeting:n93": "edit",
-    "ibd_phage_targeting:n94": "edit",
+    "ibd_phage_targeting:n1630": "edit",
     "pitfalls:n86": "edit",
     "pitfalls:n90": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "tensions": {
+  "scoring-and-the-six-actionable-targets": {
    "claims": {
-    "discoveries:n100": "edit",
-    "discoveries:n101": "edit",
-    "discoveries:n96": "edit",
-    "discoveries:n99": "edit",
     "ibd_phage_targeting:n104": "edit",
-    "ibd_phage_targeting:n105": "edit",
     "ibd_phage_targeting:n106": "edit",
     "ibd_phage_targeting:n107": "edit",
-    "ibd_phage_targeting:n108": "edit",
-    "ibd_phage_targeting:n1236": "edit",
-    "ibd_phage_targeting:n1630": "edit",
-    "ibd_phage_targeting:n374": "edit"
+    "ibd_phage_targeting:n1181": "edit",
+    "ibd_phage_targeting:n1435": "edit",
+    "ibd_phage_targeting:n1438": "edit",
+    "ibd_phage_targeting:n1935": "edit",
+    "ibd_phage_targeting:n614": "edit",
+    "ibd_phage_targeting:n626": "edit",
+    "ibd_phage_targeting:n629": "edit",
+    "ibd_phage_targeting:n633": "edit",
+    "ibd_phage_targeting:n636": "edit",
+    "ibd_phage_targeting:n639": "edit",
+    "ibd_phage_targeting:n96": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "serology-and-single-cohort-limits": {
+   "claims": {
+    "ibd_phage_targeting:n1078": "edit",
+    "ibd_phage_targeting:n1080": "edit",
+    "ibd_phage_targeting:n1086": "edit",
+    "ibd_phage_targeting:n1428": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

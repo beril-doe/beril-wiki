@@ -4,26 +4,31 @@
    "claims": {
     "soil_frontier_genomics:n25": "edit",
     "soil_frontier_genomics:n26": "edit",
-    "soil_frontier_genomics:n27": "edit"
+    "soil_frontier_genomics:n27": "edit",
+    "soil_frontier_genomics:n28": "edit",
+    "soil_frontier_genomics:n30": "edit",
+    "soil_frontier_genomics:n31": "edit",
+    "soil_frontier_genomics:n35": "edit",
+    "soil_frontier_genomics:n36": "edit",
+    "soil_frontier_genomics:n37": "edit",
+    "soil_frontier_genomics:n38": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "how-the-index-is-built": {
+  "how-the-gdi-is-built": {
    "claims": {
-    "soil_frontier_genomics:n10": "edit",
-    "soil_frontier_genomics:n11": "edit",
     "soil_frontier_genomics:n24": "edit",
     "soil_frontier_genomics:n9": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -33,38 +38,49 @@
     "soil_frontier_genomics:n9": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "pending-checks": {
+  "sampling-bias-checks-used-elsewhere": {
    "claims": {
-    "soil_frontier_genomics:n35": "edit",
-    "soil_frontier_genomics:n36": "edit",
-    "soil_frontier_genomics:n37": "edit",
-    "soil_frontier_genomics:n38": "edit"
+    "cazyme_pangenome_ecology:n25": "edit",
+    "cazyme_pangenome_ecology:n92": "edit",
+    "comprehensive_metal_ecology:n161": "edit",
+    "ecotype_env_reanalysis:n38": "edit",
+    "env_embedding_explorer:n24": "edit",
+    "env_embedding_explorer:n89": "edit",
+    "env_embedding_explorer:n90": "edit",
+    "gc_ecotype_ecology:n128": "edit",
+    "metal_resistance_global_biogeography:n9": "edit",
+    "microbeatlas_metal_ecology:n128": "edit",
+    "neon_mag_functional_discovery:n18": "edit",
+    "oak_ridge_cultivation_gap:n99": "edit",
+    "pathway_capability_dependency:n131": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "sampling-bias-checks": {
+  "soil-values-from-the-report": {
    "claims": {
+    "soil_frontier_genomics:n10": "edit",
+    "soil_frontier_genomics:n11": "edit",
+    "soil_frontier_genomics:n12": "edit",
+    "soil_frontier_genomics:n13": "edit",
     "soil_frontier_genomics:n14": "edit",
-    "soil_frontier_genomics:n28": "edit",
-    "soil_frontier_genomics:n29": "edit",
-    "soil_frontier_genomics:n30": "edit",
-    "soil_frontier_genomics:n31": "edit"
+    "soil_frontier_genomics:n18": "edit",
+    "soil_frontier_genomics:n29": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

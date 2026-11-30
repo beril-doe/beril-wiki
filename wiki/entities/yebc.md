@@ -22,6 +22,6 @@ Many metal homeostasis proteins have proline-rich cytoplasmic loops. These inclu
 
 ## Hypothesis for metal specificity
 
-The reports hypothesize that metal stress raises demand for proline-rich metal transporters. This creates a translation bottleneck that YebC resolves. [src: discoveries, metal_specificity] Under non-metal conditions these transporters are not highly expressed, so YebC would be dispensable. That would explain its metal-specific fitness profile. [src: discoveries, metal_specificity] The metal-specificity report presents this as a plausible hypothesis. [src: metal_specificity]
+The reports hypothesize that metal stress raises demand for proline-rich metal transporters. This creates a translation bottleneck that YebC resolves. Under non-metal conditions these transporters are not highly expressed, so YebC would be dispensable. That would explain its metal-specific fitness profile. [src: discoveries, metal_specificity] The metal-specificity report presents this as a plausible hypothesis. [src: metal_specificity]
 
 See also [[concepts/conserved-metal-phenotype-gene-families-and-novel-metal-tolerance-candidates]], [[concepts/metal-tolerance-determinants-and-shared-stress-confounding]], [[entities/metal-fitness-atlas]], [[summaries/discoveries]] and [[summaries/metal_specificity__REPORT]].

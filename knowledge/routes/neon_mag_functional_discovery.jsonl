@@ -6,6 +6,7 @@
 {"claim": "neon_mag_functional_discovery:n100", "page": "concepts/field-only-accessory-gene-content-absent-from-cultured-pangenomes", "by": "route"}
 {"claim": "neon_mag_functional_discovery:n100", "page": "concepts/metadata-and-annotation-coverage-gaps-biasing-environmental-genome-cohorts", "by": "propose"}
 {"claim": "neon_mag_functional_discovery:n101", "page": "concepts/field-only-accessory-gene-content-absent-from-cultured-pangenomes", "by": "propose"}
+{"claim": "neon_mag_functional_discovery:n102", "page": "concepts/calibration-of-fitness-phenotype-thresholds-against-genome-background", "by": "gather"}
 {"claim": "neon_mag_functional_discovery:n102", "page": "concepts/field-only-accessory-gene-content-absent-from-cultured-pangenomes", "by": "route"}
 {"claim": "neon_mag_functional_discovery:n102", "page": "concepts/metadata-and-annotation-coverage-gaps-biasing-environmental-genome-cohorts", "by": "propose"}
 {"claim": "neon_mag_functional_discovery:n103", "page": "concepts/field-only-accessory-gene-content-absent-from-cultured-pangenomes", "by": "route"}
@@ -57,6 +58,7 @@
 {"claim": "neon_mag_functional_discovery:n123", "page": "entities/kegg-module-enrichment-of-field-only-kos", "by": "propose"}
 {"claim": "neon_mag_functional_discovery:n124", "page": "entities/kbase-ke-pangenome", "by": "propose"}
 {"claim": "neon_mag_functional_discovery:n125", "page": "concepts/annotation-and-environmental-metadata-table-gaps-in-the-data-lakehouse", "by": "propose"}
+{"claim": "neon_mag_functional_discovery:n125", "page": "concepts/reference-database-table-choice-and-pfam-versioning-in-lakehouse-queries", "by": "gather"}
 {"claim": "neon_mag_functional_discovery:n125", "page": "entities/nmdc-integrated-collections", "by": "route"}
 {"claim": "neon_mag_functional_discovery:n126", "page": "entities/nmdc-neon-metagenome-studies", "by": "propose"}
 {"claim": "neon_mag_functional_discovery:n127", "page": "entities/nmdc-neon-metagenome-studies", "by": "propose"}
@@ -76,6 +78,7 @@
 {"claim": "neon_mag_functional_discovery:n153", "page": "entities/limonene-degradation-pathway-m00322", "by": "propose"}
 {"claim": "neon_mag_functional_discovery:n154", "page": "concepts/biocatalyst-potential-of-uncultured-soil-bacterial-enzymes", "by": "propose"}
 {"claim": "neon_mag_functional_discovery:n154", "page": "entities/lactone-hydrolase-k14731", "by": "propose"}
+{"claim": "neon_mag_functional_discovery:n155", "page": "concepts/adversarial-review-pre-registration-and-multiple-testing-discipline", "by": "gather"}
 {"claim": "neon_mag_functional_discovery:n155", "page": "concepts/biocatalyst-potential-of-uncultured-soil-bacterial-enzymes", "by": "propose"}
 {"claim": "neon_mag_functional_discovery:n156", "page": "concepts/biocatalyst-potential-of-uncultured-soil-bacterial-enzymes", "by": "propose"}
 {"claim": "neon_mag_functional_discovery:n156", "page": "entities/rhodococcus-erythropolis-dcl14", "by": "propose"}
@@ -93,6 +96,7 @@
 {"claim": "neon_mag_functional_discovery:n166", "page": "concepts/biocatalyst-potential-of-uncultured-soil-bacterial-enzymes", "by": "route"}
 {"claim": "neon_mag_functional_discovery:n167", "page": "concepts/biocatalyst-potential-of-uncultured-soil-bacterial-enzymes", "by": "route"}
 {"claim": "neon_mag_functional_discovery:n168", "page": "entities/bradyrhizobium", "by": "propose"}
+{"claim": "neon_mag_functional_discovery:n169", "page": "concepts/taxonomic-distribution-of-aromatic-compound-catabolism", "by": "gather"}
 {"claim": "neon_mag_functional_discovery:n169", "page": "entities/bradyrhizobium", "by": "propose"}
 {"claim": "neon_mag_functional_discovery:n17", "page": "concepts/lineage-novelty-and-reference-database-culture-bias-across-environmental-gradients", "by": "propose"}
 {"claim": "neon_mag_functional_discovery:n170", "page": "concepts/module-level-enrichment-artifacts-from-broad-substrate-enzymes", "by": "propose"}
@@ -112,6 +116,7 @@
 {"claim": "neon_mag_functional_discovery:n179", "page": "concepts/module-level-enrichment-artifacts-from-broad-substrate-enzymes", "by": "propose"}
 {"claim": "neon_mag_functional_discovery:n179", "page": "entities/aldehyde-dehydrogenase-k00128", "by": "propose"}
 {"claim": "neon_mag_functional_discovery:n179", "page": "entities/dolichospermum", "by": "propose"}
+{"claim": "neon_mag_functional_discovery:n18", "page": "concepts/genomic-discovery-gap-indices-and-database-representation-bias", "by": "gather"}
 {"claim": "neon_mag_functional_discovery:n18", "page": "concepts/lineage-novelty-and-reference-database-culture-bias-across-environmental-gradients", "by": "propose"}
 {"claim": "neon_mag_functional_discovery:n18", "page": "entities/gtdb", "by": "propose"}
 {"claim": "neon_mag_functional_discovery:n180", "page": "concepts/module-level-enrichment-artifacts-from-broad-substrate-enzymes", "by": "propose"}
@@ -135,6 +140,7 @@
 {"claim": "neon_mag_functional_discovery:n189", "page": "concepts/module-level-enrichment-artifacts-from-broad-substrate-enzymes", "by": "propose"}
 {"claim": "neon_mag_functional_discovery:n189", "page": "entities/lactone-hydrolase-k14731", "by": "propose"}
 {"claim": "neon_mag_functional_discovery:n19", "page": "concepts/lineage-novelty-and-reference-database-culture-bias-across-environmental-gradients", "by": "propose"}
+{"claim": "neon_mag_functional_discovery:n190", "page": "concepts/metabolite-production-versus-utilization-discordance", "by": "gather"}
 {"claim": "neon_mag_functional_discovery:n190", "page": "concepts/module-level-enrichment-artifacts-from-broad-substrate-enzymes", "by": "propose"}
 {"claim": "neon_mag_functional_discovery:n190", "page": "entities/lactone-hydrolase-k14731", "by": "route"}
 {"claim": "neon_mag_functional_discovery:n191", "page": "concepts/module-level-enrichment-artifacts-from-broad-substrate-enzymes", "by": "propose"}
@@ -157,6 +163,8 @@
 {"claim": "neon_mag_functional_discovery:n198", "page": "concepts/module-level-enrichment-artifacts-from-broad-substrate-enzymes", "by": "propose"}
 {"claim": "neon_mag_functional_discovery:n198", "page": "entities/limonene", "by": "propose"}
 {"claim": "neon_mag_functional_discovery:n199", "page": "concepts/module-level-enrichment-artifacts-from-broad-substrate-enzymes", "by": "propose"}
+{"claim": "neon_mag_functional_discovery:n199", "page": "concepts/ontology-versus-name-pattern-categorization-in-pathway-enrichment-tests", "by": "gather"}
+{"claim": "neon_mag_functional_discovery:n199", "page": "concepts/pathway-completeness-inference-from-ko-annotations-and-pleiotropic-enzymes", "by": "gather"}
 {"claim": "neon_mag_functional_discovery:n199", "page": "entities/aldehyde-dehydrogenase-k00128", "by": "route"}
 {"claim": "neon_mag_functional_discovery:n2", "page": "concepts/field-only-accessory-gene-content-absent-from-cultured-pangenomes", "by": "propose"}
 {"claim": "neon_mag_functional_discovery:n20", "page": "concepts/lineage-novelty-and-reference-database-culture-bias-across-environmental-gradients", "by": "propose"}
@@ -218,8 +226,10 @@
 {"claim": "neon_mag_functional_discovery:n238", "page": "concepts/field-only-accessory-gene-content-absent-from-cultured-pangenomes", "by": "route"}
 {"claim": "neon_mag_functional_discovery:n238", "page": "concepts/metadata-and-annotation-coverage-gaps-biasing-environmental-genome-cohorts", "by": "propose"}
 {"claim": "neon_mag_functional_discovery:n238", "page": "entities/lactone-hydrolase-k14731", "by": "route"}
+{"claim": "neon_mag_functional_discovery:n239", "page": "concepts/annotation-coverage-bias-in-chemical-class-callability", "by": "gather"}
 {"claim": "neon_mag_functional_discovery:n239", "page": "concepts/metadata-and-annotation-coverage-gaps-biasing-environmental-genome-cohorts", "by": "propose"}
 {"claim": "neon_mag_functional_discovery:n239", "page": "entities/limonene-degradation-pathway-m00322", "by": "route"}
+{"claim": "neon_mag_functional_discovery:n24", "page": "concepts/ecosystem-differentiation-of-community-metabolic-potential", "by": "gather"}
 {"claim": "neon_mag_functional_discovery:n24", "page": "concepts/habitat-and-soil-chemistry-structuring-of-metagenomic-functional-gene-content", "by": "propose"}
 {"claim": "neon_mag_functional_discovery:n24", "page": "entities/permanova", "by": "propose"}
 {"claim": "neon_mag_functional_discovery:n240", "page": "concepts/annotation-and-environmental-metadata-table-gaps-in-the-data-lakehouse", "by": "route"}
@@ -230,13 +240,17 @@
 {"claim": "neon_mag_functional_discovery:n243", "page": "concepts/field-only-accessory-gene-content-absent-from-cultured-pangenomes", "by": "propose"}
 {"claim": "neon_mag_functional_discovery:n244", "page": "concepts/lineage-novelty-and-reference-database-culture-bias-across-environmental-gradients", "by": "propose"}
 {"claim": "neon_mag_functional_discovery:n245", "page": "concepts/habitat-and-soil-chemistry-structuring-of-metagenomic-functional-gene-content", "by": "propose"}
+{"claim": "neon_mag_functional_discovery:n245", "page": "concepts/statistical-power-and-database-coverage-gap-for-archaeal-trait-analyses", "by": "gather"}
 {"claim": "neon_mag_functional_discovery:n25", "page": "concepts/habitat-and-soil-chemistry-structuring-of-metagenomic-functional-gene-content", "by": "propose"}
 {"claim": "neon_mag_functional_discovery:n26", "page": "concepts/habitat-and-soil-chemistry-structuring-of-metagenomic-functional-gene-content", "by": "propose"}
+{"claim": "neon_mag_functional_discovery:n27", "page": "concepts/ecosystem-differentiation-of-community-metabolic-potential", "by": "gather"}
 {"claim": "neon_mag_functional_discovery:n27", "page": "concepts/habitat-and-soil-chemistry-structuring-of-metagenomic-functional-gene-content", "by": "propose"}
 {"claim": "neon_mag_functional_discovery:n28", "page": "concepts/habitat-and-soil-chemistry-structuring-of-metagenomic-functional-gene-content", "by": "propose"}
 {"claim": "neon_mag_functional_discovery:n29", "page": "concepts/habitat-and-soil-chemistry-structuring-of-metagenomic-functional-gene-content", "by": "propose"}
 {"claim": "neon_mag_functional_discovery:n3", "page": "concepts/field-only-accessory-gene-content-absent-from-cultured-pangenomes", "by": "route"}
 {"claim": "neon_mag_functional_discovery:n3", "page": "concepts/metadata-and-annotation-coverage-gaps-biasing-environmental-genome-cohorts", "by": "propose"}
+{"claim": "neon_mag_functional_discovery:n30", "page": "concepts/ecological-and-phenotypic-grounding-of-gene-flow-signatures", "by": "gather"}
+{"claim": "neon_mag_functional_discovery:n30", "page": "concepts/functional-gene-responses-to-soil-warming", "by": "gather"}
 {"claim": "neon_mag_functional_discovery:n30", "page": "concepts/habitat-and-soil-chemistry-structuring-of-metagenomic-functional-gene-content", "by": "propose"}
 {"claim": "neon_mag_functional_discovery:n30", "page": "concepts/module-level-enrichment-artifacts-from-broad-substrate-enzymes", "by": "propose"}
 {"claim": "neon_mag_functional_discovery:n31", "page": "concepts/habitat-and-soil-chemistry-structuring-of-metagenomic-functional-gene-content", "by": "propose"}

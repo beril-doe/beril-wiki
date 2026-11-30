@@ -2,45 +2,35 @@
  "sections": {
   "key-facts": {
    "claims": {
+    "adp1_triple_essentiality:n106": "edit",
+    "adp1_triple_essentiality:n323": "edit",
+    "bacdive_metal_validation:n79": "edit",
     "clay_confined_subsurface:n54": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "lead": {
    "claims": {
-    "amr_environmental_resistome:n3": "edit",
-    "pseudomonas_carbon_ecology:n60": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "null-underpowered-and-uncorrected-results": {
-   "claims": {
+    "adp1_triple_essentiality:n106": "edit",
+    "adp1_triple_essentiality:n323": "edit",
     "enigma_carbon_census_1:n111": "edit",
-    "enigma_carbon_census_1:n210": "edit",
-    "harvard_forest_warming:n61": "edit",
-    "harvard_forest_warming:n63": "edit",
-    "pseudomonas_carbon_ecology:n64": "edit",
-    "pseudomonas_carbon_ecology:n65": "edit"
+    "enigma_carbon_census_1:n210": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "uses-with-significant-results": {
+  "uses-and-results": {
    "claims": {
+    "adp1_triple_essentiality:n141": "edit",
     "amr_environmental_resistome:n3": "edit",
     "amr_environmental_resistome:n36": "edit",
     "amr_environmental_resistome:n4": "edit",
@@ -48,15 +38,25 @@
     "amr_environmental_resistome:n81": "edit",
     "bacdive_metal_validation:n1": "edit",
     "bacdive_metal_validation:n23": "edit",
+    "enigma_carbon_census_1:n111": "edit",
+    "enigma_carbon_census_1:n112": "edit",
+    "enigma_carbon_census_1:n113": "edit",
+    "enigma_carbon_census_1:n114": "edit",
+    "enigma_carbon_census_1:n153": "edit",
+    "enigma_carbon_census_1:n210": "edit",
     "gene_copy_number_variation:n42": "edit",
+    "harvard_forest_warming:n61": "edit",
+    "harvard_forest_warming:n63": "edit",
     "nmdc_community_metabolic_ecology:n8": "edit",
     "pseudomonas_carbon_ecology:n60": "edit",
-    "pseudomonas_carbon_ecology:n62": "edit"
+    "pseudomonas_carbon_ecology:n62": "edit",
+    "pseudomonas_carbon_ecology:n64": "edit",
+    "pseudomonas_carbon_ecology:n65": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

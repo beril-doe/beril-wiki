@@ -1,43 +1,55 @@
 ---
 type: "Concept"
 description: "How the coverage and uniformity of functional annotations (legacy SEED/KEGG versus InterProScan GO or Pfam) determine whether cofitness enrichment is detectable."
-sources: ["summaries/amr_cofitness_networks__REPORT.md", "summaries/discoveries.md", "summaries/fitness_modules__REPORT.md", "summaries/pitfalls.md"]
+sources: ["summaries/acinetobacter_adp1_explorer__REPORT.md", "summaries/amr_cofitness_networks__REPORT.md", "summaries/annotation_gap_discovery__REPORT.md", "summaries/costly_dispensable_genes__REPORT.md", "summaries/discoveries.md", "summaries/enigma_carbon_census_1__REPORT.md", "summaries/fitness_modules__REPORT.md", "summaries/lanthanide_methylotrophy_atlas__REPORT.md", "summaries/pathway_capability_dependency__REPORT.md", "summaries/pitfalls.md", "summaries/truly_dark_genes__REPORT.md"]
 ---
 # Annotation coverage and resolution in genome-wide cofitness analysis
 
-Annotation coverage and uniformity decide whether cofitness enrichment can be detected. In the antimicrobial resistance (AMR) cofitness project, legacy annotations gave a null result and InterProScan GO (Gene Ontology) annotations gave significant enrichment. [src: amr_cofitness_networks] In the fitness_modules project, annotation granularity and the overlap threshold both mattered: the initial pipeline (KEGG + SEED + TIGRFam, min_annotated=3) annotated few modules, and adding PFam domains while lowering the threshold to 2 raised annotation sharply. [src: discoveries, fitness_modules] The evidence is direct comparison within two projects. The AMR conclusions come from one analysis design, and the report itself frames them as a methodological point. [src: amr_cofitness_networks]
+This page covers how the coverage and uniformity of functional annotations (legacy SEED/KEGG versus InterProScan GO or Pfam) determine whether cofitness enrichment is detectable. The strongest evidence is one project, amr_cofitness_networks, where swapping legacy annotations for InterProScan GO turned a null result into a significant one. [src: amr_cofitness_networks] The fitness_modules project adds a second case, where a change in annotation source and overlap threshold raised the share of annotated modules. [src: discoveries] Both are single-dataset results.
 
-## Legacy versus InterProScan annotations in AMR cofitness networks
+## Coverage and uniformity: the AMR cofitness case
 
-The annotation-comparison table reports old SEED/KEGG coverage of 40–80% per organism, variable, versus InterProScan GO coverage of 60% uniform across all genes. [src: amr_cofitness_networks] The report's text and the central digest give InterProScan GO gene coverage as 68%, 3.6× better than old SEED annotations. [src: amr_cofitness_networks, discoveries] The claims do not explain why the table says 60% and the text says 68%, so both figures are stated as the report gives them. The report also gives Pfam 88% coverage versus 68% for GO. [src: amr_cofitness_networks] See [[entities/interproscan-go-annotations]], [[entities/seed-subsystems]] and [[entities/kegg]].
+In the antimicrobial resistance (AMR) cofitness networks, old SEED annotations detected no significant enrichment (0/280 tests significant). [src: amr_cofitness_networks, discoveries] InterProScan GO annotations (Gene Ontology) revealed it. [src: discoveries] The report gives InterProScan GO 68% gene coverage, 3.6× better than old SEED. [src: amr_cofitness_networks] See [[entities/interproscan-go-annotations]] and [[concepts/functional-annotation-of-amr-genes-and-mechanism-classification]].
 
-The null result with old SEED annotations was 0/280 significant enrichment tests, and the central digest repeats it. [src: amr_cofitness_networks, discoveries] InterProScan GO gave 35/3,193 significant tests at FDR<0.05 (false discovery rate). [src: amr_cofitness_networks] The notebooks follow this split: the SEED analysis was null for H1/H3, while the InterProScan GO analysis found flagellar and biosynthesis enrichment for H1. [src: amr_cofitness_networks]
+The report states coverage in two ways. The text gives 68% gene coverage for InterProScan GO. The comparison table gives old SEED/KEGG coverage as 40–80% per organism and variable, against 60% uniform across all genes for InterProScan GO. [src: amr_cofitness_networks] The report does not say why the two InterProScan GO figures differ, so this page reports both and does not reconcile them. The table's other rows are below.
 
-Cross-organism comparisons show the same pattern:
-- GO terms found in ≥3 organisms: 0 with old annotations versus 6 with InterProScan GO, involving flagella and amino acid biosynthesis. [src: amr_cofitness_networks]
-- Within-mechanism cross-organism Jaccard: 0.069 with old annotations versus 0.207 with InterProScan GO (3× higher). [src: amr_cofitness_networks]
-- Cross-mechanism Jaccard: 0.249 versus 0.375 (1.5× higher). [src: amr_cofitness_networks]
-- Cross > within p-value: 1.0 with old KEGG versus 4.3×10⁻¹³ with InterProScan GO. [src: amr_cofitness_networks]
+| Measure | Old annotations | InterProScan GO |
+|---|---|---|
+| Enrichment tests significant (FDR<0.05; false discovery rate) | 0 / 280 [src: amr_cofitness_networks] | 35 / 3,193 [src: amr_cofitness_networks] |
+| GO terms in ≥3 organisms | 0 [src: amr_cofitness_networks] | 6 (flagella, amino acid biosynthesis) [src: amr_cofitness_networks] |
+| Within-mechanism cross-organism Jaccard | 0.069 [src: amr_cofitness_networks] | 0.207 (3× higher) [src: amr_cofitness_networks] |
+| Cross-mechanism cross-organism Jaccard | 0.249 [src: amr_cofitness_networks] | 0.375 (1.5× higher) [src: amr_cofitness_networks] |
 
-H4 was tested with both annotation sets: old KEGG annotations in one notebook, and InterProScan GO in another that confirmed organism-specificity. [src: amr_cofitness_networks] The report concludes that genome-wide cofitness analyses need high-coverage, uniformly computed annotations, and that InterProScan on pangenome cluster representatives provides them. [src: amr_cofitness_networks] It reads the shift from null to significant as showing that legacy annotations are insufficient for functional genomics. [src: amr_cofitness_networks] See also [[concepts/functional-composition-of-antimicrobial-resistance-cofitness-support-networks]].
+The report concludes that genome-wide cofitness analyses need high-coverage, uniformly computed annotations, and that InterProScan on pangenome cluster representatives supplies them. It also reads the null-to-significant change as showing that legacy annotations are insufficient for functional genomics. The paired notebooks follow this design: SEED-based H1/H3 was null, while InterProScan H1 found flagellar and biosynthesis enrichment. For H4, old KEGG annotations and InterProScan GO were both run, and the GO run confirmed organism-specificity. [src: amr_cofitness_networks]
 
-## Granularity and the enrichment threshold in fitness modules
+Not every old-annotation result was worse. Old KEGG annotations gave a p-value of 1.0 for cross-mechanism Jaccard exceeding within-mechanism Jaccard, against 4.3×10⁻¹³ with InterProScan GO. However, old KEGG found 2 mechanism-specific terms (lipoprotein, toluene tolerance) at FDR<0.05, and InterProScan GO found 0. [src: amr_cofitness_networks] This limits the claim that the new annotation is uniformly better.
 
-Annotation granularity matters as well as coverage. In fitness_modules, the initial pipeline (KEGG + SEED + TIGRFam, min_annotated=3) annotated only 8.2% of modules (92/1,116). [src: discoveries] The stated root cause was that KEGG KO (KEGG ortholog) groups average ~1.2 genes per term, so modules with 5-50 members almost never have 3+ genes sharing a KO. [src: discoveries, pitfalls] The fitness_modules report likewise calls KEGG KOs too gene-specific for module-level enrichment. [src: fitness_modules]
+## Granularity: the fitness_modules case
 
-Adding PFam domains (814 terms with 2+ genes versus TIGRFam's 88) and lowering the overlap threshold to 2 raised annotation to 79.7% (890/1,116). [src: discoveries, pitfalls] These two changes were made together, so the data do not separate their effects. The fitness_modules report states this as 8% to 80% (92 to 890 modules), unlocking 7.6x more function predictions. [src: fitness_modules] Predictions rose from 878 to 6,691 (7.6×), covering all 32 organisms. [src: discoveries] Annotated families rose from 32 to 145 out of 156 (93%). [src: discoveries] Three organisms (Caulo, Methanococcus_S2, Korea) went from 0 enrichments to 24-29 enriched modules. [src: discoveries] See [[entities/pfam-domain-annotations]] and [[concepts/fitness-modules-essential-genes-and-condition-specific-gene-function]].
+The fitness_modules project shows a related effect of annotation term size, though it does not compare granularity against coverage. In the first enrichment pipeline (KEGG + SEED + TIGRFam, min_annotated=3), only 8.2% of modules were annotated (92/1,116). [src: discoveries] The report's stated root cause was that KEGG KO groups (KEGG orthologs) average ~1.2 genes per term, so modules of 5-50 genes rarely have 3 genes sharing a KO. [src: discoveries, pitfalls] See [[concepts/fitness-modules-essential-genes-and-condition-specific-gene-function]] and [[entities/kegg]].
 
-The digest says PFam is the dominant source because its domain-level labels match module granularity. [src: discoveries] It also says min_annotated, the minimum number of overlapping genes to test, must be calibrated to annotation granularity. [src: discoveries] For gene-specific KEGG KOs (~1 gene/term), min_annotated=3 eliminates nearly all tests. [src: discoveries] For domain-level PFam annotations, min_annotated=2 works well with FDR correction. [src: discoveries] The report argues that Fisher's exact test handles small counts correctly, so validity comes from FDR correction across all tests rather than from large overlaps. [src: discoveries]
+Adding PFam domains (814 terms with 2+ genes, against 88 for TIGRFam) and lowering the overlap threshold to 2 raised annotation to 79.7% (890/1,116). [src: discoveries, pitfalls] The fitness_modules report states the same change as 8% to 80%, unlocking 7.6x more function predictions. [src: fitness_modules] Predictions rose from 878 to 6,691, now covering all 32 organisms. Annotated families rose from 32 to 145 of 156 (93%). Three organisms (Caulo, Methanococcus_S2, Korea) went from 0 enrichments to 24-29 enriched modules. [src: discoveries]
 
-## Tensions
+The report says PFam is the dominant source because its domain-level labels match module granularity. [src: discoveries, fitness_modules] It says KEGG KOs are too gene-specific for module-level enrichment. [src: fitness_modules] The min_annotated threshold must be calibrated to the database's granularity. With gene-specific KOs, min_annotated=3 eliminates nearly all tests. With domain-level PFam, min_annotated=2 works well with FDR correction. The report argues that Fisher's exact test handles small counts correctly, and that validity comes from FDR correction across tests, not from large overlaps. [src: discoveries] See [[entities/pfam-domain-annotations]].
 
-- PFam gives the broadest coverage in fitness_modules, but its domain-level labels may overcount functional associations. [src: fitness_modules] In the AMR project, Pfam domain-level enrichment is proposed as a way to find more specific support-network functions than broad GO terms. [src: amr_cofitness_networks] Both are expectations or cautions, not tested results.
-- Legacy annotations are not uniformly worse. Old KEGG annotations identified 2 mechanism-specific terms at FDR<0.05 (lipoprotein, toluene tolerance), whereas InterProScan GO identified 0. [src: amr_cofitness_networks]
+The two cases are different analyses, so this page does not rank their effects. The AMR case ties detectability to coverage and uniformity. The fitness_modules case ties it to the fit between term size and the gene set tested. The AMR report proposes Pfam domain-level enrichment, which may reveal more specific support-network functions than broad GO terms. Pfam has 88% coverage there, against 68% for GO. [src: amr_cofitness_networks] The fitness_modules report cautions that PFam annotations, despite the best coverage, are domain-level and may overcount functional associations. [src: fitness_modules]
+
+## Where coverage gaps bias other analyses
+
+Several other projects report coverage limits that shape their conclusions.
+
+- In the ADP1 database, COG/KO/Pfam/UniRef annotations cover 34-55%. [src: acinetobacter_adp1_explorer]
+- In costly+dispensable genes, SEED/KEGG cover only 56-79%, and the unannotated fraction may differ functionally. [src: costly_dispensable_genes] KEGG coverage is 20.0% in costly+dispensable genes versus 42.7% in costly+conserved genes. [src: costly_dispensable_genes]
+- Truly dark genes show only 4.0% Pfam hits and 4.6% KEGG KOs, which the report reads as resistance to standard annotation. [src: truly_dark_genes]
+- Annotation-gap resolution was higher in organisms with better-annotated reference genomes and stronger Fitness Browser coverage. [src: annotation_gap_discovery]
+- The ENIGMA Carbon Census class-gradient design is underpowered, with ~9 callables across 83 compounds. Its directional pattern is also confounded with KEGG/ModelSEED/genome_depot annotation coverage. [src: enigma_carbon_census_1] See [[concepts/annotation-coverage-bias-in-chemical-class-callability]].
+- The lanthanide atlas is bounded by eggNOG and bakta calls, so genuinely novel rare-earth-element-handling enzymes lacking KEGG/RefSeq homologs would not be detected. [src: lanthanide_methylotrophy_atlas]
+- Missing or wrong KEGG annotations may underestimate genes per pathway. [src: pathway_capability_dependency]
 
 ## Open Directions
 
-- Run Pfam domain-level enrichment on the AMR support networks, where Pfam coverage is 88% versus 68% for GO. This would test whether it finds more specific functions than GO. [src: amr_cofitness_networks]
-- Rerun the AMR enrichment with old annotations under a threshold matched to their granularity. This would separate the effect of coverage from that of the overlap threshold.
-- Rerun fitness_modules enrichment with PFam added but min_annotated=3, and with min_annotated=2 but without PFam. This would separate the two changes.
-- Check Pfam-based fitness-module enrichments against an independent functional benchmark. This would measure the overcounting risk. [src: fitness_modules]
-- Examine why old KEGG found lipoprotein and toluene-tolerance terms that InterProScan GO did not. [src: amr_cofitness_networks]
+- Rerun the AMR enrichment with Pfam domains alongside InterProScan GO. This would test whether the 88% Pfam coverage and domain granularity recover the 2 mechanism-specific terms that old KEGG found and GO missed.
+- Run the fitness_modules enrichment with InterProScan GO and the AMR design with min_annotated=2. This would separate threshold effects from coverage effects.
+- Subsample InterProScan GO coverage within each organism to the old SEED/KEGG levels (40–80%). This would show whether uniformity or total coverage drives detectability.
+- Compare enrichment between annotated and unannotated costly+dispensable genes. This would show whether the unannotated fraction hides a different functional profile.
+- Document how the 68% and 60% InterProScan GO coverage figures were computed in the AMR project. This would settle which population each describes.

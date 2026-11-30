@@ -1,6 +1,6 @@
 {
  "sections": {
-  "amino-acid-pathways-in-nmdc-bh-fdr": {
+  "bh-fdr-across-amino-acid-pathways-nmdc": {
    "claims": {
     "nmdc_community_metabolic_ecology:n1": "edit",
     "nmdc_community_metabolic_ecology:n128": "edit",
@@ -19,13 +19,82 @@
     "nmdc_community_metabolic_ecology:n40": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "confounding-and-partial-correlation-cazymes-and-pangenome-openness": {
+  "confounded-cross-study-correlation-nmdc-eukaryotic-fraction": {
+   "claims": {
+    "euk_in_prok_correlates:n26": "edit",
+    "euk_in_prok_correlates:n27": "edit",
+    "euk_in_prok_correlates:n60": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "exploratory-and-null-results-enigma": {
+   "claims": {
+    "enigma_contamination_functional_potential:n16": "edit",
+    "enigma_contamination_functional_potential:n19": "edit",
+    "enigma_contamination_functional_potential:n23": "edit",
+    "enigma_contamination_functional_potential:n24": "edit",
+    "enigma_contamination_functional_potential:n32": "edit",
+    "enigma_contamination_functional_potential:n6": "edit",
+    "enigma_contamination_functional_potential:n7": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "key-facts": {
+   "claims": {
+    "adp1_triple_essentiality:n18": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "large-scale-correlations": {
+   "claims": {
+    "alphafold_msa_annotation:n37": "edit",
+    "alphafold_msa_annotation:n70": "edit",
+    "alphafold_msa_annotation:n79": "edit",
+    "ibd_phage_targeting:n1303": "edit",
+    "prophage_amr_comobilization:n19": "edit",
+    "prophage_amr_comobilization:n21": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "alphafold_msa_annotation:n3": "edit",
+    "cazyme_pangenome_ecology:n15": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "partial-correlation-and-confounding-in-the-cazyme-pangenome-analysis": {
    "claims": {
     "cazyme_pangenome_ecology:n107": "edit",
     "cazyme_pangenome_ecology:n13": "edit",
@@ -43,90 +112,9 @@
     "cazyme_pangenome_ecology:n66": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "enigma-contamination-tests": {
-   "claims": {
-    "enigma_contamination_functional_potential:n16": "edit",
-    "enigma_contamination_functional_potential:n19": "edit",
-    "enigma_contamination_functional_potential:n23": "edit",
-    "enigma_contamination_functional_potential:n24": "edit",
-    "enigma_contamination_functional_potential:n32": "edit",
-    "enigma_contamination_functional_potential:n6": "edit",
-    "enigma_contamination_functional_potential:n7": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "eukaryotic-fraction-and-depth-in-nmdc": {
-   "claims": {
-    "euk_in_prok_correlates:n26": "edit",
-    "euk_in_prok_correlates:n27": "edit",
-    "euk_in_prok_correlates:n60": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "key-facts": {
-   "claims": {
-    "alphafold_msa_annotation:n3": "edit",
-    "cazyme_pangenome_ecology:n13": "edit",
-    "cazyme_pangenome_ecology:n15": "edit",
-    "cazyme_pangenome_ecology:n57": "edit",
-    "euk_in_prok_correlates:n26": "edit",
-    "nmdc_community_metabolic_ecology:n1": "edit",
-    "nmdc_community_metabolic_ecology:n28": "edit",
-    "nmdc_community_metabolic_ecology:n29": "edit",
-    "prophage_amr_comobilization:n19": "edit",
-    "prophage_amr_comobilization:n21": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "lead": {
-   "claims": {
-    "alphafold_msa_annotation:n3": "edit",
-    "cazyme_pangenome_ecology:n14": "edit",
-    "cazyme_pangenome_ecology:n15": "edit",
-    "cazyme_pangenome_ecology:n60": "edit",
-    "euk_in_prok_correlates:n27": "edit",
-    "nmdc_community_metabolic_ecology:n29": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "strong-correlations-on-large-datasets": {
-   "claims": {
-    "alphafold_msa_annotation:n3": "edit",
-    "alphafold_msa_annotation:n37": "edit",
-    "alphafold_msa_annotation:n70": "edit",
-    "prophage_amr_comobilization:n19": "edit",
-    "prophage_amr_comobilization:n21": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

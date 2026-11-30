@@ -6,33 +6,32 @@ aliases: ["MR-1", "MR1", "Shewanella MR-1"]
 ---
 # Shewanella oneidensis MR-1
 
-Shewanella oneidensis MR-1 (also MR-1, MR1, Shewanella MR-1) is a Fitness Browser organism. Its deep condition coverage makes it dominate dark-gene prioritization in the functional dark matter analysis. The report itself attributes this dominance to coverage depth, not to special biology, so the evidence is a ranking outcome from one analysis. [src: functional_dark_matter, discoveries]
+Shewanella oneidensis MR-1 (also MR-1, MR1, Shewanella MR-1) is a Fitness Browser organism. Its deep condition coverage makes it dominate dark-gene prioritization in the functional dark matter analysis. [src: discoveries] The report itself cautions that this reflects coverage depth rather than inherent biology. [src: functional_dark_matter] See also [[summaries/functional_dark_matter__REPORT]] and [[concepts/organism-selection-and-taxonomic-coverage-bias-for-experimental-characterization-of-dark-genes]].
 
 ## Key facts
 
 - MR-1 contributes 25/100 top fitness-active dark gene candidates and has 587 scored dark genes. [src: discoveries]
-- Three experiments (stress, nitrogen, carbon) would cover 20.8% of the top-500 candidates. The report counts this as 111 candidates and calls MR-1 the single highest-value organism for dark gene characterization. [src: discoveries, functional_dark_matter]
-- The report ties this value to 121 conditions, a large dark gene complement, and 142 genes with |fit| >= 4. [src: discoveries, functional_dark_matter]
-- The top 100 candidates span 22 organisms, with MR-1 (25), Pseudomonas putida N2C3 (18) and Marinobacter (9) most represented. [src: functional_dark_matter]
-- Deutschbauer et al. (2011) pioneered genome-wide fitness profiling for function prediction in MR-1. They used 121 conditions to propose functions for 40 previously hypothetical genes. [src: functional_dark_matter]
-- The report calls the 25/100 share consistent with MR-1 being a model organism with extensive condition coverage and many hypothetical genes. [src: functional_dark_matter]
+- It covers 20.8% of the top-500 in just 3 experiments (stress, nitrogen, carbon). [src: discoveries] The functional dark matter report says these experiments would cover 111 top-500 candidates and make MR-1 the single highest-value organism for dark gene characterization. [src: functional_dark_matter]
+- The top 100 candidates span 22 organisms with scores of 0.624–0.715. MR-1 has 25 of them, *P. putida* N2C3 has 18, and Marinobacter has 9. [src: functional_dark_matter]
+- The report attributes this to 121 conditions, a large dark gene complement, and 142 genes with |fit| >= 4. [src: discoveries, functional_dark_matter]
 - 544 MR-1 dark genes have specific condition recommendations (stress, nitrogen, carbon). [src: functional_dark_matter]
-- The Tier 1 pathway analysis includes MR-1 (abbreviated MR1) among 7 Fitness Browser organisms with GapMind pathway data. [src: pathway_capability_dependency]
-- MR1 (Shewanella oneidensis, genome GCF_000146165.2) has 694 GapMind predictions and 18/18 amino acid pathways complete (100%). [src: essential_metabolome]
+- Deutschbauer et al. (2011) pioneered genome-wide fitness profiling for function prediction in MR-1. They used 121 conditions to propose functions for 40 previously hypothetical genes. [src: functional_dark_matter]
+- The report calls the dominance consistent with MR-1's status as a model organism with extensive condition coverage and a large hypothetical gene complement. [src: functional_dark_matter]
 
-## Route A versus Route B prioritization
+## Organism selection routes
 
-Which route is used changes MR-1's rank. Route A puts MR-1 first for deep condition evidence. Route B puts Sinorhizobium meliloti first for the most kingdom-level gaps. [src: discoveries]
+Route A prioritizes MR-1 for deep condition evidence. Route B prioritizes Sinorhizobium meliloti for the most kingdom-level dark gene gaps. [src: discoveries]
 
-In Route A, MR-1 is selected first with 587 genes, tractability 0.8, and 121 historical conditions. Its dark genes span all tiers, with 172 T5 Dawn and 257 T4 Penumbra genes. [src: functional_dark_matter]
+- **Route A:** MR-1 is selected first, with 587 genes, tractability 0.8, and 121 historical conditions. It has 172 T5 Dawn genes and 257 T4 Penumbra genes. [src: functional_dark_matter]
+- **Route B:** MR-1 is third, with 805 OGs (ortholog groups), 105 kingdom gaps and tractability 0.8. Route B weights conservation breadth over condition-specific evidence depth. [src: functional_dark_matter] In the conservation-weighted set it follows *P. putida*. [src: functional_dark_matter]
+- **Set cover:** MR-1 ranks first in the dark-gene minimum covering set. [src: functional_dark_matter] In the weighted set-cover analysis, MR-1 also ranks first and contributes 587 genes. [src: functional_dark_matter] See [[entities/greedy-weighted-set-cover-organism-selection]].
+- **Evidence-weighted roadmap:** MR-1 ranks first with 61 candidates (47 fitness-active and 14 essential), 83 synteny-validated pairs and 31 cofit-validated pairs. *P. putida* N2C3 has 35 candidates and *P. putida* has 24. [src: functional_dark_matter]
 
-In Route B, MR-1 is third, with 805 OGs (ortholog groups), 105 kingdom gaps and tractability 0.8. The report says Route B weights conservation breadth over condition-specific evidence depth. [src: functional_dark_matter] The conservation-weighted covering set likewise lists 805 genes and 105 kingdom gaps for MR-1. [src: functional_dark_matter] See [[concepts/organism-selection-and-taxonomic-coverage-bias-for-experimental-characterization-of-dark-genes]].
+## Top candidate genes
 
-## Top-ranked MR-1 dark genes
+The table gives rank, gene, |fit|, condition, module prediction, domains and score for MR-1 genes among the prioritized dark genes. [src: functional_dark_matter]
 
-Top-ranked MR-1 candidates are all core genes. They fall in stress, nitrogen, carbon and motility conditions. [src: functional_dark_matter]
-
-| Rank | Gene | Fit | Condition | Module | Domains | Score |
+| Rank | Gene | \|fit\| | Condition | Module | Domains | Score |
 |---|---|---|---|---|---|---|
 | 2 | 202463 | 6.4 | stress | PF01145 | YGGT | 0.698 [src: functional_dark_matter] |
 | 3 | 199738 | 5.5 | nitrogen | K03306 | Gcw_chp, TIGR02001 | 0.698 [src: functional_dark_matter] |
@@ -46,19 +45,24 @@ Top-ranked MR-1 candidates are all core genes. They fall in stress, nitrogen, ca
 | 16 | 201731 | 4.0 | motility | TIGR00254 | ZapC | 0.674 [src: functional_dark_matter] |
 | 18 | 202474 | 7.1 | carbon | PF00460 | YggL_50S_bp | 0.672 [src: functional_dark_matter] |
 
-### Proposed interpretations
+All of these genes have core status. The top 5 fitness-active candidates (4 in MR-1, 1 in *P. putida* N2C3) are described as immediately testable via RB-TnSeq (random barcode transposon sequencing) under their predicted condition classes. [src: functional_dark_matter] See [[entities/random-barcode-transposon-sequencing]].
 
-These are the report's hypotheses, not tested results.
+### Hypotheses
 
-- Genes 199738, 203545 and 202450 carry K03306 predictions with different domain architectures. The report suggests they are paralogous members of a conserved nitrogen-responsive system. [src: functional_dark_matter] It proposes comparing single and double mutants to test functional redundancy under nitrogen conditions. [src: functional_dark_matter]
-- For 203545, a shared module with a different domain from 199738 suggests subfunctionalization. [src: functional_dark_matter] For 202450, the glycine transporter domain suggests a nitrogen/amino acid link. [src: functional_dark_matter]
-- Genes 202463 and 203247 predict PF01145 under stress, pointing to a stress-responsive YGGT/GBBH-like membrane protein family. [src: functional_dark_matter] Gene 203631 (|fit|=4.5) also carries a PF01145 prediction. [src: functional_dark_matter]
-- Route A ranks 202463 second, with the highest fitness magnitude among top candidates, a YGGT domain and a co-regulated module. [src: functional_dark_matter] The carbon targets 202474 (|fit|=7.1) and 202608 (|fit|=7.3) have the highest fitness magnitudes in the entire top-100. [src: functional_dark_matter]
+These are the report's suggestions, not established findings.
 
-## Experimental roadmap
+- **K03306 trio.** Genes 199738, 203545 and 202450 carry K03306 predictions with different domain architectures. This suggests paralogous members of a conserved nitrogen-responsive system. [src: functional_dark_matter] Gene 203545 has the same module but a different domain from 199738, which suggests subfunctionalization. [src: functional_dark_matter] The glycine transporter domain of 202450 suggests a nitrogen/amino acid link. [src: functional_dark_matter] Comparing single and double mutants would test functional redundancy. [src: functional_dark_matter]
+- **PF01145 stress family.** Genes 202463 and 203247 both predict PF01145 under stress, pointing to a stress-responsive YGGT/GBBH-like membrane protein family. [src: functional_dark_matter] Gene 203631 (|fit|=4.5) also carries PF01145. [src: functional_dark_matter] Gene 202463 has the highest fitness magnitude among top candidates, a YGGT domain and a co-regulated module. [src: functional_dark_matter]
+- **Carbon targets.** Genes 202474 (|fit|=7.1) and 202608 (|fit|=7.3) have the highest fitness magnitudes in the entire top-100. [src: functional_dark_matter]
 
-The roadmap gives priority 1 to MR-1 under stress. That experiment addresses 57 dark genes, 10.7% of the Top 500. [src: functional_dark_matter]
+## Proposed experiments
 
-## Caveats
+- The roadmap gives priority 1 to MR-1 under stress. That screen addresses 57 dark genes, 10.7% of the Top 500. [src: functional_dark_matter]
+- The Route A stress screen uses RB-TnSeq under 5 stress conditions (oxidative, osmotic, metal, heat, pH). It addresses 161 hypothesis-bearing dark genes, including gene 202463. [src: functional_dark_matter]
+- The nitrogen screen uses nitrogen limitation and amino acid supplements. It addresses 74 total dark genes, including the K03306 family with fits of 3.9–5.5. [src: functional_dark_matter]
+- The report recommends starting Route A with MR-1 stress/nitrogen screens and *E. coli* CRISPRi (CRISPR interference). [src: functional_dark_matter]
+- Specific targets are 202463 under multiple stress conditions, and the 199738/203545/202450 family under nitrogen limitation with single and double mutants. [src: functional_dark_matter]
 
-The 25/100 share reflects condition coverage depth (121 conditions), which the report says is not inherent biology. [src: functional_dark_matter] Route B's lower ranking shows the result depends on the weighting. [src: functional_dark_matter] See also [[concepts/census-and-evidence-depth-classification-of-functionally-dark-genes]] and [[summaries/functional_dark_matter__REPORT]].
+## Pathway data
+
+MR1 is among the 7 Fitness Browser organisms in the Tier 1 analysis that have GapMind pathway data. [src: pathway_capability_dependency] Shewanella oneidensis (MR1) has 18/18 amino acid pathways complete (100%). Its genome is GCF_000146165.2, with 694 GapMind predictions. [src: essential_metabolome] See [[concepts/conservation-of-amino-acid-biosynthesis-pathways-across-bacteria]].

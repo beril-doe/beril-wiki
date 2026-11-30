@@ -23,7 +23,7 @@ Pearson r subtracts each gene's mean fitness before correlating. Two genes that 
 
 For organisms without pre-computed co-fitness, such as Ralstonia, the cofitness_coinheritance report proposes calculating pairwise Pearson correlations from raw `genefitness` data. [src: cofitness_coinheritance]
 
-The AMR (antimicrobial resistance) cofitness computation treats missing fitness values as zero in z-score space, using `np.nan_to_num`. This approximates, but does not equal, pairwise-complete Pearson correlation. [src: amr_cofitness_networks] Cached fitness matrices for that work come from `fitness_modules/data/matrices/`. [src: amr_cofitness_networks]
+The AMR (antimicrobial resistance) cofitness computation treats missing fitness values as zero in z-score space, using `np.nan_to_num`. This approximates, but does not equal, pairwise-complete Pearson correlation. Cached fitness matrices for that work come from `fitness_modules/data/matrices/`. [src: amr_cofitness_networks]
 
 ## Applications
 
@@ -33,7 +33,7 @@ Co-fitness assigned 44/51 ADP1 quinate-specific genes (86%) to four functional s
 
 Within-category correlation was dramatically higher than between-category correlation. The Complex I mean r was 0.992 and the aromatic pathway r was 0.961. [src: aromatic_catabolism_network]
 
-Of 23 genes first categorized as Other or Unknown, 16 were assigned to support subsystems with medium or high confidence from growth-profile correlations. [src: aromatic_catabolism_network] Separately, the report states that 16 previously uncharacterized genes were assigned to specific subsystems, including two DUF proteins (ACIAD3137, ACIAD2176) as candidate Complex I accessory factors with r > 0.98. [src: aromatic_catabolism_network] The pairwise correlations among the 51 genes are in `data/cofitness_network.csv`, which has 1,275 rows. [src: aromatic_catabolism_network]
+Of 23 genes first categorized as Other or Unknown, 16 were assigned to support subsystems with medium or high confidence from growth-profile correlations. Separately, the report states that 16 previously uncharacterized genes were assigned to specific subsystems, including two DUF proteins (ACIAD3137, ACIAD2176) as candidate Complex I accessory factors with r > 0.98. The pairwise correlations among the 51 genes are in `data/cofitness_network.csv`, which has 1,275 rows. [src: aromatic_catabolism_network]
 
 ## Caveats
 
@@ -42,4 +42,4 @@ Of 23 genes first categorized as Other or Unknown, 16 were assigned to support s
 - The ADP1 analysis uses only 8 conditions, which gives 8-dimensional growth vectors and limits the resolution of gene-gene correlations. [src: aromatic_catabolism_network] The 8-condition matrix provides ~5 independent dimensions. [src: aromatic_catabolism_network] The report states that more conditions would sharpen co-fitness subsystem boundaries. [src: aromatic_catabolism_network]
 - The cofitness_coinheritance report found that lab-measured co-fitness weakly but significantly predicts co-inheritance in natural populations, though the effect size is small. [src: cofitness_coinheritance]
 
-Related: [[concepts/guilt-by-association-inference-of-dark-gene-function-from-modules-operons-synteny-and-co-fitness]], [[summaries/amr_cofitness_networks__REPORT]], [[summaries/aromatic_catabolism_network__REPORT]], [[summaries/cofitness_coinheritance__REPORT]], [[summaries/fitness_modules__REPORT]].
+Related: [[concepts/function-prediction-for-uncharacterized-genes-by-guilt-by-association-and-ortholog-transfer]], [[summaries/amr_cofitness_networks__REPORT]], [[summaries/aromatic_catabolism_network__REPORT]], [[summaries/cofitness_coinheritance__REPORT]], [[summaries/fitness_modules__REPORT]].

@@ -28,7 +28,7 @@ Claims on concept and entity pages end with citations to their source projects. 
 
 ## Corpus
 
-80 project reports + 2 cross-project digests, 322 concepts, 229 entities, 15 topics
+80 project reports + 2 cross-project digests, 309 concepts, 235 entities, 15 topics
 
 ## Browse
 

@@ -1,11 +1,11 @@
 ---
 type: "Concept"
 description: "Relative predictive power of gene counts, taxonomy and phenotypes for genome-based metal tolerance scores, and the caveat that scores are genome-derived."
-sources: ["summaries/bacdive_phenotype_metal_tolerance__REPORT.md", "summaries/discoveries.md", "summaries/metal_fitness_atlas__REPORT.md"]
+sources: ["summaries/bacdive_metal_validation__REPORT.md", "summaries/bacdive_phenotype_metal_tolerance__REPORT.md", "summaries/discoveries.md", "summaries/lab_field_ecology__REPORT.md", "summaries/metal_cross_resistance__REPORT.md", "summaries/metal_fitness_atlas__REPORT.md", "summaries/microbeatlas_metal_ecology__REPORT.md"]
 ---
 # Genome-encoded metal resistance repertoire versus phenotype as predictor of metal tolerance
 
-In a BacDive analysis, taxonomy explained more variance in genome-based metal tolerance scores than phenotypes did. The number of metal resistance gene clusters in a genome (n_metal_clusters) added the most once it was combined with taxonomy. [src: bacdive_phenotype_metal_tolerance] The scores are themselves genome-derived, so the result does not show that gene count predicts directly measured tolerance. [src: bacdive_phenotype_metal_tolerance] See [[entities/bacdive]], [[entities/metal-fitness-atlas]] and [[entities/xgboost-with-phylogenetic-blocked-cross-validation]].
+This page asks what predicts a genome-based metal tolerance score: gene counts, taxonomy or classical phenotypes. In the BacDive analysis, metal resistance gene count adds the most predictive power beyond taxonomy. Phenotypes add nothing beyond taxonomy. The evidence comes mainly from one project's phylogenetically blocked models. Every score is genome-derived, so the results are not direct tolerance measurements. [src: bacdive_phenotype_metal_tolerance]
 
 ## Literature Context
 
@@ -17,41 +17,46 @@ The hub's central claim is that taxonomy explained more variance in genome-based
 
 The corpus extends this literature with a cross-taxon, phylogenetically blocked model comparison, which none of the candidates attempt. The candidates do suggest a test the corpus lacks. Gene-to-phenotype concordance for metals could be checked against measured tolerance in matched isolates, as in the Salmonella and E. coli feed-mill work [PMID 37290750](https://pubmed.ncbi.nlm.nih.gov/37290750/). The candidates do not address the Metal Fitness Atlas report's tension, that gene presence alone failed validation and regulatory or expression information may be needed.
 
-## Relative predictive power
+## Gene count, taxonomy and phenotype models
 
-Taxonomy explained far more variance than phenotypes. Gene count added the most once it joined taxonomy, which led the report to call genome-encoded metal resistance repertoire the true predictor. [src: bacdive_phenotype_metal_tolerance]
+Taxonomy explains more variance than phenotype, and gene count raises the full model well above both. The table gives the model comparison, all with n = 3,994. The report heads this comparison as 5-fold phylogenetic-blocked cross-validation (CV). [src: bacdive_phenotype_metal_tolerance]
 
-The report defines n_metal_clusters as the number of metal resistance gene clusters. [src: bacdive_phenotype_metal_tolerance] Models were compared with 5-fold phylogenetic-blocked cross-validation (CV). [src: bacdive_phenotype_metal_tolerance]
+| Model | R² | RMSE (root mean square error) | Features |
+|---|---|---|---|
+| Gene count only | 0.063 [src: bacdive_phenotype_metal_tolerance] | 0.045 [src: bacdive_phenotype_metal_tolerance] | 1 [src: bacdive_phenotype_metal_tolerance] |
+| Phenotype only | 0.163 [src: bacdive_phenotype_metal_tolerance] | 0.043 [src: bacdive_phenotype_metal_tolerance] | 13 [src: bacdive_phenotype_metal_tolerance] |
+| Taxonomy only | 0.354 [src: bacdive_phenotype_metal_tolerance] | 0.038 [src: bacdive_phenotype_metal_tolerance] | 3 [src: bacdive_phenotype_metal_tolerance] |
+| Taxonomy + phenotype | 0.345 [src: bacdive_phenotype_metal_tolerance] | 0.038 [src: bacdive_phenotype_metal_tolerance] | 16 [src: bacdive_phenotype_metal_tolerance] |
+| Full (all combined) | 0.633 [src: bacdive_phenotype_metal_tolerance] | 0.028 [src: bacdive_phenotype_metal_tolerance] | 17 [src: bacdive_phenotype_metal_tolerance] |
 
-| Model | R² | RMSE (root mean square error) | n | Features |
-|---|---|---|---|---|
-| Gene count only | 0.063 | 0.045 | 3,994 | 1 [src: bacdive_phenotype_metal_tolerance] |
-| Phenotype only | 0.163 | 0.043 | 3,994 | 13 [src: bacdive_phenotype_metal_tolerance] |
-| Taxonomy only | 0.354 | 0.038 | 3,994 | 3 [src: bacdive_phenotype_metal_tolerance] |
-| Taxonomy + Phenotype | 0.345 | 0.038 | 3,994 | 16 [src: bacdive_phenotype_metal_tolerance] |
-| Full (all combined) | 0.633 | 0.028 | 3,994 | 17 [src: bacdive_phenotype_metal_tolerance] |
+Gene count alone is a weak predictor in this table, yet it gives the largest gain when added to taxonomy. The report puts that gain at delta R² = +0.28 over taxonomy alone. [src: bacdive_phenotype_metal_tolerance] The report reads this as evidence that the genome-encoded metal resistance repertoire is the true predictor. [src: bacdive_phenotype_metal_tolerance, discoveries] Here n_metal_clusters is the number of metal resistance gene clusters. Shapley additive explanations (SHAP) rank taxonomic class/order codes and n_metal_clusters as the top predictors. [src: bacdive_phenotype_metal_tolerance] See [[entities/xgboost-with-phylogenetic-blocked-cross-validation]] and [[entities/metal-fitness-atlas]].
 
-In the table, the gene-count-only model (R² = 0.063) scored lower than the phenotype-only model (R² = 0.163) and the taxonomy-only model (R² = 0.354). [src: bacdive_phenotype_metal_tolerance] The report separately states that gene content explains more variance than all phenotype features combined and substantially more than taxonomy alone. [src: bacdive_phenotype_metal_tolerance] This statement sits uneasily with the standalone gene-count R² in the table, and the claims do not reconcile the two. [src: bacdive_phenotype_metal_tolerance] What the report does show is that gene count gave a delta R² of +0.28 over taxonomy alone, and that the full model reached R² = 0.63. [src: bacdive_phenotype_metal_tolerance] Shapley additive explanations (SHAP) importance in the full model ranked taxonomic class/order codes and n_metal_clusters highest. [src: bacdive_phenotype_metal_tolerance]
+## Phenotypes as phylogenetic proxies
 
-## Phenotypes add nothing beyond taxonomy
+Phenotypes carry real signal alone, but none beyond taxonomy. Phenotype features alone reach R² = 0.16. Adding them to taxonomy lowers performance slightly, with delta R² = -0.009. The report concludes that phenotypes are noisier proxies for taxonomy, not independent predictors. They also contribute minimally to individual predictions once taxonomy is included. [src: bacdive_phenotype_metal_tolerance] The report cites this as support for genome-based prediction over phenotype-based screening. [src: discoveries] It also cites Schwan et al. for strong genotype–phenotype concordance of metal resistance gene presence in Salmonella and E. coli. [src: bacdive_phenotype_metal_tolerance] See [[concepts/phylogenetic-confounding-of-phenotype-metal-tolerance-associations]].
 
-Phenotypes carry real signal (R² = 0.16), but taxonomy already supplies it. [src: bacdive_phenotype_metal_tolerance] Taxonomy alone explained 35.4% of variance and phenotype alone 16.3%. Their combination gave R² = 34.5%, slightly worse than taxonomy alone. [src: bacdive_phenotype_metal_tolerance] The report gives delta R² = -0.009 for adding phenotypes to taxonomy. [src: bacdive_phenotype_metal_tolerance] It reads this as phenotypes being noisier proxies for taxonomy, not independent predictors. [src: bacdive_phenotype_metal_tolerance] SHAP agrees: phenotype features contribute minimally once taxonomy is included. [src: bacdive_phenotype_metal_tolerance] This is the phylogenetic confounding covered in [[concepts/phylogenetic-confounding-of-phenotype-metal-tolerance-associations]].
+## Counts across species versus within species
 
-## Support and the genome-derived caveat
+A separate project reconciles core enrichment with the gene-count signal. Core enrichment describes the within-species pattern, because most metal genes are present in most genomes of a species. Variation between species in total metal tolerance gene counts creates the environmental signal. The report states that species with larger core genomes encoding more metal tolerance functions score higher and occur more often in contaminated environments. [src: bacdive_metal_validation] A later project cites this work as showing that prediction needs pangenome-scale analysis (42K strains, Cohen's d = +1.0) for statistical power. [src: metal_cross_resistance] See [[concepts/pangenome-scale-prediction-of-metal-tolerance-from-gene-content]].
 
-The report presents this as support for genome-based prediction, the Metal Fitness Atlas, over phenotype-based screening. [src: discoveries] It cites Schwan et al. (2023), who found strong genotype–phenotype concordance for metal resistance gene presence in *Salmonella* and *E. coli*. [src: bacdive_phenotype_metal_tolerance]
+Within BacDive-linked phyla, the contamination-versus-environment differences are small and nonsignificant. The tolerance score delta is -0.012 (p=0.285) in Bacillota, comparing 19 contamination isolates with 492 environmental isolates. In Bacteroidota it is -0.008 (p=0.456), comparing 5 with 156. [src: bacdive_metal_validation]
 
-Metal Fitness Atlas scores are genome-based predictions, not direct tolerance measurements. [src: bacdive_phenotype_metal_tolerance] The report mitigates circularity by controlling for n_metal_clusters in partial correlations. Even so, the phenotype–score associations are phenotype-to-genome correlations, not phenotype-to-phenotype. [src: bacdive_phenotype_metal_tolerance]
+## Breadth, not depth
+
+In a global phylogenetic generalized least squares (PGLS) analysis of niche breadth, metal type diversity predicts breadth, not gene count or core fraction. The report interprets this as breadth of the repertoire, not depth (many genes for few metals), tracking ecological versatility. The effect holds after controlling for genome size. [src: microbeatlas_metal_ecology] See [[concepts/metal-resistance-repertoire-breadth-and-ecological-niche-breadth]].
 
 ## Tensions
 
-- The BacDive result favours the gene-count repertoire as the true predictor of tolerance scores. [src: bacdive_phenotype_metal_tolerance, discoveries] The Metal Fitness Atlas report says its repertoire prediction failed validation. It states that simple gene presence/absence does not predict metal tolerance and that a regulatory or expression-based model is needed. [src: metal_fitness_atlas]
-- That report links the failure to Rosconi et al. (2022): gene essentiality is context-dependent and cannot be predicted from gene presence alone. [src: metal_fitness_atlas]
-- Within the BacDive report, the statement that gene content explains more variance than all phenotype features [src: bacdive_phenotype_metal_tolerance] sits against the gene-count-only R² of 0.063 versus phenotype-only R² of 0.163. [src: bacdive_phenotype_metal_tolerance]
+- Gene presence predicts BacDive tolerance scores. [src: discoveries] In the Metal Fitness Atlas report, however, repertoire prediction failed validation against metal fitness. That report says a regulatory or expression-based model is needed. [src: metal_fitness_atlas] It compares this to Rosconi et al. (2022), who found that essentiality is context-dependent. [src: metal_fitness_atlas]
+- Gene count is a strong predictor in the BacDive models. [src: bacdive_phenotype_metal_tolerance] In the niche-breadth PGLS, total gene cluster count and core fraction do not predict breadth. [src: microbeatlas_metal_ecology]
+
+## Caveats
+
+The scores are genome-based predictions, not direct tolerance measurements. The phenotype associations are therefore phenotype-to-genome, even with n_metal_clusters controlled in partial correlations. [src: bacdive_phenotype_metal_tolerance] The tolerance score is also a crude aggregate, and condition-specific scores such as uranium-only fitness would be more informative. [src: lab_field_ecology] The BacDive API may hold further metal tests, such as MIC data and growth inhibition, that the current table lacks. [src: bacdive_metal_validation]
 
 ## Open Directions
 
-- Test the gene-count model against measured tolerance (for example MIC or growth data) to remove the circularity of genome-derived scores.
-- Add regulatory or expression features to the gene-count model and check whether they improve on the repertoire in fitness data.
-- Repeat the model comparison in other datasets and with other phylogenetic blocking levels, to see if the +0.28 gain holds.
-- Recompute the gene-count-only versus phenotype-only comparison to resolve the gap between the table and the variance statement.
+- Test the repertoire against measured tolerance, such as MIC data, if the API tests in the BacDive caveat can be obtained. This would close the genome-derived circularity gap.
+- Rebuild the models with condition-specific scores such as uranium-only fitness. This would show whether the aggregate score hides metal-specific gene effects.
+- Compare gene count with metal type diversity as predictors in one phylogenetically blocked model. This would reconcile the BacDive and niche-breadth results.
+- Repeat the contamination-versus-environment test at pangenome scale in phyla where the BacDive-linked samples were too small.

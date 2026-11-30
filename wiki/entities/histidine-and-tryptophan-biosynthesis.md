@@ -6,7 +6,7 @@ aliases: ["amino acid biosynthesis"]
 ---
 # Histidine and tryptophan biosynthesis
 
-This page covers histidine and tryptophan biosynthesis (also called amino acid biosynthesis) in antimicrobial resistance (AMR) support networks. Both Gene Ontology (GO) categories are enriched in AMR cofitness networks, and enrichment is strongest for efflux genes. [src: amr_cofitness_networks] The evidence comes from one cofitness analysis, [[summaries/amr_cofitness_networks__REPORT]], and the digest [[summaries/discoveries]] repeats it. The mechanism-specific part is only a hint after multiple-testing correction. [src: amr_cofitness_networks]
+This page covers histidine and tryptophan biosynthesis (also called amino acid biosynthesis) in antimicrobial resistance (AMR) support networks. Both Gene Ontology (GO) categories are enriched in AMR cofitness networks, and enrichment is strongest for efflux genes. The evidence comes from one cofitness analysis, [[summaries/amr_cofitness_networks__REPORT]], and the digest [[summaries/discoveries]] repeats it. The mechanism-specific part is only a hint after multiple-testing correction. [src: amr_cofitness_networks]
 
 ## Key facts
 
@@ -18,9 +18,9 @@ This page covers histidine and tryptophan biosynthesis (also called amino acid b
 
 ## Mechanism specificity
 
-Efflux AMR genes show the strongest amino acid biosynthesis enrichment, with histidine in 6 organisms and tryptophan in 5. [src: amr_cofitness_networks] See [[entities/efflux-pumps]]. In the mechanism-specific GO analysis, 212 of 9,244 tests were significant at FDR<0.05. The top signal was efflux histidine biosynthesis in 6 organisms. [src: amr_cofitness_networks]
+Efflux AMR genes show the strongest amino acid biosynthesis enrichment, with histidine in 6 organisms and tryptophan in 5. See [[entities/efflux-pumps]]. In the mechanism-specific GO analysis, 212 of 9,244 tests were significant at FDR<0.05. The top signal was efflux histidine biosynthesis in 6 organisms. [src: amr_cofitness_networks]
 
-This specificity is weak. Histidine biosynthesis shows only a hint of mechanism specificity: efflux 68% versus metal 30%, p = 0.013 uncorrected, q = 0.18 after FDR. [src: amr_cofitness_networks] The efflux-specific enrichment therefore does not survive correction as a mechanism difference. [src: amr_cofitness_networks]
+This specificity is weak. Histidine biosynthesis shows only a hint of mechanism specificity: efflux 68% versus metal 30%, p = 0.013 uncorrected, q = 0.18 after FDR. The efflux-specific enrichment therefore does not survive correction as a mechanism difference. [src: amr_cofitness_networks]
 
 ## Context
 

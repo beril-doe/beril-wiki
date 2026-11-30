@@ -6,27 +6,32 @@ aliases: ["minimum covering set"]
 ---
 # Greedy weighted set-cover organism selection
 
-Greedy weighted set-cover organism selection (also called the minimum covering set) is the method that chooses a small set of organisms to cover priority-weighted dark genes. Two variants are reported: an evidence-weighted Route A and a conservation-weighted Route B. Both pick 42 organisms covering about 95% of priority, and the evidence comes from the functional_dark_matter report and the discoveries digest. [src: discoveries, functional_dark_matter]
+Greedy weighted set-cover organism selection (also called the minimum covering set) is a greedy algorithm. It picks a small set of organisms that together cover priority-weighted dark genes. The functional_dark_matter report ran it in two variants, an evidence-weighted Route A and a conservation-weighted Route B. Each selects 42 organisms. [src: functional_dark_matter] The cross-project digest reports the same figures: both routes select 42 organisms covering ~95% of priority and share 39 organisms. [src: discoveries] See [[summaries/functional_dark_matter__REPORT]] and [[concepts/organism-selection-and-taxonomic-coverage-bias-for-experimental-characterization-of-dark-genes]].
 
 ## Key facts
 
-- The method is a greedy weighted set-cover algorithm that optimizes priority value × tractability × phylogenetic diversity. [src: functional_dark_matter]
-- The dark-gene minimum covering set selects 42 organisms from 28 genera covering 95% of total priority. [src: functional_dark_matter]
+- The algorithm is greedy and weighted, and it optimizes priority value × tractability × phylogenetic diversity. [src: functional_dark_matter]
 - Each dark gene is assigned to exactly one organism for experimental follow-up. [src: functional_dark_matter]
-- The algorithm is described as two complementary greedy weighted set-cover algorithms, Route A (NB09) and Route B (NB11). [src: functional_dark_matter]
+- Outputs are data/minimum_covering_set.tsv, with 16,488 gene-to-organism assignments, and data/experimental_action_plan.tsv, with 42 organism action plans. [src: functional_dark_matter]
 
 ## Route A: evidence-weighted (NB09)
 
-Route A optimizes Σ(composite_score) × tractability × phylo_diversity. [src: functional_dark_matter] It selects 42 organisms from 28 genera. [src: functional_dark_matter] These organisms cover 95% of the total priority value across 16,488 scored dark genes. [src: functional_dark_matter] The route is optimized for genes with testable hypotheses. [src: functional_dark_matter]
+Route A optimizes Σ(composite_score) × tractability × phylo_diversity. It was run over the 16,488 scored dark genes. It selected 42 organisms from 28 genera, covering 95% of total priority value. It targets genes with testable hypotheses. [src: functional_dark_matter]
 
-MR-1 ranks first and contributes 587 genes. [src: functional_dark_matter] 32 organisms suffice for 80% coverage. [src: functional_dark_matter]
+[[entities/shewanella-oneidensis-mr-1|MR-1]] ranks first and contributes 587 genes. Thirty-two organisms suffice for 80% coverage. The report suggests starting with MR-1 stress and nitrogen screens and *E. coli* CRISPRi (CRISPR interference) for targeted hypothesis testing. [src: functional_dark_matter]
 
 ## Route B: conservation-weighted (NB11)
 
-Route B optimizes Σ(importance) × tractability × phylo_bonus. [src: functional_dark_matter] The phylo_bonus term penalizes genus-redundant selections. [src: functional_dark_matter] It selects 42 organisms from 28 genera. [src: functional_dark_matter] These cover 95.6% of total importance-weighted priority across 28,584 high-priority dark genes. [src: functional_dark_matter] The route is optimized for discovering functions of broadly conserved true knowledge gaps. [src: functional_dark_matter]
+Route B optimizes Σ(importance) × tractability × phylo_bonus. Phylo_bonus penalizes genus-redundant selections. Across 28,584 high-priority dark genes, it selects 42 organisms from 28 genera. These cover 95.6% of total importance-weighted priority. It targets discovery of functions for broadly conserved true knowledge gaps. The report suggests starting with *S. meliloti*, *P. putida* and MR-1 broad phenotypic screens. [src: functional_dark_matter]
 
 ## Relation between the routes
 
-The routes share 39 organisms but order them differently, which reflects different experimental strategies. [src: discoveries, functional_dark_matter] The report calls them complementary. Route A produces mechanistic insights for genes with hypotheses. Route B discovers functions for broadly conserved true knowledge gaps. [src: functional_dark_matter] The discoveries digest states that this allows targeted hypothesis testing (Route A) and novel function discovery (Route B) from largely the same organism set. [src: discoveries]
+The routes share 39 organisms but order them differently, reflecting different experimental strategies. [src: discoveries, functional_dark_matter] The report calls them complementary. Route A gives mechanistic insight for genes with hypotheses, and Route B discovers functions for conserved true knowledge gaps. [src: functional_dark_matter] This lets targeted hypothesis testing and novel function discovery draw on largely the same organisms. [src: discoveries] Route B's ordering complements NB09's evidence-weighted ordering and emphasizes completely unknown functions. [src: functional_dark_matter]
 
-See also [[concepts/organism-selection-and-taxonomic-coverage-bias-for-experimental-characterization-of-dark-genes]], [[summaries/functional_dark_matter__REPORT]] and [[summaries/discoveries]].
+## Extension to non-Fitness Browser candidates
+
+Running the covering set with all 73 candidates gave a 50-organism set. It covers 98.7% of ortholog groups (OGs) across 6 phyla. Fitness Browser-only candidates gave 41 organisms across 4 phyla. The 50-organism set includes 16 non-Fitness Browser organisms, among them *P. aeruginosa* PAO1 (#1, 3,713 OGs), *M. tuberculosis* (#6, Actinomycetota) and *C. jejuni* (#48, Campylobacterota). [src: functional_dark_matter]
+
+## Related
+
+See also [[summaries/discoveries]] and [[concepts/reannotation-lag-versus-genuinely-unannotatable-dark-genes]].

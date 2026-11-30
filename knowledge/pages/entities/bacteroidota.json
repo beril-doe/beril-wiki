@@ -1,21 +1,11 @@
 {
  "sections": {
-  "cazymes-and-pangenome-openness": {
-   "claims": {
-    "cazyme_pangenome_ecology:n58": "edit",
-    "cazyme_pangenome_ecology:n71": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
   "cazymes-and-soil-specialization": {
    "claims": {
     "cazyme_pangenome_ecology:n20": "edit",
     "cazyme_pangenome_ecology:n21": "edit",
+    "cazyme_pangenome_ecology:n58": "edit",
+    "cazyme_pangenome_ecology:n71": "edit",
     "cazyme_pangenome_ecology:n77": "edit",
     "cazyme_pangenome_ecology:n78": "edit",
     "cazyme_pangenome_ecology:n79": "edit",
@@ -24,9 +14,55 @@
     "cazyme_pangenome_ecology:n88": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "ecology-and-phenotype-grounding": {
+   "claims": {
+    "gene_function_ecological_agora:n1141": "edit",
+    "gene_function_ecological_agora:n1147": "edit",
+    "gene_function_ecological_agora:n1159": "edit",
+    "gene_function_ecological_agora:n1160": "edit",
+    "gene_function_ecological_agora:n1161": "edit",
+    "gene_function_ecological_agora:n1162": "edit",
+    "gene_function_ecological_agora:n1163": "edit",
+    "gene_function_ecological_agora:n1164": "edit",
+    "gene_function_ecological_agora:n1165": "edit",
+    "gene_function_ecological_agora:n1184": "edit",
+    "gene_function_ecological_agora:n12": "edit",
+    "gene_function_ecological_agora:n1254": "edit",
+    "gene_function_ecological_agora:n1255": "edit",
+    "gene_function_ecological_agora:n1273": "edit",
+    "gene_function_ecological_agora:n13": "edit",
+    "gene_function_ecological_agora:n1518": "edit",
+    "gene_function_ecological_agora:n3": "edit",
+    "gene_function_ecological_agora:n33": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "gene-flow-and-pul-hypothesis": {
+   "claims": {
+    "gene_function_ecological_agora:n1206": "edit",
+    "gene_function_ecological_agora:n1236": "edit",
+    "gene_function_ecological_agora:n1385": "edit",
+    "gene_function_ecological_agora:n1408": "edit",
+    "gene_function_ecological_agora:n147": "edit",
+    "gene_function_ecological_agora:n22": "edit",
+    "gene_function_ecological_agora:n32": "edit",
+    "gene_function_ecological_agora:n349": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -36,39 +72,22 @@
     "gene_function_ecological_agora:n1225": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "lead": {
    "claims": {
-    "cazyme_pangenome_ecology:n20": "edit"
+    "amr_pangenome_atlas:n75": "edit",
+    "cazyme_pangenome_ecology:n20": "edit",
+    "gene_function_ecological_agora:n1225": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "polysaccharide-utilization-loci-gene-flow-and-phenotypes": {
-   "claims": {
-    "gene_function_ecological_agora:n1141": "edit",
-    "gene_function_ecological_agora:n1159": "edit",
-    "gene_function_ecological_agora:n1160": "edit",
-    "gene_function_ecological_agora:n1163": "edit",
-    "gene_function_ecological_agora:n1164": "edit",
-    "gene_function_ecological_agora:n1165": "edit",
-    "gene_function_ecological_agora:n1184": "edit",
-    "gene_function_ecological_agora:n1385": "edit",
-    "gene_function_ecological_agora:n32": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

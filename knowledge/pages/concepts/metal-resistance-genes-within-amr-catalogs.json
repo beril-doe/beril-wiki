@@ -1,5 +1,19 @@
 {
  "sections": {
+  "annotation-caveats": {
+   "claims": {
+    "functional_dark_matter:n325": "edit",
+    "microbeatlas_metal_ecology:n219": "edit",
+    "microbeatlas_metal_ecology:n220": "edit",
+    "microbeatlas_metal_ecology:n221": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
   "dependence-on-environment": {
    "claims": {
     "amr_environmental_resistome:n20": "edit",
@@ -7,26 +21,31 @@
     "amr_environmental_resistome:n88": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "interpretation": {
+  "fitness-and-association-results": {
    "claims": {
-    "amr_pangenome_atlas:n145": "edit",
-    "amr_pangenome_atlas:n91": "edit",
-    "microbeatlas_metal_ecology:n219": "edit"
+    "amr_cofitness_networks:n20": "edit",
+    "comprehensive_metal_ecology:n100": "edit",
+    "comprehensive_metal_ecology:n60": "edit",
+    "comprehensive_metal_ecology:n65": "edit",
+    "metal_fitness_atlas:n93": "edit",
+    "metal_specificity:n82": "edit",
+    "metal_specificity:n93": "edit",
+    "metal_specificity:n99": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "size-of-the-contribution": {
+  "how-much-they-contribute": {
    "claims": {
     "amr_fitness_cost:n47": "edit",
     "amr_fitness_cost:n48": "edit",
@@ -38,9 +57,50 @@
     "amr_pangenome_atlas:n89": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "amr_environmental_resistome:n20": "edit",
+    "amr_pangenome_atlas:n100": "edit",
+    "amr_pangenome_atlas:n88": "edit",
+    "comprehensive_metal_ecology:n100": "edit",
+    "comprehensive_metal_ecology:n65": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "link-to-antibiotic-resistance-and-mobility": {
+   "claims": {
+    "amr_pangenome_atlas:n145": "edit",
+    "amr_pangenome_atlas:n91": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "tensions": {
+   "claims": {
+    "amr_pangenome_atlas:n25": "edit",
+    "amr_pangenome_atlas:n88": "edit",
+    "comprehensive_metal_ecology:n100": "edit",
+    "comprehensive_metal_ecology:n361": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -51,9 +111,9 @@
     "amr_pangenome_atlas:n90": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

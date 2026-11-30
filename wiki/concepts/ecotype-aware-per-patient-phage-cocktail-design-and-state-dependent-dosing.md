@@ -1,11 +1,11 @@
 ---
 type: "Concept"
 description: "How target lists are turned into per-patient cocktail drafts for a small Crohn's cohort, including hybrid phage plus non-phage strategies, longitudinal ecotype drift and dosing rules; covers the limits of an n=1 trajectory and untested clinical thresholds."
-sources: ["summaries/ibd_phage_targeting__REPORT.md"]
+sources: ["summaries/berdl_data_atlas__REPORT.md", "summaries/cf_formulation_design__REPORT.md", "summaries/ibd_phage_targeting__REPORT.md"]
 ---
 # Ecotype-aware per-patient phage cocktail design and state-dependent dosing
 
-This page covers ecotype-aware per-patient phage cocktail design and state-dependent dosing. The evidence is exploratory: the cohort has 23 patients and the drift rule rests on one patient. [src: ibd_phage_targeting] See also [[summaries/ibd_phage_targeting__REPORT]] and [[entities/uc-davis-kuehl-wgs-crohn-s-disease-cohort]].
+This page covers how target lists become per-patient phage cocktail drafts for the small UC Davis Crohn's disease (CD) cohort. It also covers how the report handles ecotype drift and dosing rules. The evidence is a single cohort of 23 patients and one longitudinal patient (n=1), so the results are templates, not validated clinical rules. The one longitudinal patient shows ecotype drift (E1 → E3), which the report calls its first direct signal of intra-patient ecosystem instability. [src: ibd_phage_targeting] See [[summaries/ibd_phage_targeting__REPORT]] and [[entities/uc-davis-kuehl-wgs-crohn-s-disease-cohort]].
 
 ## Literature Context
 
@@ -17,62 +17,74 @@ The corpus's E. coli component is consistent with this literature. Its NB13 5-ph
 
 Several corpus claims extend or sit outside the candidate papers. The papers frame AIEC as a prominent CD pathobiont. The corpus finds E. coli in only 8 of 23 patients (35%), so the E. coli cocktail applies to a minority. It also finds no patient-specific AIEC strain diagnostic, and the candidate papers do not address this. They contain nothing on the other parts of the hub: the H. hathewayi and F. plautii phage gaps, bile-acid-coupled design, M. gnavus, the calprotectin threshold of 250 μg/g, and ecotype-based per-patient drafts. These remain novel and exploratory, with no support or contradiction from the retrieved literature. The one adjunct finding, HER259 with budesonide [PMID 42418560](https://pubmed.ncbi.nlm.nih.gov/42418560/), suggests that combining phage with non-phage therapy is plausible, but it is a mouse result.
 
-## Cohort and profile inputs
+## From ecotypes to per-patient drafts
 
-The framework profiles 23 UC Davis CD patients by ecotype, Montreal classification, calprotectin, medication and Kuehl_WGS Tier-A presence. [src: ibd_phage_targeting] Concrete cocktail drafts were produced for 14 of 23 patients (61 %). [src: ibd_phage_targeting] The cohort is small, so the drafts are exemplars or templates, not statistically robust per-patient validation. [src: ibd_phage_targeting] Generalization needs validation in external CD cohorts and multi-center data. [src: ibd_phage_targeting]
+The NB01b consensus K=4 taxonomic ecotypes remain the primary basis for cocktail design. The report argues that a cocktail built from the pooled-cohort top-pathobiont list would mismatch the ~27 % of patients in E0, who may have near-healthy microbiomes. It adds that the list may be over-aggressive for the 42 % in E1, whose pathobiont burden differs from the severe E3 cluster. E1 is the dominant CD ecotype, and the report judges a full Tier-1 cocktail appropriate for it: E. coli AIEC (adherent-invasive Escherichia coli), Tier-2 E. bolteae and E. lenta, and bile-acid monitoring. The report presents 4 per-patient design principles as the clinical-translation deliverable. It describes the framework as multi-attribute rather than a single-axis Tier-A score. [src: ibd_phage_targeting]
 
-Kuehl_WGS used Kaiju rather than MetaPhlAn3, so Tier-A presence calls have lower confidence than CMD analyses. [src: ibd_phage_targeting] Patient 1112's resequencing replicates gave Spearman ρ = 1.000 (p < 0.001) on 6 Tier-A targets. The report treats this as validating Kaiju reliability and the technical-noise floor. [src: ibd_phage_targeting] That is a technical replicate, not a biological-replicate trajectory. [src: ibd_phage_targeting]
+Per-ecotype summary: E0 (n=7) has mean 1.71 targets and 0 patients with concrete phage. E1 (n=9) has mean 4.89 targets and 9 concrete cocktails. E3 (n=6) has mean 2.33 targets and 4 concrete phage drafts. Mixed patient 6967 has 3 targets. The report states that 14 of 23 patients receive concrete drafts. [src: ibd_phage_targeting]
 
-## Why the cocktail must be hybrid
+Per-target prescribing rates are M. gnavus 91 %, H. hathewayi 83 %, E. bolteae 83 %, F. plautii 78 %, E. lenta 70 % and E. coli only 35 %. The report says the phage gap for near-universally carried H. hathewayi and M. gnavus is the dominant unmet need. It ranks external database queries (INPHARED and IMG/VR) for their lytic phages above further refinement of the E. coli cocktail. [src: ibd_phage_targeting]
 
-All 9 E1 patients carry the full 5-species Tier-A pathobiont module. [src: ibd_phage_targeting] Only 3 of the 5 species have direct lytic phage options: [[entities/escherichia-coli|E. coli]], E. bolteae and E. lenta, when present. [src: ibd_phage_targeting] H. hathewayi and F. plautii are phage gaps. A pure phage cocktail is therefore infeasible for any E1 patient. [src: ibd_phage_targeting]
+## Hybrid strategies for E1
 
-The report proposes a 3-strategy hybrid:
-1. Direct phages for E. coli AIEC (adherent-invasive E. coli), E. bolteae PMBT24 and E. lenta PMBT5.
-2. Alternative therapies: H. hathewayi enzyme inhibitors and F. plautii bile-acid-binding co-therapy.
-3. Limited or engineered approaches for M. gnavus. [src: ibd_phage_targeting]
+All 9 E1 patients carry the full 5-species Tier-A module. The report states that a pure phage cocktail is not feasible for any E1 patient. F. plautii bile-acid cost is the dominant E1 design constraint. The proposed hybrid has three parts [src: ibd_phage_targeting]:
+- direct phage for E. coli, E. bolteae and E. lenta;
+- alternatives for H. hathewayi (enzyme inhibitors) and F. plautii (bile-acid binding);
+- limited engineering or biochemical approaches for M. gnavus.
 
-F. plautii is present in 78 % of patients, including all 9 E1 patients. [src: ibd_phage_targeting] The report calls its bile-acid-coupling cost the dominant E1 design constraint. It combines the highest coupling cost with a phage gap, so the report deprioritizes the species and adds ursodeoxycholic acid (UDCA) or a bile-acid-binding agent. [src: ibd_phage_targeting] No per-patient bile-acid measurements exist, so this cost is assigned at ecotype level. [src: ibd_phage_targeting]
+For M. gnavus, the report proposes glucorhamnan-synthesis targets if lytic-locked engineering fails. F. plautii is also a phage-evidence gap, so the report treats it as a "leave alone" target for phage. The report considers F. plautii and main-pathobiont co-targeting ecologically coherent for E1 patients. It suggests that in E3 patients, where F. plautii is less linked, it may need a separate phage. See [[entities/flavonifractor-plautii]]. Direct phage targeting of E. coli AIEC requires strain-resolution diagnosis. The cohort has no such per-patient diagnostic. The 5-phage AIEC recommendation for the 8 of 23 Kaiju E. coli-positive patients assumes AIEC-subset prevalence from the literature. [src: ibd_phage_targeting] See [[entities/escherichia-coli]] and [[concepts/iron-acquisition-as-an-aiec-specific-genomic-specialization-in-crohn-s-disease]].
 
-E. coli is present in only 8 of 23 patients (35 %). The report contrasts this with the literature framing of AIEC as the prototypical CD pathobiont. [src: ibd_phage_targeting] The NB13 5-phage cocktail (DIJ07_P2, LF73_P1, AL505_Ev3, 55989_P2, LF110_P2) is directly applicable to about 35 % of patients. [src: ibd_phage_targeting] Another statement gives this as ~8/23. [src: ibd_phage_targeting] H. hathewayi (universal 83 %) and M. gnavus (universal 91 %) are phage gaps and the unmet need. [src: ibd_phage_targeting] The report ranks external database queries (INPHARED, IMG/VR) for their lytic phages above further E. coli cocktail refinement. [src: ibd_phage_targeting] The 8 E. coli-positive patients have no patient-specific AIEC strain diagnostic. Recommendations assume AIEC subset prevalence from Dogan 2014. [src: ibd_phage_targeting]
+Patient groups and recommendations:
 
-## Strategy distribution
-
-The operational distribution is 12 reserve, 4 E1 hybrid, 4 E0 limited, 1 E1 full, 1 E3 and 1 state-dependent. It should be revisited in a larger CD cohort. [src: ibd_phage_targeting]
-
-| Category | Patients | Content |
+| Group | Patients | Recommendation |
 |---|---|---|
-| Reserve for flare (C) | 12 | No active cocktail; calprotectin monitoring plus M. gnavus qPCR [src: ibd_phage_targeting] |
-| E1 hybrid, no E. coli | 4 | PMBT24, PMBT5, alternatives for H. hathewayi, F. plautii and M. gnavus, UDCA/bile-acid-binding [src: ibd_phage_targeting] |
-| E0 limited (priority targets are gaps) | 4 | Limited cocktail; consider non-phage strategies [src: ibd_phage_targeting] |
-| E1 hybrid, full with E. coli AIEC | 1 | NB13 5-phage E. coli, PMBT24, PMBT5, alternatives, UDCA [src: ibd_phage_targeting] |
-| E3 focused, with E. coli | 1 | NB13 5-phage E. coli, PMBT5, alternatives [src: ibd_phage_targeting] |
-| State-dependent dosing | 1 | Patient 6967: cocktail rebalances on E1↔E3 shifts [src: ibd_phage_targeting] |
+| E1 + active calprotectin + no E. coli | ~5 | Tier-2 hybrid with PMBT24, PMBT5, alternatives and UDCA (ursodeoxycholic acid)/BA-binding for F. plautii [src: ibd_phage_targeting] |
+| E1 hybrid 3-strategy (no E. coli) | 4 | PMBT24 + PMBT5 + alternatives for H. hathewayi, F. plautii, M. gnavus + UDCA/BA-binding [src: ibd_phage_targeting] |
+| E1 + quiescent | 1-2 | Reserve cocktail for flares; monitor calprotectin [src: ibd_phage_targeting] |
+| E3 + no E. coli | ~3 | Limited cocktail, E. lenta + H. hathewayi only [src: ibd_phage_targeting] |
+| E0 with few targets, active disease | — | Limited cocktail; consider deprioritizing [src: ibd_phage_targeting] |
+| Patient 6967 | 1 | State-dependent dosing draft [src: ibd_phage_targeting] |
 
-The 12 quiescent patients (calprotectin < 250 or unmeasured) get the same Tier-A panel as a reserve for flare, not an active cocktail. [src: ibd_phage_targeting] The 250 μg/g threshold is a clinical convention, not validated against per-patient response. [src: ibd_phage_targeting] Some patients at 41–248 μg/g, now classed quiescent, may benefit from an active cocktail. The threshold should be re-evaluated in a pilot. [src: ibd_phage_targeting]
+## Longitudinal drift in patient 6967
 
-## Longitudinal drift and state-dependent dosing
+Patient 6967 is the only multi-timepoint patient with biological replicates, and the drift conclusions rest on this one trajectory. The patient moved from E1 (confidence 0.64) to E3 (confidence 0.41). M. gnavus rose 14.0×, from 0.53 to 7.45. Other Tier-A pathobionts rose 1.3–3.1×, which the report reads as general dysbiosis worsening [src: ibd_phage_targeting]:
+- H. hathewayi: 0.27 to 0.36, a 1.3× change. [src: ibd_phage_targeting]
+- E. bolteae: 0.25 to 0.54, a 2.1× change. [src: ibd_phage_targeting]
+- E. lenta: 3.1×. [src: ibd_phage_targeting]
 
-Patient 6967 is the only multi-timepoint UC Davis patient with biological replicates. The patient shows E1→E3 ecotype drift across 2 visits. The dominant signature is a 14× M. gnavus expansion (0.53 → 7.45 reads). [src: ibd_phage_targeting] Cocktail Jaccard between visits is 0.60. [src: ibd_phage_targeting] The report reads this as moderate overlap: non-trivial redesign, not a complete rewrite. [src: ibd_phage_targeting] Three targets are shared: H. hathewayi, M. gnavus and E. lenta, the universal Tier-1 trio. Two are visit-1-only and E1-specific: E. bolteae and F. plautii. [src: ibd_phage_targeting]
+E. coli was absent at both visits, so the patient is not an AIEC carrier. Because the ecotype calls have only moderate confidence, the report notes the shift could partly reflect classifier uncertainty. It adds that the 14× M. gnavus and 3× E. lenta expansions are quantitative observations independent of the label. [src: ibd_phage_targeting] See [[entities/mediterraneibacter-gnavus]] and [[entities/eggerthella-lenta]].
 
-The dosing framework has 5 rules. It re-tests ecotype every 3-6 months. [src: ibd_phage_targeting] It uses the Tier-1 trio as backbone for any active-disease patient. [src: ibd_phage_targeting] It makes F. plautii E1-specific, dropped on E1→E3. [src: ibd_phage_targeting] It makes E. coli E3-specific, subject to AIEC strain detection. [src: ibd_phage_targeting] It proposes M. gnavus qPCR as a cheap proxy, with a 5-fold change triggering a full ecotype re-test. [src: ibd_phage_targeting]
+As a technical check, patient 1112's two resequencing replicates gave Tier-A Spearman ρ = 1.000. M. gnavus values were 7.916 and 7.792, a 1.6 % difference. E. coli was 0.000 in both. [src: ibd_phage_targeting]
 
-### Limits
+The visit cocktails share H. hathewayi, M. gnavus and E. lenta, the "universal Tier-1 trio". E. bolteae and F. plautii appear only at visit 1. The cocktail Jaccard is 0.60, read as moderate overlap needing non-trivial redesign but not a complete rewrite. [src: ibd_phage_targeting]
 
-- All drift conclusions rest on n=1. [src: ibd_phage_targeting] The rule is a hypothesis for prospective validation, not established clinical practice. [src: ibd_phage_targeting]
-- Visit confidences were 0.64 and 0.41, so the ecotype shift could partly reflect classifier uncertainty. The 14× M. gnavus and 3× E. lenta expansions are quantitative observations independent of the label. [src: ibd_phage_targeting]
-- The time between the 2 visits is unknown, which limits timing recommendations. [src: ibd_phage_targeting]
-- The 5-fold qPCR trigger comes from one trajectory. [src: ibd_phage_targeting] Validating it needs a prospective cohort with paired qPCR and metagenomics across timepoints. [src: ibd_phage_targeting]
+## State-dependent dosing rules
 
-## Can routine data assign ecotype?
+The five rules are [src: ibd_phage_targeting]:
+- re-test the ecotype at 3-6 months;
+- F. plautii is E1-specific;
+- E. coli is E3-specific;
+- the Tier-1 trio is the cocktail backbone;
+- M. gnavus qPCR serves as a cheap clinical proxy.
 
-A classifier using HC/IBD status, sex and age reached macro AUC 0.80 in pooled cross-validation. Patient-level agreement with the UC Davis metagenomic projection was only 41 %. [src: ibd_phage_targeting] It collapses to "IBD → E1" because is_ibd is constant in an all-CD cohort. Metagenomics is still required for patient-level ecotype assignment. [src: ibd_phage_targeting]
+F. plautii should be deprioritized on an E1→E3 transition, because NB07c places it in E1_CD module 0. E. coli inclusion is E3-specific and is dropped on E3→E1, subject to AIEC strain detection. At the initial visit, an E1 patient gets the hybrid cocktail, with the NB13 5-phage E. coli cocktail only if AIEC-positive. Follow-up visits at 3-6 months use calprotectin for disease activity and M. gnavus qPCR as an ecotype-state indicator. A 5-fold M. gnavus change might trigger full ecotype re-evaluation. F. plautii was present in 18 patients (78 %). [src: ibd_phage_targeting]
+
+## Limits
+
+- The cohort is small, so drafts are exemplars rather than statistically robust per-patient validation. [src: ibd_phage_targeting]
+- Whether a Jaccard of 0.60 means clinically meaningful redesign depends on patient response heterogeneity, which is outside the project's scope. [src: ibd_phage_targeting]
+- Prospective validation of the dosing rules needs expanded longitudinal sampling. [src: ibd_phage_targeting]
+- The qPCR proxy needs a prospective cohort with paired qPCR and metagenomics. [src: ibd_phage_targeting]
+- Multi-patient longitudinal cohorts must test whether drift is common, whether 5× is the right threshold and whether Jaccard 0.60 generalizes. [src: ibd_phage_targeting]
+- The E1-versus-E3 split for F. plautii co-targeting is a suggestion from the report, and the single drifting patient is the only longitudinal case. [src: ibd_phage_targeting]
+- In the related cystic fibrosis formulation work, one untested antagonistic interaction could invalidate a design. Additive scoring stays provisional until the full interaction matrix is measured. [src: cf_formulation_design] See [[concepts/multi-criterion-design-of-protective-microbiome-formulations]].
+- The atlas report treats the IBD and cystic fibrosis formulation projects as bridge patterns whose scaling is a coordination problem. [src: berdl_data_atlas]
 
 ## Open Directions
 
-- Run a prospective cohort with serial samples, paired M. gnavus qPCR and metagenomics. This would test the 5-fold trigger and the n=1 drift rule, and give visit timing.
-- Query INPHARED and IMG/VR for H. hathewayi and M. gnavus lytic phages, to close the phage gaps behind the hybrid design.
-- Add AIEC strain-resolution diagnostics for E. coli-positive patients, to test the assumed AIEC prevalence.
-- Measure per-patient bile acids, to replace the ecotype-level F. plautii cost.
-- Compare calprotectin cutoffs around 250 μg/g against pilot clinical response.
-- Replicate the strategy distribution in a larger multi-center CD cohort.
+- Collect multi-patient longitudinal metagenomes to test whether E1→E3 drift is common and whether the Jaccard of 0.60 recurs.
+- Test in E3 patients whether F. plautii co-occurs less with the main pathobionts and needs a separate phage.
+- Run a prospective cohort with paired M. gnavus qPCR and metagenomics to calibrate the 5-fold threshold.
+- Add AIEC strain-resolution diagnostics (pks-island, Yersiniabactin, Enterobactin genes) so E. coli phage inclusion can be assigned per patient.
+- Query INPHARED and IMG/VR for H. hathewayi and M. gnavus lytic phages to close the main phage gap.
+- Measure the full pairwise interaction matrix for formulation members to test the additive scoring.

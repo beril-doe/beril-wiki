@@ -17,6 +17,6 @@ This page covers cytochrome bo3 oxidase in ADP1, also called cytochrome bo3. In 
 
 ## Interpretation
 
-The respiratory-chain report attributes the dispensability of cytochrome bo3 and cytochrome bd on quinate to NADH (reduced nicotinamide adenine dinucleotide) reoxidation being the bottleneck, not terminal oxidation. [src: respiratory_chain_wiring] Its acetate model has direct entry into the TCA (tricarboxylic acid) cycle. This gives continuous NADH production that needs all available dehydrogenases, with cytochrome bo3 as the primary terminal oxidase. [src: respiratory_chain_wiring] These mechanisms are the report's proposed explanations, not separate measurements.
+The respiratory-chain report attributes the dispensability of cytochrome bo3 and cytochrome bd on quinate to NADH (reduced nicotinamide adenine dinucleotide) reoxidation being the bottleneck, not terminal oxidation. Its acetate model has direct entry into the TCA (tricarboxylic acid) cycle. This gives continuous NADH production that needs all available dehydrogenases, with cytochrome bo3 as the primary terminal oxidase. [src: respiratory_chain_wiring] These mechanisms are the report's proposed explanations, not separate measurements.
 
 See also [[entities/respiratory-complex-i-nadh-ubiquinone-oxidoreductase]], [[entities/aciad3522]], [[entities/quinate]], [[summaries/respiratory_chain_wiring__REPORT]] and [[summaries/adp1_deletion_phenotypes__REPORT]].

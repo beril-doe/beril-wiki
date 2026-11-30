@@ -1,28 +1,27 @@
 ---
 type: "Method"
 description: "Genus-normalized mapping from ENIGMA taxa to GTDB pangenome clades with strict, relaxed and species-proxy modes."
-sources: ["summaries/discoveries.md", "summaries/enigma_contamination_functional_potential__REPORT.md", "summaries/pitfalls.md"]
+sources: ["summaries/discoveries.md", "summaries/enigma_carbon_census_1__REPORT.md", "summaries/enigma_contamination_functional_potential__REPORT.md", "summaries/pitfalls.md"]
 aliases: ["taxonomy bridge"]
 ---
 # Genus-to-species-clade taxonomy bridge
 
-This page covers the genus-normalized mapping from ENIGMA taxa to GTDB pangenome clades, with strict, relaxed and species-proxy modes. Genus-only taxonomy leaves many genera ambiguous [src: enigma_contamination_functional_potential], and the stricter species-proxy mode loses most mapped abundance. [src: discoveries, enigma_contamination_functional_potential] See [[summaries/enigma_contamination_functional_potential__REPORT]], [[summaries/discoveries]] and [[summaries/pitfalls]] for the source summaries.
+The genus-to-species-clade taxonomy bridge (also called the taxonomy bridge) is a genus-normalized mapping from [[entities/enigma]] taxa to [[entities/gtdb]] pangenome clades. It has strict, relaxed and species-proxy modes. The evidence comes from one project, [[summaries/enigma_contamination_functional_potential__REPORT]], plus digest entries. The report suggests that, with current ENIGMA taxonomy granularity, stricter taxonomic resolution sharply reduces analyzable signal and does not yet strengthen inference. [src: enigma_contamination_functional_potential]
 
 ## Key facts
 
-- The ENIGMA table `enigma_coral.ddt_brick0000454` provides taxonomy only through Genus, with no species or strain rows. [src: discoveries, enigma_contamination_functional_potential]
-- Species-level bridge testing is therefore not directly possible in this dataset slice. [src: enigma_contamination_functional_potential]
-- NB02 built the genus-normalized bridge to pangenome clades. [src: enigma_contamination_functional_potential]
-- Functional features were computed independently for strict, relaxed and species-proxy modes. [src: enigma_contamination_functional_potential]
-- The report presents this as a reproducible ENIGMA-to-KBase Data Lakehouse workflow with mapped-coverage diagnostics and a species-proxy sensitivity mode. [src: enigma_contamination_functional_potential]
+- The ENIGMA taxonomy table ddt_brick0000454 gives labels only through Genus, with no species or strain rows. True species-level bridge testing is therefore not possible in this dataset slice. [src: discoveries, enigma_contamination_functional_potential]
+- NB02 built the genus-normalized bridge from ENIGMA taxa to pangenome clades. [src: enigma_contamination_functional_potential]
+- Features were computed independently for strict, relaxed and species-proxy modes. [src: enigma_contamination_functional_potential]
+- The three modes are strict_single_clade, relaxed_all_clades and species_proxy_unique_genus. [src: enigma_contamination_functional_potential]
+- Species-proxy mode keeps only genera that map to exactly one GTDB species clade. The report added it to approximate higher resolution despite genus-only taxonomy. [src: enigma_contamination_functional_potential]
+- The bridge is genus-level at best. The [[summaries/enigma_carbon_census_1__REPORT]] report therefore avoids isolate-specific transfer of pangenome Tier-2 reconstructions and uses direct genome_depot annotation instead. [src: enigma_carbon_census_1]
 
-## Coverage and bridge size
+## Coverage and ambiguity
 
-Upstream diagnostics found 530 mapped genera and 862 unmapped genera. [src: enigma_contamination_functional_potential] The bridge table has 8,242 rows because genus-to-clade expansion is many-to-many. [src: enigma_contamination_functional_potential] The strict mode has 530 clades and the relaxed mode has 7,380 clades. [src: enigma_contamination_functional_potential] Functional features comprise 3,630 rows across the three modes: strict_single_clade, relaxed_all_clades and species_proxy_unique_genus. [src: enigma_contamination_functional_potential]
+The bridge mapped 530 genera and left 862 unmapped. It had 530 strict clades and 7,380 relaxed clades. Many-to-many genus-to-clade expansion produced 8,242 bridge rows. Of the mapped genera, 150 were unique-clade and 380 were ambiguous multi-clade. [src: enigma_contamination_functional_potential]
 
-## Ambiguity
-
-Of the 530 mapped genera, 380 are ambiguous multi-clade genera and 150 map to a unique clade. [src: enigma_contamination_functional_potential] The clade-count distribution has a long right tail, with a maximum of 433 clades per genus. [src: enigma_contamination_functional_potential] The most ambiguous genera, by clade count, are:
+Clade counts per genus have a long right tail, with a maximum of 433 clades per genus. [src: enigma_contamination_functional_potential] The most ambiguous genera are listed below. [[entities/pseudomonas]] and [[entities/streptomyces]] head the list.
 
 | Genus | Clades |
 |---|---|
@@ -32,26 +31,26 @@ Of the 530 mapped genera, 380 are ambiguous multi-clade genera and 150 map to a 
 | streptococcus | 214 [src: enigma_contamination_functional_potential] |
 | mycobacterium | 186 [src: enigma_contamination_functional_potential] |
 
-See also [[entities/pseudomonas]] and [[entities/streptomyces]].
+## Cost of the species proxy
 
-## Species-proxy mode
+Species-proxy mode retained 150 genera, but mapped abundance dropped. [src: discoveries] Mean mapped abundance fraction was 0.343 in strict/relaxed modes (range 0.031 to 0.854). It was 0.031 in species-proxy mode (range 0.0002 to 0.543). [src: enigma_contamination_functional_potential]
 
-Because ENIGMA taxonomy stops at genus, NB02 added `species_proxy_unique_genus` mode. It keeps only genera that map to exactly one GTDB species clade. [src: enigma_contamination_functional_potential] This retained 150 clades from unique genus-to-single-clade mappings. [src: discoveries, enigma_contamination_functional_potential]
+The species-proxy site_defense_score trend was positive but not significant (rho = 0.169, Spearman p = 0.081). A high-coverage subset test at mapped_abundance_fraction >= 0.25 was not feasible because retained coverage was low. [src: enigma_contamination_functional_potential] See [[entities/spearman-rank-correlation]].
 
-The cost is large. Mean mapped abundance fraction was 0.031 in species-proxy mode and 0.343 in strict/relaxed modes. [src: discoveries, enigma_contamination_functional_potential] The ranges were 0.0002 to 0.543 for species-proxy and 0.031 to 0.854 for strict/relaxed. [src: enigma_contamination_functional_potential]
+## Pitfall and guidance
 
-Within species-proxy mode, the site_defense_score trend was positive but not significant (rho = 0.169, [[entities/spearman-rank-correlation|Spearman]] p = 0.081). [src: enigma_contamination_functional_potential] No high-coverage subset test was feasible at mapped_abundance_fraction >= 0.25, because retained coverage was low. [src: enigma_contamination_functional_potential] The report suggests that, at current ENIGMA taxonomy granularity, stricter resolution sharply reduces analyzable signal without yet strengthening inference. [src: enigma_contamination_functional_potential]
-
-## Pitfall
-
-Attempting species-level bridge logic directly on genus-only taxonomy either fails or silently reuses genus-level mappings while appearing higher resolution. [src: pitfalls] The recommended response is to check the available taxonomy levels first. If species or strain labels are absent, use an explicit species-proxy mode and report the mapped-coverage loss. The other option is a data source with species or strain resolution, such as metagenomes or an ASV (amplicon sequence variant) reclassification pipeline. [src: pitfalls]
+A species-level bridge built directly from genus-only taxonomy can fail. It can also silently reuse genus-level mappings while appearing higher resolution. The recommended approach is to check the available taxonomy levels first. If species or strain labels are absent, use an explicit species-proxy mode and report the mapped-coverage loss. The alternative is a data source that resolves species or strains, such as metagenomes or ASV (amplicon sequence variant) reclassification. [src: pitfalls]
 
 ## Output tables
 
-- `data/bridge_quality_summary.tsv` has 6 rows of mapped, unmapped and ambiguity summary metrics. [src: enigma_contamination_functional_potential]
-- `data/bridge_clade_count_distribution.tsv` has 71 rows giving species-clade counts per mapped genus. [src: enigma_contamination_functional_potential]
-- `data/bridge_top_ambiguous_genera.tsv` has 20 rows listing the most ambiguous mapped genera. [src: enigma_contamination_functional_potential]
+| File | Rows | Content |
+|---|---|---|
+| data/taxon_bridge.tsv | 8,242 | Genus-to-GTDB species-clade bridge with mapping tier [src: enigma_contamination_functional_potential] |
+| data/taxon_functional_features.tsv | 3,630 | Per-genus functional proxy features across three mapping modes [src: enigma_contamination_functional_potential] |
+| data/bridge_quality_summary.tsv | 6 | Bridge-level mapped/unmapped/ambiguity summary metrics [src: enigma_contamination_functional_potential] |
+| data/bridge_clade_count_distribution.tsv | 71 | Distribution of species-clade counts per mapped genus [src: enigma_contamination_functional_potential] |
+| data/bridge_top_ambiguous_genera.tsv | 20 | Most ambiguous mapped genera by species-clade multiplicity [src: enigma_contamination_functional_potential] |
 
-## Related pages
+The project contributes a reproducible workflow from ENIGMA to the KBase Data Lakehouse. It has independent strict and relaxed features, coverage diagnostics, a species-proxy sensitivity mode and multi-tier modeling. [src: enigma_contamination_functional_potential]
 
-[[concepts/genus-level-taxonomy-bridging-to-pangenome-clades-and-its-coverage-limits]], [[entities/enigma]], [[entities/gtdb]].
+See also [[concepts/genus-level-taxonomy-bridging-to-pangenome-clades-and-its-coverage-limits]].

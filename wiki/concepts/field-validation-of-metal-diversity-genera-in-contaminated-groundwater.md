@@ -1,11 +1,12 @@
 ---
 type: "Concept"
 description: "Observational tests of whether genera with diverse metal resistance are more prevalent or selected in groundwater and the contaminated, carbon-amended Oak Ridge subsurface; stops at global comparative analyses."
-sources: ["summaries/lab_field_ecology__REPORT.md", "summaries/microbeatlas_metal_ecology__REPORT.md"]
+sources: ["summaries/bacdive_metal_validation__REPORT.md", "summaries/comprehensive_metal_ecology__REPORT.md", "summaries/enigma_sso_asv_ecology__REPORT.md", "summaries/genotype_to_phenotype_enigma__REPORT.md", "summaries/lab_field_ecology__REPORT.md", "summaries/microbeatlas_metal_ecology__REPORT.md", "summaries/oak_ridge_cultivation_gap__REPORT.md"]
 ---
 # Field validation of metal-diversity genera in contaminated groundwater
 
-This page covers observational tests of whether genera with diverse metal resistance are more prevalent in groundwater, and whether they are selected in the contaminated, carbon-amended Oak Ridge subsurface. The evidence comes mostly from one report, [[summaries/microbeatlas_metal_ecology__REPORT]]. It shows a modest prevalence association in groundwater and a within-study temporal and plume signal at Oak Ridge. It shows no groundwater-specific enrichment. For the groundwater analysis, the report says it does not uniquely support a metal-contamination mechanism. [src: microbeatlas_metal_ecology] The report states that ENIGMA field-validation Tracks A and B are complete, that a candidate OTU list and shortlist were produced, and that both tracks independently confirm the PGLS prediction in field data. [src: microbeatlas_metal_ecology]
+The report states that its two field tracks, A (groundwater prevalence) and B (the Oak Ridge time series), independently confirm the phylogenetic generalized least squares (PGLS) prediction in field data. [src: microbeatlas_metal_ecology]
+It also finds higher community metal diversity in plume wells and a rise after carbon amendment. It finds no groundwater-specific enrichment, and it says the data do not uniquely support a metal-contamination mechanism. [src: microbeatlas_metal_ecology]
 
 ## Literature Context
 
@@ -19,36 +20,45 @@ The corpus's groundwater-wide analysis is novel relative to these candidates. Ac
 
 The Sulfurimonas counterexample, which declined after amendment, matches the view in [PMID 34634272](https://pubmed.ncbi.nlm.nih.gov/34634272/) that energy substances, not only metals, structure groundwater communities.
 
-## Groundwater prevalence across 1,624 samples (ENIGMA Track A)
+## Track A: groundwater prevalence
 
-**Design.** The report predicted that genera with broader metal-type resistance repertoires, if they are ecological generalists, should be more prevalent across chemically challenging groundwater samples. [src: microbeatlas_metal_ecology] It used 1,624 arkinlab_microbeatlas groundwater samples in the KBase Data Lakehouse (Env_Level_2 = "groundwater"). [src: microbeatlas_metal_ecology] OTU (operational taxonomic unit) counts came through the REST (representational state transfer) API, by joining otu_counts_long and sample_metadata. [src: microbeatlas_metal_ecology] The analysis subset was 767 genera with at least one OTU in groundwater and non-null mean_n_metal_types. [src: microbeatlas_metal_ecology] Prevalence was the mean fraction of the 1,624 samples in which at least one OTU of the genus was detected. [src: microbeatlas_metal_ecology] Fold enrichment was groundwater prevalence % divided by non-groundwater prevalence % across 462,348 samples. [src: microbeatlas_metal_ecology]
+The report predicted that genera with broader metal-type resistance repertoires, if ecological generalists, should be more prevalent in groundwater samples. Track A used 1,624 groundwater samples from the KBase Data Lakehouse. Prevalence supported the prediction, but fold enrichment did not. Top-quartile metal-diversity genera were 31% more prevalent in groundwater (Mann-Whitney p=0.007). [src: microbeatlas_metal_ecology]
 
-**Result.** Metal-type count correlated with prevalence but not with enrichment. The prevalence association was positive (Spearman ρ = +0.112, p = 0.0019). [src: microbeatlas_metal_ecology] The enrichment correlation was not significant (ρ = +0.042, p = 0.242). [src: microbeatlas_metal_ecology] Quartile thresholds were Q1 ≤ 1.0 and Q4 ≥ 1.5 metal types. [src: microbeatlas_metal_ecology] Top-Q4 and bottom-Q1 genera (213 vs 429) differed in prevalence (Mann-Whitney p = 0.007). [src: microbeatlas_metal_ecology] The report summarises this as top-quartile metal-diversity genera being 31% more prevalent in groundwater (Mann-Whitney p=0.007). [src: microbeatlas_metal_ecology] They did not differ in fold enrichment (p = 0.181). [src: microbeatlas_metal_ecology] Median prevalence was 0.81% for top-Q4 genera and 0.62% for bottom-Q1 genera, a ratio of 1.31× (one-sided p = 0.007). [src: microbeatlas_metal_ecology]
+| Test (767 genera unless noted) | Prevalence | Fold enrichment |
+|---|---|---|
+| Spearman, metal types | ρ = +0.112, p = 0.0019 [src: microbeatlas_metal_ecology] | ρ = +0.042, p = 0.242 [src: microbeatlas_metal_ecology] |
+| Mann-Whitney, top-Q4 vs bottom-Q1 (213 vs 429 genera) | p = 0.007 [src: microbeatlas_metal_ecology] | p = 0.181 [src: microbeatlas_metal_ecology] |
 
-**Interpretation.** The report calls this an independent field cross-validation of its PGLS (phylogenetic generalized least squares) finding. It reads the result as consistent with diverse metal resistance being associated with greater ecological range in chemically challenging subsurface environments. [src: microbeatlas_metal_ecology] It describes the effect as modest, consistent with the global PGLS coefficient being a partial correlation after removing phylogenetic structure. [src: microbeatlas_metal_ecology] The null on enrichment means the signal does not show metal-diverse genera being preferentially enriched in groundwater beyond their global baseline. [src: microbeatlas_metal_ecology] The report offers two readings of that null: a general breadth effect, or too little power in the 1,624-sample subset. [src: microbeatlas_metal_ecology] Track A is consistent with the PGLS finding but does not uniquely support a metal-contamination mechanism. [src: microbeatlas_metal_ecology]
+Median groundwater prevalence was 0.81% for top-Q4 genera and 0.62% for bottom-Q1 genera, a ratio of 1.31×. The report calls the effect modest. It reads it as consistent with the global PGLS effect being partial after removing phylogenetic structure. [src: microbeatlas_metal_ecology]
 
-### ENIGMA candidate genera
+The report treats the lack of fold-enrichment signal as a meaningful null. Track A confirms the prevalence association but not groundwater-specific enrichment beyond the global baseline. It offers two explanations. The prevalence advantage may be a general breadth effect. The 1,624-sample subset may also be underpowered. Track A is consistent with the PGLS finding but does not uniquely support a metal-contamination mechanism. The report still describes it as independent field cross-validation of the PGLS finding, from a different data source. [src: microbeatlas_metal_ecology]
 
-The ENIGMA candidate table (see [[entities/enigma]]) gives these values per genus. [src: microbeatlas_metal_ecology]
+### Candidate genera
 
-| Genus | Groundwater prevalence (%) | Fold enrichment | Metal types |
+The candidate table gives groundwater prevalence, fold enrichment versus non-groundwater samples, and metal types for each genus. [src: microbeatlas_metal_ecology]
+
+| Genus | Prevalence (%) | Fold enrichment | Metal types |
 |---|---|---|---|
-| Azospira | 5.21 | 2.3× | 3.0 [src: microbeatlas_metal_ecology] |
-| Enterobacter | 4.80 | 1.1× | 3.1 [src: microbeatlas_metal_ecology] |
-| Citrobacter | 0.89 | 2.8× | 3.7 [src: microbeatlas_metal_ecology] |
-| Enterococcus | 0.71 | 2.8× | 3.3 [src: microbeatlas_metal_ecology] |
-| Noviherbaspirillum | 1.01 | 1.4× | 3.0 [src: microbeatlas_metal_ecology] |
-| Franconibacter | 0.39 | 1.6× | 3.5 [src: microbeatlas_metal_ecology] |
+| Azospira | 5.21 [src: microbeatlas_metal_ecology] | 2.3× [src: microbeatlas_metal_ecology] | 3.0 [src: microbeatlas_metal_ecology] |
+| Enterobacter | 4.80 [src: microbeatlas_metal_ecology] | 1.1× [src: microbeatlas_metal_ecology] | 3.1 [src: microbeatlas_metal_ecology] |
+| Citrobacter | 0.89 [src: microbeatlas_metal_ecology] | 2.8× [src: microbeatlas_metal_ecology] | 3.7 [src: microbeatlas_metal_ecology] |
+| Enterococcus | 0.71 [src: microbeatlas_metal_ecology] | 2.8× [src: microbeatlas_metal_ecology] | 3.3 [src: microbeatlas_metal_ecology] |
+| Noviherbaspirillum | 1.01 [src: microbeatlas_metal_ecology] | 1.4× [src: microbeatlas_metal_ecology] | 3.0 [src: microbeatlas_metal_ecology] |
+| Franconibacter | 0.39 [src: microbeatlas_metal_ecology] | 1.6× [src: microbeatlas_metal_ecology] | 3.5 [src: microbeatlas_metal_ecology] |
 
-Pseudomonas is listed with 2.1 metal types and was not in the top 15, so it has no prevalence or enrichment estimate. [src: microbeatlas_metal_ecology] The report reads the 2.8× enrichment of [[entities/citrobacter]] and Enterococcus as consistent with its ENIGMA experimental predictions. [src: microbeatlas_metal_ecology] It describes Azospira as a denitrifier detected in 5.2% of groundwater samples. It has the highest prevalence among high-metal-diversity genera and an established role in groundwater nitrogen cycling. [src: microbeatlas_metal_ecology]
+Pseudomonas has 2.1 metal types and is not in the top 15, so it has no prevalence or enrichment estimate. The report calls Azospira a denitrifier with the highest prevalence among high-metal-diversity genera. It reads the 2.8× enrichment of Citrobacter and Enterococcus as consistent with its ENIGMA experimental predictions. [src: microbeatlas_metal_ecology] See also [[entities/citrobacter]], [[entities/enterobacter]] and [[entities/pseudomonas]].
 
-## Oak Ridge subsurface time series (PRJNA1084851, ENIGMA Track B)
+## Track B: the Oak Ridge field time series
 
-**Processing.** The ORFRC (Oak Ridge Field Research Center) Track B pipeline processed 133/133 samples and produced 24,295 OTUs. [src: microbeatlas_metal_ecology] All 133 passed QC (quality control). [src: microbeatlas_metal_ecology] The median depth was 56,908 reads/sample. [src: microbeatlas_metal_ecology] Of the OTUs, 14,021 had genus-level SILVA 138 taxonomy. [src: microbeatlas_metal_ecology] Only 1,637 OTUs, representing 16.8% of reads, could be joined to genus metal diversity data. [src: microbeatlas_metal_ecology] Sample CWM (community weighted mean) metal-type diversity ranged from 1.01–1.83, with mean 1.28 ± 0.19. [src: microbeatlas_metal_ecology]
+The report's Track B processed PRJNA1084851, an ENIGMA Oak Ridge Field Research Center (ORFRC) dataset of 133 samples and 24,295 operational taxonomic units (OTUs). The full amplicon pipeline ran for all 133 samples, and all 133 passed quality control (QC). Of these OTUs, 14,021 had genus-level SILVA 138 taxonomy. Only 1,637 OTUs, 16.8% of reads, could be joined to genus metal-diversity data. The community weighted mean (CWM) of metal-type diversity ranged from 1.01 to 1.83, with mean 1.28 ± 0.19. [src: microbeatlas_metal_ecology]
 
-**Coverage caveat.** CWM excludes the remaining ~83% of reads, whose genera lack SILVA-to-GTDB AMR (antimicrobial resistance) taxonomy matches. [src: microbeatlas_metal_ecology] CWM would be biased upward if the uncovered genera were systematically more metal-sensitive. [src: microbeatlas_metal_ecology] The report has not formally tested robustness to coverage variation. [src: microbeatlas_metal_ecology] It recommends correlating per-sample CWM with covered-read fraction before further use. [src: microbeatlas_metal_ecology] See also [[concepts/genus-level-taxonomy-bridging-to-pangenome-clades-and-its-coverage-limits]].
+### Coverage limit
 
-**Well and time structure.** CWM metal-type diversity was significantly higher in contamination-plume wells FW215/FW216 (Kruskal-Wallis p = 0.0001). [src: microbeatlas_metal_ecology] CWM differed across 8 wells (Kruskal-Wallis H = 29.10, n = 133, p = 0.0001). [src: microbeatlas_metal_ecology] It rose with time after carbon amendment across all wells (Spearman ρ = +0.383, p < 0.0001; n = 133). [src: microbeatlas_metal_ecology] In FW216 alone the rise was stronger (ρ = +0.576, p = 0.0001). [src: microbeatlas_metal_ecology] EVO09 and EVO17 differed in CWM (n = 52 vs 81, p = 0.0012). [src: microbeatlas_metal_ecology] Median CWM by well, from high to low:
+The CWM excludes about 83% of reads, from genera without taxonomy matches. It would be biased upward if the uncovered genera were systematically more metal-sensitive. The report calls the variation and its link to plume status consistent with real biology, but robustness to coverage fraction has not been formally tested. It recommends correlating per-sample CWM with covered-read fraction before further use. [src: microbeatlas_metal_ecology] See [[concepts/robustness-of-exploratory-associations-to-coverage-fraction-and-site-covariate-specification]] and [[concepts/genus-level-taxonomy-bridging-to-pangenome-clades-and-its-coverage-limits]].
+
+### Wells, plume status and time
+
+CWM differed across the 8 wells (Kruskal-Wallis H = 29.10, n = 133, p = 0.0001). CWM was significantly higher in the contamination-plume wells FW215 and FW216 (Kruskal-Wallis p = 0.0001), and in contaminated FW wells generally. The two wells the report places in the uranium/nitrate plume had the highest medians. [src: microbeatlas_metal_ecology]
 
 | Well | Median CWM |
 |---|---|
@@ -61,26 +71,27 @@ Pseudomonas is listed with 2.1 metal types and was not in the top 15, so it has 
 | FW202 | 1.08 [src: microbeatlas_metal_ecology] |
 | MLSG4 | 1.08 [src: microbeatlas_metal_ecology] |
 
-**Interpretation.** Wells FW215 and FW216 lie within the U/NO₃ contamination plume. [src: microbeatlas_metal_ecology] The report reads their higher CWM as consistent with metal-contaminated subsurface environments selecting genera with broader metal resistance. [src: microbeatlas_metal_ecology] It suggests that carbon amendment progressively selects metal-diverse communities, possibly through reducing conditions that change the speciation of redox-active U, Fe and S. [src: microbeatlas_metal_ecology] It treats the results as within-study support for the core PGLS finding. [src: microbeatlas_metal_ecology] It also says the temporal rise points to active ecological selection under geochemical stress. [src: microbeatlas_metal_ecology] The geochemical pathway is stated only as a possibility. Separately, the report says robustness of CWM to coverage variation has not been formally tested. [src: microbeatlas_metal_ecology]
+The report reads the higher plume-well CWM as consistent with metal-contaminated subsurface environments selecting genera with broader repertoires. [src: microbeatlas_metal_ecology]
 
-An earlier report cites Michael et al. (2024) for reproducible microbial succession after carbon amendments at Oak Ridge. It reads its own uranium-abundance correlations as supporting a deterministic response to geochemical perturbation. [src: lab_field_ecology] See [[summaries/lab_field_ecology__REPORT]] and [[concepts/geochemical-and-contamination-plume-control-of-subsurface-community-structure]].
+CWM rose with time after carbon amendment across all wells (Spearman ρ = +0.383, n = 133, p < 0.0001). Within FW216 the correlation was ρ = +0.576 (n = 40, p = 0.0001). CWM also differed between EVO09 and EVO17 (n = 52 vs 81, p = 0.0012). The report suggests that carbon amendment progressively selects metal-diverse communities, possibly through reducing conditions that change the speciation of redox-active U, Fe and S. It also says the temporal rise points to active ecological selection. The report words the mechanism as a possibility. It interprets Track B as within-study support for the PGLS finding. [src: microbeatlas_metal_ecology]
 
-### Taxa that do not follow the metal-diversity pattern
+### Genus-level observations
 
-Sulfurimonas (80 OTUs, 96.2% prevalence) declined with time (ρ = −0.323, n = 133, p = 0.0002). [src: microbeatlas_metal_ecology] The report proposes that carbon amendment depletes its preferred electron acceptors, nitrate and oxygen. [src: microbeatlas_metal_ecology] It presents Sulfurimonas as a counterexample: a prevalent generalist driven by electron-acceptor availability rather than metal resistance. Not all dominant groundwater taxa are metal-diverse. [src: microbeatlas_metal_ecology] Nitrospira (25 OTUs, 88.7% prevalence) was most abundant in plume well FW215. [src: microbeatlas_metal_ecology] Candidatus Jorgensenbacteria (Patescibacteria/CPR, candidate phyla radiation; 122 OTUs, 99.2% prevalence) was ubiquitous. [src: microbeatlas_metal_ecology] Citrobacter and Thermodesulfovibrio were not detected, either because they were below detection or because genus names mismatched SILVA nomenclature. [src: microbeatlas_metal_ecology]
+Sulfurimonas decreased with time (ρ = −0.323, n = 133, p = 0.0002). The report proposes that amendment depletes its preferred electron acceptors, nitrate and oxygen. It presents Sulfurimonas as a counterexample: a prevalent generalist driven by electron-acceptor availability, so not all dominant groundwater taxa are metal-diverse. Nitrospira (25 OTUs, 88.7% prevalence) was most abundant in plume well FW215. Candidatus Jorgensenbacteria (Patescibacteria/CPR, candidate phyla radiation; 122 OTUs, 99.2% prevalence) was ubiquitous. Citrobacter and Thermodesulfovibrio were not detected, either because they were below detection or because genus names did not match SILVA nomenclature. The report states that Tracks A and B are complete and produced a candidate OTU list and shortlist. [src: microbeatlas_metal_ecology]
 
-## Proposed site-level validation
+## Other related evidence
 
-The report proposes testing whether MicrobeAtlas genera with high metal-type diversity are enriched in mining-impacted, biosolid-amended and estuarine samples versus clean references, to validate environmental co-selection. [src: microbeatlas_metal_ecology]
-
-## Tensions
-
-- The groundwater prevalence association is significant (p = 0.0019), but fold enrichment is not (p = 0.242). [src: microbeatlas_metal_ecology] The report cannot separate a general breadth effect from low power. [src: microbeatlas_metal_ecology]
-- The Oak Ridge CWM gradient is read as consistent with plume selection. [src: microbeatlas_metal_ecology] Only 16.8% of reads were joined to metal data, and CWM would be biased upward if the uncovered genera were systematically more metal-sensitive. [src: microbeatlas_metal_ecology]
+Other reports give related evidence. Two come from isolate comparisons and are not Oak Ridge field tests.
+- Bacteria isolated from metal-contaminated environments carry more metal tolerance gene content than bacteria from uncontaminated environments. Species with larger core genomes encoding more metal tolerance functions score higher and are more likely to occur in contaminated environments. [src: bacdive_metal_validation] See [[concepts/isolation-environment-validation-of-genome-predicted-metal-tolerance]].
+- A within-site Spearman analysis of 29 metagenome-assembled genomes (MAGs) from 3 wells gave burden ρ = −0.41 (p = 0.029). The report classes it as uninformative because of a data coverage failure. [src: comprehensive_metal_ecology]
+- At SSO, the report finds significant meter-scale community turnover. It reads this as plumes structuring communities at sub-decameter resolution. [src: enigma_sso_asv_ecology] Groundwater there is enriched in Rhodanobacter, Gallionella and Sideroxydans, which the report describes as thriving in flowing, metal-rich plume water. [src: enigma_sso_asv_ecology] See [[concepts/meter-scale-spatial-structure-and-distance-decay-of-subsurface-communities]].
+- One report interprets genus co-occurrence as a global pH-driven niche partition that mirrors nitric acid leachate lowering pH in plume wells. [src: genotype_to_phenotype_enigma] See [[concepts/ph-driven-niche-partitioning-and-genus-co-occurrence-in-contaminated-subsurface-communities]].
+- Another report cites Michael et al. (2024) for reproducible succession after carbon amendment at Oak Ridge. It reads its own uranium-abundance correlations as supporting a deterministic response. [src: lab_field_ecology]
+- A cultivation-gap report states that enrichment of conjugation/mobile genetic element (MGE) markers in cultured genomes contradicts the prediction from Goff et al. (2024). That study found MGEs from the contaminated Oak Ridge subsurface enriched in heavy metal resistance gene clusters, suggesting MGE-borne adaptation. [src: oak_ridge_cultivation_gap] See [[concepts/mobile-genetic-element-retention-in-cultured-isolates-versus-episomal-loss]].
 
 ## Open Directions
 
-- Correlate per-sample CWM with covered-read fraction in PRJNA1084851. This closes the untested coverage bias.
-- Run a power analysis, or use a larger groundwater set, for the fold-enrichment test. This would separate a breadth effect from low power.
-- Run the proposed site-level test on MicrobeAtlas metadata for mining-impacted, biosolid-amended and estuarine samples against clean references.
-- Improve SILVA-to-GTDB genus matching, then re-check the Citrobacter and Thermodesulfovibrio non-detections. See [[concepts/taxonomy-bridging-between-metagenomic-classifiers-and-reference-pangenomes]].
+- Correlate per-sample CWM with covered-read fraction in PRJNA1084851, as the report recommends. This tests whether the plume and time trends survive the 16.8% read coverage.
+- Repeat Track A with a larger groundwater set or a matched non-metal-impacted control. This would show whether the null fold enrichment reflects low power or a general breadth effect.
+- Add well-level uranium, nitrate and pH covariates to the Track B models. This would separate metal selection from electron-acceptor effects such as the Sulfurimonas decline.
+- Check the SILVA-to-GTDB name matching for Citrobacter and Thermodesulfovibrio. This would show whether their absence is real.

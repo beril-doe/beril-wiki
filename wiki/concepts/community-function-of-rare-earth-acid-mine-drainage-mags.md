@@ -1,11 +1,11 @@
 ---
 type: "Concept"
 description: "Taxonomy and stress-response gene content of metagenome-assembled genomes from REE-impacted acid mine drainage and their lack of methylotrophy markers."
-sources: ["summaries/lanthanide_methylotrophy_atlas__REPORT.md"]
+sources: ["summaries/gene_copy_number_variation__REPORT.md", "summaries/lanthanide_methylotrophy_atlas__REPORT.md", "summaries/oak_ridge_cultivation_gap__REPORT.md"]
 ---
 # Community function of rare-earth acid mine drainage MAGs
 
-The lanthanide_methylotrophy_atlas report gives a first descriptive characterization of 37 metagenome assembled genomes (MAGs) from rare-earth-element acid mine drainage (REE-AMD) water. These MAGs are led by acidophilic, metal-tolerant lineages and carry stress-response genes. Canonical methylotrophs do not dominate them, and xoxF appears in only a few MAGs. [src: lanthanide_methylotrophy_atlas] The evidence is descriptive only: it comes from one bioproject with n=37. [src: lanthanide_methylotrophy_atlas] See also [[summaries/lanthanide_methylotrophy_atlas__REPORT]] and [[concepts/environmental-association-of-lanthanide-dependent-methanol-oxidation-genes]].
+The 37 metagenome-assembled genomes (MAGs) from rare-earth-element acid mine drainage (REE-AMD) water are taxonomically diverse. Acidophilic, metal-tolerant lineages lead the community. Their gene content shows a high prevalence of stress-response products, and few of them carry methylotrophy markers. The evidence comes from one report, on a small, single-bioproject, descriptive-only collection. [src: lanthanide_methylotrophy_atlas]
 
 ## Literature Context
 
@@ -19,11 +19,15 @@ The corpus's central claims about methylotrophy have no counterpart in these can
 
 ## Taxonomy
 
-The 37 MAGs come from samples tagged "rare earth elements-acid mine drainage (REEs-AMD) contaminated river water". They are taxonomically diverse and not dominated by canonical methylotrophs. [src: lanthanide_methylotrophy_atlas] The community is led by acidophilic and metal-tolerant lineages: Acidocella, Acidiphilium, Thiomonas and Metallibacterium. It also includes several Burkholderiaceae_A/_B genera (Limnohabitans, Rhodoferax_A, Trinickia), Chitinophagaceae, Acidimicrobiia, Chloroflexota and Cyanobacteriota. [src: lanthanide_methylotrophy_atlas] The set includes a previously uncharacterised clade, f__REEB76 / g__REEB76, discovered from these samples and named accordingly. [src: lanthanide_methylotrophy_atlas] The report describes f__REEB76 as uncharacterised and proposes studying its phylogenomic placement, predicted metabolism and xoxF/lanmodulin presence. [src: lanthanide_methylotrophy_atlas] The report reads the community profile as consistent with a hostile, carbon-poor, low-pH water that selects for chemolithotrophic acidophiles. [src: lanthanide_methylotrophy_atlas]
+The MAGs come from samples tagged "rare earth elements-acid mine drainage (REEs-AMD) contaminated river water" (BioSamples SAMN16745347-..., MIMAG.water.6.0 package). They are taxonomically diverse and not dominated by canonical methylotrophs. [src: lanthanide_methylotrophy_atlas]
+
+Acidophilic and metal-tolerant lineages lead the community. These are Acidocella, Acidiphilium, Thiomonas and Metallibacterium. Other members are several Burkholderiaceae_A/_B genera (Limnohabitans, Rhodoferax_A, Trinickia and others), Chitinophagaceae, Acidimicrobiia, Chloroflexota and Cyanobacteriota. [src: lanthanide_methylotrophy_atlas]
+
+The set also includes the previously uncharacterised clade f__REEB76 / g__REEB76, which was discovered from these samples and named accordingly. The report proposes studying its phylogenomic placement, predicted metabolism and any xoxF or lanmodulin presence. [src: lanthanide_methylotrophy_atlas]
 
 ## Stress-response gene content
 
-The functional signature reads as a textbook acid-mine-drainage stress profile. [src: lanthanide_methylotrophy_atlas] The table below gives the number of the 37 MAGs in which each bakta product appears. [src: lanthanide_methylotrophy_atlas]
+The report reads the functional signature as a textbook acid-mine-drainage stress profile. Counts below are the number of the 37 MAGs in which each bakta product appears. [src: lanthanide_methylotrophy_atlas]
 
 | Category | Bakta product | MAGs (of 37) |
 |---|---|---|
@@ -38,16 +42,20 @@ The functional signature reads as a textbook acid-mine-drainage stress profile. 
 | Oxidative stress | thioredoxin reductase | 25 [src: lanthanide_methylotrophy_atlas] |
 | Oxidative stress | glutathione peroxidase | 24 [src: lanthanide_methylotrophy_atlas] |
 
-## Scarcity of methylotrophy markers
+## Lack of methylotrophy markers
 
-Only 4/37 REE-AMD MAGs carry any xoxF. [src: lanthanide_methylotrophy_atlas] Bakta-validated lanmodulin is present in 0/37 MAGs [src: lanthanide_methylotrophy_atlas], and bakta-validated xoxJ is present in 0/37. [src: lanthanide_methylotrophy_atlas] The report concludes that in real REE-rich acidic mine drainage the dominant biology is acid-stress and metal-resistance defense, not methanol oxidation, and that methylotrophs are present but rare. It says this complicates the narrative that REE-impacted environments are full of REE-utilising microbes. [src: lanthanide_methylotrophy_atlas]
+Only 4/37 REE-AMD MAGs carry any xoxF. None of the 37 carries bakta-validated lanmodulin. None carries bakta-validated xoxJ. [src: lanthanide_methylotrophy_atlas]
+
+The report concludes that in real REE-rich acidic mine drainage the dominant biology is acid-stress and metal-resistance defense, not methanol oxidation. Methylotrophs are present but rare. This complicates the narrative that REE-impacted environments are full of REE-utilising microbes. The report calls the profile consistent with a hostile, carbon-poor, low-pH water that selects for chemolithotrophic acidophiles. [src: lanthanide_methylotrophy_atlas] See [[concepts/environmental-association-of-lanthanide-dependent-methanol-oxidation-genes]] and [[summaries/lanthanide_methylotrophy_atlas__REPORT]].
 
 ## Caveats
 
-The REE-AMD anchor is small (n=37), comes from a single bioproject, and is descriptive only. Inferential claims about REE-impacted environments need a larger, more independent collection. [src: lanthanide_methylotrophy_atlas]
+The anchor is small (n=37), comes from a single bioproject and is descriptive only. Inferential claims about REE-impacted environments need a larger and more independent collection. [src: lanthanide_methylotrophy_atlas]
+
+Fragmented MAGs can split a paralog family across contigs, which inflates multi-copy counts, or merge paralogs, which deflates them. Contig artifacts enter per-cluster-per-genome metrics linearly. [src: gene_copy_number_variation] The report on cultured-versus-MAG comparisons attributes much of the functional asymmetry to genome-size disparity rather than specific functional selection. It says this is driven substantially by MAG taxonomic composition. [src: oak_ridge_cultivation_gap] See [[concepts/genome-size-and-taxonomic-composition-confounding-of-cultured-versus-mag-functional-comparisons]].
 
 ## Open Directions
 
-- Assemble a larger, independent collection of REE-impacted metagenomes. This would test whether the stress-dominated, methylotroph-poor pattern holds beyond one bioproject.
-- Characterize the f__REEB76 clade. Place it phylogenomically, predict its metabolism, and check for xoxF or lanmodulin.
-- Examine the 4 xoxF-carrying MAGs. Identify their lineages and test whether they are the rare methylotrophs.
+- Assemble a larger, independent set of REE-impacted metagenomes, to test whether the stress-dominated, methylotroph-poor profile holds beyond one bioproject.
+- Place f__REEB76 phylogenomically and predict its metabolism. Search it for xoxF and lanmodulin.
+- Compare the stress-gene prevalences with non-REE acid mine drainage and other MAG sets, controlling for genome size and taxonomy, to see whether the profile is specific to REE.

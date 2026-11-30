@@ -1,93 +1,118 @@
 {
  "sections": {
-  "how-many-families-are-universal-variable-or-never-essential": {
+  "how-many-families-are-universally-essential": {
    "claims": {
+    "discoveries:n464": "edit",
+    "discoveries:n465": "edit",
     "discoveries:n466": "edit",
-    "discoveries:n467": "edit",
-    "discoveries:n468": "edit",
-    "essential_genome:n10": "edit",
-    "essential_genome:n11": "edit",
-    "essential_genome:n14": "edit",
     "essential_genome:n24": "edit",
     "essential_genome:n25": "edit",
     "essential_genome:n26": "edit",
     "essential_genome:n29": "edit",
-    "essential_genome:n30": "edit",
-    "essential_genome:n31": "edit",
-    "essential_genome:n32": "edit",
     "essential_genome:n39": "edit",
-    "essential_genome:n47": "edit",
+    "essential_genome:n6": "edit",
     "essential_genome:n7": "edit",
     "essential_genome:n8": "edit",
     "essential_genome:n9": "edit",
     "essential_metabolome:n66": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "implications-for-drug-targets": {
+  "how-many-families-are-variably-essential": {
    "claims": {
-    "essential_genome:n51": "edit"
+    "discoveries:n467": "edit",
+    "discoveries:n468": "edit",
+    "discoveries:n469": "edit",
+    "essential_genome:n10": "edit",
+    "essential_genome:n11": "edit",
+    "essential_genome:n14": "edit",
+    "essential_genome:n30": "edit",
+    "essential_genome:n31": "edit",
+    "essential_genome:n32": "edit",
+    "essential_genome:n47": "edit",
+    "essential_genome:n49": "edit",
+    "essential_genome:n50": "edit",
+    "essential_genome:n61": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "implications-for-minimal-gene-sets-and-drug-targets": {
+   "claims": {
+    "essential_genome:n44": "edit",
+    "essential_genome:n45": "edit",
+    "essential_genome:n46": "edit",
+    "essential_genome:n51": "edit",
+    "essential_genome:n57": "edit",
+    "essential_genome:n58": "edit",
+    "essential_genome:n59": "edit",
+    "essential_genome:n62": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "lead": {
    "claims": {
-    "conservation_fitness_synthesis:n31": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "the-pan-bacterial-core": {
-   "claims": {
+    "conservation_vs_fitness:n48": "edit",
     "discoveries:n463": "edit",
     "discoveries:n464": "edit",
-    "discoveries:n465": "edit",
-    "essential_genome:n44": "edit",
-    "essential_genome:n45": "edit",
-    "essential_genome:n46": "edit",
-    "essential_genome:n57": "edit",
-    "essential_genome:n58": "edit",
-    "essential_genome:n59": "edit",
-    "essential_genome:n6": "edit",
-    "essential_genome:n62": "edit"
+    "discoveries:n466": "edit",
+    "discoveries:n467": "edit",
+    "essential_genome:n10": "edit",
+    "essential_genome:n14": "edit",
+    "essential_genome:n24": "edit",
+    "essential_genome:n6": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "variable-essentiality-and-context": {
+  "limits": {
    "claims": {
-    "discoveries:n469": "edit",
+    "conservation_fitness_synthesis:n31": "edit",
+    "conservation_vs_fitness:n36": "edit",
+    "conservation_vs_fitness:n48": "edit",
+    "functional_dark_matter:n358": "edit",
+    "genotype_to_phenotype_enigma:n180": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "literature-context": {
+   "claims": {
+    "acinetobacter_adp1_explorer:n27": "edit",
+    "conservation_vs_fitness:n41": "edit",
+    "core_gene_tradeoffs:n18": "edit",
     "essential_genome:n48": "edit",
-    "essential_genome:n49": "edit",
-    "essential_genome:n50": "edit",
     "essential_genome:n60": "edit",
-    "essential_genome:n61": "edit",
     "field_vs_lab_fitness:n84": "edit",
     "field_vs_lab_fitness:n86": "edit",
     "field_vs_lab_fitness:n87": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

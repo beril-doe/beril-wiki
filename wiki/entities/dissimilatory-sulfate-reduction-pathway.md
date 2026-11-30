@@ -16,7 +16,7 @@ This page covers the dissimilatory sulfate reduction pathway (Sat–AprAB–DsrA
 
 ## Enrichment in deep clay-confined genomes
 
-The deep clay-confined cohort is enriched for the module, and the enrichment is far above the rock-attached expectation. [src: clay_confined_subsurface] Within Bacillota_B the signal also survives phylogenetic control. [src: clay_confined_subsurface]
+The deep clay-confined cohort is enriched for the module, and the enrichment is far above the rock-attached expectation. Within Bacillota_B the signal also survives phylogenetic control. [src: clay_confined_subsurface]
 
 - Five of nine anchor_deep genomes in the KBase Data Lakehouse carry the module (Sat, AprAB, DsrAB). [src: clay_confined_subsurface] The cohort is enriched for SR markers (5/9 = 56%). [src: clay_confined_subsurface]
 - Against the Mitzscherling et al. (2023) rock-attached null (SRB ~0.2% of community), the binomial p is 4.0×10⁻¹², with 5 observed versus 0.018 expected of 9. [src: clay_confined_subsurface] See [[entities/mitzscherling-et-al-2023-rock-attached-community-profile]].

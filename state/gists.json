@@ -327,6 +327,14 @@
     "repeats": "",
     "title": ""
   },
+  "amr_pangenome_atlas--b397cdb4": {
+    "case": "",
+    "gist": "When antibiotic-resistance genes were matched to gene-knockout fitness screens, they cost the cells slightly less than other genes did (median fitness -0.007 versus -0.012). This suggests resistance genes are not especially burdensome in lab conditions in these bacteria.",
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+    "model": "claude-sonnet-5-5",
+    "repeats": "",
+    "title": ""
+  },
   "amr_pangenome_atlas--ccd6e57f": {
     "case": "",
     "gist": "Across 2,684 bacterial species, those whose genomes come from more environmentally diverse places, as measured by satellite-derived location embeddings, tend to carry more antimicrobial resistance genes. This suggests that the range of habitats a species occupies is linked to its resistance gene repertoire.",
@@ -555,6 +563,14 @@
     "case": "",
     "gist": "A gene family for 2-oxoglutarate:ferredoxin oxidoreductase, an iron-sulfur enzyme of anaerobic central metabolism, was found in most deep-clay Bacillota_B genomes but only a few soil Bacillota_B genomes.",
     "input": "kb:20261124-015026-a0e268-compile-corpus",
+    "model": "claude-sonnet-5-5",
+    "repeats": "",
+    "title": ""
+  },
+  "bacillota_b_subsurface_accessory--697d02ef": {
+    "case": "",
+    "gist": "Comparing deep-clay Bacillota_B genomes with soil relatives across Firmicutes-level orthologous gene families, 547 families were enriched in the deep-clay group. This points to a large set of gene families that set these subsurface lineages apart.",
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
     "model": "claude-sonnet-5-5",
     "repeats": "",
     "title": ""
@@ -839,6 +855,14 @@
     "repeats": "",
     "title": "Mostly accessory gene modules show the strongest co-inheritance"
   },
+  "cog_analysis--42e8db6b": {
+    "case": "",
+    "gist": "In bacterial pangenomes, singleton genes (found in only one genome) were enriched for defense-mechanism functions by +2.83% compared with other genes, and this held in every species examined. Defense genes join mobile elements among the categories that stand out in these rare genes.",
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+    "model": "claude-sonnet-5-5",
+    "repeats": "",
+    "title": ""
+  },
   "cog_analysis--4c11afb7": {
     "case": "",
     "gist": "Translation genes were the functional category most depleted among rare, species-specific (singleton) genes, so they are over-represented among core genes in bacterial pangenomes. The pattern was highly consistent, seen in 97% of comparisons.",
@@ -887,6 +911,14 @@
     "repeats": "",
     "title": ""
   },
+  "comprehensive_metal_ecology--a8dada51": {
+    "case": "measured absence",
+    "gist": "In a comparison with random sets of conserved genes matched for gene count and core-genome prevalence, 29.8% of the random sets gave a niche-breadth association as strong as the metal genes. The metal-gene signal is not unusual in size among such sets.",
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+    "model": "claude-sonnet-5-5",
+    "repeats": "",
+    "title": ""
+  },
   "conservation_fitness_synthesis--0435a2a0": {
     "case": "",
     "gist": "Across bacterial pangenomes, accessory genes were less costly to lose than core genes, not more costly as a streamlining view would predict. This suggests that non-core genes are not systematically a burden on the cell.",
@@ -899,6 +931,14 @@
     "case": "measured absence",
     "gist": "Gene module families found in more organisms were not more likely to be core genes, so breadth across organisms did not track conservation in these genomes. Module families already tend to be mostly core.",
     "input": "kb:20261124-015026-a0e268-compile-corpus",
+    "model": "claude-sonnet-5-5",
+    "repeats": "",
+    "title": ""
+  },
+  "conservation_fitness_synthesis--877d8e5f": {
+    "case": "",
+    "gist": "Groups of genes whose fitness effects vary together across lab experiments (fitness modules) are somewhat more often core genes, found in nearly all strains of a species, than genes overall: 86% against a baseline of 81.5%.",
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
     "model": "claude-sonnet-5-5",
     "repeats": "",
     "title": ""
@@ -1014,6 +1054,14 @@
     "model": "claude-sonnet-5-5",
     "repeats": "",
     "title": ""
+  },
+  "costly_dispensable_genes--f3a85492": {
+    "case": "",
+    "gist": "Genes that cost bacteria fitness yet are dispensable in the pangenome are strongly over-represented in the category covering phages, prophages, transposable elements and plasmids, about 11.7x more than costly conserved genes. This points to mobile genetic elements.",
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+    "model": "claude-sonnet-5-5",
+    "repeats": "costly_dispensable_genes--31cecf6a",
+    "title": "Phage and transposable element genes are enriched among costly dispensable genes"
   },
   "counter_ion_effects--56dd3ad0": {
     "case": "",
@@ -1223,6 +1271,14 @@
     "repeats": "",
     "title": ""
   },
+  "enigma_contamination_functional_potential--c3c42952": {
+    "case": "measured absence",
+    "gist": "In this subset of ENIGMA groundwater communities, no detectable community-wide shift in inferred stress-related functional potential tracked the contamination gradient when genera were summarized by broad functional categories. The result suggests contamination does not strongly reshape these broad gene categories at genus level.",
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+    "model": "claude-sonnet-5-5",
+    "repeats": "",
+    "title": ""
+  },
   "enigma_contamination_functional_potential--c94a12e5": {
     "case": "",
     "gist": "In ENIGMA communities, mapping taxa to genomes at species-proxy resolution retained only about 0.031 of mean abundance, versus 0.343 under the strict and relaxed genus-based modes. Finer taxonomic matching therefore discards most of the community signal available for inferring functional potential.",
@@ -1291,6 +1347,14 @@
     "case": "",
     "gist": "Among human-associated genomes (gut, clinical, other), satellite-derived environmental embedding distance rises only modestly with geographic distance, about 2.0x from nearby to far. This is a flatter gradient than the one reported for environmental samples, where distance rises much more steeply.",
     "input": "kb:20261124-015026-a0e268-compile-corpus",
+    "model": "claude-sonnet-5-5",
+    "repeats": "",
+    "title": ""
+  },
+  "env_embedding_explorer--53e678d0": {
+    "case": "",
+    "gist": "Satellite-derived location embeddings (AlphaEarth) appear most informative about the environment for soil, marine and other environmental microbiology samples, and least informative for clinical isolates. This suggests where such embeddings are useful for microbial genomes.",
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
     "model": "claude-sonnet-5-5",
     "repeats": "",
     "title": ""
@@ -1595,6 +1659,14 @@
     "case": "",
     "gist": "Only 7.5% of dark genes (genes of unknown function) are judged truly unknown, and the report finds that the majority have substantial supporting evidence, so they call for targeted experiments rather than broad screens.",
     "input": "kb:20261124-015026-a0e268-compile-corpus",
+    "model": "claude-sonnet-5-5",
+    "repeats": "",
+    "title": ""
+  },
+  "fw300_metabolic_consistency--63957a76": {
+    "case": "inconclusive test",
+    "gist": "For Pseudomonas FW300-N2E3, the BacDive-recorded utilization rate of the metabolites it produces was consistent with the overall P. fluorescens baseline rate. With so few produced metabolites tested, the comparison was inconclusive about any real difference.",
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
     "model": "claude-sonnet-5-5",
     "repeats": "",
     "title": ""
@@ -2843,6 +2915,14 @@
     "case": "",
     "gist": "In NMDC metagenomic samples, inferred prophage burden tracked abiotic variables, with 57 module-abiotic correlations, and pH and temperature were the strongest predictors. This suggests that acidity and temperature are linked to how much prophage-related content microbial communities carry.",
     "input": "kb:20261124-015026-a0e268-compile-corpus",
+    "model": "claude-sonnet-5-5",
+    "repeats": "",
+    "title": ""
+  },
+  "prophage_ecology--cff1c1eb": {
+    "case": "inconclusive test",
+    "gist": "Integration genes (integrases) mostly did not co-occur with the rest of the prophage gene modules in the 15 species tested, which fits integrases acting separately from the phage backbone. The test was inconclusive on co-occurrence.",
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
     "model": "claude-sonnet-5-5",
     "repeats": "",
     "title": ""

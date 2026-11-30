@@ -1,7 +1,50 @@
 {
  "sections": {
-  "do-metal-rich-genera-have-more-partners": {
+  "lead": {
    "claims": {
+    "comprehensive_metal_ecology:n239": "edit",
+    "comprehensive_metal_ecology:n245": "edit",
+    "comprehensive_metal_ecology:n350": "edit",
+    "comprehensive_metal_ecology:n353": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "limits-niche-breadth-and-network-saturation": {
+   "claims": {
+    "comprehensive_metal_ecology:n239": "edit",
+    "comprehensive_metal_ecology:n243": "edit",
+    "comprehensive_metal_ecology:n244": "edit",
+    "comprehensive_metal_ecology:n245": "edit",
+    "comprehensive_metal_ecology:n250": "edit",
+    "comprehensive_metal_ecology:n352": "edit",
+    "comprehensive_metal_ecology:n622": "edit",
+    "comprehensive_metal_ecology:n623": "edit",
+    "comprehensive_metal_ecology:n802": "edit",
+    "comprehensive_metal_ecology:n803": "edit",
+    "functional_dark_matter:n553": "edit",
+    "genotype_to_phenotype_enigma:n332": "edit",
+    "microbeatlas_metal_ecology:n137": "edit",
+    "microbeatlas_metal_ecology:n195": "edit",
+    "microbeatlas_metal_ecology:n198": "edit",
+    "microbeatlas_metal_ecology:n262": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "partner-counts-and-metal-gene-density": {
+   "claims": {
+    "comprehensive_metal_ecology:n230": "edit",
+    "comprehensive_metal_ecology:n231": "edit",
+    "comprehensive_metal_ecology:n232": "edit",
     "comprehensive_metal_ecology:n234": "edit",
     "comprehensive_metal_ecology:n235": "edit",
     "comprehensive_metal_ecology:n236": "edit",
@@ -10,68 +53,36 @@
     "comprehensive_metal_ecology:n240": "edit",
     "comprehensive_metal_ecology:n241": "edit",
     "comprehensive_metal_ecology:n242": "edit",
-    "comprehensive_metal_ecology:n350": "edit",
     "comprehensive_metal_ecology:n351": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "independence-from-niche-breadth": {
+  "related-guild-results": {
    "claims": {
-    "comprehensive_metal_ecology:n239": "edit",
-    "comprehensive_metal_ecology:n622": "edit",
-    "comprehensive_metal_ecology:n623": "edit",
-    "comprehensive_metal_ecology:n802": "edit",
-    "comprehensive_metal_ecology:n803": "edit",
-    "comprehensive_metal_ecology:n805": "edit"
+    "enigma_carbon_census_1:n44": "edit",
+    "pgp_pangenome_ecology:n76": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "lead": {
+  "tensions": {
    "claims": {
-    "comprehensive_metal_ecology:n239": "edit",
-    "comprehensive_metal_ecology:n623": "edit"
+    "bacdive_metal_validation:n14": "edit",
+    "bacdive_phenotype_metal_tolerance:n9": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "network-density-limits-the-interpretation": {
-   "claims": {
-    "comprehensive_metal_ecology:n243": "edit",
-    "comprehensive_metal_ecology:n244": "edit",
-    "comprehensive_metal_ecology:n245": "edit",
-    "comprehensive_metal_ecology:n352": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "network-setup": {
-   "claims": {
-    "comprehensive_metal_ecology:n230": "edit",
-    "comprehensive_metal_ecology:n231": "edit",
-    "comprehensive_metal_ecology:n232": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -79,7 +90,6 @@
    "claims": {
     "comprehensive_metal_ecology:n248": "edit",
     "comprehensive_metal_ecology:n249": "edit",
-    "comprehensive_metal_ecology:n250": "edit",
     "comprehensive_metal_ecology:n251": "edit",
     "comprehensive_metal_ecology:n252": "edit",
     "comprehensive_metal_ecology:n253": "edit",
@@ -94,12 +104,13 @@
     "comprehensive_metal_ecology:n353": "edit",
     "comprehensive_metal_ecology:n354": "edit",
     "comprehensive_metal_ecology:n355": "edit",
-    "comprehensive_metal_ecology:n804": "edit"
+    "comprehensive_metal_ecology:n804": "edit",
+    "comprehensive_metal_ecology:n805": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

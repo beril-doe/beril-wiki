@@ -1,31 +1,44 @@
 {
  "sections": {
-  "ipdc-null-on-raw-test-depleted-with-phylum-control": {
+  "label-quality-and-sampling-caveats": {
    "claims": {
-    "pgp_pangenome_ecology:n66": "edit",
-    "pgp_pangenome_ecology:n67": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "label-quality-caveats": {
-   "claims": {
+    "amr_environmental_resistome:n119": "edit",
+    "ecotype_env_reanalysis:n13": "edit",
+    "ecotype_env_reanalysis:n37": "edit",
+    "enigma_carbon_census_1:n201": "edit",
     "pgp_pangenome_ecology:n64": "edit",
     "pgp_pangenome_ecology:n65": "edit",
-    "pgp_pangenome_ecology:n89": "edit"
+    "pgp_pangenome_ecology:n89": "edit",
+    "phb_granule_ecology:n181": "edit",
+    "phb_granule_ecology:n191": "edit",
+    "pseudomonas_carbon_ecology:n70": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "nifh-depletion-and-its-exception": {
+  "lead": {
+   "claims": {
+    "pgp_pangenome_ecology:n17": "edit",
+    "pgp_pangenome_ecology:n18": "edit",
+    "pgp_pangenome_ecology:n19": "edit",
+    "pgp_pangenome_ecology:n20": "edit",
+    "pgp_pangenome_ecology:n21": "edit",
+    "pgp_pangenome_ecology:n22": "edit",
+    "pgp_pangenome_ecology:n89": "edit",
+    "plant_microbiome_ecotypes:n326": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "nifh-depletion-and-its-explanation": {
    "claims": {
     "discoveries:n720": "edit",
     "pgp_pangenome_ecology:n100": "edit",
@@ -36,13 +49,30 @@
     "plant_microbiome_ecotypes:n225": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "plant-association-markers-under-phylogenetic-control": {
+  "other-gene-classes-enriched-in-soil": {
+   "claims": {
+    "cazyme_pangenome_ecology:n2": "edit",
+    "cazyme_pangenome_ecology:n3": "edit",
+    "functional_dark_matter:n427": "edit",
+    "lanthanide_methylotrophy_atlas:n114": "edit",
+    "metal_resistance_global_biogeography:n20": "edit",
+    "t4ss_cazy_environmental_hgt:n6": "edit",
+    "t4ss_cazy_environmental_hgt:n7": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "plant-association-genus-clustered-tests": {
    "claims": {
     "plant_microbiome_ecotypes:n101": "edit",
     "plant_microbiome_ecotypes:n102": "edit",
@@ -53,12 +83,15 @@
     "plant_microbiome_ecotypes:n107": "edit",
     "plant_microbiome_ecotypes:n108": "edit",
     "plant_microbiome_ecotypes:n109": "edit",
+    "plant_microbiome_ecotypes:n110": "edit",
     "plant_microbiome_ecotypes:n111": "edit",
     "plant_microbiome_ecotypes:n112": "edit",
     "plant_microbiome_ecotypes:n113": "edit",
     "plant_microbiome_ecotypes:n220": "edit",
     "plant_microbiome_ecotypes:n221": "edit",
+    "plant_microbiome_ecotypes:n223": "edit",
     "plant_microbiome_ecotypes:n224": "edit",
+    "plant_microbiome_ecotypes:n225": "edit",
     "plant_microbiome_ecotypes:n226": "edit",
     "plant_microbiome_ecotypes:n227": "edit",
     "plant_microbiome_ecotypes:n228": "edit",
@@ -75,12 +108,16 @@
     "plant_microbiome_ecotypes:n258": "edit",
     "plant_microbiome_ecotypes:n325": "edit",
     "plant_microbiome_ecotypes:n326": "edit",
-    "plant_microbiome_ecotypes:n567": "edit"
+    "plant_microbiome_ecotypes:n533": "edit",
+    "plant_microbiome_ecotypes:n535": "edit",
+    "plant_microbiome_ecotypes:n567": "edit",
+    "plant_microbiome_ecotypes:n832": "edit",
+    "plant_microbiome_ecotypes:n833": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -88,49 +125,33 @@
    "claims": {
     "pgp_pangenome_ecology:n23": "edit",
     "pgp_pangenome_ecology:n24": "edit",
-    "pgp_pangenome_ecology:n98": "edit",
-    "plant_microbiome_ecotypes:n110": "edit",
-    "plant_microbiome_ecotypes:n223": "edit",
-    "plant_microbiome_ecotypes:n833": "edit"
+    "pgp_pangenome_ecology:n97": "edit",
+    "pgp_pangenome_ecology:n98": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "soil-enrichment-of-focal-pgp-genes": {
+  "species-level-enrichment-in-soil-rhizosphere": {
    "claims": {
     "discoveries:n717": "edit",
     "discoveries:n718": "edit",
-    "pgp_pangenome_ecology:n134": "edit",
     "pgp_pangenome_ecology:n17": "edit",
     "pgp_pangenome_ecology:n18": "edit",
     "pgp_pangenome_ecology:n19": "edit",
     "pgp_pangenome_ecology:n20": "edit",
     "pgp_pangenome_ecology:n21": "edit",
     "pgp_pangenome_ecology:n22": "edit",
-    "pgp_pangenome_ecology:n74": "edit"
+    "pgp_pangenome_ecology:n66": "edit",
+    "pgp_pangenome_ecology:n67": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "tensions": {
-   "claims": {
-    "pgp_pangenome_ecology:n21": "edit",
-    "pgp_pangenome_ecology:n22": "edit",
-    "pgp_pangenome_ecology:n67": "edit",
-    "plant_microbiome_ecotypes:n225": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

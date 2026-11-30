@@ -1,11 +1,11 @@
 ---
 type: "Concept"
 description: "How common it is for plant-associated bacteria to carry both growth-promoting and pathogenic markers, and how marker-panel choice, controls and ground-truth validation change that rate."
-sources: ["summaries/discoveries.md", "summaries/plant_microbiome_ecotypes__REPORT.md"]
+sources: ["summaries/comprehensive_metal_ecology__REPORT.md", "summaries/discoveries.md", "summaries/functional_dark_matter__REPORT.md", "summaries/gene_function_ecological_agora__REPORT.md", "summaries/ibd_phage_targeting__REPORT.md", "summaries/plant_microbiome_ecotypes__REPORT.md", "summaries/prophage_amr_comobilization__REPORT.md"]
 ---
 # Dual-nature plant-associated bacteria and the validity of marker-based cohorts
 
-Dual-nature plant-associated bacteria carry both plant growth promoting (PGP) and pathogenic marker genes. The central digest reports that 60-85% of plant-associated bacteria are dual-nature [src: discoveries], and the underlying project reports the same range. [src: plant_microbiome_ecotypes] Later controls and validation weaken that headline: the rate depends on the marker panel and the scoring scheme, the categorical cohort labels do not discriminate at species level [src: plant_microbiome_ecotypes], and the rate varies with genome size. [src: plant_microbiome_ecotypes] A refined 17-marker panel still gives a high rate (78.7% among plant-associated species), and the report reads that as biologically real. [src: plant_microbiome_ecotypes] The evidence is genomic marker presence only, so it is not expression or experimental evidence. [src: plant_microbiome_ecotypes]
+Plant-associated bacteria very often carry both plant growth-promoting (PGP) and pathogenic marker genes. The plant_microbiome_ecotypes report puts the rate at 60–85%. [src: plant_microbiome_ecotypes, discoveries] Its own negative controls and ground-truth checks limit what that figure means. The evidence is genome-scale but marker-based, and the validation is weak. A stricter marker panel did not lower the rate: it rose from 60.3% to 78.7% among plant-associated species. The report treats the cohort labels as a coarse screen. [src: plant_microbiome_ecotypes] See [[summaries/plant_microbiome_ecotypes__REPORT]] and [[summaries/discoveries]].
 
 ## Literature Context
 
@@ -21,55 +21,72 @@ The Burkholderia study partly qualifies the corpus. In three strains, genome siz
 
 See [[summaries/plant_microbiome_ecotypes__REPORT]].
 
-## The headline rate
+## The headline: dual-nature is common
 
-Classifying 25,660 species into beneficial, pathogenic, dual-nature and neutral cohorts showed that most plant-associated species carry both marker types. [src: discoveries] The project reports 65–85% per compartment. [src: plant_microbiome_ecotypes] The 30 genus dossiers showed near-universal carriage of both marker types among plant-associated genera. [src: plant_microbiome_ecotypes] The authors read this as a challenge to binary beneficial/pathogenic classification, and as a sign that plant-microbe interactions are context-dependent. [src: discoveries, plant_microbiome_ecotypes] They name host genotype, environmental conditions and community composition as determinants of the outcome. [src: plant_microbiome_ecotypes] They link the pattern to Drew et al. (2021) and Etesami (2025), and call their work the first genome-scale quantification across 25,660 species. [src: plant_microbiome_ecotypes] One example is the type III secretion system (T3SS). It delivers pathogenic effectors in Pseudomonas syringae and facilitates beneficial nodulation signaling in Rhizobium. [src: plant_microbiome_ecotypes] The report concludes that genomic markers alone are insufficient to call a bacterium beneficial or pathogenic. [src: plant_microbiome_ecotypes]
+The report states that 60–85% of plant-associated bacteria carry both PGP and pathogenic markers. [src: plant_microbiome_ecotypes, discoveries] It reached this by classifying 25,660 species into beneficial, pathogenic, dual-nature and neutral cohorts. It reads the result as a challenge to a binary beneficial/pathogenic framework, and it suggests that plant-microbe interactions are context-dependent. [src: discoveries] It names host genotype, environmental conditions and community composition as the determinants of outcome. It also says its prevalence corroborates Drew et al. (2021) and Etesami (2025), and calls its analysis the first genome-scale quantification across 25,660 species. [src: plant_microbiome_ecotypes]
 
-## How panel and scoring choice change the rate
+The 30 genus dossiers showed that plant-associated genera nearly universally carry both marker types. [src: plant_microbiome_ecotypes] Examples, each with a dual-nature cohort assignment:
 
-The rate depends strongly on the scheme.
-- The binary NB02 method calls a species dual-nature if it has at least one PGP and one pathogenic marker. It classifies 15,474/25,660 species (60.3%) as dual-nature. [src: plant_microbiome_ecotypes]
-- The refined 17-marker panel with KEGG module gating gave 78.7% dual-nature after ubiquitous bacterial functions were removed. [src: plant_microbiome_ecotypes]
-- NB07 composite scoring weights PGP markers 40%, core fraction 20%, complementarity 15%, metabolic breadth 10% and pathogen penalty 15%, with adaptive thresholds at the median of non-zero scores. [src: plant_microbiome_ecotypes] It classifies 38.0% of species as neutral, 29.5% pathogenic, 25.2% dual-nature and 7.3% beneficial. [src: plant_microbiome_ecotypes]
+| Genus | Plant-associated species | PGP ratio |
+|---|---|---|
+| Rhizobium | 52 [src: plant_microbiome_ecotypes] | 0.34 [src: plant_microbiome_ecotypes] |
+| Mesorhizobium | 47 [src: plant_microbiome_ecotypes] | 0.52 [src: plant_microbiome_ecotypes] |
+| Streptomyces | 35 [src: plant_microbiome_ecotypes] | 0.44 [src: plant_microbiome_ecotypes] |
+| Sphingomonas | 19 [src: plant_microbiome_ecotypes] | 0.42 [src: plant_microbiome_ecotypes] |
+| Methylobacterium | 17 [src: plant_microbiome_ecotypes] | 0.41 [src: plant_microbiome_ecotypes] |
+| Curtobacterium | 13 [src: plant_microbiome_ecotypes] | 0.40 [src: plant_microbiome_ecotypes] |
+| Rathayibacter | 11 [src: plant_microbiome_ecotypes] | 0.43 [src: plant_microbiome_ecotypes] |
+| Frankia | 10 [src: plant_microbiome_ecotypes] | 0.60 [src: plant_microbiome_ecotypes] |
 
-The report attributes the 35 percentage point gap between schemes to the difference between carrying both marker types and scoring highly on both axes. [src: plant_microbiome_ecotypes] NB02 is more inclusive. NB07 is more discriminating but more assumption-laden. [src: plant_microbiome_ecotypes] The NB07 rate also depends on arbitrary scoring weights. [src: plant_microbiome_ecotypes]
+## The rate depends on the panel
 
-### Refined plant-specific panel
+The rate changes with the classification scheme. Under NB07 composite scoring, 38.0% of species are neutral, 29.5% pathogenic, 25.2% dual-nature and 7.3% beneficial. The report calls NB07 more discriminating but more assumption-laden than the more inclusive NB02 classification. In the refined marker analysis, 12,463 species (48.6%) are dual-nature, 3,394 (13.2%) beneficial and 3,531 (13.8%) neutral. Among 1,115 plant-associated species, 878 (78.7%) are dual-nature, 108 (9.7%) pathogenic, 94 (8.4%) beneficial and 35 (3.1%) neutral. The refined 17-marker panel with KEGG module gating kept the pattern (78.7%) after ubiquitous bacterial functions were removed. The report notes the rate increased from 60.3% to 78.7% (878/1,115 species) despite the stricter panel. [src: plant_microbiome_ecotypes]
 
-The Phase 1 91-marker panel included ubiquitous bacterial functions and classified even Escherichia and Salmonella as 100% dual-nature. [src: plant_microbiome_ecotypes] The refinement removed 6 ubiquitous categories (flagella, chemotaxis, T6SS, biofilm, quorum sensing, T2SS), which had only 1.2–2.4× enrichment in plant versus non-plant species, and left 17 plant-specific markers. [src: plant_microbiome_ecotypes] The Phase 2 panel has 9 PGP and 8 pathogenic markers and uses KEGG module completeness gating for multi-gene systems. [src: plant_microbiome_ecotypes]
+For scale, a different project (prophage_amr_comobilization) found that 14,669 of 27,702 pangenome species (52.9%) carry both AMR (antimicrobial resistance) and prophage markers. [src: prophage_amr_comobilization] That is a different pair of markers and a different population, so it is not comparable to the dual-nature rate. See [[summaries/prophage_amr_comobilization__REPORT]].
 
-Across all 25,660 species, the refined panel classified 12,463 (48.6%) as dual-nature, 6,272 (24.4%) as pathogenic, 3,394 (13.2%) as beneficial and 3,531 (13.8%) as neutral. [src: plant_microbiome_ecotypes] Among the 1,115 plant-associated species, 878 (78.7%) were dual-nature, 108 (9.7%) pathogenic, 94 (8.4%) beneficial and 35 (3.1%) neutral. [src: plant_microbiome_ecotypes] Despite the stricter panel, dual-nature prevalence among plant-associated species increased from 60.3% to 78.7% (878/1,115 species). [src: plant_microbiome_ecotypes] The report interprets this as biologically real, not an artifact of over-broad markers. [src: plant_microbiome_ecotypes] This is the report's interpretation. The negative-control and ground-truth results below limit it.
+Two sensitivity checks bear on the rate:
+- Reclassifying T3SS (type III secretion system), T6SS (type VI secretion system) and T2SS from pathogenic to colonization markers changed 16.4% of dual-nature species to PGP-only. [src: plant_microbiome_ecotypes]
+- Genome-size normalization moved 33% of dual-nature species to neutral but did not remove the pattern. [src: plant_microbiome_ecotypes]
 
-### Marker generality
+Genome size also matters directly. Among plant-associated species, the dual-nature rate is 54% in the bottom genome-size quartile and 87% in the top three quartiles. Another statement of the same analysis gives 54% bottom versus 87% top and calls the gradient observational. The report says this means the 78.7% figure masks a real gradient. [src: plant_microbiome_ecotypes] See [[concepts/genome-sampling-depth-genome-size-and-phylogeny-as-confounders-of-gene-content-and-pangenome-associations]].
 
-Several markers are ubiquitous across bacteria and not plant-specific. These are flagella, chemotaxis, biofilm, quorum sensing and secretion systems. [src: plant_microbiome_ecotypes] The inclusive NB02 rate reflects general functions such as flagella, chemotaxis and the type VI secretion system (T6SS). [src: plant_microbiome_ecotypes] Chemotaxis and flagella contribute substantially to the dual-nature call. [src: plant_microbiome_ecotypes] In dual-nature species, the pathogenic markers most often found were T6SS products (64%), T2SS (55%), T3SS products (50%) and chemotaxis (52%). [src: plant_microbiome_ecotypes] The most common PGP markers were quorum sensing (49%), phenazine (34%) and flagella (40%). [src: plant_microbiome_ecotypes]
+In dual-nature species, the common pathogenic markers were T6SS products (64%), T2SS (55%) and chemotaxis (52%). The common PGP markers included phenazine (34%) and flagella (40%). [src: plant_microbiome_ecotypes]
 
-Reclassifying T3SS, T6SS and T2SS as colonization markers changed 16.4% of dual-nature species to PGP-only. Plant-associated species still stayed 86.0% dual-nature, so the finding does not rest only on secretion-system annotations. [src: plant_microbiome_ecotypes] The report concludes that NB02's 60.3% substantially overestimates genuine plant-adapted duality. [src: plant_microbiome_ecotypes]
+## Controls show the markers are not plant-specific
 
-## Controls and ground-truth validation
+The negative controls undercut the headline. Non-plant Escherichia, Salmonella and Clostridioides were 100% classified as dual-nature in NB08. The report attributes this to markers (flagella, chemotaxis, biofilm, quorum sensing, secretion systems) that are ubiquitous across bacteria. It concludes that the NB02 dual-nature rate of 60.3% substantially overestimates genuine plant-adapted duality. Genomic markers alone are insufficient to call a bacterium beneficial or pathogenic. The same T3SS delivers effectors in *Pseudomonas syringae* and supports nodulation signaling in *Rhizobium*. [src: plant_microbiome_ecotypes]
 
-Negative controls reduce the specificity of the Phase 1 markers. Non-plant Escherichia, Salmonella and Clostridioides were 100% dual-nature, and Staphylococcus was 98%. [src: plant_microbiome_ecotypes] See [[entities/escherichia-coli]], [[entities/salmonella-enterica]] and [[entities/staphylococcus-aureus]] for related organisms.
+With the refined panel, the negative controls improved. Escherichia was 25% PGP-only, down from ubiquitous dual-nature in Phase 1. Staphylococcus was 18% PGP-only and Mycobacterium 6%. Salmonella was 0% PGP-only. Azospirillum positive controls were 100% beneficial or dual-nature. [src: plant_microbiome_ecotypes]
 
-With the refined panel the negative controls improved. Escherichia was 25% PGP-only, down from ubiquitous dual-nature in Phase 1. Salmonella was 0% PGP-only, Staphylococcus 18% and Mycobacterium 6%. [src: plant_microbiome_ecotypes] Positive controls were mostly beneficial or dual-nature: Rhizobium 97%, Bradyrhizobium 100%, Azospirillum 100% and Mesorhizobium 99%. [src: plant_microbiome_ecotypes] In the PGP-versus-pathogen score validation, B. subtilis, R. leguminosarum, B. japonicum and S. meliloti cluster in the expected quadrants. [src: plant_microbiome_ecotypes] See [[entities/bradyrhizobium]].
+The report recommends treating the refined cohort labels as a coarse screen. It says the continuous pathogenicity ratio is what discriminates within the dual-nature class. The classification is based on gene presence, not demonstrated expression. [src: plant_microbiome_ecotypes]
 
-The earlier 92.7% genus-level agreement was circular, because cohorts are defined from marker presence. [src: plant_microbiome_ecotypes] The project replaced it with a curated panel of 18 model organisms: 7 beneficial, 7 pathogenic and 4 neutral. [src: plant_microbiome_ecotypes] All 18 were present in the refined cohort data. [src: plant_microbiome_ecotypes] Categorical assignment was uninformative at species level. All 14 beneficial and pathogenic species were assigned dual-nature. [src: plant_microbiome_ecotypes] All 4 neutral controls were misclassified [src: plant_microbiome_ecotypes]:
-- E. coli K-12 as dual-nature. [src: plant_microbiome_ecotypes]
-- Mycobacterium tuberculosis as dual-nature. [src: plant_microbiome_ecotypes] See [[entities/mycobacterium-tuberculosis]].
-- Deinococcus radiodurans as beneficial. [src: plant_microbiome_ecotypes] See [[entities/deinococcus-radiodurans-atcc-13939]].
-- Thermus thermophilus as pathogenic. [src: plant_microbiome_ecotypes]
+A related point comes from another project, comprehensive_metal_ecology. It argues that a valid negative control must be a gene category whose per-Mb density does not scale with specialisation, and it treats its housekeeping controls as streamlining indicators instead. [src: comprehensive_metal_ecology] See [[summaries/comprehensive_metal_ecology__REPORT]].
 
-An earlier 77.8% relaxed accuracy (14/18) was rejected as tautological. Counting dual-nature as correct for both classes cannot fail for dual-nature assignments. [src: plant_microbiome_ecotypes] The report attributes the neutral misclassifications to marker generality, not to a failure to detect plant adaptation. [src: plant_microbiome_ecotypes]
+## Ground-truth validation
 
-The only discriminating signal was continuous. The pathogenicity ratio n_pathogen / (n_pgp + n_pathogen) had a median of 0.50 in beneficial species and 0.60 in pathogenic species (Mann-Whitney U = 9, p = 0.027, N = 7 vs 7). [src: plant_microbiome_ecotypes] The report calls this a small effect at a small sample size, though statistically consistent. [src: plant_microbiome_ecotypes] It advises treating the four-class labels as a coarse screen, with the continuous ratio discriminating within the dual-nature class, not as a species-level classifier. [src: plant_microbiome_ecotypes] For a stronger follow-up panel, it proposes adding the near-pure beneficial Methylobacterium extorquens and the near-pure pathogen Xylella fastidiosa. [src: plant_microbiome_ecotypes] See [[entities/methylobacterium-extorquens]].
+The report replaced its Phase 1 figure of 92.7% genus-level agreement. The figure was circular because cohorts are defined from marker presence. The replacement is a curated panel of 18 model organisms: 7 beneficial, 7 pathogenic and 4 neutral. All 18 were present in the refined cohort data. [src: plant_microbiome_ecotypes]
 
-## Genome size and expression caveats
+- All 4 neutral controls were misclassified: *E. coli* K-12 as dual-nature [src: plant_microbiome_ecotypes], *M. tuberculosis* as dual-nature [src: plant_microbiome_ecotypes], and *T. thermophilus* as pathogenic. [src: plant_microbiome_ecotypes] The remaining control, *D. radiodurans*, was called beneficial. [src: plant_microbiome_ecotypes] See [[entities/escherichia-coli]] and [[entities/mycobacterium-tuberculosis]].
+- The report says these errors reflect the generality of the marker set. It does not read them as a failure to detect plant adaptation. [src: plant_microbiome_ecotypes]
+- The only discriminative signal was the continuous pathogenicity ratio n_pathogen / (n_pgp + n_pathogen). It was lower in known beneficial species (median 0.50) than in known pathogens (median 0.60), with Mann-Whitney U = 9, p = 0.027, N = 7 vs 7. [src: plant_microbiome_ecotypes] The report calls this a small effect at a small sample size, though statistically consistent. [src: plant_microbiome_ecotypes]
+- *B. subtilis*, *R. leguminosarum*, *B. japonicum* and *S. meliloti* cluster in the expected PGP-versus-pathogen quadrants. [src: plant_microbiome_ecotypes]
+- Positive controls were mostly beneficial or dual-nature. Bradyrhizobium was 100%. [src: plant_microbiome_ecotypes]
 
-Dual-nature prevalence among plant-associated species was 54% in the bottom genome-size quartile and 87% in the top three quartiles. [src: plant_microbiome_ecotypes] About 33% of dual-nature species shift to neutral under genome-size normalization. [src: plant_microbiome_ecotypes] Normalization does not eliminate the dual-nature pattern. [src: plant_microbiome_ecotypes] The 78.7% headline therefore masks a genome-size gradient, which the report calls observational and not model-dependent. [src: plant_microbiome_ecotypes] See [[concepts/genome-sampling-depth-genome-size-and-phylogeny-as-confounders-of-gene-content-and-pangenome-associations]]. Marker presence does not confirm simultaneous expression. Transcriptomic or experimental validation is needed to separate lifestyle flexibility from annotation artifacts, such as T6SS mediating inter-bacterial competition. [src: plant_microbiome_ecotypes] The report proposes RNAseq under beneficial versus pathogenic conditions to test whether the two gene sets are co-expressed or differentially regulated. [src: plant_microbiome_ecotypes] See also [[summaries/plant_microbiome_ecotypes__REPORT]] and [[concepts/adversarial-review-pre-registration-and-multiple-testing-discipline]].
+A separate validation caveat comes from functional_dark_matter. In its NMDC validation only 5 of 6 carrier genera matched. Its high significance rate (76/105) likely reflects common genera such as *Pseudomonas* and *Klebsiella* dominating both datasets. [src: functional_dark_matter] That concerns a different analysis. See [[concepts/compositional-coupling-in-metagenomic-validation-of-carrier-abundance]].
+
+## Mechanism hypotheses
+
+The report gives medium confidence to two mechanism hypotheses for the dual-nature cohort: context-dependent T6SS and PGP plus secretion-system co-occurrence. [src: plant_microbiome_ecotypes]
+
+## Tensions
+
+- Prevalence versus specificity: the report states that 60–85% of plant-associated bacteria are dual-nature. [src: plant_microbiome_ecotypes] It also says the NB02 rate of 60.3% substantially overestimates genuine plant-adapted duality [src: plant_microbiome_ecotypes], and non-plant genera score 100% dual-nature. [src: plant_microbiome_ecotypes] After refinement, negative controls improved [src: plant_microbiome_ecotypes], yet the plant-associated rate rose to 78.7%. [src: plant_microbiome_ecotypes]
+- Category schema: the NB07 composite classification gives 25.2% dual-nature [src: plant_microbiome_ecotypes], while the refined panel gives 78.7% among plant-associated species. [src: plant_microbiome_ecotypes] These use different schemes and populations, so they are not directly comparable. In another project, ibd_phage_targeting, a verdict reversal was attributed entirely to category-schema choice and not to data changes. [src: ibd_phage_targeting] In gene_function_ecological_agora, a change of threshold framing changed how control classes were described but not the hypothesis outcome. [src: gene_function_ecological_agora]
 
 ## Open Directions
 
-- Add near-pure beneficial and near-pure pathogenic organisms to the validation panel. This would test whether any marker panel can separate the classes.
-- Enlarge the ground-truth panel beyond 7 vs 7, and re-test the pathogenicity ratio with genome size and phylogeny as covariates. This would show whether p = 0.027 survives.
-- Run RNAseq or use existing transcriptomes for dual-nature species under beneficial and pathogenic conditions, to separate real lifestyle flexibility from annotation artifacts.
-- Compare dual-nature rates under several alternative scoring weights for NB07. This would measure how much the 25.2% depends on arbitrary weights.
-- Re-run the non-plant negative controls and the neutral ground-truth species with the refined 17-marker panel, to see whether the misclassification of neutral species persists.
+- Rebuild the cohorts with markers restricted to plant-specific functions. Test them against the neutral controls (*E. coli*, *M. tuberculosis*, *D. radiodurans*, *T. thermophilus*) and the non-plant genera to see whether the false dual-nature calls disappear.
+- Enlarge the ground-truth panel beyond 7 vs 7 species, so the pathogenicity-ratio signal (p = 0.027) can be tested at a larger sample size.
+- Fit dual-nature rate against genome size as a continuous covariate, with phylogenetic control, to separate the 54% versus 87% gradient from genuine plant adaptation.
+- Define a negative-control gene category whose density does not scale with specialisation, and use it to calibrate the dual-nature rate.
+- Test whether gene presence translates to expression in plant-associated genomes, since the classification rests on presence alone.

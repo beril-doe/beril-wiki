@@ -1,11 +1,11 @@
 ---
 type: "Concept"
 description: "Covers how correlated metal exposures, non-independent tests, conditioning on project effects and unreported effect sizes limit interpretation of metal-COG association counts and db-RDA variance explained; stops at the statistical remedies proposed."
-sources: ["summaries/comprehensive_metal_ecology__REPORT.md", "summaries/soil_metal_functional_genomics__REPORT.md"]
+sources: ["summaries/bacdive_metal_validation__REPORT.md", "summaries/comprehensive_metal_ecology__REPORT.md", "summaries/enigma_contamination_functional_potential__REPORT.md", "summaries/gene_function_ecological_agora__REPORT.md", "summaries/ibd_phage_targeting__REPORT.md", "summaries/metal_cross_resistance__REPORT.md", "summaries/microbeatlas_metal_ecology__REPORT.md", "summaries/pangenome_openness__REPORT.md", "summaries/phb_granule_ecology__REPORT.md", "summaries/prophage_ecology__REPORT.md", "summaries/soil_metal_functional_genomics__REPORT.md"]
 ---
 # Co-contamination and multiple-testing confounding in metal-function associations
 
-This page covers how correlated metal exposures, non-independent tests, project-effect conditioning and unreported effect sizes limit interpretation of metal-COG (clusters of orthologous groups) association counts and db-RDA variance explained. The evidence is mostly caveats stated in the soil_metal_functional_genomics report [src: soil_metal_functional_genomics], plus one caveat from comprehensive_metal_ecology. [src: comprehensive_metal_ecology] The proposed remedies are still pending. [src: soil_metal_functional_genomics] See [[summaries/soil_metal_functional_genomics__REPORT]] and [[summaries/comprehensive_metal_ecology__REPORT]].
+This page covers how correlated metal exposures, non-independent tests, conditioning on project effects and unreported effect sizes limit the reading of metal-COG (clusters of orthologous groups) association counts and db-RDA variance explained. The main evidence is one soil report. It states these limits itself, and its proposed remedies are still pending. [src: soil_metal_functional_genomics] Other reports add parallel confounding cautions from other settings. [src: bacdive_metal_validation, comprehensive_metal_ecology, gene_function_ecological_agora, metal_cross_resistance, pangenome_openness]
 
 ## Literature Context
 
@@ -19,30 +19,39 @@ The corpus claims sit alongside this literature as consistent but not directly t
 
 ## Co-contamination and non-independent tests
 
-Co-contamination is a significant confound: Cr, Cu, Pb and Zn co-vary in many industrial soils. [src: soil_metal_functional_genomics] The report describes 2,355 significant associations at FDR (false discovery rate) < 0.05 in 51,748 samples, from 9 metals × 435 COGs = 3,915 tests, and calls the 60% discovery rate high. [src: soil_metal_functional_genomics] The report argues that co-varying metals make the tests non-independent. It says Benjamini-Hochberg FDR correction assumes independent tests and is anti-conservative under positive correlation, so the true FDR is likely higher than reported. [src: soil_metal_functional_genomics] This is the report's argument, not a measured FDR. See also [[entities/fisher-s-exact-test-with-benjamini-hochberg-fdr]].
+The soil report found 2,355 significant associations at FDR (false discovery rate) < 0.05 in 51,748 samples, from 9 metals × 435 COGs = 3,915 tests, and calls the resulting 60% discovery rate high. All of these associations are observational. Cr, Cu, Pb and Zn co-vary in many industrial soils, so co-contamination is a significant confound. [src: soil_metal_functional_genomics]
 
-Whether individual COG-metal associations are metal-specific or reflect a generic stress response to multi-metal contamination is unresolved, with partial correlation models pending. [src: soil_metal_functional_genomics] All associations are also observational. [src: soil_metal_functional_genomics]
+The report argues that this makes the tests non-independent. Benjamini-Hochberg FDR correction assumes independent tests and is anti-conservative under positive correlation, so the true FDR is likely higher than reported. Whether individual COG-metal associations are metal-specific or a generic response to multi-metal contamination is unresolved, because the partial correlation models are pending. [src: soil_metal_functional_genomics]
 
-## Effect sizes
+## Project conditioning and the db-RDA R²
 
-Spearman ρ effect sizes have not been systematically reported across all 2,355 associations. Many may be statistically significant but biologically small. [src: soil_metal_functional_genomics]
+The soil db-RDA gave R² = 0.799, p = 0.005 (999 permutations). It was reported as metals explaining 80% of variance in community COG profiles after conditioning on batch/project effects. The report reads this as showing the association is not a statistical artefact of batch effects. [src: soil_metal_functional_genomics]
 
-## Conditioning on project effects in db-RDA
+The same report cautions that this R² needs careful interpretation. If project effects account for most of the community COG variance, the R² describes how well metals explain the residual variance, not the total. The unconditional R² for metals alone is unreported and may be substantially lower. [src: soil_metal_functional_genomics]
 
-The soil db-RDA gave R² = 0.799, p = 0.005 (permutation test, 999 permutations). This was reported as metals explaining 80% of variance in community COG profiles after conditioning on batch/project effects. [src: soil_metal_functional_genomics] The report reads this as not a statistical artefact of batch effects, because project accession was conditioned out. [src: soil_metal_functional_genomics]
+## Effect sizes and descriptive statistics
 
-The report also cautions against over-reading the figure. If project effects account for most of the community COG variance, R² describes how well metals explain the residual variance, not the total. [src: soil_metal_functional_genomics] The unconditional R² for metals alone is not reported and may be substantially lower. The report says it must be reported next to the conditional figure. [src: soil_metal_functional_genomics]
+Spearman ρ effect sizes have not been systematically reported across all 2,355 associations. Many may be statistically significant but biologically small. [src: soil_metal_functional_genomics] A related caution from another report: its variance-partitioning R² values are unadjusted, come from a linear model without permutation testing, and are interpreted descriptively. [src: comprehensive_metal_ecology]
 
-A related limit applies in comprehensive_metal_ecology. Its variance-partitioning R² values are unadjusted linear-model results without permutation testing, and are interpreted descriptively. [src: comprehensive_metal_ecology]
+## Similar confounding in other reports
 
-## Proposed statistical remedies
+- In the BacDive validation, normalizing metal clusters by annotated clusters reduces but does not eliminate genome-size effects, because metal tolerance functions correlate with total metabolic complexity. [src: bacdive_metal_validation] The heavy-metal group has n=10 after matching, at the detection limit for d=1.0, so its effect size is imprecise. [src: bacdive_metal_validation]
+- A separate report on metal cross-resistance found that after matching and collapsing, its BacDive validation had an effective sample size of 20 independent species. It considers this far too small for a meaningful correlation test. [src: metal_cross_resistance]
+- In the PHB (polyhydroxybutyrate)–niche breadth analysis, partial Spearman correlation controlling for genome size left partial rho = -0.047 (p = 0.037). That is a 56.3% reduction in effect size with a sign reversal from raw rho = 0.106, p = 1.77e-06. [src: phb_granule_ecology]
+- In the MicrobeAtlas analysis, genome count alone does not explain away the metal-type effect, and sampling depth contributes modestly (p ≈ 0.07). [src: microbeatlas_metal_ecology]
+- In the pangenome openness report, environment and phylogeny effects come from partial correlations that may not fully disentangle confounded variables. [src: pangenome_openness]
+- In the gene-function analysis, a residual concern at GTDB scale is UniRef-cluster non-independence: UniRef50 clusters within a Pfam family inherit related phylogenetic distributions, so Mann-Whitney tests across UniRefs treat them as iid and inflate the effective N. [src: gene_function_ecological_agora]
+- In pooled HMP2–Franzosa metabolomics, PC1 (principal component 1) explained 79 % of variance and was essentially a cohort batch effect. [src: ibd_phage_targeting]
 
-The report names the partial correlation model as the correct remedy for co-contamination confounding. [src: soil_metal_functional_genomics] The model is COG ~ Cr | Cu + Zn + Pb, meant to separate metal-specific from general responses. [src: soil_metal_functional_genomics] Two further items are pending: an effect size audit of the ρ distribution across 2,355 associations that flags ρ < 0.05 [src: soil_metal_functional_genomics], and reporting the unconditional db-RDA R² with metals only and no project conditioning. [src: soil_metal_functional_genomics] Broader context is in [[concepts/contamination-and-metal-gradients-as-drivers-of-community-functional-potential]].
+## Proposed remedies
+
+The soil report names the NB05 item 3 partial correlation model as the correct remedy for metal co-contamination. That model is COG ~ Cr | Cu + Zn + Pb, intended to separate metal-specific from general responses. Two other pending items are an effect size audit of the ρ distribution across 2,355 associations that flags ρ < 0.05, and reporting the unconditional db-RDA R² for metals only. [src: soil_metal_functional_genomics]
+
+Other reports propose similar fixes. One proposes sequential/partial [[entities/permanova]] to quantify unique environmental variance after controlling for phylogeny and genome size together, instead of testing each predictor independently. [src: prophage_ecology] The ENIGMA contamination report proposes mixed-effects or hierarchical site models with well/location-level random effects, to test whether defense associations persist under richer structure control. [src: enigma_contamination_functional_potential]
 
 ## Open Directions
 
-- Run the partial correlation models for each metal against COGs, controlling for the other co-varying metals. This tests whether associations are metal-specific.
-- Complete the ρ audit, then recompute the count of associations above a minimum effect size. This shows how many of the 2,355 are biologically meaningful.
-- Fit the metals-only db-RDA without project conditioning and report it with the conditional R² = 0.799. Also report how much variance project alone explains.
-- Use a permutation scheme or an FDR method that allows for dependence among tests, and compare its count with the Benjamini-Hochberg count. This quantifies the anti-conservative bias.
-- Permutation-test the variance-partitioning R² values in comprehensive_metal_ecology.
+- Run the partial correlation model for each COG against all four co-varying metals, then recount the associations that survive. This would show how many of the 2,355 are metal-specific.
+- Fit the metals-only db-RDA without project conditioning and report it next to R² = 0.799. This would show how much of the variance is residual after project removal.
+- Report the ρ distribution for all associations, and rerun the FDR correction with a method that allows for correlated tests, such as permutation across metals.
+- Apply partial PERMANOVA and site-level random effects to the other datasets that now test predictors one at a time.

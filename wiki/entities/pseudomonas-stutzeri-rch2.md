@@ -17,7 +17,7 @@ Pseudomonas stutzeri RCH2 (also written PS or psRCH2) is a bacterium in the Fitn
 
 ## Costly+dispensable outlier
 
-The report suggests the outlier status reflects a recent mobile-element invasion or genomic expansion specific to this strain. [src: costly_dispensable_genes] It proposes testing recent phage invasion, IS element expansion, or genomic island acquisition. [src: costly_dispensable_genes] It cautions that the extreme value may reflect strain-specific genomic features rather than a general pattern. [src: costly_dispensable_genes] See [[summaries/costly_dispensable_genes__REPORT]] and [[concepts/gene-loss-and-black-queen-hypothesis-tests]].
+The report suggests the outlier status reflects a recent mobile-element invasion or genomic expansion specific to this strain. It proposes testing recent phage invasion, IS element expansion, or genomic island acquisition. It cautions that the extreme value may reflect strain-specific genomic features rather than a general pattern. [src: costly_dispensable_genes] See [[summaries/costly_dispensable_genes__REPORT]] and [[concepts/gene-loss-and-black-queen-hypothesis-tests]].
 
 ## Copper salt comparison
 
@@ -27,4 +27,4 @@ The cross-salt copper fitness correlation was r=0.439. Within-replicate correlat
 
 This comparison is severely confounded by aerobic versus anaerobic growth. Hundreds of genes differ between these conditions independent of copper. [src: counter_ion_effects]
 
-Chloride-free aerobic CuSO₄ correlated more with NaCl (sodium chloride) (r=0.450) than anaerobic CuCl₂ did (r=0.212). [src: counter_ion_effects] The report reads this as arguing against chloride as the primary confound. It suggests the aerobic/NaCl correlation reflects shared aerobic stress mechanisms. [src: counter_ion_effects] See [[summaries/counter_ion_effects__REPORT]].
+Chloride-free aerobic CuSO₄ correlated more with NaCl (sodium chloride) (r=0.450) than anaerobic CuCl₂ did (r=0.212). The report reads this as arguing against chloride as the primary confound. It suggests the aerobic/NaCl correlation reflects shared aerobic stress mechanisms. [src: counter_ion_effects] See [[summaries/counter_ion_effects__REPORT]].

@@ -9,9 +9,9 @@ Within-species co-occurrence tests in one report (prophage_ecology, notebook NB0
 
 ## Core backbone modules co-occur and co-localize
 
-The report describes the NB03 results as the first large-scale empirical validation of the modular theory of phage evolution (Hendrix et al. 2000) at the pangenome level. [src: prophage_ecology] It reads strong co-occurrence and contig co-localization of packaging (A), lysis (D) and lysogenic regulation (F) genes as showing that these functions are physically linked in prophage elements, not independently distributed annotations. [src: prophage_ecology]
+The report describes the NB03 results as the first large-scale empirical validation of the modular theory of phage evolution (Hendrix et al. 2000) at the pangenome level. It reads strong co-occurrence and contig co-localization of packaging (A), lysis (D) and lysogenic regulation (F) genes as showing that these functions are physically linked in prophage elements, not independently distributed annotations. [src: prophage_ecology]
 
-The test used 15 phylogenetically stratified species, one per phylum, with at most 300 genomes each and 200 null permutations. Of 95 module-species tests, 44 (46.3%) showed significantly higher within-module gene co-occurrence than chance (z > 1.96, one-tailed). [src: prophage_ecology] Mean contig co-localization across all tests was 0.769. [src: prophage_ecology]
+The test used 15 phylogenetically stratified species, one per phylum, with at most 300 genomes each and 200 null permutations. Of 95 module-species tests, 44 (46.3%) showed significantly higher within-module gene co-occurrence than chance (z > 1.96, one-tailed). Mean contig co-localization across all tests was 0.769. [src: prophage_ecology]
 
 | Module | Significant species tests | Mean Z | Mean contig co-localization | Report's reading |
 |---|---|---|---|---|
@@ -25,9 +25,9 @@ The test used 15 phylogenetically stratified species, one per phylum, with at mo
 
 ## Accessory modules behave differently
 
-Integration (E) and anti-defense (G) genes behave differently from the core modules. [src: prophage_ecology] The report therefore supports a two-tier model: a core backbone of packaging, lysis and lysogenic regulation, plus genomically independent integration and anti-defense functions, across 15 phyla. [src: prophage_ecology]
+Integration (E) and anti-defense (G) genes behave differently from the core modules. The report therefore supports a two-tier model: a core backbone of packaging, lysis and lysogenic regulation, plus genomically independent integration and anti-defense functions, across 15 phyla. [src: prophage_ecology]
 
-The report calls the lack of integration co-occurrence biologically expected. It says integrases sit at different genomic insertion sites and many are domesticated remnants. [src: prophage_ecology] It cites Bobay et al. (2014), who showed that domesticated prophage remnants are more common than intact prophages and often keep only integrases. [src: prophage_ecology] See [[concepts/annotation-based-prophage-detection-prevalence-and-domesticated-remnants]].
+The report calls the lack of integration co-occurrence biologically expected. It says integrases sit at different genomic insertion sites and many are domesticated remnants. It cites Bobay et al. (2014), who showed that domesticated prophage remnants are more common than intact prophages and often keep only integrases. [src: prophage_ecology] See [[concepts/annotation-based-prophage-detection-prevalence-and-domesticated-remnants]].
 
 The low anti-defense co-localization (0.281) fits the known clustering of anti-defense and defense systems into "defense islands" apart from the core prophage (Pinilla-Redondo et al. 2020; Rahimian et al. 2026). [src: prophage_ecology] See [[concepts/prophage-anti-defense-genes-and-host-phage-arms-races]].
 

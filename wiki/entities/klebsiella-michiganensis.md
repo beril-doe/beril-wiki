@@ -15,7 +15,7 @@ Klebsiella michiganensis (also K. oxytoca; Fitness Browser code Koxy) is an orga
 
 ## Annotation-gap resolution
 
-Resolution rates ranged from 20% in Bacteroides thetaiotaomicron to 71% in Klebsiella michiganensis. [src: annotation_gap_discovery] See [[entities/bacteroides-thetaiotaomicron]] for the low end. Koxy had 7 total annotation gaps, of which 5 were resolved (71.4%). [src: annotation_gap_discovery] See [[concepts/reference-database-coverage-and-phylogenetic-bias-in-annotation-gap-estimates]] and [[summaries/annotation_gap_discovery__REPORT]].
+Resolution rates ranged from 20% in Bacteroides thetaiotaomicron to 71% in Klebsiella michiganensis. See [[entities/bacteroides-thetaiotaomicron]] for the low end. Koxy had 7 total annotation gaps, of which 5 were resolved (71.4%). [src: annotation_gap_discovery] See [[concepts/reference-database-coverage-and-phylogenetic-bias-in-annotation-gap-estimates]] and [[summaries/annotation_gap_discovery__REPORT]].
 
 ## AMR fitness
 
@@ -23,11 +23,11 @@ The per-organism AMR fitness analysis found 2 organisms significant at FDR (fals
 
 ## Co-fitness and co-inheritance
 
-For Koxy, the module analysis listed 44 modules, 14 (32%) significant, with mean phi 0.079 and null mean 0.040. [src: cofitness_coinheritance] Across 162,160 cofit pairs, mean phi was 0.041 versus 0.038 for random pairs, a delta of +0.003 with two-sided p-value 3.3e-2. [src: cofitness_coinheritance] See [[concepts/co-fitness-as-a-predictor-of-gene-co-inheritance-in-pangenomes]] and [[concepts/conservation-of-cofitness-modules-across-genomes-and-organisms]].
+For Koxy, the module analysis listed 44 modules, 14 (32%) significant, with mean phi 0.079 and null mean 0.040. Across 162,160 cofit pairs, mean phi was 0.041 versus 0.038 for random pairs, a delta of +0.003 with two-sided p-value 3.3e-2. [src: cofitness_coinheritance] See [[concepts/co-fitness-as-a-predictor-of-gene-co-inheritance-in-pangenomes]] and [[concepts/conservation-of-cofitness-modules-across-genomes-and-organisms]].
 
 ## Latent pathways
 
-The latent pathway fraction across Fitness Browser organisms ranged 0–31.6%, with mean 15.0%. It was highest in Pseudomonas syringae strains and Klebsiella michiganensis. [src: metabolic_capability_dependency] See [[concepts/latent-metabolic-capability-versus-fitness-dependency]].
+The latent pathway fraction across Fitness Browser organisms ranged 0–31.6%, with mean 15.0%. It was highest in Pseudomonas syringae strains and Klebsiella michiganensis. [src: metabolic_capability_dependency] See [[concepts/metabolic-capability-versus-fitness-dependency]].
 
 ## Dark genes (listed as K. oxytoca)
 

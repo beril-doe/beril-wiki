@@ -17,25 +17,25 @@ This page covers Bacillota_B, the GTDB phylum-level lineage of anaerobic Firmicu
 
 ## Cohorts compared
 
-The deep-clay anchor has 10 genomes. Mont Terri Opalinus borehole supplies 5 (Desulfosporosinus, BRH-c8a×2, BRH-c4a and one metagenomic Desulfosporosinus). [src: bacillota_b_subsurface_accessory] Mont Terri rock-porewater metagenome assembled genomes (MAGs) supply 3. [src: bacillota_b_subsurface_accessory] The Russian Beyelii Yar borehole supplies 2, Candidatus Desulforudis audaxviator and Ch130 Thermacetogeniaceae. [src: bacillota_b_subsurface_accessory] The anchor is genus-clumped: 3 BRH-c8a, 2 BRH-c4a, 2 Desulfosporosinus, Desulforudis, Ch130 and 1 other. [src: bacillota_b_subsurface_accessory] It includes 3 Desulfosporosinus genomes that contributed to the sporulation ortholog group (OG) signal. [src: bacillota_b_subsurface_accessory]
+The deep-clay anchor has 10 genomes. Mont Terri Opalinus borehole supplies 5 (Desulfosporosinus, BRH-c8a×2, BRH-c4a and one metagenomic Desulfosporosinus). Mont Terri rock-porewater metagenome assembled genomes (MAGs) supply 3. The Russian Beyelii Yar borehole supplies 2, Candidatus Desulforudis audaxviator and Ch130 Thermacetogeniaceae. The anchor is genus-clumped: 3 BRH-c8a, 2 BRH-c4a, 2 Desulfosporosinus, Desulforudis, Ch130 and 1 other. It includes 3 Desulfosporosinus genomes that contributed to the sporulation ortholog group (OG) signal. [src: bacillota_b_subsurface_accessory]
 
 The soil baseline has 62 phylum-matched soil/sediment genomes. These are Syntrophomonadales 29, Desulfitobacteriales 16, Moorellales 6, Thermacetogeniales 4, Ammonifexales 2, Carboxydocellales 2, Desulfotomaculales 1, Heliobacteriales 1 and Thermincolales 1. [src: bacillota_b_subsurface_accessory]
 
 ## Genome size
 
-Deep-clay Bacillota_B genomes are significantly larger than soil-baseline genomes. The mean difference is 35%, and deep-clay genomes carry about 25% more eggNOG OGs per genome. This rejected hypothesis H2, which predicted the opposite direction. [src: bacillota_b_subsurface_accessory] Mean genome size was 4,110,038 bp in the anchor (n=10) and 3,046,124 bp in the baseline (n=62), with Cohen's d +1.39 and Mann–Whitney p 0.025. [src: bacillota_b_subsurface_accessory]
+Deep-clay Bacillota_B genomes are significantly larger than soil-baseline genomes. The mean difference is 35%, and deep-clay genomes carry about 25% more eggNOG OGs per genome. This rejected hypothesis H2, which predicted the opposite direction. Mean genome size was 4,110,038 bp in the anchor (n=10) and 3,046,124 bp in the baseline (n=62), with Cohen's d +1.39 and Mann–Whitney p 0.025. [src: bacillota_b_subsurface_accessory]
 
 The central digest reports a CheckM-rescaled version of the same comparison. Genome size is 4.3 Mbp in the anchor and 3.2 Mbp in the baseline (Cohen's d = +1.37, Mann–Whitney p=0.013), and the anchor is 35% larger. [src: discoveries]
 
 ## Gene content within the phylum
 
-Phylogenetic control removes most of the apparent clay enrichment. Wood–Ljungdahl carriage does not differ between deep clay and baseline isolates (5/5 vs 15/19, p=0.54). [src: clay_confined_subsurface, discoveries] [NiFe]-hydrogenase carriage does not differ either (5/5 vs 14/19, p=0.54). [src: clay_confined_subsurface, discoveries] These markers track the Bacillota_B lineage, not deep-clay habitat. [src: clay_confined_subsurface]
+Phylogenetic control removes most of the apparent clay enrichment. Wood–Ljungdahl carriage does not differ between deep clay and baseline isolates (5/5 vs 15/19, p=0.54). [NiFe]-hydrogenase carriage does not differ either (5/5 vs 14/19, p=0.54). [src: clay_confined_subsurface, discoveries] These markers track the Bacillota_B lineage, not deep-clay habitat. [src: clay_confined_subsurface]
 
 Only dissimilatory sulfate reduction (dsrAB-aprAB-sat) survives. Five of 5 deep Bacillota_B isolates carry it, against 4/19 soil-baseline isolates (OR=∞, p=0.003, p_BH=0.04). OR is the odds ratio. [src: clay_confined_subsurface, discoveries] The report notes that the "n=5 vs 19" structure may hide differences among Desulfosporosinus, BRH-c8a and BRH-c4a. [src: clay_confined_subsurface]
 
 The report reads the cohort-level depth signal as oversampling. Sampling clay-confined habitats over-samples Bacillota_B Desulfotomaculales and Desulfitobacteriales, which already carry the toolkit. It does not read the signal as a habitat-specific broader toolkit. [src: clay_confined_subsurface]
 
-GapMind pathway completeness within Bacillota_B is not significantly higher in deep clay. The anchor_deep mean is 16.5 against 16.8 for baseline (p=0.07, d=−0.13). [src: clay_confined_subsurface] The underlying table gives n_a=4, n_b=19, means 16.50 and 16.79, and p=0.073. [src: clay_confined_subsurface]
+GapMind pathway completeness within Bacillota_B is not significantly higher in deep clay. The anchor_deep mean is 16.5 against 16.8 for baseline (p=0.07, d=−0.13). The underlying table gives n_a=4, n_b=19, means 16.50 and 16.79, and p=0.073. [src: clay_confined_subsurface]
 
 ## Caveats
 

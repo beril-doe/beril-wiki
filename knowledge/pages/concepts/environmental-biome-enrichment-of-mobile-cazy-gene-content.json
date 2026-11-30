@@ -1,30 +1,16 @@
 {
  "sections": {
-  "biome-level-enrichment": {
+  "biome-enrichment-of-t4ss-cazy-co-occurrence": {
    "claims": {
+    "t4ss_cazy_environmental_hgt:n13": "edit",
     "t4ss_cazy_environmental_hgt:n5": "edit",
     "t4ss_cazy_environmental_hgt:n6": "edit",
     "t4ss_cazy_environmental_hgt:n7": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "caveats": {
-   "claims": {
-    "t4ss_cazy_environmental_hgt:n0": "edit",
-    "t4ss_cazy_environmental_hgt:n18": "edit",
-    "t4ss_cazy_environmental_hgt:n39": "edit",
-    "t4ss_cazy_environmental_hgt:n41": "edit",
-    "t4ss_cazy_environmental_hgt:n42": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -32,29 +18,49 @@
    "claims": {
     "t4ss_cazy_environmental_hgt:n0": "edit",
     "t4ss_cazy_environmental_hgt:n13": "edit",
-    "t4ss_cazy_environmental_hgt:n39": "edit",
-    "t4ss_cazy_environmental_hgt:n41": "edit",
     "t4ss_cazy_environmental_hgt:n5": "edit",
     "t4ss_cazy_environmental_hgt:n6": "edit",
     "t4ss_cazy_environmental_hgt:n7": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "robustness": {
+  "limits-on-robustness": {
    "claims": {
-    "t4ss_cazy_environmental_hgt:n13": "edit",
+    "ecotype_analysis:n9": "edit",
+    "microbeatlas_metal_ecology:n419": "edit",
+    "plant_microbiome_ecotypes:n538": "edit",
+    "soil_frontier_genomics:n36": "edit",
+    "t4ss_cazy_environmental_hgt:n0": "edit",
+    "t4ss_cazy_environmental_hgt:n18": "edit",
     "t4ss_cazy_environmental_hgt:n39": "edit",
-    "t4ss_cazy_environmental_hgt:n41": "edit"
+    "t4ss_cazy_environmental_hgt:n41": "edit",
+    "t4ss_cazy_environmental_hgt:n42": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "related-biome-patterns-in-other-reports": {
+   "claims": {
+    "cazyme_pangenome_ecology:n1": "edit",
+    "cazyme_pangenome_ecology:n3": "edit",
+    "cazyme_pangenome_ecology:n4": "edit",
+    "cazyme_pangenome_ecology:n74": "edit",
+    "plant_microbiome_ecotypes:n119": "edit",
+    "plant_microbiome_ecotypes:n520": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

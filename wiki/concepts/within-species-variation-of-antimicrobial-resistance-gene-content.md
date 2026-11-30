@@ -1,11 +1,11 @@
 ---
 type: "Concept"
 description: "How AMR gene prevalence is distributed across strains within a species (fixed, variable, rare), how it relates to pangenome class and openness, and where it stops: not co-occurrence or phylogeny."
-sources: ["summaries/amr_environmental_resistome__REPORT.md", "summaries/amr_pangenome_atlas__REPORT.md", "summaries/amr_strain_variation__REPORT.md", "summaries/discoveries.md"]
+sources: ["summaries/amr_environmental_resistome__REPORT.md", "summaries/amr_fitness_cost__REPORT.md", "summaries/amr_pangenome_atlas__REPORT.md", "summaries/amr_strain_variation__REPORT.md", "summaries/discoveries.md", "summaries/gene_function_ecological_agora__REPORT.md", "summaries/pangenome_openness__REPORT.md"]
 ---
 # Within-species variation of antimicrobial resistance gene content
 
-Within a bacterial species, most antimicrobial resistance (AMR) genes are not shared by all strains. In the amr_strain_variation analysis of 1,305 species and 180,025 genomes, about half of AMR gene-species occurrences are rare, and few are fixed. [src: amr_strain_variation] The atlas conservation class predicts this within-species prevalence well, but the evidence here does not show which genes co-occur or how they follow phylogeny. The central figures come from one report, repeated in the discoveries digest. [src: discoveries]
+Within a species, most antimicrobial resistance (AMR) gene occurrences are rare or variable across strains, and few are fixed. The main evidence is one survey of 1,305 species and 180,025 genomes. Its prevalence classes line up with the atlas pangenome classes (core, auxiliary, singleton). [src: amr_strain_variation] This page covers prevalence across strains and its link to pangenome class and openness. It does not cover co-occurrence or phylogeny; see [[concepts/resistance-islands-and-co-occurrence-of-amr-genes]] and [[concepts/phylogenetic-signal-of-gene-content-and-traits]].
 
 ## Literature Context
 
@@ -17,58 +17,54 @@ The corpus's central findings are consistent with this literature. These are the
 
 The Salmonella and Morganella papers suggest that lineage or genospecies structure may shape resistance content. This supports the hub's caution that prevalence alone does not capture phylogeny or co-occurrence.
 
-## Distribution of prevalence classes
+## Distribution of prevalence within species
 
-Most AMR gene-species occurrences are rare or variable. 51.3% are rare (present in <=5% of strains), 41.3% are variable (5-95%), and only 7.5% are fixed (>=95%). [src: amr_strain_variation] The central digest repeats these figures. [src: discoveries] The report concludes that over 90% of occurrences are variable or rare. [src: amr_strain_variation] It also states that 51% of AMR genes are rare within any given species. [src: amr_strain_variation] The analysis covers 37,444 AMR gene-species records. [src: amr_strain_variation]
+Across 1,305 species and 180,025 genomes, 51.3% of AMR gene-species occurrences are rare (present in <=5% of strains), 41.3% are variable (5-95%), and only 7.5% are fixed (>=95%). [src: amr_strain_variation, discoveries] The analysis includes 37,444 AMR gene-species records. The report concludes that over 90% of occurrences are variable or rare. The median within-species variability index is 0.526, which the report reads as over half of a species' AMR genes falling in the variable zone. [src: amr_strain_variation] The median pairwise Jaccard distance between strains is 0.435, so strains in a species share less than 60% of their AMR repertoire. [src: amr_strain_variation, discoveries]
 
-The median variability index is 0.526, which the report reads as over half of a species' AMR genes falling in the variable zone. [src: amr_strain_variation] The median pairwise Jaccard distance between strains is 0.435. The report reads this as strains of a species sharing less than 60% of their AMR repertoire. [src: amr_strain_variation, discoveries]
+Median variability index by phylum (number of species):
 
-Median variability index differs modestly between phyla:
+| Phylum | Median index | Species |
+|---|---|---|
+| Bacillota | 0.487 | 248 [src: amr_strain_variation] |
+| Bacillota_C | 0.500 | 21 [src: amr_strain_variation] |
+| Bacteroidota | 0.509 | 100 [src: amr_strain_variation] |
+| Pseudomonadota | 0.533 | 591 [src: amr_strain_variation] |
+| Actinomycetota | 0.533 | 133 [src: amr_strain_variation] |
+| Bacillota_A | 0.600 | 184 [src: amr_strain_variation] |
 
-- Bacillota: 0.487 across 248 species. [src: amr_strain_variation]
-- Bacillota_C: 0.500 across 21 species. [src: amr_strain_variation]
-- Bacteroidota: 0.509 across 100 species. [src: amr_strain_variation]
-- Pseudomonadota: 0.533 across 591 species. [src: amr_strain_variation]
-- Actinomycetota: 0.533 across 133 species. [src: amr_strain_variation]
-- Bacillota_A: 0.600 across 184 species. [src: amr_strain_variation]
+The report concludes that variable repertoires are general features of bacterial AMR biology, not limited to well-studied clinical species. It claims to be the first simultaneous quantification across more than 1,300 species. [src: amr_strain_variation]
 
 ## Relation to pangenome class
 
-Atlas conservation class tracks within-species prevalence. This is the report's validation of the classification at strain resolution. [src: amr_strain_variation] See also [[concepts/core-versus-accessory-partitioning-of-gene-functions-and-trait-genes]].
+Atlas conservation class is associated with within-species prevalence. The report reads this as validating the atlas classification at strain resolution. Core AMR genes are 77.3% fixed, 22.7% variable and 0.0% rare. Auxiliary genes are 0.0% fixed, 57.3% variable and 42.7% rare. Singletons are 0.0% fixed, 21.3% variable and 78.7% rare. [src: amr_strain_variation] The discoveries digest restates the 77% fixed and 79% rare figures. [src: discoveries]
 
-- Core AMR genes: 77.3% fixed, 22.7% variable, 0.0% rare. [src: amr_strain_variation]
-- Auxiliary genes: 0.0% fixed, 57.3% variable, 42.7% rare. [src: amr_strain_variation]
-- Singleton genes: 0.0% fixed, 21.3% variable, 78.7% rare. [src: amr_strain_variation]
+Per-species counts show the same skew toward accessory clusters. Of 1,115 AMR clusters in *Klebsiella pneumoniae*, only 7 are core. [src: amr_environmental_resistome] The other species counts, as core versus accessory clusters:
 
-The digest summarises this as core genes 77% fixed and singletons 79% rare. [src: discoveries]
+| Species | Core | Accessory |
+|---|---|---|
+| *S. aureus* | 9 | 633 (99%) [src: amr_environmental_resistome] |
+| *S. enterica* | 11 | 825 (99%) [src: amr_environmental_resistome] |
+| *S. pneumoniae* | 1 | 58 (98%) [src: amr_environmental_resistome] |
+| *M. tuberculosis* | 4 | 40 (91%) [src: amr_environmental_resistome] |
 
-The species-level counts in amr_environmental_resistome show the same pattern. Almost all AMR clusters are accessory:
+The report interprets intrinsic genes (ampC, emhABC, rox) as vertically inherited core residents present in >95% of genomes. It describes acquired genes (blaTEM, tet cassettes, ant(2'')-Ia) as fully accessory, often 0% core, and appearing as singletons or in a minority of genomes. [src: amr_pangenome_atlas] See [[concepts/intrinsic-versus-acquired-resistance-gene-conservation]].
 
-- K. pneumoniae: 13,637 genomes, 1,115 AMR clusters, 7 core, 1,108 accessory (99%). [src: amr_environmental_resistome]
-- S. aureus: 13,274 genomes, 642 AMR clusters, 9 core, 633 accessory (99%). [src: amr_environmental_resistome]
-- S. enterica: 10,097 genomes, 836 AMR clusters, 11 core, 825 accessory (99%). [src: amr_environmental_resistome]
-- S. pneumoniae: 7,944 genomes, 59 AMR clusters, 1 core, 58 accessory (98%). [src: amr_environmental_resistome]
-- M. tuberculosis: 6,673 genomes, 44 AMR clusters, 4 core, 40 accessory (91%). [src: amr_environmental_resistome]
+The fitness-cost report suggests that conservation reflects how and when genes were acquired rather than cost, since core and accessory costs do not differ. It suggests retention forces differ from metabolic-cost forces. [src: amr_fitness_cost]
 
-The report says nearly the whole *K. pneumoniae* resistome is accessory. [src: amr_environmental_resistome] See [[entities/klebsiella-pneumoniae]]. The amr_pangenome_atlas report interprets intrinsic genes (ampC beta-lactamases, emhABC efflux, rox rifampin monooxygenases) as core residents present in >95% of genomes within a species. [src: amr_pangenome_atlas] It describes acquired genes (blaTEM, tet cassettes, ant(2'')-Ia) as fully accessory, often 0% core, appearing as singletons or in a minority of genomes. [src: amr_pangenome_atlas] See [[concepts/intrinsic-versus-acquired-resistance-gene-conservation]].
+## Relation to pangenome openness
 
-## Pangenome openness
+AMR variability weakly anti-correlates with pangenome openness (Spearman rho = -0.193, p = 2.2e-12). [src: amr_strain_variation, discoveries] The result was unexpected. [src: discoveries] The report proposes, as a hypothesis, that open-pangenome species accumulate rare or singleton AMR genes below the 5% threshold, which deflates the index. [src: amr_strain_variation, discoveries] A separate report finds a null result for openness and the ecological versus phylogenetic drivers of gene-content variability. It suggests openness describes variability but does not predict its drivers. [src: pangenome_openness] Another report treats between-species KO (KEGG ortholog) turnover and pangenome openness as independent phenomena. [src: gene_function_ecological_agora]
 
-AMR variability weakly anti-correlates with pangenome openness (Spearman rho = -0.193, p = 2.2e-12). The digest calls this unexpected. [src: amr_strain_variation, discoveries] The report proposes, as a hypothesis, that open-pangenome species accumulate more rare or singleton AMR genes below the 5% threshold. That would deflate an index that measures the 5-95% zone. [src: amr_strain_variation, discoveries] See [[concepts/pangenome-openness-and-its-correlates]].
+## Limits
 
-## Where the picture stops
-
-This page covers prevalence only. The report states that the variation is organised into co-inherited resistance islands, tracks phylogenetic structure, and in some species forms ecotypes. [src: amr_strain_variation] It finds distinct AMR subtypes in 19.5% of species. [src: amr_strain_variation] Those results are outside this page's scope. See [[concepts/amr-ecotypes-and-environmental-association]]. The report also claims the patterns are general bacterial features, not limited to well-studied clinical species. [src: amr_strain_variation] It claims to be the first systematic simultaneous quantification across >1,300 species. [src: amr_strain_variation]
-
-Caveats limit these numbers:
-- Some singleton AMR clusters may be annotation artifacts rather than true species-specific genes. [src: amr_pangenome_atlas]
-- Sparsely annotated (1-source) clusters are enriched for singletons (55.4% vs 34.6%). [src: amr_pangenome_atlas]
-- Identification relies on the AMRFinderPlus database, so novel mechanisms absent from it are missed. [src: amr_strain_variation] See [[entities/amrfinderplus]].
-- Several species above are dominated by clinical isolates: K. pneumoniae Clinical (80%), S. aureus Clinical (85%), S. pneumoniae Clinical (99.6%), M. tuberculosis Clinical (98%). [src: amr_environmental_resistome]
+- Some singleton AMR clusters may be annotation artifacts rather than true species-specific genes. [src: amr_pangenome_atlas] Sparsely annotated (1-source) clusters are enriched for singletons (55.4% vs 34.6%). [src: amr_pangenome_atlas]
+- Identification relies on the AMRFinderPlus database, so novel mechanisms are missed. [src: amr_strain_variation]
+- The report finds distinct AMR subtypes in 19.5% of species. [src: amr_strain_variation] Its claim that variation is structured by resistance islands, phylogeny and ecotypes is outside this page's scope. [src: amr_strain_variation]
+- The report also states that 51% of AMR genes are rare within any given species. [src: amr_strain_variation]
 
 ## Open Directions
 
-- Test the openness hypothesis by recomputing variability after removing genes below the 5% threshold, or by using a fixed-size genome subsample per species. This would show whether rare-gene accumulation causes the negative correlation.
-- Re-estimate rare-class fractions after excluding singleton clusters supported by one annotation source. This would show how much of the 51.3% rare share is annotation artifact.
-- Compare prevalence-class fractions within the clinically dominated species against less-sampled species. This would separate biology from sampling skew.
-- Add a validation set of resistance mechanisms missing from AMRFinderPlus to estimate how much variation goes undetected.
+- Test the deflation hypothesis by recomputing the variability index with thresholds other than 5%, or on rarefied genome counts, to see whether the openness correlation survives.
+- Re-run the prevalence classes after excluding singleton clusters supported by one annotation source, to measure how much annotation artifacts inflate the rare class.
+- Compare variability indices within a phylum against genome sampling depth per species, to see whether Bacillota_A's higher median reflects biology or sampling.
+- Check whether the 0.0% rare share of core genes holds in species with few genomes.

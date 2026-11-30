@@ -10,8 +10,12 @@
 {"claim": "clay_confined_subsurface:n101", "page": "entities/brh-c8a-peptococcaceae-c8a", "by": "propose"}
 {"claim": "clay_confined_subsurface:n101", "page": "entities/desulfosporosinus", "by": "propose"}
 {"claim": "clay_confined_subsurface:n102", "page": "concepts/biosynthetic-self-sufficiency-as-a-deep-subsurface-adaptation", "by": "propose"}
+{"claim": "clay_confined_subsurface:n102", "page": "concepts/genome-type-and-sampling-bias-in-metagenome-assembled-genome-surveys", "by": "gather"}
+{"claim": "clay_confined_subsurface:n102", "page": "concepts/small-cohort-and-phylogenetic-confounding-in-lineage-level-comparisons", "by": "gather"}
+{"claim": "clay_confined_subsurface:n102", "page": "concepts/small-sample-limits-in-community-amplicon-statistics", "by": "gather"}
 {"claim": "clay_confined_subsurface:n103", "page": "concepts/adversarial-review-pre-registration-and-multiple-testing-discipline", "by": "route"}
 {"claim": "clay_confined_subsurface:n103", "page": "concepts/biosynthetic-self-sufficiency-as-a-deep-subsurface-adaptation", "by": "propose"}
+{"claim": "clay_confined_subsurface:n104", "page": "concepts/accessory-gene-content-enrichment-in-subsurface-lineages-relative-to-soil-congeners", "by": "gather"}
 {"claim": "clay_confined_subsurface:n104", "page": "concepts/cultivation-bias-toward-porewater-versus-rock-attached-subsurface-communities", "by": "propose"}
 {"claim": "clay_confined_subsurface:n105", "page": "concepts/cultivation-bias-in-genome-collections-versus-uncultivated-lineages", "by": "route"}
 {"claim": "clay_confined_subsurface:n105", "page": "concepts/cultivation-bias-toward-porewater-versus-rock-attached-subsurface-communities", "by": "propose"}
@@ -26,8 +30,13 @@
 {"claim": "clay_confined_subsurface:n109", "page": "concepts/reliability-and-coverage-limits-of-gapmind-pathway-predictions", "by": "route"}
 {"claim": "clay_confined_subsurface:n109", "page": "entities/gapmind", "by": "propose"}
 {"claim": "clay_confined_subsurface:n11", "page": "concepts/limits-of-keyword-and-marker-based-functional-annotation", "by": "route"}
+{"claim": "clay_confined_subsurface:n11", "page": "concepts/pathway-completeness-inference-from-ko-annotations-and-pleiotropic-enzymes", "by": "gather"}
+{"claim": "clay_confined_subsurface:n11", "page": "concepts/reannotation-lag-versus-genuinely-unannotatable-dark-genes", "by": "gather"}
 {"claim": "clay_confined_subsurface:n11", "page": "concepts/reliability-of-kegg-ortholog-markers-for-multi-heme-cytochrome-iron-reduction", "by": "propose"}
 {"claim": "clay_confined_subsurface:n110", "page": "concepts/biosynthetic-self-sufficiency-as-a-deep-subsurface-adaptation", "by": "propose"}
+{"claim": "clay_confined_subsurface:n111", "page": "concepts/annotation-coverage-and-annotation-density-bias-in-functional-enrichment", "by": "gather"}
+{"claim": "clay_confined_subsurface:n111", "page": "concepts/annotation-source-disagreement-and-coverage", "by": "gather"}
+{"claim": "clay_confined_subsurface:n111", "page": "concepts/pathway-completeness-inference-from-ko-annotations-and-pleiotropic-enzymes", "by": "gather"}
 {"claim": "clay_confined_subsurface:n111", "page": "concepts/phylum-level-confounding-of-habitat-specific-anaerobic-gene-content", "by": "propose"}
 {"claim": "clay_confined_subsurface:n111", "page": "entities/kbase-ke-pangenome", "by": "propose"}
 {"claim": "clay_confined_subsurface:n112", "page": "entities/kbase-ke-pangenome", "by": "propose"}
@@ -73,6 +82,7 @@
 {"claim": "clay_confined_subsurface:n21", "page": "concepts/cultivation-bias-toward-porewater-versus-rock-attached-subsurface-communities", "by": "propose"}
 {"claim": "clay_confined_subsurface:n21", "page": "concepts/porewater-bias-as-a-general-signature-of-cultivation-based-subsurface-collections", "by": "route"}
 {"claim": "clay_confined_subsurface:n21", "page": "entities/mont-terri-opalinus-clay", "by": "propose"}
+{"claim": "clay_confined_subsurface:n23", "page": "concepts/accessory-gene-content-enrichment-in-subsurface-lineages-relative-to-soil-congeners", "by": "gather"}
 {"claim": "clay_confined_subsurface:n23", "page": "concepts/phylum-level-confounding-of-habitat-specific-anaerobic-gene-content", "by": "propose"}
 {"claim": "clay_confined_subsurface:n24", "page": "concepts/phylum-level-confounding-of-habitat-specific-anaerobic-gene-content", "by": "propose"}
 {"claim": "clay_confined_subsurface:n24", "page": "entities/fisher-s-exact-test-with-benjamini-hochberg-fdr", "by": "propose"}
@@ -98,6 +108,8 @@
 {"claim": "clay_confined_subsurface:n31", "page": "concepts/phylum-level-confounding-of-habitat-specific-anaerobic-gene-content", "by": "propose"}
 {"claim": "clay_confined_subsurface:n31", "page": "entities/bacillota-b", "by": "propose"}
 {"claim": "clay_confined_subsurface:n31", "page": "entities/dissimilatory-sulfate-reduction-pathway", "by": "propose"}
+{"claim": "clay_confined_subsurface:n32", "page": "concepts/clay-content-as-a-protective-modifier-of-soil-microbial-functional-potential", "by": "gather"}
+{"claim": "clay_confined_subsurface:n32", "page": "concepts/habitat-and-soil-chemistry-structuring-of-metagenomic-functional-gene-content", "by": "gather"}
 {"claim": "clay_confined_subsurface:n32", "page": "concepts/phylum-level-confounding-of-habitat-specific-anaerobic-gene-content", "by": "propose"}
 {"claim": "clay_confined_subsurface:n32", "page": "entities/bacillota-b", "by": "route"}
 {"claim": "clay_confined_subsurface:n34", "page": "concepts/biosynthetic-self-sufficiency-as-a-deep-subsurface-adaptation", "by": "propose"}
@@ -215,6 +227,7 @@
 {"claim": "clay_confined_subsurface:n85", "page": "entities/desulfosporosinus", "by": "propose"}
 {"claim": "clay_confined_subsurface:n86", "page": "concepts/cultivation-bias-toward-porewater-versus-rock-attached-subsurface-communities", "by": "propose"}
 {"claim": "clay_confined_subsurface:n86", "page": "entities/mitzscherling-et-al-2023-rock-attached-community-profile", "by": "propose"}
+{"claim": "clay_confined_subsurface:n87", "page": "concepts/attached-versus-planktonic-communities-in-groundwater-and-sediment", "by": "gather"}
 {"claim": "clay_confined_subsurface:n87", "page": "concepts/cultivation-bias-toward-porewater-versus-rock-attached-subsurface-communities", "by": "propose"}
 {"claim": "clay_confined_subsurface:n87", "page": "entities/mitzscherling-et-al-2023-rock-attached-community-profile", "by": "route"}
 {"claim": "clay_confined_subsurface:n88", "page": "concepts/cultivation-bias-toward-porewater-versus-rock-attached-subsurface-communities", "by": "propose"}
@@ -223,6 +236,10 @@
 {"claim": "clay_confined_subsurface:n9", "page": "concepts/adversarial-review-pre-registration-and-multiple-testing-discipline", "by": "route"}
 {"claim": "clay_confined_subsurface:n9", "page": "concepts/iron-and-sulfate-reduction-signatures-in-clay-subsurface-porewater-versus-rock-attached-communities", "by": "route"}
 {"claim": "clay_confined_subsurface:n9", "page": "concepts/reliability-of-kegg-ortholog-markers-for-multi-heme-cytochrome-iron-reduction", "by": "propose"}
+{"claim": "clay_confined_subsurface:n90", "page": "concepts/accessory-gene-content-enrichment-in-subsurface-lineages-relative-to-soil-congeners", "by": "gather"}
+{"claim": "clay_confined_subsurface:n90", "page": "concepts/clay-content-as-a-protective-modifier-of-soil-microbial-functional-potential", "by": "gather"}
+{"claim": "clay_confined_subsurface:n90", "page": "concepts/environmental-specificity-of-prophage-terminase-lineages", "by": "gather"}
+{"claim": "clay_confined_subsurface:n90", "page": "concepts/habitat-and-soil-chemistry-structuring-of-metagenomic-functional-gene-content", "by": "gather"}
 {"claim": "clay_confined_subsurface:n90", "page": "concepts/phylum-level-confounding-of-habitat-specific-anaerobic-gene-content", "by": "propose"}
 {"claim": "clay_confined_subsurface:n91", "page": "concepts/biosynthetic-self-sufficiency-as-a-deep-subsurface-adaptation", "by": "propose"}
 {"claim": "clay_confined_subsurface:n91", "page": "concepts/genome-streamlining-and-genome-size-in-ecological-specialists", "by": "route"}
@@ -230,7 +247,9 @@
 {"claim": "clay_confined_subsurface:n92", "page": "concepts/genome-streamlining-and-genome-size-in-ecological-specialists", "by": "route"}
 {"claim": "clay_confined_subsurface:n93", "page": "concepts/biosynthetic-self-sufficiency-as-a-deep-subsurface-adaptation", "by": "propose"}
 {"claim": "clay_confined_subsurface:n93", "page": "entities/candidatus-desulforudis-audaxviator", "by": "propose"}
+{"claim": "clay_confined_subsurface:n94", "page": "concepts/attached-versus-planktonic-communities-in-groundwater-and-sediment", "by": "gather"}
 {"claim": "clay_confined_subsurface:n94", "page": "concepts/cultivation-bias-toward-porewater-versus-rock-attached-subsurface-communities", "by": "propose"}
+{"claim": "clay_confined_subsurface:n95", "page": "concepts/attached-versus-planktonic-communities-in-groundwater-and-sediment", "by": "gather"}
 {"claim": "clay_confined_subsurface:n95", "page": "concepts/cultivation-bias-toward-porewater-versus-rock-attached-subsurface-communities", "by": "propose"}
 {"claim": "clay_confined_subsurface:n95", "page": "concepts/porewater-bias-as-a-general-signature-of-cultivation-based-subsurface-collections", "by": "route"}
 {"claim": "clay_confined_subsurface:n96", "page": "concepts/cultivation-bias-toward-porewater-versus-rock-attached-subsurface-communities", "by": "propose"}
@@ -238,4 +257,5 @@
 {"claim": "clay_confined_subsurface:n97", "page": "concepts/phylum-level-confounding-of-habitat-specific-anaerobic-gene-content", "by": "propose"}
 {"claim": "clay_confined_subsurface:n98", "page": "concepts/phylum-level-confounding-of-habitat-specific-anaerobic-gene-content", "by": "propose"}
 {"claim": "clay_confined_subsurface:n98", "page": "entities/bacillota-b", "by": "route"}
+{"claim": "clay_confined_subsurface:n99", "page": "concepts/phylogenetic-confounding-of-environment-amr-associations", "by": "gather"}
 {"claim": "clay_confined_subsurface:n99", "page": "concepts/phylum-level-confounding-of-habitat-specific-anaerobic-gene-content", "by": "propose"}

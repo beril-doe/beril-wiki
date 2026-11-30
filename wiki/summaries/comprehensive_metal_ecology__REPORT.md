@@ -6,83 +6,211 @@ full_text: "sources/comprehensive_metal_ecology__REPORT.md"
 ---
 # Metal-Gene Density Predicts Ecological Niche Breadth in Prokaryotes
 
-This page summarises the project "Metal-Gene Density Predicts Ecological Niche Breadth in Prokaryotes". The report asks whether genera that carry more metal-related genes occupy narrower ecological niches. Its main answer is yes for bacteria: higher metal-gene density goes with narrower niche breadth, though the effect is small. The statistical evidence is strong (a phylogenetically controlled test across 1,574 genera). Specificity to metal genes is not demonstrated, because the pre-specified housekeeping control gene sets also showed significant negative associations. [src: comprehensive_metal_ecology]
+This report asks whether bacteria that carry more metal genes per megabase (Mb) occupy narrower ecological niches. Its main answer is yes, but the effect is small. In 1,574 bacterial genera, per-Mb metal-gene density was negatively associated with standardised Levins' niche breadth (β = −0.021, p = 2.1×10⁻⁸, r² = 0.046). The archaeal replication has the same sign but is not significant (n = 95, β = −0.014, p = 0.119). Several analyses are labelled exploratory in the claims below. [src: comprehensive_metal_ecology]
 
 ## Key Findings
 
-### Main association and its robustness
+### A small, robust negative association that is not specific to metal genes
 
-Across 1,574 bacterial genera matched between the GTDB phylogeny and global MGnify MAG data, per-Mb Tier 1+2 metal-gene KO (KEGG ortholog) density was negatively associated with standardised Levins' niche breadth: β = −0.021, SE = 0.0037, t = −5.63, p = 2.1×10⁻⁸, FDR joint p = 6.4×10⁻⁸, Pagel's λ = 0.757, ΔAIC = −29.4, r² = 0.046. [src: comprehensive_metal_ecology] The functional-landscape table lists this reference as 140 KOs across 1,574 genera. [src: comprehensive_metal_ecology] See [[concepts/metal-gene-density-and-ecological-niche-breadth]] and [[entities/levins-niche-breadth]].
+The primary bacterial association survives the confounder checks and most sensitivity analyses. Genome size is the only covariate that attenuated it substantially (46.7%, below the pre-specified 50% threshold; the association survives at p = 0.006). Isolation source attenuated it by 14.5%. Adding latitude amplified the coefficient (0.021 → 0.031). The report reads this as removing a between-latitude composition effect. [src: comprehensive_metal_ecology]
 
-The signal survived several checks, so it is not tied to one confounder or one estimate:
-- Adding dominant biome as a covariate changed the coefficient magnitude from 0.021 to 0.020, a 5.8% attenuation with p <10⁻⁴, classed as robust. [src: comprehensive_metal_ecology]
-- Adding MAG contamination gave β(density) = −0.023 (p = 5.4×10⁻⁸), with <1.2% change in β. [src: comprehensive_metal_ecology]
-- Bootstrap mean niche breadth correlated almost perfectly with the original genus estimate (Pearson r = 0.99869; max |Δ| per genus = 0.064). [src: comprehensive_metal_ecology]
-- Restricting to ≥20 MicrobeAtlas samples gave n = 1,570 genera, β = −0.021, SE = 0.00368, p = 1.69×10⁻⁸. [src: comprehensive_metal_ecology]
-- The report reads agreement between the independent EMP (Earth Microbiome Project) and MicrobeAtlas niche metrics as showing that MicrobeAtlas B_std captures genuine ecological breadth. [src: comprehensive_metal_ecology]
-- The soil-specialist result is described as consistent with the predecessor project's MicrobeAtlas association (β = −0.023, n = 603, p = 0.0002). [src: comprehensive_metal_ecology]
+The effect is small and the report says breadth is multidimensionally determined. The report also shows the signal is not unique to metal genes. Pre-specified housekeeping "negative controls" were themselves significantly negative, which the report reads as a pervasive genome-streamlining baseline. In the 19-category functional landscape, 14 categories were significantly negative, and the metal-gene signal ranked 11th. A coreness-matched permutation did not single out the metal-gene set (emp_p = 0.298). A predictor permutation did separate it from zero, at 7.14 SD below the null mean. The report therefore argues that the appropriate null is the housekeeping β, not zero. Five non-metal categories show no association and serve as true-negative controls. [src: comprehensive_metal_ecology] See [[concepts/genome-streamlining-and-genome-size-in-ecological-specialists]] and [[concepts/robustness-and-replication-of-niche-breadth-associations]].
 
-The report reads latitude control as removing a between-latitude composition effect and revealing a stronger within-latitude association. [src: comprehensive_metal_ecology] See [[concepts/robustness-and-replication-of-niche-breadth-associations]].
+### Replication is weak outside the primary dataset
 
-### Replication limits
+The Australian replications are mixed. The Australia-only NGSA replication P3 is near zero (β = −0.002, p = 0.755). P4, the soil-metal-concentration analysis, is classed only as a partial replication. The P5 AusMicrobiome result is not independent, because its 482 genera are a subset of P1 and it uses the same predictor. The independent Earth Microbiome Project (EMP) niche metric gives a similar effect size (β = −0.019) that is not significant (p = 0.099, n = 539). Within-phylum results are consistent: Proteobacteria are significant after FDR correction (q = 0.00018). [src: comprehensive_metal_ecology]
 
-Replications are weaker than the primary test. The archaeal replication is directionally consistent but non-significant, which the report attributes to low power at n = 95 and a small effect size. [src: comprehensive_metal_ecology] The distinct-biome-count metric gave a concordant but non-significant trend (ρ = +0.044, p = 0.165). [src: comprehensive_metal_ecology] Within Firmicutes, PGLS (phylogenetic generalized least squares) was borderline: n = 334, λ = 0.629, β = −0.015, CI [−0.031, +0.000], q_BH = 0.073. [src: comprehensive_metal_ecology] The Australian replication (P4) tests only 5 metals: Cu, Zn, Pb, Ni and Co. [src: comprehensive_metal_ecology] The AusMicrobiome P5 analysis is not independent, because its 482 genera are a subset of P1 and the predictor is identical. [src: comprehensive_metal_ecology] A z-test found P5 > P1-full (z = −4.24, p = 2.2×10⁻⁵). [src: comprehensive_metal_ecology] The report links the larger P5 β to the Proteobacteria-enriched genus panel [src: comprehensive_metal_ecology] and notes a lower λ in P5 (0.734 vs 0.757 in P1). [src: comprehensive_metal_ecology]
+### Internal structure: resistance genes null, cofactor genes strongest
 
-### Controls are not true nulls
+Inside the metal-gene set, resistance/detoxification KOs (KEGG orthologs) show no association (β ≈ 0, p = 0.66). Cofactor biosynthesis shows the strongest signal (β = −0.033, FDR p = 5.2×10⁻⁹), equal to the housekeeping baseline. The effect is negative across all nine metals tested. The report calls this split distinctive to metal genes. Caution applies because the cofactor category rests on 7 KOs. [src: comprehensive_metal_ecology] See [[concepts/constitutive-versus-inducible-gene-classes-in-niche-breadth-associations]].
 
-The pre-specified negative controls (ribosomal proteins, amino acid biosynthesis, DNA repair) all showed highly significant negative associations with niche breadth, not the near-zero values expected. [src: comprehensive_metal_ecology] For amino acid biosynthesis, 38 KOs across 1,073 genera gave β = −0.034, p = 9.5×10⁻¹⁵. [src: comprehensive_metal_ecology] These results mean specificity of the signal to metal genes is not demonstrated. See [[concepts/genome-streamlining-and-genome-size-in-ecological-specialists]].
+### Horizontal transfer, environment and co-occurrence (exploratory)
 
-### Functional landscape: constitutive versus inducible classes
+These exploratory analyses are hypothesis-generating. Thirteen "double-signal" KOs are candidates for horizontal gene transfer (HGT). The report's summary describes them as resistance, transport and sensing genes, but its table also labels some of them Other. They have higher Fritz & Purvis D than controls. [src: comprehensive_metal_ecology] The plasmid evidence has two parts. The focused comparison of double-signal resistance KOs against background resistance KOs is marginally significant in both databases (NCBI p = 0.045; BV-BRC p = 0.044, with a BV-BRC confirmatory p = 0.047). The report calls it underpowered and driven mainly by merD. [src: comprehensive_metal_ecology] The broader resistance-versus-non-resistance comparison does not replicate. It gives NCBI p = 0.020 and BV-BRC p = 0.118. [src: comprehensive_metal_ecology] Metal-gene density predicts a narrower soil pH niche and a narrower composite environmental gradient, but not temperature range. The co-occurrence analysis regressed positive-partner counts per genus on metal-gene density. Its positive-partner signal is relative enrichment within a near-saturated network. Niche breadth correlates with partner count, so this signal may not be independent of the primary axis. [src: comprehensive_metal_ecology] See [[concepts/horizontal-transfer-signatures-of-metal-resistance-genes]] and [[concepts/co-occurrence-network-structure-and-metal-tolerance-guilds]].
 
-In the functional-landscape analysis, 14/19 categories had significantly negative associations (q < 0.05). [src: comprehensive_metal_ecology] Replication and repair (60 KOs; 1,073 genera) gave β = −0.035, q_BH = 1.0×10⁻¹¹. [src: comprehensive_metal_ecology] Cofactors and vitamins (382 KOs) gave β = −0.029, q_BH = 1.4×10⁻¹⁰. [src: comprehensive_metal_ecology] Non-metal ABC (ATP-binding cassette) transporters (475 KOs) were null: β = −0.006, q_BH = 0.457. [src: comprehensive_metal_ecology] Beta-lactam AMR (antimicrobial resistance; 112 KOs) was a confirmed true negative: β = −0.004, q_BH = 0.505, characterised as HGT-mobile and condition-acquired. [src: comprehensive_metal_ecology] See [[concepts/constitutive-versus-inducible-gene-classes-in-niche-breadth-associations]].
+### Mechanism tests do not remove the signal
 
-Within the metal set, Resistance/Detoxification (106 KOs) was null: β = +0.003, SE = 0.006, FDR p = 0.656. [src: comprehensive_metal_ecology] The report ties this to the ubiquity of resistance genes and their susceptibility to HGT (horizontal gene transfer), which decouples abundance from specialisation. [src: comprehensive_metal_ecology] It classes metal resistance genes as a near-null category. [src: comprehensive_metal_ecology] Exploratory AMR target modification was positive but non-significant (β = +0.009, q = 0.19). [src: comprehensive_metal_ecology] All ABC substrates other than Lipid/LPS export were near-zero or positive (q > 0.25). [src: comprehensive_metal_ecology] The ABC Lipid/LPS-versus-others Δβ of 0.032 was smaller than the metal-set Δβ of 0.035. [src: comprehensive_metal_ecology]
+Across nine latitude-mechanism models, β_metal stayed between −0.019 and −0.023. Soil redox does not mediate the bedrock chromium signal. Contemporary soil metal hazard quotients did not predict niche breadth (p = 0.291). [src: comprehensive_metal_ecology] See [[concepts/environmental-drivers-of-genus-niche-breadth-and-metal-gene-density]].
 
-Metal-specific subsets were also negative. The Tl set (45 KOs) gave β = −0.027, BH-FDR p = 1.1×10⁻⁸. [src: comprehensive_metal_ecology] The S set (74 KOs) gave β = −0.021, BH-FDR p = 4.9×10⁻⁵. [src: comprehensive_metal_ecology] In an exploratory cofactor jackknife, excluding K01772 gave β = −0.016 (p = 0.000222), while excluding K02225, K03635 or K22225 gave β between −0.027 and −0.029. [src: comprehensive_metal_ecology]
+## Primary metal-gene density and niche breadth: sensitivity, archaea and clade consistency
 
-### Environmental correlates
+The report finds that higher metal-gene density goes with narrower niche breadth in bacteria. The association is significant in the primary test, holds under most pre-specified sensitivity checks, and has the same sign in all four large phyla. The archaeal replication is not significant. The effect is small (r² = 0.046). [src: comprehensive_metal_ecology]
 
-Metal-gene density did not predict temperature range: n = 1,195 genera, β = +0.079, SE = 0.886, p = 0.929 (exploratory). [src: comprehensive_metal_ecology] The report states that Cr and Co bedrock enrichment, both linked to mafic geology, positively predicts niche breadth after controlling for metal genes. [src: comprehensive_metal_ecology] The exploratory per-KO driver analysis tested 9 TIER1 KOs against 22 environmental niche-breadth responses. [src: comprehensive_metal_ecology] Of 198 models, 32 were significant at p < 0.05 (16.2%) and 28 at FDR q < 0.1. [src: comprehensive_metal_ecology] cusR (K07665) had 2 significant responses. [src: comprehensive_metal_ecology] See [[concepts/environmental-drivers-of-genus-niche-breadth-and-metal-gene-density]].
+### Primary bacterial test
 
-### Horizontal transfer signatures
+In 1,574 bacterial genera matched across the GTDB phylogeny and global MGnify MAG (metagenome assembled genomes) data, per-Mb Tier 1+2 metal-gene KO density was negatively associated with standardised Levins' niche breadth. The estimates were β = −0.021, SE = 0.0037, t = −5.63, p = 2.1×10⁻⁸, FDR joint p = 6.4×10⁻⁸, Pagel's λ = 0.757, ΔAIC = −29.4 and r² = 0.046. The set contained 140 KOs. The report states that the pre-registered hypothesis H1 (β < 0) is confirmed. It reports that the result survives correction for genome size, GC content, isolation source and dominant biome. [src: comprehensive_metal_ecology]
 
-The report applied a two-scale framework: genome-level Fritz & Purvis D (GTDB 18,961-tip tree; 309 KOs with ≥20 genomes; D = 1 random/HGT-like, D = 0 Brownian/vertical) and genus-level Pagel's λ (275 KOs). [src: comprehensive_metal_ecology] Example candidates:
-- merE (K19059, Resistance): D = 0.728, λ = 0.102, n = 154 genomes. [src: comprehensive_metal_ecology]
-- shp (K25119, Resistance): D = 0.385, λ = 0.000, n = 123. [src: comprehensive_metal_ecology]
-- nicC (K14974, Transport): D = 0.224, λ = 0.000, n = 382. [src: comprehensive_metal_ecology]
+The report reads the moderate λ as showing that shared ancestry explains the relationship only in part. Levins' B_std came from MicrobeAtlas Env_Level_1 habitat categories, not soil chemistry. This keeps the niche-breadth and metal-concentration axes independent. Metal-gene density explains only a small fraction of genus-level niche-breadth variance, and the report says breadth is multidimensionally determined. [src: comprehensive_metal_ecology]
 
-Plasmid evidence is modest. Double-signal resistance KOs had a median NCBI Entrez plasmid fraction of 0.0042 versus 0.0004 for background resistance KOs (n = 3 vs 51; MWU p = 0.045). [src: comprehensive_metal_ecology] The three tested KOs were merD 4.3%, aoxB 0.4% and norB 0.1%. [src: comprehensive_metal_ecology] The report calls the test conservative because high-plasmid background KOs (pcoB 6.8%, merA 4.5%, tetA 4.1%) fail the double-signal threshold. [src: comprehensive_metal_ecology] Median NCBI mobile-element fractions were 0.000 in both groups (DS n=13 vs ctrl n=10; p = 0.062). [src: comprehensive_metal_ecology] The report says the plasmid-fraction gradient resistance > transport ≈ sensing > metabolism > cofactor mirrors the λ ordering. [src: comprehensive_metal_ecology] In the NCBI cross-category table, Metal-dependent Metabolism had n = 14 and median 0.00016. [src: comprehensive_metal_ecology] In the BV-BRC table (n≥50), it had n = 12 and median 0.00033 [src: comprehensive_metal_ecology], and resistance was not significantly above Sensing (p=0.103). [src: comprehensive_metal_ecology] Among double-signal KOs with MGnify data, 5/8 showed environmental metal enrichment at FDR q < 0.1, including gesA (q = 9.4×10⁻⁵). [src: comprehensive_metal_ecology] See [[concepts/horizontal-transfer-signatures-of-metal-resistance-genes]].
+The confirmatory tests were pre-specified with directional hypotheses and decision rules before data inspection. Exploratory analyses embedded in some findings were not pre-specified. Finding 9 and the NB17–NB24 exploratory analyses were designed after the P1 result was seen. They inform mechanism only and cannot shift the H1 classification. [src: comprehensive_metal_ecology]
 
-### Co-occurrence partners
+### Sensitivity analyses
 
-In the MicrobeAtlas ENV stratum, metal-gene density positively predicted significant positive partners (n genera 3,382 → 1,572; β = 134.0, SE = 13.8, t = 9.74, p = 8.5×10⁻²², λ = 0.625). [src: comprehensive_metal_ecology] The negative-partner coefficient was lowest in soil (sig_neg β = 27.4 vs all = 39.5 vs env = 45.3). [src: comprehensive_metal_ecology] Among soil partners, 56.1% were in the top quartile for top-50 focal genera versus 26.3% for Control-50. [src: comprehensive_metal_ecology] Metal-gene-rich focal genera preferentially paired with Firmicutes in soil, although Proteobacteria make up 43% of genera in the full PGLS table. [src: comprehensive_metal_ecology] See [[concepts/co-occurrence-network-structure-and-metal-tolerance-guilds]].
+Across the 8 pre-specified sensitivity analyses, all listed checks are directionally consistent with H1. All have β < 0 and 5 are significant at p < 0.05. The p-values are raw, with one test per check and no within-family multiplicity correction. [src: comprehensive_metal_ecology]
 
-### Annotation validity
+- S1, λ = 0 (OLS): β = −0.032, raw p ≈0, stronger. [src: comprehensive_metal_ecology]
+- S2, λ = 1 (Brownian): β = −0.018, raw p = 3.7×10⁻⁶, consistent. [src: comprehensive_metal_ecology]
+- S3, archaea, min n=5: β = −0.018, raw p = 0.084, directionally consistent but underpowered. [src: comprehensive_metal_ecology]
+- S4/S5, min n=50/150: β = −0.021, raw p = 2.1×10⁻⁸, identical to primary. [src: comprehensive_metal_ecology]
+- S6, raw Levins' B: β = −0.286, raw p = 1.1×10⁻¹¹, stronger. [src: comprehensive_metal_ecology]
+- S8, Northern hemisphere: β = −0.030, raw p = 3.2×10⁻⁶, stronger. [src: comprehensive_metal_ecology]
+- Soil-restricted: β = −0.033, raw p = 0.007, stronger. [src: comprehensive_metal_ecology]
 
-Among KOs without metal-coordination clans, 113 carry ABC transporter scaffolds, MerR/CusR/ZntR sensor Pfams and outer-membrane efflux proteins. The report calls them mechanistically correct metal-processing proteins whose domains are transport or substrate-binding scaffolds. [src: comprehensive_metal_ecology] See [[concepts/validity-of-curated-metal-gene-annotation]].
+The λ = 0 and λ = 1 results lead the report to conclude that the signal is not an artefact of any single phylogenetic correction assumption. [src: comprehensive_metal_ecology]
 
-## Key Findings: Finding 3 — Genome streamlining is pervasive; metal-gene investment sits in …
+The evidence-tier sensitivity checks vary the KO set:
 
-This part of the report tests whether bacterial genera with higher metal-gene density have narrower niches. The primary test confirms it, but the effect is small, replications are mixed, and the negative controls show that most gene sets share the same negative association. [src: comprehensive_metal_ecology]
+- The primary Tier 1+2 set (140 KOs, 1,574 genera) gives β = −0.021 and p = 2.1×10⁻⁸. [src: comprehensive_metal_ecology]
+- The all-non-ambiguous set T1.4 (444 KOs, 1,073 genera) gives β = −0.027 and p = 5.0×10⁻⁸, significant. [src: comprehensive_metal_ecology]
+- The BacMet-only set T1.5 (188 KOs, 1,073 genera) gives β = −0.011 and p = 0.050, which the report classes as borderline. [src: comprehensive_metal_ecology]
 
-### Primary association (P1)
+### Archaea
 
-In 1,574 bacterial genera matched across the GTDB phylogeny and global MGnify MAG (metagenome assembled genome) data, per-Mb Tier 1+2 metal-gene KO (KEGG ortholog) density was negatively associated with standardised Levins' niche breadth. The estimates were β = −0.021, SE (standard error) = 0.0037, t = −5.63, p = 2.1×10⁻⁸, FDR (false discovery rate) joint p = 6.4×10⁻⁸, Pagel's λ = 0.757, ΔAIC = −29.4 and r² = 0.046. [src: comprehensive_metal_ecology] The report treats the pre-registered hypothesis H1 (β < 0) as confirmed. [src: comprehensive_metal_ecology] It reads the moderate λ as meaning shared ancestry explains the relationship partly but not entirely. [src: comprehensive_metal_ecology] Niche breadth came from MicrobeAtlas Env_Level_1 habitat categories, not soil chemistry. This keeps the niche-breadth and metal-concentration axes independent. [src: comprehensive_metal_ecology]
+The archaeal replication (P2, GTDB archaeal tree, n = 95) gave β = −0.014 (p = 0.119). It is directionally consistent with P1 but not significant. The primary archaeal test gave λ = 0.726, SE = 0.0087 and joint-FDR p = 0.178. The report suggests the null likely reflects low power at n = 95 combined with the small effect size. This is a suggested explanation, not a tested one. The archaeal sensitivity check with min n=5 was likewise non-significant (β = −0.018, p = 0.084). [src: comprehensive_metal_ecology]
 
-### Replication and sensitivity
+### Consistency within clades
 
-- **Archaea (P2):** With the GTDB archaeal tree (n = 95), β = −0.014 (p = 0.119). This is directionally consistent with P1 but non-significant. [src: comprehensive_metal_ecology] The report suggests low power and a small effect size likely explain this. [src: comprehensive_metal_ecology]
-- **Australia only (P3):** In the NGSA replication (n = 482), the association was near zero (β = −0.002, p = 0.755). [src: comprehensive_metal_ecology]
-- **Sensitivity analyses:** Across 8 pre-specified analyses, the report states that 6/7 directionally confirm H1 (all β < 0, 5 significant at p < 0.05). [src: comprehensive_metal_ecology]
-- **Phylogenetic correction:** The signal persisted under λ = 0 (OLS, ordinary least squares: β = −0.032, p ≈ 0). [src: comprehensive_metal_ecology] It also persisted under λ = 1 Brownian motion (β = −0.018, p = 3.7×10⁻⁶). The report concludes it is not an artefact of any single phylogenetic correction assumption. [src: comprehensive_metal_ecology]
+Within-phylum PGLS in the four most speciose bacterial phyla tests whether inter-phylum contrasts drive the overall signal. Proteobacteria and Actinobacteria are significant after FDR correction, while Firmicutes and Bacteroidetes are not. [src: comprehensive_metal_ecology]
 
-### Negative controls reveal a streamlining baseline
+- Proteobacteria: n = 677, λ = 0.778, β = −0.021, 95% CI [−0.031, −0.011], q_BH = 0.00018, significant. [src: comprehensive_metal_ecology]
+- Actinobacteria: n = 204, λ = 0.779, β = −0.035, 95% CI [−0.057, −0.014], q_BH = 0.0025, significant. [src: comprehensive_metal_ecology]
+- Firmicutes: n = 334, λ = 0.629, β = −0.015, CI [−0.031, +0.000], q_BH = 0.073, borderline and not significant. [src: comprehensive_metal_ecology]
+- Bacteroidetes: n = 183, λ = 0.917, β = −0.009, CI [−0.029, +0.011], q_BH = 0.397, not significant. [src: comprehensive_metal_ecology]
 
-The pre-specified negative controls did not behave as nulls. Ribosomal proteins, amino acid biosynthesis and DNA repair each showed a highly significant negative association with niche breadth, not the near-zero association anticipated. [src: comprehensive_metal_ecology] The report interprets this as a pervasive genome-streamlining baseline. Specialist genera have smaller genomes, so any conserved, near-universal gene set is denser per Mb. [src: comprehensive_metal_ecology]
+All four estimates are negative. Cochran's Q = 3.60 (df = 3, p = 0.309, I² = 16.6%) shows no statistically significant heterogeneity across phyla. The report reads this as an association not confined to one clade and consistent with a common underlying effect. [src: comprehensive_metal_ecology]
 
-### Functional-landscape analysis (NB18, exploratory)
+### Soil specialists
 
-NB18 tested 19 KEGG functional categories at the same per-Mb density resolution with BH-FDR (Benjamini-Hochberg false discovery rate) correction. [src: comprehensive_metal_ecology] Of the 19 categories, 14 were significantly negative (q < 0.05). [src: comprehensive_metal_ecology] The constitutive housekeeping and information-processing categories define a baseline of β ≈ −0.029 to −0.035. [src: comprehensive_metal_ecology]
+Among MicrobeAtlas soil-specialist genera (n = 162, more than 50% of OTUs with a soil or agricultural dominant environment), the association strengthened. The estimates were β = −0.033, SE = 0.012, p = 0.007 and λ = 0.471. The report calls this consistent with the predecessor project's independent MicrobeAtlas result (β = −0.023, n = 603, p = 0.0002). It also states that the signal is stronger in Northern hemisphere genera (β = −0.030) and in soil specialists (β = −0.033). It proposes that soil's greater chemical complexity and metal heterogeneity, relative to the global MGnify MAG corpus, likely explains the stronger effect. [src: comprehensive_metal_ecology] This is a proposed explanation, not a measured one.
+
+## Australian soil and AusMicrobiome replications (P3-P5)
+
+The Australian analyses give a mixed picture. The soil-concentration replication (P3) is near-zero, the five-metal soil replication (P4) is only partial, and the AusMicrobiome genomic-density analysis (P5) is strongly significant but is not an independent replication. [src: comprehensive_metal_ecology]
+
+### P3: Australia-only NGSA replication
+
+P3 found no association between soil metal concentration and niche breadth. It used n = 482, λ = 0.346, β = −0.002, SE = 0.0055, and raw and joint-FDR p = 0.755. The Australia-only sensitivity check (S7) gave the same β = −0.002 and p = 0.755. The report calls this directionally consistent with H1 but null. The report says this null reduces confidence in the universality of the soil-concentration predictor. [src: comprehensive_metal_ecology]
+
+The report offers three probable explanations:
+- Australia's relative geological stability produces lower cross-biome variation in metal-gene investment. [src: comprehensive_metal_ecology]
+- NGSA soil geochemistry covers a narrower chemical gradient. [src: comprehensive_metal_ecology]
+- All P3 genera also appear in P1, which reduces independent information without adding new signal. [src: comprehensive_metal_ecology]
+
+The report reads P5 as showing that the P3 null reflects the soil-concentration predictor rather than the genus panel. P5 uses the same genera with a genomic predictor and recovers a strong signal. The report proposes a northern-hemisphere soil amplicon-survey replication to strengthen this explanation. [src: comprehensive_metal_ecology]
+
+### P4: soil metal concentrations
+
+The report classifies P4 as a partial replication. P4 tests only the five metals available in NGSA geochemistry: Cu, Zn, Pb, Ni and Co. Cu and Zn were significant after Benjamini-Hochberg false discovery rate (BH-FDR) correction, with q = 0.041 each. λ was 0.32–0.35, substantially lower than in P1. [src: comprehensive_metal_ecology]
+
+| Metal | n | β | p (q) | λ | Result |
+|---|---|---|---|---|---|
+| Cu (soil concentration) | 482 | −0.011 | 0.016 (q=0.041) | 0.319 | significant [src: comprehensive_metal_ecology] |
+| Zn | 482 | −0.011 | 0.016 (q=0.041) | 0.318 | significant [src: comprehensive_metal_ecology] |
+| Pb | 482 | −0.009 | 0.034 (q=0.057) | 0.326 | not significant, q > 0.05 [src: comprehensive_metal_ecology] |
+| Ni | 482 | −0.009 | 0.049 (q=0.061) | 0.354 | not significant, q > 0.05 [src: comprehensive_metal_ecology] |
+| Co | 482 | +0.001 | 0.776 | 0.353 | not significant, wrong direction [src: comprehensive_metal_ecology] |
+
+### P5: AusMicrobiome genomic density
+
+P5 confirms the primary direction. It is a phylogenetic generalized least squares (PGLS) model on the 482 AusMicrobiome genera. It uses the same per-Mb KEGG ortholog (KO) density as P1, z-scored within the subset. The results were β = −0.052, SE = 0.0063, t = −8.20, p = 2.2×10⁻¹⁵, partial R² = 0.194, ΔAIC = −61.2 and λ = 0.734. [src: comprehensive_metal_ecology]
+
+The report classifies P5 as consistent within-dataset, not as an independent replication. All 482 genera are a subset of P1, and the density predictor is identical. Both analyses use per-Mb density from the same MGnify metagenome-assembled genome (MAG) dataset, so the predictor is consistent by construction. [src: comprehensive_metal_ecology]
+
+### Why P5's coefficient is larger
+
+The P5 β is 2.5× larger than P1's, with z ≈ 4.1 and p < 0.001. The report says soil enrichment alone cannot explain this difference. A separate z-test gave P5 > P1-full with z = −4.24 and p = 2.2×10⁻⁵. P5 also differs from P3-soil, with z = −2.29 and p = 0.022. [src: comprehensive_metal_ecology]
+
+The exploratory NB21 diagnostics point to phylogenetic composition:
+- **Response variable:** B_std is identical in P1 and P5 because both use the same MicrobeAtlas Env_Level_1 computation. This rules out a response-variable artefact. [src: comprehensive_metal_ecology]
+- **Intersecting genera:** Restricting P1 to the 482 shared genera gives β = −0.052 (SE = 0.0063, n = 482), identical to P5. The report attributes the larger β entirely to the phylogenetic composition of the continental subset. [src: comprehensive_metal_ecology]
+- **Phylum composition:** The subset is Proteobacteria-enriched and Firmicutes-depleted relative to P1. This reduces effective phylogenetic diversity and concentrates the signal. [src: comprehensive_metal_ecology]
+
+The report's likely explanation is that reduced phylogenetic diversity concentrates the signal among closely related specialist/generalist genus pairs and amplifies β. It reads the lower λ in P5 (0.734 vs 0.757 in P1) as slightly less residual phylogenetic structure after controlling for the predictor. [src: comprehensive_metal_ecology]
+
+## Niche-breadth metric validation and pending independent replications
+
+The report's niche-breadth checks support Levins' B_std as the response variable. Bootstrap and sample-depth sensitivity checks leave the primary metal-gene-density association unchanged. Two independent niche metrics agree only weakly with B_std, and the independent replications are mostly nonsignificant or pending. The sensitivity work is labelled exploratory (NB24). [src: comprehensive_metal_ecology] See also [[concepts/robustness-and-replication-of-niche-breadth-associations]].
+
+### Sensitivity of Levins' B_std to measurement choices
+
+**OTU aggregation.** The report bootstrapped each genus's mean B_std 100 times. Each draw took n_otus values from N(mean, SD) and clipped them to [0, 1]. Genera with a single OTU kept a fixed point estimate. The bootstrap mean correlated almost perfectly with the original estimate (Pearson r = 0.99869). The largest per-genus change was 0.064, driven by boundary effects in extreme-valued genera. Re-running the primary bacterial PGLS (phylogenetic generalized least squares) on the bootstrap mean gave β = −0.01987 (SE = 0.00365, p = 6.1×10⁻⁸, λ = 0.756, n = 1,574). That differs from P1 by |Δβ| = 0.00083 (4.0%). The report concludes the signal is not sensitive to OTU-level aggregation uncertainty. [src: comprehensive_metal_ecology]
+
+**Sample depth.** The report flagged that genera detected in few MicrobeAtlas samples may have less reliable niche-breadth estimates. [src: comprehensive_metal_ecology] It restricted the primary bacterial PGLS to genera above three sample thresholds:
+
+| Minimum samples | n genera | β | SE | p |
+|---|---|---|---|---|
+| ≥10 | 1,572 | −0.021 | 0.00368 | 1.38×10⁻⁸ [src: comprehensive_metal_ecology] |
+| ≥20 | 1,570 | −0.021 | 0.00368 | 1.69×10⁻⁸ [src: comprehensive_metal_ecology] |
+| ≥50 | 1,559 | −0.021 | 0.00370 | 2.22×10⁻⁸ [src: comprehensive_metal_ecology] |
+
+The signal is unchanged across all thresholds. The report concludes that genera with sparse MicrobeAtlas detection do not drive the primary result. [src: comprehensive_metal_ecology]
+
+### Independent niche-breadth metrics
+
+**MGnify MAG biome diversity.** The report built a genome-based metric, the Shannon entropy of biome_name across MGnify MAGs (metagenome assembled genomes) per genus. It covered 1,006 genera that also had B_std. Specialists by B_std tended to have lower MAG biome entropy (Spearman ρ = +0.063, p = 0.046, n = 1,006). The distinct-biome-count metric gave a concordant but nonsignificant trend (ρ = +0.044, p = 0.165). The report attributes the weak correlation to the expected imprecision of mapping a 16S survey onto MAGs. [src: comprehensive_metal_ecology]
+
+**Earth Microbiome Project (EMP) niche breadth.** EMP-derived and MicrobeAtlas B_std niche breadth were significantly correlated across 539 overlapping genera (Spearman ρ = 0.211, p = 7.7×10⁻⁷). The report reads this as confirming that B_std captures genuine ecological breadth rather than database bias. [src: comprehensive_metal_ecology] This is an interpretation, and the correlation is modest.
+
+### Independent replications
+
+The EMP PGLS used EMPO level-2 habitat categories for 539 genera. It gave β = −0.019 (SE = 0.012, p = 0.099, λ = 0.055), which is not significant at α = 0.05. The report notes the effect size is virtually identical to P1 (−0.019 vs −0.021). It labels the replication nonsignificant but directionally consistent. The near-zero λ suggests limited phylogenetic signal in EMPO-2 niche breadth at this coarse habitat resolution. [src: comprehensive_metal_ecology]
+
+The ENIGMA FRC within-site Spearman analysis (29 MAGs, 3 wells) gave burden ρ = −0.41 (p = 0.029). The report classes it as uninformative because of a data coverage failure. The data cover only 3 wells, which is too few to inform. The notebook is described as having limited data coverage. [src: comprehensive_metal_ecology]
+
+### Pending work and limits
+
+- The BacDive NB09 culture-based geographic niche-breadth replication is pending execution. [src: comprehensive_metal_ecology] Its schema is confirmed but the main analysis is pending. [src: comprehensive_metal_ecology] Schema discovery is complete, but the country-count aggregation and PGLS have not run. [src: comprehensive_metal_ecology]
+- B_std from 16S OTUs may carry noise from coarse OTU–genus matching and MicrobeAtlas annotations. [src: comprehensive_metal_ecology]
+
+The report proposes these next steps:
+- BacDive culture-based cosmopolitanism would give a fully independent, non-16S-derived replication. [src: comprehensive_metal_ecology]
+- Access ENIGMA geochemistry beyond ddt_brick0000007 to get groundwater chemistry for the remaining 18 wells with MAG data. [src: comprehensive_metal_ecology]
+- Replace the 16S OTU–genus bridge with niche breadth computed directly from MGnify metagenomic genus-level classifications. [src: comprehensive_metal_ecology]
+- Use ENIGMA longitudinal MAG data to test whether genera with higher metal-gene density show lower occupancy turnover across time points. [src: comprehensive_metal_ecology]
+
+## Genome-streamlining baseline, housekeeping controls and permutation nulls
+
+The report tested whether the metal-gene signal stands apart from housekeeping gene sets and from permutation nulls. It found that the pre-specified negative controls were not nulls, and that a coreness-matched permutation does not single out the metal-gene set. A predictor permutation does separate the metal-gene signal from zero. The evidence comes from named gene-set regressions and permutation tests in one report. [src: comprehensive_metal_ecology]
+
+### Housekeeping controls show a streamlining baseline
+
+The three pre-specified negative controls (ribosomal proteins, amino acid biosynthesis, DNA repair) all showed highly significant negative associations with niche breadth. The report had expected near-zero associations. The report reads this as a pervasive genome-streamlining baseline: specialist genera have smaller genomes, so any conserved, near-universal gene set is denser per Mb. It therefore calls these sets streamlining indicators, not true negative controls. A valid control would need a per-Mb density that does not scale with specialisation. [src: comprehensive_metal_ecology] See also [[concepts/genome-streamlining-and-genome-size-in-ecological-specialists]].
+
+The NB17 housekeeping-control results below each use 1,073 genera. [src: comprehensive_metal_ecology]
+
+| Category | KOs | λ | β | SE | p | Claim |
+|---|---|---|---|---|---|---|
+| Ribosomal proteins | 52 | 0.791 | −0.029 | 0.00474 | 7.6×10⁻¹⁰ | [src: comprehensive_metal_ecology] |
+| Amino acid biosynthesis | 38 | 0.794 | −0.034 | 0.00427 | 9.5×10⁻¹⁵ | [src: comprehensive_metal_ecology] |
+| DNA repair | 24 | 0.789 | −0.033 | 0.00476 | 4.0×10⁻¹² | [src: comprehensive_metal_ecology] |
+
+All three controls show the streamlining signature at the same or greater magnitude as the metal-gene set. The report summarises their β range as −0.029 to −0.034. [src: comprehensive_metal_ecology]
+
+### Predictor permutation supports a signal beyond chance
+
+In 1,000 predictor permutations, the null β had mean ≈ 0 and SD = 0.0029. The observed β = −0.0207 lay 7.14 SD below the null mean, with empirical p = 0/1000 (< 0.001). The report interprets this as confirming that the primary signal is not a phylogenetic artefact. [src: comprehensive_metal_ecology]
+
+### Coreness-matched permutation: no metal-specific magnitude
+
+This is a null result that limits the primary finding. The NB20 test used 1,000 KO sets matched on KO count and pan-genome prevalence (coreness) decile distribution. Its null β had median −0.018 (range −0.039 to +0.012). The observed β = −0.021 gave emp_p = 0.298, so 29.8% of null KO sets produced β ≤ −0.021. [src: comprehensive_metal_ecology]
+
+The overall metal-gene association is therefore not distinguishable in magnitude from randomly selected conserved gene sets with equal coreness structure. The report states that the test does not support uniqueness of the metal gene set among conserved gene categories. It calls β = −0.021 not unusual for a conserved gene set of this size and prevalence structure. It reads the overall association as part of the pervasive streamlining landscape, not a metal-specific phenomenon. [src: comprehensive_metal_ecology]
+
+The report says this contextualises the primary result and does not invalidate it. It locates the mechanistically distinctive finding in the internal functional split (its Finding 4). The permutation results are saved in `data/coreness_permutation_results.csv` (emp_p = 0.298). [src: comprehensive_metal_ecology]
+
+### Genome-size attenuation comparison is weak evidence
+
+In NB20 Block 4, the observed 46.7% genome-size attenuation fell within the permuted 95% CI [43.9%, 318.2%], with permuted median 94.9%. The observed attenuation is not inconsistent with the permuted null. The CI is wide, and the report calls the test only weak evidence. [src: comprehensive_metal_ecology]
+
+## Functional landscape across 19 KEGG categories
+
+The functional-landscape analysis (NB18, exploratory) found that negative niche-breadth associations of per-Mb gene density are widespread across KEGG categories. The metal-gene signal sits in the lower-middle of that landscape. The evidence is correlational and exploratory. [src: comprehensive_metal_ecology]
+
+### Landscape of 19 KEGG categories
+
+NB18 tested 19 KEGG functional categories at the same per-Mb density resolution as the metal analysis, with BH-FDR (Benjamini-Hochberg false discovery rate) correction. Of these, 14/19 categories had significantly negative niche-breadth associations (q < 0.05), with β from −0.035 to −0.010. The report reads this as a pervasive genome-streamlining effect. It explains that ecological specialists reduce their genomes across the board, so any conserved gene set becomes denser per Mb. [src: comprehensive_metal_ecology] See [[concepts/genome-streamlining-and-genome-size-in-ecological-specialists]] for the wider topic.
+
+Each row of the table gives the category, its KO count, its genus count, β and q_BH, with the claim behind it. [src: comprehensive_metal_ecology]
 
 | Category | KOs | Genera | β | q_BH |
 |---|---|---|---|---|
@@ -96,872 +224,651 @@ NB18 tested 19 KEGG functional categories at the same per-Mb density resolution 
 | Transcription (RNA polymerase) | 66 | 1,071 | −0.028 | 6.3×10⁻⁸ [src: comprehensive_metal_ecology] |
 | Carbohydrate metabolism | 387 | 1,073 | −0.026 | 3.1×10⁻⁹ [src: comprehensive_metal_ecology] |
 | Lipid metabolism | 84 | 1,069 | −0.021 | 5.8×10⁻⁶ [src: comprehensive_metal_ecology] |
-| Metal Tier 1+2 (P1 reference) | 140 | 1,574 | −0.021 | none supplied [src: comprehensive_metal_ecology] |
+| Metal Tier 1+2 (P1 reference) | 140 | 1,574 | −0.021 | not supplied [src: comprehensive_metal_ecology] |
 | Quorum sensing | 283 | 1,073 | −0.017 | 1.1×10⁻³ [src: comprehensive_metal_ecology] |
 | Xenobiotics biodegradation | 1,449 | 1,073 | −0.017 | 1.1×10⁻³ [src: comprehensive_metal_ecology] |
 | Energy metabolism | 224 | 1,073 | −0.015 | 3.5×10⁻³ [src: comprehensive_metal_ecology] |
 | Terpenoids and polyketides | 66 | 665 | −0.010 | 4.9×10⁻² [src: comprehensive_metal_ecology] |
-
-Five categories were non-significant:
-
-| Category | KOs | Genera | β | q_BH |
-|---|---|---|---|---|
-| ABC (ATP-binding cassette) transporters (non-metal) | 475 | 1,073 | −0.006 | 0.457 [src: comprehensive_metal_ecology] |
-| AMR (antimicrobial resistance, beta-lactam) | 112 | 1,073 | −0.004 | 0.505 [src: comprehensive_metal_ecology] |
+| ABC transporters (non-metal) | 475 | 1,073 | −0.006 | 0.457 [src: comprehensive_metal_ecology] |
+| AMR (beta-lactam) | 112 | 1,073 | −0.004 | 0.505 [src: comprehensive_metal_ecology] |
 | Glycan biosynthesis (peptidoglycan) | 73 | 1,050 | +0.001 | 0.767 [src: comprehensive_metal_ecology] |
 | Cell motility | 153 | 1,063 | +0.004 | 0.505 [src: comprehensive_metal_ecology] |
 | Two-component systems | 521 | 1,073 | +0.006 | 0.457 [src: comprehensive_metal_ecology] |
 
+The five categories from ABC transporters to two-component systems were non-significant. [src: comprehensive_metal_ecology]
+
 ### Where the metal-gene signal sits
 
-The metal-gene P1 association (β = −0.021) ranks 11th of 19, roughly tied with lipid metabolism. It is 30–60% weaker than the housekeeping baseline, so it is not anomalously strong. [src: comprehensive_metal_ecology] The report interprets this as selective retention of metal-processing functions. On this reading, specialists keep higher per-Mb metal-gene density than uniform genome compaction would predict. [src: comprehensive_metal_ecology] The report therefore argues that the appropriate null for the metal-gene signal is the housekeeping β (≈ −0.029 to −0.035), not zero. [src: comprehensive_metal_ecology] See [[concepts/genome-streamlining-and-genome-size-in-ecological-specialists]] and [[concepts/metal-gene-density-and-ecological-niche-breadth]].
+The report treats housekeeping and information-processing categories as a streamlining baseline of β ≈ −0.029 to −0.035. It ranks the metal-gene P1 association (β = −0.021) 11th of 19, roughly tied with lipid metabolism. It calls that 30–60% weaker than the housekeeping baseline, not anomalously strong. The report therefore argues that the appropriate null for the metal-gene signal is the housekeeping β, not zero. [src: comprehensive_metal_ecology]
 
-## Key Findings: Finding 4 — Cofactor biosynthesis carries the strongest signal; resistance …
+The report interprets the gap as selective retention. Specialists do not compact all genes equally. They keep higher per-Mb metal-gene density than uniform compaction would predict. It further reads the gap as a genuine content signal, with specialists enriched in metal-processing genes beyond genome-size-driven compaction. This is an interpretation, not a direct test. The report states that the evidence supports metal-content enrichment above compaction, but causality remains unresolved. [src: comprehensive_metal_ecology]
 
-In the bacterial global MGnify MAG (metagenome assembled genomes) niche-breadth analysis, cofactor biosynthesis has the strongest negative association with niche breadth. Transport/Homeostasis, Sensing/Regulation and Metal-dependent Metabolism are also negative, and Resistance/Detoxification shows no association. [src: comprehensive_metal_ecology] The follow-up tests below, including the permutation test and the cofactor jackknife, are labelled exploratory. [src: comprehensive_metal_ecology] See also [[concepts/constitutive-versus-inducible-gene-classes-in-niche-breadth-associations]].
+The report separates the housekeeping comparison from the coreness permutation. The permutation asks whether the overall β is extreme within the null. Its negative result (emp_p = 0.298) does not negate the housekeeping gap. [src: comprehensive_metal_ecology] For related material see [[concepts/constitutive-versus-inducible-gene-classes-in-niche-breadth-associations]] and [[concepts/metal-gene-density-and-ecological-niche-breadth]].
 
-### Category effects
+### Carbohydrate metabolism: density versus GapMind breadth
 
-Four of five metal functional categories have significant negative β, and Resistance/Detoxification is the null, as the report expected. [src: comprehensive_metal_ecology] Each row below gives KOs (KEGG orthologs), β, SE (standard error) and FDR (false discovery rate) p.
+Carbohydrate KO density and GapMind carbon breadth point in opposite directions. Carbohydrate KO density was negatively associated with niche breadth (β = −0.026, p = 1.3 × 10⁻⁹). In microbeatlas_metal_ecology NB07, GapMind carbon breadth was positively associated (β = +0.142, SE = 0.033, p = 1.9 × 10⁻⁵). [src: comprehensive_metal_ecology] See [[entities/gapmind]].
 
-| Category | KOs | β | SE | FDR p |
+The report calls these geometrically consistent. Per-Mb density is a ratio with genome length in the denominator. Streamlining shrinks the denominator and raises density even as the absolute carbohydrate gene complement falls. GapMind completeness instead counts whether full pathways are present. That is a qualitative repertoire metric that grows with generalism. Specialists therefore show high carbohydrate KO density per Mb and low GapMind breadth, and generalists show the converse. [src: comprehensive_metal_ecology]
+
+This reconciliation is exploratory. It compares independently computed cross-study metrics and needs an integrated genome-size-partitioned analysis. [src: comprehensive_metal_ecology]
+
+## True-negative control categories
+
+The report finds five non-metal functional categories that show no association with niche breadth. It uses them as true-negative controls for the metal-gene signal. The evidence is two analyses of the same values: the NB18 functional landscape and a standalone PGLS rerun. Both give the same non-significant results. [src: comprehensive_metal_ecology]
+
+### The five categories
+
+The report says NB18 and three pre-specified named negative controls (NB17) together show which gene categories are immune to the streamlining signal. All five categories have |β| < 0.006 and q > 0.45. The report describes them as variable, inducible or horizontally acquired gene sets. It says they are not constitutively coupled to genome size. [src: comprehensive_metal_ecology]
+
+| Category | KOs | β | q_BH | Report's characterisation |
 |---|---|---|---|---|
-| Resistance/Detoxification [src: comprehensive_metal_ecology] | 106 | +0.003 | 0.006 | 0.656 |
-| Transport/Homeostasis [src: comprehensive_metal_ecology] | 213 | −0.022 | 0.005 | 2.8×10⁻⁵ |
-| Sensing/Regulation [src: comprehensive_metal_ecology] | 48 | −0.018 | 0.005 | 9.1×10⁻⁴ |
-| Cofactor Biosynthesis [src: comprehensive_metal_ecology] | 7 | −0.033 | 0.005 | 5.2×10⁻⁹ |
-| Metal-dependent Metabolism [src: comprehensive_metal_ecology] | 54 | −0.021 | 0.005 | 1.2×10⁻⁴ |
-
-Cofactor biosynthesis has the largest effect, and it equals the housekeeping baseline (β = −0.033). [src: comprehensive_metal_ecology] Its 7 KOs encode Fe–S cluster assembly, molybdopterin synthesis and cobalamin pathway genes. These are constitutively required for core metabolism that depends on metal cofactors, such as nitrogen fixation, anaerobic respiration and methanogenesis. [src: comprehensive_metal_ecology] The report reads the resistance null as consistent with the ubiquity of resistance genes and their susceptibility to horizontal gene transfer (HGT). It proposes that this decouples their abundance from ecological specialisation. [src: comprehensive_metal_ecology]
-
-### Split-magnitude permutation test (exploratory)
-
-A permutation test randomly split the 140-KO metal set into groups of 106 and 7, matching the resistance and cofactor group sizes, in 1,000 partitions. [src: comprehensive_metal_ecology] The observed Δβ = 0.035259 exceeded all 1,000 null splits (p < 0.001). The null median Δβ was −0.006 with SD (standard deviation) 0.007, so the observed split sits about 6 SD above null. [src: comprehensive_metal_ecology] The report concludes that the contrast is not an artefact of unequal group sizes or sampling variance. [src: comprehensive_metal_ecology]
-
-The report calls the resistance-null/constitutive-significant split mechanistically specific to metal genes. It argues that the split requires constitutive metabolic coupling to the predictor category, which inducible resistance and regulatory gene sets lack. [src: comprehensive_metal_ecology]
-
-### Comparison families (exploratory)
-
-Comparison gene families show smaller internal splits than the metal set. Their Δβ values were 0.032 for ABC (ATP-binding cassette) transporters (Lipid/LPS versus all others), 0.012 for AMR (antimicrobial resistance) and 0.006 for TCS (two-component systems). All are smaller than the metal gene set Δβ of 0.035. [src: comprehensive_metal_ecology]
-
-- Among ABC transporters, Lipid/LPS (lipopolysaccharide) export is the only significantly negative subcategory (16 KOs, β = −0.030, q = 3.3×10⁻⁵). That is comparable to the metal cofactor signal, and the report says it likely reflects constitutive outer-membrane lipid maintenance. [src: comprehensive_metal_ecology]
-- All other ABC substrates are near zero or positive (q > 0.25). [src: comprehensive_metal_ecology]
-- AMR subcategories are all positive, but only efflux pumps are significant (β = +0.018, q = 0.016). [src: comprehensive_metal_ecology]
-- AMR enzymatic inactivation (β = +0.006, q = 0.21) and target modification (β = +0.009, q = 0.19) are not significant. [src: comprehensive_metal_ecology]
-- TCS sensor kinases (β = +0.008, q = 0.25), response regulators (β = +0.009, q = 0.25) and phosphotransfer (β = +0.003, q = 0.68) are all positive and nonsignificant. [src: comprehensive_metal_ecology]
-
-### Cofactor jackknife (exploratory)
-
-Three of the seven cofactor KOs were absent from the MGnify MAG dataset and contributed zero density. The leave-one-out jackknife therefore used only the four detectably represented KOs, which limits how far it tests the full 7-KO category. [src: comprehensive_metal_ecology] Every 3-KO remainder stayed highly significant (β range −0.016 to −0.029, all p < 0.001), with no sign changes. [src: comprehensive_metal_ecology]
-
-| KO excluded | β | SE | p |
-|---|---|---|---|
-| K01772 [src: comprehensive_metal_ecology] | −0.016 | 0.00441 | 0.000222 |
-| K02225 [src: comprehensive_metal_ecology] | −0.027 | 0.00444 | 1.4×10⁻⁹ |
-| K03635 [src: comprehensive_metal_ecology] | −0.029 | 0.00443 | 1.3×10⁻¹⁰ |
-| K22225 [src: comprehensive_metal_ecology] | −0.028 | 0.00478 | 8.2×10⁻⁹ |
-
-The report concludes that the signal is distributed across the Fe–S cluster, molybdopterin and cobalamin pathway rather than concentrated in one gene. [src: comprehensive_metal_ecology] See [[entities/iron-sulfur-cluster-biogenesis]].
-
-### Per-metal sets
-
-Every metal-specific set has a significant negative association, and the effects are similar in size. [src: comprehensive_metal_ecology] The global panel includes all metals with ≥34 KOs: Cu, Zn, Fe, Ni, Co, Mn, Tl, Al and S. [src: comprehensive_metal_ecology]
-
-| Metal | KOs | β | BH-FDR (Benjamini-Hochberg false discovery rate) p |
-|---|---|---|---|
-| Tl [src: comprehensive_metal_ecology] | 45 | −0.027 | 1.1×10⁻⁸ |
-| Fe [src: comprehensive_metal_ecology] | 98 | −0.025 | 1.2×10⁻⁷ |
-| Ni [src: comprehensive_metal_ecology] | 84 | −0.025 | 1.9×10⁻⁷ |
-| Zn [src: comprehensive_metal_ecology] | 67 | −0.023 | 1.1×10⁻⁶ |
-| Al [src: comprehensive_metal_ecology] | 34 | −0.023 | 8.8×10⁻⁶ |
-| Co [src: comprehensive_metal_ecology] | 101 | −0.022 | 3.9×10⁻⁶ |
-| S [src: comprehensive_metal_ecology] | 74 | −0.021 | 4.9×10⁻⁵ |
-| Cu [src: comprehensive_metal_ecology] | 71 | −0.019 | 7.7×10⁻⁵ |
-| Mn [src: comprehensive_metal_ecology] | 34 | −0.017 | 3.8×10⁻⁴ |
-
-The report argues that this uniformity across chemically diverse metals argues against any single element driving the signal. [src: comprehensive_metal_ecology] Two inclusions need context. S-associated KOs predominantly encode the Fe–S cluster biogenesis proteins iscS, iscU, sufB and nifU, which are metal-cofactor systems. [src: comprehensive_metal_ecology] The report justifies including Al by its documented bacterial toxicity and dedicated resistance systems. [src: comprehensive_metal_ecology]
-
-The Australian replication (P4) tests only the 5 metals available in NGSA geochemistry: Cu, Zn, Pb, Ni and Co. [src: comprehensive_metal_ecology]
-
-## Key Findings: Finding 7 — No pre-specified confounder eliminates the signal
-
-This part of the report separates gene categories that scale with genome streamlining from those that do not. It names five true-negative functional categories, then tests the metal-gene signal against coreness-matched nulls, an AusMicrobiome comparison, covariates, MAG (metagenome assembled genome) quality and niche-breadth bootstrapping. [src: comprehensive_metal_ecology] The metal-gene signal survives most checks, but it cannot be told apart from random conserved gene sets in overall magnitude. [src: comprehensive_metal_ecology]
-
-### Negative controls: housekeeping genes are not true negatives
-
-The report says the three named housekeeping controls are streamlining indicators, not true negatives. A valid negative control must have a per-Mb density that does not scale with specialisation. [src: comprehensive_metal_ecology] Each housekeeping set shows a significant negative coefficient, as the primary bacterial metal-gene analysis does. [src: comprehensive_metal_ecology]
-
-| Category | KOs (KEGG orthologs) | Genera | λ | β | SE | p |
-|---|---|---|---|---|---|---|
-| Ribosomal proteins | 52 | 1,073 | 0.791 | −0.029 | 0.00474 | 7.6×10⁻¹⁰ [src: comprehensive_metal_ecology] |
-| Amino acid biosynthesis | 38 | 1,073 | 0.794 | −0.034 | 0.00427 | 9.5×10⁻¹⁵ [src: comprehensive_metal_ecology] |
-| DNA repair | 24 | 1,073 | 0.789 | −0.033 | 0.00476 | 4.0×10⁻¹² [src: comprehensive_metal_ecology] |
-| Metal genes Tier 1+2 (P1) | 140 | 1,574 | 0.757 | −0.021 | 0.00370 | 2.1×10⁻⁸ [src: comprehensive_metal_ecology] |
-
-### Five confirmed true negatives
-
-In the functional-landscape analysis (NB18), five categories show no significant association. [src: comprehensive_metal_ecology] The report calls all five variable, inducible or horizontally acquired gene sets that are not constitutively coupled to genome size. [src: comprehensive_metal_ecology]
-
-| Category | KOs | β | q_BH | Character |
-|---|---|---|---|---|
-| ABC (ATP-binding cassette) transporters, non-metal | 475 | −0.006 | 0.457 | Inducible; substrate-specific [src: comprehensive_metal_ecology] |
-| AMR (antimicrobial resistance), beta-lactam | 112 | −0.004 | 0.505 | HGT-mobile; condition-acquired [src: comprehensive_metal_ecology] |
-| Peptidoglycan glycan biosynthesis | 73 | +0.001 | 0.767 | Near-universal; niche-independent [src: comprehensive_metal_ecology] |
+| ABC transporters (non-metal) | 475 | −0.006 | 0.457 | Inducible; substrate-specific [src: comprehensive_metal_ecology] |
+| AMR (beta-lactam) | 112 | −0.004 | 0.505 | HGT-mobile; condition-acquired [src: comprehensive_metal_ecology] |
+| Glycan biosynthesis (peptidoglycan) | 73 | +0.001 | 0.767 | Near-universal; niche-independent [src: comprehensive_metal_ecology] |
 | Cell motility | 153 | +0.004 | 0.505 | Environment-dependent expression [src: comprehensive_metal_ecology] |
 | Two-component systems | 521 | +0.006 | 0.457 | Inducible regulatory network [src: comprehensive_metal_ecology] |
 
-Metal resistance genes (β ≈ 0) share this character. The report classifies them as a near-null category within the metal-gene set. [src: comprehensive_metal_ecology] See [[concepts/constitutive-versus-inducible-gene-classes-in-niche-breadth-associations]].
+### Standalone PGLS confirmation
 
-### Permutation tests and phylogenetic artefact
+The report reran each category as a standalone PGLS against niche breadth. All five are not significant (p > 0.36; |β| < 0.006). The report says these results match the NB18 values exactly. [src: comprehensive_metal_ecology]
 
-A permutation test with 1,000 predictor-permutations gave empirical p < 0.001. The report reads this as showing the primary signal is not a phylogenetic artefact. [src: comprehensive_metal_ecology] A coreness-matched permutation (NB20) used 1,000 KO sets matched on KO count and pan-genome prevalence decile distribution. It gave emp_p = 0.298, so 29.8% of null sets produced β ≤ −0.021. [src: comprehensive_metal_ecology] The metal-gene set is therefore not distinguishable in overall magnitude from randomly selected conserved gene sets of equal coreness structure. [src: comprehensive_metal_ecology] The report says this contextualises the result without invalidating it: β = −0.021 is part of a pervasive streamlining landscape, and the distinctive finding is the internal functional split. [src: comprehensive_metal_ecology]
+| Category | KOs | Genera | β | SE | Raw p | NB18 q (FDR-19) |
+|---|---|---|---|---|---|---|
+| abc_transporters | 475 | 1,073 | −0.00546 | 0.00628 | 0.385 | 0.457 [src: comprehensive_metal_ecology] |
+| amr | 112 | 1,073 | −0.00387 | 0.00546 | 0.478 | 0.505 [src: comprehensive_metal_ecology] |
+| glycan_biosyn | 73 | 1,050 | +0.00119 | 0.00402 | 0.767 | 0.767 [src: comprehensive_metal_ecology] |
+| cell_motility | 153 | 1,063 | +0.00397 | 0.00545 | 0.466 | 0.505 [src: comprehensive_metal_ecology] |
+| two_component | 521 | 1,073 | +0.00592 | 0.00651 | 0.364 | 0.457 [src: comprehensive_metal_ecology] |
 
-### AusMicrobiome replication (P5)
+The report concludes that these five categories confirm the specificity of the metal-gene signal. It uses them as true-negative controls in sections 3.7 and 4.3 of its manuscript. [src: comprehensive_metal_ecology]
 
-P5 is not an independent replication, because all 482 genera are a subset of P1 and the density predictor is identical. [src: comprehensive_metal_ecology] P5 has β = −0.052 (SE = 0.0063, t = −8.20, p = 2.2×10⁻¹⁵, partial R² = 0.194, ΔAIC = −61.2, λ = 0.734). It confirms the primary direction. [src: comprehensive_metal_ecology] Its β is 2.5× larger than P1 (z ≈ 4.1, p < 0.001), and the report says soil enrichment alone cannot explain the difference. [src: comprehensive_metal_ecology] A separate exploratory z-test gave P5 > P1-full (z = −4.24, p = 2.2×10⁻⁵). P5 also differs from P3-soil (z = −2.29, p = 0.022). [src: comprehensive_metal_ecology]
+### Resistance and detoxification genes
 
-Exploratory NB21 diagnostics trace the difference to genus composition:
-- B_std is identical in both datasets because both use the same MicrobeAtlas Env_Level_1 computation. This rules out a response-variable artefact. [src: comprehensive_metal_ecology]
-- Restricting P1 to the 482 shared genera gives β = −0.052 (SE = 0.0063, n = 482), identical to P5. The report attributes the larger β entirely to the continental subset's phylogenetic composition. [src: comprehensive_metal_ecology]
-- The AusMicrobiome subset is Proteobacteria-enriched and Firmicutes-depleted. The report says this reduces effective phylogenetic diversity and concentrates the signal. [src: comprehensive_metal_ecology]
-- Both P1 and P5 use the same per-Mb density from the same MGnify MAG dataset, so the predictor is consistent by construction. [src: comprehensive_metal_ecology]
+Metal resistance/detoxification genes (β ≈ 0) are an additional near-null category within the metal-gene set (its Finding 4). They are not one of the five controls above. They share the controls' character: the report describes them as variable, inducible, HGT-mobile gene sets with no constitutive coupling to genome size. [src: comprehensive_metal_ecology]
 
-The report's likely explanation is that reduced phylogenetic diversity concentrates the signal among closely related specialist/generalist genus pairs and amplifies β. [src: comprehensive_metal_ecology] It reads the lower λ in P5 (0.734 vs 0.757 in P1) as slightly less residual phylogenetic structure after controlling for the predictor. [src: comprehensive_metal_ecology]
+The report says these genes do not sit between the streamlining baseline and the true null. Its later limitations qualify its earlier wording that the null is precise. The confidence intervals do not exclude small effects. The null indicates no substantial phylogenetically conserved association, not a precise absence of effects. [src: comprehensive_metal_ecology]
 
-### Covariate adjustment
+## Resistance versus cofactor biosynthesis within the metal-gene set
 
-The table gives the effect of each covariate on the metal-gene coefficient. Genome size, GC content, isolation source and dominant biome attenuated it but left it robust, and mean latitude amplified it. [src: comprehensive_metal_ecology]
+Within the metal-gene set, the report finds a split. Resistance/detoxification genes show no association with niche breadth. Cofactor-biosynthesis genes show the strongest association, and it matches the housekeeping baseline. The evidence comes from one regression framework on bacterial MGnify MAGs (metagenome assembled genomes), a leave-one-KO-out jackknife and an overlap audit. The cofactor result rests on few KOs (KEGG orthologs), so it needs caution. [src: comprehensive_metal_ecology]
 
-| Covariate | β magnitude change | Attenuation | p | Class |
-|---|---|---|---|---|
-| Genome size | 0.021 → 0.011 | 46.7% | 0.006 | Robust, below 50% threshold [src: comprehensive_metal_ecology] |
-| GC content | 0.021 → 0.016 | 23.7% | 7.5×10⁻⁵ | Robust [src: comprehensive_metal_ecology] |
-| Isolation source | 0.021 → 0.018 | 14.5% | 3×10⁻⁶ | Robust [src: comprehensive_metal_ecology] |
-| Mean latitude | 0.021 → 0.031 | −51.8% (amplified) | <10⁻⁴ | Amplified [src: comprehensive_metal_ecology] |
-| Dominant biome | 0.021 → 0.020 | 5.8% | <10⁻⁴ | Robust [src: comprehensive_metal_ecology] |
+### Category results
 
-The genome-size result is close to the 50% threshold. The report reads significance after genome-size correction (p = 0.006) as showing the association is not simply a proxy for the small-genome specialist pattern. [src: comprehensive_metal_ecology]
+In the bacterial global MGnify MAG niche-breadth analysis, four metal categories have negative, significant associations, and Resistance/Detoxification is the null. [src: comprehensive_metal_ecology] FDR is false discovery rate and SE is standard error.
 
-For latitude, the report says adding the covariate increases the coefficient. This is the opposite of confounding, and it indicates collinearity that partially suppresses β in the unadjusted model. [src: comprehensive_metal_ecology] Its interpretation is that metal-gene-rich genera occur disproportionately at lower latitudes, where genera are also more ecologically specialised. [src: comprehensive_metal_ecology] The report hypothesises that higher geochemical heterogeneity and stable climate let narrow-niche specialists persist without metabolic versatility. [src: comprehensive_metal_ecology] Controlling for latitude would then remove a between-latitude composition effect and reveal a stronger within-latitude association. [src: comprehensive_metal_ecology] The report calls this consistent with the streamlining interpretation. [src: comprehensive_metal_ecology] See [[concepts/environmental-drivers-of-genus-niche-breadth-and-metal-gene-density]] and [[concepts/genome-streamlining-and-genome-size-in-ecological-specialists]].
+- Resistance/Detoxification (106 KOs): β = +0.003, SE = 0.006, FDR p = 0.656. [src: comprehensive_metal_ecology]
+- Transport/Homeostasis (213 KOs): β = −0.022, SE = 0.005, FDR p = 2.8×10⁻⁵. [src: comprehensive_metal_ecology]
+- Sensing/Regulation (48 KOs): β = −0.018, SE = 0.005, FDR p = 9.1×10⁻⁴. [src: comprehensive_metal_ecology]
+- Cofactor Biosynthesis (7 KOs): β = −0.033, SE = 0.005, FDR p = 5.2×10⁻⁹. [src: comprehensive_metal_ecology]
+- Metal-dependent Metabolism (54 KOs): β = −0.021, SE = 0.005, FDR p = 1.2×10⁻⁴. [src: comprehensive_metal_ecology]
 
-### MAG quality (exploratory, NB22)
+The report calls the internal split, not the overall β magnitude, the distinctive feature of the metal-gene set. It states that this contrast is not a general feature of functionally heterogeneous gene categories. Its split-magnitude test found that no random partition of the metal gene set into groups of matching size exceeded the observed split (0 of 1,000 permutations). [src: comprehensive_metal_ecology]
 
-MAG quality covariates were mean completeness and mean contamination per genus. They came from kescience_mgnify.genome for n = 1,107 genera with quality metadata. [src: comprehensive_metal_ecology]
-- Adding completeness left β(density) = −0.023 (p = 2.9×10⁻⁸), unchanged from baseline. The completeness coefficient was β = −0.003 (p = 0.43, NS, not significant). [src: comprehensive_metal_ecology]
-- Adding contamination gave β(density) = −0.023 (p = 5.4×10⁻⁸), with <1.2% change in β. [src: comprehensive_metal_ecology]
-- The contamination coefficient was β = +0.007 (p = 0.042), a slight positive association of higher-contamination genera with broader niches. [src: comprehensive_metal_ecology]
-- Restricting to high-quality MAGs (completeness ≥ 90%, contamination ≤ 5%, n = 511 genera) gave β = −0.018 (SE = 0.0063, p = 0.005). The report reads this as showing the signal is not driven by low-quality MAGs. [src: comprehensive_metal_ecology]
+### Resistance genes: a null
 
-### Niche-breadth sensitivity (exploratory, NB24)
+Resistance genes (106 KOs) show β ≈ 0 and p = 0.66. The report explains this by their ubiquity and susceptibility to horizontal gene transfer (HGT). HGT decouples resistance-gene content from ecological specialisation and from vertical inheritance. It also classes them as true negatives. [src: comprehensive_metal_ecology]
 
-The NB24 checks tested whether Levins' B_std niche breadth, the response variable, is robust to measurement choices. [src: comprehensive_metal_ecology] For each genus, the report parametrically bootstrapped the mean B_std 100 times. It drew n_otus (operational taxonomic unit) values from N(mean, SD), clipped them to [0, 1], and held single-OTU genera fixed. [src: comprehensive_metal_ecology] The bootstrap mean correlated almost perfectly with the original estimate (Pearson r = 0.99869; max |Δ| per genus = 0.064), and boundary effects in extreme-valued genera drove the largest changes. [src: comprehensive_metal_ecology] Re-running the primary PGLS (phylogenetic generalized least squares) on the bootstrap mean gave β = −0.01987 (SE = 0.00365, p = 6.1×10⁻⁸, λ = 0.756, n = 1,574). This differs from P1 by |Δβ| = 0.00083 (4.0%). [src: comprehensive_metal_ecology] The report concludes the signal is not sensitive to OTU-level aggregation uncertainty. [src: comprehensive_metal_ecology]
+The report limits this null itself. Its confidence intervals do not exclude small effects. It therefore reads the null as absence of a substantial phylogenetically conserved association. [src: comprehensive_metal_ecology] See [[concepts/horizontal-transfer-signatures-of-metal-resistance-genes]] for related transfer evidence.
 
-## Key Findings: Finding 12 — Two-scale phylo-D framework identifies 13 KOs with …
+### Cofactor biosynthesis: the strongest signal
 
-This part of the report checks whether the primary negative association between metal-gene density and niche breadth holds up under further tests. These tests are sample-depth restrictions, independent niche metrics, within-phylum models and a soil-specialist subset. It also audits the metal gene list structurally and screens the metal genes for horizontal gene transfer (HGT) signals. The audit and the screen do not test the association itself. The association held under every sample-depth threshold and was directionally consistent across phyla. The independent Earth Microbiome Project (EMP) test was nonsignificant. [src: comprehensive_metal_ecology]
+The cofactor effect (β = −0.033) is the largest of the metal categories. It equals the housekeeping baseline. The 7 KOs encode Fe–S cluster assembly, molybdopterin synthesis and cobalamin pathway genes. Organisms that depend on metal-cofactor chemistry need these genes constitutively. The core functions named are nitrogen fixation, anaerobic respiration and methanogenesis. The report reads the match to the baseline as constitutive, irreversible genomic investment. It also links the signal to Fe–S cluster assembly being among the most conserved, vertically inherited gene sets in prokaryotes. It treats metal-cofactor dependence, not stress-response capacity, as the driver most consistent with its patterns. [src: comprehensive_metal_ecology] This is the report's interpretation, not a tested mechanism. See [[concepts/constitutive-versus-inducible-gene-classes-in-niche-breadth-associations]].
 
-### Sample-depth sensitivity
+### Jackknife robustness
 
-The report worried that genera detected in few MicrobeAtlas samples have less reliable niche-breadth estimates. [src: comprehensive_metal_ecology] Restricting the primary bacterial phylogenetic generalized least squares (PGLS) model to deeper-sampled genera left the estimate unchanged. [src: comprehensive_metal_ecology]
+Three of the seven cofactor KOs were absent from the MGnify MAG dataset and contributed zero density. The exploratory jackknife therefore used only four KOs (K01772, K02225, K03635, K22225). Every three-KO remainder stayed significant. β ranged from −0.016 to −0.029, all p < 0.001, with no sign changes. No single KO drives the association. [src: comprehensive_metal_ecology]
 
-- ≥10 samples: n = 1,572 genera, β = −0.021, SE = 0.00368, p = 1.38×10⁻⁸. [src: comprehensive_metal_ecology]
-- ≥20 samples: n = 1,570 genera, β = −0.021, SE = 0.00368, p = 1.69×10⁻⁸. [src: comprehensive_metal_ecology]
-- ≥50 samples: n = 1,559 genera, β = −0.021, SE = 0.00370, p = 2.22×10⁻⁸. [src: comprehensive_metal_ecology]
+- K01772 excluded: β = −0.016, SE = 0.00441, p = 0.000222. [src: comprehensive_metal_ecology]
+- K02225 excluded: β = −0.027, SE = 0.00444, p = 1.4×10⁻⁹. [src: comprehensive_metal_ecology]
+- K03635 excluded: β = −0.029, SE = 0.00443, p = 1.3×10⁻¹⁰. [src: comprehensive_metal_ecology]
+- K22225 excluded: β = −0.028, SE = 0.00478, p = 8.2×10⁻⁹. [src: comprehensive_metal_ecology]
 
-The report concludes that sparse MicrobeAtlas detection does not drive the primary result. [src: comprehensive_metal_ecology]
+The report concludes the signal is spread across the Fe–S cluster, molybdopterin and cobalamin pathway rather than sitting in one gene. [src: comprehensive_metal_ecology]
 
-### Independent niche metrics
+### Cofactor/vitamin overlap audit
 
-The MGnify check agreed only weakly with the primary niche metric. The EMP metric correlated significantly with it, yet its own PGLS was nonsignificant. [src: comprehensive_metal_ecology]
+The audit checks whether KEGG cofactor KOs used as a non-metal comparison overlap the metal-gene lists. It cross-referenced all 382 KOs in the KEGG "cofactors and vitamins" category against the 730-KO curated metal list (all 5 evidence tiers), BacMet2 and Pfam metal-binding clan coverage. It found 83 shared KOs. Twelve are in the primary 140 and were already excluded from the 370-KO non-metal cofactor comparison set. The other 71 are from Tiers 3–5 or BacMet2. They cover heme (hemA/B/C/D/E/G/H/J/L/N, hemQ), cobalamin/cobamide (cobA–Q, cbiA–T), molybdopterin (moaA/C) and biotin (bioA/B/D/F/I/U/W) biosynthesis. [src: comprehensive_metal_ecology]
 
-The first check used per-genus Shannon entropy of biome_name across MGnify metagenome-assembled genomes (MAGs), for 1,006 genera with both metrics. [src: comprehensive_metal_ecology] Genera classed as specialists by Levins B_std tended to have lower MAG biome entropy (Spearman ρ = +0.063, p = 0.046). [src: comprehensive_metal_ecology] The distinct-biome-count version was concordant but nonsignificant (ρ = +0.044, p = 0.165). [src: comprehensive_metal_ecology] The report attributes the weak agreement to the expected imprecision of mapping between a 16S survey and MAGs. [src: comprehensive_metal_ecology]
+The report classes these 71 as mechanistically non-metal cofactors. They produce cofactors for other enzymes and do not process environmental metals directly. It says their presence in the comparison set does not alter interpretation. β is −0.029 for both the full 382-KO set and the 370-KO set. The report concludes the comparison is valid and the overlap is expected from KEGG category design. [src: comprehensive_metal_ecology]
 
-The second check used EMP 16S data. EMP-derived and MicrobeAtlas B_std niche breadth correlated across 539 overlapping genera (Spearman ρ = 0.211, p = 7.7×10⁻⁷). [src: comprehensive_metal_ecology] The report reads this as showing that B_std captures genuine ecological breadth rather than database bias. [src: comprehensive_metal_ecology]
+### Caveats
 
-A PGLS on EMP niche breadth (EMPO level-2 habitat categories, 539 genera) gave β = −0.019 (SE = 0.012, p = 0.099, λ = 0.055). This is nonsignificant at α = 0.05. [src: comprehensive_metal_ecology] The report notes that the effect size is virtually identical to the primary estimate (−0.019 vs −0.021). [src: comprehensive_metal_ecology] It suggests that the near-zero λ reflects limited phylogenetic signal in EMPO-2 niche breadth at this coarse resolution. [src: comprehensive_metal_ecology]
+The cofactor result rests on only 7 KOs, and four were testable in the jackknife. It is statistically robust (ΔAIC = −35.4), but the narrow biological definition warrants caution. The overall metal association is part of the streamlining landscape. [src: comprehensive_metal_ecology] See [[concepts/genome-streamlining-and-genome-size-in-ecological-specialists]].
 
-### Within-phylum models
+The report proposes a causal-pathway test. It would regress niche breadth on cofactor density, controlling for overall primary-set density. A partial R² test would show whether cofactor genes drive the association or are collinear with broader metal-gene investment. [src: comprehensive_metal_ecology]
 
-The signal appears within clades, not only between them. [src: comprehensive_metal_ecology] PGLS was run within each of the four most speciose bacterial phyla. [src: comprehensive_metal_ecology]
+## Metal-gene set structure: subcategories, individual metals and gene-list validation
 
-- Proteobacteria: n = 677, λ = 0.778, β = −0.021, 95% CI [−0.031, −0.011], q_BH = 0.00018, significant. [src: comprehensive_metal_ecology]
-- Actinobacteria: n = 204, λ = 0.779, β = −0.035, 95% CI [−0.057, −0.014], q_BH = 0.0025, significant. [src: comprehensive_metal_ecology]
-- Firmicutes: n = 334, λ = 0.629, β = −0.015, CI [−0.031, +0.000], q_BH = 0.073, borderline and nonsignificant. [src: comprehensive_metal_ecology]
-- Bacteroidetes: n = 183, λ = 0.917, β = −0.009, CI [−0.029, +0.011], q_BH = 0.397, nonsignificant. [src: comprehensive_metal_ecology]
+In the bacterial global MGnify MAG (metagenome-assembled genome) niche-breadth analysis, the metal-gene signal is structured. Metal cofactor genes carry a negative association, with a jackknife-stable cofactor signal. Most resistance and regulatory subcategories are positive and nonsignificant, and AMR efflux pumps are the one significant positive exception. The effect is negative for all nine metals tested. The report calls the resistance-null, constitutive-significant split distinctive to metal genes. The evidence is exploratory subcategory analysis and a permutation test, plus a structural domain audit of the gene list. The permutation result is that the observed split exceeded all 1,000 random splits. [src: comprehensive_metal_ecology]
 
-All four coefficients are negative. [src: comprehensive_metal_ecology] Heterogeneity across phyla was not significant (Cochran's Q = 3.60, df = 3, p = 0.309, I² = 16.6%). [src: comprehensive_metal_ecology] The report reads this as a signal not confined to one clade and consistent with a common underlying effect. [src: comprehensive_metal_ecology]
+### Resistance and regulatory subcategories versus metal cofactor genes
 
-### Soil specialists
+Every AMR (beta-lactam) and two-component-system (TCS) subcategory is positive, which the report describes as inducible/horizontal-gene-transfer (HGT) character. Only AMR efflux pumps are significant (β = +0.018, q = 0.016). Enzymatic inactivation (β = +0.006, q = 0.21) and target modification (β = +0.009, q = 0.19) are positive but nonsignificant. Among TCS, sensor kinases (β = +0.008, q = 0.25), response regulators (β = +0.009, q = 0.25) and phosphotransfer (β = +0.003, q = 0.68) are also positive and nonsignificant. [src: comprehensive_metal_ecology]
 
-Among MicrobeAtlas soil-specialist genera (n = 162, defined as more than 50% of OTUs with a soil/agricultural dominant environment), the association strengthened to β = −0.033 (SE = 0.012, p = 0.007, λ = 0.471). [src: comprehensive_metal_ecology] The report calls this consistent with the predecessor project's MicrobeAtlas result (β = −0.023, n = 603, p = 0.0002). [src: comprehensive_metal_ecology] It proposes that soil's greater chemical complexity and metal heterogeneity, relative to the global MGnify MAG corpus, likely explains the stronger effect. [src: comprehensive_metal_ecology]
+Among ABC transporters, the only significantly negative subcategory is Lipid/LPS export (16 KOs, β = −0.030, q = 3.3×10⁻⁵). The report calls this comparable to the metal cofactor biosynthesis signal and likely to reflect constitutive outer-membrane lipid maintenance, which is its interpretation. All other ABC substrates are near-zero or positive (q > 0.25). [src: comprehensive_metal_ecology]
 
-### Structural audit of the gene list
+The report reads this resistance-null, constitutive-significant split as specific to metal genes. It proposes that the split needs constitutive metabolic coupling to the predictor category, which inducible resistance and regulatory gene sets lack. [src: comprehensive_metal_ecology] This is an interpretation. See [[concepts/constitutive-versus-inducible-gene-classes-in-niche-breadth-associations]].
 
-A structural audit of all 140 primary KEGG orthologs (KOs) used KEGG representational state transfer (REST), UniProt and InterPro application programming interface (API) lookups. It confirmed metal-binding clan membership or metal-binding singleton Pfams for 10/140 KOs (7.1%). [src: comprehensive_metal_ecology] The clans were HMA CL0704, 4Fe-4S CL0344, Fer2/2Fe-2S CL0486, C2H2-zf CL0361 and MBB CL0193. [src: comprehensive_metal_ecology]
+### Split-magnitude permutation test
 
-The remaining 130 KOs had Pfam annotations but no metal-coordination clan. [src: comprehensive_metal_ecology] Of these, 113 carry ATP-binding cassette (ABC) transporter scaffolds (PF00005/PF00950/PF01032), MerR/CusR/ZntR sensor Pfams and outer-membrane efflux proteins. The report calls these mechanistically correct metal-processing proteins whose domains are substrate-binding or transport scaffolds. [src: comprehensive_metal_ecology]
+The exploratory permutation test drew 1,000 random partitions of the 140-KO metal-gene set into groups of 106 and 7, matching the resistance and cofactor group sizes. The observed Δβ = 0.035259 exceeded all 1,000 null splits (p < 0.001; null median Δβ = −0.006, SD = 0.007; about 6 SD above null). The report concludes the contrast is not an artefact of unequal group sizes or sampling variance. A jackknife in the same report found the cofactor signal robust to removing any single KO (all 4 KOs stable, β range −0.016 to −0.029, all p < 0.001). [src: comprehensive_metal_ecology]
 
-Two examples lack clan evidence. ZnuA (K02035) is a Zn²⁺ ABC importer substrate-binding component with PF13377/PF12838 Zn-binding clusters but no curated metal-binding clan. [src: comprehensive_metal_ecology] MntH (K03322) is a Mn²⁺/Fe²⁺ NRAMP transporter with a PF07690 MFS scaffold and no metal-coordination motif in its Pfam record. [src: comprehensive_metal_ecology] The report treats this as an annotation gap for substrate-binding metal transporters, not a gene-list problem. [src: comprehensive_metal_ecology] It concludes that the pattern validates the gene-list architecture. [src: comprehensive_metal_ecology]
+The comparison families have smaller internal splits than the metal set (Δβ = 0.035). ABC transporters (Lipid/LPS versus all others) give Δβ = 0.032, AMR gives 0.012 and TCS gives 0.006. The summary also states comparison-family Δβ < 0.033. The report therefore says the metal set has the largest internal split. It also says the metal contrast (Δβ ≈ 0.036 across five functional subcategories) is not reproduced at the same resolution in AMR, TCS or ABC families. The AMR and TCS subcategories share one positive direction. On this basis it names metal-cofactor dependence, not stress-response capacity, as the driver most consistent with the patterns. Note that the ABC Lipid/LPS split (0.032) is close to the metal value. [src: comprehensive_metal_ecology]
 
-### HGT signal of metal genes
+### Individual metals
 
-The report used two scales. Genome-level Fritz & Purvis D was computed on a GTDB 18,961-tip tree for 309 KOs with ≥20 genomes. D = 1 is random/HGT-like and D = 0 is Brownian/vertical. [src: comprehensive_metal_ecology] Genus-level PGLS Pagel's λ was computed for 275 KOs. λ = 1 is strong phylogenetic signal and λ = 0 is none. [src: comprehensive_metal_ecology]
+Every metal-specific KO set has a significant negative association with niche breadth. The panel covers all metals with ≥34 KOs: Cu, Zn, Fe, Ni, Co, Mn, Tl, Al and S. [src: comprehensive_metal_ecology]
 
-Across the 275 shared KOs, D and λ were weakly and nonsignificantly negatively correlated (Spearman ρ = −0.041, p = 0.49). The report reads them as partially independent signals. [src: comprehensive_metal_ecology] Thirteen KOs met the double-signal criterion of D > 0.2 and λ < 0.3. [src: comprehensive_metal_ecology]
+| Metal | KOs | β | BH-FDR p |
+|---|---|---|---|
+| Tl | 45 | −0.027 | 1.1×10⁻⁸ [src: comprehensive_metal_ecology] |
+| Fe | 98 | −0.025 | 1.2×10⁻⁷ [src: comprehensive_metal_ecology] |
+| Ni | 84 | −0.025 | 1.9×10⁻⁷ [src: comprehensive_metal_ecology] |
+| Zn | 67 | −0.023 | 1.1×10⁻⁶ [src: comprehensive_metal_ecology] |
+| Al | 34 | −0.023 | 8.8×10⁻⁶ [src: comprehensive_metal_ecology] |
+| Co | 101 | −0.022 | 3.9×10⁻⁶ [src: comprehensive_metal_ecology] |
+| S | 74 | −0.021 | 4.9×10⁻⁵ [src: comprehensive_metal_ecology] |
+| Cu | 71 | −0.019 | 7.7×10⁻⁵ [src: comprehensive_metal_ecology] |
+| Mn | 34 | −0.017 | 3.8×10⁻⁴ [src: comprehensive_metal_ecology] |
 
-- nrsD (K07785, Resistance): D = 0.821, λ = 0.089, n = 59 genomes. [src: comprehensive_metal_ecology]
-- merE (K19059, Resistance): D = 0.728, λ = 0.102, n = 154. [src: comprehensive_metal_ecology]
-- merD (K19057, Resistance): D = 0.701, λ = 0.165, n = 156. [src: comprehensive_metal_ecology]
-- gesB (K19594, Resistance): D = 0.597, λ = 0.156, n = 89. [src: comprehensive_metal_ecology]
-- aoxB (K08356, Resistance): D = 0.562, λ = 0.000, n = 259. [src: comprehensive_metal_ecology]
-- gesA (K19595, Resistance): D = 0.458, λ = 0.161, n = 103. [src: comprehensive_metal_ecology]
-- shp (K25119, Resistance): D = 0.385, λ = 0.000, n = 123. [src: comprehensive_metal_ecology]
-- iucD (K03897, Other): D = 0.354, λ = 0.237, n = 362. [src: comprehensive_metal_ecology]
-- golS (K19592, Sensing): D = 0.265, λ = 0.135, n = 144. [src: comprehensive_metal_ecology]
-- doxDA (K05908, Other): D = 0.254, λ = 0.000, n = 241. [src: comprehensive_metal_ecology]
-- norB (K08170, Other): D = 0.239, λ = 0.033, n = 315. [src: comprehensive_metal_ecology]
-- nicC (K14974, Transport): D = 0.224, λ = 0.000, n = 382. [src: comprehensive_metal_ecology]
-- nikB (K15585, Transport): D = 0.202, λ = 0.000, n = 448. [src: comprehensive_metal_ecology]
+The report argues that this uniformity across chemically diverse metals argues against any single element driving the signal. It describes the effect as consistent with metal-gene investment as a general genomic specialisation strategy. Two inclusion notes apply. Sulfur-associated KOs predominantly encode Fe–S cluster biogenesis proteins (iscS, iscU, sufB, nifU), which are metal-cofactor systems. Aluminum is included because of documented bacterial toxicity and dedicated resistance systems. [src: comprehensive_metal_ecology] See [[concepts/single-metal-dominance-versus-distributed-metal-type-diversity-effects]] and [[entities/iron-sulfur-cluster-biogenesis]].
 
-See [[concepts/horizontal-transfer-signatures-of-metal-resistance-genes]] and [[concepts/robustness-and-replication-of-niche-breadth-associations]] for related evidence.
+### Structural validation of the gene list
 
-## Key Findings: Finding 14 — Per-KO environmental drivers: emrB shows broadest multi-metal …
+A KEGG REST → UniProt → InterPro audit of all 140 primary KOs found metal-binding clan membership or metal-binding singleton Pfams in 10 of 140 KOs (7.1%). The clans were HMA CL0704, 4Fe-4S CL0344, Fer2/2Fe-2S CL0486, C2H2-zf CL0361 and MBB CL0193. The other 130 KOs had Pfam annotations but no metal-coordination clan. Of these, 113 carry ABC transporter scaffolds (PF00005/PF00950/PF01032), MerR/CusR/ZntR sensor Pfams and outer-membrane efflux proteins. The report describes these as mechanistically correct metal-processing proteins whose domains are substrate-binding or transport scaffolds, not metal-coordination sites. [src: comprehensive_metal_ecology]
 
-Metal-gene density predicts narrower pH and composite environmental niches but not temperature range, and it predicts more co-occurrence partners, though that last association is not independent of niche breadth. [src: comprehensive_metal_ecology] This part also closes the phylo-D framework and reports an exploratory per-KO driver analysis. KO means KEGG ortholog. [src: comprehensive_metal_ecology]
+Two examples illustrate the gap. ZnuA (K02035) is a Zn²⁺ ABC importer substrate-binding component annotated with PF13377/PF12838 Zn-binding clusters but not in a curated metal-binding InterPro clan. MntH (K03322) is a Mn²⁺/Fe²⁺ NRAMP transporter with a PF07690 MFS scaffold and no metal-coordination residue motif in its Pfam family record. The report treats the missing clan evidence for these well-characterised importers as an annotation gap for substrate-binding metal transporters, not a gene-list problem. It concludes that this expected pattern validates the gene-list architecture. Only 7.1% of KOs carry direct metal-binding domain evidence, so the validation rests on this reading of the other KOs. [src: comprehensive_metal_ecology] See [[concepts/validity-of-curated-metal-gene-annotation]].
 
-### Phylo-D framework: what the double-signal KOs are
+## Confounder checks: genome size, GC, annotation depth and MAG quality
 
-All 13 double-signal KOs fall in resistance, transport or sensing categories. None is a cofactor biosynthesis KO, which the report reads as consistent with cofactor genes being constitutively required and vertically inherited. [src: comprehensive_metal_ecology] The high-λ control KOs (cusA, cusC, cobN, cobT, zntR, oprJ, mexI, cnrR, cbiH60, fre) all have λ > 0.7 and D < 0.3. They are dominated by metal homeostasis and cofactor-related genes. [src: comprehensive_metal_ecology] The report also proposes that resistance genes with the highest D values are the most likely to be horizontally acquired. It presents this as a gene-level complement to its class-level null for resistance genes, and it says this further decouples gene abundance from ecological specialisation history. [src: comprehensive_metal_ecology] See [[concepts/horizontal-transfer-signatures-of-metal-resistance-genes]].
+The report tested whether the negative link between metal-gene density and niche breadth survives genome size, GC content, isolation source, biome, annotation depth and MAG (metagenome assembled genome) quality. In every test the association survived. Genome size is the only covariate that attenuated it substantially, by 46.7%, just under the pre-specified 50% threshold. The evidence comes from regression sensitivity analyses within one report. The MAG-quality analysis is labelled exploratory. [src: comprehensive_metal_ecology]
 
-### Environmental-axis niche breadth (exploratory)
+### Pre-specified covariates
 
-The report labels this PGLS (phylogenetic generalized least squares) analysis exploratory. [src: comprehensive_metal_ecology] The predictor is z-scored primary KO density (ko_per_mb_primary_z), as in P1. [src: comprehensive_metal_ecology] Genus pH niche width is max(soil pH) − min(soil pH) across MicrobeAtlas 16S sampling sites. [src: comprehensive_metal_ecology] Temperature range is the max − min of mean annual temperature across sites. The composite gradient is the first principal component of standardised pH, temperature and precipitation site coordinates. [src: comprehensive_metal_ecology]
+Finding 7 of the report tests five pre-specified covariates. Four were classified robust, and mean latitude was classified as amplifying the signal. [src: comprehensive_metal_ecology] The table gives the metal-gene coefficient magnitude change for the four robust covariates.
+
+| Covariate | Coefficient change | Attenuation | p |
+|---|---|---|---|
+| Genome size | 0.021 → 0.011 | 46.7% | 0.006 [src: comprehensive_metal_ecology] |
+| GC content | 0.021 → 0.016 | 23.7% | 7.5×10⁻⁵ [src: comprehensive_metal_ecology] |
+| Isolation source | 0.021 → 0.018 | 14.5% | 3×10⁻⁶ [src: comprehensive_metal_ecology] |
+| Dominant biome | 0.021 → 0.020 | 5.8% | <10⁻⁴ [src: comprehensive_metal_ecology] |
+
+### Genome size: partial confounding
+
+Genome size controls the metal-gene β by 46.7%, just below the pre-specified 50% threshold, and the association survives at p = 0.006. The report reads this as evidence that the association is not simply a proxy for the small-genome specialist pattern. It also reads it as consistent with streamlining. On that reading, small-genome specialists invest a disproportionately high fraction of their genomes in metal processing, beyond what genome size alone predicts. This is the report's interpretation, not a direct test. The report adds that 46.7% is within the expected range for streamlining indicators, so it is not an outlier needing special explanation. See [[concepts/genome-streamlining-and-genome-size-in-ecological-specialists]]. In the conditional PGLS (phylogenetic generalized least squares), the baseline is β (ko_per_mb_z) = −0.0207, p = 2.1×10⁻⁸. Adding genome size gives β = −0.0110, p = 0.006, a true attenuation of −46.7%. The report calls genome size the only true confounder, with the 46.7% attenuation lying within the coreness-permutation CI (confidence interval). It lists this as a limitation: correction attenuates the association but does not eliminate it. The data file category_conditional_models.csv records the same 46.7% attenuation. [src: comprehensive_metal_ecology]
+
+### Annotation depth: a suppressor, not a confounder
+
+Annotation depth amplifies the association. Adding n_ko_ann_z gives β = −0.0304, p = 7.9×10⁻¹¹, a +46.7% change from baseline, which the report labels a suppressor effect. The report explains that genera with richer annotations have fewer apparent metal-gene specialists, so controlling for annotation bias strengthens the signal. It classes annotation depth as a suppressor variable rather than a confounder. One caveat applies. The covariates n_ko_ann_z and ko_breadth_z are perfectly collinear, because both derive from n_ko_primary, so either gives the same conditional result. [src: comprehensive_metal_ecology] See [[concepts/annotation-coverage-and-annotation-density-bias-in-functional-enrichment]].
+
+### Core fraction
+
+The core fraction at the 95% prevalence threshold is 0 for all five metal functional categories across 293,059 genomes, because no metal KO (KEGG ortholog) meets the near-universal threshold. The report concludes that coreness cannot explain functional specificity. [src: comprehensive_metal_ecology]
+
+### MAG quality (NB22, exploratory)
+
+MAG quality does not explain the signal. The analysis used mean completeness and mean contamination per genus from kescience_mgnify.genome, for n = 1,107 genera with quality metadata. The report states the concern: per-Mb density may be affected by MAG incompleteness that is not randomly distributed across taxa. [src: comprehensive_metal_ecology] The tests below address that concern.
+
+- **Completeness:** adding it left β(density) = −0.023 (p = 2.9×10⁻⁸), the same as baseline β = −0.023. [src: comprehensive_metal_ecology] The completeness coefficient was β = −0.003 (p = 0.43, NS, not significant). [src: comprehensive_metal_ecology]
+- **Contamination:** adding it gave β(density) = −0.023 (p = 5.4×10⁻⁸), with <1.2% change in β. [src: comprehensive_metal_ecology] The contamination coefficient was β = +0.007 (p = 0.042). The report reads this as a slight positive association of higher-contamination genera with broader niches. It does not attenuate the metal-density signal. [src: comprehensive_metal_ecology]
+- **High-quality MAGs only:** restricting to completeness ≥ 90% and contamination ≤ 5% (n = 511 genera) gave β = −0.018 (SE = 0.0063, p = 0.005). The report says this confirms the signal is not driven by low-quality MAGs. [src: comprehensive_metal_ecology] It treats the concern as addressed. [src: comprehensive_metal_ecology]
+
+See also [[concepts/genome-type-and-sampling-bias-in-metagenome-assembled-genome-surveys]].
+
+## Phylogenetic randomness and environmental enrichment of HGT-candidate metal KOs
+
+The report asks which metal-gene KEGG orthologs (KOs) look horizontally transferred. It combines two phylogenetic-signal measures and finds 13 "double-signal" KOs, all resistance, transport or sensing genes. The evidence is exploratory: the report calls Fritz & Purvis D an indirect proxy for gene-tree/species-tree discordance. Environmental enrichment data cover only 8 of the 13 KOs. [src: comprehensive_metal_ecology]
+
+### Two-scale framework
+
+The report applies Fritz & Purvis D at the genome level, on a GTDB 18,961-tip tree, to 309 KOs with ≥20 genomes. D = 1 means random or HGT-like (horizontal gene transfer), and D = 0 means Brownian motion or vertical inheritance. It also applies Pagel's λ at the genus level, using genus-level PGLS (phylogenetic generalized least squares) on 275 KOs. λ = 1 means strong phylogenetic signal, and λ = 0 means none. [src: comprehensive_metal_ecology]
+
+Across the 275 KOs in both datasets, D and λ are weakly negatively correlated, but not significantly (Spearman ρ = −0.041, p = 0.49). The report reads this as the two metrics capturing partially independent signals. In its discoveries digest it calls them near-orthogonal and says this validates their independence. [src: comprehensive_metal_ecology]
+
+### The 13 double-signal KOs
+
+A KO is double-signal if D > 0.2 (random genome distribution) and λ < 0.3 (no conserved genus-level signal). The report names thirteen such KOs [src: comprehensive_metal_ecology]:
+
+| KO | Gene | Category | D | λ | n genomes |
+|---|---|---|---|---|---|
+| K07785 | nrsD | Resistance | 0.821 | 0.089 | 59 [src: comprehensive_metal_ecology] |
+| K19059 | merE | Resistance | 0.728 | 0.102 | 154 [src: comprehensive_metal_ecology] |
+| K19057 | merD | Resistance | 0.701 | 0.165 | 156 [src: comprehensive_metal_ecology] |
+| K19594 | gesB | Resistance | 0.597 | 0.156 | 89 [src: comprehensive_metal_ecology] |
+| K08356 | aoxB | Resistance | 0.562 | 0.000 | 259 [src: comprehensive_metal_ecology] |
+| K19595 | gesA | Resistance | 0.458 | 0.161 | 103 [src: comprehensive_metal_ecology] |
+| K25119 | shp | Resistance | 0.385 | 0.000 | 123 [src: comprehensive_metal_ecology] |
+| K03897 | iucD | Other | 0.354 | 0.237 | 362 [src: comprehensive_metal_ecology] |
+| K19592 | golS | Sensing | 0.265 | 0.135 | 144 [src: comprehensive_metal_ecology] |
+| K05908 | doxDA | Other | 0.254 | 0.000 | 241 [src: comprehensive_metal_ecology] |
+| K08170 | norB | Other | 0.239 | 0.033 | 315 [src: comprehensive_metal_ecology] |
+| K14974 | nicC | Transport | 0.224 | 0.000 | 382 [src: comprehensive_metal_ecology] |
+| K15585 | nikB | Transport | 0.202 | 0.000 | 448 [src: comprehensive_metal_ecology] |
+
+The report says all 13 are resistance, transport or sensing genes. No cofactor-biosynthesis KO is in the set. The report reads this as consistent with cofactor genes being constitutively required and vertically inherited. [src: comprehensive_metal_ecology]
+
+As a contrast, the report lists high-λ control KOs: cusA, cusC, cobN, cobT, zntR, oprJ, mexI, cnrR, cbiH60 and fre. All have λ > 0.7 and D < 0.3. They are dominated by metal homeostasis and cofactor-related genes. [src: comprehensive_metal_ecology]
+
+The report ties this to its category-level null result for resistance genes (β ≈ 0, p = 0.66). It reads the highest-D resistance genes as the most likely to have been horizontally acquired. In its view this further decouples their abundance from ecological specialisation history. [src: comprehensive_metal_ecology]
+
+### Environmental metal enrichment in MGnify
+
+Five of the 8 double-signal KOs with MGnify data are significant for metal-environment association at FDR (false discovery rate) q < 0.1. [src: comprehensive_metal_ecology] These KOs and their q values are:
+
+- nicC, q = 5.6×10⁻⁵ [src: comprehensive_metal_ecology]
+- nikB, q = 2.8×10⁻⁵ [src: comprehensive_metal_ecology]
+- gesA, q = 9.4×10⁻⁵ [src: comprehensive_metal_ecology]
+- iucD, q = 1.1×10⁻⁴ [src: comprehensive_metal_ecology]
+- norB, q = 7.1×10⁻² [src: comprehensive_metal_ecology]
+
+The median |ρ| (Spearman, double-signal KO presence versus bioavailable metals) is 0.034. Five double-signal KOs (nrsD, merE, merD, shp, doxDA) are absent from the MGnify enrichment dataset and cannot be assessed this way. [src: comprehensive_metal_ecology]
+
+### Limits
+
+D is an indirect proxy for gene-tree/species-tree discordance. The report lists direct HGT gene-tree validation as future work. [src: comprehensive_metal_ecology]
+
+## Plasmid and mobile-element evidence for horizontal transfer of resistance KOs
+
+The report's exploratory horizontal gene transfer (HGT) analysis compared 13 double-signal metal KEGG orthologs (KOs) with 10 high-λ control KOs across four evidence lines. The evidence is modest. The phylogenetic-randomness result is strong, the plasmid-enrichment results sit at marginal significance, and the cross-database comparisons do not fully replicate. The report reads cofactor KOs as consistent with strict chromosomal location, but its resistance-versus-cofactor test was underpowered and not significant. [src: comprehensive_metal_ecology]
+
+### Design and the strongest evidence line
+
+The report characterised 13 double-signal metal KOs (D > 0.2, λ < 0.3) across four independent evidence lines. It compared them with 10 high-λ control KOs (λ > 0.7, D < 0.3). Double-signal KOs had higher Fritz & Purvis D than controls (median 0.385 vs −0.077; Mann-Whitney U (MWU) U = 123, p = 1.81×10⁻⁴). The report treats this as its strongest HGT evidence. D was measured on the same GTDB tree as the primary phylogenetic generalized least squares (PGLS) analysis, and the report says it reflects genome-level phylogenetic randomness equivalent to gene-tree/species-tree discordance. [src: comprehensive_metal_ecology]
+
+### Plasmid enrichment in double-signal resistance KOs
+
+Double-signal resistance KOs have higher plasmid fractions than background resistance KOs in two databases, but both tests are marginal. Both rest on very few KOs. [src: comprehensive_metal_ecology]
+
+- NCBI Entrez (n_total ≥ 50): double-signal n = 3 vs background n = 51, medians 0.0042 vs 0.0004, p = 0.045. [src: comprehensive_metal_ecology]
+- BV-BRC (84,446 plasmid accessions): double-signal n = 2 vs background n = 48 after arsC KO deduplication, medians 0.0049 vs 0.0005, p = 0.044. [src: comprehensive_metal_ecology]
+
+A BV-BRC confirmatory test gave U = 84, p = 0.047 (n = 2 vs n = 49), which the report calls consistent with p = 0.044. [src: comprehensive_metal_ecology]
+
+The NCBI plasmid fractions were merD 4.3%, aoxB 0.4% and norB 0.1%. In BV-BRC they were merD 7.2% and norB 0.3%. The report says the result is driven mainly by merD, in the Tn21-family mer operon (see [[entities/mercury-resistance-mer-genes]]). It also calls the test underpowered, because few double-signal resistance KOs have n ≥ 50. gesA and gesB (n = 1 in both databases) and nrsD (n = 16) are untestable. [src: comprehensive_metal_ecology]
+
+Two limits qualify these results. golS meets the double-signal threshold but is effectively chromosomal in both databases (NCBI fraction 0.000017). The report suggests its HGT may have occurred chromosomally. Meanwhile, high-plasmid background KOs pcoB (6.8%), merA (4.5%) and tetA (4.1%) fail the D or λ threshold. The report says this makes the plasmid test conservative. [src: comprehensive_metal_ecology]
+
+### Mobile-element co-annotation
+
+NCBI mobile-element co-annotation was directionally consistent but not significant. Double-signal KOs (n = 13) were compared with controls (n = 10), with MWU p = 0.062 and a median of 0.000 in both groups. [src: comprehensive_metal_ecology]
+
+### Cross-category plasmid gradient
+
+NCBI plasmid fractions were higher for resistance KOs than for other metal-KO categories. All 275 KOs were queried and comparisons were restricted to n_total ≥ 50. Resistance exceeded metal-dependent metabolism (n = 54 vs 14; medians 0.00043 vs 0.00016; p = 0.023). It also exceeded all non-resistance KOs (n = 54 vs 86; medians 0.00043 vs 0.00022; p = 0.020). [src: comprehensive_metal_ecology]
+
+NCBI median plasmid fractions by category:
+
+- Resistance/Detoxification: n = 54, 0.00043. [src: comprehensive_metal_ecology]
+- Transport/Homeostasis: n = 48, 0.00021. [src: comprehensive_metal_ecology]
+- Sensing/Regulation: n = 21, 0.00020. [src: comprehensive_metal_ecology]
+- Metal-dependent Metabolism: n = 14, 0.00016. [src: comprehensive_metal_ecology]
+- Cofactor Biosynthesis: n = 2, 0.00012. [src: comprehensive_metal_ecology]
+
+The report says this gradient mirrors the λ ordering. The cofactor group has only hemH and MOCS2B at n ≥ 50. cobC1 (n = 45) and ahbAB (n = 2) were excluded. The resistance-versus-cofactor comparison was underpowered and not significant (p = 0.082). The report reads cofactor plasmid fractions of ≤ 0.023% as consistent with strict chromosomal location. It also reports near-zero cofactor plasmid fractions in both NCBI and BV-BRC, with hemH ≤ 0.07%. [src: comprehensive_metal_ecology]
+
+#### BV-BRC does not replicate the cross-category signal
+
+The BV-BRC cross-category dataset has 154 rows (66 original resistance KOs and 88 non-resistance KOs). Large-n genes were estimated by 4-page sampling. Resistance did not significantly exceed all non-resistance KOs (U = 2347, p = 0.118, n = 51 vs 82; medians 0.00057 vs 0.00052). It also did not exceed metabolism (p = 0.129), sensing (p = 0.103) or transport (p = 0.271). The report says this does not replicate the NCBI p = 0.020 signal. [src: comprehensive_metal_ecology]
+
+BV-BRC median plasmid fractions by category (n ≥ 50):
+
+- Resistance/Detoxification: n = 51, 0.00057. [src: comprehensive_metal_ecology]
+- Transport/Homeostasis: n = 46, 0.00052. [src: comprehensive_metal_ecology]
+- Sensing/Regulation: n = 21, 0.00055. [src: comprehensive_metal_ecology]
+- Metal-dependent Metabolism: n = 12, 0.00033. [src: comprehensive_metal_ecology]
+- Cofactor Biosynthesis: n = 2, 0.00035. [src: comprehensive_metal_ecology]
+
+Only hemH (n = 346,821) and cobT met n ≥ 50 in the BV-BRC cofactor group. The report attributes the discordance partly to inflation of the BV-BRC Transport/Homeostasis group by functional resistance genes. These include aph at 7.1% and czcA/czcB from the original 66-KO dataset, which collapse the Transport–Resistance median gap. It also names noise from sampling estimates for large-n genes. [src: comprehensive_metal_ecology]
+
+### Interpretation and proposed follow-up
+
+Ten of the 13 double-signal KOs are resistance, transport or sensing KOs. The other three (iucD, doxDA, norB) are classified as Other, and none is classified as cofactor biosynthesis. This composition is consistent with the category-level null result, in which resistance genes show no niche-breadth association (β ≈ 0, p = 0.66). The report therefore interprets HGT-mobile resistance genes as decoupled from ecological specialisation at both the category level and the individual-KO level. For the top-5 double-signal KOs (nrsD, merE, aoxB, shp, golS), the report proposes direct single-gene phylogenies against the GTDB species tree. It would use IQ-TREE and the approximately unbiased test to confirm HGT at placement-level resolution once assembly data are available. [src: comprehensive_metal_ecology] See also [[concepts/horizontal-transfer-signatures-of-metal-resistance-genes]].
+
+## pH and temperature niche axes and per-KO environmental drivers
+
+Metal-gene density predicts a narrower soil pH niche and a narrower composite environmental gradient across genera, but it does not predict temperature range. A separate per-KO (KEGG ortholog) analysis finds that emrB has the most significant responses of the nine KOs tested (11, against 8 or fewer for the others), with a modest metal-match signal across KO–metal pairs. The report labels both analyses exploratory, so these results are hypothesis-generating. [src: comprehensive_metal_ecology]
+
+### pH and temperature niche axes (exploratory PGLS)
+
+The report tested z-scored primary KO density (ko_per_mb_primary_z, as in P1) as a predictor of niche breadth on specific physicochemical axes, using phylogenetic generalized least squares (PGLS). pH niche width is max(soil pH) − min(soil pH) across [[entities/microbeatlas]] 16S sampling sites for each genus (pH units, range 0–14). Temperature range is max(mean annual temperature °C) − min(mean annual temperature °C) across sites. The composite gradient is the first principal component of standardised pH, temperature and precipitation site coordinates. [src: comprehensive_metal_ecology]
+
+Metal-gene density predicts a narrower pH niche and a narrower composite gradient, but not temperature range. The same results appear in the report's discoveries digest. [src: comprehensive_metal_ecology]
 
 | Response | n genera | β | SE | p | λ |
 |---|---|---|---|---|---|
-| Temperature range (°C) [src: comprehensive_metal_ecology] | 1,195 | +0.079 | 0.886 | 0.929 | — |
 | Soil pH niche width (pH units) [src: comprehensive_metal_ecology] | 1,195 | −0.760 | 0.233 | 0.001 | 0.11 |
+| Temperature range (°C) [src: comprehensive_metal_ecology] | 1,195 | +0.079 | 0.886 | 0.929 | — |
 | Composite environmental gradient [src: comprehensive_metal_ecology] | 1,172 | −0.064 | 0.017 | <0.001 | — |
 
-The report calls the composite result the strongest, narrower across all axes. [src: comprehensive_metal_ecology] It proposes that pH-dependent metal speciation (for example Cr(VI)/Cr(III) redox and Cu²⁺/CuOH⁺ hydrolysis) constrains metal-specialist genera to pH conditions where their genes give effective homeostasis. [src: comprehensive_metal_ecology] It attributes temperature tolerance mainly to membrane composition and chaperone repertoire rather than metal processing. [src: comprehensive_metal_ecology] These are interpretations, not tests.
+The report calls the composite gradient the strongest result, narrower across all axes. [src: comprehensive_metal_ecology]
 
-The report links the pH signal to its GeoROC finding: Cr and Co bedrock enrichment, both associated with mafic geology, positively predicts niche breadth after controlling for metal genes. [src: comprehensive_metal_ecology] It suggests that pH and mafic geology may reflect a shared soil-chemistry axis. Serpentine/ultramafic soils are Mg/Ca-rich, Ca-dominated and often alkaline. [src: comprehensive_metal_ecology] Pagel's λ for pH niche (0.11–0.20) is much lower than for Levins' B_std (0.757). The report reads this as environmental-axis niches being shaped mostly by ecology rather than phylogeny. [src: comprehensive_metal_ecology] See [[concepts/environmental-drivers-of-genus-niche-breadth-and-metal-gene-density]].
+The report interprets the pattern as follows. These are proposed explanations, not measurements:
+- pH specificity is mechanistically interpretable because metal speciation depends strongly on pH, for example Cr(VI)/Cr(III) redox and Cu²⁺/CuOH⁺ hydrolysis. Metal-specialist genera would then be constrained to pH conditions where their gene complement provides effective homeostasis. [src: comprehensive_metal_ecology]
+- The temperature null contrasts with the report's primary thermal-stability framework. [src: comprehensive_metal_ecology] The report states that temperature tolerance is primarily determined by membrane composition and chaperone repertoire rather than metal-processing capacity. [src: comprehensive_metal_ecology]
+- The pH and mafic-geology signals may reflect a shared soil-chemistry axis that independently structures genus-level niche breadth. Serpentine/ultramafic soils are Mg/Ca-rich, Ca-dominated and often alkaline. [src: comprehensive_metal_ecology]
+- Pagel's λ for pH niche (0.11–0.20) is substantially lower than for Levins' B_std (0.757). The report reads this as environmental-axis niches being mostly shaped by ecology rather than phylogeny. [src: comprehensive_metal_ecology]
+
+The report limits the pH result. The pH signal (β = −0.760) may be partially mediated by soil organic matter (SOM) availability. In high-SOM acidic soils such as boreal peatlands, SOM–metal chelation may confound a direct pH → speciation → specialist-selection interpretation. [src: comprehensive_metal_ecology]
+
+For follow-up, the report predicts that metal-gene-rich genera cluster at lower pH, where Cr(VI)/Cu²⁺ speciation is most reactive. It proposes overlaying genus pH optima on metal-speciation pH curves to test this mechanistically. [src: comprehensive_metal_ecology]
 
 ### Per-KO environmental drivers (exploratory)
 
-Per-KO signals are modest and uneven across KOs. The analysis tested the frequency of 9 TIER1 KOs detectable in the KBase Data Lakehouse pangenome against 22 environmental niche-breadth responses. These responses are metal concentrations from GeoROC, NGSA-ICP and NGSA-MMI, and the report labels the analysis exploratory. [src: comprehensive_metal_ecology] Of 198 models (9 KOs × 22 responses), 32 were significant at p < 0.05 (16.2%) and 28 at FDR q < 0.1 (FDR = false discovery rate). [src: comprehensive_metal_ecology]
+The analysis tested the frequency of 9 TIER1 KOs detectable in the KBase Data Lakehouse pangenome against 22 environmental niche-breadth responses. These responses are environmental metal concentrations from GeoROC, NGSA-ICP and NGSA-MMI, tested by PGLS. [src: comprehensive_metal_ecology]
 
-| KO | Gene | Significant responses | Strongest association |
-|---|---|---|---|
-| K03446 [src: comprehensive_metal_ecology] | emrB | 11 | Ni (GeoROC), β = 8.45, t = 5.01, p = 6.0×10⁻⁷ |
-| K17686 [src: comprehensive_metal_ecology] | copA | 8 | — |
-| K07787 [src: comprehensive_metal_ecology] | cusA | 6 | Hg (NGSA-MMI), t = 3.14, p = 0.002 |
-| K07785 [src: comprehensive_metal_ecology] | nrsD | 3 | Cr (NGSA-MMI), t = 4.36, p = 1.4×10⁻⁵ |
-| K07665 [src: comprehensive_metal_ecology] | cusR | 2 | — |
-| K03325 [src: comprehensive_metal_ecology] | ACR3 | 1 | — |
-| K15726 [src: comprehensive_metal_ecology] | czcA | 1 | — |
-| K19594 [src: comprehensive_metal_ecology] | gesB | 0 | — |
-| K19595 [src: comprehensive_metal_ecology] | gesA | 0 | — |
+The 198 models (9 KOs × 22 responses) gave 32 significant at p < 0.05 (16.2%) and 28 at false discovery rate (FDR) q < 0.1. [src: comprehensive_metal_ecology]
 
-KO–metal pairs matching the annotated target metal had higher t-statistics than mismatched pairs (matched mean t = 0.263 vs mismatched mean t = −0.253; Mann-Whitney U test p = 0.035). The report calls this a modest metal-specific signal. [src: comprehensive_metal_ecology] The top performer, emrB, is a multi-drug efflux pump with broad substrate range, annotated as a Cu/Tl transporter. [src: comprehensive_metal_ecology] The report suggests its diverse metal associations reflect broad efflux selectivity rather than primary metal resistance. It also suggests its prevalence may track metal-stress environments non-specifically. [src: comprehensive_metal_ecology] See [[entities/efflux-pumps]].
+The per-KO results, one per KO, are below.
+- emrB (K03446): 11 significant responses; strongest association Ni (GeoROC), β = 8.45, t = 5.01, p = 6.0×10⁻⁷. [src: comprehensive_metal_ecology]
+- copA (K17686): 8 significant responses. [src: comprehensive_metal_ecology]
+- cusA (K07787): 6 significant responses; strongest association Hg (NGSA-MMI), t = 3.14, p = 0.002. [src: comprehensive_metal_ecology]
+- nrsD (K07785): 3 significant responses; strongest association Cr (NGSA-MMI), t = 4.36, p = 1.4×10⁻⁵. [src: comprehensive_metal_ecology]
+- cusR (K07665): 2 significant responses. [src: comprehensive_metal_ecology]
+- ACR3 (K03325): 1 significant response. [src: comprehensive_metal_ecology]
+- czcA (K15726): 1 significant response. [src: comprehensive_metal_ecology]
+- gesB (K19594): 0 significant responses. [src: comprehensive_metal_ecology]
+- gesA (K19595): 0 significant responses. [src: comprehensive_metal_ecology]
 
-Six TIER1 KOs are absent from the pangenome database: cusB/K07798, merR/K08365, czcC/K15725, czcB/K15727, czcD/K16264 and cueR/K19591. They include core Cu efflux and Hg sensing components, which limits interpretation of per-KO environmental specificity. [src: comprehensive_metal_ecology]
+Metal-match specificity: KO–metal pairs whose environmental response metal matches the KO's annotated target metal had higher t-statistics than mismatched pairs. The matched mean t was 0.263 and the mismatched mean t was −0.253 (Mann-Whitney U test, p = 0.035). The report describes this as a modest but detectable metal-specific signal beyond the overall non-specific effect. [src: comprehensive_metal_ecology]
 
-### Co-occurrence networks (exploratory)
+The report calls emrB, listed as a Cu/Tl transporter, an unexpected top performer across 11 responses including Ni and Cr. It encodes a multi-drug efflux pump with broad substrate range. The report suggests that its diverse metal associations likely reflect the broad chemical selectivity of RND/MFS efflux systems rather than primary metal resistance, and that its prevalence may track metal-stress environments non-specifically. [src: comprehensive_metal_ecology]
 
-Networks came from MicrobeAtlas (3,149–3,389 genera), using hypergeometric tests (Veech 2013, FDR < 5%) and phi coefficients. [src: comprehensive_metal_ecology] The strata were all samples (n = 462,716), environmental (n = 382,483) and soil (n = 162,022). [src: comprehensive_metal_ecology] Z-scored ko_per_mb_primary was regressed against positive partner counts per genus with PGLS. [src: comprehensive_metal_ecology]
+The report cautions that 6 TIER1 KOs are missing from the pangenome database: cusB/K07798, merR/K08365, czcC/K15725, czcB/K15727, czcD/K16264 and cueR/K19591. They include core Cu efflux and Hg sensing components, so their absence limits the interpretation of per-KO environmental specificity. [src: comprehensive_metal_ecology]
 
-| Stratum | Genera (full → analysed) | β | SE | t | p | λ |
-|---|---|---|---|---|---|---|
-| ALL [src: comprehensive_metal_ecology] | 3,389 → 1,572 | 138.4 | 13.7 | 10.08 | 3.4×10⁻²³ | 0.599 |
-| ENV [src: comprehensive_metal_ecology] | 3,382 → 1,572 | 134.0 | 13.8 | 9.74 | 8.5×10⁻²² | 0.625 |
-| SOIL [src: comprehensive_metal_ecology] | 3,149 → 1,547 | 210.5 | 15.3 | 13.78 | 8.2×10⁻⁴¹ | 0.570 |
+## Co-occurrence networks and partners of metal-gene-rich genera
 
-Weighted phi-degree was also significant in all three strata (β = 15.2–16.5, p = 3.5×10⁻³²–9.9×10⁻³²). [src: comprehensive_metal_ecology] So were negative partners (all β = 27–45, p = 1.6×10⁻⁵–2.2×10⁻⁴). [src: comprehensive_metal_ecology] Soil had the strongest positive-partner effect. The report describes it as a 2.5× larger β than the all-sample stratum. [src: comprehensive_metal_ecology] The tabulated coefficients (210.5 vs 138.4) do not match that ratio, and the report gives no reconciliation. [src: comprehensive_metal_ecology] Soil's negative-partner β was lower (soil 27.4 vs all 39.5 vs env 45.3). [src: comprehensive_metal_ecology] The report reads this, together with the P1 soil enrichment (Finding 10; β = −0.033, p = 0.007), as suggesting that metal-gene-rich genera sit in more cooperative, less competitive soil networks. [src: comprehensive_metal_ecology] See [[concepts/co-occurrence-network-structure-and-metal-tolerance-guilds]].
+In this report's exploratory analysis, genera with more metal genes had more significant positive co-occurrence partners in all three MicrobeAtlas strata, and the soil partners of the most metal-gene-rich genera were themselves richer in metal genes and skewed toward Firmicutes. The evidence is exploratory. The networks are near-saturated, and the partner-count signal correlates with niche breadth, so it may not be independent of the primary specialisation axis. [src: comprehensive_metal_ecology]
 
-Two caveats limit these results. First, B_std correlates with positive partner count (Spearman ρ = 0.33–0.37, p < 10⁻⁴⁰). The association is therefore not independent of the primary P1 predictor, and partial analyses controlling for B_std are needed. [src: comprehensive_metal_ecology] Second, all strata were extremely dense (38–42% significant positive pairs, mean ≥ 1,200 partners per genus). [src: comprehensive_metal_ecology] Clustering coefficients, betweenness centrality and MPD/SES analysis were precluded because these metrics degenerate in near-complete networks. [src: comprehensive_metal_ecology] The positive-partner signal reflects relative enrichment within a near-saturated network, not exclusive associations. Weighted phi-degree and partner count remain informative. [src: comprehensive_metal_ecology]
+### Partner counts across strata
 
-## Key Findings: Finding 17 — Direct genomic evidence for HGT is concentrated in resistance …
+The report used [[entities/microbeatlas]] co-occurrence networks of 3,149–3,389 genera in three strata: all samples (n = 462,716), environmental (n = 382,483) and soil (n = 162,022). It tested pairs with hypergeometric tests (Veech 2013, false discovery rate, FDR, < 5%) and phi coefficients. It regressed the number of significant positive partners per genus on z-scored metal-gene KEGG ortholog (KO) density (`ko_per_mb_primary`), using phylogenetic generalized least squares (PGLS). [src: comprehensive_metal_ecology]
 
-This part of the report shows that, in soil, partners of metal-gene-rich genera carry more metal genes than partners of matched controls. It then gives an exploratory horizontal gene transfer (HGT) analysis of double-signal metal KOs (KEGG orthologs). The partner result is supported by several tests. The HGT evidence is mixed, and the plasmid tests are marginal and underpowered. [src: comprehensive_metal_ecology]
+Metal-gene density positively predicted positive partner count in every stratum. [src: comprehensive_metal_ecology]
 
-### Soil partners of metal-gene-rich genera
+| Stratum | Genera | β | SE | t | p | λ | Claim |
+|---|---|---|---|---|---|---|---|
+| ALL | 3,389 → 1,572 | 138.4 | 13.7 | 10.08 | 3.4×10⁻²³ | 0.599 | [src: comprehensive_metal_ecology] |
+| ENV | 3,382 → 1,572 | 134.0 | 13.8 | 9.74 | 8.5×10⁻²² | 0.625 | [src: comprehensive_metal_ecology] |
+| SOIL | 3,149 → 1,547 | 210.5 | 15.3 | 13.78 | 8.2×10⁻⁴¹ | 0.570 | [src: comprehensive_metal_ecology] |
 
-The top-50 soil focal genera by ko_per_mb_primary (mean = 20.32 ko/Mb) were compared with 50 controls of similar ko/Mb (±0.5 SD of median = 7.95, phylum-matched). SD is standard deviation. [src: comprehensive_metal_ecology] Strong partners were defined as φ > 0.3. Only 0.91% of significant positive pairs passed this cutoff, which the report reads as a network nearly saturated for moderate associations. [src: comprehensive_metal_ecology]
+The effect was also significant for weighted phi-degree (β = 15.2–16.5, p = 3.5×10⁻³²–9.9×10⁻³²). It was significant for negative partners as well (all β = 27–45, p = 1.6×10⁻⁵–2.2×10⁻⁴). [src: comprehensive_metal_ecology]
 
-Partners of the top-50 focal genera had higher metal-gene density than partners of controls. [src: comprehensive_metal_ecology]
+Soil showed the strongest positive-partner effect, with β = 210.5 against 138.4 for all samples. The negative-partner coefficient was lowest in soil (27.4, against 39.5 for all and 45.3 for environmental). The report reads this as converging with the primary soil enrichment (Finding 10; β = −0.033, p = 0.007). It suggests that metal-gene-rich genera sit in more cooperative, less competitive soil networks. This is an interpretation, not a direct test. [src: comprehensive_metal_ecology]
 
-| Metric | Top-50 focal | Control-50 | Claim |
-|---|---|---|---|
-| Mean partner ko/Mb | 12.776 ± 3.884 | 8.903 ± 1.792 | [src: comprehensive_metal_ecology] |
-| % partners in top quartile | 56.1% | 26.3% | [src: comprehensive_metal_ecology] |
-| Dominant partner phylum | Firmicutes (40.4%) | Proteobacteria (39.9%) | [src: comprehensive_metal_ecology] |
+### Network saturation limits the signal
 
-The Mann-Whitney U (MWU) test for partner ko/Mb (top-50 > control-50) gave U = 2005, p = 1.98×10⁻⁷. [src: comprehensive_metal_ecology] Partner phylum distributions also differed (χ² = 113.74, p = 2.77×10⁻¹³). [src: comprehensive_metal_ecology] Across all 100 genera, focal ko/Mb correlated with mean partner ko/Mb (Spearman ρ = 0.604, p = 2.82×10⁻¹¹). [src: comprehensive_metal_ecology]
+All three networks were extremely dense, with 38–42% significant positive pairs and a mean of at least 1,200 partners per genus. This made clustering coefficients, betweenness centrality and MPD/SES analysis degenerate, so the report did not use them. The positive-partner signal therefore reflects relative enrichment within an already highly connected genus-level network, not exclusive associations. Weighted phi-degree and partner count remain informative. [src: comprehensive_metal_ecology]
 
-The Firmicutes bias stands out. Proteobacteria make up 43% of genera in the full PGLS (phylogenetic generalized least squares) table, yet metal-gene-rich focal genera associated preferentially with Firmicutes in soil. [src: comprehensive_metal_ecology] The report offers a metal-tolerance guild interpretation. It notes that Firmicutes such as Bacillus and Clostridium are well represented in metal-contaminated soils and carry substantial metal-resistance gene arsenals. [src: comprehensive_metal_ecology]
+### Confounding with niche breadth
 
-The guild is not strictly assortative. Within the top-50 genera the correlation was weaker (ρ = 0.284, p = 0.045) than across all 100 (ρ = 0.604). Some high-KO focal genera still associate with lower-KO partners. [src: comprehensive_metal_ecology] See [[concepts/co-occurrence-network-structure-and-metal-tolerance-guilds]].
+Niche breadth (B_std) correlated with positive partner count (Spearman ρ = 0.33–0.37, p < 10⁻⁴⁰). The co-occurrence association may therefore not be independent of the primary specialisation axis. The report says partial analyses controlling for B_std are needed before reading the signal as independent of that axis. [src: comprehensive_metal_ecology] For related context, see [[concepts/co-occurrence-network-structure-and-metal-tolerance-guilds]].
 
-### Exploratory HGT evidence for double-signal KOs
+### Partners of soil focal genera
 
-The report characterised 13 double-signal KOs (D > 0.2, λ < 0.3) along four evidence lines, against 10 high-λ control KOs (λ > 0.7, D < 0.3). [src: comprehensive_metal_ecology]
+The report compared the top-50 soil focal genera by `ko_per_mb_primary` (mean 20.32 ko/Mb) with 50 phylum-matched controls of similar density (±0.5 SD of median = 7.95). Strong partners were those with φ > 0.3. Only 0.91% of significant positive pairs passed this cut, which the report takes as confirming near-saturation for moderate associations. [src: comprehensive_metal_ecology]
 
-**Phylogenetic randomness (D).** Double-signal KOs had a higher Fritz & Purvis D than controls (median 0.385 vs −0.077; MWU U = 123, p = 1.81×10⁻⁴). [src: comprehensive_metal_ecology] The report treats this as its strongest HGT evidence. D was measured on the same GTDB tree used for the primary PGLS, and it reflects genome-level phylogenetic randomness equivalent to gene-tree/species-tree discordance. [src: comprehensive_metal_ecology]
+Partners of the focal genera were richer in metal genes than partners of controls, as the rows below show. [src: comprehensive_metal_ecology]
 
-**Plasmid fractions.** Double-signal resistance KOs had higher plasmid fractions than background resistance KOs in both databases. [src: comprehensive_metal_ecology]
-- NCBI Entrez: n = 3 vs background n = 51, medians 0.0042 vs 0.0004, p = 0.045. The three KOs were merD 4.3%, aoxB 0.4% and norB 0.1%. [src: comprehensive_metal_ecology]
-- BV-BRC (84,446 plasmid accessions): n = 2 (merD 7.2%, norB 0.3%) vs background n = 48 after arsC KO deduplication, medians 0.0049 vs 0.0005, p = 0.044. [src: comprehensive_metal_ecology]
+- Mean partner ko/Mb: 12.776 ± 3.884 for top-50 focal genera, against 8.903 ± 1.792 for Control-50. [src: comprehensive_metal_ecology]
+- Partners in the top quartile: 56.1% for focal genera, against 26.3% for controls. [src: comprehensive_metal_ecology]
+- Dominant partner phylum: Firmicutes (40.4%) for focal genera, against Proteobacteria (39.9%) for controls. [src: comprehensive_metal_ecology]
 
-The report calls this marginal significance. It is driven mainly by merD (Tn21-family mer operon) and is underpowered because few double-signal resistance KOs have n ≥ 50. [src: comprehensive_metal_ecology] gesA, gesB (n = 1 in both databases) and nrsD (n = 16) are untestable. [src: comprehensive_metal_ecology] golS is effectively chromosomal in both databases (NCBI fraction 0.000017) despite meeting the threshold, and the report suggests its HGT may have occurred chromosomally. [src: comprehensive_metal_ecology] High-plasmid background KOs (pcoB 6.8%, merA 4.5%, tetA 4.1%) fail the D or λ threshold, which makes the test conservative. [src: comprehensive_metal_ecology] For merD, see [[entities/mercury-resistance-mer-genes]].
+Partner ko/Mb was higher for focal genera in a Mann-Whitney U (MWU) test (U = 2005, p = 1.98×10⁻⁷). Partner phylum distributions differed (χ² = 113.74, p = 2.77×10⁻¹³). Across all 100 focal and control genera, focal ko/Mb correlated with mean partner ko/Mb (Spearman ρ = 0.604, p = 2.82×10⁻¹¹). [src: comprehensive_metal_ecology]
 
-**Mobile elements.** NCBI mobile-element co-annotation was directionally consistent but not significant (double-signal n = 13 vs control n = 10; MWU p = 0.062). Both medians were 0.000. [src: comprehensive_metal_ecology]
+The Firmicutes bias stands out because Proteobacteria make up 43% of genera in the full PGLS table. The report notes that Firmicutes such as Bacillus and Clostridium are well represented in metal-contaminated soils and carry substantial metal-resistance gene arsenals. It calls this consistent with a metal-tolerance guild interpretation, in which genera that invest heavily in metal processing co-occur with similarly adapted neighbours. [src: comprehensive_metal_ecology]
 
-**Environmental enrichment (MGnify).** 5 of 8 double-signal KOs with MGnify data were significant for environmental metal enrichment at FDR (false discovery rate) q < 0.1. [src: comprehensive_metal_ecology] The q values were:
-- nicC, 5.6×10⁻⁵ [src: comprehensive_metal_ecology]
-- nikB, 2.8×10⁻⁵ [src: comprehensive_metal_ecology]
-- gesA, 9.4×10⁻⁵ [src: comprehensive_metal_ecology]
-- iucD, 1.1×10⁻⁴ [src: comprehensive_metal_ecology]
-- norB, 7.1×10⁻² [src: comprehensive_metal_ecology]
+The guild is not strictly assortative. Within the top-50 focal genera the focal–partner correlation was weaker (ρ = 0.284, p = 0.045) than across all 100 genera (ρ = 0.604). Some high-KO focal genera therefore still associate with lower-KO partners. [src: comprehensive_metal_ecology]
 
-Median |ρ| between double-signal KO presence and bioavailable metals was 0.034 (Spearman). [src: comprehensive_metal_ecology] Five double-signal KOs (nrsD, merE, merD, shp, doxDA) were absent from the MGnify dataset and could not be assessed. [src: comprehensive_metal_ecology]
+### Proposed follow-up
 
-### Plasmid fraction across functional categories
+The report proposes regressing partner count on KO density with B_std as a covariate. This would show whether the co-occurrence signal is independent of niche breadth or mediated by it. It also suggests the Firmicutes bias points to non-random assembly. It proposes comparing mean focal-to-partner phylogenetic distance with a random null from the same network to test whether the guild is phylogenetically structured. [src: comprehensive_metal_ecology]
 
-NCBI plasmid fractions were higher for resistance KOs than for other categories. Resistance KOs (n = 54, median 0.00043) exceeded metal-dependent metabolism KOs (n = 14, median 0.00016; MWU p = 0.023). They also exceeded all non-resistance KOs (n = 86, median 0.00022; p = 0.020). [src: comprehensive_metal_ecology] The analysis queried all 275 metal KOs and restricted comparisons to n_total ≥ 50. [src: comprehensive_metal_ecology]
+## Latitude, climate and geological-proxy mechanism tests
 
-| Category (NCBI Entrez) | n | Median plasmid_frac | Claim |
-|---|---|---|---|
-| Resistance/Detoxification | 54 | 0.00043 | [src: comprehensive_metal_ecology] |
-| Transport/Homeostasis | 48 | 0.00021 | [src: comprehensive_metal_ecology] |
-| Sensing/Regulation | 21 | 0.00020 | [src: comprehensive_metal_ecology] |
-| Metal-dependent Metabolism | 14 | 0.00016 | [src: comprehensive_metal_ecology] |
-| Cofactor Biosynthesis | 2 | 0.00012 | [src: comprehensive_metal_ecology] |
+Latitude did not remove the metal-gene signal; it strengthened it. Adding latitude as a covariate amplified the metal-gene coefficient. Follow-up phylogenetic generalized least squares (PGLS) models then tested bedrock geochemistry (H4a) and climate stability (H4b) as explanations for this suppressor effect. Across the nine latitude-mechanism models, the metal-gene coefficient stayed stable. The report treats H4a and H4b as supported, but the evidence is correlational. The soil-temperature model and the ore-proximity cross-references are weak, as noted below. [src: comprehensive_metal_ecology]
 
-Only hemH and MOCS2B met n ≥ 50 in the cofactor group. cobC1 (n = 45) and ahbAB (n = 2) were excluded. [src: comprehensive_metal_ecology] The resistance-versus-cofactor comparison was underpowered and not significant (p = 0.082). [src: comprehensive_metal_ecology] The report reads cofactor plasmid fractions ≤ 0.023% as consistent with strict chromosomal location. [src: comprehensive_metal_ecology] It says the gradient (resistance > transport ≈ sensing > metabolism > cofactor) mirrors the λ ordering. [src: comprehensive_metal_ecology]
+### Latitude as a suppressor
 
-The BV-BRC cross-category comparison did not replicate the NCBI difference. Resistance (n = 51) and non-resistance KOs (n = 82) had medians of 0.00057 and 0.00052 (p = 0.118). [src: comprehensive_metal_ecology] See [[concepts/horizontal-transfer-signatures-of-metal-resistance-genes]].
+Adding mean latitude changed the metal-gene coefficient from 0.021 to 0.031. The table gives −51.8% attenuation (amplified), with p <10⁻⁴. The report calls this the opposite of confounding. It reads the result as latitude and metal-gene density being collinear in a way that partly suppresses the unadjusted coefficient. Its interpretation is that metal-gene-rich genera are disproportionately found at lower latitudes, and that lower-latitude genera are also more ecologically specialised. The report presumes the cause is higher geochemical heterogeneity and stable climate, which let narrow-niche specialists persist without metabolic versatility. This is a hypothesis. Controlling for latitude removes a between-latitude composition effect and reveals a stronger within-latitude association. The report considers this consistent with its streamlining interpretation. In that reading, metal-homeostasis specialists track geochemically diverse low-latitude environments, and geographic composition partly masks the genomic-investment/niche-breadth relationship. [src: comprehensive_metal_ecology]
 
-## Key Findings; Discoveries
+### Mechanism models (H4a, H4b)
 
-This part of the report covers the main niche-breadth result, the split between resistance and cofactor genes, the plasmid and horizontal gene transfer (HGT) checks, and several exploratory analyses. Metal-gene density tracks narrower niche breadth, but the signal is part of a broad genome-streamlining pattern. Resistance genes carry none of it. [src: comprehensive_metal_ecology]
+Nine PGLS models tested whether the suppressor effect is explained by bedrock geochemistry or climate stability. The analysis used genus-level covariates from arkinlab_microbeatlas: 10,040 genera were returned and 1,224 matched the PGLS input. GeoROC bedrock Cu/Ni/Zn/Co/Pb/Cr concentrations were joined for n=9,954 non-null genera. CMMI ore-deposit proximity was pre-joined for n=1,161 genera. [src: comprehensive_metal_ecology] The table below lists the nine models reported for genus niche breadth. Each model includes absolute latitude.
 
-### Niche breadth and genome streamlining
+| Model | Added covariate | n | β_metal (p) | β_covariate (p) |
+|---|---|---|---|---|
+| A | none (metal + abs. latitude) | 1,224 | −0.0207 (6.6×10⁻⁸) | latitude −0.0017 (0.577) [src: comprehensive_metal_ecology] |
+| B | GeoROC bedrock metals (H4a) | 1,221 | −0.0193 (4.6×10⁻⁷) | +0.0120 (2.2×10⁻⁴) [src: comprehensive_metal_ecology] |
+| C | ERA5 temperature range (H4b) | 1,223 | −0.0206 (6.5×10⁻⁸) | +0.0136 (9.6×10⁻⁵) [src: comprehensive_metal_ecology] |
+| D | CMMI proximity | 1,161 | −0.0213 (5.9×10⁻⁸) | −0.0030 (0.375) [src: comprehensive_metal_ecology] |
+| E | CSU PF1 bioavailable mobility (H4a) | 1,108 | −0.0209 (1.7×10⁻⁷) | +0.0040 (0.227) [src: comprehensive_metal_ecology] |
+| F | Sci2025 soil metal hazard quotients | 1,088 | −0.0208 (2.3×10⁻⁷) | +0.0037 (0.291) [src: comprehensive_metal_ecology] |
+| G | SoilTemp range −10cm (H4b) | 207 | −0.0194 (0.074) | +0.0238 (0.0085) [src: comprehensive_metal_ecology] |
+| H | Ecotapestry mafic score (H4a) | 975 | −0.0233 (2.2×10⁻⁸) | +0.0088 (0.013) [src: comprehensive_metal_ecology] |
+| I | USGS REE deposit proximity | 1,224 | −0.0208 (5.6×10⁻⁸) | +0.0031 (0.318) [src: comprehensive_metal_ecology] |
 
-Across 1,574 bacterial genera, per-Mb density of 140 Tier 1+2 metal KOs (KEGG orthologs) negatively predicts standardised Levins' niche breadth (β = −0.021, FDR (false discovery rate) p = 6.4×10⁻⁸, PGLS (phylogenetic generalized least squares) Pagel's λ = 0.757). The result survives correction for genome size, GC content, isolation source and dominant biome. [src: comprehensive_metal_ecology] The effect is uniform across 9 metals (Tl, Fe, Ni, Zn, Al, Co, S, Cu, Mn), all FDR-significant. The report reads this as a general genomic specialisation strategy. [src: comprehensive_metal_ecology]
+Latitude was not significant in any of the nine models (p = 0.20–0.78). The report concludes that latitude alone is not an independent predictor once metal genes are controlled. β_metal ranged from −0.019 to −0.023 across all nine. The report calls the 7% attenuation in Model B the largest reduction. It says the slight amplification in Model H, a geographically restricted sample of 975 genera, brackets the upper end. It concludes the primary finding is robust to all geochemical and climate covariates tested. [src: comprehensive_metal_ecology]
 
-The signal is not metal-specific. 14/19 KEGG functional categories show significantly negative per-Mb density associations with niche breadth (β range −0.035 to −0.010). [src: comprehensive_metal_ecology] The metal-gene β sits in the lower-middle of that landscape, 30–60% weaker than the housekeeping baseline. [src: comprehensive_metal_ecology] A coreness-matched permutation test (NB20, 1,000 sets) finds the overall β unexceptional (emp_p = 0.298). The report therefore treats the association as part of pervasive streamlining. [src: comprehensive_metal_ecology]
+### H4a: bedrock geochemistry
 
-### Resistance versus cofactor genes
+The report considers H4a supported by two independent bedrock proxies. One is the GeoROC total metal concentration index (β = +0.012, p = 2.2×10⁻⁴). The other is the Ecotapestry mafic/felsic score (β = +0.009, p = 0.013, n = 975). β_metal attenuates by ≤13% in both models and stays highly significant. In the generated results, the GeoROC composite is driven by Cr (BH p=6.7×10⁻⁹) and Co (BH p=0.0084). [src: comprehensive_metal_ecology]
 
-Within the metal set, resistance/detoxification genes (106 KOs) show no association (β ≈ 0, p = 0.66). [src: comprehensive_metal_ecology] Cofactor biosynthesis (7 KOs, Fe–S cluster/molybdopterin) shows the strongest signal (β = −0.033, FDR p = 5.2×10⁻⁹), equal to the housekeeping baseline. [src: comprehensive_metal_ecology] The report states that this contrast is not a general feature of functionally heterogeneous gene categories. [src: comprehensive_metal_ecology]
+Contemporary measures were null. Soil metal hazard quotients (Model F, p = 0.291) and CSU PF1 mobility fractions (Model E, p = 0.227) did not predict niche breadth. CMMI ore-deposit proximity (p = 0.375) and USGS REE deposit proximity (p = 0.318) did not either. The report suggests that significant bedrock associations alongside null contemporary soil-metal associations reflect deep evolutionary or long-term ecological filtering rather than contemporary exposure. [src: comprehensive_metal_ecology]
 
-Two tests support the split. Its magnitude (Δβ = 0.035259) exceeds all 1,000 random partitions of matching size (p < 0.001, NB25). [src: comprehensive_metal_ecology] The cofactor signal also survives removal of any single KO. All 4 KOs stay stable, with β from −0.016 to −0.029 and all p < 0.001 (NB26 jackknife). [src: comprehensive_metal_ecology]
+### H4b: climate stability
 
-### HGT and plasmid evidence
+The report considers H4b supported by two independent temperature metrics, ERA5 temperature range and SoilTemp measured soil temperature range. In the full-sample Model C, temperature leaves β_metal fully unchanged. Climate variability predicts niche breadth independently but does not explain the metal-gene association. [src: comprehensive_metal_ecology]
 
-An exploratory framework combines genome-level Fritz & Purvis D with genus-level Pagel's λ across 275 overlapping KOs. It identifies 13 "double-signal" genes (D > 0.2, λ < 0.3) as the most likely HGT-mobile subset. [src: comprehensive_metal_ecology] D and λ are near-orthogonal (Spearman ρ = −0.041, p = 0.49). The report says this shows they capture independent signals. [src: comprehensive_metal_ecology] All 13 double-signal KOs are resistance, transport or sensing genes. [src: comprehensive_metal_ecology] No cofactor biosynthesis KO is among them, which the report considers consistent with constitutive vertical inheritance. [src: comprehensive_metal_ecology] The report concludes that HGT-mobile resistance genes are decoupled from ecological specialisation at both the category level and the individual-KO level. [src: comprehensive_metal_ecology]
+### Geological proxies and caveats
 
-The BV-BRC plasmid cross-category dataset has 154 rows (66 original resistance KOs plus 88 non-resistance KOs). Large-n genes were estimated by 4-page sampling. [src: comprehensive_metal_ecology] Restricted to n≥50, median plasmid fractions were:
+- Model G had only 94 0.5° bins and 207 matched genera. β_metal lost significance (p = 0.074), so the model is underpowered and confirms direction only. [src: comprehensive_metal_ecology]
+- Exploratory cross-referencing of metal KO density against ore-deposit proximity in n = 18–19 regions (CMMI database) gave weak, non-significant correlations. Cu had r = 0.34 (p = 0.17), Zn r = 0.34 (p = 0.17) and Pb r = 0.01 (p = 0.99). [src: comprehensive_metal_ecology]
 
-- Resistance/Detoxification: n = 51, median fraction 0.00057. [src: comprehensive_metal_ecology]
-- Transport/Homeostasis: n = 46, median fraction 0.00052. [src: comprehensive_metal_ecology]
-- Sensing/Regulation: n = 21, median fraction 0.00055. [src: comprehensive_metal_ecology]
-- Metal-dependent Metabolism: n = 12, median fraction 0.00033. [src: comprehensive_metal_ecology]
-- Cofactor Biosynthesis: n = 2, median fraction 0.00035. [src: comprehensive_metal_ecology]
+The generated results file also records the following. Sci2025 hazard quotients were not significant. ERA5 temperature gave β=+0.014, p=9.6×10⁻⁵. The mafic score gave β=+0.009, p=0.013. The GeoROC composite gave β=+0.012, p=2.2×10⁻⁴. Soil pH was positive and significant in all K models, with p ≤ 0.003. Cr and Co associations were unattenuated by soil moisture. Soil organic matter (SOM) was independently negative (β=−0.016, p=6.8×10⁻⁵). [src: comprehensive_metal_ecology]
 
-The cofactor row rests on only hemH (n=346,821) and cobT. Four other cofactor KOs were excluded. [src: comprehensive_metal_ecology]
+## Per-metal bedrock geochemistry models
 
-The plasmid enrichment of resistance genes was not significant in this dataset. The one-sided Mann-Whitney test against all non-resistance KOs gave U=2347, p=0.118 (n=51 vs n=82). [src: comprehensive_metal_ecology] Against individual categories, p was 0.129 for Metabolism, 0.103 for Sensing and 0.271 for Transport. [src: comprehensive_metal_ecology] The confirmatory double-signal versus background resistance test gave U=84, p=0.047 (n=2 vs n=49), consistent with the original focused test p=0.044. [src: comprehensive_metal_ecology] The comparison does not replicate the NCBI p=0.020 signal. [src: comprehensive_metal_ecology] The report attributes this partly to BV-BRC Transport/Homeostasis containing functional resistance genes (aph at 7.1%, and czcA/czcB), which collapses the Transport–Resistance median gap. [src: comprehensive_metal_ecology] It also says sampling estimates for large-n genes add noise. [src: comprehensive_metal_ecology]
+### Model set-up and collinearity
 
-### Exploratory environmental and community analyses
+The models use genus-level medians of log(ppm+1) queried from Spark. Each model is niche_breadth ~ metal_z + lat_abs_z + georoc_X_z, with an optional pH term. The variance inflation factors (VIFs) were Cu 1.16, Ni 1.87, Zn 1.14, Co 1.26, Pb 1.12 and Cr 1.83. The report concludes that bedrock metals are near-independent at genus scale because all VIFs are below 2. It therefore treats per-metal and joint models as valid without regularisation. [src: comprehensive_metal_ecology]
 
-**pH, temperature and composite gradient.** PGLS finds that per-Mb metal-gene density predicts narrower pH niche width (β = −0.760, p = 0.001; λ = 0.11). [src: comprehensive_metal_ecology] It also predicts the composite environmental gradient (β = −0.064, p < 0.001). [src: comprehensive_metal_ecology] It does not predict temperature niche (p = 0.929). [src: comprehensive_metal_ecology] The report attributes the pH specificity to pH-dependent metal speciation. It notes that the temperature null contrasts with its primary thermal-stability framework. [src: comprehensive_metal_ecology]
+### Single-metal models (J, without pH; K, with pH)
 
-**Community variance partitioning (NB28).** This analysis partitioned centered log-ratio (CLR) abundances of the top-200 genera in 5,000 subsampled MicrobeAtlas samples across metals (Cu, Zn, Pb, Ni log-ppm) and pH+climate axes. [src: comprehensive_metal_ecology] All environmental variables together explain R²=0.110. [src: comprehensive_metal_ecology] Unique metals conditional on pH+climate explain R²=0.064, against R²=0.041 for unique pH+climate and R²=0.005 shared. [src: comprehensive_metal_ecology] The metal-unique fraction is 58% larger, which the report calls a reversal of the conventional expectation that pH dominates. [src: comprehensive_metal_ecology] The R² values are unadjusted, come from a linear model, and were not permutation-tested, so the report reads them descriptively. [src: comprehensive_metal_ecology]
+In the J models, metal-gene density keeps a negative coefficient of about −0.02 in every model. Among the bedrock terms, only Co and Cr are significant after Benjamini-Hochberg (BH) correction. Cu, Ni, Zn and Pb have p_BH of 0.333, 0.614, 0.333 and 0.333. [src: comprehensive_metal_ecology] Each row below gives n genera, then the J bedrock β and p_raw (p_BH), then the K bedrock β and p, then the K pH β (p).
 
-**Environmental prediction (NB29).** XGBoost with spatial 5-fold block cross-validation (CV) predicted community weighted mean (CWM) metal-gene density (trait mean=12.7, SD (standard deviation)=8.2) from environmental variables. [src: comprehensive_metal_ecology] Held-out performance was poor. Mean CV RMSE (root mean square error) was 11.89 (Block 0=19.37 to Block 3=6.20), comparable to the within-sample SD. [src: comprehensive_metal_ecology] Cu+Zn+Pb+Ni contribute 45.9% of mean |SHAP| (Shapley additive explanations), and log_Ni_ppm is the top predictor (mean |SHAP|=2.23). [src: comprehensive_metal_ecology] The report reads this as consistent with NB28: metals structure communities, but spatial heterogeneity limits transfer across regions. [src: comprehensive_metal_ecology] It calls the hypothesis only partially supported, because predictive power is low (RMSE ≈ SD). [src: comprehensive_metal_ecology]
+- Cu: 1,212; −0.0036, 0.235 (0.333); −0.0024, 0.437 (NS); pH +0.0110 (7.9×10⁻⁴). [src: comprehensive_metal_ecology]
+- Ni: 1,220; +0.0015, 0.614 (0.614); +0.0017, 0.557 (NS); pH +0.0117 (2.7×10⁻⁴). [src: comprehensive_metal_ecology]
+- Zn: 1,213; −0.0034, 0.278 (0.333); −0.0033, 0.289 (NS); pH +0.0114 (4.3×10⁻⁴). [src: comprehensive_metal_ecology]
+- Co: 1,214; +0.0091, 2.8×10⁻³ (8.4×10⁻³); +0.0072, 0.020; pH +0.0100 (2.3×10⁻³). [src: comprehensive_metal_ecology]
+- Pb: 1,220; +0.0042, 0.181 (0.333); +0.0027, 0.392 (NS); pH +0.0113 (5.3×10⁻⁴). [src: comprehensive_metal_ecology]
+- Cr: 1,220; +0.0187, 1.1×10⁻⁹ (6.7×10⁻⁹); +0.0176, 1.0×10⁻⁸; pH +0.0095 (3.0×10⁻³). [src: comprehensive_metal_ecology]
 
-**Co-occurrence partners.** PGLS of positive partner count on metal-gene KO density gives β = 138.4–210.5 across ALL/ENV/SOIL strata (all p < 3.4×10⁻²²). [src: comprehensive_metal_ecology] The soil effect (β = 210.5, p = 8.2×10⁻⁴¹) is 2.5× the all-strata effect. The report says this converges with the stronger primary PGLS signal in soil specialists. [src: comprehensive_metal_ecology] All three networks are near-saturated (38–42% significant positive pairs), which makes clustering and betweenness metrics degenerate. [src: comprehensive_metal_ecology]
+The J-model metal-gene density coefficients ranged from −0.0203 (Cr) to −0.0215 (Co), with p values from 1.9×10⁻⁸ to 8.2×10⁻⁸. [src: comprehensive_metal_ecology]
 
-## Discoveries; Results
+The report calls Cr the dominant driver of the composite signal. Its Cr effect is unchanged after pH control. The report interprets Cr enrichment as mafic/ultramafic bedrock (peridotite, dunite, ophiolite), consistent with its ecotapestry mafic-score model. It explains the lack of pH attenuation by saying Cr speciation is redox-dominated rather than pH-dominated. The report calls Co a secondary contributor. Its Co effect is attenuated but survives pH control, and Co is also enriched in mafic rocks and komatiites. This agrees with an earlier composite finding that Cr and Co bedrock enrichment, both associated with mafic geology, positively predicts niche breadth after controlling for metal genes. [src: comprehensive_metal_ecology]
 
-This part of the report covers four things: soil co-occurrence partners, horizontal transfer and plasmid signals, the main confirmatory tests of metal-gene density against niche breadth, and sensitivity and replication checks. The primary bacterial test is significant. Several replications are null or only directionally consistent. [src: comprehensive_metal_ecology]
+The report finds Cu, Ni, Zn and Pb not significant in FDR-corrected J models. It concludes that common ore-forming metals do not drive the composite GeoROC signal. [src: comprehensive_metal_ecology]
 
-### Soil partners (exploratory)
+### Joint model (M) and PCA
 
-Partners of metal-gene-rich soil genera look like a metal-tolerance guild, but the analysis is exploratory. Top-50 soil focal genera (mean 20.32 ko/Mb) attract partners with higher mean KEGG ortholog (KO) density than controls (12.776 vs 8.903 ko/Mb; Mann-Whitney U (MWU) p = 1.98×10⁻⁷). [src: comprehensive_metal_ecology] Of these partners, 56.1% sit in the top KO-density quartile, against 26.3% for controls. The report calls this consistent with a metal-tolerance guild assembly pattern. [src: comprehensive_metal_ecology] Partner phyla shift from Proteobacteria dominance in controls to Firmicutes, which make up 40.4% of focal partner instances (χ² = 113.74, p = 2.77×10⁻¹³). [src: comprehensive_metal_ecology] See [[concepts/co-occurrence-network-structure-and-metal-tolerance-guilds]].
+The joint M model includes all six bedrock metals at once (n = 1,207). Its metal-gene density coefficient is β = −0.022 (p = 6×10⁻⁹). [src: comprehensive_metal_ecology]
 
-### Horizontal transfer and plasmids
+- Cr: β +0.0301, p 9.5×10⁻¹³, described as dominant. [src: comprehensive_metal_ecology]
+- Ni: β −0.0164, p 5.5×10⁻⁵, described as reversing sign (suppressor vs Cr). [src: comprehensive_metal_ecology]
+- Pb: β +0.0072, p 0.030, described as positive. [src: comprehensive_metal_ecology]
+- Co: β +0.0046, p 0.171, NS in the joint model. [src: comprehensive_metal_ecology]
+- Cu: β −0.0011, p 0.736, NS. [src: comprehensive_metal_ecology]
+- Zn: β −0.0016, p 0.630, NS. [src: comprehensive_metal_ecology]
 
-Double-signal KOs show more transfer-like and plasmid-linked behaviour than background genes. The report treats the HGT (horizontal gene transfer) analysis as exploratory. [src: comprehensive_metal_ecology]
+The report advises cautious reading of the negative Ni term. It describes a partial-regression effect consistent with Cr and Ni sharing a mafic-rock association, and it labels the result exploratory. Co, significant alone, is not significant once the other metals are included. [src: comprehensive_metal_ecology]
 
-- D-statistics are higher in double-signal KOs than in high-λ controls (MWU p = 1.81×10⁻⁴; median 0.385 vs −0.077). [src: comprehensive_metal_ecology]
-- Among resistance-subcategory KOs with n_total ≥ 50, NCBI Entrez plasmid fractions are enriched in double-signal resistance KOs (n=3: merD 4.3%, aoxB 0.4%, norB 0.1%) against background resistance (n=51; MWU p = 0.045). [src: comprehensive_metal_ecology]
-- Independent BV-BRC validation gives p = 0.044 (n_double=2, n_background=48, arsC deduplicated). [src: comprehensive_metal_ecology] The within-BV-BRC comparison gives p=0.047, which the report calls confirmatory. [src: comprehensive_metal_ecology]
-- Across all 275 KOs with n_total ≥ 50 in NCBI, resistance exceeds metal-dependent metabolism (MWU p=0.023) and all non-resistance KOs (MWU p=0.020). [src: comprehensive_metal_ecology]
-- The BV-BRC cross-category comparison (154 rows) is not significant (p=0.118). The report attributes this to resistance-classified metal efflux genes inflating the transport category. [src: comprehensive_metal_ecology]
-- Cofactor biosynthesis KOs have near-zero plasmid fractions in both databases (hemH ≤ 0.07%). [src: comprehensive_metal_ecology]
-- The NCBI gradient (resistance > transport ≈ sensing > metabolism > cofactor) mirrors the phylogenetic λ signal gradient. [src: comprehensive_metal_ecology]
-- All 13 double-signal KOs are resistance, transport or sensing genes, and none is cofactor biosynthesis. [src: comprehensive_metal_ecology]
-- Of the double-signal KOs with MGnify data, 5/8 show significant metal-environment associations at FDR q < 0.1. [src: comprehensive_metal_ecology]
+In the PCA models, PC1 (principal component 1) loads positively on all metals and explains 47% of variance (β = +0.009, p = 0.0025). PC2 is a contrast axis explaining 22% (β = −0.007, p = 0.029). The report calls both significant. [src: comprehensive_metal_ecology]
 
-The double-signal plasmid tests rest on very few KOs (n=3 NCBI, n=2 BV-BRC). [src: comprehensive_metal_ecology] See [[concepts/horizontal-transfer-signatures-of-metal-resistance-genes]].
+### The pH term
 
-### Confirmatory tests
+pH was positive in every K model, with β from +0.0095 to +0.0117 and model-specific p values from 2.7×10⁻⁴ to 3.0×10⁻³ (see the rows above). The report's data summary states p < 0.001 for these models, but the Co and Cr K-model p values (2.3×10⁻³ and 3.0×10⁻³) are above that threshold. The report first read this as a genuine speciation and ecology signal distinct from geological metal effects. The report later replaced that reading. It now treats the pH signal as largely mediated through, or confounded with, soil organic matter (SOM). It notes that high-SOM boreal and peatland environments tend to be acidic. It proposes that SOM may affect metal speciation through DOM chelation more directly than pH does. [src: comprehensive_metal_ecology]
 
-The primary bacterial test supports the hypothesis that metal-gene density is negatively associated with niche breadth. The archaeal and Australian tests do not reach significance. [src: comprehensive_metal_ecology]
+## Redox proxies and soil organic matter controls
 
-| Test | n | λ | β | Raw p | Joint-FDR p | Outcome |
-|---|---|---|---|---|---|---|
-| P1 Bacteria (140 KOs) | 1,574 | 0.757 | −0.021 | 2.1×10⁻⁸ | 6.4×10⁻⁸ | significant [src: comprehensive_metal_ecology] |
-| P2 Archaea (140 KOs) | 95 | 0.726 | −0.014 | 0.119 | 0.178 | NS, directionally consistent [src: comprehensive_metal_ecology] |
-| P3 NGSA/Australia | 482 | 0.346 | −0.002 | 0.755 | 0.755 | NS, near-zero [src: comprehensive_metal_ecology] |
+Soil moisture and soil organic matter (SOM) were tested as redox proxies for the bedrock chromium and cobalt niche-width signals. Neither proxy explains the bedrock signals, so the chromium result is not mediated by soil redox. SOM instead shows an independent negative association with niche width and absorbs the pH association. These are genus-level correlations and regression models, and the report calls the SOM result incidental. [src: comprehensive_metal_ecology]
 
-### Sensitivity checks
+### Proxies and data limits
 
-Most sensitivity variants agree with the primary result, and the BacMet-only set is borderline. The report applies no within-family multiplicity correction to these raw p-values. [src: comprehensive_metal_ecology]
+The report used two globally comprehensive soil proxies from `enriched_metadata_gee`. Soil moisture stands for waterlogging, anaerobic conditions and immobile Cr(III). SOM at 0 cm stands for microbial oxygen drawdown and reducing capacity. Direct Cr(VI) measurements do not exist globally. The CSU speciation table has all-null BCR fraction fields, and WoSIS holds only pH, organic carbon and texture. GEMAS is Europe-only (4,343 pts), and NGSA mobile chromium data are Australia-only (1,315 pts). [src: comprehensive_metal_ecology] The proxies are therefore indirect.
 
-- Alternative KO sets: the all-non-ambiguous set (444 KOs, 1,073 genera) gives β = −0.027, p = 5.0×10⁻⁸. [src: comprehensive_metal_ecology] The BacMet-only set (188 KOs) gives β = −0.011, p = 0.050, which is borderline. [src: comprehensive_metal_ecology]
-- Tree and sample variants: λ = 0 gives β = −0.032 (stronger). [src: comprehensive_metal_ecology] λ = 1 gives β = −0.018, p = 3.7×10⁻⁶. [src: comprehensive_metal_ecology] Minimum n of 50 or 150 gives identical results (β = −0.021, p = 2.1×10⁻⁸). [src: comprehensive_metal_ecology]
-- Archaea with min n=5: β = −0.018, p = 0.084, which is directionally consistent but underpowered. [src: comprehensive_metal_ecology]
-- Raw Levins' B gives β = −0.286, p = 1.1×10⁻¹¹. [src: comprehensive_metal_ecology]
-- Region and habitat: Australia only gives β = −0.002, p = 0.755, directionally consistent but null. [src: comprehensive_metal_ecology] The Northern hemisphere gives β = −0.030, p = 3.2×10⁻⁶. [src: comprehensive_metal_ecology] Soil-restricted gives β = −0.033, p = 0.007. [src: comprehensive_metal_ecology]
+### Proxy–bedrock correlations
 
-The primary set (Tier 1+2) has 140 KOs in 1,574 genera. [src: comprehensive_metal_ecology]
+The genus-level correlations use n ≈ 1,213–1,218. Soil moisture is not significantly correlated with bedrock chromium (r = −0.050, p = 0.083). It is negatively correlated with bedrock cobalt (r = −0.140, p = 9.3×10⁻⁷). SOM (0 cm) is not significantly correlated with bedrock chromium (r = −0.015, p = 0.597) or cobalt (r = −0.047, p = 0.103). The report reads bedrock chromium as near-orthogonal to both proxies. It reads cobalt-rich bedrock as modestly drier, which it takes to mean slightly more oxidizing mafic terrain. [src: comprehensive_metal_ecology]
 
-### Replication with soil metal concentrations and other datasets
+### Niche-breadth models with a redox proxy
 
-Replication is partial. In P4 (n = 482), copper and zinc concentrations are significant after Benjamini-Hochberg false discovery rate (BH-FDR) correction. Lead, nickel and cobalt are not. [src: comprehensive_metal_ecology]
+Adding soil moisture leaves the bedrock effects in place, and moisture itself is not significant. [src: comprehensive_metal_ecology]
 
-- Cu: β = −0.011, p = 0.016 (q=0.041), λ = 0.319. [src: comprehensive_metal_ecology]
-- Zn: β = −0.011, p = 0.016 (q=0.041), λ = 0.318. [src: comprehensive_metal_ecology]
-- Pb: β = −0.009, p = 0.034 (q=0.057). [src: comprehensive_metal_ecology]
-- Ni: β = −0.009, p = 0.049 (q=0.061). [src: comprehensive_metal_ecology]
-- Co: β = +0.001, p = 0.776, in the wrong direction. [src: comprehensive_metal_ecology]
+- N_Cr (+ moisture), 1,219 genera: bedrock chromium β = +0.0175 (p = 1.2×10⁻⁸); pH β = +0.0117 (p = 5.4×10⁻³); moisture β = +0.003 (p = 0.44, NS). [src: comprehensive_metal_ecology]
+- N_Co (+ moisture), 1,213 genera: bedrock cobalt β = +0.0072 (p = 0.021); pH β = +0.0120 (p = 5.2×10⁻³); moisture β = +0.003 (p = 0.50, NS). [src: comprehensive_metal_ecology]
 
-The report classifies P4 as partial replication, with λ = 0.32–0.35, substantially lower than P1. [src: comprehensive_metal_ecology]
+The report concludes that the bedrock chromium signal is not mediated by soil redox. β_Cr is unchanged to three decimal places between N_Cr and K_Cr (0.0175 vs 0.0176). Moisture is not significant after controlling for bedrock chromium. The report says this rules out the "Cr(VI) via reducing/waterlogged soils" pathway. Its generated results file likewise records Cr and Co as unattenuated by soil moisture. [src: comprehensive_metal_ecology]
 
-The Earth Microbiome Project (EMP) 16S replication (n = 539) gives β = −0.019, p = 0.099, which is not significant but directionally consistent. [src: comprehensive_metal_ecology] The ENIGMA field-site analysis (29 MAGs, 3 wells) gives ρ = −0.41, p = 0.029. The report deems it uninformative because of a data coverage failure. [src: comprehensive_metal_ecology]
+The report proposes two possible mechanisms for the redox-independent signal. One is chronic Cr(III)/Ni/Mg stress in serpentine soils. The other is that ultramafic terrain selects niche specialists through several correlated factors: Ca/Mg ratio, soil structure and slow weathering. [src: comprehensive_metal_ecology] These are proposals, not tested results.
 
-P5 restricts the phylogenetic generalized least squares (PGLS) model to the 482 AusMicrobiome genera. It gives β = −0.052 (SE = 0.0063, t = −8.20, p = 2.2×10⁻¹⁵, partial R² = 0.194, ΔAIC vs null = −61.2, λ = 0.734). [src: comprehensive_metal_ecology] This effect is 2.5× larger than P1 and consistent in direction with EMP. It differs from P1 with z ≈ 4.1, p < 0.001. [src: comprehensive_metal_ecology] The report suggests that reduced phylogenetic diversity in the continental subset likely explains the larger β. [src: comprehensive_metal_ecology] It classifies P5 as consistent within-dataset, not independent replication, because the 482 genera are a subset of P1 with the same density predictor. [src: comprehensive_metal_ecology] See [[concepts/robustness-and-replication-of-niche-breadth-associations]].
+### SOM: narrower niches and the pH association
 
-## Results: Negative controls
+SOM is independently negative for niche width in both models. [src: comprehensive_metal_ecology]
 
-This part of the report asks whether geological proxies and a series of permutation, control and sensitivity tests support the metal-gene density association with niche breadth. The ore-deposit cross-reference is exploratory and null. The main association survives a predictor permutation test and quality restrictions, but it is not distinguishable from coreness-matched KO sets (KO = KEGG ortholog). [src: comprehensive_metal_ecology]
+- N_Cr_som, 1,218 genera: bedrock chromium β = +0.0187 (p = 1.3×10⁻⁹); pH β = +0.003 (p = 0.39, NS); SOM β = −0.0155 (p = 6.8×10⁻⁵). [src: comprehensive_metal_ecology]
+- N_Co_som, 1,213 genera: bedrock cobalt β = +0.0075 (p = 0.016); pH β = +0.005 (p = 0.21, NS); SOM β = −0.0134 (p = 6.6×10⁻⁴). [src: comprehensive_metal_ecology]
 
-### Ore-deposit proximity (exploratory)
+The report summarizes the Cr-model SOM effect as β = −0.016, p = 6.8×10⁻⁵. It states that high-SOM soils have narrower niches independently of bedrock metal type. It calls this an incidental finding that was not in the original model set. [src: comprehensive_metal_ecology]
 
-Cross-referencing KO density against ore-deposit proximity (CMMI database, n = 18–19 regions) gave weak, non-significant correlations. The report calls this exploratory only. Copper gave r = 0.34 (p = 0.17), zinc r = 0.34 (p = 0.17) and lead r = 0.01 (p = 0.99). [src: comprehensive_metal_ecology]
+With SOM included, pH drops from significant (p ≈ 0.003 in K models) to not significant (p = 0.39). The report interprets the positive pH–niche-width association as largely mediated through or confounded with SOM. It notes that high-SOM boreal and peatland environments tend to be acidic. It also suggests that SOM may affect metal speciation through DOM chelation more directly than pH does. [src: comprehensive_metal_ecology] See [[concepts/environmental-drivers-of-genus-niche-breadth-and-metal-gene-density]] and [[entities/chromium]] for related context.
 
-### Is the overall association distinct from null expectations?
+## Community variance partitioning and inverse models of niche range
 
-The predictor permutation test (n = 1,000) supports a real association. The null β had mean ≈ 0 and SD (standard deviation) = 0.0029. The observed β = −0.0207 lay 7.14 SD below the null mean, with empirical p = 0/1000 (< 0.001). [src: comprehensive_metal_ecology] The baseline conditional PGLS (phylogenetic generalized least squares) model gave β = −0.0207 with p = 2.1×10⁻⁸. [src: comprehensive_metal_ecology]
+Two exploratory analyses in this report ask whether metals structure whole communities and whether environment can predict community metal-gene density. In the community variance partitioning, unique metal variance (R²=0.064) exceeds unique pH plus climate variance (R²=0.041), and all environmental variables together explain R²=0.110. Environment-to-metal-gene-density prediction transfers poorly across geographic blocks. A third, exploratory inverse PGLS model finds that niche range positively predicts metal-gene density. The report describes the NB28 variance-partitioning results as descriptive. [src: comprehensive_metal_ecology]
 
-The coreness-matched test limits this result. In NB20, 1,000 KO sets matched on count and coreness decile gave a null β median of −0.018 (range −0.039 to +0.012). The observed β = −0.021 gave emp_p = 0.298. [src: comprehensive_metal_ecology] The report concludes that the overall association is not distinguishable from coreness-matched alternatives. [src: comprehensive_metal_ecology] It locates the distinctive feature of the metal-gene set in its internal functional split, not in overall β magnitude. That split is resistance β ≈ 0 against cofactor biosynthesis β = −0.033. [src: comprehensive_metal_ecology]
+### Community variance partitioning (NB28)
 
-Across 293,059 prokaryotic genomes, the core fraction at the 95% prevalence threshold was 0 for all five metal functional categories. No metal KO meets the near-universal threshold. [src: comprehensive_metal_ecology]
+NB28 partitioned CLR-transformed abundances of the top-200 genera in n=5,000 subsampled MicrobeAtlas samples. The axes were metals (Cu, Zn, Pb, Ni log-ppm) and pH plus climate (pH, temperature, precipitation). All environmental variables together explain R²=0.110 of CLR community variance. [src: comprehensive_metal_ecology]
 
-### Negative controls
+Unique metal variance, conditional on pH plus climate, is R²=0.064. Unique pH plus climate variance is R²=0.041, and shared variance is R²=0.005. The report states that the metal-unique fraction is 58% larger than the pH plus climate fraction. It calls this a reversal of the conventional expectation that pH dominates community composition. [src: comprehensive_metal_ecology]
 
-All three named housekeeping controls in NB17 showed strongly negative β (−0.029 to −0.034). The report says they set a streamlining baseline and are not true nulls. [src: comprehensive_metal_ecology] NB18 confirmed five true-negative categories, all with |β| < 0.006 and q > 0.45. They are non-metal ABC (ATP-binding cassette) transporters, beta-lactam AMR (antimicrobial resistance), glycan biosynthesis, cell motility and two-component systems. [src: comprehensive_metal_ecology]
+The report limits this result. The R² values are unadjusted and come from a linear model without permutation testing, so the report treats them as descriptive. [src: comprehensive_metal_ecology]
 
-### Internal split of the metal-gene set
+### Predicting community-weighted metal-gene density from environment (NB29)
 
-The report concludes that the resistance-null / constitutive-significant split is distinctive to metal genes. [src: comprehensive_metal_ecology] Three results support this.
+Environment predicts community-weighted mean (CWM) metal-gene density poorly in held-out regions, although metal features carry much of the model's attribution. NB29 trained XGBoost with spatial 5-fold block CV. The target was RA-weighted mean_n_metal_clusters, with trait mean=12.7 and SD=8.2. Predictors were pH, temperature, precipitation, elevation, NDVI, clay, latitude and longitude, and log Cu, Zn, Pb and Ni. [src: comprehensive_metal_ecology]
 
-- **Sub-functional resolution (NB19).** All AMR and TCS (two-component system) subcategories are positive, which the report describes as inducible/HGT (horizontal gene transfer) character. [src: comprehensive_metal_ecology] The sole significantly negative ABC subcategory is Lipid/LPS (lipopolysaccharide) export (β = −0.030, q = 3.3×10⁻⁵). The report reads this as consistent with constitutive outer-membrane maintenance. [src: comprehensive_metal_ecology]
-- **Random partitions (NB25).** The 140-KO metal-gene set was randomly split into groups of 106 and 7, matching the resistance and cofactor group sizes. The observed Δβ = 0.035259 exceeded all 1,000 null splits (p < 0.001). The null median was −0.006 and the SD was 0.007. [src: comprehensive_metal_ecology]
-- **Family comparison (NB25).** Comparison families gave Δβ = 0.032 for ABC, 0.012 for AMR and 0.006 for TCS. [src: comprehensive_metal_ecology] The metal-gene set has the largest internal split. [src: comprehensive_metal_ecology]
+Mean CV RMSE is 11.89, ranging from 6.20 (Block 3) to 19.37 (Block 0). The report describes this as comparable to the within-sample SD, and it calls spatial generalisation poor. [src: comprehensive_metal_ecology]
 
-A leave-one-KO-out analysis of 4 assignable cofactor KOs (NB26) kept all 4 models significant. β ranged from −0.016 to −0.029, all p < 0.001, with no sign changes. No single KO drives the cofactor association. [src: comprehensive_metal_ecology]
+Cu, Zn, Pb and Ni together contribute 45.9% of mean |SHAP|. The top predictor is log_Ni_ppm, with mean |SHAP|=2.23. [src: comprehensive_metal_ecology]
 
-### Confounders and sensitivity
+The report reads this as consistent with NB28. In its interpretation, metals structure community composition, but spatial heterogeneity means environment-to-CWM transfer generalises poorly across regions. It calls its hypothesis only partially supported. Metals contribute beyond pH plus climate in SHAP, but overall predictive power is low (RMSE ≈ SD). [src: comprehensive_metal_ecology]
 
-Genome size is the only true confounder the report identifies. It reduces β by 46.7%, which lies within the coreness-permutation CI (confidence interval). [src: comprehensive_metal_ecology] Adding genome size gave β = −0.0110 (p = 0.006), a −46.7% true attenuation. [src: comprehensive_metal_ecology] The NB20 Block 4 comparison places the observed 46.7% attenuation within the permuted 95% CI [43.9%, 318.2%] (permuted median 94.9%). The report calls this weak evidence because the interval is wide. [src: comprehensive_metal_ecology]
+### Inverse PGLS of niche range (NB27)
 
-Adding annotation depth (n_ko_ann_z) gave β = −0.0304 (p = 7.9×10⁻¹¹), a +46.7% amplification identified as a suppressor effect. [src: comprehensive_metal_ecology] The report explains this as follows. Genera with richer annotations have fewer apparent metal-gene specialists, so controlling for annotation bias strengthens the signal. [src: comprehensive_metal_ecology] The covariates n_ko_ann_z and ko_breadth_z are perfectly collinear, because both derive from n_ko_primary. Either gives the same conditional result. [src: comprehensive_metal_ecology]
+The exploratory inverse PGLS reverses the usual direction and asks whether niche range predicts per-Mb metal-gene density. Niche-range breadth (biomes occupied, temperature and metal-concentration range) is a positive predictor. The number of biomes is dominant (n_biomes β=0.215, p≈0). All niche-range predictors are positive. Temperature and metal range effects are positive, mean concentrations are weak, and the multi-predictor model has R²=0.063. [src: comprehensive_metal_ecology]
 
-The NB22 MAG-quality sensitivity analysis found a non-significant completeness covariate (p = 0.43) and an unchanged density β. [src: comprehensive_metal_ecology] Contamination showed a slight positive association (p = 0.042), with density β changed by <1.2%. [src: comprehensive_metal_ecology] In the high-quality subset (≥90%/≤5%, n = 511), the signal persisted with β = −0.018 and p = 0.005. [src: comprehensive_metal_ecology]
+The report says this result warrants confirmatory pre-registration before further inference. [src: comprehensive_metal_ecology]
 
-## Interpretation: Contextualising the metal-gene signal within the genome-streamlining …
+## Data sources, literature context and scope of the study
 
-The report reads the metal-gene signal as part of a broad genome-streamlining effect: per-Mb densities fall with niche breadth in most gene categories, and the metal-gene signal is weaker than the housekeeping baseline but not absent. [src: comprehensive_metal_ecology] It treats this section as mechanistic interpretation, not a new confirmatory test. [src: comprehensive_metal_ecology] See [[concepts/genome-streamlining-and-genome-size-in-ecological-specialists]].
+The report sets its results against published work on niche breadth and genome size. It states that no earlier study combines per-megabase metal-gene density with a phylogenetically controlled niche-breadth analysis across genera. The novelty claims rest on the report's own literature search. [src: comprehensive_metal_ecology]
 
-### Status of the analyses behind the interpretation
+### Data sources
 
-Findings 1–8 and 10–11 (Notebooks 01–05, 12, 15–17) were fully pre-specified with directional hypotheses and decision rules before data inspection. [src: comprehensive_metal_ecology] Finding 9 and all NB17–NB24 exploratory analyses were designed after the P1 result was seen. They contribute to mechanistic interpretation only and cannot shift the H1 classification. [src: comprehensive_metal_ecology]
+The report lists seven [[entities/kbase-data-lakehouse|KBase Data Lakehouse]] collections and what each contributes. Not all of this is finished work: the BacDive entry is pending, and the ore-deposit entry is exploratory. [src: comprehensive_metal_ecology]
 
-### A pervasive streamlining frame
-
-The report reads 14/19 KEGG functional categories with significantly negative per-Mb density associations with niche breadth (Finding 3) as a pervasive genome-streamlining effect. [src: comprehensive_metal_ecology] Its explanation is that ecological specialists reduce their genomes across the board, so any conserved gene set becomes denser per Mb. [src: comprehensive_metal_ecology] Classic null controls show the streamlining signature at the same or greater magnitude as the metal-gene set. The values are ribosomal proteins β = −0.029 [src: comprehensive_metal_ecology], amino acid biosynthesis β = −0.034 [src: comprehensive_metal_ecology] and DNA repair β = −0.033. [src: comprehensive_metal_ecology]
-
-The coreness-matched permutation (NB20; emp_p = 0.298) indicates that the overall metal-gene β = −0.021 is not unusual for a conserved gene set of its size and prevalence structure. [src: comprehensive_metal_ecology] This is a null result for the claim that metal genes are special.
-
-### The residual gap from the housekeeping baseline
-
-The metal-gene signal is 30–60% weaker than the housekeeping baseline: P1 β = −0.021 against housekeeping β ≈ −0.029 to −0.035. [src: comprehensive_metal_ecology] The report reads this gap as genuine gene-content signal. In its view, specialists do not compact all genes equally and are specifically enriched in metal-processing genes beyond what genome-size-driven compaction predicts. [src: comprehensive_metal_ecology] It treats the housekeeping comparison as mechanistically motivated. The coreness permutation asks a different question, whether the overall β is extreme within the null, so its negative result (emp_p = 0.298) does not negate the housekeeping gap. [src: comprehensive_metal_ecology]
-
-### True negatives and constitutive categories
-
-Resistance/detoxification genes have β ≈ 0 and fall among the five confirmed true-negative categories. [src: comprehensive_metal_ecology] The report describes these as variable, inducible, HGT-mobile gene sets with no constitutive coupling to genome size. [src: comprehensive_metal_ecology] It stresses that they lie among the true negatives, not between the streamlining baseline and the true null, so the null is precise, not intermediate. [src: comprehensive_metal_ecology] In contrast, cofactor biosynthesis (β = −0.033) matches the housekeeping baseline exactly, which the report reads as constitutive, irreversible genomic investment. [src: comprehensive_metal_ecology] See [[concepts/constitutive-versus-inducible-gene-classes-in-niche-breadth-associations]].
-
-The metal-gene set also has an internal contrast of Δβ ≈ 0.036 across five functional subcategories. [src: comprehensive_metal_ecology] This contrast is not replicated in the three comparison categories tested at the same resolution (AMR, antimicrobial resistance; TCS, two-component system; and ABC, ATP-binding cassette transporters; NB19). All subcategories in those categories share the same directional character. [src: comprehensive_metal_ecology]
-
-### Horizontal gene transfer and the resistance null
-
-The report explains the resistance/detoxification null by horizontal gene transfer (HGT) decoupling resistance-gene content from ecological specialisation (Pal et al. 2015; Gios et al. 2025). [src: comprehensive_metal_ecology] It also attributes the non-significant resistance category (β ≈ 0) to HGT decoupling resistance content from vertical inheritance (Pal et al. 2015). [src: comprehensive_metal_ecology] It cites Gios et al. (2025) as showing that per-Mb HGT rates in Patescibacteria are independent of genome size (1.1 HT genes/Mb regardless of genome scale) [src: comprehensive_metal_ecology], and that metal-linked ABC cation transporters are preferentially acquired. [src: comprehensive_metal_ecology] The report argues that a constant per-Mb HGT rate makes resistance-gene abundance track current selective pressure, not long-term ecological specialisation, which predicts the observed null. [src: comprehensive_metal_ecology] See [[concepts/horizontal-transfer-signatures-of-metal-resistance-genes]].
-
-The cofactor signal (β = −0.033) aligns, in the report's view, with Fe–S cluster assembly being one of the most conserved, vertically inherited gene sets in prokaryotes (Lill 2009). [src: comprehensive_metal_ecology] See [[entities/iron-sulfur-cluster-biogenesis]].
-
-### Genome-size control
-
-Controlling for genome size reduces the metal-gene β by 46.7%, just below the pre-specified 50% threshold. The association survives correction (p = 0.006). [src: comprehensive_metal_ecology] The report reads this as small-genome specialists investing a disproportionately high fraction of their genomes in metal processing, beyond what genome size alone predicts. [src: comprehensive_metal_ecology] It adds that 46.7% attenuation is within the expected range for streamlining indicators, not an outlier needing special explanation. [src: comprehensive_metal_ecology] It describes the confounder analysis as consistent with the literature: genome size explains 46.7% of β, yet metal-gene density tracks specialisation beyond genome size. [src: comprehensive_metal_ecology]
-
-### The near-zero Australian replication
-
-The NGSA Australia-only replication (P3, n = 482, β = −0.002) is consistently near-zero. [src: comprehensive_metal_ecology] The report offers three probable explanations, none tested here. The first is that Australia's relative geological stability produces lower cross-biome variation in metal-gene investment. [src: comprehensive_metal_ecology] The second is that NGSA soil geochemistry covers a narrower chemical gradient. [src: comprehensive_metal_ecology] The third is that all P3 genera also appear in P1, which reduces independent information without adding new signal. [src: comprehensive_metal_ecology] The within-dataset AusMicrobiome genomic density analysis (P5, same genera, same genomic predictor) recovers a strong and larger signal. The report takes this to mean the near-zero P3 result reflects the soil-concentration predictor, not the genus panel. [src: comprehensive_metal_ecology] See [[concepts/robustness-and-replication-of-niche-breadth-associations]].
+| Collection | Tables or content | Use |
+|---|---|---|
+| `kbase_ke_pangenome` | `eggnog_mapper_annotations`, `gene_genecluster_junction`, `gene_cluster`, `genome`, `gtdb_taxonomy_r214v1` | KO density per genus from metagenome assembled genome (MAG) pangenomes [src: comprehensive_metal_ecology] |
+| `kescience_mgnify` | OTU × sample abundance matrix, via MicrobeAtlas | Levins' niche breadth calculation [src: comprehensive_metal_ecology] |
+| `arkinlab_microbeatlas` | `sample_metadata` | pH, temperature and biome metadata for confounder checks [src: comprehensive_metal_ecology] |
+| `kescience_bacdive` | `isolation`, `strain`, `taxonomy` | Geographic niche breadth, pending NB09 execution [src: comprehensive_metal_ecology] |
+| `enigma_genome_depot_enigma` | `browser_genome`, `browser_gene`, `browser_protein_kegg_orthologs`, `browser_kegg_ortholog`, `browser_sample` | ENIGMA FRC MAG KO content [src: comprehensive_metal_ecology] |
+| `enigma_coral` | `ddt_brick0000007` | Oak Ridge FRC groundwater metal concentrations [src: comprehensive_metal_ecology] |
+| `arkinlab_envdbs` | `cmmi_ores` | Ore deposit proximity, exploratory [src: comprehensive_metal_ecology] |
 
 ### Literature context
 
-The report cites several studies that fit the streamlining reading:
-- Rastogi et al. (2023): marine bacterioplankton generalists (B = 11.5) and specialists (B = 8.9) differ by ~29% in Levins' niche breadth. [src: comprehensive_metal_ecology] Specialist niches show deterministic selection of 54.1%, against 62.8% stochastic for generalists. [src: comprehensive_metal_ecology]
-- Szukics et al. (2024): with a modified Levins' B in soil Thaumarchaeota, generalist-to-specialist transitions occur at a 6-fold higher rate than the reverse. [src: comprehensive_metal_ecology]
-- Leu et al. (2022): free-living oligotrophic specialists average 3.0–4.5 Mb and particle-associated generalists 4.5–5.2 Mb, a 24–35% size difference. [src: comprehensive_metal_ecology] Generalists carry 2–5-fold more carbohydrate-active enzymes (CAZymes) and 8+ substrate-class transporters per genome. [src: comprehensive_metal_ecology]
-- Lauro et al. (2009): comparable size reductions in SAR11 and Prochlorococcus specialists, with gene loss concentrated in regulation and secondary metabolism. [src: comprehensive_metal_ecology]
+The report cites four studies on niche breadth, genome size and gene loss.
 
-### Novelty
+- Rastogi et al. (2023) quantified Levins' B across marine bacterioplankton. Generalists (B = 11.5) and specialists (B = 8.9) differ by ~29% in niche breadth. [src: comprehensive_metal_ecology]
+- In the same study, specialist niches show deterministic selection of 54.1%, against 62.8% stochastic assembly for generalists. [src: comprehensive_metal_ecology]
+- Szukics et al. (2024) applied a modified Levins' B to soil Thaumarchaeota. They found the generalist-to-specialist transition occurs at a 6-fold higher rate than the reverse. [src: comprehensive_metal_ecology]
+- Leu et al. (2022) reported average marine genome sizes of 3.0–4.5 Mb for free-living oligotrophic specialists and 4.5–5.2 Mb for particle-associated generalists, a 24–35% size difference. [src: comprehensive_metal_ecology]
+- Generalists in that study carry 2–5-fold more carbohydrate-active enzymes (CAZymes) and 8+ substrate-class transporters per genome. [src: comprehensive_metal_ecology]
+- Lauro et al. (2009) found comparable size reductions in SAR11 and *Prochlorococcus* specialists. Gene loss was concentrated in regulation and secondary metabolism. [src: comprehensive_metal_ecology]
 
-The report states that no published study systematically quantifies Fe–S or molybdopterin gene variation by ecological niche type. It calls the strong categorical signal in this finding the project's novel observation. [src: comprehensive_metal_ecology] Its systematic search found no paper that correlates per-megabase metal-gene KEGG ortholog (KO) density across prokaryotic genera with standardised Levins' B_std using phylogenetically controlled analysis. [src: comprehensive_metal_ecology] The closest prior work (Leu et al. 2022) examines metal-transporter presence/absence by ocean lifestyle, without per-Mb densities or phylogenetic generalized least squares (PGLS). [src: comprehensive_metal_ecology]
+The report's confounder analysis is consistent with this literature. Genome size explains 46.7% of β, but the metal-gene density association survives correction (p = 0.006). The report reads this as metal-gene density tracking specialisation beyond what genome size alone predicts. [src: comprehensive_metal_ecology] See [[concepts/genome-streamlining-and-genome-size-in-ecological-specialists]].
 
-## Interpretation; Manuscript reviewer response analyses (2026-07)
+Gios et al. (2025) add a point on horizontal gene transfer (HGT). In Patescibacteria, per-Mb HGT rates are independent of genome size, at 1.1 HT genes/Mb regardless of genome scale. Metal-linked ABC cation transporters are preferentially acquired. The report interprets a constant per-Mb HGT rate as making resistance-gene abundance track current selective pressure rather than long-term ecological specialisation. It says this predicts the null signal it observes. [src: comprehensive_metal_ecology] See [[concepts/horizontal-transfer-signatures-of-metal-resistance-genes]].
 
-This part of the report answers manuscript reviewers with four questions: how specific the metal-gene signal is, whether the cofactor comparison set is clean, how two carbohydrate results fit together, and whether latitude effects have a mechanism. All of these new analyses are labelled exploratory. [src: comprehensive_metal_ecology] The report presents them as sharpening its claim of a cross-genus, phylogenetically controlled link between genomic metal-gene investment and global ecological breadth. Earlier studies of metal tolerance explained variation among contaminated sites or among strains within species. [src: comprehensive_metal_ecology]
+### Novelty and scope
 
-### Interpretation
+The report states that no published study systematically quantifies Fe–S or molybdopterin gene variation by ecological niche type. It therefore calls the strong categorical signal for these genes the project's novel observation. Its systematic literature search found no paper that quantifies per-megabase metal-gene KO density across prokaryotic genera and correlates it with standardised Levins' B_std using phylogenetically controlled analysis. [src: comprehensive_metal_ecology]
 
-The overall metal-gene versus niche-breadth β = −0.021 is not extreme relative to coreness-matched alternatives (NB20; emp_p = 0.298). The report places it within a pervasive streamlining landscape. [src: comprehensive_metal_ecology] Two features are called more distinctive. First, metal genes are 30–60% less compacted than the housekeeping baseline, which the report reads as consistent with selective retention. [src: comprehensive_metal_ecology] Second, resistance genes (β ≈ 0) fall in the true-negative category, while cofactor biosynthesis (β = −0.033) matches the housekeeping baseline. [src: comprehensive_metal_ecology]
+Leu et al. (2022) is the closest prior work. It examines metal transporter presence/absence by ocean lifestyle, without per-Mb densities or PGLS. [src: comprehensive_metal_ecology]
 
-The metal functional-category contrast (Δβ ≈ 0.036) is not reproduced at the same sub-functional resolution in AMR (antimicrobial resistance), TCS (two-component system) or ABC (ATP-binding cassette) transporter families (NB19). On this basis the report considers metal-cofactor dependence, not stress-response capacity, the mechanism most consistent with the patterns. [src: comprehensive_metal_ecology]
+Earlier microbial ecology studies of metal tolerance explained variation among metal-contaminated sites or strains within species. The report claims a cross-genus, phylogenetically controlled relationship between genomic metal-gene investment and global ecological breadth. [src: comprehensive_metal_ecology] See [[concepts/metal-gene-density-and-ecological-niche-breadth]].
 
-### Specificity controls: standalone null-category PGLS
+### Scope of later analyses
 
-The standalone PGLS (phylogenetic generalized least squares) of five non-metal KEGG categories against niche breadth finds no significant association. All five have p > 0.36 and |β| < 0.006, and they match the NB18 functional landscape results exactly. [src: comprehensive_metal_ecology] The report treats them as confirmed true-negative controls that support the specificity of the metal-gene signal. [src: comprehensive_metal_ecology]
+The 2026-07 manuscript reviewer-response analyses addressed four questions. They aimed to sharpen specificity, audit a comparison set, reconcile a cross-project finding and test a mechanistic hypothesis. The report labels all of these new analyses exploratory. [src: comprehensive_metal_ecology]
 
-- abc_transporters: 475 KOs (KEGG orthologs), 1,073 genera, β = −0.00546, SE (standard error) = 0.00628, raw p = 0.385, NB18 q (FDR-19) = 0.457. [src: comprehensive_metal_ecology]
-- amr: 112 KOs, 1,073 genera, β = −0.00387, SE = 0.00546, raw p = 0.478, NB18 q (FDR-19) = 0.505. [src: comprehensive_metal_ecology]
-- glycan_biosyn: 73 KOs, 1,050 genera, β = +0.00119, SE = 0.00402, raw p = 0.767, NB18 q (FDR-19) = 0.767. [src: comprehensive_metal_ecology]
-- cell_motility: 153 KOs, 1,063 genera, β = +0.00397, SE = 0.00545, raw p = 0.466, NB18 q (FDR-19) = 0.505. [src: comprehensive_metal_ecology]
-- two_component: 521 KOs, 1,073 genera, β = +0.00592, SE = 0.00651, raw p = 0.364, NB18 q (FDR-19) = 0.457. [src: comprehensive_metal_ecology]
+### Proposed extension
 
-### Cofactor and vitamin overlap audit
+The report proposes separating streamlining-driven from metal-content-specific effects. The plan is to regress niche breadth on a composite compaction index built from the true-negative category densities. The second term is metal-gene density residualised against that index. [src: comprehensive_metal_ecology]
 
-The audit shows that overlap between the cofactor comparison set and the metal-gene list is expected and does not change the result. It cross-referenced all 382 KEGG cofactors-and-vitamins KOs against the 730-KO curated metal-gene list (all 5 evidence tiers), BacMet2 and Pfam metal-binding clan coverage. [src: comprehensive_metal_ecology] It found 83 shared KOs. [src: comprehensive_metal_ecology] Twelve of these are in the primary 140 metal-gene KOs and were already excluded from the 370-KO non-metal cofactor comparison set. [src: comprehensive_metal_ecology]
+## Data files and scripts for the primary and robustness analyses
 
-The other 71 come from metal-list Tiers 3–5 or BacMet2. They fall in heme (hemA/B/C/D/E/G/H/J/L/N, hemQ), cobalamin/cobamide (cobA–Q, cbiA–T), molybdopterin (moaA/C) and biotin (bioA/B/D/F/I/U/W) biosynthesis, which are metal-dependent cofactor pathways by KEGG design. [src: comprehensive_metal_ecology] The report classes these 71 as mechanistically non-metal cofactors. They produce cofactors for other enzymes and do not process environmental metals directly. Their presence in the comparison set does not alter interpretation. [src: comprehensive_metal_ecology]
+The report provides scripts, notebooks and CSV result tables for its primary and robustness analyses. [src: comprehensive_metal_ecology]
 
-The full 382-KO set and the 12-KO-reduced 370-KO set both give β = −0.029, so the broader overlap has minimal quantitative impact. [src: comprehensive_metal_ecology] The report concludes that the non-metal cofactor comparison is valid and that the 83/382 overlap does not threaten the specificity interpretation. [src: comprehensive_metal_ecology]
+### Primary results
 
-### Reconciling carbohydrate results across projects
+Primary phylogenetic generalized least squares (PGLS) results for bacteria and archaea (P1, P2) are in `data/01_primary_pgls_results.csv`. Joint Benjamini-Hochberg (BH) false discovery rate (FDR) correction across P1/P2/P3 is in `data/02_joint_fdr.csv`. The curated metal-gene KEGG ortholog (KO) list is `data/curated_mrg_ko_ids_v2.csv`, with 730 rows covering 5 tiers and 24 metals. [src: comprehensive_metal_ecology]
 
-Two cross-project carbohydrate results point in opposite directions. In the functional landscape (NB18), carbohydrate metabolism KO density was negatively associated with niche breadth (β = −0.026, p = 1.3 × 10⁻⁹). [src: comprehensive_metal_ecology] In microbeatlas_metal_ecology NB07, GapMind carbon breadth was positively associated with it (β = +0.142, SE = 0.033, p = 1.9 × 10⁻⁵). [src: comprehensive_metal_ecology]
+### Replication and robustness
 
-The report calls these geometrically consistent. Per-Mb KO density has genome length in the denominator, so streamlining raises density even as the absolute carbohydrate gene complement falls. [src: comprehensive_metal_ecology] GapMind pathway completeness is a qualitative repertoire metric that counts whether full pathways are present, and it grows with generalism. [src: comprehensive_metal_ecology] Specialists therefore show high carbohydrate KO density per Mb and low GapMind breadth, and generalists show the converse. [src: comprehensive_metal_ecology] This reconciliation is exploratory because it compares independently computed cross-study metrics. The report says it needs an integrated genome-size-partitioned analysis. [src: comprehensive_metal_ecology]
+- Notebooks `12_ngsa_proper_replication.ipynb` (P4), `15_ausmicrobiome_density_replication.ipynb` (P5) and `21_aus_beta_comparison.ipynb` (β diagnostic) hold the replication analyses. [src: comprehensive_metal_ecology]
+- Negative controls, the coreness permutation and the attenuation profile are in `data/negative_control_pgls_results.csv`, `data/coreness_permutation_results.csv` and `data/attenuation_profile_comparison.csv`. [src: comprehensive_metal_ecology]
+- The Q1 null-category PGLS is marked complete, with `scripts/null_category_pgls.py` and `data/null_category_pgls_results.csv`. [src: comprehensive_metal_ecology]
+- The Q2 cofactor/vitamin KO overlap audit is marked complete, with `scripts/cofactor_overlap_audit.py` and `data/cofactor_overlap_audit.csv`. [src: comprehensive_metal_ecology]
+- Further robustness results: `data/cofactor_jackknife_results.csv`, `data/split_magnitude_permutation.csv` and `data/mag_quality_sensitivity.csv`. [src: comprehensive_metal_ecology]
 
-### Latitude mechanism tests
+### Later analyses
 
-The analysis asked whether the latitude suppressor effect in Table 7 (β: 0.021 → 0.031 when latitude is added as a confounder) is explained by bedrock geochemistry (H4a) or climate stability (H4b). [src: comprehensive_metal_ecology] Genus covariates came from Spark-side aggregation of arkinlab_microbeatlas, which returned 10,040 genera, 1,224 of them matched to the PGLS input. [src: comprehensive_metal_ecology] GeoROC bedrock Cu/Ni/Zn/Co/Pb/Cr concentrations (ppm) were available for n=9,954 non-null genera. CMMI ore deposit proximity was pre-joined for n=1,161 genera. [src: comprehensive_metal_ecology]
+Latitude mechanism tests use `scripts/latitude_mechanism_tests.py`. Phylogenetic D is computed by `scripts/fritz_purvis_d_analysis.py`. [src: comprehensive_metal_ecology]
 
-Latitude was not an independent predictor of niche breadth in any of the nine models (p = 0.20–0.78) once metal genes were controlled. [src: comprehensive_metal_ecology] The models below list n, the metal-density β with p, then the added covariate β with p.
+## Covariate tables, notebooks and analysis scripts
 
-- Model A, metal + absolute latitude: n = 1,224; β_metal = −0.0207 (p = 6.6×10⁻⁸); latitude β = −0.0017 (p = 0.577). [src: comprehensive_metal_ecology]
-- Model B, + GeoROC bedrock metals: n = 1,221; β_metal = −0.0193 (p = 4.6×10⁻⁷); GeoROC β = +0.0120 (p = 2.2×10⁻⁴). [src: comprehensive_metal_ecology]
-- Model C, + ERA5 temperature range: n = 1,223; β_metal = −0.0206 (p = 6.5×10⁻⁸); temperature β = +0.0136 (p = 9.6×10⁻⁵). [src: comprehensive_metal_ecology]
-- Model D, + CMMI proximity: n = 1,161; β_metal = −0.0213 (p = 5.9×10⁻⁸); CMMI β = −0.0030 (p = 0.375). [src: comprehensive_metal_ecology]
-- Model E, + CSU PF1 bioavailable mobility: n = 1,108; β_metal = −0.0209 (p = 1.7×10⁻⁷); β = +0.0040 (p = 0.227). [src: comprehensive_metal_ecology]
-- Model F, + Sci2025 soil metal hazard quotient: n = 1,088; β_metal = −0.0208 (p = 2.3×10⁻⁷); β = +0.0037 (p = 0.291). [src: comprehensive_metal_ecology]
-- Model G, + SoilTemp range −10cm: n = 207; β_metal = −0.0194 (p = 0.074); β = +0.0238 (p = 0.0085). The n is small, and the metal term is no longer significant. [src: comprehensive_metal_ecology]
-- Model H, + ecotapestry mafic score: n = 975; β_metal = −0.0233 (p = 2.2×10⁻⁸); β = +0.0088 (p = 0.013). [src: comprehensive_metal_ecology]
-- Model I, + USGS (United States Geological Survey) REE deposit proximity: n = 1,224; β_metal = −0.0208 (p = 5.6×10⁻⁸); β = +0.0031 (p = 0.318). [src: comprehensive_metal_ecology]
+The report provides covariate tables, results tables, numbered analysis notebooks and analysis scripts. Together they cover the primary and replication analyses, the confounder and sensitivity checks, and the horizontal gene transfer (HGT), niche-breadth and co-occurrence analyses. [src: comprehensive_metal_ecology]
 
-The report treats H4a as supported by two independent bedrock proxies. The GeoROC total metal concentration index gives β = +0.012, p = 2.2×10⁻⁴ (Model B). The Ecotapestry mafic/felsic score gives β = +0.009, p = 0.013 (Model H, n = 975). [src: comprehensive_metal_ecology] β_metal attenuates by ≤13% in both models and stays highly significant. [src: comprehensive_metal_ecology]
+Data tables include a 10,040-row genus-level covariate table for the latitude and environment question. It holds GeoROC metals, ERA5 temperature range, soil moisture and soil organic matter, among others. A 28-row table holds the latitude mechanism PGLS results. The results tables include an HGT synthesis table covering 13 double-signal and 10 control KOs. They also include a 198-row table of per-KO environmental-response PGLS results for 9 TIER1 KOs across 22 responses. [src: comprehensive_metal_ecology]
 
-Contemporary measures did not predict niche breadth. Science 2025 soil metal hazard quotients (Model F, HHET; n = 1,088, p = 0.291) and CSU PF1 bioavailable mobility fractions (Model E; n = 1,108, p = 0.227) were not significant. [src: comprehensive_metal_ecology] CMMI ore deposit proximity (Model D, p = 0.375) and USGS REE deposit proximity (Model I, p = 0.318) were not significant either. [src: comprehensive_metal_ecology] The report suggests that the significant bedrock result alongside null contemporary soil-metal results reflects deep evolutionary or long-term ecological filtering, not contemporary metal exposure. This is an interpretation, not a direct test. [src: comprehensive_metal_ecology]
+Notebooks run from gene-list profiling through primary PGLS in bacteria and archaea and NGSA replication. Later ones cover confounder checks, sensitivity analyses, clade-stratified PGLS and negative controls. One notebook, the BacDive niche-breadth analysis, is marked as having its schema confirmed but its main analysis pending. The ENIGMA FRC replication is marked as limited by data coverage. [src: comprehensive_metal_ecology]
 
-## Manuscript reviewer response analyses (2026-07): Q4 per-metal decomposition …
-
-This part of the report tests whether geochemical and climate covariates explain the negative association between metal-gene density and genus niche breadth. Across all nine latitude mechanism models, β_metal ranged from −0.019 to −0.023, and the report concludes the primary finding is robust to every geochemical and climate covariate tested. [src: comprehensive_metal_ecology] Per-metal bedrock models point to chromium as the main bedrock signal, with cobalt secondary. [src: comprehensive_metal_ecology]
-
-### Climate and deposit proximity
-
-The report treats climate-stability hypothesis H4b as supported by two independent temperature metrics: ERA5 temperature range and SoilTemp measured soil temperature range. [src: comprehensive_metal_ecology] In full-sample Model C, temperature leaves β_metal fully unchanged. Climate variability predicts niche breadth independently but does not explain the metal-gene association. [src: comprehensive_metal_ecology] SoilTemp Model G had only 94 0.5° bins and 207 matched genera, and β_metal lost significance there (p = 0.074). The report calls it underpowered and confirmatory of direction only. [src: comprehensive_metal_ecology]
-
-The 7% attenuation in Model B is the largest reduction in β_metal. Slight amplification in the geographically restricted Model H (n = 975 genera) brackets the upper end. [src: comprehensive_metal_ecology] USGS (United States Geological Survey) rare-earth-element deposit proximity in Model I was not associated with niche breadth (p = 0.318). [src: comprehensive_metal_ecology]
-
-### Per-metal bedrock models
-
-The per-metal analysis ran GeoROC phylogenetic generalized least squares (PGLS) models. Each used genus-level medians of log(ppm+1) queried from Spark. Niche breadth was modelled on metal-gene density, absolute latitude and a bedrock-metal covariate, optionally with pH. [src: comprehensive_metal_ecology] The report says this analysis is complete. [src: comprehensive_metal_ecology]
-
-Variance inflation factors (VIFs) for the six bedrock metals were Cu 1.16, Ni 1.87, Zn 1.14, Co 1.26, Pb 1.12 and Cr 1.83. [src: comprehensive_metal_ecology] The report therefore treats bedrock metals as near-independent at genus scale. It considers per-metal and joint models valid without regularisation. [src: comprehensive_metal_ecology]
-
-Without pH control (J models), metal-gene density stayed negative in every model, and the report states it was stable (−0.019 to −0.022) across all J–M models. [src: comprehensive_metal_ecology] Only Co and Cr bedrock terms were significant after Benjamini-Hochberg (BH) correction.
-
-| Model | n genera | β_metal | β_bedrock | p_raw | p_BH |
-|---|---|---|---|---|---|
-| J_Cu | 1,212 | −0.0208 | −0.0036 | 0.235 | 0.333 [src: comprehensive_metal_ecology] |
-| J_Ni | 1,220 | −0.0206 | +0.0015 | 0.614 | 0.614 [src: comprehensive_metal_ecology] |
-| J_Zn | 1,213 | −0.0210 | −0.0034 | 0.278 | 0.333 [src: comprehensive_metal_ecology] |
-| J_Co | 1,214 | −0.0215 | +0.0091 | 2.8×10⁻³ | 8.4×10⁻³ [src: comprehensive_metal_ecology] |
-| J_Pb | 1,220 | −0.0209 | +0.0042 | 0.181 | 0.333 [src: comprehensive_metal_ecology] |
-| J_Cr | 1,220 | −0.0203 | +0.0187 | 1.1×10⁻⁹ | 6.7×10⁻⁹ [src: comprehensive_metal_ecology] |
-
-The report concludes that Cu, Ni, Zn and Pb were not significant after FDR correction. It also concludes that common ore-forming metals do not drive the composite GeoROC signal. [src: comprehensive_metal_ecology]
-
-### pH control
-
-With pH added (K models), Cu, Ni, Zn and Pb bedrock terms stayed non-significant (p = 0.437, 0.557, 0.289 and 0.392). [src: comprehensive_metal_ecology] Co stayed significant at p = 0.020 (β = +0.0072), and Cr at p = 1.0×10⁻⁸ (β = +0.0176). [src: comprehensive_metal_ecology] pH was a positive predictor in every K model, for example β_pH = +0.0110, p = 7.9×10⁻⁴ in K_Cu and β_pH = +0.0095, p = 3.0×10⁻³ in K_Cr. [src: comprehensive_metal_ecology] The report initially reads this pH effect as a genuine speciation/ecology signal distinct from geological metal effects (β ≈ +0.011, p < 0.001). [src: comprehensive_metal_ecology] It explains the unchanged Cr signal by saying Cr speciation is redox-dominated rather than pH-dominated. [src: comprehensive_metal_ecology]
-
-### Joint and PCA models
-
-In the joint M model with all six metals (VIF < 2), n = 1,207 and β_metal = −0.022 (p = 6×10⁻⁹). [src: comprehensive_metal_ecology] Cr was dominant (β = +0.0301, p = 9.5×10⁻¹³). [src: comprehensive_metal_ecology] Ni reversed sign (β = −0.0164, p = 5.5×10⁻⁵), which the report calls a suppressor effect against Cr. [src: comprehensive_metal_ecology] Pb was weakly positive (β = +0.0072, p = 0.030). [src: comprehensive_metal_ecology] Co (β = +0.0046, p = 0.171), Cu (β = −0.0011, p = 0.736) and Zn (β = −0.0016, p = 0.630) were not significant. [src: comprehensive_metal_ecology] The report advises reading the Ni coefficient cautiously. It describes it as an exploratory partial-regression effect, consistent with Cr and Ni sharing mafic rock association. [src: comprehensive_metal_ecology]
-
-In the PCA models, PC1 (principal component 1) had positive loadings on all metals and explained 47% of variance (β = +0.009, p = 0.0025). PC2 was a contrast axis explaining 22% (β = −0.007, p = 0.029). [src: comprehensive_metal_ecology]
-
-### Interpretation
-
-The report names Cr as the dominant driver of the composite GeoROC signal. It reads Cr enrichment as indicating mafic/ultramafic bedrock, consistent with the ecotapestry mafic-score model (Model H). [src: comprehensive_metal_ecology] It calls Co a secondary contributor. Co is attenuated but survives pH control, and it is also enriched in mafic rocks and komatiites. [src: comprehensive_metal_ecology] See [[entities/chromium]] and [[entities/cobalt]].
-
-## Manuscript reviewer response analyses (2026-07); Limitations
-
-This part of the report tests whether soil redox explains the link between bedrock metal content and genus niche breadth. It then lists the limitations of the whole study. The redox controls leave the chromium signal unchanged. The limitations show a small effect size and several replication or coverage gaps. [src: comprehensive_metal_ecology]
-
-### Redox proxy controls (Q4)
-
-The analysis used two globally comprehensive soil proxies from enriched_metadata_gee. High soil moisture implies waterlogging, anaerobic conditions and immobile Cr(III). High soil organic matter (SOM, 0 cm) implies microbial O₂ drawdown and reducing capacity. [src: comprehensive_metal_ecology] The report used proxies because direct Cr(VI) data do not exist globally. The CSU speciation table has all-null BCR fraction fields and WoSIS has only pH, organic carbon and texture. GEMAS is Europe-only (4,343 pts) and NGSA mobile chromium is Australia-only (1,315 pts). [src: comprehensive_metal_ecology] The analysis is marked complete. It writes four N-series rows to data/latitude_mechanism_results.csv and adds moisture and SOM covariates to data/genus_lat_env_covariates.csv. [src: comprehensive_metal_ecology]
-
-Genus-level correlations with bedrock metal (n ≈ 1,213–1,218) are weak. Moisture is not significantly correlated with bedrock Cr (r = −0.050, p = 0.083). It is negatively correlated with bedrock Co (r = −0.140, p = 9.3×10⁻⁷). [src: comprehensive_metal_ecology] SOM is not significantly correlated with Cr (r = −0.015, p = 0.597) or Co (r = −0.047, p = 0.103). [src: comprehensive_metal_ecology] The report reads bedrock Cr as near-orthogonal to both proxies. It reads Co-rich bedrock as slightly drier and more oxidizing mafic terrain. [src: comprehensive_metal_ecology]
-
-### Niche-breadth models with redox covariates
-
-- N_Cr (+ moisture), n = 1,219 genera: bedrock Cr β = +0.0175 (p = 1.2×10⁻⁸); pH β = +0.0117 (p = 5.4×10⁻³); moisture β = +0.003 (p = 0.44, NS). [src: comprehensive_metal_ecology]
-- N_Co (+ moisture), n = 1,213: bedrock Co β = +0.0072 (p = 0.021); pH β = +0.0120 (p = 5.2×10⁻³); moisture β = +0.003 (p = 0.50, NS). [src: comprehensive_metal_ecology]
-- N_Cr_som, n = 1,218: bedrock Cr β = +0.0187 (p = 1.3×10⁻⁹); pH β = +0.003 (p = 0.39, NS); SOM β = −0.0155 (p = 6.8×10⁻⁵). [src: comprehensive_metal_ecology]
-- N_Co_som, n = 1,213: bedrock Co β = +0.0075 (p = 0.016); pH β = +0.005 (p = 0.21, NS); SOM β = −0.0134 (p = 6.6×10⁻⁴). [src: comprehensive_metal_ecology]
-
-The report concludes that the bedrock Cr signal is not mediated by soil redox. β_Cr is unchanged between N_Cr and K_Cr (0.0175 vs 0.0176), and moisture is NS. This rules out the proposed "Cr(VI) via reducing/waterlogged soils" pathway. [src: comprehensive_metal_ecology] The report proposes two possible mechanisms, which it does not test. One is chronic Cr(III)/Ni/Mg stress in serpentine soils. The other is that ultramafic terrain selects niche specialists through correlated factors such as Ca/Mg ratio, soil structure and slow weathering. [src: comprehensive_metal_ecology]
-
-### SOM as an incidental finding
-
-High-SOM soils have narrower niches independently of bedrock metal type (β = −0.016, p = 6.8×10⁻⁵ in the Cr model). The report calls this incidental and outside the original model set. [src: comprehensive_metal_ecology] Including SOM absorbs the pH association: pH goes from p ≈ 0.003 in K models to p = 0.39. [src: comprehensive_metal_ecology] The report reads the "broader niches at high pH" signal as largely mediated through or confounded with SOM. High-SOM boreal and peatland environments tend to be acidic. The report suggests SOM may affect metal speciation through DOM chelation more directly than pH does. [src: comprehensive_metal_ecology] For the same reason, the pH niche-breadth signal in Finding 13 (β = −0.760) may be partly SOM-mediated. SOM-metal chelation in acidic peatland soils may confound a direct pH → speciation → specialist-selection reading. [src: comprehensive_metal_ecology]
-
-### Limitations: effect size and causality
-
-The metal-gene functional landscape is correlational. The evidence supports metal-content enrichment above compaction, but causality is unresolved. [src: comprehensive_metal_ecology] Metal-gene density explains a small share of genus-level niche-breadth variance (r² = 0.046 in P1), and breadth is multidimensionally determined. [src: comprehensive_metal_ecology] Explicit genome-size correction attenuates the association by 46.7% but does not eliminate it. [src: comprehensive_metal_ecology] In NB23, genome size partly confounds the association (46.7% attenuation), but the signal survives (p = 0.006). [src: comprehensive_metal_ecology] Annotation depth acts as a suppressor variable, not a confounder. [src: comprehensive_metal_ecology]
-
-### Limitations: replication and data coverage
-
-- The Australia-only NGSA replication (P3) is near-zero, which lowers confidence that the soil-concentration predictor is universal. [src: comprehensive_metal_ecology]
-- The BacDive NB09 culture-based geographic niche-breadth replication is pending execution. [src: comprehensive_metal_ecology]
-- ENIGMA FRC data cover n = 3 wells and are uninformative at that size. [src: comprehensive_metal_ecology]
-- Levins' B_std from 16S OTUs (operational taxonomic units) may carry noise from coarse OTU–genus matching and MicrobeAtlas annotations. [src: comprehensive_metal_ecology]
-- The cofactor category's strongest categorical signal rests on 7 KOs (KEGG orthologs). It is statistically robust (ΔAIC = −35.4), but its narrow biological definition warrants caution. [src: comprehensive_metal_ecology]
-
-### Limitations: MAG quality
-
-Per-Mb metal-gene density may be affected by MAG (metagenome assembled genome) incompleteness that is not random across taxa. [src: comprehensive_metal_ecology] NB22 tested this. Adding completeness leaves the density β unchanged (p = 0.43, NS). [src: comprehensive_metal_ecology] Adding contamination gives p = 0.042 with <1.2% β change. [src: comprehensive_metal_ecology] The high-quality-restricted analysis (n = 511) gives β = −0.018, p = 0.005, and the report treats the concern as addressed. [src: comprehensive_metal_ecology]
-
-### Limitations: resistance genes, coreness and specificity
-
-Resistance-gene null confidence intervals (CI) do not exclude small effects. The report therefore reads the null as absence of a substantial phylogenetically conserved association. [src: comprehensive_metal_ecology] The NB20 coreness-matched permutation does not support uniqueness of the metal gene set among conserved gene categories. Its emp_p is 0.298, and the primary β = −0.021 lies within the null distribution. [src: comprehensive_metal_ecology] The report places the distinctiveness of the metal gene set in its internal functional split, not its overall magnitude, which is part of the streamlining landscape. [src: comprehensive_metal_ecology] In NB23, core fraction is zero at the 95% threshold for all metal categories, so coreness cannot explain functional specificity. [src: comprehensive_metal_ecology]
-
-### Limitations: co-occurrence confound
-
-The positive-partner-count signal in Findings 15–16 (β = 138–210 across strata) correlates with niche breadth (Spearman ρ = 0.33–0.37, p < 10⁻⁴⁰). [src: comprehensive_metal_ecology] Partial analyses controlling for B_std are needed before the signal can be called independent of the primary specialisation axis. [src: comprehensive_metal_ecology]
-
-## Data: Generated Data
-
-This part of the report lists the KBase Data Lakehouse collections it draws on and the data files it produces. The tables below are parallel lists. The analysis files hold the results reported elsewhere on the page. [src: comprehensive_metal_ecology]
-
-### Lakehouse collections used
-
-| Collection | Tables | Purpose |
-|---|---|---|
-| kbase_ke_pangenome | eggnog_mapper_annotations, gene_genecluster_junction, gene_cluster, genome, gtdb_taxonomy_r214v1 | KO (KEGG ortholog) density per genus from MAG (metagenome assembled genome) pangenomes [src: comprehensive_metal_ecology] |
-| kescience_mgnify | OTU (operational taxonomic unit) × sample abundance matrix, via MicrobeAtlas | Levins' niche breadth calculation [src: comprehensive_metal_ecology] |
-| arkinlab_microbeatlas | sample_metadata | pH, temperature and biome metadata for confounder checks [src: comprehensive_metal_ecology] |
-| kescience_bacdive | isolation, strain, taxonomy | Geographic niche breadth, pending NB09 execution [src: comprehensive_metal_ecology] |
-| enigma_genome_depot_enigma | browser_genome, browser_gene, browser_protein_kegg_orthologs, browser_kegg_ortholog, browser_sample | ENIGMA FRC MAG KO content [src: comprehensive_metal_ecology] |
-| enigma_coral | ddt_brick0000007 | Oak Ridge FRC groundwater metal concentrations [src: comprehensive_metal_ecology] |
-| arkinlab_envdbs | cmmi_ores | Exploratory ore deposit proximity analysis [src: comprehensive_metal_ecology] |
-
-### Input and core data files
-
-- `curated_mrg_ko_ids_v2.csv` has 730 rows. It is an evidence-tiered metal-gene KO list covering 5 tiers and 24 metals. [src: comprehensive_metal_ecology]
-- `curated_mrg_ko_ids_v2_pfam.csv` has 730 rows of KOs annotated with Pfam/InterPro domains. [src: comprehensive_metal_ecology]
-- `01_genus_ko_density_spark.csv` has 8,256 rows of per-genus primary KO density from Spark. [src: comprehensive_metal_ecology]
-- `genus_trait_table.csv` has 2,851 rows of Levins' niche breadth per genus from MicrobeAtlas. [src: comprehensive_metal_ecology]
-- `01_pgls_input_bacteria.csv` has 1,574 rows. It combines density, niche breadth and phylogeny as input to PGLS (phylogenetic generalized least squares). [src: comprehensive_metal_ecology]
-
-### Primary and replication result files
-
-- `01_primary_pgls_results.csv` has 2 rows: P1 (bacteria) and P2 (archaea). [src: comprehensive_metal_ecology]
-- `02_ngsa_pgls_results.csv` has 1 row, the P3 NGSA Australia result. [src: comprehensive_metal_ecology]
-- `02_joint_fdr.csv` has 3 rows of joint BH (Benjamini-Hochberg) FDR (false discovery rate) correction across P1/P2/P3. [src: comprehensive_metal_ecology]
-- `emp_niche_pgls_comprehensive.csv` has 1 row, the EMP (Earth Microbiome Project) 16S niche-breadth result. [src: comprehensive_metal_ecology]
-- `enigma_frc_replication.csv` has 14 rows of ENIGMA FRC Spearman correlations. [src: comprehensive_metal_ecology]
-- `03_tier_pgls_results.csv` has 2 rows of tier-sweep results (T1.4, T1.5). [src: comprehensive_metal_ecology]
-- `03_category_pgls_results.csv` has 5 rows of per-functional-category results. [src: comprehensive_metal_ecology]
-- `03_metal_pgls_results.csv` has 9 rows of per-metal KO-set results. [src: comprehensive_metal_ecology]
-- `04_confounder_results.csv` has 5 rows of confounder attenuation analysis. [src: comprehensive_metal_ecology]
-- `05_sensitivity_results.csv` has 8 rows of sensitivity checks for λ, subset and biome. [src: comprehensive_metal_ecology]
-- `negative_control_pgls_results.csv` holds permutation and named negative-control results. [src: comprehensive_metal_ecology]
-
-### Later notebook outputs
-
-- `functional_landscape_results.csv` has 19 rows of NB18 KEGG landscape PGLS results. [src: comprehensive_metal_ecology]
-- `clade_stratified_pgls_results.csv` has 4 rows of NB16 phylum-level PGLS results. [src: comprehensive_metal_ecology]
-- `internal_structure_results.csv` has 13 rows of NB19 subcategory PGLS results for AMR (antimicrobial resistance), TCS (two-component system) and ABC (ATP-binding cassette). It was completed 2026-07-06. [src: comprehensive_metal_ecology]
-- `coreness_permutation_results.csv` has 1,000 rows for the NB20 coreness-matched permutation null, which gives emp_p = 0.298. [src: comprehensive_metal_ecology]
-- `attenuation_profile_comparison.csv` has 100 rows for the NB20 genome-size attenuation profile. The observed 46.7% lies within CI (confidence interval) [43.9%, 318.2%]. [src: comprehensive_metal_ecology]
-- `aus_beta_comparison.csv` has 5 rows for the NB21 P1 versus P5 β comparison and z-tests, completed 2026-07-06. [src: comprehensive_metal_ecology]
-- `intersecting_genus_pgls.csv` has 1 row of NB21 intersection-genus PGLS results, completed 2026-07-06. [src: comprehensive_metal_ecology]
-- `mag_quality_sensitivity.csv` has 4 rows of NB22 completeness/contamination covariate PGLS results, completed 2026-07-06/07. [src: comprehensive_metal_ecology]
-- `category_descriptive_stats.csv` has 8 rows of NB23 per-category statistics. Core fraction is 0 at the 95% threshold. [src: comprehensive_metal_ecology]
-- `category_conditional_models.csv` has 5 rows of NB23 conditional PGLS results. They identify annotation depth as a suppressor and report genome-size attenuation of 46.7%. [src: comprehensive_metal_ecology]
-- `split_magnitude_permutation.csv` has 4 rows of NB25 results. The metal gene set has Δβ = 0.035259 and p < 0.001, with 0/1,000 permutations exceeding it. [src: comprehensive_metal_ecology]
-- `cofactor_jackknife_results.csv` has 4 rows of NB26 cofactor KO jackknife results. All 4 KOs are stable, with β −0.016 to −0.029, all p < 0.001, and no sign changes. [src: comprehensive_metal_ecology]
-- `inverse_pgls_results.csv` has 17 rows of NB27 single- and multi-predictor inverse PGLS models. n_biomes_z is dominant (β=0.215, p≈0), and all niche-range predictors are positive. [src: comprehensive_metal_ecology]
-- `inverse_rda_variance_partitioning.csv` has 6 rows of NB28 variance partitioning. Metals have unique R²=0.064, pH+climate unique R²=0.041, shared R²=0.005, and all environment R²=0.110. [src: comprehensive_metal_ecology]
-
-## Data: Generated Data (2)
-
-This part of the report describes the data and results files it generated, with row counts and, for several, the main result each holds. [src: comprehensive_metal_ecology] Most results here are summary lines from the report's file descriptions, not full tables.
-
-### Validation and null-result files
-
-The spatial cross-validation file holds 5 rows from NB29 spatial block cross-validation (CV). It gives mean root mean square error (RMSE) 11.89, with a range of 6.20–19.37. [src: comprehensive_metal_ecology] Metals account for 45.9% of Shapley additive explanations (SHAP), and log_Ni_ppm is the top predictor. [src: comprehensive_metal_ecology]
-
-The Q1 null-category phylogenetic generalized least squares (PGLS) file has 5 rows and stands as a confirmation of the NB18 values. [src: comprehensive_metal_ecology] All 5 categories are non-significant (p > 0.36, |β| < 0.006). [src: comprehensive_metal_ecology]
-
-The Q2 cofactor/vitamin KEGG ortholog (KO) overlap audit has 382 rows. [src: comprehensive_metal_ecology] It finds 83 KOs shared with the 730-KO list. [src: comprehensive_metal_ecology] Of these, 12 are in the primary 140. [src: comprehensive_metal_ecology] A further 71 are additionally flagged, all in metal-cofactor pathways by design. [src: comprehensive_metal_ecology]
-
-### Q4 latitude and environment files
-
-The genus-level covariate file has 10,040 rows. [src: comprehensive_metal_ecology] It includes these covariates:
-- GeoROC metals (9,954 non-null), CMMI proximity, ERA5 temperature range (9,985) and CSU PF1 mobility (9,217). [src: comprehensive_metal_ecology]
-- Science 2025 HHET HQ for Cu/Ni/Co/Cr/Pb, SoilTemp range at −10 cm, an ecotapestry mafic/felsic score and USGS (United States Geological Survey) REE nearest-distance. [src: comprehensive_metal_ecology]
-- Soil moisture (9,959 non-null) and soil organic matter (SOM) at 0 cm (9,944 non-null). [src: comprehensive_metal_ecology]
-
-The mechanism results file has 28 rows covering Models A–I, J–M and the N series. [src: comprehensive_metal_ecology] β_metal is stable across all models. [src: comprehensive_metal_ecology]
-
-- **H4a (geology):** The GeoROC composite gives β=+0.012, p=2.2×10⁻⁴. [src: comprehensive_metal_ecology] Cr drives it (Benjamini-Hochberg (BH) p=6.7×10⁻⁹), as does Co (BH p=0.0084). [src: comprehensive_metal_ecology] The mafic score gives β=+0.009, p=0.013. [src: comprehensive_metal_ecology] Sci2025 HQ is not significant. [src: comprehensive_metal_ecology]
-- **H4b (temperature):** ERA5 temperature gives β=+0.014, p=9.6×10⁻⁵. [src: comprehensive_metal_ecology] pH is positive in all K models (p < 0.001). [src: comprehensive_metal_ecology]
-- **N models:** Cr and Co are unattenuated by soil moisture. [src: comprehensive_metal_ecology] SOM is independently negative (β=−0.016, p=6.8×10⁻⁵). [src: comprehensive_metal_ecology]
-
-The per-metal collinearity diagnostics file has 14 rows. It holds a Pearson r matrix, variance inflation factors (VIFs), PCA loadings and explained variance. [src: comprehensive_metal_ecology] All VIFs are below 2. [src: comprehensive_metal_ecology]
-
-### Phylogenetic signal, horizontal transfer and niche files
-
-- The genome-level Fritz & Purvis D file has 309 rows for curated metal KOs on the GTDB 18,961-tip tree. [src: comprehensive_metal_ecology]
-- The genus-level Pagel's λ file has 276 rows for curated metal KOs. [src: comprehensive_metal_ecology]
-- The horizontal gene transfer (HGT) synthesis table has 23 rows covering 13 double-signal and 10 control KOs. Its columns are D, λ, plasmid_fraction, mobile_fraction, mgnify_rho, env_p and hgt_score. [src: comprehensive_metal_ecology]
-- The environmental niche-breadth PGLS coefficients file has 3 rows, for temperature, pH and a composite gradient. It gives β, standard error (SE), p and λ per response. [src: comprehensive_metal_ecology]
-- A companion file holds the full per-response PGLS results for the niche-breadth analysis. [src: comprehensive_metal_ecology]
-- The per-KO driver file has 198 rows, for 9 TIER1 KOs × 22 responses. It gives β, t, p and false discovery rate (FDR) q. [src: comprehensive_metal_ecology]
-
-### Co-occurrence files
-
-One file holds co-occurrence PGLS results for sig_pos_partners, sig_neg_partners and phi_degree by stratum. [src: comprehensive_metal_ecology] A second holds Spearman correlations between co-occurrence counts and B_std across strata. [src: comprehensive_metal_ecology]
-
-## Supporting Evidence: Notebooks
-
-This part of the report lists the notebooks behind its analyses, from gene-list profiling through confirmatory tests, robustness checks, replications and exploratory follow-ups. [src: comprehensive_metal_ecology] Some entries are marked exploratory, pending or limited. [src: comprehensive_metal_ecology]
-
-### Core confirmatory analyses
-
-Notebook 00 profiles the 730-KO (KEGG ortholog) gene list and makes gene_list_summary.csv and tier/metal heatmaps. [src: comprehensive_metal_ecology] Notebook 01 runs the primary PGLS (phylogenetic generalized least squares) tests: P1 in bacteria, P2 in archaea, and a soil-restricted sensitivity analysis. [src: comprehensive_metal_ecology] Notebook 02 runs the NGSA replication (P3) and a joint FDR (false discovery rate) correction across all three confirmatory tests. [src: comprehensive_metal_ecology] Notebook 03 covers tier expansion, functional-category analysis and metal-specific PGLS. [src: comprehensive_metal_ecology]
-
-### Confounders and sensitivity
-
-Notebook 04 checks genome size, GC content, isolation source, latitude and biome as confounders. [src: comprehensive_metal_ecology] Notebook 05 tests the λ assumption, minimum n, raw response, hemisphere and Australia. [src: comprehensive_metal_ecology] Notebook 06 scans KBase Data Lakehouse namespaces for further covariate candidates. [src: comprehensive_metal_ecology] Notebook 22 adds MAG (metagenome assembled genomes) completeness and contamination covariates and a high-quality sensitivity analysis. [src: comprehensive_metal_ecology]
-
-### Exploratory and replication notebooks
-
-Notebook 07 explores proximity to geological ore deposits, and the report marks it exploratory. [src: comprehensive_metal_ecology] Notebook 08 is an exploratory replication using PGLS of niche breadth from EMP (Earth Microbiome Project) 16S data. [src: comprehensive_metal_ecology] Notebook 09 runs PGLS of BacDive geographic niche breadth. [src: comprehensive_metal_ecology] The report says its schema is confirmed but its main analysis is pending. [src: comprehensive_metal_ecology] Notebook 10 validates 140 primary KOs against Pfam/InterPro domains. [src: comprehensive_metal_ecology] Notebook 11 attempts a site-level Spearman replication with ENIGMA FRC data. [src: comprehensive_metal_ecology] The report describes its data coverage as limited. [src: comprehensive_metal_ecology]
-
-Notebook 12 is the P4 replication, using AusMicrobiome and NGSA soil metal concentrations. [src: comprehensive_metal_ecology] Notebook 15 is the P5 replication of genomic KO density in AusMicrobiome. [src: comprehensive_metal_ecology] Notebook 16 is P6, a PGLS stratified within Proteobacteria, Actinobacteria, Firmicutes and Bacteroidetes. [src: comprehensive_metal_ecology] Notebook 21 compares the P1 and P5 β values with a z-test and analyses intersecting genera and phylum composition. [src: comprehensive_metal_ecology]
-
-### Controls and functional structure
-
-Notebook 17 sets up named housekeeping negative controls and a streamlining baseline. [src: comprehensive_metal_ecology] Notebook 18 maps all 19 KEGG functional categories and identifies true negatives. [src: comprehensive_metal_ecology] Notebook 19 runs sub-functional PGLS in the AMR (antimicrobial resistance), TCS (two-component system) and ABC (ATP-binding cassette) comparison categories. [src: comprehensive_metal_ecology] Notebook 20 runs a coreness-matched permutation test and compares attenuation profiles. [src: comprehensive_metal_ecology] Notebook 23 gives per-category descriptive statistics and conditional PGLS on n_KOs, core_fraction and gene_length. [src: comprehensive_metal_ecology]
-
-### Quantitative results from later notebooks
-
-The split-magnitude permutation test (NB25) gave a resistance/cofactor Δβ of 0.035259, with p < 0.001 because 0 of 1,000 permutations exceeded it. [src: comprehensive_metal_ecology] The comparison families had Δβ < 0.033. [src: comprehensive_metal_ecology]
-
-Notebook 26 tests the resistance-versus-cofactor interaction and jackknifes the cofactor KOs. [src: comprehensive_metal_ecology] All 4 cofactor KOs were stable, with β from −0.016 to −0.029, all p < 0.001 and no sign changes. [src: comprehensive_metal_ecology]
-
-The inverse PGLS (NB27) found n_biomes dominant (β=0.215, p≈0). [src: comprehensive_metal_ecology] Temperature and metal range effects were positive. [src: comprehensive_metal_ecology] Mean-concentration effects were weak. [src: comprehensive_metal_ecology] The multiple R² was 0.063. [src: comprehensive_metal_ecology]
-
-The inverse RDA (NB28) partitioned variance and found a larger unique share for metals (R²=0.064) than for pH plus climate (R²=0.041). [src: comprehensive_metal_ecology]
-
-The XGBoost model predicting community weighted means from environment (NB29) had a mean CV (cross-validation) RMSE (root mean square error) of 11.89. [src: comprehensive_metal_ecology] Metals carried 45.9% of SHAP (Shapley additive explanations) importance. [src: comprehensive_metal_ecology] The top predictor was log_Ni_ppm. [src: comprehensive_metal_ecology] The report describes spatial generalisation as poor, which limits how far these predictions extend to new regions. [src: comprehensive_metal_ecology]
-
-### Scripts
-
-- `scripts/hgt_direct_evidence.py` gathers HGT (horizontal gene transfer) evidence from NCBI Entrez plasmid and mobile-element queries, a Fritz & Purvis D comparison and MGnify environmental enrichment. It produces a synthesis table and 3 figures. [src: comprehensive_metal_ecology]
-- `scripts/partner_characterisation.py` characterises co-occurrence partners. It compares top-50 with control-50 focal genera, extracts partners by φ threshold, and applies MWU (Mann-Whitney U) and chi-square tests. It produces 3 figures. [src: comprehensive_metal_ecology]
-- `scripts/run_cooccurrence_analysis.py` builds co-occurrence networks with the hypergeometric Veech test and phi coefficients. It then runs PGLS of positive partner count on KO density across 3 strata. [src: comprehensive_metal_ecology]
-- `scripts/env_niche_breadth_analysis.py` runs niche-breadth PGLS with temperature, pH and composite gradients as responses. [src: comprehensive_metal_ecology]
-- `scripts/per_ko_driver_analysis.py` screens 9 TIER1 KOs against 22 environmental responses and runs a metal-match MWU analysis. [src: comprehensive_metal_ecology]
-
-## Future Directions
-
-### Unfinished work and replication
-
-The BacDive notebook NB09 has finished schema discovery. Its main country-count aggregation and phylogenetic generalized least squares (PGLS) have not run. [src: comprehensive_metal_ecology] Once run, BacDive culture-based cosmopolitanism would give a fully independent, non-16S-derived replication of niche breadth. [src: comprehensive_metal_ecology] [[entities/bacdive|BacDive]] is the source for this.
-
-The report also proposes widening the evidence base in three ways:
-- Access the full [[entities/enigma|ENIGMA]] geochemical database, beyond `ddt_brick0000007`. This would give groundwater chemistry for the remaining 18 wells that have metagenome assembled genome (MAG) data. [src: comprehensive_metal_ecology]
-- Replace the 16S operational taxonomic unit (OTU)–genus bridge with genus-level niche breadth computed directly from MGnify metagenomic genus-level classifications. [src: comprehensive_metal_ecology]
-- Run a northern-hemisphere soil amplicon-survey replication. The signal is stronger in northern hemisphere genera (β = −0.030) and in soil specialists (β = −0.033). A targeted replication would strengthen the explanation for the Australian null result. [src: comprehensive_metal_ecology]
-
-### Mechanism and confounding
-
-The report proposes a causal decomposition that uses the streamlining landscape as a baseline. Niche breadth would be regressed on a composite "compaction index" built from the true-negative category densities, and on metal-gene density residualised against that index. This would split the primary β into streamlining-driven and metal-content-specific parts. [src: comprehensive_metal_ecology] See [[concepts/genome-streamlining-and-genome-size-in-ecological-specialists]].
-
-A second test asks whether cofactor-gene density, the strongest category, is the proximate mechanistic link. Niche breadth would be regressed on cofactor density, controlling for overall primary-set density. A partial R² would show whether cofactor genes drive the association or are co-linear with the broader metal-gene investment signal. [src: comprehensive_metal_ecology]
-
-For pH, the report states that the niche signal (β = −0.760, p = 0.001) predicts that metal-gene-rich genera should cluster at lower pH values, where Cr(VI)/Cu²⁺ speciation is most reactive. This is a prediction, not an observed clustering. [src: comprehensive_metal_ecology] Overlaying genus pH optima on metal-speciation pH curves would test it mechanistically. [src: comprehensive_metal_ecology]
-
-ENIGMA longitudinal MAG data could test whether genera with higher metal-gene density show lower occupancy turnover across time points. [src: comprehensive_metal_ecology]
-
-### Direction of effect
-
-An exploratory inverse PGLS (NB27) reversed the prediction direction. It found that niche-range breadth (biomes occupied, temperature/metal-concentration range) positively predicts per-Mb metal-gene density (n_biomes: β = 0.215, p ≈ 0). [src: comprehensive_metal_ecology] The report says this warrants confirmatory pre-registration before further inference, so it is not yet a settled result. [src: comprehensive_metal_ecology]
-
-### Co-occurrence and horizontal transfer
-
-The positive co-occurrence partner signal correlates with niche breadth (Spearman ρ = 0.33–0.37 across strata). [src: comprehensive_metal_ecology] A partial analysis regressing partner count on KEGG ortholog (KO) density, with B_std as a covariate, would show whether the signal is independent of niche breadth or mediated by it. [src: comprehensive_metal_ecology]
-
-The Firmicutes bias among partner phyla suggests non-random assembly. [src: comprehensive_metal_ecology] Computing the mean phylogenetic distance between focal genera and their partners, against a random null from the same network, would test whether the guild is phylogenetically structured. [src: comprehensive_metal_ecology] See [[concepts/co-occurrence-network-structure-and-metal-tolerance-guilds]].
-
-The Fritz & Purvis D proxy is only an indirect measure of gene-tree/species-tree discordance. [src: comprehensive_metal_ecology] For the top-5 double-signal KOs (nrsD, merE, aoxB, shp, golS), direct single-gene phylogenies against the GTDB species tree would confirm horizontal gene transfer (HGT) at placement-level resolution. The report proposes IQ-TREE and the approximately unbiased test, to be run when assembly data become available. [src: comprehensive_metal_ecology] See [[concepts/horizontal-transfer-signatures-of-metal-resistance-genes]].
+Scripts cover HGT direct evidence, co-occurrence partner characterisation and network construction. They also cover environmental niche-breadth PGLS and the per-KO driver screen. [src: comprehensive_metal_ecology]
 
 ## Caveats and Open Work
 
-- The effect is small (r² = 0.046). [src: comprehensive_metal_ecology] Housekeeping controls also associate negatively with niche breadth, so specificity to metals is not shown. [src: comprehensive_metal_ecology]
-- Archaeal replication is non-significant, likely from low power. [src: comprehensive_metal_ecology] The Firmicutes within-phylum test is borderline and non-significant. [src: comprehensive_metal_ecology]
-- P5 is not independent of P1. [src: comprehensive_metal_ecology]
-- The per-KO driver analysis is exploratory. [src: comprehensive_metal_ecology] The cofactor jackknife shows that one KO, K01772, shifts β substantially. [src: comprehensive_metal_ecology]
-- The plasmid test rests on only 3 double-signal resistance KOs. [src: comprehensive_metal_ecology] The report notes that BV-BRC sampling estimates for large-n genes add noise. [src: comprehensive_metal_ecology]
+- The association is correlational, and causality remains unresolved. [src: comprehensive_metal_ecology]
+- Explicit genome-size correction attenuates the association by 46.7% but does not eliminate it. [src: comprehensive_metal_ecology]
+- The archaeal sensitivity check with min n = 5 (β = −0.018, p = 0.084) is described as underpowered. [src: comprehensive_metal_ecology]
+- The report proposes Australia's relative geological stability as one probable explanation for the near-zero Australia-only result. [src: comprehensive_metal_ecology]
+- Fritz & Purvis D is only an indirect proxy for gene-tree/species-tree discordance, and the report lists HGT gene-tree validation as future work. [src: comprehensive_metal_ecology]
+- The plasmid enrichment test is underpowered. [src: comprehensive_metal_ecology] The resistance-versus-cofactor comparison was not significant (p = 0.082, n_cofactor = 2). [src: comprehensive_metal_ecology] Five double-signal KOs were absent from the MGnify enrichment data. [src: comprehensive_metal_ecology]
+- Six TIER1 KOs missing from the pangenome database limit the per-KO environmental analysis. [src: comprehensive_metal_ecology]
+- Ore-deposit cross-references are weak and non-significant (Cu r = 0.34, p = 0.17; n = 18–19 regions). [src: comprehensive_metal_ecology]
+- Co-occurrence analyses need partial controls for B_std before the signal can be called independent. [src: comprehensive_metal_ecology]
+- An exploratory inverse PGLS (phylogenetic generalized least squares) found that niche range predicts metal-gene density, and the report says this warrants confirmatory pre-registration. [src: comprehensive_metal_ecology]
 
 ## Slots Into
 
-- [[concepts/metal-gene-density-and-ecological-niche-breadth]]: the primary negative PGLS association across 1,574 genera. [src: comprehensive_metal_ecology]
-- [[concepts/constitutive-versus-inducible-gene-classes-in-niche-breadth-associations]]: resistance and beta-lactam AMR are null while housekeeping and cofactor categories are negative. [src: comprehensive_metal_ecology]
-- [[concepts/robustness-and-replication-of-niche-breadth-associations]]: the signal holds under biome, contamination and sample-count checks, but replication is partial. [src: comprehensive_metal_ecology]
-- [[concepts/horizontal-transfer-signatures-of-metal-resistance-genes]]: D and λ candidates and plasmid fractions. [src: comprehensive_metal_ecology]
-- [[concepts/co-occurrence-network-structure-and-metal-tolerance-guilds]]: soil partners of metal-gene-rich focal genera more often fall in the top ko/Mb quartile. [src: comprehensive_metal_ecology]
-- [[concepts/environmental-drivers-of-genus-niche-breadth-and-metal-gene-density]]: temperature range is not predicted, while Cr and Co bedrock enrichment is. [src: comprehensive_metal_ecology]
-- [[concepts/validity-of-curated-metal-gene-annotation]]: 113 KOs without metal-coordination clans are described as mechanistically correct. [src: comprehensive_metal_ecology]
+- [[concepts/metal-gene-density-and-ecological-niche-breadth]]: the primary association (β = −0.021, r² = 0.046) and its internal resistance/cofactor split. [src: comprehensive_metal_ecology]
+- [[concepts/robustness-and-replication-of-niche-breadth-associations]]: sensitivity, confounder and replication results, including the non-independent P5. [src: comprehensive_metal_ecology]
+- [[concepts/genome-streamlining-and-genome-size-in-ecological-specialists]]: housekeeping controls were significantly negative, and genome size attenuated the signal by 46.7%. [src: comprehensive_metal_ecology]
+- [[concepts/horizontal-transfer-signatures-of-metal-resistance-genes]]: 13 double-signal KOs, with marginal plasmid evidence. [src: comprehensive_metal_ecology]
+- [[concepts/co-occurrence-network-structure-and-metal-tolerance-guilds]]: exploratory positive-partner signal in a near-saturated network, possibly not independent of niche breadth. [src: comprehensive_metal_ecology]
+- [[concepts/environmental-drivers-of-genus-niche-breadth-and-metal-gene-density]]: narrower pH niche but no temperature association. [src: comprehensive_metal_ecology]

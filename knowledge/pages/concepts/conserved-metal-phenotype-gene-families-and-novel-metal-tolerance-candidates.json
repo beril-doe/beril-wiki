@@ -2,17 +2,25 @@
  "sections": {
   "conserved-metal-phenotype-families": {
    "claims": {
+    "amr_environmental_resistome:n94": "edit",
+    "bacdive_metal_validation:n47": "edit",
+    "metal_cross_resistance:n34": "edit",
+    "metal_cross_resistance:n42": "edit",
+    "metal_cross_resistance:n55": "edit",
+    "metal_cross_resistance:n88": "edit",
     "metal_fitness_atlas:n100": "edit",
     "metal_fitness_atlas:n104": "edit",
     "metal_fitness_atlas:n42": "edit",
     "metal_fitness_atlas:n43": "edit",
     "metal_fitness_atlas:n44": "edit",
-    "metal_fitness_atlas:n45": "edit"
+    "metal_fitness_atlas:n45": "edit",
+    "pathway_capability_dependency:n137": "edit",
+    "prophage_amr_comobilization:n69": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -28,9 +36,20 @@
     "metal_specificity:n93": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "metal_fitness_atlas:n50": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -71,39 +90,28 @@
     "metal_specificity:n92": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "proposed-validation": {
+  "predictions-awaiting-validation": {
    "claims": {
+    "bacdive_phenotype_metal_tolerance:n83": "edit",
+    "bacdive_phenotype_metal_tolerance:n92": "edit",
+    "functional_dark_matter:n579": "edit",
+    "metal_cross_resistance:n92": "edit",
     "metal_fitness_atlas:n149": "edit",
     "metal_fitness_atlas:n174": "edit",
     "metal_fitness_atlas:n202": "edit",
+    "metal_fitness_atlas:n50": "edit",
     "metal_specificity:n127": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "tensions": {
-   "claims": {
-    "discoveries:n650": "edit",
-    "metal_specificity:n29": "edit",
-    "metal_specificity:n50": "edit",
-    "metal_specificity:n51": "edit",
-    "metal_specificity:n52": "edit",
-    "metal_specificity:n93": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

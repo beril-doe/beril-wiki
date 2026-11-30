@@ -81,6 +81,7 @@
 {"claim": "webofmicrobes_explorer:n4", "page": "concepts/production-versus-consumption-coverage-in-exometabolomic-databases", "by": "propose"}
 {"claim": "webofmicrobes_explorer:n4", "page": "entities/web-of-microbes", "by": "propose"}
 {"claim": "webofmicrobes_explorer:n40", "page": "concepts/compound-identifier-ambiguity-in-linking-metabolites-to-metabolic-models", "by": "propose"}
+{"claim": "webofmicrobes_explorer:n40", "page": "concepts/resource-darkness-of-compound-catabolism", "by": "gather"}
 {"claim": "webofmicrobes_explorer:n40", "page": "entities/modelseed-biochemistry", "by": "propose"}
 {"claim": "webofmicrobes_explorer:n41", "page": "concepts/compound-identifier-ambiguity-in-linking-metabolites-to-metabolic-models", "by": "propose"}
 {"claim": "webofmicrobes_explorer:n41", "page": "entities/modelseed-biochemistry", "by": "propose"}
@@ -151,9 +152,15 @@
 {"claim": "webofmicrobes_explorer:n71", "page": "concepts/compound-identifier-ambiguity-in-linking-metabolites-to-metabolic-models", "by": "propose"}
 {"claim": "webofmicrobes_explorer:n71", "page": "concepts/cross-database-concordance-of-metabolite-evidence", "by": "route"}
 {"claim": "webofmicrobes_explorer:n71", "page": "entities/gapmind", "by": "propose"}
+{"claim": "webofmicrobes_explorer:n72", "page": "concepts/coverage-and-bias-in-linking-strain-phenotype-databases-to-pangenomes", "by": "gather"}
+{"claim": "webofmicrobes_explorer:n72", "page": "concepts/genus-level-amplicon-resolution-and-rare-taxon-limits-in-matching-reference-organisms-to-field-data", "by": "gather"}
+{"claim": "webofmicrobes_explorer:n72", "page": "concepts/genus-level-taxonomy-bridging-to-pangenome-clades-and-its-coverage-limits", "by": "gather"}
 {"claim": "webofmicrobes_explorer:n72", "page": "concepts/linking-exometabolic-phenotypes-to-pangenome-gene-content", "by": "propose"}
 {"claim": "webofmicrobes_explorer:n72", "page": "concepts/linking-isolate-and-strain-records-to-reference-genome-databases", "by": "route"}
+{"claim": "webofmicrobes_explorer:n72", "page": "concepts/realized-versus-theoretical-cross-collection-data-reuse", "by": "gather"}
+{"claim": "webofmicrobes_explorer:n72", "page": "concepts/taxonomic-synonymy-and-strain-name-collisions-in-cross-database-matching", "by": "gather"}
 {"claim": "webofmicrobes_explorer:n73", "page": "concepts/matching-exometabolite-profiles-to-gene-fitness-experiments", "by": "propose"}
+{"claim": "webofmicrobes_explorer:n73", "page": "concepts/realized-versus-theoretical-cross-collection-data-reuse", "by": "gather"}
 {"claim": "webofmicrobes_explorer:n74", "page": "concepts/matching-exometabolite-profiles-to-gene-fitness-experiments", "by": "propose"}
 {"claim": "webofmicrobes_explorer:n74", "page": "entities/fitness-browser", "by": "propose"}
 {"claim": "webofmicrobes_explorer:n75", "page": "concepts/matching-exometabolite-profiles-to-gene-fitness-experiments", "by": "propose"}

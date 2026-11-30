@@ -4,15 +4,23 @@
 {"claim": "harvard_forest_warming:n10", "page": "concepts/warming-response-of-soil-microbial-community-composition", "by": "propose"}
 {"claim": "harvard_forest_warming:n100", "page": "concepts/dna-versus-rna-pool-sensitivity-to-environmental-perturbation", "by": "propose"}
 {"claim": "harvard_forest_warming:n101", "page": "concepts/dna-versus-rna-pool-sensitivity-to-environmental-perturbation", "by": "propose"}
+{"claim": "harvard_forest_warming:n101", "page": "concepts/robustness-of-exploratory-associations-to-coverage-fraction-and-site-covariate-specification", "by": "gather"}
 {"claim": "harvard_forest_warming:n102", "page": "concepts/functional-gene-responses-to-soil-warming", "by": "propose"}
 {"claim": "harvard_forest_warming:n103", "page": "concepts/dna-versus-rna-pool-sensitivity-to-environmental-perturbation", "by": "propose"}
+{"claim": "harvard_forest_warming:n104", "page": "concepts/confounding-and-robustness-in-environmental-metabolomics-genomics-association", "by": "gather"}
 {"claim": "harvard_forest_warming:n104", "page": "concepts/dna-versus-rna-pool-sensitivity-to-environmental-perturbation", "by": "propose"}
+{"claim": "harvard_forest_warming:n104", "page": "concepts/small-sample-limits-in-community-amplicon-statistics", "by": "gather"}
 {"claim": "harvard_forest_warming:n104", "page": "entities/fisher-s-exact-test-with-benjamini-hochberg-fdr", "by": "propose"}
 {"claim": "harvard_forest_warming:n105", "page": "concepts/dna-versus-rna-pool-sensitivity-to-environmental-perturbation", "by": "propose"}
 {"claim": "harvard_forest_warming:n105", "page": "entities/kegg", "by": "propose"}
 {"claim": "harvard_forest_warming:n106", "page": "concepts/annotation-and-environmental-metadata-table-gaps-in-the-data-lakehouse", "by": "propose"}
 {"claim": "harvard_forest_warming:n106", "page": "concepts/soil-metabolite-richness-under-warming-and-substrate-depletion", "by": "propose"}
+{"claim": "harvard_forest_warming:n107", "page": "concepts/abiotic-correlates-of-prophage-burden-in-metagenomes", "by": "gather"}
 {"claim": "harvard_forest_warming:n107", "page": "concepts/annotation-and-environmental-metadata-table-gaps-in-the-data-lakehouse", "by": "propose"}
+{"claim": "harvard_forest_warming:n107", "page": "concepts/calibration-and-denominators-in-environmental-abundance-contrasts", "by": "gather"}
+{"claim": "harvard_forest_warming:n107", "page": "concepts/confounding-and-robustness-in-environmental-metabolomics-genomics-association", "by": "gather"}
+{"claim": "harvard_forest_warming:n107", "page": "concepts/documentation-discovery-and-currency-gaps-in-lakehouse-catalogs-and-tooling", "by": "gather"}
+{"claim": "harvard_forest_warming:n107", "page": "concepts/within-study-environmental-drivers-of-eukaryotic-dna-in-soil-metagenomes", "by": "gather"}
 {"claim": "harvard_forest_warming:n108", "page": "concepts/annotation-and-environmental-metadata-table-gaps-in-the-data-lakehouse", "by": "propose"}
 {"claim": "harvard_forest_warming:n108", "page": "concepts/dna-versus-rna-pool-sensitivity-to-environmental-perturbation", "by": "propose"}
 {"claim": "harvard_forest_warming:n109", "page": "entities/nmdc-study-nmdc-sty-11-8ws97026", "by": "propose"}
@@ -28,6 +36,7 @@
 {"claim": "harvard_forest_warming:n12", "page": "concepts/warming-response-of-soil-microbial-community-composition", "by": "propose"}
 {"claim": "harvard_forest_warming:n12", "page": "entities/permanova", "by": "propose"}
 {"claim": "harvard_forest_warming:n124", "page": "concepts/annotation-and-environmental-metadata-table-gaps-in-the-data-lakehouse", "by": "propose"}
+{"claim": "harvard_forest_warming:n124", "page": "concepts/notebook-provenance-and-session-isolation-in-agent-assisted-analysis", "by": "gather"}
 {"claim": "harvard_forest_warming:n13", "page": "concepts/warming-response-of-soil-microbial-community-composition", "by": "propose"}
 {"claim": "harvard_forest_warming:n13", "page": "entities/permanova", "by": "propose"}
 {"claim": "harvard_forest_warming:n14", "page": "concepts/warming-response-of-soil-microbial-community-composition", "by": "propose"}
@@ -101,6 +110,7 @@
 {"claim": "harvard_forest_warming:n55", "page": "concepts/functional-gene-responses-to-soil-warming", "by": "propose"}
 {"claim": "harvard_forest_warming:n56", "page": "concepts/functional-gene-responses-to-soil-warming", "by": "propose"}
 {"claim": "harvard_forest_warming:n57", "page": "concepts/functional-gene-responses-to-soil-warming", "by": "propose"}
+{"claim": "harvard_forest_warming:n57", "page": "concepts/ontology-versus-name-pattern-categorization-in-pathway-enrichment-tests", "by": "gather"}
 {"claim": "harvard_forest_warming:n6", "page": "concepts/warming-response-of-soil-microbial-community-composition", "by": "propose"}
 {"claim": "harvard_forest_warming:n6", "page": "entities/actinomycetota", "by": "propose"}
 {"claim": "harvard_forest_warming:n6", "page": "entities/fisher-s-exact-test-with-benjamini-hochberg-fdr", "by": "propose"}
@@ -114,6 +124,7 @@
 {"claim": "harvard_forest_warming:n63", "page": "entities/chebi", "by": "propose"}
 {"claim": "harvard_forest_warming:n63", "page": "entities/mann-whitney-u-test", "by": "route"}
 {"claim": "harvard_forest_warming:n64", "page": "concepts/soil-metabolite-richness-under-warming-and-substrate-depletion", "by": "propose"}
+{"claim": "harvard_forest_warming:n65", "page": "concepts/gene-metabolite-association-discovery-in-small-exometabolomic-datasets", "by": "gather"}
 {"claim": "harvard_forest_warming:n65", "page": "concepts/soil-metabolite-richness-under-warming-and-substrate-depletion", "by": "propose"}
 {"claim": "harvard_forest_warming:n65", "page": "entities/fisher-s-exact-test-with-benjamini-hochberg-fdr", "by": "propose"}
 {"claim": "harvard_forest_warming:n66", "page": "concepts/soil-metabolite-richness-under-warming-and-substrate-depletion", "by": "propose"}
@@ -171,6 +182,7 @@
 {"claim": "harvard_forest_warming:n93", "page": "concepts/functional-gene-responses-to-soil-warming", "by": "propose"}
 {"claim": "harvard_forest_warming:n93", "page": "entities/chitinase-chia", "by": "propose"}
 {"claim": "harvard_forest_warming:n93", "page": "entities/roy-chowdhury-et-al-2021-harvard-forest-metatranscriptomes", "by": "propose"}
+{"claim": "harvard_forest_warming:n94", "page": "concepts/mechanisms-of-ecology-linked-gc-shifts", "by": "gather"}
 {"claim": "harvard_forest_warming:n94", "page": "concepts/warming-response-of-soil-microbial-community-composition", "by": "propose"}
 {"claim": "harvard_forest_warming:n95", "page": "concepts/warming-response-of-soil-microbial-community-composition", "by": "propose"}
 {"claim": "harvard_forest_warming:n95", "page": "entities/actinomycetota", "by": "propose"}

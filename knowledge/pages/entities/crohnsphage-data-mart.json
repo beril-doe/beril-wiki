@@ -1,17 +1,34 @@
 {
  "sections": {
+  "caveats": {
+   "claims": {
+    "ibd_phage_targeting:n877": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
   "key-facts": {
    "claims": {
     "discoveries:n170": "edit",
     "discoveries:n171": "edit",
     "discoveries:n172": "edit",
     "ibd_phage_targeting:n1676": "edit",
-    "ibd_phage_targeting:n1677": "edit"
+    "ibd_phage_targeting:n1677": "edit",
+    "ibd_phage_targeting:n891": "edit",
+    "ibd_phage_targeting:n956": "edit",
+    "pitfalls:n60": "edit",
+    "pitfalls:n61": "edit",
+    "pitfalls:n62": "edit",
+    "pitfalls:n63": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -19,33 +36,21 @@
    "claims": {
     "discoveries:n170": "edit",
     "discoveries:n171": "edit",
-    "pitfalls:n46": "edit",
-    "pitfalls:n47": "edit"
+    "ibd_phage_targeting:n678": "edit",
+    "pitfalls:n46": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "sub-study-coverage": {
-   "claims": {
-    "pitfalls:n60": "edit",
-    "pitfalls:n61": "edit",
-    "pitfalls:n62": "edit",
-    "pitfalls:n63": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "taxon-naming-problems": {
+  "mixed-legacy-and-modern-taxon-naming": {
    "claims": {
     "discoveries:n179": "edit",
+    "ibd_phage_targeting:n677": "edit",
+    "ibd_phage_targeting:n678": "edit",
     "pitfalls:n37": "edit",
     "pitfalls:n38": "edit",
     "pitfalls:n46": "edit",
@@ -54,9 +59,9 @@
     "pitfalls:n49": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

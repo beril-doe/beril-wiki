@@ -5,7 +5,7 @@ sources: ["summaries/discoveries.md", "summaries/pathway_capability_dependency__
 ---
 # Metabolic ecotype clustering
 
-Metabolic ecotype clustering is a method that groups genomes within a species by their pathway profiles. It uses hierarchical clustering of binary pathway profiles with Jaccard distance, cut at 50% of maximum distance. [src: pathway_capability_dependency] It gives a median of 4 ecotypes per species. [src: pathway_capability_dependency] The report says this median should be interpreted as an order-of-magnitude estimate. [src: pathway_capability_dependency]
+Metabolic ecotype clustering is a method that groups genomes within a species by their pathway profiles. It uses hierarchical clustering of binary pathway profiles with Jaccard distance, cut at 50% of maximum distance. It gives a median of 4 ecotypes per species. The report says this median should be interpreted as an order-of-magnitude estimate. [src: pathway_capability_dependency]
 
 ## Key facts
 
@@ -21,4 +21,4 @@ Across the 225 species, the method gives a median of 4 metabolic ecotypes per sp
 
 ## Caveats
 
-A fixed 50% distance threshold is a simplification, and different thresholds would give different ecotype counts. [src: pathway_capability_dependency] Separately, the report states that the median of 4 ecotypes per species should be interpreted as an order-of-magnitude estimate. [src: pathway_capability_dependency]
+A fixed 50% distance threshold is a simplification, and different thresholds would give different ecotype counts. Separately, the report states that the median of 4 ecotypes per species should be interpreted as an order-of-magnitude estimate. [src: pathway_capability_dependency]

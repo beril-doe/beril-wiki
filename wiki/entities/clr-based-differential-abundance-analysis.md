@@ -6,24 +6,28 @@ aliases: ["ALDEx2-style CLR differential abundance"]
 ---
 # CLR-based differential abundance analysis
 
-This page covers CLR-based differential abundance analysis, also called ALDEx2-style CLR differential abundance. CLR is the centered log-ratio transform, and the Wilcoxon-type tests are run on the transformed values. In ibd_phage_targeting it corrected a compositional bias in a pooled-cohort battery. [src: ibd_phage_targeting] In lignin_community_enrichment it was planned across 5 contrasts, and n=3 per group left no individual OTU (operational taxonomic unit) significant after FDR (false discovery rate) correction. [src: lignin_community_enrichment]
+CLR-based differential abundance analysis is the page topic: centered log-ratio transformation with Wilcoxon-type tests, ALDEx2-style, for OTU (operational taxonomic unit) differential abundance between groups. In ibd_phage_targeting, CLR correction recovered depletion that raw tests missed. [src: ibd_phage_targeting] In lignin_community_enrichment, n=3 per group left no individual OTU significant. [src: lignin_community_enrichment]
 
 ## Key facts
 
-- Raw Mann-Whitney tests on relative abundance are systematically biased by the sum-to-constant constraint. The ibd_phage_targeting report cites Gloor et al. (2017), Lin & Peddada (2020) and Tsilimigras & Fodor (2016) for this. [src: ibd_phage_targeting]
-- The same report adds LinDA (linear CLR regression with bias correction) as a second-method concordance check. [src: ibd_phage_targeting]
-- The lignin community enrichment report plans ALDEx2-style CLR + Wilcoxon differential abundance in a notebook, NB05, with 5 planned contrasts. [src: lignin_community_enrichment]
+- The ibd_phage_targeting report cites Gloor et al. (2017), Lin & Peddada (2020) and Tsilimigras & Fodor (2016) for the point that raw Mann-Whitney on relative abundance is systematically biased by the sum-to-constant constraint. [src: ibd_phage_targeting]
+- The lignin_community_enrichment report lists NB05_differential_abundance.ipynb as ALDEx2-style CLR + Wilcoxon differential abundance with 5 planned contrasts. [src: lignin_community_enrichment]
 - That report expresses effect sizes as CLR differences. [src: lignin_community_enrichment]
 
-## Use in ibd_phage_targeting
+See [[summaries/ibd_phage_targeting__REPORT]] and [[summaries/lignin_community_enrichment__REPORT]] for context.
 
-NB00 tested the compositional-artifact explanation. It ran a curated battery of 8 protective and 6 reported-pathobiont species under both raw Mann-Whitney on relative abundance and CLR-based Mann-Whitney. [src: ibd_phage_targeting] In the pooled-cohort protective-species battery, raw Mann-Whitney mis-directed 4+ of 8 protective species, and CLR correction recovered them. [src: ibd_phage_targeting] NB00 reproduces the compositional-bias result directly on this battery. [src: ibd_phage_targeting] See [[summaries/ibd_phage_targeting__REPORT]] and [[concepts/substudy-nesting-and-feature-leakage-in-pooled-cohort-microbiome-comparisons]].
+## Compositional-bias test in Crohn's disease data
 
-## Use in lignin_community_enrichment
+NB00 of ibd_phage_targeting ran a curated battery of 8 protective and 6 reported-pathobiont species under two methods. One was raw Mann-Whitney on relative abundance. The other was CLR-based Mann-Whitney. The report states that NB00 reproduces the compositional bias directly. [src: ibd_phage_targeting]
 
-With n=3 per group, pairwise Mann-Whitney U tests have a minimum achievable p-value of 0.10. Only 10 permutations are possible for 3 vs 3, so FDR-corrected significance is impossible for individual OTUs. [src: lignin_community_enrichment] Accordingly, no individual OTUs reached FDR significance. [src: lignin_community_enrichment] See [[summaries/lignin_community_enrichment__REPORT]] and [[concepts/small-sample-limits-in-community-amplicon-statistics]].
+CLR correction recovered depletion that the raw test missed. F. prausnitzii, A. muciniphila, R. hominis, L. eligens and A. rectalis each flipped from "n.s." (raw) to "CD↓" (CLR), where CD is Crohn's disease. Roseburia intestinalis showed a sign flip, from raw CD↑ to CLR CD↓. The report says this reproduces the C. scindens artifact pattern on a second species. [src: ibd_phage_targeting]
 
-## Open Directions
+Reported pathobionts did not change with the method. M. gnavus (R. gnavus), E. bolteae, E. lenta and H. hathewayi were all CD-enriched under both raw and CLR tests. [src: ibd_phage_targeting] See [[entities/mediterraneibacter-gnavus]] and [[entities/eggerthella-lenta]].
 
-- Run the LinDA concordance check alongside CLR-Wilcoxon on the lignin contrasts to see whether a model-based test gives more power than rank tests at n=3.
-- Repeat the ibd_phage_targeting battery with cohort stratification to test whether CLR recovery holds within each substudy.
+The report concludes that raw Mann-Whitney mis-directs 4+ of 8 protective species and that CLR correction recovers them. It attributes the under-sensitivity of pooled Mann-Whitney for protective-species depletion to compositional bias plus pooled-cohort heterogeneity. [src: ibd_phage_targeting] For the cohort-pooling side, see [[concepts/substudy-nesting-and-feature-leakage-in-pooled-cohort-microbiome-comparisons]].
+
+As a second-method check, the report uses LinDA (Zhou et al. 2022), which is linear CLR regression with bias correction. It ran this check in NB04c §4. [src: ibd_phage_targeting]
+
+## Small-sample limit in lignin enrichment
+
+With n=3 per group, pairwise Mann-Whitney U tests have a minimum achievable p-value of 0.10. Only 10 permutations are possible for 3 vs 3, so FDR (false discovery rate) corrected significance is impossible for individual OTUs. No individual OTUs reached FDR significance in that analysis. [src: lignin_community_enrichment] See [[concepts/small-sample-limits-in-community-amplicon-statistics]].

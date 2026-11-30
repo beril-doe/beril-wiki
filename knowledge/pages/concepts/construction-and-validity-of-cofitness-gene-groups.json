@@ -1,69 +1,95 @@
 {
  "sections": {
-  "adjacency-operons-and-missing-data-in-amr-networks": {
+  "adjacency-operons-and-missing-data": {
    "claims": {
     "amr_cofitness_networks:n101": "edit",
     "amr_cofitness_networks:n102": "edit",
     "amr_cofitness_networks:n103": "edit",
     "amr_cofitness_networks:n48": "edit",
-    "amr_cofitness_networks:n49": "edit",
-    "amr_cofitness_networks:n50": "edit",
-    "amr_cofitness_networks:n51": "edit",
     "amr_cofitness_networks:n95": "edit",
     "amr_cofitness_networks:n96": "edit",
-    "amr_cofitness_networks:n98": "edit"
+    "truly_dark_genes:n62": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "building-groups-by-matrix-decomposition": {
+  "annotation-of-modules": {
    "claims": {
-    "fitness_modules:n44": "edit",
-    "fitness_modules:n45": "edit",
-    "fitness_modules:n46": "edit",
-    "fitness_modules:n47": "edit",
-    "fitness_modules:n8": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "essential-genes-and-annotation": {
-   "claims": {
-    "module_conservation:n12": "edit",
-    "module_conservation:n13": "edit",
     "pitfalls:n330": "edit",
     "pitfalls:n331": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "experiment-counts-and-component-caps": {
+  "correlation-thresholds-for-networks": {
    "claims": {
+    "amr_cofitness_networks:n49": "edit",
+    "amr_cofitness_networks:n50": "edit",
+    "amr_cofitness_networks:n51": "edit",
+    "amr_cofitness_networks:n98": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "experiment-counts": {
+   "claims": {
+    "annotation_gap_discovery:n88": "edit",
+    "discoveries:n388": "edit",
     "discoveries:n389": "edit",
-    "discoveries:n390": "edit",
     "fitness_modules:n48": "edit",
     "fitness_modules:n49": "edit",
+    "metal_cross_resistance:n90": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "how-the-groups-are-built": {
+   "claims": {
+    "discoveries:n380": "edit",
+    "discoveries:n390": "edit",
+    "fitness_modules:n44": "edit",
+    "fitness_modules:n45": "edit",
+    "fitness_modules:n46": "edit",
+    "fitness_modules:n47": "edit",
+    "fitness_modules:n8": "edit",
     "pitfalls:n321": "edit",
     "pitfalls:n322": "edit",
     "pitfalls:n323": "edit",
     "pitfalls:n324": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "independent-support-from-operon-pairs": {
+   "claims": {
+    "functional_dark_matter:n230": "edit",
+    "functional_dark_matter:n235": "edit",
+    "functional_dark_matter:n236": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -72,18 +98,16 @@
     "amr_cofitness_networks:n101": "edit",
     "amr_cofitness_networks:n95": "edit",
     "discoveries:n380": "edit",
-    "discoveries:n390": "edit",
-    "fitness_modules:n48": "edit",
-    "pitfalls:n329": "edit"
+    "fitness_modules:n8": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "the-membership-threshold": {
+  "membership-threshold": {
    "claims": {
     "discoveries:n381": "edit",
     "discoveries:n382": "edit",
@@ -105,9 +129,21 @@
     "pitfalls:n329": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "which-genes-can-enter": {
+   "claims": {
+    "module_conservation:n12": "edit",
+    "module_conservation:n13": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

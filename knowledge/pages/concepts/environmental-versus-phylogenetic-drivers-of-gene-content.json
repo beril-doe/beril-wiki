@@ -1,25 +1,58 @@
 {
  "sections": {
+  "does-clinical-sampling-bias-explain-the-weak-environment-effect": {
+   "claims": {
+    "discoveries:n480": "edit",
+    "discoveries:n481": "edit",
+    "discoveries:n482": "edit",
+    "discoveries:n483": "edit",
+    "discoveries:n484": "edit",
+    "discoveries:n485": "edit",
+    "discoveries:n486": "edit",
+    "discoveries:n492": "edit",
+    "ecotype_env_reanalysis:n1": "edit",
+    "ecotype_env_reanalysis:n2": "edit",
+    "ecotype_env_reanalysis:n28": "edit",
+    "ecotype_env_reanalysis:n29": "edit",
+    "ecotype_env_reanalysis:n3": "edit",
+    "ecotype_env_reanalysis:n30": "edit",
+    "ecotype_env_reanalysis:n31": "edit",
+    "ecotype_env_reanalysis:n33": "edit",
+    "ecotype_env_reanalysis:n35": "edit",
+    "ecotype_env_reanalysis:n36": "edit",
+    "ecotype_env_reanalysis:n37": "edit",
+    "ecotype_env_reanalysis:n4": "edit",
+    "ecotype_env_reanalysis:n5": "edit",
+    "ecotype_env_reanalysis:n7": "edit",
+    "env_embedding_explorer:n78": "edit",
+    "env_embedding_explorer:n79": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
   "lead": {
    "claims": {
     "discoveries:n295": "edit",
     "discoveries:n296": "edit",
     "discoveries:n297": "edit",
-    "discoveries:n298": "edit",
+    "discoveries:n302": "edit",
+    "discoveries:n303": "edit",
+    "discoveries:n480": "edit",
     "discoveries:n482": "edit",
-    "discoveries:n486": "edit",
-    "discoveries:n488": "edit",
-    "discoveries:n490": "edit",
-    "ecotype_analysis:n9": "edit"
+    "ecotype_env_reanalysis:n36": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "pangenome-openness-and-the-environment-phylogeny-effects": {
+  "pangenome-openness-and-niche-breadth": {
    "claims": {
     "discoveries:n302": "edit",
     "discoveries:n303": "edit",
@@ -50,12 +83,14 @@
     "pangenome_openness:n13": "edit",
     "pangenome_openness:n14": "edit",
     "pangenome_openness:n2": "edit",
-    "pangenome_openness:n9": "edit"
+    "pangenome_openness:n9": "edit",
+    "pathway_capability_dependency:n4": "edit",
+    "pathway_capability_dependency:n43": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -68,18 +103,21 @@
     "discoveries:n308": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "phylogeny-versus-environment-in-gene-content": {
+  "phylogeny-versus-environment-in-the-ecotype-analysis": {
    "claims": {
+    "amr_environmental_resistome:n115": "edit",
+    "comprehensive_metal_ecology:n486": "edit",
     "discoveries:n295": "edit",
     "discoveries:n296": "edit",
     "discoveries:n297": "edit",
     "discoveries:n298": "edit",
+    "discoveries:n299": "edit",
     "ecotype_analysis:n0": "edit",
     "ecotype_analysis:n1": "edit",
     "ecotype_analysis:n10": "edit",
@@ -91,62 +129,31 @@
     "ecotype_analysis:n38": "edit",
     "ecotype_analysis:n4": "edit",
     "ecotype_analysis:n40": "edit",
+    "ecotype_analysis:n5": "edit",
     "ecotype_analysis:n6": "edit",
     "ecotype_analysis:n7": "edit",
     "ecotype_analysis:n8": "edit",
+    "ecotype_analysis:n9": "edit",
     "ecotype_env_reanalysis:n56": "edit",
-    "gc_ecotype_ecology:n12": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "sampling-bias-as-an-explanation": {
-   "claims": {
-    "discoveries:n299": "edit",
-    "discoveries:n480": "edit",
-    "discoveries:n481": "edit",
-    "discoveries:n482": "edit",
-    "discoveries:n483": "edit",
-    "discoveries:n484": "edit",
-    "discoveries:n485": "edit",
-    "discoveries:n486": "edit",
-    "discoveries:n492": "edit",
-    "ecotype_analysis:n5": "edit",
-    "ecotype_env_reanalysis:n1": "edit",
-    "ecotype_env_reanalysis:n2": "edit",
-    "ecotype_env_reanalysis:n28": "edit",
-    "ecotype_env_reanalysis:n29": "edit",
-    "ecotype_env_reanalysis:n3": "edit",
-    "ecotype_env_reanalysis:n30": "edit",
-    "ecotype_env_reanalysis:n31": "edit",
-    "ecotype_env_reanalysis:n33": "edit",
-    "ecotype_env_reanalysis:n35": "edit",
-    "ecotype_env_reanalysis:n36": "edit",
-    "ecotype_env_reanalysis:n37": "edit",
-    "ecotype_env_reanalysis:n4": "edit",
-    "ecotype_env_reanalysis:n5": "edit",
     "ecotype_env_reanalysis:n57": "edit",
-    "ecotype_env_reanalysis:n7": "edit",
-    "env_embedding_explorer:n126": "edit",
-    "env_embedding_explorer:n127": "edit",
-    "env_embedding_explorer:n78": "edit",
-    "env_embedding_explorer:n79": "edit",
-    "env_embedding_explorer:n80": "edit",
-    "env_embedding_explorer:n83": "edit"
+    "ecotype_functional_differentiation:n3": "edit",
+    "ecotype_functional_differentiation:n81": "edit",
+    "functional_dark_matter:n427": "edit",
+    "functional_dark_matter:n428": "edit",
+    "gc_ecotype_ecology:n12": "edit",
+    "pathway_capability_dependency:n99": "edit",
+    "plant_microbiome_ecotypes:n451": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "satellite-embeddings-as-an-environment-proxy": {
    "claims": {
+    "discoveries:n482": "edit",
     "discoveries:n487": "edit",
     "discoveries:n488": "edit",
     "discoveries:n489": "edit",
@@ -162,34 +169,41 @@
     "discoveries:n500": "edit",
     "discoveries:n501": "edit",
     "discoveries:n502": "edit",
+    "ecotype_env_reanalysis:n1": "edit",
+    "env_embedding_explorer:n126": "edit",
+    "env_embedding_explorer:n127": "edit",
     "env_embedding_explorer:n131": "edit",
-    "env_embedding_explorer:n77": "edit"
+    "env_embedding_explorer:n77": "edit",
+    "env_embedding_explorer:n80": "edit",
+    "env_embedding_explorer:n83": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "tensions": {
    "claims": {
+    "amr_environmental_resistome:n115": "edit",
     "discoveries:n295": "edit",
-    "discoveries:n302": "edit",
-    "discoveries:n303": "edit",
+    "discoveries:n296": "edit",
     "discoveries:n480": "edit",
+    "discoveries:n482": "edit",
     "discoveries:n492": "edit",
     "discoveries:n547": "edit",
-    "discoveries:n599": "edit",
-    "discoveries:n600": "edit",
-    "discoveries:n603": "edit",
-    "ecotype_env_reanalysis:n2": "edit",
-    "env_embedding_explorer:n79": "edit"
+    "ecotype_analysis:n10": "edit",
+    "ecotype_analysis:n9": "edit",
+    "ecotype_env_reanalysis:n1": "edit",
+    "ecotype_functional_differentiation:n81": "edit",
+    "env_embedding_explorer:n79": "edit",
+    "plant_microbiome_ecotypes:n451": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

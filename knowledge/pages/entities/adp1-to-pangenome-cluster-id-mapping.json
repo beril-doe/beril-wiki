@@ -2,13 +2,12 @@
  "sections": {
   "caveats": {
    "claims": {
-    "acinetobacter_adp1_explorer:n20": "edit",
     "acinetobacter_adp1_explorer:n74": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -19,34 +18,36 @@
     "acinetobacter_adp1_explorer:n22": "edit",
     "acinetobacter_adp1_explorer:n23": "edit",
     "acinetobacter_adp1_explorer:n83": "edit",
-    "acinetobacter_adp1_explorer:n87": "edit"
+    "acinetobacter_adp1_explorer:n87": "edit",
+    "adp1_triple_essentiality:n269": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "lead": {
    "claims": {
-    "acinetobacter_adp1_explorer:n21": "edit"
+    "acinetobacter_adp1_explorer:n21": "edit",
+    "acinetobacter_adp1_explorer:n22": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "related-use-in-another-project": {
+  "related-use": {
    "claims": {
     "adp1_deletion_phenotypes:n77": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

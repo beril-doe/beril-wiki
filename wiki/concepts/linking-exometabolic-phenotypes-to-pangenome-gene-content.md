@@ -1,11 +1,11 @@
 ---
 type: "Concept"
 description: "Whether exometabolite-derived phenotypes such as de novo production fraction can be cross-referenced to pangenome size, openness and gene clusters; covers genus-level availability and the strain-to-genome mapping gap."
-sources: ["summaries/webofmicrobes_explorer__REPORT.md"]
+sources: ["summaries/acinetobacter_adp1_explorer__REPORT.md", "summaries/functional_dark_matter__REPORT.md", "summaries/fw300_metabolic_consistency__REPORT.md", "summaries/genotype_to_phenotype_enigma__REPORT.md", "summaries/metal_fitness_atlas__REPORT.md", "summaries/nmdc_community_metabolic_ecology__REPORT.md", "summaries/pangenome_openness__REPORT.md", "summaries/pathway_capability_dependency__REPORT.md", "summaries/webofmicrobes_explorer__REPORT.md"]
 ---
 # Linking exometabolic phenotypes to pangenome gene content
 
-This page covers whether exometabolite phenotypes such as de novo production fraction can be cross-referenced to pangenome size, openness and gene clusters. Pangenome context exists for every Web of Microbes (WoM) genus. [src: webofmicrobes_explorer] The report proposes the analysis but does not run it, and species-level matching is blocked by a strain-to-genome mapping gap. [src: webofmicrobes_explorer] See [[summaries/webofmicrobes_explorer__REPORT]].
+Exometabolite-derived phenotypes, such as the fraction of metabolites an organism produces de novo, could be cross-referenced to pangenome gene content. Pangenome context is available at genus level for every Web of Microbes (WoM) organism genus, and the WoM report frames this as enabling future analyses. The WoM project proposed the association test but did not report one. Species-level matching requires a strain-to-genome mapping that the WoM project did not attempt. [src: webofmicrobes_explorer]
 
 ## Literature Context
 
@@ -15,36 +15,44 @@ Other papers link genes to metabolic output more loosely. A Paracoccus niotae ge
 
 The corpus's claims sit mostly as an extension of this literature and are consistent with it. Pangenome context exists for every Web of Microbes genus, and the page proposes that organisms with higher E/(E+I) ratios may have more open pangenomes or more accessory genes. The cited studies make that hypothesis plausible but do not confirm it. They support the premise that accessory content relates to metabolic phenotype, but they are single-species or few-strain studies, and none uses a production fraction across genera. The hub's genus-level design, with entries ranging from 2 to 2,557 genomes, and its strain-to-genome mapping gap are not addressed by any candidate. The hub reports no result, so the test remains novel and untested. The candidates also warn that apparent gene-phenotype links can be confounded by phylogenetic background [PMID 42998248](https://pubmed.ncbi.nlm.nih.gov/42998248/), which bears on the proposed comparison. The remaining candidates, on rice OsCSLD4, Paraburkholderia dioscoreae, Bacillus altitudinis and Bifidobacterium kimbladii, do not bear on this question.
 
-## Genus-level availability
+## What is available now
 
-Pangenome context (gene clusters, conservation, functional annotations) is available for all WoM organism genera, and every WoM genus has pangenome representation. [src: webofmicrobes_explorer] The report drew on the [[entities/kbase-data-lakehouse]] collection `kbase_ke_pangenome`, tables `pangenome` and `gapmind_pathways`, for species clade counts and pathway predictions. [src: webofmicrobes_explorer] For pathway predictions, see [[entities/gapmind]].
+Pangenome context (gene clusters, conservation, functional annotations) exists for all WoM organism genera. The WoM report says this enables future genome-content to metabolite-output analyses. The report draws on the KBase Data Lakehouse collection kbase_ke_pangenome, specifically the tables pangenome and gapmind_pathways, for species clade counts and pathway predictions. [src: webofmicrobes_explorer] See [[entities/kbase-ke-pangenome]].
 
-The table below lists entries from the report's pangenome context table, with pangenome species in the top-species listing and total genomes. [src: webofmicrobes_explorer] Pseudomonas fluorescens, Zymomonas mobilis and Escherichia coli are named at species level; the others are genera.
+The pangenome context table shows how uneven the depth is. Genus-level matches can hide very different genome counts.
+- Bacillus: 5 pangenome species listed, 2,557 total genomes. [src: webofmicrobes_explorer]
+- Rhizobium: 5 species, 449 genomes. [src: webofmicrobes_explorer]
+- Pseudomonas fluorescens: 5 species, 139 genomes. [src: webofmicrobes_explorer]
+- Synechococcus: 5 species, 88 genomes. [src: webofmicrobes_explorer]
+- Phenylobacterium: 5 species, 80 genomes. [src: webofmicrobes_explorer]
+- Acidovorax: 5 species, 79 genomes. [src: webofmicrobes_explorer]
+- Zymomonas mobilis: 1 species, 26 genomes. [src: webofmicrobes_explorer]
+- Escherichia coli: 1 species, 2 genomes. [src: webofmicrobes_explorer]
 
-| Entry | Pangenome species | Total genomes |
-|---|---|---|
-| Bacillus | 5 [src: webofmicrobes_explorer] | 2,557 [src: webofmicrobes_explorer] |
-| Rhizobium | 5 [src: webofmicrobes_explorer] | 449 [src: webofmicrobes_explorer] |
-| Pseudomonas fluorescens | 5 [src: webofmicrobes_explorer] | 139 [src: webofmicrobes_explorer] |
-| Synechococcus | 5 [src: webofmicrobes_explorer] | 88 [src: webofmicrobes_explorer] |
-| Phenylobacterium | 5 [src: webofmicrobes_explorer] | 80 [src: webofmicrobes_explorer] |
-| Acidovorax | 5 [src: webofmicrobes_explorer] | 79 [src: webofmicrobes_explorer] |
-| Zymomonas mobilis | 1 [src: webofmicrobes_explorer] | 26 [src: webofmicrobes_explorer] |
-| Escherichia coli | 1 [src: webofmicrobes_explorer] | 2 [src: webofmicrobes_explorer] |
+## The strain-to-genome gap
 
-Genome counts vary widely across these entries, from 2,557 for Bacillus to 2 for Escherichia coli. [src: webofmicrobes_explorer]
+Species-level matching between WoM and the pangenome requires a strain-to-genome mapping. The WoM project did not attempt it. [src: webofmicrobes_explorer] Genus-level mapping has its own cost: the NMDC validation in a separate report maps taxon columns to pangenome genera via ncbi_taxid, and the report says this may miss species-specific signals. [src: functional_dark_matter] See [[concepts/linking-isolate-and-strain-records-to-reference-genome-databases]] and [[concepts/genus-level-taxonomy-bridging-to-pangenome-clades-and-its-coverage-limits]].
 
-## The strain-to-genome mapping gap
+Mapping can be complete where identifiers are shared. In the ADP1 database, all 4,891 cluster IDs (identifiers) matched pangenomes via a mapping. That mapping goes through 3 tables, and the report cautions about edge cases for clusters that split or merge between the two pangenome analyses. [src: acinetobacter_adp1_explorer] Coverage can also be partial. Only 22 of 48 organisms in the metal fitness analysis have pangenome links, and 26 lack Fitness Browser (FB)–pangenome mappings. [src: metal_fitness_atlas] A genus-level OG (ortholog group) mapping for 25 non-FB organisms gave 24 genera and 53,970 genus-OG pairs. [src: functional_dark_matter]
 
-Species-level matching of WoM to the pangenome requires strain-to-genome mapping, which the project did not attempt. [src: webofmicrobes_explorer] The general problem is discussed in [[concepts/linking-isolate-and-strain-records-to-reference-genome-databases]].
+## Candidate phenotypes and hypotheses
 
-## Proposed phenotype
+The WoM report proposes a "metabolic novelty rate" as a potential phenotype for cross-referencing with pangenome gene content. It proposes testing whether organisms with higher E/(E+I) ratios, meaning more de novo production, have more open pangenomes or more accessory genes. [src: webofmicrobes_explorer] This is a proposal only. The page has no result for it.
 
-The report proposes a "metabolic novelty rate" as a potential phenotype for cross-referencing with pangenome gene content. [src: webofmicrobes_explorer] Specifically, it proposes testing whether organisms with higher E/(E+I) ratios (more de novo production) have more open pangenomes or more accessory genes. [src: webofmicrobes_explorer] This is a hypothesis; the report gives no result. [src: webofmicrobes_explorer]
+Several results bear on what to expect:
+- In FW300-N2E3, Emerged metabolites (produced de novo) showed slightly more fitness-important genes than Increased metabolites (already present but amplified), with high variance. [src: fw300_metabolic_consistency]
+- The genotype-to-phenotype report concludes that gene content explains both growth and metabolite production when the method suits the sample size and biological resolution. [src: genotype_to_phenotype_enigma]
+- Its prediction across 727 genomes works for binary growth on amino acids and nucleosides from KEGG ortholog (KO) content (area under curve, AUC, 0.78). It does not work for growth rate. [src: genotype_to_phenotype_enigma]
+- Amino acid biosynthesis completeness depends on accessory pangenome genes for a substantial fraction of bacteria. [src: pathway_capability_dependency]
+- GapMind pathway completeness shows gene presence, not expression. Transcriptomics would be needed to test whether expressed biosynthesis tracks metabolite pools more closely. [src: nmdc_community_metabolic_ecology]
+
+## Tensions
+
+- Openness and drivers of gene content. The pangenome_openness report found a null result and suggests that the open/closed distinction describes gene content variability but does not predict its ecological versus phylogenetic drivers. [src: pangenome_openness] Another report cites that project as finding no correlation between openness and environment or phylogeny effect sizes. [src: pathway_capability_dependency] These are different questions from the proposed link between de novo production and openness [src: webofmicrobes_explorer], so the null does not rule it out.
 
 ## Open Directions
 
-- Run the proposed test at genus level: correlate the E/(E+I) de novo production ratio with pangenome openness and accessory gene counts. This tests the hypothesis in the report.
-- Build a strain-to-genome mapping for WoM organisms. This would allow species-level comparisons and close the mapping gap.
-- Account for genome depth, since the listed entries range from 2 to 2,557 genomes. Restrict to well-sampled entries before comparing openness.
-- Compare WoM-observed production with pathway predictions from `gapmind_pathways` to link gene content to metabolite output.
+- Build a strain-to-genome mapping for the WoM organisms, starting with Bacillus and Rhizobium, which have many genomes. This would allow species-level matching.
+- Compute E/(E+I) per organism and test it against pangenome openness and accessory gene counts at genus level. Compare genera with few genomes, such as Escherichia coli with 2, against deep genera.
+- Test whether Emerged metabolites are tied to accessory-cluster genes, using GapMind pathway completeness as an intermediate. Add transcriptomics where available.
+- Repeat the genus-level analysis at species level on a subset, to measure how much signal genus resolution loses.

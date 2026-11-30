@@ -16,7 +16,7 @@ Cadmium (Cd) is a toxic metal tested in the Metal Fitness Atlas. It shows no sig
 
 ## Counter-ion correction
 
-In the per-metal NaCl-overlap analysis, cadmium (chloride) had mean overlap 50.5% across 1 organism, and mean maximum chloride was not reported. [src: counter_ion_effects] After correction, cadmium was the only metal whose core-genome enrichment reversed, with delta going from -0.008 to -0.108. [src: counter_ion_effects] The core fraction for cadmium-important genes changed from 0.522 to 0.422 against a baseline of 0.530 (n=92, 1 organism). [src: counter_ion_effects] This result has very low statistical power because it rests on 92 original genes from 1 organism. [src: counter_ion_effects] The report calls the corrected deltas for cadmium (n=92) and iron (n=9), each from a single organism, statistically unreliable. [src: counter_ion_effects] See [[concepts/counter-ion-confounding-in-metal-fitness-assays]] and [[entities/iron]].
+In the per-metal NaCl-overlap analysis, cadmium (chloride) had mean overlap 50.5% across 1 organism, and mean maximum chloride was not reported. After correction, cadmium was the only metal whose core-genome enrichment reversed, with delta going from -0.008 to -0.108. The core fraction for cadmium-important genes changed from 0.522 to 0.422 against a baseline of 0.530 (n=92, 1 organism). This result has very low statistical power because it rests on 92 original genes from 1 organism. The report calls the corrected deltas for cadmium (n=92) and iron (n=9), each from a single organism, statistically unreliable. [src: counter_ion_effects] See [[concepts/counter-ion-confounding-in-metal-fitness-assays]] and [[entities/iron]].
 
 ## Metal specificity
 

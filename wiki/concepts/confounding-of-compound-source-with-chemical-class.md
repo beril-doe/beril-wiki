@@ -5,7 +5,7 @@ sources: ["summaries/enigma_carbon_census_1__REPORT.md"]
 ---
 # Confounding of compound source with chemical class
 
-Compound source (groundwater versus necromass) cannot be separated from chemical class among the callable compounds in the ENIGMA Carbon Census. [src: enigma_carbon_census_1] Darkness tracks chemical class, not source. [src: enigma_carbon_census_1] The evidence comes from a single report, [[summaries/enigma_carbon_census_1__REPORT]], and rests on direct counts of a small compound set. [src: enigma_carbon_census_1]
+Compound source (groundwater versus necromass) cannot be separated from chemical class among the callable compounds in the ENIGMA Carbon Census. Darkness tracks chemical class, not source. The evidence comes from a single report, [[summaries/enigma_carbon_census_1__REPORT]], and rests on direct counts of a small compound set. [src: enigma_carbon_census_1]
 
 ## Literature Context
 
@@ -17,15 +17,15 @@ The corpus's own claims have no counterpart in the candidate set. These include 
 
 ## Where source and chemistry do not differ
 
-Source does not predict chemistry or darkness. Groundwater and necromass compounds show no physicochemical separation, with all contrasts p>0.14. [src: enigma_carbon_census_1] The dark fraction is nearly identical across sources: groundwater 53/59 = 90% and necromass 21/24 = 88%. The report concludes that darkness is a chemical-class property, not a sampling-source artifact. [src: enigma_carbon_census_1] It describes the dark map as biased by chemical class, with alkaloids and terpenoids dark and aromatics callable. [src: enigma_carbon_census_1] See [[concepts/resource-darkness-of-compound-catabolism]].
+Source does not predict chemistry or darkness. Groundwater and necromass compounds show no physicochemical separation, with all contrasts p>0.14. The dark fraction is nearly identical across sources: groundwater 53/59 = 90% and necromass 21/24 = 88%. The report concludes that darkness is a chemical-class property, not a sampling-source artifact. It describes the dark map as biased by chemical class, with alkaloids and terpenoids dark and aromatics callable. [src: enigma_carbon_census_1] See [[concepts/resource-darkness-of-compound-catabolism]].
 
 Source does show one skew. The 29 fully orphan compounds, which have no KEGG link, lean toward necromass: 13/24 necromass versus 16/59 groundwater compounds are orphan. [src: enigma_carbon_census_1]
 
 ## Where source and class are fully confounded
 
-Among compounds that can be called, source collapses into chemistry. Of the 8 ENIGMA-isolate-callable compounds, only 2 are necromass-sourced (terephthalic and phthalic acid). Both are phthalate-class aromatics with Actinomycetota-heavy utilizers. [src: enigma_carbon_census_1] See [[concepts/taxonomic-distribution-of-aromatic-compound-catabolism]]. The 9th callable compound, lauric acid, is also necromass. It has no ENIGMA-isolate utilizers and no field data, so it adds nothing to the source contrast. [src: enigma_carbon_census_1]
+Among compounds that can be called, source collapses into chemistry. Of the 8 ENIGMA-isolate-callable compounds, only 2 are necromass-sourced (terephthalic and phthalic acid). Both are phthalate-class aromatics with Actinomycetota-heavy utilizers. See [[concepts/taxonomic-distribution-of-aromatic-compound-catabolism]]. The 9th callable compound, lauric acid, is also necromass. It has no ENIGMA-isolate utilizers and no field data, so it adds nothing to the source contrast. [src: enigma_carbon_census_1]
 
-Source is therefore inseparable from chemical class at n=2, and the report finds no honest statistical contrast to run. [src: enigma_carbon_census_1] H3 is untestable with these compounds, because the n=2 necromass callables are fully confounded with phthalate chemistry. The report states this rather than forcing a test. [src: enigma_carbon_census_1]
+Source is therefore inseparable from chemical class at n=2, and the report finds no honest statistical contrast to run. H3 is untestable with these compounds, because the n=2 necromass callables are fully confounded with phthalate chemistry. The report states this rather than forcing a test. [src: enigma_carbon_census_1]
 
 ## Open Directions
 

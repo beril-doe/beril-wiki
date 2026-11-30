@@ -23,6 +23,7 @@
   },
   "concepts/annotation-based-gene-detection-limits-in-pangenome-trait-surveys.md": "kb:20261124-015026-a0e268-compile-corpus",
   "concepts/annotation-based-prophage-detection-prevalence-and-domesticated-remnants.md": "kb:20261124-015026-a0e268-compile-corpus",
+  "concepts/annotation-coverage-and-annotation-density-bias-in-functional-enrichment.md": "kb:20261130-035345-05aba0-records-23f24fe3bb",
   "concepts/annotation-coverage-and-resolution-in-genome-wide-cofitness-analysis.md": {
     "status": "no-relevant-papers"
   },
@@ -37,7 +38,11 @@
   "concepts/aromatic-amino-acid-biosynthesis-and-auxin-pathway-gene-coupling.md": "kb:20261124-015026-a0e268-compile-corpus",
   "concepts/attached-versus-planktonic-communities-in-groundwater-and-sediment.md": "kb:20261124-015026-a0e268-compile-corpus",
   "concepts/audit-blind-spots-in-inventories-of-data-and-its-use.md": "kb:20261124-015026-a0e268-compile-corpus",
+  "concepts/bile-acid-7-dehydroxylation-deficit-and-the-ecological-cost-of-targeting-bile-acid-transforming-species.md": {
+    "status": "no-relevant-papers"
+  },
   "concepts/biocatalyst-potential-of-uncultured-soil-bacterial-enzymes.md": "kb:20261124-015026-a0e268-compile-corpus",
+  "concepts/biome-abundance-atlases-as-a-proxy-for-catabolic-potential.md": "kb:20261130-035345-05aba0-records-23f24fe3bb",
   "concepts/biome-level-carbohydrate-active-enzyme-repertoire-differentiation.md": "kb:20261124-015026-a0e268-compile-corpus",
   "concepts/biosynthetic-self-sufficiency-as-a-deep-subsurface-adaptation.md": {
     "status": "no-relevant-papers"
@@ -98,15 +103,11 @@
   },
   "concepts/condition-specific-fitness-correlation-across-carbon-sources.md": "kb:20261124-015026-a0e268-compile-corpus",
   "concepts/condition-specific-fitness-of-dark-genes.md": "kb:20261124-015026-a0e268-compile-corpus",
-  "concepts/condition-specific-gene-importance-across-carbon-sources.md": "kb:20261124-015026-a0e268-compile-corpus",
   "concepts/condition-specific-gene-phenotypes-and-functional-annotation-yield.md": "kb:20261124-015026-a0e268-compile-corpus",
   "concepts/confounding-and-robustness-in-environmental-metabolomics-genomics-association.md": "kb:20261124-015026-a0e268-compile-corpus",
   "concepts/confounding-of-compound-source-with-chemical-class.md": "kb:20261124-015026-a0e268-compile-corpus",
   "concepts/conservation-of-amino-acid-biosynthesis-pathways-across-bacteria.md": "kb:20261124-015026-a0e268-compile-corpus",
   "concepts/conservation-of-cofitness-modules-across-genomes-and-organisms.md": {
-    "status": "no-relevant-papers"
-  },
-  "concepts/conservation-of-cofitness-modules-in-the-core-genome.md": {
     "status": "no-relevant-papers"
   },
   "concepts/conserved-metal-phenotype-gene-families-and-novel-metal-tolerance-candidates.md": {
@@ -119,6 +120,7 @@
   "concepts/construction-and-validity-of-cofitness-gene-groups.md": {
     "status": "no-relevant-papers"
   },
+  "concepts/contamination-and-metal-gradients-as-drivers-of-community-functional-potential.md": "kb:20261130-035345-05aba0-records-23f24fe3bb",
   "concepts/continuous-versus-binary-predictors-of-gene-essentiality.md": {
     "status": "no-relevant-papers"
   },
@@ -131,7 +133,9 @@
   "concepts/coordinate-quality-and-institutional-address-artifacts-in-genome-geolocation.md": {
     "status": "no-relevant-papers"
   },
-  "concepts/core-gene-prevalence-ceiling-on-co-occurrence-signal.md": "kb:20261124-015026-a0e268-compile-corpus",
+  "concepts/core-genome-enrichment-of-metal-stress-fitness-genes.md": {
+    "status": "no-relevant-papers"
+  },
   "concepts/core-versus-accessory-partitioning-of-gene-functions-and-trait-genes.md": "kb:20261124-015026-a0e268-compile-corpus",
   "concepts/costly-but-conserved-genes-laboratory-burden-versus-conservation.md": {
     "status": "no-relevant-papers"
@@ -158,12 +162,12 @@
   "concepts/cultivation-bias-toward-porewater-versus-rock-attached-subsurface-communities.md": {
     "status": "no-relevant-papers"
   },
-  "concepts/defense-and-mobile-element-gene-content-as-drivers-of-ecotype-differences.md": "kb:20261124-015026-a0e268-compile-corpus",
   "concepts/defense-system-burden-scaling-with-prophage-load-anti-phage-arms-race.md": "kb:20261124-015026-a0e268-compile-corpus",
   "concepts/defense-system-co-occurrence-syndromes-and-defense-islands.md": "kb:20261124-015026-a0e268-compile-corpus",
   "concepts/depth-and-hydrogeological-zonation-of-subsurface-microbial-communities.md": "kb:20261124-015026-a0e268-compile-corpus",
   "concepts/distance-decay-of-environmental-embeddings-with-geographic-distance.md": "kb:20261124-015026-a0e268-compile-corpus",
   "concepts/dna-versus-rna-pool-sensitivity-to-environmental-perturbation.md": "kb:20261124-015026-a0e268-compile-corpus",
+  "concepts/documentation-discovery-and-currency-gaps-in-lakehouse-catalogs-and-tooling.md": "kb:20261130-035345-05aba0-records-23f24fe3bb",
   "concepts/domain-based-marker-detection-and-annotation-method-bias.md": {
     "status": "no-relevant-papers"
   },
@@ -172,6 +176,7 @@
     "status": "no-relevant-papers"
   },
   "concepts/ecotype-aware-per-patient-phage-cocktail-design-and-state-dependent-dosing.md": "kb:20261124-015026-a0e268-compile-corpus",
+  "concepts/effect-of-pka-source-on-flux-predictions-across-diverse-organisms.md": "kb:20261130-035345-05aba0-records-23f24fe3bb",
   "concepts/engraftability-and-lung-adaptation-of-candidate-commensals.md": {
     "status": "no-relevant-papers"
   },
@@ -191,6 +196,10 @@
     "status": "no-relevant-papers"
   },
   "concepts/environmental-versus-phylogenetic-drivers-of-gene-content.md": "kb:20261124-015026-a0e268-compile-corpus",
+  "concepts/essential-genes-and-core-genome-conservation.md": "kb:20261130-035345-05aba0-records-23f24fe3bb",
+  "concepts/essential-genes-as-a-blind-spot-of-transposon-fitness-screens.md": {
+    "status": "no-relevant-papers"
+  },
   "concepts/essentiality-and-annotation-caveats-in-transposon-based-resistance-gene-fitness-analysis.md": "kb:20261124-015026-a0e268-compile-corpus",
   "concepts/field-only-accessory-gene-content-absent-from-cultured-pangenomes.md": {
     "status": "no-relevant-papers"
@@ -206,9 +215,6 @@
   },
   "concepts/fitness-modules-essential-genes-and-condition-specific-gene-function.md": "kb:20261124-015026-a0e268-compile-corpus",
   "concepts/function-prediction-for-uncharacterized-genes-by-guilt-by-association-and-ortholog-transfer.md": "kb:20261124-015026-a0e268-compile-corpus",
-  "concepts/function-specific-burden-of-core-genes.md": {
-    "status": "no-relevant-papers"
-  },
   "concepts/functional-annotation-of-amr-genes-and-mechanism-classification.md": "kb:20261124-015026-a0e268-compile-corpus",
   "concepts/functional-characterization-of-plant-enriched-gene-families.md": "kb:20261124-015026-a0e268-compile-corpus",
   "concepts/functional-composition-of-antimicrobial-resistance-cofitness-support-networks.md": {
@@ -234,6 +240,7 @@
   "concepts/generalizability-limits-of-planktonic-single-strain-inhibition-assays.md": "kb:20261124-015026-a0e268-compile-corpus",
   "concepts/genome-encoded-metal-resistance-repertoire-versus-phenotype-as-predictor-of-metal-tolerance.md": "kb:20261124-015026-a0e268-compile-corpus",
   "concepts/genome-gc-content-as-an-ecological-signal.md": "kb:20261124-015026-a0e268-compile-corpus",
+  "concepts/genome-predicted-pathway-completeness-and-community-metabolite-chemistry.md": "kb:20261130-035345-05aba0-records-23f24fe3bb",
   "concepts/genome-sampling-depth-and-downsampling-effects-on-partial-correlation-estimates.md": "kb:20261124-015026-a0e268-compile-corpus",
   "concepts/genome-sampling-depth-genome-size-and-phylogeny-as-confounders-of-gene-content-and-pangenome-associations.md": "kb:20261124-015026-a0e268-compile-corpus",
   "concepts/genome-size-and-taxonomic-composition-confounding-of-cultured-versus-mag-functional-comparisons.md": {
@@ -249,10 +256,7 @@
   "concepts/genus-level-taxonomy-bridging-to-pangenome-clades-and-its-coverage-limits.md": "kb:20261124-015026-a0e268-compile-corpus",
   "concepts/geochemical-and-contamination-plume-control-of-subsurface-community-structure.md": "kb:20261124-015026-a0e268-compile-corpus",
   "concepts/geographic-and-biome-distribution-of-environmental-metal-resistance.md": "kb:20261124-015026-a0e268-compile-corpus",
-  "concepts/guilt-by-association-inference-of-dark-gene-function-from-modules-operons-synteny-and-co-fitness.md": "kb:20261124-015026-a0e268-compile-corpus",
-  "concepts/gut-microbiome-ecotype-stability-and-cross-study-reproducibility.md": {
-    "status": "no-relevant-papers"
-  },
+  "concepts/habitat-and-soil-chemistry-structuring-of-metagenomic-functional-gene-content.md": "kb:20261130-035345-05aba0-records-23f24fe3bb",
   "concepts/harmonizing-free-text-isolation-source-and-environment-metadata.md": {
     "status": "no-relevant-papers"
   },
@@ -267,6 +271,9 @@
   "concepts/housekeeping-versus-substrate-specific-fitness-genes.md": {
     "status": "no-relevant-papers"
   },
+  "concepts/independent-continuous-environment-embeddings-versus-categorical-isolation-source.md": {
+    "status": "no-relevant-papers"
+  },
   "concepts/interpreting-negative-out-of-sample-r-in-environmental-predictive-models.md": {
     "status": "no-relevant-papers"
   },
@@ -277,6 +284,7 @@
   "concepts/iron-and-sulfate-reduction-signatures-in-clay-subsurface-porewater-versus-rock-attached-communities.md": {
     "status": "no-relevant-papers"
   },
+  "concepts/isolation-environment-validation-of-genome-predicted-metal-tolerance.md": "kb:20261130-035345-05aba0-records-23f24fe3bb",
   "concepts/isolation-metadata-versus-metagenomic-cross-validation-of-plant-associated-taxa.md": "kb:20261124-015026-a0e268-compile-corpus",
   "concepts/join-key-validity-and-identifier-format-mismatches.md": "kb:20261124-015026-a0e268-compile-corpus",
   "concepts/labile-carbon-effects-on-lignin-degrading-community-structure.md": "kb:20261124-015026-a0e268-compile-corpus",
@@ -287,9 +295,6 @@
     "status": "no-relevant-papers"
   },
   "concepts/lanmodulin-clade-restriction-and-xoxf-co-occurrence.md": "kb:20261124-015026-a0e268-compile-corpus",
-  "concepts/latent-metabolic-capability-versus-fitness-dependency.md": {
-    "status": "no-relevant-papers"
-  },
   "concepts/limits-of-keyword-and-marker-based-functional-annotation.md": "kb:20261124-015026-a0e268-compile-corpus",
   "concepts/limits-of-transposon-based-essentiality-calls.md": "kb:20261124-015026-a0e268-compile-corpus",
   "concepts/lineage-novelty-and-reference-database-culture-bias-across-environmental-gradients.md": "kb:20261124-015026-a0e268-compile-corpus",
@@ -307,7 +312,10 @@
   "concepts/measured-fitness-as-independent-evidence-of-carbon-utilization.md": {
     "status": "no-relevant-papers"
   },
+  "concepts/mechanisms-and-confounders-of-copy-number-variation-in-pangenomes.md": "kb:20261130-035345-05aba0-records-23f24fe3bb",
   "concepts/mechanisms-of-ecology-linked-gc-shifts.md": "kb:20261124-015026-a0e268-compile-corpus",
+  "concepts/metabolic-capability-versus-fitness-dependency.md": "kb:20261130-035345-05aba0-records-23f24fe3bb",
+  "concepts/metabolic-competition-versus-direct-antagonism-in-pathogen-inhibition.md": "kb:20261130-035345-05aba0-records-23f24fe3bb",
   "concepts/metabolic-guild-co-occurrence-and-redox-driven-segregation.md": {
     "status": "no-relevant-papers"
   },
@@ -330,12 +338,16 @@
   "concepts/metal-fitness-breadth-and-magnitude-across-metals-and-organisms.md": {
     "status": "no-relevant-papers"
   },
+  "concepts/metal-gene-density-and-ecological-niche-breadth.md": {
+    "status": "no-relevant-papers"
+  },
   "concepts/metal-resistance-co-occurrence-with-mobile-gene-transfer-hubs.md": "kb:20261124-015026-a0e268-compile-corpus",
   "concepts/metal-resistance-genes-within-amr-catalogs.md": "kb:20261124-015026-a0e268-compile-corpus",
   "concepts/metal-resistance-repertoire-breadth-and-ecological-niche-breadth.md": {
     "status": "no-relevant-papers"
   },
   "concepts/metal-responsive-ica-fitness-modules.md": "kb:20261124-015026-a0e268-compile-corpus",
+  "concepts/metal-specific-versus-pleiotropic-stress-gene-classification.md": "kb:20261130-035345-05aba0-records-23f24fe3bb",
   "concepts/metal-tolerance-determinants-and-shared-stress-confounding.md": "kb:20261124-015026-a0e268-compile-corpus",
   "concepts/meter-scale-spatial-structure-and-distance-decay-of-subsurface-communities.md": "kb:20261124-015026-a0e268-compile-corpus",
   "concepts/mobile-element-origin-of-costly-non-conserved-genes.md": "kb:20261124-015026-a0e268-compile-corpus",
@@ -354,14 +366,13 @@
     "status": "no-relevant-papers"
   },
   "concepts/multi-evidence-triangulation-of-metabolic-annotation-gaps.md": "kb:20261124-015026-a0e268-compile-corpus",
-  "concepts/nadh-flux-rate-versus-nadh-yield-as-determinant-of-complex-i-dependence.md": {
+  "concepts/notebook-provenance-and-session-isolation-in-agent-assisted-analysis.md": {
     "status": "no-relevant-papers"
   },
-  "concepts/ndh-2-compensation-for-complex-i-loss-across-species.md": {
-    "status": "no-relevant-papers"
-  },
+  "concepts/ontology-versus-name-pattern-categorization-in-pathway-enrichment-tests.md": "kb:20261130-035345-05aba0-records-23f24fe3bb",
   "concepts/operon-organization-versus-functional-coupling-of-pathway-support-genes.md": "kb:20261124-015026-a0e268-compile-corpus",
   "concepts/organism-coverage-and-attrition-in-cross-organism-fitness-conservation-analyses.md": "kb:20261124-015026-a0e268-compile-corpus",
+  "concepts/organism-selection-and-taxonomic-coverage-bias-for-experimental-characterization-of-dark-genes.md": "kb:20261130-035345-05aba0-records-23f24fe3bb",
   "concepts/organism-specific-versus-mechanism-specific-wiring-of-amr-support-networks.md": {
     "status": "no-relevant-papers"
   },
@@ -381,8 +392,13 @@
     "status": "no-relevant-papers"
   },
   "concepts/pathobiont-target-prioritization-for-ibd-phage-therapy.md": "kb:20261124-015026-a0e268-compile-corpus",
+  "concepts/pathogen-metabolic-adaptation-in-the-lung-and-stability-of-competition-targets.md": "kb:20261130-035345-05aba0-records-23f24fe3bb",
   "concepts/pathway-completeness-inference-from-ko-annotations-and-pleiotropic-enzymes.md": "kb:20261124-015026-a0e268-compile-corpus",
   "concepts/peptidoglycan-remodeling-and-tol-pal-engagement-after-outer-membrane-lps-loss.md": {
+    "status": "no-relevant-papers"
+  },
+  "concepts/ph-driven-niche-partitioning-and-genus-co-occurrence-in-contaminated-subsurface-communities.md": "kb:20261130-035345-05aba0-records-23f24fe3bb",
+  "concepts/phage-availability-for-gut-pathobionts-and-the-gut-anaerobe-phage-gap.md": {
     "status": "no-relevant-papers"
   },
   "concepts/phage-resistance-versus-metabolic-cost-trade-off-at-receptor-transporters.md": {
@@ -401,6 +417,7 @@
   "concepts/porewater-bias-as-a-general-signature-of-cultivation-based-subsurface-collections.md": {
     "status": "no-relevant-papers"
   },
+  "concepts/pqq-cofactor-biosynthesis-support-in-xoxf-bearing-genomes.md": "kb:20261130-035345-05aba0-records-23f24fe3bb",
   "concepts/predictability-of-binary-growth-phenotypes-from-gene-content.md": "kb:20261124-015026-a0e268-compile-corpus",
   "concepts/predictability-of-continuous-growth-kinetics-from-gene-content.md": "kb:20261124-015026-a0e268-compile-corpus",
   "concepts/production-versus-consumption-coverage-in-exometabolomic-databases.md": {
@@ -426,6 +443,7 @@
   "concepts/reliability-of-species-level-bacdive-consensus-phenotypes.md": {
     "status": "no-relevant-papers"
   },
+  "concepts/representativeness-of-reference-genome-collections-for-environmental-field-isolates.md": "kb:20261130-035345-05aba0-records-23f24fe3bb",
   "concepts/resistance-islands-and-co-occurrence-of-amr-genes.md": "kb:20261124-015026-a0e268-compile-corpus",
   "concepts/resource-darkness-of-compound-catabolism.md": "kb:20261124-015026-a0e268-compile-corpus",
   "concepts/robustness-and-replication-of-niche-breadth-associations.md": "kb:20261124-015026-a0e268-compile-corpus",
@@ -469,6 +487,7 @@
   "concepts/statistical-power-and-database-coverage-gap-for-archaeal-trait-analyses.md": {
     "status": "no-relevant-papers"
   },
+  "concepts/structure-fitness-integration-of-mutant-fitness-data-with-predicted-protein-structures.md": "kb:20261130-035345-05aba0-records-23f24fe3bb",
   "concepts/study-and-batch-confounding-of-cross-collection-metadata-correlates.md": {
     "status": "no-relevant-papers"
   },
@@ -504,6 +523,7 @@
   "concepts/universal-positivity-and-chemistry-specific-magnitude-of-metal-cross-resistance.md": {
     "status": "no-relevant-papers"
   },
+  "concepts/universal-versus-variable-gene-essentiality-across-bacteria.md": "kb:20261130-035345-05aba0-records-23f24fe3bb",
   "concepts/unknown-function-genes-in-niche-differentiated-accessory-genomes.md": "kb:20261124-015026-a0e268-compile-corpus",
   "concepts/unmeasured-wet-lab-metadata-as-a-limit-on-contamination-correlates.md": {
     "status": "no-relevant-papers"
@@ -529,5 +549,7 @@
   "laboratory-fitness-versus-natural-selection-and-gene-conservation.md": "kb:20261124-015026-a0e268-compile-corpus",
   "lanthanide-dependent-methylotrophy.md": "kb:20261124-015026-a0e268-compile-corpus",
   "pangenome-structure-and-genome-evolution.md": "kb:20261124-015026-a0e268-compile-corpus",
-  "resistance-defense-systems-and-mobile-elements.md": "kb:20261124-015026-a0e268-compile-corpus"
+  "resistance-defense-systems-and-mobile-elements.md": "kb:20261124-015026-a0e268-compile-corpus",
+  "sampling-coverage-and-statistical-confounding.md": "kb:20261130-035345-05aba0-records-23f24fe3bb",
+  "subsurface-and-soil-community-ecology.md": "kb:20261130-035345-05aba0-records-23f24fe3bb"
 }

@@ -1,11 +1,11 @@
 ---
 type: "Concept"
 description: "What RB-TnSeq fitness across carbon sources shows about the ManXYZ phosphotransferase system versus fructose PTS in Escherichia coli K-12, including cofitness and annotation conflicts."
-sources: ["summaries/discoveries.md", "summaries/snipe_defense_system__REPORT.md"]
+sources: ["summaries/annotation_gap_discovery__REPORT.md", "summaries/discoveries.md", "summaries/snipe_defense_system__REPORT.md"]
 ---
 # Substrate specificity of the mannose PTS ManXYZ from genome-wide fitness
 
-Random barcode transposon sequencing (RB-TnSeq) fitness data from the [[entities/fitness-browser]] show that the [[entities/manxyz-mannose-phosphotransferase-system]] in [[entities/escherichia-coli]] K-12 serves mannose and glucosamine, not fructose. The evidence is direct measurement in one organism (the Keio collection, 168 experiments), and it contradicts a UniProt annotation. [src: discoveries, snipe_defense_system]
+RB-TnSeq (random barcode transposon sequencing) fitness data from the *Escherichia coli* K-12 Keio collection separate the mannose PTS ManXYZ from the fructose PTS. ManXYZ knockouts are crippled on D-mannose and D-glucosamine but grow normally on D-fructose, and FruA is the fructose transporter. The evidence comes from one organism: the same 168 Fitness Browser experiments, reported in two projects. [src: discoveries, snipe_defense_system] See [[entities/manxyz-mannose-phosphotransferase-system]], [[entities/escherichia-coli]] and [[entities/fitness-browser]].
 
 ## Literature Context
 
@@ -15,48 +15,41 @@ None of these candidate papers addresses fructose transport by ManXYZ, so they n
 
 The corpus claim that the UniProt "fructose-specific" annotation of ManX is wrong is not addressed by these papers. It remains a novel, annotation-level conclusion that rests on direct measurement in one organism. The tight cofitness of manX, manY and manZ (r = 0.705 to 0.851) agrees with these genes acting as one transporter complex, as in the reconstituted ManXYZ [PMID 7890636](https://pubmed.ncbi.nlm.nih.gov/7890636/). Because the literature shows other PTS components can substitute for glucose transport in altered strains [PMID 29393018](https://pubmed.ncbi.nlm.nih.gov/29393018/), the proposed double-mutant assays are a reasonable way to test cross-talk.
 
-## Fitness across carbon sources
+## Fitness profile of manX, manY and manZ
 
-ManXYZ knockouts are severely defective on D-mannose and D-glucosamine but dispensable on D-fructose. [src: discoveries] The discoveries digest gives fit = -3.93 on D-mannose and -2.75 on D-glucosamine, and +0.18 to +0.66 on D-fructose. [src: discoveries] All scores are log2 ratios from RB-TnSeq, and carbon-source conditions were identified by condition_1 and expGroup = 'carbon source'. [src: snipe_defense_system]
+All three genes show severe worst-case defects across 168 experiments, and each has 4 conditions with fit < -2. All scores are log2 ratios from RB-TnSeq. [src: snipe_defense_system]
 
-The snipe_defense_system report gives per-gene means on sole carbon sources, listed below. Its D-mannose means differ from the single values in the discoveries digest. The claims do not say how the figures relate, so each stands as reported. [src: discoveries, snipe_defense_system]
+- manX: worst fitness -3.93, average -0.249, 6 conditions with fit < -1. [src: snipe_defense_system]
+- manY: worst fitness -3.82, average -0.171, 10 conditions with fit < -1. [src: snipe_defense_system]
+- manZ: worst fitness -4.14, average -0.082, 7 conditions with fit < -1. [src: snipe_defense_system]
 
-- D-glucosamine (sole C), mean: manX -3.79, manY -2.79, manZ -3.63. [src: snipe_defense_system]
-- D-mannose (sole C), mean: manX -2.75, manY -3.00, manZ -2.74. [src: snipe_defense_system]
-- D-trehalose (sole C): manX -1.27, manY -1.49, no manZ value shown. [src: snipe_defense_system]
-- Sodium chlorite: manX -1.47, manY -1.32, manZ -1.08. [src: snipe_defense_system]
+ManXYZ was present only in *E. coli* K-12 (Keio) among the 48 Fitness Browser organisms. [src: snipe_defense_system] The result therefore cannot be compared across organisms.
 
-Across all 168 experiments, the three genes have these profiles:
+## Substrate specificity against FruA
 
-- manX: worst fitness -3.93, average -0.249, 6 conditions with fit < -1, 4 with fit < -2. [src: snipe_defense_system]
-- manY: worst fitness -3.82, average -0.171, 10 conditions with fit < -1, 4 with fit < -2. [src: snipe_defense_system]
-- manZ: worst fitness -4.14, average -0.082, 7 conditions with fit < -1, 4 with fit < -2. [src: snipe_defense_system]
-
-## ManXYZ versus the fructose PTS
-
-ManXYZ and FruA show opposite substrate patterns. [src: snipe_defense_system] ManXYZ mutants grow normally on fructose (fitness ≈ 0) but are crippled on mannose and glucosamine. [src: snipe_defense_system] FruA, the actual fructose PTS, is essential for fructose but dispensable for mannose. [src: snipe_defense_system]
+The substrate comparison shows a clean split. ManXYZ matters on mannose and glucosamine but not fructose, and FruA shows the opposite pattern. [src: snipe_defense_system]
 
 - D-mannose: manX -2.75, manY -3.00, manZ -2.74, fruA -0.06. [src: snipe_defense_system]
 - D-glucosamine: manX -3.79, manY -2.79, manZ -3.63, fruA -1.02. [src: snipe_defense_system]
 - D-fructose: manX -0.22, manY +0.15, manZ -0.07, fruA -1.44. [src: snipe_defense_system]
 
-The report reads this separation as confirming that ManYZ is a mannose/glucosamine-specific transporter. It also notes this is consistent with the role of ManYZ as the phage lambda entry receptor. [src: snipe_defense_system] See [[concepts/phage-resistance-versus-metabolic-cost-trade-off-at-receptor-transporters]].
+The discoveries digest reports the same split in different terms. It gives severe defects on D-mannose (fit = -3.93) and D-glucosamine (fit = -2.75), and dispensability on D-fructose (fit = +0.18 to +0.66). [src: discoveries] The snipe_defense_system report gives sole-carbon means of -3.79, -2.79 and -3.63 on D-glucosamine, and -2.75, -3.00 and -2.74 on D-mannose, for manX, manY and manZ. [src: snipe_defense_system] The cited quotes do not reconcile the digest's single values with these means, so each stands as reported.
 
-## Cofitness and operon structure
+Weaker, secondary effects also appear. On D-trehalose fitness is -1.27 for manX and -1.49 for manY, with no manZ value shown. Under sodium chlorite it is -1.47, -1.32 and -1.08 for manX, manY and manZ. [src: snipe_defense_system]
 
-The three genes are tightly co-fitness correlated: manX↔manZ r=0.851, manX↔manY r=0.705, and manY↔manZ r=0.725. The report interprets this as confirming a single operon. [src: snipe_defense_system] The report also lists manX (EIIAB, b1817) with specific defects on D-mannose and D-glucosamine. [src: snipe_defense_system]
+## Cofitness
 
-## Tensions
+The three genes are tightly co-fitness correlated: manX↔manZ r=0.851, manX↔manY r=0.705 and manY↔manZ r=0.725. The report reads this as confirming a single operon. [src: snipe_defense_system] This is a correlation-based inference, not a direct test of operon structure. See [[concepts/condition-specific-fitness-correlation-across-carbon-sources]].
 
-- UniProt annotates ManX as a "fructose-specific" PTS component and with "fructose import across plasma membrane" (GO:0005354, Gene Ontology). [src: snipe_defense_system, discoveries] The fitness data show ManXYZ is dispensable for fructose, and the discoveries digest states that this contradicts the annotation. [src: discoveries, snipe_defense_system]
+## Annotation conflict
 
-## Scope
+UniProt annotates ManX as a "fructose-specific" PTS component. [src: snipe_defense_system] The fitness data **contradict** the UniProt annotation "fructose import across plasma membrane" (GO:0005354, Gene Ontology) for ManX. [src: discoveries] The snipe_defense_system report concludes that ManYZ is a mannose/glucosamine-specific transporter. It notes this fits ManYZ's role as the phage lambda entry receptor. [src: snipe_defense_system] The link is described in [[concepts/phage-resistance-versus-metabolic-cost-trade-off-at-receptor-transporters]].
 
-ManXYZ was present only in E. coli K-12 (Keio collection) among the 48 Fitness Browser organisms. The conclusions therefore rest on one organism. [src: snipe_defense_system]
+The annotation_gap_discovery report offers a wider context. Across 14 Fitness Browser organisms and 18 carbon sources, 96 (47.8%) of 201 gapfilled reaction-organism pairs received candidate genes. Keio had 7 annotation gaps, of which 4 were resolved (57.1%). That report found four carbon-source-specific fitness defects. [src: annotation_gap_discovery] The quotes do not tie these numbers to ManXYZ. The snipe_defense_system report lists manX (EIIAB, b1817) with a specific defect on D-mannose and D-glucosamine. [src: snipe_defense_system] See [[concepts/multi-evidence-triangulation-of-metabolic-annotation-gaps]].
 
 ## Open Directions
 
-- Run fitness assays of manXYZ and fruA double mutants on mixed fructose and mannose media. This would test whether any cross-talk exists that single-mutant data miss.
-- Check the 6 to 10 conditions per gene with fit < -1 beyond the sugars, such as trehalose and sodium chlorite. This would show whether the non-sugar defects are real or polar effects.
-- Compare ManXYZ homologs in other bacteria with RB-TnSeq data on mannose and fructose. This would test whether the specificity holds outside E. coli K-12.
-- Submit a correction for the GO:0005354 annotation of ManX. This would resolve the annotation conflict.
+- Compare fitness of the ManXYZ and FruA genes on mannose, glucosamine and fructose in other bacteria with ManXYZ homologs. Only *E. coli* K-12 has ManXYZ among the 48 Fitness Browser organisms, so this would test whether the specificity generalizes.
+- Test the UniProt and GO:0005354 annotations against growth data in a larger set of PTS genes. This would show how often fructose labels on mannose-class PTS components are wrong.
+- Check operon structure with transcript or genomic-context data. The cofitness values (r=0.705 to 0.851) are indirect evidence.
+- Explain the weaker trehalose and sodium chlorite defects, for example with extra conditions or double mutants.

@@ -6,13 +6,13 @@ full_text: "sources/ecotype_env_reanalysis__REPORT.md"
 ---
 # Ecotype Reanalysis — Environmental vs Human-Associated Species
 
-This report asked whether environmental bacterial species show stronger environment–gene content correlations than human-associated species, using genome-level environment classification. The answer was no: the comparison was null, and the direction was slightly opposite to the hypothesis. [src: ecotype_env_reanalysis] The evidence is a single reanalysis with a group comparison and a continuous check, and both agree. [src: ecotype_env_reanalysis] The work relates to [[concepts/environmental-versus-phylogenetic-drivers-of-gene-content]].
+This report asked whether environmental bacterial species show stronger environment–gene content correlations than human-associated species, using genome-level environment classification. The answer was no: the comparison was null, and the direction was slightly opposite to the hypothesis. The evidence is a single reanalysis with a group comparison and a continuous check, and both agree. [src: ecotype_env_reanalysis] The work relates to [[concepts/environmental-versus-phylogenetic-drivers-of-gene-content]].
 
 ## Key Findings
 
 ### Main comparison
 
-Environmental species (n=37, median partial correlation 0.051) did not show stronger correlations than human-associated species (n=93, median 0.084); the one-sided Mann-Whitney U test gave U=1536, p=0.83. [src: ecotype_env_reanalysis] Human-associated species showed slightly higher partial correlations, opposite to the hypothesis. [src: ecotype_env_reanalysis] The hypothesis rested on the earlier finding that environmental species' AlphaEarth embeddings carry more geographic signal (3.4x ratio vs 2.0x for human-associated). [src: ecotype_env_reanalysis] The partial correlation here is described in [[entities/partial-correlation-of-environment-and-gene-content-distance]].
+Environmental species (n=37, median partial correlation 0.051) did not show stronger correlations than human-associated species (n=93, median 0.084); the one-sided Mann-Whitney U test gave U=1536, p=0.83. Human-associated species showed slightly higher partial correlations, opposite to the hypothesis. The hypothesis rested on the earlier finding that environmental species' AlphaEarth embeddings carry more geographic signal (3.4x ratio vs 2.0x for human-associated). [src: ecotype_env_reanalysis] The partial correlation here is described in [[entities/partial-correlation-of-environment-and-gene-content-distance]].
 
 | Group | n | Median | Mean | SD | Range |
 |---|---|---|---|---|---|
@@ -24,13 +24,13 @@ The report suggests the Mixed/Other group's highest median may reflect diverse s
 
 ### Continuous checks
 
-The fraction of environmental genomes per species did not predict partial correlation (Spearman rho=-0.085, p=0.25). [src: ecotype_env_reanalysis] The fraction of human-associated genomes did not either (rho=0.030, p=0.69). [src: ecotype_env_reanalysis] Both the binary and continuous analyses found no relationship between environment type and correlation strength. [src: ecotype_env_reanalysis]
+The fraction of environmental genomes per species did not predict partial correlation (Spearman rho=-0.085, p=0.25). The fraction of human-associated genomes did not either (rho=0.030, p=0.69). Both the binary and continuous analyses found no relationship between environment type and correlation strength. [src: ecotype_env_reanalysis]
 
 ### Relation to earlier projects
 
-The original ecotype_analysis (Dehal et al., 2026) found phylogeny dominates, with p=0.66 for a coarse manual environment-versus-host comparison. The genome-level harmonized reanalysis confirmed the null at p=0.83. [src: ecotype_env_reanalysis] The report calls this the first test of whether genome-level classification changes that conclusion. [src: ecotype_env_reanalysis] Species were classified by majority vote of genome environments, using the harmonized env_category mapping from env_embedding_explorer. [src: ecotype_env_reanalysis]
+The original ecotype_analysis (Dehal et al., 2026) found phylogeny dominates, with p=0.66 for a coarse manual environment-versus-host comparison. The genome-level harmonized reanalysis confirmed the null at p=0.83. The report calls this the first test of whether genome-level classification changes that conclusion. Species were classified by majority vote of genome environments, using the harmonized env_category mapping from env_embedding_explorer. [src: ecotype_env_reanalysis]
 
-Of 224 species selected (>=20 genomes with AlphaEarth embeddings, >=30% coverage), 106 (47%) were majority human-associated. [src: ecotype_env_reanalysis] A further 47 (21%) were majority environmental (Soil, Marine, Freshwater, Extreme, Plant) [src: ecotype_env_reanalysis], and 71 (32%) were mixed/other. [src: ecotype_env_reanalysis] The report confirms the strong clinical sampling bias in the AlphaEarth subset but finds it does not account for the weak environment signal. [src: ecotype_env_reanalysis] It concludes the bias, though real for embedding-based analyses, does not confound the ecotype environment–gene content relationship. [src: ecotype_env_reanalysis] See [[concepts/clinical-sampling-bias-in-environment-embedding-analyses]].
+Of 224 species selected (>=20 genomes with AlphaEarth embeddings, >=30% coverage), 106 (47%) were majority human-associated. A further 47 (21%) were majority environmental (Soil, Marine, Freshwater, Extreme, Plant), and 71 (32%) were mixed/other. The report confirms the strong clinical sampling bias in the AlphaEarth subset but finds it does not account for the weak environment signal. It concludes the bias, though real for embedding-based analyses, does not confound the ecotype environment–gene content relationship. [src: ecotype_env_reanalysis] See [[concepts/clinical-sampling-bias-in-environment-embedding-analyses]].
 
 ### Proposed explanations (not tested)
 
@@ -40,7 +40,7 @@ Of 224 species selected (>=20 genomes with AlphaEarth embeddings, >=30% coverage
 
 ## Data and Methods
 
-The analysis used the kbase_ke_pangenome tables genome, alphaearth_embeddings_all_years, genome_ani, gene and gene_genecluster_junction. [src: ecotype_env_reanalysis] Inputs were partial correlations for 213 species and 25,205 target genomes from ecotype_analysis, and harmonized env_category per genome from env_embedding_explorer. [src: ecotype_env_reanalysis] Outputs were a 224-row species classification and a 213-row table of correlations with group labels. [src: ecotype_env_reanalysis] One notebook does the loading, classification, comparison, tests and plots. [src: ecotype_env_reanalysis] The reanalysis used all genomes with embeddings (up to 3,505/species), not the original's diversity-maximizing downsampling (max 250). [src: ecotype_env_reanalysis] The report presents the project as a template for follow-up work. [src: ecotype_env_reanalysis]
+The analysis used the kbase_ke_pangenome tables genome, alphaearth_embeddings_all_years, genome_ani, gene and gene_genecluster_junction. Inputs were partial correlations for 213 species and 25,205 target genomes from ecotype_analysis, and harmonized env_category per genome from env_embedding_explorer. Outputs were a 224-row species classification and a 213-row table of correlations with group labels. One notebook does the loading, classification, comparison, tests and plots. The reanalysis used all genomes with embeddings (up to 3,505/species), not the original's diversity-maximizing downsampling (max 250). The report presents the project as a template for follow-up work. [src: ecotype_env_reanalysis]
 
 ## Caveats and Open Work
 

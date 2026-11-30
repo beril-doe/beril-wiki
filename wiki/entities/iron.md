@@ -17,19 +17,19 @@ Iron (Fe) has the lowest metal-specificity of the metals tested, at 21.9%. [src:
 
 ## Conservation of iron fitness genes
 
-Iron fitness genes are enriched in the core genome. In the Pan-Bacterial Metal Fitness Atlas, iron has 651 important genes, a core fraction of 0.919, a delta of +0.116, an odds ratio (OR) of 3.07 and p = 8.5e-18. [src: metal_fitness_atlas] The atlas ranks iron's delta (+0.116) among its strongest enrichments. [src: metal_fitness_atlas]
+Iron fitness genes are enriched in the core genome. In the Pan-Bacterial Metal Fitness Atlas, iron has 651 important genes, a core fraction of 0.919, a delta of +0.116, an odds ratio (OR) of 3.07 and p = 8.5e-18. The atlas ranks iron's delta (+0.116) among its strongest enrichments. [src: metal_fitness_atlas]
 
-In the counter-ion analysis, the core fraction of iron-important genes changes from 0.778 to 1.000 against a baseline of 0.818, and the delta reverses from -0.040 to +0.182. This rests on n=9 genes from 1 organism. [src: counter_ion_effects] The report warns that the corrected deltas for cadmium (n=92) and iron (n=9), each from a single organism, are statistically unreliable. [src: counter_ion_effects]
+In the counter-ion analysis, the core fraction of iron-important genes changes from 0.778 to 1.000 against a baseline of 0.818, and the delta reverses from -0.040 to +0.182. This rests on n=9 genes from 1 organism. The report warns that the corrected deltas for cadmium (n=92) and iron (n=9), each from a single organism, are statistically unreliable. [src: counter_ion_effects]
 
 ## Cross-resistance with other metals
 
-Every iron pair below has 100% sign consistency in the consensus cross-resistance matrix. Fe-Zn has mean Pearson r = 0.61 across 6 organisms. [src: metal_cross_resistance] Cu-Fe has r = 0.45 across 7 organisms. [src: metal_cross_resistance] Co-Fe has r = 0.45 across 7 organisms. [src: metal_cross_resistance] Al-Fe has r = 0.38 across 5 organisms. [src: metal_cross_resistance] Fe-Ni has r = 0.38 across 7 organisms. [src: metal_cross_resistance]
+Every iron pair below has 100% sign consistency in the consensus cross-resistance matrix. Fe-Zn has mean Pearson r = 0.61 across 6 organisms. Cu-Fe has r = 0.45 across 7 organisms. Co-Fe has r = 0.45 across 7 organisms. Al-Fe has r = 0.38 across 5 organisms. Fe-Ni has r = 0.38 across 7 organisms. [src: metal_cross_resistance]
 
 The report calls Fe-Zn unexpectedly strong. It suggests this likely reflects shared disruption of iron-sulfur cluster proteins. [src: metal_cross_resistance]
 
 ## Relation to salt stress
 
-In Desulfovibrio vulgaris Hildenborough (DvH), the whole-genome fitness correlation between iron and NaCl was r=0.086. [src: counter_ion_effects] The report attributes this to iron limitation affecting specific Fe-dependent enzymes rather than general cellular damage. [src: counter_ion_effects] In the per-metal NaCl-overlap analysis, iron (media comp.) had mean overlap of 33.3% across 1 organism, with mean maximum Cl⁻ of 0 mM. [src: counter_ion_effects]
+In Desulfovibrio vulgaris Hildenborough (DvH), the whole-genome fitness correlation between iron and NaCl was r=0.086. The report attributes this to iron limitation affecting specific Fe-dependent enzymes rather than general cellular damage. In the per-metal NaCl-overlap analysis, iron (media comp.) had mean overlap of 33.3% across 1 organism, with mean maximum Cl⁻ of 0 mM. [src: counter_ion_effects]
 
 ## Niche breadth
 

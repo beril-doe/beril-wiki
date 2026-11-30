@@ -6,7 +6,7 @@ aliases: ["IS elements", "transposases"]
 ---
 # Insertion sequence elements
 
-This page covers insertion sequence elements: mobile transposable elements and their gene fragments, also called IS elements or transposases. The costly_dispensable_genes report links them to costly genes that are not conserved across a species pangenome. [src: costly_dispensable_genes] The evidence is correlative (keyword, length and SEED category enrichments), and the interpretation is the report's explanation, not a direct test. [src: costly_dispensable_genes] See mobile element origin of costly non conserved genes for the wider argument.
+This page covers insertion sequence elements: mobile transposable elements and their gene fragments, also called IS elements or transposases. The costly_dispensable_genes report links them to costly genes that are not conserved across a species pangenome. The evidence is correlative (keyword, length and SEED category enrichments), and the interpretation is the report's explanation, not a direct test. [src: costly_dispensable_genes] See mobile element origin of costly non conserved genes for the wider argument.
 
 ## Key facts
 

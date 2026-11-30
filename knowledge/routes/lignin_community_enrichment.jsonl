@@ -92,6 +92,7 @@
 {"claim": "lignin_community_enrichment:n162", "page": "concepts/fungal-community-responses-to-lignin-and-labile-carbon", "by": "route"}
 {"claim": "lignin_community_enrichment:n162", "page": "concepts/small-sample-limits-in-community-amplicon-statistics", "by": "propose"}
 {"claim": "lignin_community_enrichment:n163", "page": "concepts/small-sample-limits-in-community-amplicon-statistics", "by": "propose"}
+{"claim": "lignin_community_enrichment:n164", "page": "concepts/representativeness-of-reference-genome-collections-for-environmental-field-isolates", "by": "gather"}
 {"claim": "lignin_community_enrichment:n164", "page": "concepts/taxonomic-resolution-and-reference-database-limits-in-amplicon-profiling", "by": "propose"}
 {"claim": "lignin_community_enrichment:n164", "page": "entities/ncbi-its-refseq-fungi", "by": "propose"}
 {"claim": "lignin_community_enrichment:n165", "page": "concepts/taxonomic-distribution-of-aromatic-compound-catabolism", "by": "propose"}
@@ -115,13 +116,17 @@
 {"claim": "lignin_community_enrichment:n175", "page": "entities/vsearch-otu-clustering-pipeline", "by": "propose"}
 {"claim": "lignin_community_enrichment:n176", "page": "concepts/taxonomic-resolution-and-reference-database-limits-in-amplicon-profiling", "by": "propose"}
 {"claim": "lignin_community_enrichment:n176", "page": "entities/ncbi-its-refseq-fungi", "by": "propose"}
+{"claim": "lignin_community_enrichment:n177", "page": "concepts/classifier-and-database-limits-for-estimating-eukaryotic-read-fraction", "by": "gather"}
 {"claim": "lignin_community_enrichment:n177", "page": "concepts/taxonomic-resolution-and-reference-database-limits-in-amplicon-profiling", "by": "propose"}
 {"claim": "lignin_community_enrichment:n177", "page": "entities/unite", "by": "propose"}
 {"claim": "lignin_community_enrichment:n178", "page": "concepts/small-sample-limits-in-community-amplicon-statistics", "by": "propose"}
 {"claim": "lignin_community_enrichment:n179", "page": "concepts/small-sample-limits-in-community-amplicon-statistics", "by": "propose"}
 {"claim": "lignin_community_enrichment:n18", "page": "concepts/ecological-memory-and-historical-contingency-in-serially-passaged-communities", "by": "propose"}
+{"claim": "lignin_community_enrichment:n180", "page": "concepts/compartment-specific-functional-differentiation-of-plant-associated-bacteria", "by": "gather"}
 {"claim": "lignin_community_enrichment:n180", "page": "concepts/small-sample-limits-in-community-amplicon-statistics", "by": "propose"}
 {"claim": "lignin_community_enrichment:n181", "page": "concepts/small-sample-limits-in-community-amplicon-statistics", "by": "propose"}
+{"claim": "lignin_community_enrichment:n181", "page": "concepts/study-and-batch-confounding-of-cross-collection-metadata-correlates", "by": "gather"}
+{"claim": "lignin_community_enrichment:n181", "page": "concepts/unmeasured-wet-lab-metadata-as-a-limit-on-contamination-correlates", "by": "gather"}
 {"claim": "lignin_community_enrichment:n182", "page": "entities/kbase-ke-pangenome", "by": "propose"}
 {"claim": "lignin_community_enrichment:n185", "page": "concepts/taxonomic-resolution-and-reference-database-limits-in-amplicon-profiling", "by": "propose"}
 {"claim": "lignin_community_enrichment:n185", "page": "entities/silva-138-2", "by": "propose"}

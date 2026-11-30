@@ -1,40 +1,25 @@
 {
  "sections": {
-  "empty-labels-and-sparse-compound-ids": {
+  "empty-labels-and-absent-tables": {
    "claims": {
-    "discoveries:n538": "edit",
+    "discoveries:n186": "edit",
+    "gene_function_ecological_agora:n1200": "edit",
+    "neon_mag_functional_discovery:n115": "edit",
     "neon_mag_functional_discovery:n119": "edit",
     "neon_mag_functional_discovery:n120": "edit",
+    "neon_mag_functional_discovery:n125": "edit",
     "neon_mag_functional_discovery:n32": "edit",
     "neon_mag_functional_discovery:n64": "edit",
     "neon_mag_functional_discovery:n7": "edit",
-    "nmdc_community_metabolic_ecology:n107": "edit",
-    "nmdc_community_metabolic_ecology:n149": "edit",
-    "nmdc_community_metabolic_ecology:n22": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "excluded-empty-or-unbalanced-tables": {
-   "claims": {
-    "harvard_forest_warming:n106": "edit",
-    "harvard_forest_warming:n108": "edit",
-    "harvard_forest_warming:n3": "edit",
-    "harvard_forest_warming:n76": "edit",
-    "neon_mag_functional_discovery:n115": "edit",
-    "neon_mag_functional_discovery:n125": "edit",
     "nmdc_community_metabolic_ecology:n120": "edit",
+    "nmdc_context_audit:n21": "edit",
     "pitfalls:n585": "edit",
     "pitfalls:n619": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -43,19 +28,18 @@
     "harvard_forest_warming:n107": "edit",
     "neon_mag_functional_discovery:n105": "edit",
     "neon_mag_functional_discovery:n119": "edit",
-    "nmdc_community_metabolic_ecology:n102": "edit",
-    "pitfalls:n460": "edit"
+    "pitfalls:n482": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "partial-per-gene-annotation-coverage": {
+  "partial-per-gene-annotation-coverage-in-nmdc": {
    "claims": {
-    "neon_mag_functional_discovery:n105": "edit",
+    "lanthanide_methylotrophy_atlas:n82": "edit",
     "neon_mag_functional_discovery:n106": "edit",
     "neon_mag_functional_discovery:n107": "edit",
     "neon_mag_functional_discovery:n108": "edit",
@@ -63,8 +47,9 @@
     "neon_mag_functional_discovery:n110": "edit",
     "neon_mag_functional_discovery:n113": "edit",
     "neon_mag_functional_discovery:n240": "edit",
+    "neon_mag_functional_discovery:n46": "edit",
+    "neon_mag_functional_discovery:n47": "edit",
     "pitfalls:n481": "edit",
-    "pitfalls:n482": "edit",
     "pitfalls:n483": "edit",
     "pitfalls:n489": "edit",
     "pitfalls:n490": "edit",
@@ -73,26 +58,47 @@
     "pitfalls:n493": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "zeroed-or-absent-environmental-features": {
+  "scope-exclusions-and-uneven-omics-coverage": {
    "claims": {
+    "gene_function_ecological_agora:n95": "edit",
+    "harvard_forest_warming:n106": "edit",
+    "harvard_forest_warming:n108": "edit",
+    "harvard_forest_warming:n3": "edit",
+    "harvard_forest_warming:n76": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "sparse-compound-and-environmental-fields": {
+   "claims": {
+    "discoveries:n538": "edit",
+    "enigma_carbon_census_1:n161": "edit",
     "euk_in_prok_correlates:n42": "edit",
     "euk_in_prok_correlates:n81": "edit",
     "euk_in_prok_correlates:n82": "edit",
     "harvard_forest_warming:n107": "edit",
+    "microbeatlas_metal_ecology:n288": "edit",
     "nmdc_community_metabolic_ecology:n102": "edit",
+    "nmdc_community_metabolic_ecology:n107": "edit",
+    "nmdc_community_metabolic_ecology:n149": "edit",
+    "nmdc_community_metabolic_ecology:n22": "edit",
     "pitfalls:n457": "edit",
     "pitfalls:n460": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

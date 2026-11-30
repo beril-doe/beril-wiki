@@ -1,6 +1,6 @@
 {
  "sections": {
-  "coverage": {
+  "content-and-coverage": {
    "claims": {
     "paperblast_explorer:n48": "edit",
     "paperblast_explorer:n49": "edit",
@@ -36,13 +36,49 @@
     "paperblast_explorer:n82": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "data-handling-pitfalls": {
+  "key-facts": {
+   "claims": {
+    "berdl_data_atlas:n129": "edit",
+    "berdl_data_atlas:n159": "edit",
+    "berdl_data_atlas:n194": "edit",
+    "caulobacter_fur_lipida_loss:n344": "edit",
+    "paperblast_explorer:n101": "edit",
+    "paperblast_explorer:n102": "edit",
+    "paperblast_explorer:n103": "edit",
+    "paperblast_explorer:n37": "edit",
+    "paperblast_explorer:n38": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "berdl_data_atlas:n129": "edit",
+    "caulobacter_fur_lipida_loss:n201": "edit",
+    "paperblast_explorer:n103": "edit",
+    "paperblast_explorer:n37": "edit",
+    "pitfalls:n125": "edit",
+    "pitfalls:n129": "edit",
+    "pitfalls:n593": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "query-and-ingest-pitfalls": {
    "claims": {
     "pitfalls:n125": "edit",
     "pitfalls:n126": "edit",
@@ -58,24 +94,15 @@
     "pitfalls:n598": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "key-facts": {
+  "table-sizes": {
    "claims": {
-    "berdl_data_atlas:n129": "edit",
-    "berdl_data_atlas:n159": "edit",
-    "berdl_data_atlas:n194": "edit",
-    "caulobacter_fur_lipida_loss:n344": "edit",
-    "paperblast_explorer:n101": "edit",
-    "paperblast_explorer:n102": "edit",
-    "paperblast_explorer:n103": "edit",
     "paperblast_explorer:n112": "edit",
-    "paperblast_explorer:n37": "edit",
-    "paperblast_explorer:n38": "edit",
     "paperblast_explorer:n39": "edit",
     "paperblast_explorer:n40": "edit",
     "paperblast_explorer:n41": "edit",
@@ -86,15 +113,16 @@
     "paperblast_explorer:n46": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "use-in-the-caulobacter-lipid-a-project": {
+  "use-in-the-caulobacter-analysis": {
    "claims": {
     "caulobacter_fur_lipida_loss:n103": "edit",
+    "caulobacter_fur_lipida_loss:n104": "edit",
     "caulobacter_fur_lipida_loss:n134": "edit",
     "caulobacter_fur_lipida_loss:n135": "edit",
     "caulobacter_fur_lipida_loss:n138": "edit",
@@ -115,9 +143,9 @@
     "caulobacter_fur_lipida_loss:n80": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

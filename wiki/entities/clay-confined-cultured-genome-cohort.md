@@ -6,13 +6,13 @@ aliases: ["anchor_deep", "anchor_shallow", "soil_baseline"]
 ---
 # Clay-confined cultured genome cohort
 
-This page covers the clay-confined cultured genome cohort: the anchor_deep, anchor_shallow and soil_baseline cohorts assembled from kbase_ke_pangenome biosample metadata and CheckM-filtered for comparison. The clay report built the cohort from `ncbi_env` keywords and filtered it with CheckM ≥80% / ≤5%. [src: clay_confined_subsurface] Its deep cohort is small (9 genomes before filtering). [src: clay_confined_subsurface] The compartment labels are keyword-inferred. [src: clay_confined_subsurface] See [[summaries/clay_confined_subsurface__REPORT]] and [[summaries/bacillota_b_subsurface_accessory__REPORT]].
+This page covers the clay-confined cultured genome cohort: the anchor_deep, anchor_shallow and soil_baseline cohorts assembled from kbase_ke_pangenome biosample metadata and CheckM-filtered for comparison. The clay report built the cohort from `ncbi_env` keywords and filtered it with CheckM ≥80% / ≤5%. Its deep cohort is small (9 genomes before filtering). The compartment labels are keyword-inferred. [src: clay_confined_subsurface] See [[summaries/clay_confined_subsurface__REPORT]] and [[summaries/bacillota_b_subsurface_accessory__REPORT]].
 
 ## Key facts
 
 ### Assembly in the clay report
 
-The clay report assembled the cohort from `kbase_ke_pangenome.ncbi_env` in the KBase Data Lakehouse. It filtered on clay-related isolation_source and env_* keywords and joined to the pangenome through `genome.ncbi_biosample_id`. [src: clay_confined_subsurface] See [[entities/kbase-ke-pangenome]]. The quality filter required CheckM ≥80% / ≤5%. [src: clay_confined_subsurface] The notebook 01_cohort_assembly.ipynb pulls clay-mentioning biosamples, classifies them as deep, shallow or unclassified, and joins them to the pangenome. [src: clay_confined_subsurface] The notebook 03_soil_baseline.ipynb builds a phylum-stratified soil/sediment baseline with the same feature pipeline as the clay cohort. [src: clay_confined_subsurface]
+The clay report assembled the cohort from `kbase_ke_pangenome.ncbi_env` in the KBase Data Lakehouse. It filtered on clay-related isolation_source and env_* keywords and joined to the pangenome through `genome.ncbi_biosample_id`. See [[entities/kbase-ke-pangenome]]. The quality filter required CheckM ≥80% / ≤5%. The notebook 01_cohort_assembly.ipynb pulls clay-mentioning biosamples, classifies them as deep, shallow or unclassified, and joins them to the pangenome. The notebook 03_soil_baseline.ipynb builds a phylum-stratified soil/sediment baseline with the same feature pipeline as the clay cohort. [src: clay_confined_subsurface]
 
 ### Cohort sizes
 
@@ -22,7 +22,7 @@ The clay report assembled the cohort from `kbase_ke_pangenome.ncbi_env` in the K
 | anchor_shallow | 30 → 30 | Coalvale silty clay 8; Cerrado clay 1; agricultural clay 21 [src: clay_confined_subsurface] |
 | soil_baseline | 150 → 137 | Phylum-stratified soil/sediment with no clay mention: Pseudomonadota 50, Bacillota 40, Bacillota_B 20, Bacteroidota 20, Actinomycetota 20 [src: clay_confined_subsurface] |
 
-The deep cohort has 9 genomes before filtering, 8 from Mont Terri Opalinus boreholes and 1 from a bentonite formation. [src: clay_confined_subsurface] See [[entities/mont-terri-opalinus-clay]]. The shallow comparison cohort is n=30 isolates from Coalvale, Cerrado and agricultural soils. [src: clay_confined_subsurface]
+The deep cohort has 9 genomes before filtering, 8 from Mont Terri Opalinus boreholes and 1 from a bentonite formation. See [[entities/mont-terri-opalinus-clay]]. The shallow comparison cohort is n=30 isolates from Coalvale, Cerrado and agricultural soils. [src: clay_confined_subsurface]
 
 ### Use in the clay report's comparison
 
@@ -30,7 +30,7 @@ In that report the deep and shallow marker profiles mirror each other. anchor_de
 
 ### Bacillota_B version
 
-The [[entities/bacillota-b]] report built a separate deep-clay anchor of 10 genomes. BacDive expansion using kescience_bacdive isolation and taxonomy yielded zero additional Bacillota_B in that run. The anchor came almost entirely from an `ncbi_env` keyword search. [src: bacillota_b_subsurface_accessory] See [[entities/bacdive]]. Its soil baseline has 62 phylum-matched soil/sediment genomes: Syntrophomonadales 29, Desulfitobacteriales 16, Moorellales 6, Thermacetogeniales 4, Ammonifexales 2, Carboxydocellales 2, Desulfotomaculales 1, Heliobacteriales 1 and Thermincolales 1. [src: bacillota_b_subsurface_accessory] The notebook 01_cohort_assembly.ipynb there assembles the Bacillota_B universe, the 10-anchor / 62-baseline cohort and the IR PFAM availability gate. [src: bacillota_b_subsurface_accessory]
+The [[entities/bacillota-b]] report built a separate deep-clay anchor of 10 genomes. BacDive expansion using kescience_bacdive isolation and taxonomy yielded zero additional Bacillota_B in that run. The anchor came almost entirely from an `ncbi_env` keyword search. See [[entities/bacdive]]. Its soil baseline has 62 phylum-matched soil/sediment genomes: Syntrophomonadales 29, Desulfitobacteriales 16, Moorellales 6, Thermacetogeniales 4, Ammonifexales 2, Carboxydocellales 2, Desulfotomaculales 1, Heliobacteriales 1 and Thermincolales 1. The notebook 01_cohort_assembly.ipynb there assembles the Bacillota_B universe, the 10-anchor / 62-baseline cohort and the IR PFAM availability gate. [src: bacillota_b_subsurface_accessory]
 
 ## Data files
 

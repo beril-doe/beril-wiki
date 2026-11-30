@@ -1,56 +1,69 @@
 {
  "sections": {
-  "caveats": {
+  "candidate-level-and-conservation-results": {
    "claims": {
-    "counter_ion_effects:n125": "edit",
-    "counter_ion_effects:n149": "edit",
-    "metal_specificity:n105": "edit",
-    "metal_specificity:n106": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "conservation-by-tier": {
-   "claims": {
+    "bacdive_metal_validation:n47": "edit",
+    "counter_ion_effects:n42": "edit",
+    "counter_ion_effects:n43": "edit",
+    "counter_ion_effects:n44": "edit",
+    "counter_ion_effects:n45": "edit",
+    "fitness_effects_conservation:n1": "edit",
     "metal_cross_resistance:n30": "edit",
-    "metal_cross_resistance:n31": "edit",
     "metal_cross_resistance:n32": "edit",
     "metal_cross_resistance:n33": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "desulfovibrio-vulgaris-hildenborough-example": {
+  "classification-schemes": {
    "claims": {
-    "counter_ion_effects:n42": "edit",
-    "counter_ion_effects:n43": "edit",
-    "counter_ion_effects:n44": "edit",
-    "counter_ion_effects:n45": "edit"
+    "counter_ion_effects:n119": "edit",
+    "counter_ion_effects:n41": "edit",
+    "discoveries:n638": "edit",
+    "discoveries:n639": "edit",
+    "discoveries:n640": "edit",
+    "discoveries:n641": "edit",
+    "metal_cross_resistance:n29": "edit",
+    "metal_cross_resistance:n30": "edit",
+    "metal_cross_resistance:n31": "edit",
+    "metal_cross_resistance:n32": "edit",
+    "metal_cross_resistance:n33": "edit",
+    "metal_fitness_atlas:n110": "edit",
+    "metal_fitness_atlas:n96": "edit",
+    "metal_fitness_atlas:n97": "edit",
+    "metal_specificity:n1": "edit",
+    "metal_specificity:n61": "edit",
+    "metal_specificity:n62": "edit",
+    "metal_specificity:n63": "edit",
+    "metal_specificity:n64": "edit",
+    "metal_specificity:n67": "edit",
+    "metal_specificity:n68": "edit",
+    "metal_specificity:n69": "edit",
+    "metal_specificity:n94": "edit",
+    "soil_metal_functional_genomics:n13": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "lead": {
    "claims": {
-    "counter_ion_effects:n125": "edit",
-    "metal_specificity:n94": "edit"
+    "metal_specificity:n1": "edit",
+    "metal_specificity:n108": "edit",
+    "metal_specificity:n2": "edit",
+    "metal_specificity:n3": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -84,61 +97,44 @@
     "metal_specificity:n9": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "three-class-scheme-by-sick-rate": {
+  "threshold-robustness": {
    "claims": {
-    "counter_ion_effects:n119": "edit",
-    "counter_ion_effects:n41": "edit",
-    "discoveries:n638": "edit",
-    "discoveries:n639": "edit",
-    "discoveries:n640": "edit",
-    "discoveries:n641": "edit",
-    "metal_cross_resistance:n29": "edit",
-    "metal_cross_resistance:n30": "edit",
-    "metal_cross_resistance:n31": "edit",
-    "metal_cross_resistance:n32": "edit",
-    "metal_cross_resistance:n33": "edit",
-    "metal_fitness_atlas:n110": "edit",
-    "metal_fitness_atlas:n148": "edit",
-    "metal_fitness_atlas:n96": "edit",
-    "metal_fitness_atlas:n97": "edit",
-    "metal_specificity:n1": "edit",
-    "metal_specificity:n2": "edit",
-    "metal_specificity:n61": "edit",
-    "metal_specificity:n62": "edit",
-    "metal_specificity:n63": "edit",
-    "metal_specificity:n64": "edit",
-    "metal_specificity:n67": "edit",
-    "metal_specificity:n68": "edit",
-    "metal_specificity:n69": "edit",
-    "metal_specificity:n94": "edit"
+    "annotation_gap_discovery:n88": "edit",
+    "field_vs_lab_fitness:n51": "edit",
+    "metal_specificity:n108": "edit",
+    "metal_specificity:n3": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "threshold-robustness-and-validation": {
+  "validation-and-cross-checks": {
    "claims": {
-    "metal_specificity:n108": "edit",
+    "comprehensive_metal_ecology:n500": "edit",
+    "counter_ion_effects:n125": "edit",
+    "counter_ion_effects:n149": "edit",
+    "metal_fitness_atlas:n148": "edit",
+    "metal_specificity:n105": "edit",
+    "metal_specificity:n106": "edit",
     "metal_specificity:n126": "edit",
-    "metal_specificity:n3": "edit",
     "metal_specificity:n57": "edit",
     "metal_specificity:n58": "edit",
     "metal_specificity:n59": "edit",
     "metal_specificity:n60": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

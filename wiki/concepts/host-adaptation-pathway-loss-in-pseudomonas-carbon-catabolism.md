@@ -1,11 +1,11 @@
 ---
 type: "Concept"
 description: "Covers the loss of plant-derived sugar catabolism in host-associated Pseudomonas lineages relative to free-living/plant-associated ones, and the retention of amino acid and organic acid pathways; stops short of within-infection evolution beyond the cited comparisons."
-sources: ["summaries/discoveries.md", "summaries/pseudomonas_carbon_ecology__REPORT.md"]
+sources: ["summaries/cf_formulation_design__REPORT.md", "summaries/discoveries.md", "summaries/metabolic_capability_dependency__REPORT.md", "summaries/pathway_capability_dependency__REPORT.md", "summaries/pseudomonas_carbon_ecology__REPORT.md"]
 ---
 # Host-adaptation pathway loss in Pseudomonas carbon catabolism
 
-Host-associated *Pseudomonas* lineages have lost most plant-derived sugar catabolism, while amino acid and organic acid pathways stay nearly universal. The evidence is a genome-scale comparison of GapMind carbon pathway predictions across 433 *Pseudomonas* species (12,732 genomes). It is a computational prediction comparison across species, not a measurement of growth. [src: discoveries] See also [[entities/gapmind]], [[entities/pseudomonas]] and [[entities/pseudomonas-aeruginosa]].
+Host-adapted Pseudomonas lineages lost plant-derived sugar catabolism but kept amino acid and organic acid pathways. The genome-scale evidence comes from one report, pseudomonas_carbon_ecology, and a digest of it, and it supports this strongly. [src: discoveries, pseudomonas_carbon_ecology] The lung-genome results from cf_formulation_design point the same way. [src: cf_formulation_design] Most of the interpretation (host adaptation, release from selection) is the reports' explanation, not a direct test. [src: pseudomonas_carbon_ecology] The page covers [[entities/pseudomonas-aeruginosa]] and its relatives, using [[entities/gapmind]] pathway predictions.
 
 ## Literature Context
 
@@ -19,11 +19,9 @@ The corpus's findings are therefore consistent with the literature in direction 
 
 ## Sugar pathway loss in the P. aeruginosa group
 
-The *P. aeruginosa* group shows near-complete loss of plant-derived sugar catabolism compared with the *P. fluorescens/putida* group. [src: discoveries] In subgenus terms, *Pseudomonas* sensu stricto shows this loss relative to *Pseudomonas_E*. [src: pseudomonas_carbon_ecology] Comparing 7 *Pseudomonas* s.s. species with 189 *Pseudomonas_E* species (each with >=5 genomes), [[entities/mann-whitney-u-test|Mann-Whitney U tests]] with Benjamini-Hochberg false discovery rate (FDR) correction found 43 of 62 pathways significantly different (q < 0.05). [src: pseudomonas_carbon_ecology, discoveries] Nineteen pathways showed no significant difference. [src: pseudomonas_carbon_ecology]
+The report compared 433 Pseudomonas species (12,732 genomes) using GapMind carbon pathway predictions. It found near-complete loss of plant-derived sugar catabolism in the P. aeruginosa group relative to the P. fluorescens/putida group. [src: discoveries, pseudomonas_carbon_ecology] Using species with at least 5 genomes (7 Pseudomonas s.s. and 189 Pseudomonas_E species), [[entities/mann-whitney-u-test|Mann-Whitney U tests]] with Benjamini-Hochberg false discovery rate (FDR) correction found 43 of 62 pathways significantly different (q < 0.05). [src: pseudomonas_carbon_ecology, discoveries] The report rates its hypothesis of pathway loss in host-associated clades "strongly supported". [src: pseudomonas_carbon_ecology]
 
-All 7 pathways that differ by more than 50 percentage points (pp) involve plant-derived sugars or sugar alcohols. These are absent from *P. aeruginosa* but prevalent in the *P. fluorescens* group. [src: pseudomonas_carbon_ecology] The report counts differences of >50 pp for 7 pathways and >10 pp for 15 pathways. It calls this the most comprehensive evidence to date for metabolic streamlining in host-adapted *Pseudomonas*. [src: pseudomonas_carbon_ecology]
-
-Pathway completeness in the *P. aeruginosa* group versus the *P. fluorescens* group:
+All 7 pathways that differ by more than 50 percentage points (pp) involve plant-derived sugars or sugar alcohols. These are absent from P. aeruginosa but common in the P. fluorescens group. Differences exceed 50 pp for 7 pathways and 10 pp for 15 pathways. The principal component analysis (PCA) axis that explains most variation in species pathway profiles separates Pseudomonas s.s. from Pseudomonas_E, driven by this sugar loss. Mean carbon pathway richness is 56.1 in the P. fluorescens/putida group and about 50 in P. aeruginosa. [src: pseudomonas_carbon_ecology]
 
 | Pathway | P. aeruginosa group | P. fluorescens group | Difference |
 |---|---|---|---|
@@ -35,36 +33,35 @@ Pathway completeness in the *P. aeruginosa* group versus the *P. fluorescens* gr
 | Mannitol | 25.9% | 77.5% | +51.6 pp [src: pseudomonas_carbon_ecology] |
 | Sorbitol | 25.9% | 77.4% | +51.5 pp [src: pseudomonas_carbon_ecology] |
 
-A second summary of the same comparison gives the largest effects as xylose (+74 pp), ribose (+64 pp), arabinose (+63 pp), galacturonate (+60 pp) and myo-inositol (+59 pp). [src: discoveries]
+The digest of the same work lists the largest effects as xylose (+74 pp), ribose (+64 pp), arabinose (+63 pp), galacturonate (+60 pp) and myo-inositol (+59 pp). [src: discoveries] The report describes xylose, arabinose and myo-inositol as near-completely lost (0% vs. 59-74%). It describes ribose, galacturonate, mannitol and sorbitol as dramatically reduced. [src: pseudomonas_carbon_ecology]
 
-The *P. aeruginosa* group has near-complete loss of xylose, arabinose and myo-inositol catabolism (0% versus 59-74% in the *P. fluorescens* group). It also has dramatic reductions in ribose, galacturonate, mannitol and sorbitol pathways. [src: pseudomonas_carbon_ecology] In a principal component analysis (PCA) of species pathway profiles, the primary axis separates *Pseudomonas* s.s. from *Pseudomonas_E*, driven by this sugar loss. [src: pseudomonas_carbon_ecology] The *P. fluorescens/putida* group also has greater carbon pathway breadth (mean richness 56.1) than *P. aeruginosa* (mean richness ~50), particularly for sugar and sugar alcohol catabolism. [src: pseudomonas_carbon_ecology]
+## What is retained
 
-## Retained pathways
+Amino acid catabolism (arginine, histidine, serine, glutamate) and core organic acid pathways (citrate, succinate, pyruvate) stay near-universal (>99%) in both subgenera. [src: pseudomonas_carbon_ecology] The digest gives >99.5% for amino acid catabolism in both groups. [src: discoveries] Arginine, histidine, serine and glutamate pathways remain >99.5% complete in P. aeruginosa. Nineteen carbon pathways did not differ significantly between subgenera. A "shared core" of conserved central carbon pathways includes acetate, pyruvate, fructose, L-lactate, D-lactate, glycerol, alanine, sucrose, 2-oxoglutarate, propionate, phenylacetate, deoxyribonate and glucose-6-phosphate. [src: pseudomonas_carbon_ecology]
 
-Amino acid catabolism, including arginine, histidine, serine and glutamate, stays near-universal (>99%) in both subgenera. [src: pseudomonas_carbon_ecology] Core organic acid pathways for citrate, succinate and pyruvate also stay near-universal (>99%). [src: pseudomonas_carbon_ecology] A separate summary puts amino acid catabolism above 99.5% in both groups. [src: discoveries] In *P. aeruginosa*, the four amino acid pathways stay >99.5% complete despite the sugar losses. [src: pseudomonas_carbon_ecology]
+Rhamnose and fucose are a null result. They were more complete in P. aeruginosa than in the P. fluorescens group, but the difference was not significant after FDR correction. The report suggests this may reflect rhamnolipid use as virulence factors. [src: pseudomonas_carbon_ecology]
 
-The report lists a shared core of conserved central carbon metabolism: acetate, pyruvate, fructose, L-lactate, D-lactate, glycerol, alanine, sucrose, 2-oxoglutarate, propionate, phenylacetate, deoxyribonate and glucose-6-phosphate. [src: pseudomonas_carbon_ecology]
+## Lung genomes
+
+Among 1,796 lung P. aeruginosa genomes, amino acid catabolic pathways were 97.4% conserved in mean completeness. All 15 PROTECT strain groups kept the same core amino acid pathways at 97%+ conservation. Amino acid pathways did not differ between ExoU+ and ExoS+ strains: GapMind score differences were <0.03 on a 1–5 scale, with zero FDR-significant pathways. CF-derived and non-CF lung isolates differed in 6 pathways, all sugar-related, and in no amino acid pathway. The report also found that lung genomes lose sorbitol, mannitol and gluconate pathways while amino acid catabolism stays invariant. [src: cf_formulation_design] See [[concepts/pathogen-metabolic-adaptation-in-the-lung-and-stability-of-competition-targets]].
 
 ## Interpretation
 
-These readings go beyond the measurements, which are pathway predictions.
+The reports offer these explanations, which are not directly tested here.
 
-- The report reads the pattern as *P. aeruginosa* keeping amino acid catabolism for host growth, for example on cystic fibrosis (CF) sputum amino acids. It reads the sugar losses as loss of degradation for plant carbon sources the bacterium no longer meets. [src: pseudomonas_carbon_ecology] This is consistent with CF sputum being amino acid-dominated. [src: discoveries] See [[entities/cystic-fibrosis-sputum]].
-- The report says the lost sources are those expected to be irrelevant where amino acids and organic acids dominate. [src: pseudomonas_carbon_ecology]
-- The lost pathways (xylose, arabinose, myo-inositol, galacturonate) are involved in plant cell wall and rhizosphere carbon cycling. The report calls this consistent with release from selection for plant-associated metabolism during the move to animal hosts. [src: pseudomonas_carbon_ecology]
-- The report rates the pathway-loss hypothesis for host-associated clades as strongly supported. [src: pseudomonas_carbon_ecology]
+- The lost pathways serve plant cell wall and rhizosphere carbon cycling. The report reads their loss as release from selection for plant-associated metabolism during the move to animal hosts. [src: pseudomonas_carbon_ecology]
+- P. aeruginosa keeps amino acid catabolism for growth in hosts, such as on [[entities/cystic-fibrosis-sputum|cystic fibrosis (CF) sputum]] amino acids, and loses plant-carbon degradation it no longer needs. [src: pseudomonas_carbon_ecology]
+- The lung-genome report calls this metabolic streamlining under relaxed selection in amino acid-rich sputum. [src: cf_formulation_design]
+- The sugar losses are conserved at the species level, not strain-specific. [src: pseudomonas_carbon_ecology]
+- Much of the "loss" seen in infection therefore likely reflects ancestral streamlining of the lineage. The pathways were already absent across thousands of isolates. [src: pseudomonas_carbon_ecology]
 
-## Lineage-level, not within-infection
+The genome-scale results quantify the pattern across the genus, not adaptation within one species during infection. [src: pseudomonas_carbon_ecology]
 
-The comparison is genome-scale across the genus, not adaptation within one species during infection. [src: pseudomonas_carbon_ecology] The losses are conserved at the species level rather than strain-specific. [src: pseudomonas_carbon_ecology] The report suggests that much of the metabolic loss attributed to infection reflects ancestral streamlining of the *P. aeruginosa* lineage, because the pathways were already absent across thousands of isolates. [src: pseudomonas_carbon_ecology] For lung-adaptation context see [[concepts/pathogen-metabolic-adaptation-in-the-lung-and-stability-of-competition-targets]]. For the lineage-versus-ecology question see [[concepts/phylogenetic-structure-versus-ecological-adaptation-in-gene-content-patterns]].
-
-## Tensions
-
-- Rhamnose pathway completeness was higher in *P. aeruginosa* (66.8%) than in the *P. fluorescens* group (41.3%). [src: pseudomonas_carbon_ecology] Fucose was also higher (66.8% versus 45.1%). [src: pseudomonas_carbon_ecology] Neither difference was significant after FDR correction, so they do not fit the pattern of loss but are not established reversals. The report suggests they may reflect rhamnolipid use as virulence factors. This is a suggestion only. [src: pseudomonas_carbon_ecology]
+A related, separate result from other reports bears on the contrast. Carbon utilization pathways were 24.3% latent versus 6.5% for amino acid biosynthesis, which the report interprets as distinct selective pressures. It predicts that organisms in nutrient-rich environments lose carbon-pathway genes disproportionately, while amino acid biosynthesis genes stay under stronger purifying selection. [src: metabolic_capability_dependency] This is a prediction, not a test of Pseudomonas. A different report suggests carbon pathways show smaller core-versus-all completeness gaps, perhaps because their genes are universally present or absent. [src: pathway_capability_dependency]
 
 ## Open Directions
 
-- Test whether the sugar losses are tied to one clade or arose repeatedly. Map the pathway calls onto a species phylogeny and use phylogenetic comparative methods. The 7 *Pseudomonas* s.s. species are too few to separate lineage from ecology.
-- Check the predictions by growth assays of *P. aeruginosa* and *P. fluorescens* group isolates on xylose, arabinose, myo-inositol and galacturonate.
-- Compare isolates from early and late infection with environmental isolates. This would show whether any further loss accrues during infection beyond the ancestral loss.
-- Repeat the rhamnose and fucose comparison with more *P. aeruginosa* species or genomes to see whether the non-significant difference becomes resolvable.
+- Test the ancestral-streamlining claim by mapping sugar pathway loss onto a Pseudomonas phylogeny. This would show whether losses occur once at the base of the P. aeruginosa group or repeatedly.
+- Compare clinical and environmental P. aeruginosa isolates for the pathways at 25–29% completeness (ribose, galacturonate, mannitol, sorbitol). This would show whether the partial retention reflects within-species variation.
+- Check whether rhamnose and fucose completeness differs with a larger sample or finer pathway scoring. This would settle the non-significant rhamnolipid-linked trend.
+- Run the same subgenus comparison on other host-associated and free-living genera. This would test the nutrient-rich-environment prediction beyond Pseudomonas.

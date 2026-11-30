@@ -24,10 +24,10 @@ The 24 species ran in two batches, 18 and then 6 after a background-task timeout
 
 ## Performance
 
-The per-species join took 140–290 s on species with 50–250 genomes, with a median of ~200 s. [src: gene_copy_number_variation] The report puts the 24-species pilot at ~80 min total. [src: gene_copy_number_variation] It also says the pilot took ~80 min on JupyterHub. [src: gene_copy_number_variation]
+The per-species join took 140–290 s on species with 50–250 genomes, with a median of ~200 s. The report puts the 24-species pilot at ~80 min total. It also says the pilot took ~80 min on JupyterHub. [src: gene_copy_number_variation]
 
 The same digest recommends registering target cluster and genome IDs as temporary views and using BROADCAST hints on both filter tables. [src: pitfalls] See also [[concepts/spark-query-scale-limits-and-notebook-session-constraints-in-lakehouse-analyses]] and [[summaries/pitfalls]].
 
 ## Scaling
 
-The report recommends CTS batch processing, not a JupyterHub notebook loop, for 100+ species. [src: gene_copy_number_variation] Scaling to 100–200 species would give power for phylum-specific tests. It would also allow decomposing the Pseudomonadota versus Campylobacterota effect-size difference. [src: gene_copy_number_variation]
+The report recommends CTS batch processing, not a JupyterHub notebook loop, for 100+ species. Scaling to 100–200 species would give power for phylum-specific tests. It would also allow decomposing the Pseudomonadota versus Campylobacterota effect-size difference. [src: gene_copy_number_variation]

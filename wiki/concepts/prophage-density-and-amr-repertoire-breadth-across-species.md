@@ -1,11 +1,11 @@
 ---
 type: "Concept"
 description: "Species-level association between prophage marker density and the number of distinct AMR genes, its robustness to genome count and phylogeny, and candidate mechanisms; stops short of proof of phage-mediated transfer."
-sources: ["summaries/prophage_amr_comobilization__REPORT.md"]
+sources: ["summaries/amr_fitness_cost__REPORT.md", "summaries/amr_pangenome_atlas__REPORT.md", "summaries/microbeatlas_metal_ecology__REPORT.md", "summaries/phage_defense_arsenal__REPORT.md", "summaries/prophage_amr_comobilization__REPORT.md", "summaries/prophage_ecology__REPORT.md", "summaries/t4ss_cazy_environmental_hgt__REPORT.md"]
 ---
 # Prophage density and AMR repertoire breadth across species
 
-Species-level association between prophage marker density and the number of distinct AMR genes, its robustness to genome count and phylogeny, and candidate mechanisms; stops short of proof of phage-mediated transfer.
+Across 4,770 species, prophage marker density tracks the number of distinct antimicrobial resistance (AMR) genes a species carries. The association is strong, survives control for genome count, and appears in each of five major phyla. It does not prove that phages move resistance genes, and the main report says so. [src: prophage_amr_comobilization] See [[summaries/prophage_amr_comobilization__REPORT]].
 
 ## Literature Context
 
@@ -17,37 +17,35 @@ The corpus reports a positive correlation between prophage marker density and AM
 
 ## The species-level association
 
-Prophage marker density correlates positively with AMR repertoire breadth (Spearman rho=0.572, p<10^-300, n=4,770 species). [src: prophage_amr_comobilization] See [[entities/spearman-rank-correlation]]. The report also gives rho=0.608 (p<10^-300) for prophage/genome versus AMR/genome. [src: prophage_amr_comobilization] These are two different measures, so each is stated on its own.
-
-A log-log regression gives a slope of 0.823 (SE=0.018, standard error), p<10^-300. [src: prophage_amr_comobilization] A 10-fold increase in prophage density predicts a ~6.6-fold increase in AMR breadth (slope=0.823, R²=0.30). [src: prophage_amr_comobilization] The report says prophage density explains 30% of the variance in AMR breadth, and calls it a stronger predictor than previously documented. [src: prophage_amr_comobilization]
-
-For context, of 27,702 species in the pangenome, 14,669 (52.9%) carry both AMR and prophage markers. [src: prophage_amr_comobilization]
+Species with higher prophage marker density carry broader AMR repertoires (Spearman rho=0.572, p<10^-300, n=4,770 species). A log-log regression predicts a ~6.6-fold increase in AMR breadth for a 10-fold increase in prophage density (slope=0.823, R²=0.30). The slope has SE=0.018 and p<10^-300. The prophage/genome and AMR/genome measures also correlate (rho=0.608, p<10^-300). The report says prophage density explains 30% of variance in AMR breadth, a stronger predictor than previously documented. It extends earlier work from ~100 species to 4,770 and controls genome count instead of capsule presence. Of 27,702 species in the pangenome, 14,669 (52.9%) carry both AMR and prophage markers. [src: prophage_amr_comobilization]
 
 ## Robustness
 
-After controlling for genome count, the association persists (partial Spearman rho=0.464, p=1.0×10^-253). [src: prophage_amr_comobilization] The report says this extends earlier work from ~100 species to 4,770 species, and that it controls genome count rather than capsule presence. [src: prophage_amr_comobilization]
+Controlling for genome count leaves a partial Spearman rho=0.464 (p=1.0×10^-253). The correlation is significant in all five major phyla. Pseudomonadota has rho=0.54. Bacillota_A has rho=0.55. Bacillota has rho=0.40. Bacteroidota has rho=0.59. Actinomycetota has rho=0.29. The report reads this pan-phylogenetic consistency as arguing against phylogenetic confounding. [src: prophage_amr_comobilization] See [[concepts/phylogenetic-confounding-of-environment-amr-associations]].
 
-The correlation is significant in each of five major phyla. The values are:
+## Related associations that point the same way
 
-| Phylum | rho |
-|---|---|
-| Pseudomonadota | 0.54 [src: prophage_amr_comobilization] |
-| Bacillota_A | 0.55 [src: prophage_amr_comobilization] |
-| Bacillota | 0.40 [src: prophage_amr_comobilization] |
-| Bacteroidota | 0.59 [src: prophage_amr_comobilization] |
-| Actinomycetota | 0.29 [src: prophage_amr_comobilization] |
+These results concern different quantities, so they are not direct replications.
 
-The report reads this pan-phylogenetic consistency as arguing against phylogenetic confounding. [src: prophage_amr_comobilization]
+- Defense-system count and prophage-cluster burden correlate across species (rho=0.609, n=7,323). [src: phage_defense_arsenal] A negative-binomial GLM (generalized linear model) controlling for genome size and phylum keeps a prophage effect (β=2.0×10⁻⁴, p<0.001). [src: phage_defense_arsenal] All 9 major phyla show positive partial rho after genome-size control, from 0.18 in Actinomycetota to 0.53 in Campylobacterota. [src: phage_defense_arsenal] See [[concepts/defense-system-burden-scaling-with-prophage-load-anti-phage-arms-race]].
+- Genome size is the dominant predictor of prophage composition (rho=0.717 with prophage cluster count), followed by environment and then phylogeny. [src: prophage_ecology] Environment affects module composition beyond phylogeny (PERMANOVA, permutational multivariate analysis of variance, F=30.04 vs F=6.17, both p=0.01). [src: prophage_ecology] See [[concepts/environmental-structuring-of-prophage-gene-modules-beyond-host-phylogeny]].
+- In 2,008 species, AlphaEarth-based environmental niche breadth correlates with prophage module count after controlling for genome size (partial rho=0.468, p=8.41e-110). [src: prophage_ecology] Separately, another report found a correlation between environmental diversity and AMR count (rho=0.466), and it suggests the hypothesis that niche breadth enables resistance accumulation through more horizontal-transfer opportunities. [src: amr_pangenome_atlas] The claims do not state that the two environmental measures are identical.
+- At genus level, broader metal-resistance repertoires go with broader ecological ranges beyond phylogeny. This holds across several robustness checks. [src: microbeatlas_metal_ecology]
 
 ## Candidate mechanisms
 
-The report names two non-exclusive mechanisms. First, prophages may directly mobilize resistance genes by specialized or generalized transduction. [src: prophage_amr_comobilization] Second, species with many prophages may have high recombination potential and so acquire genes more readily from other mobile elements. [src: prophage_amr_comobilization] The report offers both as consistent with the association. [src: prophage_amr_comobilization]
+The report offers two non-exclusive explanations. Prophages may directly mobilize resistance genes by specialized or generalized transduction. Alternatively, species with many prophages may have high recombination potential and acquire genes more readily from other mobile elements. [src: prophage_amr_comobilization] A separate report suggests AMR gene conservation reflects how and when genes were acquired rather than fitness cost. [src: amr_fitness_cost] A T4SS (type IV secretion system) study found no plasmid-borne CAZy genes and elevated MGE (mobile genetic element) density. It reads this as consistent with chromosomal or integrative transfer, not plasmid mobilisation. That result concerns CAZy genes, not AMR. [src: t4ss_cazy_environmental_hgt]
 
-The report's caveat is that species with open pangenomes may independently accumulate both prophages and AMR genes. [src: prophage_amr_comobilization] This alternative would produce the same species-level correlation without any phage-mediated transfer.
+## Tensions and caveats
+
+- The H2 association does not prove phage-mediated AMR transfer. Species with open pangenomes may independently accumulate both prophages and AMR genes. [src: prophage_amr_comobilization]
+- The prophage_ecology classifier over-counts by design, because integrase, holin and endolysin terms also match non-phage bacterial genes. [src: phage_defense_arsenal] `n_prophage_modules` saturates at 7 for 35% of species and is not a specific prophage count. [src: phage_defense_arsenal]
+- The prophage_ecology report attributes its higher prophage prevalence likely to counting individual prophage-associated gene clusters, including domesticated remnants, not intact prophages. [src: prophage_ecology] See [[concepts/annotation-based-prophage-detection-prevalence-and-domesticated-remnants]].
 
 ## Open Directions
 
-- Test whether AMR genes sit on or next to prophage regions within genomes. This would separate direct transduction from shared accumulation.
-- Add pangenome openness as a covariate, or stratify by it, to test the open-pangenome explanation.
-- Repeat the analysis with a phylogenetic comparative method, such as phylogenetic generalized least squares, to test the phylogenetic-confounding argument directly.
-- Explain why Actinomycetota (rho=0.29) is weaker than Bacteroidota (rho=0.59). Check whether the cause is marker detection or biology.
+- Test whether AMR genes sit physically near prophage markers within genomes of high-density species. This would separate direct transduction from shared accumulation in open pangenomes.
+- Add pangenome openness as a covariate in the species-level model to test the open-pangenome explanation.
+- Repeat the analysis with a stricter, intact-prophage definition. This would show whether over-counting and domesticated remnants inflate rho.
+- Run a phylogenetic regression, such as PGLS (phylogenetic generalized least squares), on the species data. This would test the within-phylum argument formally.
+- Include niche breadth from AlphaEarth together with prophage density to see whether each adds explanatory power for AMR breadth.

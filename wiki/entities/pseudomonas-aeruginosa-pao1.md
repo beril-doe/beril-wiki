@@ -16,6 +16,6 @@ This page covers Pseudomonas aeruginosa PAO1 (also P. aeruginosa PAO1, PAO1). It
 
 ## Literature coverage
 
-PAO1 has 5,928 papers in PaperBLAST. [src: paperblast_explorer] The top 3 bacteria by papers are all well-known pathogens or model organisms: M. tuberculosis H37Rv (9,079 papers), E. coli K-12 (8,860) and P. aeruginosa PAO1. [src: paperblast_explorer]
+PAO1 has 5,928 papers in PaperBLAST. The top 3 bacteria by papers are all well-known pathogens or model organisms: M. tuberculosis H37Rv (9,079 papers), E. coli K-12 (8,860) and P. aeruginosa PAO1. [src: paperblast_explorer]
 
 See [[concepts/organism-selection-and-taxonomic-coverage-bias-for-experimental-characterization-of-dark-genes]] and [[concepts/literature-coverage-bias-and-text-mining-limits]] for the wider context.

@@ -3,7 +3,7 @@
   "caveats-and-open-work": {
    "claims": {
     "webofmicrobes_explorer:n109": "edit",
-    "webofmicrobes_explorer:n11": "edit",
+    "webofmicrobes_explorer:n110": "edit",
     "webofmicrobes_explorer:n111": "edit",
     "webofmicrobes_explorer:n112": "edit",
     "webofmicrobes_explorer:n113": "edit",
@@ -13,35 +13,22 @@
     "webofmicrobes_explorer:n14": "edit",
     "webofmicrobes_explorer:n37": "edit",
     "webofmicrobes_explorer:n39": "edit",
-    "webofmicrobes_explorer:n42": "edit",
     "webofmicrobes_explorer:n50": "edit",
-    "webofmicrobes_explorer:n59": "edit",
     "webofmicrobes_explorer:n7": "edit",
+    "webofmicrobes_explorer:n70": "edit",
     "webofmicrobes_explorer:n71": "edit",
-    "webofmicrobes_explorer:n72": "edit",
+    "webofmicrobes_explorer:n78": "edit",
     "webofmicrobes_explorer:n79": "edit",
     "webofmicrobes_explorer:n8": "edit",
+    "webofmicrobes_explorer:n83": "edit",
     "webofmicrobes_explorer:n90": "edit",
-    "webofmicrobes_explorer:n91": "edit"
+    "webofmicrobes_explorer:n91": "edit",
+    "webofmicrobes_explorer:n94": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "data-and-methods": {
-   "claims": {
-    "webofmicrobes_explorer:n95": "edit",
-    "webofmicrobes_explorer:n96": "edit",
-    "webofmicrobes_explorer:n97": "edit",
-    "webofmicrobes_explorer:n98": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-015826-e61df2-rewrite-3199be7fdd",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -50,8 +37,13 @@
     "webofmicrobes_explorer:n0": "edit",
     "webofmicrobes_explorer:n1": "edit",
     "webofmicrobes_explorer:n10": "edit",
+    "webofmicrobes_explorer:n100": "edit",
+    "webofmicrobes_explorer:n101": "edit",
+    "webofmicrobes_explorer:n102": "edit",
+    "webofmicrobes_explorer:n103": "edit",
+    "webofmicrobes_explorer:n104": "edit",
+    "webofmicrobes_explorer:n105": "edit",
     "webofmicrobes_explorer:n11": "edit",
-    "webofmicrobes_explorer:n110": "edit",
     "webofmicrobes_explorer:n12": "edit",
     "webofmicrobes_explorer:n13": "edit",
     "webofmicrobes_explorer:n14": "edit",
@@ -104,7 +96,6 @@
     "webofmicrobes_explorer:n58": "edit",
     "webofmicrobes_explorer:n59": "edit",
     "webofmicrobes_explorer:n6": "edit",
-    "webofmicrobes_explorer:n60": "edit",
     "webofmicrobes_explorer:n61": "edit",
     "webofmicrobes_explorer:n62": "edit",
     "webofmicrobes_explorer:n63": "edit",
@@ -118,6 +109,7 @@
     "webofmicrobes_explorer:n70": "edit",
     "webofmicrobes_explorer:n71": "edit",
     "webofmicrobes_explorer:n72": "edit",
+    "webofmicrobes_explorer:n73": "edit",
     "webofmicrobes_explorer:n74": "edit",
     "webofmicrobes_explorer:n75": "edit",
     "webofmicrobes_explorer:n76": "edit",
@@ -127,27 +119,32 @@
     "webofmicrobes_explorer:n80": "edit",
     "webofmicrobes_explorer:n81": "edit",
     "webofmicrobes_explorer:n82": "edit",
-    "webofmicrobes_explorer:n83": "edit",
     "webofmicrobes_explorer:n84": "edit",
     "webofmicrobes_explorer:n85": "edit",
     "webofmicrobes_explorer:n86": "edit",
     "webofmicrobes_explorer:n87": "edit",
+    "webofmicrobes_explorer:n88": "edit",
     "webofmicrobes_explorer:n89": "edit",
     "webofmicrobes_explorer:n9": "edit",
     "webofmicrobes_explorer:n92": "edit",
     "webofmicrobes_explorer:n93": "edit",
-    "webofmicrobes_explorer:n94": "edit"
+    "webofmicrobes_explorer:n94": "edit",
+    "webofmicrobes_explorer:n95": "edit",
+    "webofmicrobes_explorer:n96": "edit",
+    "webofmicrobes_explorer:n97": "edit",
+    "webofmicrobes_explorer:n98": "edit",
+    "webofmicrobes_explorer:n99": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-015826-e61df2-rewrite-3199be7fdd",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "lead": {
    "claims": {
-    "webofmicrobes_explorer:n0": "edit",
+    "webofmicrobes_explorer:n50": "edit",
     "webofmicrobes_explorer:n60": "edit",
     "webofmicrobes_explorer:n73": "edit",
     "webofmicrobes_explorer:n78": "edit",
@@ -155,30 +152,29 @@
     "webofmicrobes_explorer:n88": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-015826-e61df2-rewrite-3199be7fdd",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "slots-into": {
    "claims": {
-    "webofmicrobes_explorer:n11": "edit",
-    "webofmicrobes_explorer:n12": "edit",
     "webofmicrobes_explorer:n16": "edit",
     "webofmicrobes_explorer:n35": "edit",
     "webofmicrobes_explorer:n37": "edit",
-    "webofmicrobes_explorer:n40": "edit",
+    "webofmicrobes_explorer:n39": "edit",
     "webofmicrobes_explorer:n50": "edit",
     "webofmicrobes_explorer:n59": "edit",
     "webofmicrobes_explorer:n7": "edit",
     "webofmicrobes_explorer:n79": "edit",
-    "webofmicrobes_explorer:n9": "edit"
+    "webofmicrobes_explorer:n8": "edit",
+    "webofmicrobes_explorer:n90": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-015826-e61df2-rewrite-3199be7fdd",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

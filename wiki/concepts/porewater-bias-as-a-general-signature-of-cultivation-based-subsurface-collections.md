@@ -1,30 +1,39 @@
 ---
 type: "Concept"
 description: "Whether cultured collections systematically favour motile, aerobic, high-energy-acceptor organisms from mobile porewater, and whether this holds across subsurface lithologies; stops at the specific KO-level results."
-sources: ["summaries/clay_confined_subsurface__REPORT.md", "summaries/discoveries.md", "summaries/oak_ridge_cultivation_gap__REPORT.md"]
+sources: ["summaries/bacdive_metal_validation__REPORT.md", "summaries/bacillota_b_subsurface_accessory__REPORT.md", "summaries/clay_confined_subsurface__REPORT.md", "summaries/discoveries.md", "summaries/gene_function_ecological_agora__REPORT.md", "summaries/oak_ridge_cultivation_gap__REPORT.md"]
 ---
 # Porewater bias as a general signature of cultivation-based subsurface collections
 
-This page covers whether cultured genome collections systematically favour motile, aerobic organisms that use high-energy electron acceptors and come from mobile porewater, and whether that holds across subsurface lithologies. The evidence is a clay (Opalinus) cohort and an ENIGMA cultured-versus-MAG comparison (MAG = metagenome assembled genomes) in mixed groundwater/aquifer, and they agree. [src: oak_ridge_cultivation_gap] The generality claim is the reports' suggestion and rests on these two lithologies only. [src: oak_ridge_cultivation_gap]
+Cultured subsurface genome collections appear to favour motile, aerobic organisms from mobile, oxygenated porewater. Two projects report the marker enrichment in two lithologies (clay, then mixed groundwater/aquifer). [src: oak_ridge_cultivation_gap] The evidence is two cohorts, so generality across other lithologies is still a hypothesis. See also [[concepts/cultivation-bias-toward-porewater-versus-rock-attached-subsurface-communities]] for the clay-specific case.
 
-## Evidence in clay
+## Clay: the original diagnostic
 
-In clay, the report treats the cohort as a porewater sample. All 8 Opalinus genomes in the KBase Data Lakehouse trace to BRC-3 or BIC-A1 borehole isolation sources, which the report calls a direct, quantitative diagnostic that cultivation captures the porewater rather than the rock-attached fraction. [src: clay_confined_subsurface] The report says the in-situ porewater versus rock-attached dichotomy, described by Bagnoud and Mitzscherling at community level, is preserved at genome-content level among cultured isolates. [src: clay_confined_subsurface] The central digest repeats this interpretation of the sulfate-reduction marker result. [src: discoveries] See [[concepts/cultivation-bias-toward-porewater-versus-rock-attached-subsurface-communities]], [[entities/mont-terri-opalinus-clay]] and [[summaries/clay_confined_subsurface__REPORT]].
+All 8 Opalinus genomes in the KBase Data Lakehouse trace to BRC-3 or BIC-A1 borehole isolation sources. The clay report reads this as a direct, quantitative diagnostic that cultivation captures the porewater fraction, not the rock-attached fraction. It says the in-situ porewater versus rock-attached dichotomy of Bagnoud and Mitzscherling is preserved at genome-content level among cultured isolates, and that the cohort sits unambiguously on the porewater side. [src: clay_confined_subsurface] The central discoveries digest repeats this interpretation, and it is the same result, not a second report. [src: discoveries]
 
-## Replication in mixed groundwater/aquifer
+A limit applies to the iron-reduction (IR) side. A later report says its Phase 1 IR correction is robust for multi-heme cytochromes. It does not settle whether the original clay narrative is fully recovered or partly undercut. The sulfate-reduction (SR) side is robust and the IR-side narrative loses force. [src: bacillota_b_subsurface_accessory]
 
-The ENIGMA comparison of cultured isolates against subsurface MAGs shows the same direction of enrichment. Aerobic-respiration coxABC markers had mean log2 enrichment = +7.29 with 91% prevalence in cultured genomes. [src: oak_ridge_cultivation_gap] Motility/chemotaxis markers (fliC, cheA, cheW) had mean log2 = +7.23 with 80% cultured prevalence. [src: oak_ridge_cultivation_gap] All 6 denitrification marker KOs (KEGG orthologs) were enriched in cultured genomes (log2 +1.5 to +3.0), narGH most strongly [src: oak_ridge_cultivation_gap]; the category mean was +2.05, and the report describes it as variable as predicted. [src: oak_ridge_cultivation_gap] The report states that this recapitulates the signature first documented in the clay project. [src: oak_ridge_cultivation_gap] It also finds the enrichment of aerobic respiration, motility and denitrification consistent between clay and mixed groundwater/aquifer lithologies. [src: oak_ridge_cultivation_gap] See [[summaries/oak_ridge_cultivation_gap__REPORT]].
+## Oak Ridge: a second lithology
+
+The Oak Ridge report compared ENIGMA cultured isolates with subsurface metagenome assembled genomes (MAGs) using KEGG ortholog (KO) markers. It found cultured enrichment of aerobic respiration, motility/chemotaxis and denitrification. [src: oak_ridge_cultivation_gap]
+
+| Marker group | KOs | Mean log2 ratio | Significant KOs | Note |
+|---|---|---|---|---|
+| Aerobic respiration (coxABC) | 3 | +7.29 | 3/3 | 91% prevalence in cultured genomes [src: oak_ridge_cultivation_gap] |
+| Motility/chemotaxis (fliC, cheA, cheW) | 3 | +7.23 | 3/3 | 80% cultured prevalence [src: oak_ridge_cultivation_gap] |
+| Denitrification | 6 | +2.05 | 6/6 | described as variable as predicted [src: oak_ridge_cultivation_gap] |
+
+All 6 denitrification marker KOs were enriched (log2 +1.5 to +3.0), and narGH gave the strongest signal. The report finds the enrichment consistent across clay and mixed groundwater/aquifer lithologies. It says the result recapitulates the clay signature. [src: oak_ridge_cultivation_gap]
 
 ## Interpretation and its limits
 
-The report reads these functions as systematic selection, during standard cultivation, of organisms from mobile, oxygenated porewater adapted to flow, oxygen gradients and high-energy electron acceptors. [src: oak_ridge_cultivation_gap] It suggests porewater bias appears to be a general property of cultivation-based genome collections, not specific to one subsurface lithology. [src: oak_ridge_cultivation_gap] This is a hypothesis resting on two lithologies. The two projects use different comparisons, so their numbers are not set against each other. See also [[concepts/cultivation-bias-in-genome-collections-versus-uncultivated-lineages]] and [[entities/cultivation-bias-diagnostic]].
+The Oak Ridge report reads these functions as systematic selection of organisms from mobile, oxygenated porewater during standard cultivation. It describes those organisms as adapted to flow, oxygen gradients and high-energy electron acceptors. It suggests porewater bias appears to be a general property of cultivation-based genome collections, not specific to one lithology. [src: oak_ridge_cultivation_gap] This is an interpretation from two cohorts, not a tested universal. The reports propose further tests: the clay report proposes granite-hosted Olkiluoto, basalt-hosted Oak Ridge and salt-cavern cohorts [src: clay_confined_subsurface], and the Oak Ridge report proposes other sites with cultured and MAG collections. [src: oak_ridge_cultivation_gap]
 
-## Proposed tests
-
-The clay report proposes testing the same SR/IR (sulfate reduction / iron reduction) marker framework on granite-hosted Olkiluoto, basalt-hosted Oak Ridge and salt-cavern cohorts in the KBase Data Lakehouse or future ingests. [src: clay_confined_subsurface] The Oak Ridge report proposes running cultivation_bias_diagnostic() at other Lakehouse sites with both cultured and MAG collections, to test whether the signature is universal. [src: oak_ridge_cultivation_gap]
+Other reports show that culture bias is not uniform. In one atlas analysis, Bacteroidota were 33.2% anaerobe against 22.0% atlas-wide, despite a type-strain culture bias toward aerobes. [src: gene_function_ecological_agora] Related caveats come from BacDive. It holds culturable, described strains, and metal-tolerant extremophiles may be under-represented. Rare Bacillota and Bacteroidota contamination isolates and a bias toward Pseudomonadota limit statistical power. [src: bacdive_metal_validation] The Bacillota report reads its result as consistent with streamlining being CPR-specific, with cultivable subsurface Firmicutes showing the opposite pattern. [src: bacillota_b_subsurface_accessory]
 
 ## Open Directions
 
-- Apply the SR/IR marker framework to Olkiluoto, Oak Ridge basalt and salt-cavern cohorts, to test lithologies beyond clay and aquifer.
-- Run cultivation_bias_diagnostic() at every Lakehouse site holding both cultured and MAG collections, to test universality.
-- Compare isolation-source metadata (porewater versus rock-attached sampling) with marker enrichment within a site, to test the porewater interpretation directly.
+- Apply the SR/IR marker framework to granite-hosted Olkiluoto, basalt-hosted Oak Ridge and salt-cavern cohorts, to test lithology generality.
+- Run [[entities/cultivation-bias-diagnostic]] at other sites that have both cultured and MAG collections, to test whether the signature is universal.
+- Resolve the IR-side clay narrative by testing whether iron-reduction markers beyond multi-heme cytochromes separate porewater from rock-attached fractions.
+- Check whether the Oak Ridge enrichments hold within single phyla, to separate cultivation bias from Pseudomonadota-heavy collection composition.

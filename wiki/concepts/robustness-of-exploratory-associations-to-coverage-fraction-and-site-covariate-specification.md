@@ -1,11 +1,11 @@
 ---
 type: "Concept"
 description: "How coverage-aware, fraction-aware, within-fraction and high-coverage sensitivity models change the apparent contamination–defense association and its multiple-testing standing."
-sources: ["summaries/discoveries.md", "summaries/enigma_contamination_functional_potential__REPORT.md", "summaries/pitfalls.md"]
+sources: ["summaries/comprehensive_metal_ecology__REPORT.md", "summaries/discoveries.md", "summaries/enigma_carbon_census_1__REPORT.md", "summaries/enigma_contamination_functional_potential__REPORT.md", "summaries/gene_function_ecological_agora__REPORT.md", "summaries/harvard_forest_warming__REPORT.md", "summaries/ibd_phage_targeting__REPORT.md", "summaries/microbeatlas_metal_ecology__REPORT.md", "summaries/phb_granule_ecology__REPORT.md", "summaries/pitfalls.md", "summaries/soil_metal_functional_genomics__REPORT.md"]
 ---
 # Robustness of exploratory associations to coverage, fraction and site covariate specification
 
-This page covers how coverage-aware, fraction-aware, within-fraction and high-coverage sensitivity models change the apparent contamination–defense association in [[entities/enigma]] communities. Primary tests were null, and coverage-aware models gave nominally significant defense associations. [src: discoveries] Only one exploratory model kept q=0.046 after global correction. [src: discoveries] The evidence is exploratory and comes from one project. See also [[concepts/contamination-and-metal-gradients-as-drivers-of-community-functional-potential]].
+This page covers how coverage-aware, fraction-aware, within-fraction and high-coverage models change the apparent contamination–defense association and its multiple-testing standing. In [[entities/enigma]] communities the confirmatory evidence is null, and the strongest positive exploratory signal is conditional on mapping coverage and model specification. [src: discoveries, enigma_contamination_functional_potential] Under global correction one exploratory model keeps q=0.046. [src: discoveries] Other reports run covariate or sensitivity checks of their own, summarised at the end.
 
 ## Literature Context
 
@@ -19,55 +19,53 @@ Against this background, the corpus's findings are consistent with the literatur
 
 The hub's proposed mixed-effects site models would address a gap that the heterogeneity above makes plausible.
 
-## Primary and confirmatory results are null
+## ENIGMA: primary null, then coverage-aware signal
 
-In the project with 108 overlap samples, primary univariate associations were non-significant for defense, stress, metabolism and mobilome outcomes in both mapping modes. [src: discoveries] After global Benjamini-Hochberg false discovery rate (BH-FDR) correction across all reported p-values, confirmatory genus-level defense Spearman tests stayed null (p=0.546/0.483; q=0.862/0.849). [src: discoveries] Re-testing the defense endpoint under four contamination indices (all-metals composite, uranium-only, top-3 variance metals, PCA-PC1) gave no significant result (all q=0.546 across 8 confirmatory-variant tests). [src: discoveries] The report concludes the null is not an artifact of one index formulation. [src: discoveries]
+In the ENIGMA contamination-functional project (108 overlap samples), primary univariate associations were non-significant for defense, stress, metabolism and mobilome outcomes in both mapping modes. Adding mapped-coverage-aware sensitivity models made the contamination–defense association significant. The coverage-adjusted [[entities/ordinary-least-squares-sensitivity-models|OLS]] (ordinary least squares) contamination p-values were 3.98e-4 relaxed and 3.54e-3 strict. The high-coverage subset Spearman p-values were 0.0207 relaxed and 0.0098 strict. [src: discoveries] The coverage-adjusted model includes contamination, depth, latitude, longitude and mapped_abundance_fraction. [src: enigma_contamination_functional_potential]
 
-## Coverage-aware models produce a signal
-
-Adding mapped-coverage terms made the contamination–defense association nominally significant, with coverage-adjusted ordinary least squares (OLS) contamination p = 3.98e-4 relaxed and 3.54e-3 strict. [src: discoveries] The OLS model includes contamination, depth, latitude, longitude and mapped_abundance_fraction. [src: enigma_contamination_functional_potential] Reported effects:
-
-- relaxed_all_clades coverage-adjusted OLS: beta = 0.000751, 95% bootstrap confidence interval (CI) [0.000224, 0.001779], p = 0.000398, FDR q = 0.0462. [src: enigma_contamination_functional_potential]
-- strict_single_clade coverage-adjusted OLS: beta = 0.000640, 95% bootstrap CI [0.000169, 0.001538], p = 0.00354, FDR q = 0.130. [src: enigma_contamination_functional_potential]
-
-The report finds the strongest positive exploratory defense associations in the coverage-aware adjustments. [src: enigma_contamination_functional_potential]
+The relaxed_all_clades model gave beta = 0.000751, 95% bootstrap CI (confidence interval) [0.000224, 0.001779], p = 0.000398, FDR (false discovery rate) q = 0.0462. The strict_single_clade model gave beta = 0.000640, 95% bootstrap CI [0.000169, 0.001538], p = 0.00354, FDR q = 0.130. [src: enigma_contamination_functional_potential]
 
 ## Fraction-aware and high-coverage models
 
-The fraction-aware model includes contamination, mapped_abundance_fraction and categorical community_fraction_type. [src: enigma_contamination_functional_potential] It was added to address possible confounding from collapsing community fractions. [src: enigma_contamination_functional_potential] It uses n = 212 sample-fraction rows, 106 for 0.2_micron_filter and 106 for 10_micron_filter. [src: enigma_contamination_functional_potential]
+The fraction-aware model includes contamination, mapped_abundance_fraction and categorical community_fraction_type. The notebook keeps community_fraction_type, parsed from sdt_community_name, to address possible confounding from collapsing community fractions. These models use n = 212 sample-fraction rows, 106 for 0.2_micron_filter and 106 for 10_micron_filter. [src: enigma_contamination_functional_potential]
 
+Fraction-aware results were as follows:
 - relaxed_all_clades: beta = 0.000607, 95% bootstrap CI [0.000213, 0.001221], p = 0.00144, FDR q = 0.0838. [src: enigma_contamination_functional_potential]
 - strict_single_clade: beta = 0.000566, 95% bootstrap CI [0.000214, 0.001113], p = 0.00548, FDR q = 0.130. [src: enigma_contamination_functional_potential]
 
-In the high-coverage subset (mapped_abundance_fraction >= 0.25), site_defense_score Spearman p = 0.0207 (relaxed) and 0.00980 (strict). [src: enigma_contamination_functional_potential, discoveries] After global FDR these were non-significant, with q = 0.301 (relaxed) and 0.189 (strict). [src: enigma_contamination_functional_potential]
+The high-coverage subset (mapped_abundance_fraction >= 0.25) gave site_defense_score [[entities/spearman-rank-correlation|Spearman]] p = 0.0207 relaxed and 0.00980 strict. After global FDR these became non-significant, with q = 0.301 relaxed and 0.189 strict. [src: enigma_contamination_functional_potential] This **limits** the high-coverage result as support for the defense signal.
 
-Sample sizes by mapping mode:
+Sample sizes differ by model. For relaxed_all_clades and strict_single_clade, the base Spearman test and the coverage-adjusted model each used n = 108, the fraction-adjusted model used 212 sample-fraction rows, and the high-coverage subset used n = 68. For species_proxy_unique_genus the high-coverage subset had n = 1, so those tests are underpowered. [src: enigma_contamination_functional_potential]
 
-| Mode | Base Spearman | Adj+Cov | Adj+Fraction | High-coverage |
-|---|---|---|---|---|
-| relaxed_all_clades | 108 | 108 | 212 (sample-fraction rows) | 68 [src: enigma_contamination_functional_potential] |
-| strict_single_clade | 108 | 108 | 212 (sample-fraction rows) | 68 [src: enigma_contamination_functional_potential] |
-| species_proxy_unique_genus | 108 | 108 | 212 (sample-fraction rows) | 1 [src: enigma_contamination_functional_potential] |
+Within individual fractions the defense tests were non-significant. Relaxed_all_clades Spearman p was 0.767 (0.2 micron) and 0.898 (10 micron). Strict_single_clade p was 0.780 and 0.793. The report concludes that a strong monotonic defense signal is not robustly reproducible within individual fraction strata. [src: enigma_contamination_functional_potential]
 
-The species-proxy high-coverage tests are underpowered (n=1). Coverage-aware models increase effective rows at fraction level. [src: enigma_contamination_functional_potential]
+## Standing under multiple-testing control
 
-## Within-fraction tests are null
+Confirmatory evidence stayed null after global Benjamini-Hochberg FDR (BH-FDR) across all reported p-values. The genus-level defense Spearman tests had p=0.546/0.483 and q=0.862/0.849. Four contamination-index constructions (all-metals composite, uranium-only, top-3 variance metals, PCA-PC1) also gave no significant confirmatory associations, with all q=0.546 across 8 tests. The report concludes the null is not an artifact of one index formulation. [src: discoveries]
 
-Within-fraction defense Spearman tests were non-significant. Relaxed mode gave p = 0.767 (0.2 micron) and p = 0.898 (10 micron). [src: enigma_contamination_functional_potential] Strict mode gave p = 0.780 (0.2 micron) and p = 0.793 (10 micron). [src: enigma_contamination_functional_potential] The report concludes that a strong monotonic defense signal is not robustly reproducible inside individual fraction strata. [src: enigma_contamination_functional_potential]
+The strongest surviving signal was exploratory: the relaxed coverage-adjusted defense model kept q=0.046. Strict and other sensitivity signals attenuated above q<0.1. [src: discoveries] Overall, the exploratory coverage-aware associations keep positive effect estimates but are attenuated under global control. The strongest positive exploratory associations are in the coverage-aware adjustments. [src: enigma_contamination_functional_potential] See also [[concepts/adversarial-review-pre-registration-and-multiple-testing-discipline|multiple-testing discipline]].
 
-## Standing after multiple-testing control
+The diagnostics table records confirmatory/exploratory labels, bootstrap CIs, coordinate/depth and coverage adjustment, location_prefix site structure, fraction adjustment, within-fraction and high-coverage correlations, and global q-values. [src: enigma_contamination_functional_potential] One pitfall concerns correction coverage. If correction targets only columns ending in `_p`, it misses columns such as `adj_cov_p_contamination` and `adj_frac_p_contamination`. The recommended fix is substring detection that excludes q-value columns, or an explicit allowlist. [src: pitfalls]
 
-Only the relaxed coverage-adjusted defense model kept q=0.046 after global correction. [src: discoveries] Strict and other sensitivity signals attenuated above q<0.1. [src: discoveries] Exploratory associations keep positive effect estimates but are attenuated under global control. [src: enigma_contamination_functional_potential] The strongest signal depends on mapping coverage and model specification and is not broad across outcomes. [src: discoveries, enigma_contamination_functional_potential] The report advises prioritizing null confirmatory evidence and framing positive results as exploratory. [src: discoveries] Diagnostics in model_results.tsv carry confirmatory/exploratory labels and global BH-FDR q-values across all reported p-values. [src: enigma_contamination_functional_potential]
+## What the ENIGMA evidence supports
 
-A correction pitfall applies here. Correction limited to columns ending in `_p` misses p-values named like `adj_cov_p_contamination` and `adj_frac_p_contamination`. [src: pitfalls] The recommended fix is substring detection that excludes derived q-value columns, or an explicit allowlist, before BH-FDR. [src: pitfalls] See [[concepts/adversarial-review-pre-registration-and-multiple-testing-discipline]].
+The strongest signal is conditional on mapping coverage and model specification and is not broad across outcomes. [src: discoveries] The significance is concentrated in defense. [src: enigma_contamination_functional_potential] The report recommends prioritizing null confirmatory evidence and framing positive results as exploratory. [src: discoveries] Site structure is only coarse location_prefix effects, not full hierarchical or random-effects modeling. The report proposes fitting adjusted models with explicit depth, location cluster and sampling date covariates plus compositional controls. It also proposes mixed-effects or hierarchical site models with well/location random effects, to test whether defense associations persist under richer structure control. [src: enigma_contamination_functional_potential]
 
-## Limits on site covariates
+## Other reports with covariate checks
 
-Site structure is represented only by coarse location_prefix effects, not full hierarchical or random-effects modeling. [src: enigma_contamination_functional_potential] The report proposes adjusted models with explicit depth, location cluster and sampling date covariates plus compositional controls. [src: enigma_contamination_functional_potential] It also proposes mixed-effects or hierarchical site models with well/location-level random effects. [src: enigma_contamination_functional_potential]
+- In comprehensive_metal_ecology, adding dominant biome moved the metal-gene coefficient from 0.021 to 0.020, a 5.8% attenuation with p <10⁻⁴, classed as robust. [src: comprehensive_metal_ecology] A MAG-quality analysis found a slight positive contamination association (p = 0.042), with metal-density β unchanged (<1.2% change). [src: comprehensive_metal_ecology] The report concludes the primary finding is robust to all geochemical and climate covariates tested. [src: comprehensive_metal_ecology]
+- In phb_granule_ecology, controlling for genome size moved the PHB (polyhydroxybutyrate)–niche breadth Spearman rho from 0.106 (p = 1.77e-06) to -0.047 (p = 0.037). That is a 56.3% reduction with sign reversal, so genome size is the primary driver of the apparent association. [src: phb_granule_ecology]
+- In harvard_forest_warming, a sensitivity check indicates the apparent DNA-versus-RNA imbalance is largely a horizon × incubation artifact. [src: harvard_forest_warming]
+- In ibd_phage_targeting, most NB11 serology associations concentrate in 1 of 2 productive sites (Harvard or CCHMC, Cincinnati Children's Hospital Medical Center) and dilute on cohort aggregation. [src: ibd_phage_targeting] The n=67 across 3 uneven sites is structurally low-power for |r|>0.40 at α=0.05 with 48-test correction. [src: ibd_phage_targeting]
+- In microbeatlas_metal_ecology, the multi-predictor PGLS (phylogenetic generalized least squares), R1–R4, S1–S4, archaeal PGLS and all post-hoc analyses are labelled exploratory. [src: microbeatlas_metal_ecology] The primary confirmatory result (metal types → B_std, p = 1.5×10⁻⁴, Bonferroni-corrected) stands regardless of them. [src: microbeatlas_metal_ecology] Robustness of the PRJNA1084851 CWM (community weighted mean) signal to coverage fraction variation has not been formally tested. [src: microbeatlas_metal_ecology]
+- In gene_function_ecological_agora, atlas-wide testing across 13.7M scores is exploratory by design under its H0-atlas fallback. [src: gene_function_ecological_agora]
+- In soil_metal_functional_genomics, whether COG-metal associations are metal-specific or a generic multi-metal stress response is unresolved, with NB05 partial correlation models pending. [src: soil_metal_functional_genomics] Copper sensitivity analyses at 5 km and 20 km are needed before attributing COG-copper associations to measured sites. [src: soil_metal_functional_genomics]
+- In enigma_carbon_census_1, the report treats the current environmental contrast as an exploratory ranking. It recommends a study-aware mixed model or sample-level permutation. [src: enigma_carbon_census_1]
 
 ## Open Directions
 
-- Fit mixed-effects models with well/location random effects on the 212 sample-fraction rows. This tests whether the relaxed coverage-adjusted defense signal (q=0.046) survives richer site structure.
-- Add sampling date and location cluster covariates with compositional controls. This separates contamination from spatial and temporal confounding.
-- Re-run the global BH-FDR with an explicit p-column allowlist. This confirms that no adjusted p-values were missed.
-- Repeat the high-coverage analysis at several coverage thresholds. This checks whether the n=68 subset result depends on the 0.25 cutoff.
+- Fit mixed-effects ENIGMA site models with well/location random effects, to close the gap left by coarse location_prefix terms.
+- Add depth, location cluster and sampling date covariates with compositional controls to the ENIGMA adjusted models.
+- Collect more high-coverage samples, especially for the species-proxy mode where n=1, to test whether the q=0.046 result holds.
+- Apply the allowlist p-column correction to every model table so no adjusted p-values escape BH-FDR.
+- Run the CWM coverage-fraction robustness check for PRJNA1084851 and the 5 km and 20 km copper sensitivity analyses.

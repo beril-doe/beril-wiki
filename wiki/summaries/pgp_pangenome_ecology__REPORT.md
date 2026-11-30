@@ -6,7 +6,7 @@ full_text: "sources/pgp_pangenome_ecology__REPORT.md"
 ---
 # PGP Gene Distribution Across Environments & Pangenomes
 
-This page summarises the project PGP Gene Distribution Across Environments & Pangenomes. It asks how plant-growth-promoting (PGP) genes co-occur, where they are enriched, and how they sit in pangenomes. The evidence is a cross-species survey of 11,272 species carrying at least one PGP gene, with statistical tests on each question. [src: pgp_pangenome_ecology] The report claims this is the first such analysis across the full KBase Data Lakehouse pangenome (27K species, 293K genomes), a ~100× scale-up over prior comparative genomic studies of PGPB. [src: pgp_pangenome_ecology] Several interpretations (separate guilds, vertical inheritance, root-exudate tryptophan, an hcn role in the rhizosphere niche) are the report's proposals, not direct measurements. [src: pgp_pangenome_ecology] The report concludes that the canonical PGPB phenotype in agricultural inoculants centers on pqqC + acdS rather than nitrogen fixation. [src: pgp_pangenome_ecology]
+This page summarises the project PGP Gene Distribution Across Environments & Pangenomes. It asks how plant-growth-promoting (PGP) genes co-occur, where they are enriched, and how they sit in pangenomes. The evidence is a cross-species survey of 11,272 species carrying at least one PGP gene, with statistical tests on each question. The report claims this is the first such analysis across the full KBase Data Lakehouse pangenome (27K species, 293K genomes), a ~100× scale-up over prior comparative genomic studies of PGPB. Several interpretations (separate guilds, vertical inheritance, root-exudate tryptophan, an hcn role in the rhizosphere niche) are the report's proposals, not direct measurements. The report concludes that the canonical PGPB phenotype in agricultural inoculants centers on pqqC + acdS rather than nitrogen fixation. [src: pgp_pangenome_ecology]
 
 ## Key Findings
 
@@ -26,7 +26,7 @@ Most focal gene pairs are associated, in both directions. See [[concepts/co-occu
 - The report names pqqC + acdS as the most common multi-trait genotype (n = 153), followed by nifH + pqqC (n = 225). The counts do not follow that ranking (225 is larger than 153), and the report does not explain the difference. It notes that nifH + pqqC co-occurs in some generalist lineages despite the overall negative association. [src: pgp_pangenome_ecology]
 
 ### Environmental enrichment
-Three of five focal genes were enriched in soil/rhizosphere species (1,039 species) against 10,233 species from other environments (BH-FDR q < 0.05). [src: pgp_pangenome_ecology] The table shows which genes. nifH was depleted [src: pgp_pangenome_ecology], and ipdC did not differ significantly. [src: pgp_pangenome_ecology] See [[concepts/environmental-enrichment-of-plant-growth-promoting-genes-in-soil-and-rhizosphere]].
+Three of five focal genes were enriched in soil/rhizosphere species (1,039 species) against 10,233 species from other environments (BH-FDR q < 0.05). The table shows which genes. nifH was depleted, and ipdC did not differ significantly. [src: pgp_pangenome_ecology] See [[concepts/environmental-enrichment-of-plant-growth-promoting-genes-in-soil-and-rhizosphere]].
 
 | Gene | Soil/rhizosphere | Other | OR | q |
 |---|---|---|---|---|
@@ -46,7 +46,7 @@ Three of five focal genes were enriched in soil/rhizosphere species (1,039 speci
 - For ipdC, the raw soil comparison was not significant (raw OR = 0.79). [src: pgp_pangenome_ecology] A phylum-controlled logistic model nonetheless found soil depletion (OR = 0.56, p = 0.027). [src: pgp_pangenome_ecology]
 
 ### Core versus accessory status
-PGP genes are mostly core, and the report rejects its horizontal gene transfer (HGT) hypothesis (H3) on that basis. [src: pgp_pangenome_ecology] All 13 PGP genes had higher core fractions than the genome-wide baseline of 46.8% (chi-square, BH-FDR q < 0.05 for all). [src: pgp_pangenome_ecology] See [[concepts/core-versus-accessory-partitioning-of-gene-functions-and-trait-genes]].
+PGP genes are mostly core, and the report rejects its horizontal gene transfer (HGT) hypothesis (H3) on that basis. All 13 PGP genes had higher core fractions than the genome-wide baseline of 46.8% (chi-square, BH-FDR q < 0.05 for all). [src: pgp_pangenome_ecology] See [[concepts/core-versus-accessory-partitioning-of-gene-functions-and-trait-genes]].
 
 | Gene | Core | Auxiliary | Singleton | q vs baseline |
 |---|---|---|---|---|

@@ -6,29 +6,35 @@ aliases: ["C. crescentus", "Caulo", "Caulobacter", "Caulobacter NA1000"]
 ---
 # Caulobacter crescentus
 
-Caulobacter crescentus is the model in which Δlpxc (lipid A loss) is viable on a Δfur background with anionic sphingolipids. [src: caulobacter_fur_lipida_loss] The report combines its evidence into a multi-layer model for Δfur ΔsspB-permitted Δlpxc viability. [src: caulobacter_fur_lipida_loss] It describes its regulatory and proteomic evidence as the first showing that a shared-component sphingolipid/LPS transport model operates in a Caulobacter Δlpxc strain. [src: caulobacter_fur_lipida_loss] Other reports add GapMind, field-abundance and Fitness Browser data.
+Caulobacter crescentus (also C. crescentus, Caulo, Caulobacter, Caulobacter NA1000) is the model in which Δlpxc (lipid A loss) is viable on a Δfur background with anionic sphingolipids. [src: caulobacter_fur_lipida_loss]
 
 ## Key facts
 
-- Zik et al. 2022 (PMID, PubMed identifier, 35649364), authored by the project's data provider K.R. Ryan, is the foundational paper on Caulobacter crescentus lipid A loss. [src: caulobacter_fur_lipida_loss]
-- Zik et al. established that Δlpxc viability in C. crescentus requires both Δfur and anionic sphingolipid CPG, with Fur-regulated processes rather than iron status per se underlying viability. [src: caulobacter_fur_lipida_loss]
-- The Fitness Browser organisms studied in one project include Caulobacter crescentus, alongside Desulfovibrio vulgaris Hildenborough, Shewanella oneidensis MR-1, Pseudomonas putida, Pseudomonas stutzeri, Sinorhizobium meliloti and Azospirillum brasilense. [src: pathway_capability_dependency] See [[entities/sinorhizobium-meliloti]] and [[entities/azospirillum-brasilense]].
-- The Tier 1 Fitness Browser analysis includes Caulobacter crescentus, abbreviated Caulo, with available GapMind pathway data. [src: pathway_capability_dependency]
+- Zik et al. 2022 (PMID 35649364), authored by the project's data provider K.R. Ryan, is the foundational paper on lipid A loss in this organism. [src: caulobacter_fur_lipida_loss]
+- Zik et al. established that Δlpxc viability requires both Δfur and the anionic sphingolipid CPG. They also reported that Fur-regulated processes, not iron status per se, underlie viability. [src: caulobacter_fur_lipida_loss]
+- The Caulobacter lipid A-loss report supports a multi-layer model of Δfur ΔsspB-permitted Δlpxc viability. [src: caulobacter_fur_lipida_loss]
+- The report states that Caulobacter has none of the alternative rescue routes, so sphingolipid substitution is its only viable path. [src: caulobacter_fur_lipida_loss] See [[concepts/alternative-routes-to-tolerating-lipid-a-or-lps-loss-across-gram-negatives]].
 
-## Lipid A loss model
+## Lipid A loss: regulation and transport
 
-The report supports a multi-layer model for Δfur ΔsspB-permitted Δlpxc viability. [src: caulobacter_fur_lipida_loss] See [[summaries/caulobacter_fur_lipida_loss__REPORT]] and [[concepts/sphingolipid-and-shared-lpt-transport-in-lipid-a-deficient-bacteria]].
+Of the 93 Leaden Δfur differentially expressed genes (DEGs), 53 are buffered in the project's data. They sit at logFC ~0 in 4584-vs-4580, despite -5 to -9 in Leaden. The buffered set is dominated by the cbb3 / cyd / fix-NOPQ micro-aerobic respiratory operon (CCNA_01466-01476). [src: caulobacter_fur_lipida_loss] See [[concepts/fur-derepression-and-transcript-buffering-by-regulator-co-deletion]].
 
-- In the report's data, 53 of the 93 Leaden Δfur DEGs are buffered at logFC ~0 in 4584-vs-4580 despite -5 to -9 in Leaden. The buffered set is dominated by the cbb3 / cyd / fix-NOPQ micro-aerobic respiratory operon (CCNA_01466-01476, ccoNOPQ, cydCDA, fixG/H/I). [src: caulobacter_fur_lipida_loss] See [[concepts/fur-derepression-and-transcript-buffering-by-regulator-co-deletion]].
-- The report claims the first regulatory and proteomic evidence that the shared-component sphingolipid/LPS (lipopolysaccharide) transport model operates in a Caulobacter Δlpxc strain. [src: caulobacter_fur_lipida_loss]
-- The dual-release-switch model predicts Δlpxc should not be viable on a Δfur background with sspB intact, because the cbb3/fix respiratory chain would shut down. [src: caulobacter_fur_lipida_loss]
-- It also predicts Δlpxc should not be viable on a ΔsspB background with fur intact, because Fur would repress transport machinery needed for sphingolipid trafficking. [src: caulobacter_fur_lipida_loss]
-- The report asserts that Caulobacter lacks the alternative rescue routes and that sphingolipid substitution is its only viable path. [src: caulobacter_fur_lipida_loss] See [[concepts/alternative-routes-to-tolerating-lipid-a-or-lps-loss-across-gram-negatives]].
+The report's dual-release-switch model makes two predictions:
+- Δlpxc should not be viable on Δfur alone (sspB intact), because the cbb3/fix respiratory chain would shut down. [src: caulobacter_fur_lipida_loss]
+- Δlpxc should not be viable on ΔsspB alone (fur intact), because Fur would repress the transport machinery needed for sphingolipid trafficking. [src: caulobacter_fur_lipida_loss]
 
-## Amino acid pathways
+The report claims the first regulatory and proteomic evidence that the shared-component sphingolipid/LPS (lipopolysaccharide) transport model operates in a Δlpxc strain. The sphingolipid biosynthesis pathway is constitutive rather than induced during rescue, with spt and sphk mildly down at the transcript level. [src: caulobacter_fur_lipida_loss] See [[concepts/sphingolipid-and-shared-lpt-transport-in-lipid-a-deficient-bacteria]].
 
-In the GapMind analysis, Caulobacter vibrioides (Caulo) has 18/18 amino acid pathways complete (100%). [src: essential_metabolome] Its genome, GCF_000022005.1, has 694 GapMind predictions and is present in the collection. [src: essential_metabolome] See [[concepts/conservation-of-amino-acid-biosynthesis-pathways-across-bacteria]] and [[summaries/essential_metabolome__REPORT]].
+The ChvI envelope-stress regulon engages in two phases with cooperative continuation. The partition is 20 unique-to-early, 10 both-phase and 49 late genes. [src: caulobacter_fur_lipida_loss] See [[concepts/chvg-chvi-envelope-stress-regulon-phase-structure]].
 
-## Field ecology
+Caveat: the transcriptome used a single PYE rich-medium routine growth condition. The Fur signal is therefore constitutive Δfur derepression, not a real iron-limitation response. [src: caulobacter_fur_lipida_loss]
 
-Caulobacter was detected at 82% of Oak Ridge sites. [src: lab_field_ecology] It was less abundant at high-uranium sites (Spearman rho -0.411, p-value 1.0e-5, false discovery rate (FDR) q 1.1e-4). [src: lab_field_ecology] The report interprets Caulobacter and Sphingomonas as sensitive indicators of uranium contamination, and Herbaspirillum and Bacteroides as possible tolerant colonizers. [src: lab_field_ecology] See [[entities/uranium]], [[entities/sphingomonas]], [[summaries/lab_field_ecology__REPORT]] and [[concepts/geochemical-and-contamination-plume-control-of-subsurface-community-structure]].
+## Presence in cross-organism surveys
+
+- Fitness Browser: Caulobacter crescentus is one of seven organisms studied. The others are Desulfovibrio vulgaris Hildenborough, Shewanella oneidensis MR-1, Pseudomonas putida, Pseudomonas stutzeri, Sinorhizobium meliloti and Azospirillum brasilense. [src: pathway_capability_dependency] It is abbreviated Caulo in the Tier 1 analysis, which covers organisms with GapMind pathway data. [src: pathway_capability_dependency] Related pages: [[entities/sinorhizobium-meliloti]], [[entities/azospirillum-brasilense]].
+- GapMind amino acid pathways: Caulobacter vibrioides (Caulo) has 18/18 pathways complete (100%). [src: essential_metabolome] Its genome is GCF_000022005.1, with 694 GapMind predictions. [src: essential_metabolome] See [[concepts/conservation-of-amino-acid-biosynthesis-pathways-across-bacteria]].
+- Oak Ridge field data: Caulobacter was detected at 82% of sites. [src: lab_field_ecology] It was less abundant at high-uranium sites (Spearman rho -0.411, p-value 1.0e-5, false discovery rate q 1.1e-4). [src: lab_field_ecology] The report interprets Caulobacter and Sphingomonas as sensitive indicators of uranium contamination. It suggests Herbaspirillum and Bacteroides may be tolerant colonizers. [src: lab_field_ecology] See [[entities/uranium]], [[entities/sphingomonas]] and [[concepts/geochemical-and-contamination-plume-control-of-subsurface-community-structure]].
+
+## Source summaries
+
+See [[summaries/caulobacter_fur_lipida_loss__REPORT]], [[summaries/essential_metabolome__REPORT]], [[summaries/lab_field_ecology__REPORT]] and [[summaries/pathway_capability_dependency__REPORT]].

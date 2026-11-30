@@ -7,28 +7,23 @@
     "prophage_amr_comobilization:n102": "edit",
     "prophage_amr_comobilization:n103": "edit",
     "prophage_amr_comobilization:n16": "edit",
+    "prophage_amr_comobilization:n30": "edit",
     "prophage_amr_comobilization:n31": "edit",
     "prophage_amr_comobilization:n53": "edit",
     "prophage_amr_comobilization:n66": "edit",
     "prophage_amr_comobilization:n67": "edit",
     "prophage_amr_comobilization:n68": "edit",
-    "prophage_amr_comobilization:n69": "edit",
-    "prophage_amr_comobilization:n70": "edit",
-    "prophage_amr_comobilization:n71": "edit",
     "prophage_amr_comobilization:n99": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-015826-e61df2-rewrite-3199be7fdd",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "data-and-methods": {
    "claims": {
-    "prophage_amr_comobilization:n18": "edit",
-    "prophage_amr_comobilization:n29": "edit",
-    "prophage_amr_comobilization:n32": "edit",
     "prophage_amr_comobilization:n72": "edit",
     "prophage_amr_comobilization:n73": "edit",
     "prophage_amr_comobilization:n74": "edit",
@@ -36,27 +31,22 @@
     "prophage_amr_comobilization:n77": "edit",
     "prophage_amr_comobilization:n78": "edit",
     "prophage_amr_comobilization:n79": "edit",
-    "prophage_amr_comobilization:n80": "edit",
-    "prophage_amr_comobilization:n81": "edit",
-    "prophage_amr_comobilization:n82": "edit",
-    "prophage_amr_comobilization:n83": "edit",
-    "prophage_amr_comobilization:n85": "edit",
     "prophage_amr_comobilization:n86": "edit",
     "prophage_amr_comobilization:n87": "edit",
     "prophage_amr_comobilization:n88": "edit",
     "prophage_amr_comobilization:n89": "edit",
-    "prophage_amr_comobilization:n9": "edit",
     "prophage_amr_comobilization:n90": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-015826-e61df2-rewrite-3199be7fdd",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "key-findings": {
    "claims": {
+    "prophage_amr_comobilization:n1": "edit",
     "prophage_amr_comobilization:n10": "edit",
     "prophage_amr_comobilization:n12": "edit",
     "prophage_amr_comobilization:n13": "edit",
@@ -115,9 +105,9 @@
     "prophage_amr_comobilization:n84": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-015826-e61df2-rewrite-3199be7fdd",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -125,15 +115,17 @@
    "claims": {
     "prophage_amr_comobilization:n0": "edit",
     "prophage_amr_comobilization:n10": "edit",
+    "prophage_amr_comobilization:n12": "edit",
     "prophage_amr_comobilization:n19": "edit",
+    "prophage_amr_comobilization:n31": "edit",
     "prophage_amr_comobilization:n67": "edit",
     "prophage_amr_comobilization:n70": "edit",
     "prophage_amr_comobilization:n71": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-015826-e61df2-rewrite-3199be7fdd",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -141,19 +133,16 @@
    "claims": {
     "prophage_amr_comobilization:n10": "edit",
     "prophage_amr_comobilization:n12": "edit",
-    "prophage_amr_comobilization:n13": "edit",
     "prophage_amr_comobilization:n19": "edit",
     "prophage_amr_comobilization:n21": "edit",
-    "prophage_amr_comobilization:n28": "edit",
-    "prophage_amr_comobilization:n30": "edit",
     "prophage_amr_comobilization:n31": "edit",
     "prophage_amr_comobilization:n67": "edit",
     "prophage_amr_comobilization:n70": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-015826-e61df2-rewrite-3199be7fdd",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

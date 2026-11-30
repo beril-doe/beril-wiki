@@ -2,6 +2,8 @@
  "sections": {
   "caveats-and-open-work": {
    "claims": {
+    "fitness_modules:n21": "edit",
+    "fitness_modules:n23": "edit",
     "fitness_modules:n48": "edit",
     "fitness_modules:n49": "edit",
     "fitness_modules:n51": "edit",
@@ -10,24 +12,28 @@
     "fitness_modules:n54": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-015826-e61df2-rewrite-3199be7fdd",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "data-and-methods": {
    "claims": {
+    "fitness_modules:n15": "edit",
+    "fitness_modules:n27": "edit",
+    "fitness_modules:n33": "edit",
+    "fitness_modules:n40": "edit",
+    "fitness_modules:n41": "edit",
+    "fitness_modules:n55": "edit",
+    "fitness_modules:n56": "edit",
     "fitness_modules:n65": "edit",
-    "fitness_modules:n66": "edit",
-    "fitness_modules:n68": "edit",
-    "fitness_modules:n69": "edit",
-    "fitness_modules:n70": "edit"
+    "fitness_modules:n66": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-015826-e61df2-rewrite-3199be7fdd",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -71,9 +77,22 @@
     "fitness_modules:n9": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-015826-e61df2-rewrite-3199be7fdd",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "fitness_modules:n6": "edit",
+    "fitness_modules:n7": "edit",
+    "fitness_modules:n8": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-015826-e61df2-rewrite-3199be7fdd",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -85,12 +104,12 @@
     "fitness_modules:n2": "edit",
     "fitness_modules:n29": "edit",
     "fitness_modules:n3": "edit",
-    "fitness_modules:n5": "edit"
+    "fitness_modules:n31": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-015826-e61df2-rewrite-3199be7fdd",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

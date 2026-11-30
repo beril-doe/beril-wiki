@@ -1,11 +1,26 @@
 {
  "sections": {
+  "defining-produced": {
+   "claims": {
+    "pitfalls:n25": "edit",
+    "pitfalls:n26": "edit",
+    "pitfalls:n27": "edit",
+    "pitfalls:n28": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
   "how-the-action-codes-work": {
    "claims": {
     "discoveries:n689": "edit",
     "discoveries:n690": "edit",
     "discoveries:n691": "edit",
     "discoveries:n692": "edit",
+    "pitfalls:n24": "edit",
     "pitfalls:n599": "edit",
     "pitfalls:n600": "edit",
     "webofmicrobes_explorer:n0": "edit",
@@ -18,63 +33,51 @@
     "webofmicrobes_explorer:n87": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "lead": {
    "claims": {
+    "discoveries:n689": "edit",
+    "discoveries:n690": "edit",
+    "discoveries:n692": "edit",
     "discoveries:n693": "edit",
-    "pitfalls:n599": "edit",
-    "webofmicrobes_explorer:n0": "edit",
+    "webofmicrobes_explorer:n5": "edit",
+    "webofmicrobes_explorer:n7": "edit",
+    "webofmicrobes_explorer:n78": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "tensions": {
+   "claims": {
+    "discoveries:n693": "edit",
+    "genotype_to_phenotype_enigma:n120": "edit",
+    "genotype_to_phenotype_enigma:n13": "edit",
     "webofmicrobes_explorer:n7": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "separating-de-novo-production-from-amplification": {
-   "claims": {
-    "webofmicrobes_explorer:n43": "edit",
-    "webofmicrobes_explorer:n44": "edit",
-    "webofmicrobes_explorer:n45": "edit",
-    "webofmicrobes_explorer:n46": "edit",
-    "webofmicrobes_explorer:n47": "edit",
-    "webofmicrobes_explorer:n48": "edit",
-    "webofmicrobes_explorer:n49": "edit",
-    "webofmicrobes_explorer:n89": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "turning-codes-into-a-produced-label": {
-   "claims": {
-    "pitfalls:n23": "edit",
-    "pitfalls:n24": "edit",
-    "pitfalls:n25": "edit",
-    "pitfalls:n26": "edit",
-    "pitfalls:n27": "edit",
-    "pitfalls:n28": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "what-the-snapshot-lacks": {
+  "what-the-2018-snapshot-lacks": {
    "claims": {
     "discoveries:n693": "edit",
+    "genotype_to_phenotype_enigma:n119": "edit",
+    "genotype_to_phenotype_enigma:n120": "edit",
+    "genotype_to_phenotype_enigma:n13": "edit",
+    "ibd_phage_targeting:n1561": "edit",
+    "pitfalls:n23": "edit",
     "pitfalls:n601": "edit",
     "pitfalls:n603": "edit",
     "webofmicrobes_explorer:n110": "edit",
@@ -88,9 +91,29 @@
     "webofmicrobes_explorer:n91": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "what-the-e-i-split-measures": {
+   "claims": {
+    "fw300_metabolic_consistency:n40": "edit",
+    "fw300_metabolic_consistency:n51": "edit",
+    "webofmicrobes_explorer:n43": "edit",
+    "webofmicrobes_explorer:n44": "edit",
+    "webofmicrobes_explorer:n45": "edit",
+    "webofmicrobes_explorer:n46": "edit",
+    "webofmicrobes_explorer:n47": "edit",
+    "webofmicrobes_explorer:n48": "edit",
+    "webofmicrobes_explorer:n49": "edit",
+    "webofmicrobes_explorer:n89": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

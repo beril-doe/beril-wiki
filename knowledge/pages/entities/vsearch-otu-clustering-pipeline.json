@@ -1,0 +1,56 @@
+{
+ "sections": {
+  "key-facts": {
+   "claims": {
+    "lignin_community_enrichment:n175": "edit",
+    "lignin_community_enrichment:n58": "edit",
+    "microbeatlas_metal_ecology:n425": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "lignin_community_enrichment:n52": "edit",
+    "lignin_community_enrichment:n58": "edit",
+    "microbeatlas_metal_ecology:n425": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "otu-yield-in-the-lignin-study": {
+   "claims": {
+    "lignin_community_enrichment:n62": "edit",
+    "lignin_community_enrichment:n63": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "read-retention-in-the-lignin-study": {
+   "claims": {
+    "lignin_community_enrichment:n52": "edit",
+    "lignin_community_enrichment:n53": "edit",
+    "lignin_community_enrichment:n54": "edit",
+    "lignin_community_enrichment:n55": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

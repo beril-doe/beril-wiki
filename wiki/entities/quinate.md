@@ -23,4 +23,4 @@ Quinate growth depends strongly on Complex I, even though it yields little reduc
 - For quinate the report lists a total of 4 NADH, 0.57 NADH per carbon, and a concentrated TCA burst. [src: respiratory_chain_wiring]
 - On quinate only Complex I is required. Cytochrome bo3, cytochrome bd, SDH and all other respiratory components are dispensable. [src: respiratory_chain_wiring]
 
-Related pages: [[concepts/nadh-flux-rate-versus-nadh-yield-as-determinant-of-complex-i-dependence]], [[concepts/substrate-dependent-complex-i-requirement-and-ndh-2-compensation]], [[concepts/condition-dependent-respiratory-chain-configuration]], [[entities/respiratory-complex-i-nadh-ubiquinone-oxidoreductase]], [[entities/cytochrome-bo3-oxidase]].
+Related pages: [[concepts/substrate-dependent-complex-i-requirement-and-ndh-2-compensation]], [[concepts/substrate-dependent-complex-i-requirement-and-ndh-2-compensation]], [[concepts/condition-dependent-respiratory-chain-configuration]], [[entities/respiratory-complex-i-nadh-ubiquinone-oxidoreductase]], [[entities/cytochrome-bo3-oxidase]].

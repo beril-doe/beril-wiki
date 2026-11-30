@@ -1,42 +1,50 @@
 {
  "sections": {
-  "agreement-in-one-organism": {
+  "agreement-of-gapmind-with-growth-in-one-organism": {
    "claims": {
+    "fw300_metabolic_consistency:n115": "edit",
     "fw300_metabolic_consistency:n15": "edit",
     "fw300_metabolic_consistency:n20": "edit",
     "fw300_metabolic_consistency:n21": "edit",
     "fw300_metabolic_consistency:n22": "edit",
     "fw300_metabolic_consistency:n69": "edit",
     "fw300_metabolic_consistency:n70": "edit",
-    "fw300_metabolic_consistency:n71": "edit"
+    "fw300_metabolic_consistency:n71": "edit",
+    "fw300_metabolic_consistency:n95": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "capability-is-not-dependency": {
+  "how-much-complete-pathway-capability-is-fitness-neutral": {
    "claims": {
+    "discoveries:n593": "edit",
+    "discoveries:n594": "edit",
+    "discoveries:n595": "edit",
+    "discoveries:n596": "edit",
+    "discoveries:n597": "edit",
     "discoveries:n598": "edit",
-    "pathway_capability_dependency:n0": "edit",
+    "metabolic_capability_dependency:n1": "edit",
+    "metabolic_capability_dependency:n2": "edit",
+    "metabolic_capability_dependency:n4": "edit",
+    "metabolic_capability_dependency:n53": "edit",
+    "metabolic_capability_dependency:n96": "edit",
+    "metabolic_capability_dependency:n97": "edit",
     "pathway_capability_dependency:n10": "edit",
-    "pathway_capability_dependency:n107": "edit",
     "pathway_capability_dependency:n108": "edit",
     "pathway_capability_dependency:n11": "edit",
     "pathway_capability_dependency:n12": "edit",
-    "pathway_capability_dependency:n13": "edit",
     "pathway_capability_dependency:n132": "edit",
     "pathway_capability_dependency:n133": "edit",
-    "pathway_capability_dependency:n134": "edit",
-    "pathway_capability_dependency:n14": "edit",
-    "pathway_capability_dependency:n15": "edit",
     "pathway_capability_dependency:n20": "edit",
     "pathway_capability_dependency:n21": "edit",
     "pathway_capability_dependency:n23": "edit",
     "pathway_capability_dependency:n24": "edit",
     "pathway_capability_dependency:n7": "edit",
+    "pathway_capability_dependency:n71": "edit",
     "pathway_capability_dependency:n72": "edit",
     "pathway_capability_dependency:n73": "edit",
     "pathway_capability_dependency:n74": "edit",
@@ -55,56 +63,61 @@
     "pathway_capability_dependency:n9": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "coverage-limits": {
-   "claims": {
-    "essential_metabolome:n61": "edit",
-    "essential_metabolome:n62": "edit",
-    "essential_metabolome:n63": "edit",
-    "essential_metabolome:n80": "edit",
-    "essential_metabolome:n81": "edit",
-    "metabolic_capability_dependency:n101": "edit",
-    "metabolic_capability_dependency:n104": "edit",
-    "metabolic_capability_dependency:n105": "edit",
-    "metabolic_capability_dependency:n106": "edit",
-    "pathway_capability_dependency:n120": "edit",
-    "pathway_capability_dependency:n122": "edit",
-    "pathway_capability_dependency:n71": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "lead": {
    "claims": {
-    "fw300_metabolic_consistency:n21": "edit",
-    "fw300_metabolic_consistency:n22": "edit",
-    "pathway_capability_dependency:n0": "edit",
+    "metabolic_capability_dependency:n1": "edit",
+    "metabolic_capability_dependency:n100": "edit",
+    "metabolic_capability_dependency:n47": "edit",
+    "metabolic_capability_dependency:n53": "edit",
+    "metabolic_capability_dependency:n62": "edit",
     "pathway_capability_dependency:n107": "edit",
-    "pathway_capability_dependency:n7": "edit",
-    "pathway_capability_dependency:n85": "edit",
-    "pathway_capability_dependency:n9": "edit"
+    "pathway_capability_dependency:n124": "edit",
+    "pathway_capability_dependency:n7": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "pathway-to-gene-mapping": {
+  "pathway-category": {
    "claims": {
-    "fw300_metabolic_consistency:n115": "edit",
-    "fw300_metabolic_consistency:n95": "edit",
+    "metabolic_capability_dependency:n3": "edit",
+    "metabolic_capability_dependency:n50": "edit",
+    "metabolic_capability_dependency:n51": "edit",
+    "metabolic_capability_dependency:n52": "edit",
+    "metabolic_capability_dependency:n63": "edit",
+    "metabolic_capability_dependency:n64": "edit",
+    "metabolic_capability_dependency:n65": "edit",
+    "metabolic_capability_dependency:n66": "edit",
+    "metabolic_capability_dependency:n67": "edit",
+    "metabolic_capability_dependency:n90": "edit",
+    "metabolic_capability_dependency:n91": "edit",
+    "metabolic_capability_dependency:n98": "edit",
+    "metabolic_capability_dependency:n99": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "pathway-to-gene-mapping-and-coverage-limits": {
+   "claims": {
+    "annotation_gap_discovery:n89": "edit",
     "metabolic_capability_dependency:n100": "edit",
+    "metabolic_capability_dependency:n101": "edit",
+    "metabolic_capability_dependency:n104": "edit",
+    "metabolic_capability_dependency:n105": "edit",
+    "metabolic_capability_dependency:n106": "edit",
     "metabolic_capability_dependency:n134": "edit",
     "metabolic_capability_dependency:n42": "edit",
     "metabolic_capability_dependency:n43": "edit",
@@ -112,29 +125,62 @@
     "metabolic_capability_dependency:n60": "edit",
     "metabolic_capability_dependency:n61": "edit",
     "metabolic_capability_dependency:n74": "edit",
+    "nmdc_community_metabolic_ecology:n103": "edit",
+    "pathway_capability_dependency:n120": "edit",
+    "pathway_capability_dependency:n122": "edit",
+    "pathway_capability_dependency:n124": "edit",
     "pathway_capability_dependency:n125": "edit",
     "pathway_capability_dependency:n126": "edit",
-    "pathway_capability_dependency:n17": "edit"
+    "pathway_capability_dependency:n17": "edit",
+    "pseudomonas_carbon_ecology:n102": "edit",
+    "pseudomonas_carbon_ecology:n95": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "tensions": {
+  "thresholds-and-importance-score": {
    "claims": {
-    "pathway_capability_dependency:n133": "edit",
-    "pathway_capability_dependency:n21": "edit",
-    "pathway_capability_dependency:n80": "edit",
-    "pathway_capability_dependency:n85": "edit",
-    "pathway_capability_dependency:n9": "edit"
+    "metabolic_capability_dependency:n44": "edit",
+    "metabolic_capability_dependency:n45": "edit",
+    "metabolic_capability_dependency:n46": "edit",
+    "metabolic_capability_dependency:n47": "edit",
+    "metabolic_capability_dependency:n48": "edit",
+    "metabolic_capability_dependency:n49": "edit",
+    "pathway_capability_dependency:n13": "edit",
+    "pathway_capability_dependency:n134": "edit",
+    "pathway_capability_dependency:n14": "edit",
+    "pathway_capability_dependency:n15": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "why-fitness-and-capability-can-diverge": {
+   "claims": {
+    "adp1_triple_essentiality:n187": "edit",
+    "adp1_triple_essentiality:n359": "edit",
+    "essential_genome:n50": "edit",
+    "essential_metabolome:n61": "edit",
+    "essential_metabolome:n62": "edit",
+    "essential_metabolome:n63": "edit",
+    "essential_metabolome:n80": "edit",
+    "essential_metabolome:n81": "edit",
+    "functional_dark_matter:n14": "edit",
+    "genotype_to_phenotype_enigma:n181": "edit",
+    "genotype_to_phenotype_enigma:n8": "edit",
+    "pathway_capability_dependency:n0": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

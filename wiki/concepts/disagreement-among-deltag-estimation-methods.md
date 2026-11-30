@@ -5,13 +5,13 @@ sources: ["summaries/thermodynamic_impact__REPORT.md"]
 ---
 # Disagreement among deltaG estimation methods
 
-The choice of deltaG estimation tool changes reaction free-energy estimates far more than the choice of pKa source does. In one project (see [[summaries/thermodynamic_impact__REPORT]]), swapping Marvin for OPAM2 pKa predictions left most reactions nearly unchanged, while eQuilibrator and dGPredictor disagreed widely on the same reactions. [src: thermodynamic_impact] The evidence comes from a single report. It measures downstream impact and does not test pKa accuracy against experiment. [src: thermodynamic_impact]
+The choice of deltaG estimation tool changes reaction free-energy estimates far more than the choice of pKa source does. In one project (see [[summaries/thermodynamic_impact__REPORT]]), swapping Marvin for OPAM2 pKa predictions left most reactions nearly unchanged, while eQuilibrator and dGPredictor disagreed widely on the same reactions. The evidence comes from a single report. It measures downstream impact and does not test pKa accuracy against experiment. [src: thermodynamic_impact]
 
 ## pKa-level differences versus deltaG differences
 
-Marvin and OPAM2 differ substantially at the pKa level. The mean |delta| is 2.17 pKa units across 82,171 ionizable atoms in 22,399 compounds. [src: thermodynamic_impact] The differences are largest for multi-protic compounds and molecules with complex electronic environments. [src: thermodynamic_impact]
+Marvin and OPAM2 differ substantially at the pKa level. The mean |delta| is 2.17 pKa units across 82,171 ionizable atoms in 22,399 compounds. The differences are largest for multi-protic compounds and molecules with complex electronic environments. [src: thermodynamic_impact]
 
-The report argues the Legendre transform buffers these differences. It attributes this to summation over atoms per compound and compounds per reaction. [src: thermodynamic_impact] Only the Legendre-transform pH correction changes when pKa values change. The BayesianRidge group contribution model predicts a pKa-independent dG_model_only from molecular fingerprints. [src: thermodynamic_impact] The recomputed dG_model_only values were confirmed identical, and the ddG0_pH_correction values differ because compound pKas were updated. [src: thermodynamic_impact]
+The report argues the Legendre transform buffers these differences. It attributes this to summation over atoms per compound and compounds per reaction. Only the Legendre-transform pH correction changes when pKa values change. The BayesianRidge group contribution model predicts a pKa-independent dG_model_only from molecular fingerprints. The recomputed dG_model_only values were confirmed identical, and the ddG0_pH_correction values differ because compound pKas were updated. [src: thermodynamic_impact]
 
 ### Size of the change across recomputed reactions
 
@@ -36,9 +36,9 @@ For context, the report compared dGPredictor (using Marvin predictions) with eQu
 | Sign changes | 4,741 (19.3%) [src: thermodynamic_impact] | 850 (2.7%) [src: thermodynamic_impact] |
 | Same sign | 68.7% [src: thermodynamic_impact] | 86.2% [src: thermodynamic_impact] |
 
-The report states that Marvin-to-OPAM2 differences are 4.3x smaller by mean and 155x smaller by median than the tool disagreement. It also states that the sign-change rate is 7x lower. [src: thermodynamic_impact] It concludes that estimation method, not pKa source, dominates thermodynamic uncertainty. [src: thermodynamic_impact] It also concludes that OPAM2 can replace Marvin in the ModelSEED thermodynamic pipeline without meaningful impact on downstream FBA (flux balance analysis) predictions. [src: thermodynamic_impact]
+The report states that Marvin-to-OPAM2 differences are 4.3x smaller by mean and 155x smaller by median than the tool disagreement. It also states that the sign-change rate is 7x lower. It concludes that estimation method, not pKa source, dominates thermodynamic uncertainty. It also concludes that OPAM2 can replace Marvin in the ModelSEED thermodynamic pipeline without meaningful impact on downstream FBA (flux balance analysis) predictions. [src: thermodynamic_impact]
 
-The report adds a concentration argument. The physiological range of 1 µM to 20 mM gives ~25 kJ/mol of driving force per metabolite, with RT × ln(20000) = 24.5 kJ/mol at 298 K. [src: thermodynamic_impact] It argues this easily compensates for the mean pKa-driven dG change of 13.35 kJ/mol. [src: thermodynamic_impact]
+The report adds a concentration argument. The physiological range of 1 µM to 20 mM gives ~25 kJ/mol of driving force per metabolite, with RT × ln(20000) = 24.5 kJ/mol at 298 K. It argues this easily compensates for the mean pKa-driven dG change of 13.35 kJ/mol. [src: thermodynamic_impact]
 
 ## Tensions
 

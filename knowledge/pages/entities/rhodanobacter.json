@@ -3,16 +3,61 @@
   "caveats": {
    "claims": {
     "genotype_to_phenotype_enigma:n80": "edit",
-    "lab_field_ecology:n73": "edit"
+    "lab_field_ecology:n32": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "distribution-in-the-sso-wells": {
+  "global-and-co-occurrence-patterns": {
+   "claims": {
+    "genotype_to_phenotype_enigma:n16": "edit",
+    "genotype_to_phenotype_enigma:n302": "edit",
+    "genotype_to_phenotype_enigma:n303": "edit",
+    "genotype_to_phenotype_enigma:n54": "edit",
+    "genotype_to_phenotype_enigma:n60": "edit",
+    "genotype_to_phenotype_enigma:n67": "edit",
+    "genotype_to_phenotype_enigma:n68": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "key-facts": {
+   "claims": {
+    "enigma_sso_asv_ecology:n125": "edit",
+    "lab_field_ecology:n32": "edit",
+    "lab_field_ecology:n33": "edit",
+    "lab_field_ecology:n72": "edit",
+    "lab_field_ecology:n73": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "enigma_sso_asv_ecology:n125": "edit",
+    "enigma_sso_asv_ecology:n44": "edit",
+    "lab_field_ecology:n32": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "subsurface-observatory-sso-field-results": {
    "claims": {
     "discoveries:n183": "edit",
     "enigma_sso_asv_ecology:n110": "edit",
@@ -24,48 +69,9 @@
     "enigma_sso_asv_ecology:n49": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "key-facts": {
-   "claims": {
-    "enigma_sso_asv_ecology:n125": "edit",
-    "enigma_sso_asv_ecology:n44": "edit",
-    "genotype_to_phenotype_enigma:n54": "edit",
-    "genotype_to_phenotype_enigma:n60": "edit",
-    "lab_field_ecology:n72": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "lead": {
-   "claims": {
-    "enigma_sso_asv_ecology:n44": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "why-it-dominates-and-resistance": {
-   "claims": {
-    "genotype_to_phenotype_enigma:n302": "edit",
-    "lab_field_ecology:n32": "edit",
-    "lab_field_ecology:n33": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

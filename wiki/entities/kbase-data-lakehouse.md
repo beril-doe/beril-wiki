@@ -65,7 +65,7 @@ The KBase Data Lakehouse inventory contains 1,740 deduplicated tables across 119
 
 ## Catalog currency
 
-Historical static inventory files lagged the live catalog and omitted several databases relevant to gut-microbiome and phage work. [src: discoveries] The central digest recommends the access-aware helpers get_databases, get_tables and get_table_schema from berdl_notebook_utils for current discovery. [src: discoveries] PhageFoundry has 7 databases in the tenant, not the 5 documented. [src: discoveries] Omitted databases it lists:
+Historical static inventory files lagged the live catalog and omitted several databases relevant to gut-microbiome and phage work. The central digest recommends the access-aware helpers get_databases, get_tables and get_table_schema from berdl_notebook_utils for current discovery. PhageFoundry has 7 databases in the tenant, not the 5 documented. [src: discoveries] Omitted databases it lists:
 
 - kescience_mgnify is EBI MGnify, relevant to IBD-cohort cross-validation. [src: discoveries]
 - phagefoundry_ecoliphages_genomedepot, with a duplicate _genomedepot variant, holds E. coli phage genomes relevant to targeting adherent-invasive Escherichia coli (AIEC). [src: discoveries]
@@ -97,14 +97,14 @@ See [[concepts/lakehouse-namespace-migration-tenancy-and-authentication]] and [[
 
 ## Working constraints
 
-Only 33.3% of Bakta's 17.6M distinct UniRef50 IDs exist in kbase_uniprot.uniprot_identifier. [src: discoveries] That table has 2.5B rows. [src: discoveries] Joins touching it can exceed spark.driver.maxResultSize (1GB) via broadcast exchange. [src: discoveries] The recommended fix is SET spark.sql.autoBroadcastJoinThreshold = -1 to force sort-merge joins. [src: discoveries] The NMDC kraken2_classification_report table has ~29M rows. The report recommends aggregating each classifier to one row per workflow_run_id before joining metadata. [src: euk_in_prok_correlates]
+Only 33.3% of Bakta's 17.6M distinct UniRef50 IDs exist in kbase_uniprot.uniprot_identifier. That table has 2.5B rows. Joins touching it can exceed spark.driver.maxResultSize (1GB) via broadcast exchange. The recommended fix is SET spark.sql.autoBroadcastJoinThreshold = -1 to force sort-merge joins. [src: discoveries] The NMDC kraken2_classification_report table has ~29M rows. The report recommends aggregating each classifier to one row per workflow_run_id before joining metadata. [src: euk_in_prok_correlates]
 
 The pitfalls digest prefers direct Spark SQL via get_spark_session() over the REST API for queries and repeated table counts. It considers the REST API acceptable for small one-off queries. [src: pitfalls]
 
-get_spark_session from berdl_notebook_utils.setup_spark_session works in regular Python scripts on JupyterHub, so full pipelines can run from the command line without jupyter nbconvert. [src: discoveries] The auto-import in /configs/ipython_startup/00-notebookutils.py affects only notebook kernels. [src: discoveries] Running jupyter nbconvert --execute on notebooks that call spark.sql(...).toPandas() on large results causes DeadKernelError. [src: discoveries] The workaround is cache-check logic in Spark cells, so nbconvert can run locally from cached CSVs after the first JupyterHub run. Live Spark outputs should be captured interactively. [src: discoveries]
+get_spark_session from berdl_notebook_utils.setup_spark_session works in regular Python scripts on JupyterHub, so full pipelines can run from the command line without jupyter nbconvert. The auto-import in /configs/ipython_startup/00-notebookutils.py affects only notebook kernels. Running jupyter nbconvert --execute on notebooks that call spark.sql(...).toPandas() on large results causes DeadKernelError. The workaround is cache-check logic in Spark cells, so nbconvert can run locally from cached CSVs after the first JupyterHub run. Live Spark outputs should be captured interactively. [src: discoveries]
 
 Limits on use appear in the data themselves: exact GapMind-gapfilling concordance was limited because the available Lakehouse data report pathway step counts, not individual step identities. [src: annotation_gap_discovery]
 
 ## Citations used by projects
 
-One report names Price et al. (2018), "Mutant phenotypes for thousands of bacterial genes of unknown function," Nature 557(7706):503, as the primary citation for kescience_fitnessbrowser. [src: caulobacter_fur_lipida_loss] It names Price et al. (2021), "PaperBLAST: Text Mining Papers for Information about Homologs," mSystems 6(1):e00185-19, for kescience_paperblast. [src: caulobacter_fur_lipida_loss] It names Arkin et al. (2018), "KBase: The United States Department of Energy Systems Biology Knowledgebase," Nature Biotechnology 36(7):566-569, for the KBase infrastructure. [src: caulobacter_fur_lipida_loss]
+One report names Price et al. (2018), "Mutant phenotypes for thousands of bacterial genes of unknown function," Nature 557(7706):503, as the primary citation for kescience_fitnessbrowser. It names Price et al. (2021), "PaperBLAST: Text Mining Papers for Information about Homologs," mSystems 6(1):e00185-19, for kescience_paperblast. It names Arkin et al. (2018), "KBase: The United States Department of Energy Systems Biology Knowledgebase," Nature Biotechnology 36(7):566-569, for the KBase infrastructure. [src: caulobacter_fur_lipida_loss]

@@ -1,15 +1,27 @@
 {
  "sections": {
-  "are-they-dark": {
+  "caveats": {
    "claims": {
-    "plant_microbiome_ecotypes:n482": "edit",
-    "plant_microbiome_ecotypes:n483": "edit",
+    "gene_function_ecological_agora:n1473": "edit",
+    "pgp_pangenome_ecology:n91": "edit",
+    "plant_microbiome_ecotypes:n839": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "dark-or-characterized": {
+   "claims": {
     "plant_microbiome_ecotypes:n484": "edit",
     "plant_microbiome_ecotypes:n613": "edit",
     "plant_microbiome_ecotypes:n614": "edit",
     "plant_microbiome_ecotypes:n615": "edit",
     "plant_microbiome_ecotypes:n616": "edit",
     "plant_microbiome_ecotypes:n617": "edit",
+    "plant_microbiome_ecotypes:n618": "edit",
     "plant_microbiome_ecotypes:n619": "edit",
     "plant_microbiome_ecotypes:n620": "edit",
     "plant_microbiome_ecotypes:n621": "edit",
@@ -20,14 +32,32 @@
     "plant_microbiome_ecotypes:n80": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "functional-themes-and-mechanistic-hypotheses": {
+  "lead": {
    "claims": {
+    "discoveries:n204": "edit",
+    "plant_microbiome_ecotypes:n484": "edit",
+    "plant_microbiome_ecotypes:n624": "edit",
+    "plant_microbiome_ecotypes:n839": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "mechanistic-hypotheses": {
+   "claims": {
+    "plant_microbiome_ecotypes:n481": "edit",
+    "plant_microbiome_ecotypes:n482": "edit",
+    "plant_microbiome_ecotypes:n483": "edit",
+    "plant_microbiome_ecotypes:n484": "edit",
     "plant_microbiome_ecotypes:n485": "edit",
     "plant_microbiome_ecotypes:n486": "edit",
     "plant_microbiome_ecotypes:n509": "edit",
@@ -42,38 +72,26 @@
     "plant_microbiome_ecotypes:n78": "edit",
     "plant_microbiome_ecotypes:n79": "edit",
     "plant_microbiome_ecotypes:n82": "edit",
+    "plant_microbiome_ecotypes:n838": "edit",
     "plant_microbiome_ecotypes:n840": "edit",
     "plant_microbiome_ecotypes:n841": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "lead": {
+  "related-host-association-signals": {
    "claims": {
-    "discoveries:n204": "edit",
-    "plant_microbiome_ecotypes:n484": "edit",
-    "plant_microbiome_ecotypes:n839": "edit"
+    "functional_dark_matter:n76": "edit",
+    "functional_dark_matter:n77": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "limits": {
-   "claims": {
-    "plant_microbiome_ecotypes:n838": "edit",
-    "plant_microbiome_ecotypes:n839": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -89,13 +107,15 @@
     "plant_microbiome_ecotypes:n392": "edit",
     "plant_microbiome_ecotypes:n393": "edit",
     "plant_microbiome_ecotypes:n42": "edit",
+    "plant_microbiome_ecotypes:n452": "edit",
     "plant_microbiome_ecotypes:n481": "edit",
-    "plant_microbiome_ecotypes:n618": "edit"
+    "plant_microbiome_ecotypes:n546": "edit",
+    "plant_microbiome_ecotypes:n566": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

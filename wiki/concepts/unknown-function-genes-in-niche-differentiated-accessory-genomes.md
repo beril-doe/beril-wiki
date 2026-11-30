@@ -1,11 +1,11 @@
 ---
 type: "Concept"
 description: "The large share of ecotype differentiation attributable to COG S (unknown function) genes and annotation gaps in niche-specific genes."
-sources: ["summaries/bacillota_b_subsurface_accessory__REPORT.md", "summaries/ecotype_functional_differentiation__REPORT.md"]
+sources: ["summaries/alphafold_msa_annotation__REPORT.md", "summaries/bacillota_b_subsurface_accessory__REPORT.md", "summaries/ecotype_functional_differentiation__REPORT.md", "summaries/plant_microbiome_ecotypes__REPORT.md", "summaries/truly_dark_genes__REPORT.md"]
 ---
 # Unknown-function genes in niche-differentiated accessory genomes
 
-Genes of unknown function (clusters of orthologous groups, COG, category S) account for a large share of the gene-content differences between bacterial ecotypes. [src: ecotype_functional_differentiation] The evidence comes mainly from one 12-species analysis. A separate project reports a count of unannotated genes in one subsurface lineage, but it does not link them to COG S. [src: ecotype_functional_differentiation, bacillota_b_subsurface_accessory] The effect is consistent across species but small in size, and annotation gaps limit what it means. [src: ecotype_functional_differentiation]
+Unknown-function genes (clusters of orthologous groups, COG, category S) make up a large share of ecotype differentiation across 12 species. The effects are statistically significant but small. [src: ecotype_functional_differentiation] Other reports tie the unannotated fraction to accessory genes. [src: alphafold_msa_annotation]
 
 ## Literature Context
 
@@ -17,28 +17,35 @@ On unknown function, the only candidate that addresses it is a review of promote
 
 The corpus's main claim is that COG S (unknown function) genes carry a large part of ecotype differentiation. The mean effect was 0.039, significant in 11/12 species, and the report treats this as an annotation gap in niche-specific genes. This is consistent with the promoter-trap review, which reports that many niche-relevant genes have unknown function [PMID 15944455](https://pubmed.ncbi.nlm.nih.gov/15944455/). The support is indirect, because the two studies use different methods and measure different things. The 12-species COG S quantification across ecotypes is not reported in any candidate abstract, so it is novel relative to this set, and the corpus's own caveats still apply. These caveats are that only ~38% of gene clusters have COG annotations, and that the effect is modest at about 3-4 percentage points. The Acetobacteraceae null result [PMID 28667798](https://pubmed.ncbi.nlm.nih.gov/28667798/) shows that gene-category differentiation is not universal. The candidates contain nothing that tests the Bacillota_B count of 462 unannotated orthologous groups, so that observation is neither supported nor contradicted here. See [[concepts/functional-differentiation-of-gene-content-ecotypes-across-cog-categories]].
 
-## Evidence for a large unknown-function signal
+## Ecotype differentiation in COG S
 
-COG S was among the two categories with the largest mean effects, with mean effect = 0.039, significant in 11/12 species. [src: ecotype_functional_differentiation] The report describes S as the category with the largest effect, among the most differentiated categories in 11/12 species. [src: ecotype_functional_differentiation] The other top category, L (replication, recombination, repair), had mean effect = 0.034 and was significant in 9/12 species. [src: ecotype_functional_differentiation]
+COG S had the largest mean effect among the categories tested across ecotypes, and it was significant in 11/12 species. The report gives S as "Unknown function", group Other, with 11/12 significant species, rate 0.917 and mean effect 0.0392. [src: ecotype_functional_differentiation]
 
-The report reads this as a sign that substantial ecotype differentiation involves genes of currently unknown function. It says this highlights annotation gaps in niche-specific genes. [src: ecotype_functional_differentiation] It cites Moulana et al. (2020), who found COG categories P and S varied most between *Sulfurovum* ecotypes at hydrothermal vents. [src: ecotype_functional_differentiation] The report says its results extend this finding from a single deep-sea species to 12 diverse species. [src: ecotype_functional_differentiation]
+The report reads this as substantial ecotype differentiation involving genes of currently unknown function. It describes this as a recurring theme that highlights annotation gaps in niche-specific genes. It cites Moulana et al. (2020), who found that COG categories P and S varied most between *Sulfurovum* ecotypes at hydrothermal vents. The 12-species result extends that single-species finding. [src: ecotype_functional_differentiation]
 
-COG S stands for unknown function, so the largest-effect category is functionally uncharacterized. The report proposes AlphaFold protein structure prediction or domain analysis to test whether these genes encode cryptic defense, transport or regulatory functions. [src: ecotype_functional_differentiation]
+The largest-effect category is functionally uncharacterized. The report proposes that AlphaFold protein structure prediction or domain analysis could show whether these genes encode cryptic defense, transport or regulatory functions. [src: ecotype_functional_differentiation]
 
-### A related observation in deep-clay Bacillota_B
+### Limits
 
-A separate project on deep-clay Bacillota_B reports a similar kind of annotation gap, but it does not tie it to COG S or to ecotype differentiation. Among its enriched ortholog groups (OGs), 462 were classed as other / unannotated, including hypothetical proteins, DUFs and generic regulators. [src: bacillota_b_subsurface_accessory] That project's manual scan also found additional anaerobic-niche signals among them. [src: bacillota_b_subsurface_accessory]
+The largest mean effects (S: 0.039, L: 0.034) are about 3-4 percentage point differences in COG category proportions. They are significant because the samples are large, and the biological magnitude is modest. [src: ecotype_functional_differentiation]
 
-## Limits
+Only about 38% of gene clusters have COG annotations. The other 62% may hold ecotype-specific adaptive genes in poorly characterized categories. This may bias results toward well-annotated housekeeping functions. [src: ecotype_functional_differentiation] See [[concepts/annotation-coverage-and-annotation-density-bias-in-functional-enrichment]].
 
-- Only ~38% of gene clusters have COG annotations. [src: ecotype_functional_differentiation]
-- The 62% without annotations may hold many ecotype-specific adaptive genes in poorly characterized categories. This could bias results toward well-annotated housekeeping functions. [src: ecotype_functional_differentiation] See [[concepts/annotation-coverage-and-annotation-density-bias-in-functional-enrichment]].
-- The largest mean effects (S: 0.039, L: 0.034) are ~3-4 percentage point differences in COG category proportions. They are statistically significant because of large sample sizes, but the biological magnitude is modest. [src: ecotype_functional_differentiation]
+## Unknown function in other niche-specific sets
 
-Related pages: [[concepts/functional-differentiation-of-gene-content-ecotypes-across-cog-categories]], [[summaries/ecotype_functional_differentiation__REPORT]], [[summaries/bacillota_b_subsurface_accessory__REPORT]].
+Among enriched deep-clay Bacillota_B ortholog groups (OGs), 462 were classified as other / unannotated. They included hypothetical proteins, DUFs and generic regulators. [src: bacillota_b_subsurface_accessory]
+
+In plant-enriched OGs, category S accounts for 19/50 (38%). These OGs have characterized domains but no clear plant-interaction mechanism, so they are candidates for experimental characterization. [src: plant_microbiome_ecotypes]
+
+## Why the gap sits in accessory genes
+
+Accessory and singleton genes carry more hypothetical proteins, independent of multiple sequence alignment (MSA) depth. The report tentatively attributes this to horizontal transfer, rapid evolution and narrow taxonomic distribution. At pangenome scale (293K species, 132M gene clusters), the annotation gap is concentrated in accessory genes. It is also concentrated in a specific subset of highly conserved core genes. [src: alphafold_msa_annotation]
+
+For truly dark gene clusters, eggNOG-mapper gives partial signal for 43.5%, but 55.4% of its COG assignments are category S. The report reads several lines of evidence together as showing recently acquired, rapidly evolving novel biology rather than annotation lag. These lines are shorter sequences, accessory genome enrichment, higher GC deviation, mobile-element proximity and narrow taxonomic breadth. [src: truly_dark_genes] This is the report's interpretation, not a direct test for ecotype genes. Related pages: [[concepts/horizontal-gene-transfer-and-mobile-elements-as-a-source-of-novel-and-dark-genes]] and [[concepts/shallow-alphafold-msa-depth-and-annotation-of-conserved-core-genes]].
 
 ## Open Directions
 
-- Run the AlphaFold or domain analysis on the S-category genes, as the report proposes, to learn what the largest-effect category does.
-- Re-run the ecotype test on the 62% of gene clusters without COG annotations, using an independent annotation source. This would show whether the housekeeping bias hides adaptive genes.
-- Check whether the 462 unannotated Bacillota_B OGs overlap the S-category genes that differ between ecotypes. This would link the two lines of evidence.
+- Run AlphaFold structure prediction or domain analysis on the COG S genes with the largest ecotype effects, to test for cryptic defense, transport or regulatory functions.
+- Repeat the ecotype COG test on the unannotated 62% of clusters, for example with structure-based or eggNOG-mapper annotations. This would check whether the housekeeping bias hides adaptive genes.
+- Test whether ecotype-enriched S genes sit near mobile elements, using the dark-gene context measures. This would test the horizontal-transfer explanation for the accessory gap.
+- Test the plant-enriched S OGs experimentally, since their domains are known but their plant-interaction role is unclear.

@@ -6,7 +6,7 @@ full_text: "sources/pangenome_openness__REPORT.md"
 ---
 # Pangenome Openness Analysis
 
-This page summarises the Pangenome Openness Analysis. It asked whether pangenome openness predicts whether environment or phylogeny dominates a species' gene content. Openness was not significantly correlated with either effect. [src: pangenome_openness] The evidence is a null correlation on a limited set of species. [src: pangenome_openness] See also [[concepts/pangenome-openness-and-its-correlates]] and [[concepts/environmental-versus-phylogenetic-drivers-of-gene-content]].
+This page summarises the Pangenome Openness Analysis. It asked whether pangenome openness predicts whether environment or phylogeny dominates a species' gene content. Openness was not significantly correlated with either effect. The evidence is a null correlation on a limited set of species. [src: pangenome_openness] See also [[concepts/pangenome-openness-and-its-correlates]] and [[concepts/environmental-versus-phylogenetic-drivers-of-gene-content]].
 
 ## Key Findings
 
@@ -27,11 +27,11 @@ These are the report's explanations, not measured results.
 
 ### Background framing
 
-The report cites Tettelin et al. (2005) as introducing the open/closed pangenome framework for bacterial genomes. [src: pangenome_openness] It cites McInerney et al. (2017) as arguing that pangenome structure reflects a balance of selection, drift, and HGT. [src: pangenome_openness] It used the GTDB taxonomy and pangenome framework of Parks et al. (2022) for consistent cross-species comparisons. [src: pangenome_openness]
+The report cites Tettelin et al. (2005) as introducing the open/closed pangenome framework for bacterial genomes. It cites McInerney et al. (2017) as arguing that pangenome structure reflects a balance of selection, drift, and HGT. It used the GTDB taxonomy and pangenome framework of Parks et al. (2022) for consistent cross-species comparisons. [src: pangenome_openness]
 
 ## Data and Methods
 
-Pre-computed openness metrics per species came from the KBase pangenome statistics, read from the `pangenome` table via Spark. [src: pangenome_openness] Environment and phylogeny effect sizes came from the `ecotype_analysis` project. [src: pangenome_openness]
+Pre-computed openness metrics per species came from the KBase pangenome statistics, read from the `pangenome` table via Spark. Environment and phylogeny effect sizes came from the `ecotype_analysis` project. [src: pangenome_openness]
 
 ## Caveats and Open Work
 

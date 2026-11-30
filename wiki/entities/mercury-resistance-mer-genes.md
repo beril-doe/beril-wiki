@@ -21,10 +21,10 @@ Spot checks of prevalent arsD and merP gene families showed biologically expecte
 
 ## Horizontal transfer signals
 
-In the metal-gene horizontal-transfer candidate analysis, merE (K19059, Resistance) has genome-level D = 0.728, genus-level λ = 0.102, and n = 154 genomes. [src: comprehensive_metal_ecology] merD (K19057, Resistance) has genome-level D = 0.701, genus-level λ = 0.165, and n = 156 genomes. [src: comprehensive_metal_ecology] See [[concepts/horizontal-transfer-signatures-of-metal-resistance-genes]] and [[summaries/comprehensive_metal_ecology__REPORT]].
+In the metal-gene horizontal-transfer candidate analysis, merE (K19059, Resistance) has genome-level D = 0.728, genus-level λ = 0.102, and n = 154 genomes. merD (K19057, Resistance) has genome-level D = 0.701, genus-level λ = 0.165, and n = 156 genomes. [src: comprehensive_metal_ecology] See [[concepts/horizontal-transfer-signatures-of-metal-resistance-genes]] and [[summaries/comprehensive_metal_ecology__REPORT]].
 
 ### Plasmid enrichment
 
-Among resistance KOs (KEGG orthologs) with n_total ≥ 50, double-signal resistance KOs had higher NCBI Entrez plasmid fractions than background resistance KOs (n=51). The double-signal KOs were merD 4.3%, aoxB 0.4% and norB 0.1%. The Mann-Whitney U (MWU) test gave p = 0.045. [src: comprehensive_metal_ecology] An independent BV-BRC validation with 84,446 plasmid accessions gave p = 0.044 (n_double = 2: merD 7.2%, norB 0.3%; n_background = 48 after arsC KO deduplication). [src: comprehensive_metal_ecology]
+Among resistance KOs (KEGG orthologs) with n_total ≥ 50, double-signal resistance KOs had higher NCBI Entrez plasmid fractions than background resistance KOs (n=51). The double-signal KOs were merD 4.3%, aoxB 0.4% and norB 0.1%. The Mann-Whitney U (MWU) test gave p = 0.045. An independent BV-BRC validation with 84,446 plasmid accessions gave p = 0.044 (n_double = 2: merD 7.2%, norB 0.3%; n_background = 48 after arsC KO deduplication). [src: comprehensive_metal_ecology]
 
 The report calls the two-database result marginally significant. It is driven primarily by merD in the Tn21-family mer operon, and it is underpowered because few double-signal resistance KOs have n ≥ 50. [src: comprehensive_metal_ecology]

@@ -1,55 +1,54 @@
 {
  "sections": {
-  "guild-assignment": {
+  "alternatives-to-metabolic-partnership": {
    "claims": {
-    "enigma_sso_asv_ecology:n61": "edit"
+    "ibd_phage_targeting:n756": "edit",
+    "ibd_phage_targeting:n819": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "guild-assignment-and-the-sso-wells": {
+   "claims": {
+    "enigma_sso_asv_ecology:n61": "edit",
+    "enigma_sso_asv_ecology:n62": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "guilds-beyond-the-sso-wells": {
+   "claims": {
+    "comprehensive_metal_ecology:n260": "edit",
+    "comprehensive_metal_ecology:n262": "edit",
+    "functional_dark_matter:n609": "edit",
+    "genotype_to_phenotype_enigma:n278": "edit",
+    "pgp_pangenome_ecology:n10": "edit",
+    "pgp_pangenome_ecology:n76": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "lead": {
    "claims": {
-    "enigma_sso_asv_ecology:n64": "edit",
-    "enigma_sso_asv_ecology:n66": "edit",
-    "enigma_sso_asv_ecology:n67": "edit",
-    "enigma_sso_asv_ecology:n69": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "limits": {
-   "claims": {
-    "enigma_sso_asv_ecology:n132": "edit",
-    "enigma_sso_asv_ecology:n134": "edit",
     "enigma_sso_asv_ecology:n62": "edit",
-    "enigma_sso_asv_ecology:n66": "edit"
+    "genotype_to_phenotype_enigma:n332": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "negative-couplings-and-redox-exclusion": {
-   "claims": {
-    "enigma_sso_asv_ecology:n134": "edit",
-    "enigma_sso_asv_ecology:n67": "edit",
-    "enigma_sso_asv_ecology:n68": "edit",
-    "enigma_sso_asv_ecology:n69": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -60,7 +59,6 @@
     "discoveries:n191": "edit",
     "enigma_sso_asv_ecology:n132": "edit",
     "enigma_sso_asv_ecology:n133": "edit",
-    "enigma_sso_asv_ecology:n142": "edit",
     "enigma_sso_asv_ecology:n62": "edit",
     "enigma_sso_asv_ecology:n63": "edit",
     "enigma_sso_asv_ecology:n64": "edit",
@@ -68,9 +66,38 @@
     "enigma_sso_asv_ecology:n66": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "redox-exclusion": {
+   "claims": {
+    "enigma_sso_asv_ecology:n134": "edit",
+    "enigma_sso_asv_ecology:n142": "edit",
+    "enigma_sso_asv_ecology:n67": "edit",
+    "enigma_sso_asv_ecology:n68": "edit",
+    "enigma_sso_asv_ecology:n69": "edit",
+    "genotype_to_phenotype_enigma:n332": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "tensions": {
+   "claims": {
+    "enigma_sso_asv_ecology:n132": "edit",
+    "enigma_sso_asv_ecology:n64": "edit",
+    "ibd_phage_targeting:n819": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

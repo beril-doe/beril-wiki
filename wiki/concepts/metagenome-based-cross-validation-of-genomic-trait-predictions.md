@@ -1,11 +1,11 @@
 ---
 type: "Concept"
 description: "Using abundance-weighted genus-level trait prevalence to infer community traits in metagenomes and correlating them with abiotic variables; stops at inference-level evidence."
-sources: ["summaries/functional_dark_matter__REPORT.md", "summaries/microbeatlas_metal_ecology__REPORT.md", "summaries/phb_granule_ecology__REPORT.md", "summaries/prophage_ecology__REPORT.md"]
+sources: ["summaries/enigma_sso_asv_ecology__REPORT.md", "summaries/functional_dark_matter__REPORT.md", "summaries/genotype_to_phenotype_enigma__REPORT.md", "summaries/lab_field_ecology__REPORT.md", "summaries/microbeatlas_metal_ecology__REPORT.md", "summaries/nmdc_community_metabolic_ecology__REPORT.md", "summaries/phb_granule_ecology__REPORT.md", "summaries/plant_microbiome_ecotypes__REPORT.md", "summaries/prophage_ecology__REPORT.md"]
 ---
 # Metagenome-based cross-validation of genomic trait predictions
 
-This page covers metagenome-based cross-validation of genomic trait predictions. Abundance-weighted genus-level trait prevalence gives an inferred community trait, which is correlated with abiotic variables in metagenomes. In the functional_dark_matter project, all 4 testable pre-registered abiotic predictions were confirmed in NMDC (National Microbiome Data Collaborative) samples. [src: functional_dark_matter] In the PHB project, inferred PHB capacity showed small but significant abiotic correlations. [src: phb_granule_ecology] The prophage_ecology project applied the same taxonomy-based inference to prophage burden across 6,365 NMDC samples and found 57 significant module-abiotic correlations. [src: prophage_ecology] The evidence stops at inference: the functional_dark_matter report says compositional coupling inflates its NMDC signal [src: functional_dark_matter], and its trait correlations show co-occurrence, not causation. [src: functional_dark_matter] See also [[concepts/compositional-coupling-in-metagenomic-validation-of-carrier-abundance]] and [[entities/nmdc-integrated-collections]].
+This page covers using abundance-weighted genus-level trait prevalence to infer community traits in metagenomes and correlating them with abiotic variables. The evidence is at the inference level. Several projects find the expected directions, but the reports say shared taxa inflate the signal [src: functional_dark_matter] and that trait assignments are not direct genomic measurements. [src: enigma_sso_asv_ecology] The PHB abiotic correlations have modest effect sizes [src: phb_granule_ecology], and the approach has not been independently validated for prophage genes. [src: prophage_ecology] See also [[concepts/compositional-coupling-in-metagenomic-validation-of-carrier-abundance]].
 
 ## Literature Context
 
@@ -17,66 +17,86 @@ The mining-stream study is a caution about inference. It predicted function from
 
 The corpus findings are consistent with this literature in direction. Taxonomy and environment covary, and genomic traits shift along gradients. The hub's PHB and prophage correlations fit that pattern, with the modest PHB effects (|rho| < 0.12) and the pH and temperature predictors for prophage burden. They extend the literature by testing pre-registered predictions in NMDC, where all 4 testable abiotic predictions were confirmed. None of the candidates tested compositional coupling directly. The functional_dark_matter report's caution that coupling inflates its NMDC signal is therefore novel relative to these papers and remains unresolved by them. The redundancy finding in [PMID 35586865](https://pubmed.ncbi.nlm.nih.gov/35586865/) is a mild tension. It suggests that genus-level inference could overstate functional differences. None of these papers validates genus-level prophage inference, so the hub's caveat stands.
 
-## Pre-registered abiotic predictions
+## Pre-registered abiotic predictions in NMDC
 
-All 4 testable pre-registered abiotic predictions were confirmed in NMDC. [src: functional_dark_matter] The report calls these independent confirmations, because the NMDC metagenomic samples are entirely separate from the pangenome-based carrier analysis. [src: functional_dark_matter] They were also presented as independent validation of the report's lab-field concordance. [src: functional_dark_matter] Results (FDR is false discovery rate):
+The functional_dark_matter report found that all 4 testable pre-registered abiotic predictions held in NMDC metagenomes. The report calls these independent confirmations because the NMDC samples are entirely separate from the pangenome-based carrier analysis. [src: functional_dark_matter] The four tests were:
 
-| Carrier class | Abiotic variable | Spearman rho | n | FDR |
+| Carrier class | Abiotic variable | rho | n | FDR |
 |---|---|---|---|---|
 | nitrogen source | total nitrogen content | +0.109 | 1,231 | 2.3e-4 [src: functional_dark_matter] |
 | nitrogen source | ammonium nitrogen | +0.231 | 1,230 | 8.0e-16 [src: functional_dark_matter] |
-| pH phenotype | pH | +0.157 | 4,366 | 7.4e-25 [src: functional_dark_matter] |
+| pH | pH | +0.157 | 4,366 | 7.4e-25 [src: functional_dark_matter] |
 | anaerobic | dissolved oxygen | -0.298 | 272 | 1.5e-6 [src: functional_dark_matter] |
 
-Beyond these, 76 of 105 total Spearman tests reached FDR < 0.05 (72.4%). [src: functional_dark_matter] The report says this high rate likely reflects confounding, because the carrier genera (Pseudomonas, Klebsiella, Bacteroides) are abundant and ubiquitous and correlate broadly with abiotic variables. [src: functional_dark_matter] It treats the 4/4 directional rate as the more meaningful metric. [src: functional_dark_matter] The NMDC correlations give community-level corroboration across 6,365 metagenomic samples. [src: functional_dark_matter]
+Beyond these, 76 of 105 total Spearman tests reached FDR < 0.05 (72.4%). The report attributes this high rate likely to confounding. The carrier genera Pseudomonas, Klebsiella and Bacteroides are abundant and ubiquitous, so they correlate with many abiotic variables regardless of condition class. The report treats the 4/4 pre-registered rate as the more meaningful metric because it tests specific directional hypotheses. The report also describes the NMDC correlations as community-level corroboration across 6,365 metagenomic samples. [src: functional_dark_matter]
 
-## Trait-condition predictions
+## Trait–condition predictions
 
-All 7 pre-registered trait-condition predictions were confirmed at FDR < 10⁻²¹. [src: functional_dark_matter] Nitrogen-source carriers correlated with nitrogen_fixation (ρ=0.60) [src: functional_dark_matter] and nitrate_denitrification (ρ=0.52). [src: functional_dark_matter] Carbon-source carriers correlated with aerobic_chemoheterotrophy (ρ=0.73) [src: functional_dark_matter] and fermentation (ρ=0.59). [src: functional_dark_matter] Anaerobic carriers correlated with fermentation (ρ=0.59) [src: functional_dark_matter] and iron_respiration (ρ=0.45). [src: functional_dark_matter] A further 441/449 exploratory tests reached FDR < 0.05. [src: functional_dark_matter]
+All 7 pre-registered trait-condition predictions were confirmed at FDR < 10⁻²¹. [src: functional_dark_matter] The reported correlations were:
+- Nitrogen-source carriers with nitrogen_fixation: ρ=0.60. [src: functional_dark_matter]
+- Nitrogen-source carriers with nitrate_denitrification: ρ=0.52. [src: functional_dark_matter]
+- Carbon-source carriers with aerobic_chemoheterotrophy: ρ=0.73. [src: functional_dark_matter]
+- Carbon-source carriers with fermentation: ρ=0.59. [src: functional_dark_matter]
+- Anaerobic carriers with fermentation: ρ=0.59. [src: functional_dark_matter]
+- Anaerobic carriers with iron_respiration: ρ=0.45. [src: functional_dark_matter]
 
-The report cautions that these correlations likely reflect compositional coupling. Genera abundant in a sample contribute to both the carrier abundance and the community trait score, so this is not independent gene-phenotype validation. [src: functional_dark_matter] It states that coupling inflates the NMDC signal. [src: functional_dark_matter] The correlations show ecological co-occurrence, not causal gene-phenotype links. [src: functional_dark_matter]
+An additional 441/449 exploratory tests reached FDR < 0.05. [src: functional_dark_matter]
 
-Partial null approximations quantify the problem:
-- A sign test on 7/7 trait directions gives p = 0.0078. [src: functional_dark_matter]
-- A sign test on 4/4 abiotic directions gives p = 0.0625. [src: functional_dark_matter]
-- Fisher's combined probability across all 11 pre-registered tests gives p ≈ 0. [src: functional_dark_matter]
-- The exploratory tests show an inflation factor of ~20× (441/449 significant vs. 22.5 expected). [src: functional_dark_matter]
+**Limit:** the report says these correlations likely reflect compositional coupling, not independent gene-phenotype validation. Genera abundant in a sample contribute to both the carrier abundance and the community trait score. They demonstrate ecological co-occurrence rather than causal gene-phenotype links. The report states that compositional coupling inflates the NMDC signal. It still argues that directional concordance across independent datasets supports the inference that lab fitness phenotypes reflect real ecological function. [src: functional_dark_matter]
 
-## Polyhydroxybutyrate (PHB) capacity in NMDC
+### Partial null approximations
 
-PHB capacity was inferred for 6,365 NMDC samples as the abundance-weighted sum of genus-level phaC prevalence. A median 87.2% of taxonomic abundance was matched to pangenome genera. [src: phb_granule_ecology] A two-tier taxonomy mapping covered 3,014/3,492 (86.3%) of NMDC taxon columns. [src: phb_granule_ecology] Tier 1 used a gtdb_metadata NCBI taxid bridge for 2,336 columns. Tier 2 used direct genus matching through taxonomy_dim for 678 more columns. [src: phb_granule_ecology]
+NB10 offers partial null approximations. A sign test gives p = 0.0078 for 7/7 trait directions and p = 0.0625 for 4/4 abiotic directions. Fisher's combined probability across all 11 pre-registered tests gives p ≈ 0. The inflation factor for exploratory tests is ~20× (441/449 significant vs. 22.5 expected), which quantifies the coupling. A full permutation test that shuffles sample labels remains future work. It needs Spark access to raw per-sample matrices. [src: functional_dark_matter]
 
-Inferred PHB capacity showed small abiotic correlations (Spearman):
-- depth: rho = -0.119, p = 1.14 x 10^-21 [src: phb_granule_ecology]
-- temperature: rho = +0.088, p = 1.86 x 10^-12 [src: phb_granule_ecology]
-- maximum depth: rho = +0.076, p = 1.15 x 10^-9 [src: phb_granule_ecology]
-- minimum depth: rho = -0.055, p = 1.05 x 10^-5 [src: phb_granule_ecology]
-- pH: rho = +0.049, p = 7.95 x 10^-5 [src: phb_granule_ecology]
-- ammonium nitrogen: rho = +0.044, p = 4.49 x 10^-4 [src: phb_granule_ecology]
+## Other projects using the same approach
 
-The report reads the depth result as consistent with the feast/famine hypothesis, since surface environments have more variable carbon inputs. [src: phb_granule_ecology] It reads the temperature result as consistent with higher metabolic turnover in warmer environments. [src: phb_granule_ecology]
+### PHB granule ecology
 
-A genus-level check in NB05 was stronger. Of 693 matched genera, PHB-high genera (>=50% phaC prevalence) were more abundant in NMDC than PHB-low genera (Mann-Whitney p = 8.41 x 10^-22). [src: phb_granule_ecology] Top PHB-high genera by NMDC abundance were Mycobacterium, Pseudomonas, Cupriavidus, Burkholderia and Methylobacterium, all described as well-characterized PHB producers. [src: phb_granule_ecology]
+The phb_granule_ecology report scored polyhydroxybutyrate (PHB) capacity in NMDC samples. It mapped 3,014/3,492 (86.3%) NMDC taxon columns to GTDB genera with known PHB status. Tier 1 used a gtdb_metadata NCBI taxid-to-GTDB-genus bridge for 2,336 columns, and tier 2 used direct genus matching through taxonomy_dim for 678 more. Scores for 6,365 samples were abundance-weighted sums of genus-level phaC prevalence, with a median 87.2% of abundance matched to pangenome genera. [src: phb_granule_ecology]
 
-## Prophage burden in NMDC
+Inferred PHB capacity correlates negatively with sample depth (rho = -0.12, p = 1.1e-21). It correlates positively with temperature (rho = 0.09, p = 1.9e-12). The report calls these effects statistically significant but small (|rho| < 0.12). [src: phb_granule_ecology] Other reported Spearman correlations were:
 
-The prophage_ecology project used taxonomy-based inference of prophage burden across 6,365 NMDC metagenomic samples, with 87.2% median matching coverage. It found 57 significant module-abiotic correlations (FDR < 0.05). [src: prophage_ecology] The report marks its hypothesis H1d (NMDC prophage burden correlates with abiotic variables) as supported, with pH and temperature the strongest predictors. [src: prophage_ecology] Cross-validation with pangenome results confirmed concordance for prophage modules B, C, and G. [src: prophage_ecology] Two caveats limit this. The inference assumes genus-level conservation of prophage content, which may fail for recently acquired or lost prophages. [src: prophage_ecology] The approach was validated for the PHB granule ecology project but has not been independently validated for prophage genes. [src: prophage_ecology]
+| Variable | rho | p |
+|---|---|---|
+| Depth | -0.119 | 1.14 x 10^-21 [src: phb_granule_ecology] |
+| Temperature | +0.088 | 1.86 x 10^-12 [src: phb_granule_ecology] |
+| Maximum depth | +0.076 | 1.15 x 10^-9 [src: phb_granule_ecology] |
+| Minimum depth | -0.055 | 1.05 x 10^-5 [src: phb_granule_ecology] |
+| pH | +0.049 | 7.95 x 10^-5 [src: phb_granule_ecology] |
+| Ammonium nitrogen | +0.044 | 4.49 x 10^-4 [src: phb_granule_ecology] |
 
-## Other abundance-weighted community metrics
+The report reads the depth result as consistent with the feast/famine hypothesis, because surface environments have greater temporal variability in carbon inputs. It reads the temperature result as consistent with higher metabolic turnover in warmer environments. It says the modest effects likely reflect point-in-time snapshots rather than measures of temporal variability. NMDC abiotic values are point-in-time, which limits direct tests of the feast/famine hypothesis. [src: phb_granule_ecology]
 
-A related approach computed a community weighted mean (CWM) of genus-level metal-type diversity, weighted by OTU (operational taxonomic unit) abundance. It used OTUs with antimicrobial resistance data, which covered 16.8% of reads per sample on average in PRJNA1084851. [src: microbeatlas_metal_ecology] That CWM correlated with time point (ρ = +0.383, n = 133, p < 0.0001). [src: microbeatlas_metal_ecology] In ENIGMA Track B it was higher in contamination-plume wells FW215/FW216 (Kruskal-Wallis p = 0.0001). [src: microbeatlas_metal_ecology]
+A genus-level cross-validation matched 693 genera between pangenomes and NMDC metagenomes. PHB-high genera (>=50% phaC prevalence) had higher NMDC abundance than PHB-low genera (Mann-Whitney p = 8.41 x 10^-22). Top PHB-high genera by NMDC abundance were Mycobacterium, Pseudomonas, Cupriavidus, Burkholderia and Methylobacterium, which the report describes as well-characterized PHB producers. [src: phb_granule_ecology]
 
-## Caveats
+Two caveats limit this work. NMDC studies are biased toward terrestrial/soil environments and underrepresent the full environmental gradient. The pangenome includes both complete genomes and MAGs (metagenome assembled genomes), which may have variable gene detection rates. [src: phb_granule_ecology]
 
-- PHB effect sizes are modest (|rho| < 0.12). [src: phb_granule_ecology] The report suggests this is likely because NMDC abiotic values are point-in-time snapshots, not measures of temporal variability. [src: phb_granule_ecology]
-- NMDC studies are biased toward terrestrial/soil environments. [src: phb_granule_ecology]
-- The pangenome includes complete genomes and MAGs (metagenome assembled genomes), which may differ in gene detection rates. [src: phb_granule_ecology]
-- Genus-level inference of prophage burden is unvalidated for prophage genes. [src: prophage_ecology]
+### Prophage burden
+
+The prophage_ecology report applied taxonomy-based inference of prophage burden to 6,365 NMDC samples, with 87.2% median matching coverage. It found 57 significant module-abiotic correlations (FDR < 0.05). It judged hypothesis H1d supported, with pH and temperature the strongest predictors. Cross-validation with pangenome results confirmed concordance for modules B, C and G. Two caveats apply. The approach assumes genus-level conservation of prophage content, which may fail for recently acquired or lost prophages. It was validated for the PHB granule ecology project but not independently for prophage genes. [src: prophage_ecology]
+
+### Metal diversity
+
+The microbeatlas_metal_ecology report computed a community-weighted mean (CWM) metal-type diversity. For PRJNA1084851 this was the abundance-weighted mean of genus-level mean_n_metal_types across OTUs with AMR data, covering 16.8% of reads per sample on average. CWM rose with time point (Spearman ρ = +0.383, n = 133, p < 0.0001). Within well FW216 it rose with time point (ρ = +0.576, n = 40, p = 0.0001). The report reads this as within-study support for the core phylogenetic generalized least squares (PGLS) finding. CWM was also higher in plume wells FW215/FW216 (Kruskal-Wallis p = 0.0001). [src: microbeatlas_metal_ecology]
+
+### Missing abiotic data
+
+The nmdc_community_metabolic_ecology report could not control for environment. Abiotic features were all NaN in its 174-sample matrix, so partial correlations were impossible, and these variables could confound H1 and H2. The report proposes adding pH, temperature and total organic carbon in a partial correlation or mixed-effects model once abiotic data are populated. [src: nmdc_community_metabolic_ecology]
+
+### Plant isolates
+
+The plant_microbiome_ecotypes report attributes low MGnify classification concordance to isolation metadata versus metagenomic detection rather than classification error. It says the low concordance still limits the strength of cross-validation conclusions. [src: plant_microbiome_ecotypes]
+
+## Limits of the inference
+
+The enigma_sso_asv_ecology report notes that functional inference relies on literature-based trait assignments, not direct genomic evidence. Its phylum/class-level trait scores are consensus estimates, not empirical measurements for the sampled populations. It recommends checking sensitivity to the genus-annotation coverage gap by comparing with class-level traits, which have 78% coverage and show consistent redox patterns. It proposes shotgun metagenomics at the same spatial resolution to confirm taxonomy-based inferences. That would also capture the 56% of reads without genus-level classification. [src: enigma_sso_asv_ecology] Likewise, genotype_to_phenotype_enigma reports that growth prediction (AUC 0.78 for amino acids) works through combinations of prevalence-variable KOs acting as genus-level proxies, not individually causal genes. [src: genotype_to_phenotype_enigma] The lab_field_ecology report proposes using metagenomic data, if available in ENIGMA CORAL genome/assembly tables, instead of 16S amplicons to match Fitness Browser organisms at species or strain level. [src: lab_field_ecology]
 
 ## Open Directions
 
-- Test whether the carrier-abundance correlations survive after removing the shared genera from the trait scores. This would separate compositional coupling from real signal.
-- Compare observed correlations with a permutation null that preserves genus abundance structure. This would replace the sign tests, which have few directions to test.
-- Test PHB capacity against temporal-variability measures, not point-in-time values. This would test the feast/famine hypothesis directly.
-- Repeat the analyses in non-soil NMDC subsets to address the terrestrial bias.
-- Validate taxonomy-based prophage burden inference against measured prophage content in metagenome assemblies. This would test the genus-level conservation assumption.
+- Run the full NMDC permutation test that shuffles sample labels, using Spark access to raw per-sample matrices. This would replace the partial null approximations with a proper null for the coupling inflation.
+- Populate NMDC abiotic data for the metabolomics-overlap samples. Then rerun H1 with partial correlation or mixed-effects models on pH, temperature and total organic carbon.
+- Test the taxonomy-based inference independently for prophage genes, for example by comparing inferred burden with directly measured prophage content in samples that have assemblies.
+- Repeat the PHB and prophage correlations on a subset of NMDC samples balanced across environment types, to check the terrestrial/soil bias.
+- Compare genus-level SSO patterns with the 78%-coverage class-level traits, to test sensitivity to the genus-annotation coverage gap.
+- Run shotgun metagenomics at the same spatial resolution in the SSO study, to test taxonomy-based inferences and capture reads lacking genus-level classification.
+- Use metagenomic data, if present in ENIGMA CORAL genome/assembly tables, to match Fitness Browser organisms at species or strain level.

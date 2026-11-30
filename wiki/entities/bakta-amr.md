@@ -6,23 +6,25 @@ aliases: ["bakta_annotations"]
 ---
 # bakta_amr
 
-The bakta_amr table is used for Tier 1 AMR gene identification in the KBase Data Lakehouse pangenome data. [src: amr_fitness_cost] It is broad, covering 53.2% of pangenome species, but it is biased toward Pseudomonadota. [src: amr_pangenome_atlas, gene_function_ecological_agora]
+This page covers the Bakta AMR annotation table in the pangenome data, used for Tier 1 resistance gene identification. It is also called `bakta_annotations` in the reports. The `bakta_amr` table sits in `kbase_ke_pangenome` on the KBase Data Lakehouse. [src: amr_fitness_cost] Four reports use it. Its coverage is broad, but one report finds it biased toward Pseudomonadota. See [[entities/kbase-ke-pangenome]] and [[entities/amrfinderplus]].
 
 ## Key facts
 
 - The table holds 83,008 AMRFinderPlus hits on gene cluster representatives. They cover 82,908 distinct clusters across 14,723 species, which is 53.2% of the 27,690 pangenome species. [src: amr_pangenome_atlas]
 - The hits span 1,939 distinct AMR gene families and 2,079 AMR products. [src: amr_pangenome_atlas]
 - Detection methods are HMM (51.5%), BLASTP (22.7%), EXACTP (13.0%), PARTIALP (9.7%) and ALLELEP (3.0%). [src: amr_pangenome_atlas]
-- It sits in the [[entities/kbase-ke-pangenome]] database. [src: amr_fitness_cost] See also [[entities/amrfinderplus]].
+- Reports use the `bakta_amr` and `bakta_annotations` tables for AMR gene identification. [src: amr_fitness_cost, prophage_amr_comobilization] One report also uses `bakta_pfam_domains` to mark prophages ([[entities/bakta-pfam-domains]]). [src: prophage_amr_comobilization]
 
-## Use in projects
+## Use as Tier 1 in the fitness-cost analysis
 
-The amr_fitness_cost project used bakta_amr and bakta_annotations for Tier 1 and Tier 2 antimicrobial resistance (AMR) gene identification. [src: amr_fitness_cost] Tier 1 came from bakta_amr, and Tier 2 expanded the set by keyword annotation. [src: amr_fitness_cost] The prophage_amr_comobilization project used bakta_amr, bakta_annotations and bakta_pfam_domains to identify AMR and prophage markers. [src: prophage_amr_comobilization] See [[entities/bakta-pfam-domains]].
+The fitness-cost report takes Tier 1 AMR genes from `bakta_amr` and expands to Tier 2 by keyword annotation. Tier 1 (N=110) and Tier 2 (N=691) have indistinguishable fitness distributions (KS p = 0.17). This indicates that the keyword expansion does not dilute or bias the signal. [src: amr_fitness_cost]
 
-### Tier 1 versus Tier 2
+One caveat limits this. 86% of AMR genes are Tier 2 keyword matches from bakta annotations, and these may include non-AMR genes such as general efflux transporters. The consistent Tier 1 sensitivity results mitigate the concern. [src: amr_fitness_cost] See [[summaries/amr_fitness_cost__REPORT]] and [[concepts/limits-of-keyword-and-marker-based-functional-annotation]].
 
-Tier 1 genes (N=110) and Tier 2 keyword-annotated genes (N=691) had indistinguishable fitness distributions (KS p = 0.17). The report took this to mean the keyword expansion does not dilute or bias the signal. [src: amr_fitness_cost] Even so, 86% of AMR genes are Tier 2 keyword matches, which may include non-AMR genes such as general efflux transporters. The consistent Tier 1 sensitivity results mitigate this concern. [src: amr_fitness_cost] Related context is in [[concepts/essentiality-and-annotation-caveats-in-transposon-based-resistance-gene-fitness-analysis]].
+## Use as a control and its detection bias
 
-## Biases and limits
+The ecological agora report uses `bakta_amr` as its source of AMR positive controls. The set is dominated by clade-specific resistance variants. The report notes that bakta_amr is sourced from AMRFinderPlus's Pseudomonadota-heavy reference set. In NB08c Diagnostic D, 49% of AMR UniRefs are more than 50% Pseudomonadota. [src: gene_function_ecological_agora]
 
-The gene_function_ecological_agora report describes the bakta_amr set as dominated by clade-specific resistance variants. It reads its negative AMR result as consistent with that narrowness, not as a methodology failure. [src: gene_function_ecological_agora] It attributes an AMR detection bias to the Pseudomonadota-heavy AMRFinderPlus reference set. [src: gene_function_ecological_agora] Because of this bias, M17 excludes AMR from the positive-control panel. In NB08c Diagnostic D, 49% of AMR UniRefs were more than 50% Pseudomonadota. [src: gene_function_ecological_agora] The atlas reports AMR only informationally, as info_amr (54.8% recent, 4.1% ancient acquisitions), and does not use it as load-bearing evidence. [src: gene_function_ecological_agora] See [[concepts/horizontal-gene-transfer-inference-metrics-and-control-class-calibration]].
+Because of this bias, decision M17 excludes AMR from the Phase 2 positive-control panel. β-lactamase, CRISPR-Cas and two-component system histidine kinase (TCS HK) serve as positive controls instead, and natural_expansion serves as the paralog-signal sanity check. The atlas reports AMR only as `info_amr`, with 54.8% recent and 4.1% ancient acquisitions. It does not use this as load-bearing evidence. [src: gene_function_ecological_agora]
+
+The report reads the absence of AMR discrimination as consistent with bakta_amr's narrowness, not as a methodology failure. [src: gene_function_ecological_agora] See [[summaries/gene_function_ecological_agora__REPORT]] and [[concepts/horizontal-gene-transfer-inference-metrics-and-control-class-calibration]].

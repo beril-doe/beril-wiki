@@ -2,13 +2,30 @@
  "sections": {
   "caveats": {
    "claims": {
+    "gene_copy_number_variation:n80": "edit",
     "lanthanide_methylotrophy_atlas:n161": "edit",
-    "lanthanide_methylotrophy_atlas:n216": "edit"
+    "lanthanide_methylotrophy_atlas:n216": "edit",
+    "oak_ridge_cultivation_gap:n8": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lack-of-methylotrophy-markers": {
+   "claims": {
+    "lanthanide_methylotrophy_atlas:n117": "edit",
+    "lanthanide_methylotrophy_atlas:n118": "edit",
+    "lanthanide_methylotrophy_atlas:n59": "edit",
+    "lanthanide_methylotrophy_atlas:n60": "edit",
+    "lanthanide_methylotrophy_atlas:n61": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -16,27 +33,18 @@
    "claims": {
     "lanthanide_methylotrophy_atlas:n148": "edit",
     "lanthanide_methylotrophy_atlas:n161": "edit",
+    "lanthanide_methylotrophy_atlas:n216": "edit",
     "lanthanide_methylotrophy_atlas:n55": "edit",
-    "lanthanide_methylotrophy_atlas:n59": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "scarcity-of-methylotrophy-markers": {
-   "claims": {
-    "lanthanide_methylotrophy_atlas:n117": "edit",
+    "lanthanide_methylotrophy_atlas:n56": "edit",
     "lanthanide_methylotrophy_atlas:n59": "edit",
     "lanthanide_methylotrophy_atlas:n60": "edit",
-    "lanthanide_methylotrophy_atlas:n61": "edit"
+    "lanthanide_methylotrophy_atlas:n61": "edit",
+    "lanthanide_methylotrophy_atlas:n62": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -54,15 +62,15 @@
     "lanthanide_methylotrophy_atlas:n71": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "taxonomy": {
    "claims": {
-    "lanthanide_methylotrophy_atlas:n118": "edit",
+    "lanthanide_methylotrophy_atlas:n148": "edit",
     "lanthanide_methylotrophy_atlas:n149": "edit",
     "lanthanide_methylotrophy_atlas:n218": "edit",
     "lanthanide_methylotrophy_atlas:n55": "edit",
@@ -70,9 +78,9 @@
     "lanthanide_methylotrophy_atlas:n57": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

@@ -2,22 +2,22 @@
  "sections": {
   "aromatic-catabolism-and-medium-assumptions": {
    "claims": {
+    "acinetobacter_adp1_explorer:n25": "edit",
+    "adp1_triple_essentiality:n161": "edit",
     "adp1_triple_essentiality:n171": "edit",
     "adp1_triple_essentiality:n194": "edit",
     "adp1_triple_essentiality:n195": "edit",
     "adp1_triple_essentiality:n196": "edit",
     "adp1_triple_essentiality:n197": "edit",
+    "adp1_triple_essentiality:n198": "edit",
     "adp1_triple_essentiality:n199": "edit",
     "adp1_triple_essentiality:n200": "edit",
     "adp1_triple_essentiality:n201": "edit",
     "adp1_triple_essentiality:n204": "edit",
-    "adp1_triple_essentiality:n205": "edit",
-    "adp1_triple_essentiality:n206": "edit",
     "adp1_triple_essentiality:n232": "edit",
     "adp1_triple_essentiality:n233": "edit",
-    "adp1_triple_essentiality:n251": "edit",
-    "adp1_triple_essentiality:n261": "edit",
     "adp1_triple_essentiality:n60": "edit",
+    "adp1_triple_essentiality:n61": "edit",
     "adp1_triple_essentiality:n62": "edit",
     "adp1_triple_essentiality:n63": "edit",
     "adp1_triple_essentiality:n64": "edit",
@@ -29,15 +29,14 @@
     "adp1_triple_essentiality:n77": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "cofactor-supply-iron-and-genes-without-reaction-mappings": {
    "claims": {
-    "aromatic_catabolism_network:n100": "edit",
     "aromatic_catabolism_network:n13": "edit",
     "aromatic_catabolism_network:n42": "edit",
     "aromatic_catabolism_network:n61": "edit",
@@ -46,25 +45,57 @@
     "discoveries:n356": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "lead": {
    "claims": {
-    "adp1_triple_essentiality:n171": "edit",
+    "adp1_triple_essentiality:n60": "edit",
     "adp1_triple_essentiality:n62": "edit",
+    "adp1_triple_essentiality:n77": "edit",
     "aromatic_catabolism_network:n13": "edit",
     "aromatic_catabolism_network:n41": "edit",
-    "aromatic_catabolism_network:n62": "edit",
     "respiratory_chain_wiring:n53": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "other-limits": {
+   "claims": {
+    "annotation_gap_discovery:n90": "edit",
+    "respiratory_chain_wiring:n14": "edit",
+    "respiratory_chain_wiring:n15": "edit",
+    "respiratory_chain_wiring:n66": "edit",
+    "thermodynamic_impact:n45": "edit",
+    "thermodynamic_impact:n79": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "remedies-the-reports-propose": {
+   "claims": {
+    "adp1_triple_essentiality:n205": "edit",
+    "adp1_triple_essentiality:n206": "edit",
+    "adp1_triple_essentiality:n251": "edit",
+    "adp1_triple_essentiality:n261": "edit",
+    "aromatic_catabolism_network:n100": "edit",
+    "respiratory_chain_wiring:n96": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -78,19 +109,15 @@
     "aromatic_catabolism_network:n60": "edit",
     "discoveries:n350": "edit",
     "discoveries:n351": "edit",
-    "respiratory_chain_wiring:n14": "edit",
-    "respiratory_chain_wiring:n15": "edit",
     "respiratory_chain_wiring:n16": "edit",
     "respiratory_chain_wiring:n51": "edit",
     "respiratory_chain_wiring:n52": "edit",
-    "respiratory_chain_wiring:n53": "edit",
-    "respiratory_chain_wiring:n66": "edit",
-    "respiratory_chain_wiring:n96": "edit"
+    "respiratory_chain_wiring:n53": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

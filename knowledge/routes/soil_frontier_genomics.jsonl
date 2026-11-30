@@ -1,3 +1,4 @@
+{"claim": "soil_frontier_genomics:n0", "page": "concepts/spatial-matching-of-environmental-samples-to-genomes", "by": "gather"}
 {"claim": "soil_frontier_genomics:n1", "page": "concepts/clay-content-as-a-protective-modifier-of-soil-microbial-functional-potential", "by": "propose"}
 {"claim": "soil_frontier_genomics:n1", "page": "entities/clay-shield-hypothesis", "by": "propose"}
 {"claim": "soil_frontier_genomics:n10", "page": "concepts/genomic-discovery-gap-indices-and-database-representation-bias", "by": "propose"}
@@ -9,6 +10,7 @@
 {"claim": "soil_frontier_genomics:n13", "page": "concepts/genomic-discovery-gap-indices-and-database-representation-bias", "by": "propose"}
 {"claim": "soil_frontier_genomics:n13", "page": "entities/genomic-discovery-index", "by": "route"}
 {"claim": "soil_frontier_genomics:n14", "page": "concepts/genomic-discovery-gap-indices-and-database-representation-bias", "by": "propose"}
+{"claim": "soil_frontier_genomics:n14", "page": "concepts/representativeness-of-reference-genome-collections-for-environmental-field-isolates", "by": "gather"}
 {"claim": "soil_frontier_genomics:n14", "page": "entities/genomic-discovery-index", "by": "route"}
 {"claim": "soil_frontier_genomics:n15", "page": "concepts/clay-content-as-a-protective-modifier-of-soil-microbial-functional-potential", "by": "propose"}
 {"claim": "soil_frontier_genomics:n15", "page": "concepts/interpreting-negative-out-of-sample-r-in-environmental-predictive-models", "by": "propose"}
@@ -18,12 +20,17 @@
 {"claim": "soil_frontier_genomics:n17", "page": "concepts/clay-content-as-a-protective-modifier-of-soil-microbial-functional-potential", "by": "propose"}
 {"claim": "soil_frontier_genomics:n17", "page": "concepts/interpreting-negative-out-of-sample-r-in-environmental-predictive-models", "by": "propose"}
 {"claim": "soil_frontier_genomics:n17", "page": "entities/clay-shield-hypothesis", "by": "route"}
+{"claim": "soil_frontier_genomics:n18", "page": "concepts/biome-abundance-atlases-as-a-proxy-for-catabolic-potential", "by": "gather"}
+{"claim": "soil_frontier_genomics:n18", "page": "concepts/functional-gene-responses-to-soil-warming", "by": "gather"}
 {"claim": "soil_frontier_genomics:n18", "page": "concepts/genomic-discovery-gap-indices-and-database-representation-bias", "by": "propose"}
+{"claim": "soil_frontier_genomics:n18", "page": "concepts/lineage-novelty-and-reference-database-culture-bias-across-environmental-gradients", "by": "gather"}
+{"claim": "soil_frontier_genomics:n18", "page": "concepts/representativeness-of-reference-genome-collections-for-environmental-field-isolates", "by": "gather"}
 {"claim": "soil_frontier_genomics:n19", "page": "concepts/interpreting-negative-out-of-sample-r-in-environmental-predictive-models", "by": "propose"}
 {"claim": "soil_frontier_genomics:n2", "page": "concepts/clay-content-as-a-protective-modifier-of-soil-microbial-functional-potential", "by": "route"}
 {"claim": "soil_frontier_genomics:n2", "page": "concepts/interpreting-negative-out-of-sample-r-in-environmental-predictive-models", "by": "propose"}
 {"claim": "soil_frontier_genomics:n2", "page": "entities/clay-shield-hypothesis", "by": "route"}
 {"claim": "soil_frontier_genomics:n20", "page": "concepts/interpreting-negative-out-of-sample-r-in-environmental-predictive-models", "by": "propose"}
+{"claim": "soil_frontier_genomics:n20", "page": "concepts/spatial-matching-of-environmental-samples-to-genomes", "by": "gather"}
 {"claim": "soil_frontier_genomics:n21", "page": "concepts/interpreting-negative-out-of-sample-r-in-environmental-predictive-models", "by": "propose"}
 {"claim": "soil_frontier_genomics:n22", "page": "concepts/interpreting-negative-out-of-sample-r-in-environmental-predictive-models", "by": "propose"}
 {"claim": "soil_frontier_genomics:n23", "page": "concepts/interpreting-negative-out-of-sample-r-in-environmental-predictive-models", "by": "propose"}
@@ -41,12 +48,14 @@
 {"claim": "soil_frontier_genomics:n29", "page": "entities/genomic-discovery-index", "by": "route"}
 {"claim": "soil_frontier_genomics:n3", "page": "concepts/interpreting-negative-out-of-sample-r-in-environmental-predictive-models", "by": "propose"}
 {"claim": "soil_frontier_genomics:n30", "page": "concepts/genomic-discovery-gap-indices-and-database-representation-bias", "by": "propose"}
+{"claim": "soil_frontier_genomics:n30", "page": "concepts/lineage-novelty-and-reference-database-culture-bias-across-environmental-gradients", "by": "gather"}
 {"claim": "soil_frontier_genomics:n30", "page": "entities/genomic-discovery-index", "by": "route"}
 {"claim": "soil_frontier_genomics:n31", "page": "concepts/genomic-discovery-gap-indices-and-database-representation-bias", "by": "propose"}
 {"claim": "soil_frontier_genomics:n31", "page": "entities/genomic-discovery-index", "by": "route"}
 {"claim": "soil_frontier_genomics:n34", "page": "concepts/interpreting-negative-out-of-sample-r-in-environmental-predictive-models", "by": "propose"}
 {"claim": "soil_frontier_genomics:n35", "page": "concepts/genomic-discovery-gap-indices-and-database-representation-bias", "by": "propose"}
 {"claim": "soil_frontier_genomics:n35", "page": "entities/genomic-discovery-index", "by": "route"}
+{"claim": "soil_frontier_genomics:n36", "page": "concepts/environmental-biome-enrichment-of-mobile-cazy-gene-content", "by": "gather"}
 {"claim": "soil_frontier_genomics:n36", "page": "concepts/genomic-discovery-gap-indices-and-database-representation-bias", "by": "propose"}
 {"claim": "soil_frontier_genomics:n36", "page": "entities/genomic-discovery-index", "by": "route"}
 {"claim": "soil_frontier_genomics:n37", "page": "concepts/genomic-discovery-gap-indices-and-database-representation-bias", "by": "propose"}

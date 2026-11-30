@@ -16,4 +16,4 @@ DerSimonian-Laird random-effects meta-analysis is the random-effects meta-analyt
 
 ## Interpretation
 
-The pooled interval excludes zero, and the heterogeneity statistics show that organisms differ in effect size beyond sampling error. [src: amr_fitness_cost] The positive sign was seen in every organism in the digest's account. [src: discoveries] The digest also reports this result in [[summaries/discoveries]]. [src: discoveries]
+The pooled interval excludes zero, and the heterogeneity statistics show that organisms differ in effect size beyond sampling error. [src: amr_fitness_cost] The positive sign was seen in every organism in the digest's account. The digest also reports this result in [[summaries/discoveries]]. [src: discoveries]

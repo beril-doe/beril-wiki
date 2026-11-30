@@ -1,6 +1,6 @@
 {
  "sections": {
-  "direct-antagonism-beyond-metabolism": {
+  "direct-antagonism-adds-an-independent-signal": {
    "claims": {
     "cf_formulation_design:n138": "edit",
     "cf_formulation_design:n139": "edit",
@@ -8,12 +8,14 @@
     "cf_formulation_design:n171": "edit",
     "cf_formulation_design:n292": "edit",
     "cf_formulation_design:n293": "edit",
+    "cf_formulation_design:n296": "edit",
     "cf_formulation_design:n306": "edit",
     "cf_formulation_design:n332": "edit",
     "cf_formulation_design:n333": "edit",
     "cf_formulation_design:n361": "edit",
     "cf_formulation_design:n408": "edit",
     "cf_formulation_design:n409": "edit",
+    "cf_formulation_design:n6": "edit",
     "cf_formulation_design:n62": "edit",
     "cf_formulation_design:n69": "edit",
     "cf_formulation_design:n70": "edit",
@@ -23,68 +25,85 @@
     "discoveries:n702": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "lead": {
    "claims": {
-    "cf_formulation_design:n4": "edit",
-    "cf_formulation_design:n6": "edit",
+    "cf_formulation_design:n360": "edit",
     "cf_formulation_design:n66": "edit",
-    "cf_formulation_design:n67": "edit"
+    "cf_formulation_design:n67": "edit",
+    "cf_formulation_design:n68": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "metabolic-competition-real-but-partial": {
+  "link-to-formulation-selection": {
+   "claims": {
+    "cf_formulation_design:n132": "edit",
+    "cf_formulation_design:n309": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "metabolic-competition-is-a-real-but-partial-predictor": {
    "claims": {
     "cf_formulation_design:n290": "edit",
     "cf_formulation_design:n291": "edit",
     "cf_formulation_design:n360": "edit",
+    "cf_formulation_design:n4": "edit",
     "cf_formulation_design:n60": "edit",
     "cf_formulation_design:n61": "edit",
     "cf_formulation_design:n68": "edit",
-    "discoveries:n701": "edit"
+    "discoveries:n701": "edit",
+    "ibd_phage_targeting:n671": "edit",
+    "ibd_phage_targeting:n816": "edit",
+    "pseudomonas_carbon_ecology:n81": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "overfitting-and-unexplained-variance": {
+  "overfitting-caveat": {
    "claims": {
-    "cf_formulation_design:n296": "edit",
     "cf_formulation_design:n5": "edit",
+    "cf_formulation_design:n66": "edit",
+    "cf_formulation_design:n67": "edit",
+    "cf_formulation_design:n87": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "tensions": {
+   "claims": {
+    "cf_formulation_design:n292": "edit",
+    "cf_formulation_design:n61": "edit",
+    "cf_formulation_design:n62": "edit",
     "cf_formulation_design:n66": "edit",
     "cf_formulation_design:n67": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "use-in-formulation-selection": {
-   "claims": {
-    "cf_formulation_design:n132": "edit",
-    "cf_formulation_design:n138": "edit",
-    "cf_formulation_design:n141": "edit",
-    "cf_formulation_design:n309": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

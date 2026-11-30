@@ -1,11 +1,11 @@
 ---
 type: "Concept"
 description: "Practical limits of Lakehouse annotation and metadata tables for MAG-level and NMDC-derived analysis (empty labels, missing coverage, zero-row or excluded tables, zeroed abiotic features); stops at identifier-format join failures."
-sources: ["summaries/discoveries.md", "summaries/euk_in_prok_correlates__REPORT.md", "summaries/harvard_forest_warming__REPORT.md", "summaries/neon_mag_functional_discovery__REPORT.md", "summaries/nmdc_community_metabolic_ecology__REPORT.md", "summaries/pitfalls.md"]
+sources: ["summaries/discoveries.md", "summaries/enigma_carbon_census_1__REPORT.md", "summaries/euk_in_prok_correlates__REPORT.md", "summaries/gene_function_ecological_agora__REPORT.md", "summaries/harvard_forest_warming__REPORT.md", "summaries/lanthanide_methylotrophy_atlas__REPORT.md", "summaries/microbeatlas_metal_ecology__REPORT.md", "summaries/neon_mag_functional_discovery__REPORT.md", "summaries/nmdc_community_metabolic_ecology__REPORT.md", "summaries/nmdc_context_audit__REPORT.md", "summaries/pitfalls.md"]
 ---
 # Annotation and environmental-metadata table gaps in the Data Lakehouse
 
-Lakehouse annotation and metadata tables have practical gaps for MAG-level (metagenome assembled genome) and NMDC-derived analysis: partial annotation coverage, empty labels, and zeroed abiotic features. [src: neon_mag_functional_discovery, harvard_forest_warming] The caveats below come from several project reports and from the central pitfalls digest, so each is stated for the dataset or source it names. [src: neon_mag_functional_discovery, harvard_forest_warming, nmdc_community_metabolic_ecology, pitfalls] The page stops at identifier-format join failures, which are covered in [[concepts/join-key-validity-and-identifier-format-mismatches]]. See also [[concepts/metadata-and-annotation-coverage-gaps-biasing-environmental-genome-cohorts]].
+This page covers gaps in Lakehouse annotation and environmental-metadata tables that limit MAG-level (metagenome assembled genomes) and NMDC-derived analysis. The best-documented case is NEON per-gene KEGG ortholog (KO) coverage, where `nmdc_results.annotation_kegg_orthology` covers only 57% of NEON workflows (1,799 / 3,137). [src: neon_mag_functional_discovery, pitfalls] Other gaps, such as empty module labels and all-zero abiotic features, are single-project observations. [src: neon_mag_functional_discovery, harvard_forest_warming] The page stops at identifier-format join failures; see [[concepts/join-key-validity-and-identifier-format-mismatches]] for those.
 
 ## Literature Context
 
@@ -17,21 +17,13 @@ The corpus's findings are consistent with the paper's general diagnosis. Both fi
 
 The corpus extends the paper in one respect. It documents specific failure modes inside a single integrated platform: a silent loss of cohort members on joins, zeros stored in place of NULL, and zero-row tables. The paper does not report these. It also leaves open how well curated ontology-based environmental annotation would fix the abiotic gaps seen here. The paper does not test that, and it gives no evidence on NMDC-derived data. Whether a re-annotation approach like Microbiome Datahub's would fill the NEON soil gap is a hypothesis, not a finding. No candidate contradicts the corpus.
 
-## Partial per-gene annotation coverage
+## Partial per-gene annotation coverage in NMDC
 
-In the NEON data, per-gene NMDC annotation is partial and habitat-biased, so per-MAG analyses lose whole groups of genera. [src: neon_mag_functional_discovery, pitfalls]
+The pitfalls digest adds that annotation_kegg_orthology (1.83 B rows), pfam_annotation_gff (2.68 B rows) and annotation_enzyme_commission (1.23 B rows) do not cover every MetagenomeAnnotation workflow in `nmdc_metadata.functional_annotation_agg`. [src: pitfalls] See [[entities/nmdc-results-annotation-kegg-orthology]].
 
-- nmdc_results.annotation_kegg_orthology covers only 57% of NEON MetagenomeAnnotation workflows (1,799 / 3,137). [src: neon_mag_functional_discovery, pitfalls] See [[entities/nmdc-results-annotation-kegg-orthology]].
-- The pitfalls digest says annotation_kegg_orthology (1.83 B rows), pfam_annotation_gff (2.68 B rows) and annotation_enzyme_commission (1.23 B rows) do not cover every MetagenomeAnnotation workflow in functional_annotation_agg. [src: pitfalls]
-- The 43% gap is non-random and strongly correlated with habitat and genus. [src: pitfalls]
-- Any per-MAG analysis that joins members_id to gene_id silently drops genera with zero coverage. [src: pitfalls]
-- The H4 cohort of 246 MAGs collapsed to 73 MAGs across 19 genera, biased toward water habitats. [src: pitfalls]
-- The later KEGG module enrichment was driven heavily by cyanobacterial photosystem modules, which the report attributes partly to biology and partly to a habitat-skewed cohort. [src: pitfalls]
-- The report recorded this as a generalizable pitfall. [src: neon_mag_functional_discovery]
+The 43% gap is non-random. It correlates strongly with habitat and genus. [src: pitfalls] Coverage ran from complete in water to absent in novel soil genera:
 
-The NB04b cohort results by habitat group are:
-
-| Group | Per-gene KO coverage | NB04b outcome |
+| NEON group | Per-gene KO coverage | NB04b cohort outcome |
 |---|---|---|
 | Surface-water cyanobacteria (Planktothrix, Dolichospermum, Rubrivivax) | 100% | All 27 MAGs survived [src: neon_mag_functional_discovery] |
 | Benthic generalists (Ferruginibacter, Flavobacterium, UBA953) | ~85% | 16 / 19 survived [src: neon_mag_functional_discovery] |
@@ -39,42 +31,50 @@ The NB04b cohort results by habitat group are:
 | Soil cultured genera (Mycobacterium, Bradyrhizobium, Acidoferrum) | ~10% | 5 / 65 survived [src: neon_mag_functional_discovery] |
 | Soil unculturable / novel (Acidocella, BOG-234, Pseudolabrys, Pseudonocardia, Reyranella) | 0% | 0 / 28 survived [src: neon_mag_functional_discovery, pitfalls] |
 
-Whether pfam_annotation_gff and annotation_enzyme_commission fill the soil gap is unknown. Bounded SQL (structured query language) could not query their per-workflow coverage. [src: neon_mag_functional_discovery] The pitfalls digest advises querying coverage per study and habitat first and treating effect sizes as cohort-conditional. [src: pitfalls]
+Per-MAG analyses that need the per-gene tables silently drop genera with zero coverage. In NB04b the H4 cohort of 246 MAGs collapsed to 73 MAGs across 19 genera, biased toward water habitats. The later KEGG module enrichment was driven heavily by cyanobacterial photosystem modules, which the digest attributes partly to biology and partly to a habitat-skewed cohort. [src: pitfalls]
 
-## Empty labels and sparse compound IDs
+The per-MAG route works as follows. `workflow_execution_set_mags_list.members_id` is an array<string> of contig IDs per MAG. `annotation_kegg_orthology.gene_id` is structured as `<contig_id>_<start>_<end>`. Equi-joining on the extracted contig portion connects per-gene KO calls to MAGs. [src: neon_mag_functional_discovery]
 
-Reference tables can hold identifiers without readable labels, and metabolite tables carry few KEGG IDs. [src: neon_mag_functional_discovery, discoveries]
+The report could not tell whether pfam_annotation_gff and annotation_enzyme_commission fill the soil-genera gap. Bounded SQL (structured query language) could not query their per-workflow coverage. [src: neon_mag_functional_discovery] The recommended practice is to query coverage per study and habitat before staking a hypothesis on per-MAG resolution, and to treat effect sizes as cohort-conditional. [src: pitfalls] The report recorded this as a generalizable pitfall. [src: neon_mag_functional_discovery]
 
-- nmdc_arkin.kegg_module_terms has empty name, description and category columns for all 370 modules. Only module_id is populated. [src: neon_mag_functional_discovery]
-- The NEON report therefore resolved module IDs and names against an external KEGG reference. [src: neon_mag_functional_discovery] This limited its habitat interpretation. [src: neon_mag_functional_discovery] See [[entities/kegg]].
-- Only ~2% of compounds in nmdc_arkin.metabolomics_gold have KEGG compound IDs. [src: discoveries] Separately, the community metabolic ecology report gives a 2% annotation rate for KEGG compound IDs in the NMDC data. It says this limits KEGG-based matching and leaves cysteine, histidine and lysine untestable. [src: nmdc_community_metabolic_ecology] The claims do not state that the two figures describe the same population.
-- Those three amino acid pathways (cys, his, lys) lack KEGG compound annotations. The report says improving this would expand the H1 test set from 13 to 16 testable pathways. [src: nmdc_community_metabolic_ecology]
-- All 33 Freshwater samples lacked paired NMDC metabolomics. They were excluded from H1 but kept for H2 (principal component analysis, PCA) using pathway completeness alone. [src: nmdc_community_metabolic_ecology]
+Annotation gaps are not unique to NMDC. In the lanthanide atlas, 1,288 of 2,185 genomes (59 %) with no eggNOG pqq had at least one bakta PQQ product. The report identifies these as annotation gaps. [src: lanthanide_methylotrophy_atlas] Related: [[concepts/annotation-pipeline-concordance-for-kegg-ortholog-calls]].
 
-## Zeroed or absent environmental features
+## Empty labels and absent tables
 
-Abiotic metadata were often unusable, which removes environmental covariates. [src: harvard_forest_warming, nmdc_community_metabolic_ecology, pitfalls]
+The NEON report found that `nmdc_arkin.kegg_module_terms` has empty name, description and category columns for all 370 modules, and only module_id is populated. The report resolved module labels against external KEGG references. It used the KEGG REST API (representational state transfer API) and legacy KEGG snapshots, recorded in `data/kegg_module_names.tsv`. The empty labels limited its interpretation of NEON habitat. [src: neon_mag_functional_discovery]
 
-- The abiotic_features table stores 0.0 rather than NULL for unmeasured variables. The pitfalls digest recommends replacing zeros with NaN (not a number) before analysis. [src: pitfalls] It also notes there is no annotations_water_content column. [src: pitfalls]
-- Harvard Forest abiotic_features are all zeros, which the report calls an NMDC parsing artifact specific to that study. No soil temperature, pH or nitrogen measurements are in the Lakehouse. The +5°C treatment label is the only environmental contrast. [src: harvard_forest_warming]
-- In the community metabolic ecology report, abiotic features were all NaN for the 174-sample matrix. This prevented partial correlations controlling for gradients that could confound H1 and H2. [src: nmdc_community_metabolic_ecology] See [[concepts/confounding-and-robustness-in-environmental-metabolomics-genomics-association]].
-- The NEON soil study in euk_in_prok_correlates has zero non-null depth values. Its depth association is therefore cross-study and not part of the batch-controlled result. [src: euk_in_prok_correlates]
-- NMDC does not populate DNA-extraction kit, size fractionation/filtration, host-depletion method or library-prep fields, so wet-lab factors cannot be tested. [src: euk_in_prok_correlates] Processing booleans in biosample_to_workflow_run are near-constant, and has_filtration is all false. [src: euk_in_prok_correlates] See [[concepts/unmeasured-wet-lab-metadata-as-a-limit-on-contamination-correlates]].
+The audited catalog has the same problem at a higher level. Tables carry no Comment, databases have empty Properties (owner tgu2), and the lakehouse itself gives zero human-readable context. [src: nmdc_context_audit] See [[concepts/documentation-discovery-and-currency-gaps-in-lakehouse-catalogs-and-tooling]].
 
-## Excluded, empty or unbalanced tables
+Some tables are absent or empty:
+- `genomad_mobile_elements` is not ingested; this was catalog-verified. [src: gene_function_ecological_agora]
+- The `nmdc_arkin` _gold tables return zero NEON rows. [src: neon_mag_functional_discovery] The NEON report excluded them by design, along with external NEON climate-station, vegetation and eddy-covariance data. [src: neon_mag_functional_discovery]
+- The `project` and `library` tables in planetmicrobe_planetmicrobe and planetmicrobe_planetmicrobe_raw have count=0, so joins through them return nothing. [src: pitfalls]
+- All four kescience_structural_biology tables start empty and grow with Phenix agent usage, so cross-project queries return nothing until projects accumulate. [src: pitfalls]
+- For the SSO Subsurface Observatory campaign, 221 sample tubes are registered in ENIGMA CORAL `sdt_sample`. Zero Assay Geochemistry processes are linked, because the analytical values were never ingested. [src: discoveries]
+- A saved file, `data/nmdc_metabolomics_coverage.csv`, has 0 rows. It was saved before the `omics_files_table` bridge was found and is superseded by `analysis_ready_matrix.csv`. [src: nmdc_community_metabolic_ecology]
 
-- The nmdc_arkin _gold tables return zero NEON rows. [src: neon_mag_functional_discovery] The NEON report excluded them by design, along with external NEON portal data (climate stations, vegetation, eddy-covariance). [src: neon_mag_functional_discovery]
-- Harvard Forest used only nmdc_metadata and nmdc_results tables. [src: harvard_forest_warming] It therefore has no quantitative metabolomics, NOM or proteomics, although equivalent layers exist in nmdc_arkin.{nom_gold, metabolomics_gold, proteomics_gold}. [src: harvard_forest_warming]
-- Harvard Forest omics coverage is unbalanced because the NMDC pipeline produced no metagenomes for organic-direct or some mineral-direct samples. This drives the H1 sensitivity caveat. [src: harvard_forest_warming]
-- All Harvard Forest organic-horizon DNA samples are lab-incubated, because direct organic DNA was not produced. Incubation cannot be factored out cleanly. [src: harvard_forest_warming]
-- data/nmdc_metabolomics_coverage.csv has 0 rows. It was saved before the omics_files_table bridge was found and is superseded by analysis_ready_matrix.csv. [src: nmdc_community_metabolic_ecology]
-- The four kescience_structural_biology tables start empty and grow with Phenix agent usage, so cross-project queries return nothing until projects accumulate. [src: pitfalls]
-- In planetmicrobe_planetmicrobe and planetmicrobe_planetmicrobe_raw, the project and library tables are empty (count=0), so joins through them return nothing. [src: pitfalls]
+## Sparse compound and environmental fields
+
+Only ~2% of compounds in `nmdc_arkin.metabolomics_gold` have KEGG compound IDs. [src: discoveries] The community metabolic ecology report states the same 2% annotation rate. It says this limits KEGG-based matching, and cysteine, histidine and lysine stay untestable. Improving these annotations would expand the H1 test set from 13 to 16 testable pathways. All 33 Freshwater samples lacked paired NMDC metabolomics. They were excluded from H1 and retained for H2 PCA (principal component analysis) using pathway completeness alone. [src: nmdc_community_metabolic_ecology]
+
+Abiotic features are a second problem. The `nmdc_arkin` abiotic_features table stores 0.0 rather than NULL for unmeasured variables, and the digest recommends replacing zeros with NaN (not a number). It also has no `annotations_water_content` column. [src: pitfalls] In the metabolic ecology report, abiotic features were all NaN for the 174-sample matrix. This prevented partial correlations controlling for gradients that could confound H1 and H2. [src: nmdc_community_metabolic_ecology] In Harvard Forest, abiotic_features were all zeros, a study-specific NMDC parsing artifact. There were no in-lakehouse soil temperature, pH or nitrogen measurements, so the +5°C treatment label was the only environmental contrast. [src: harvard_forest_warming]
+
+Other metadata fields are missing too:
+- NMDC does not populate DNA-extraction kit, size fractionation/filtration, host-depletion method or library-prep fields, so wet-lab factors cannot be tested. [src: euk_in_prok_correlates] Processing booleans in `biosample_to_workflow_run` are near-constant, and has_filtration is all false. [src: euk_in_prok_correlates] See [[concepts/unmeasured-wet-lab-metadata-as-a-limit-on-contamination-correlates]].
+- The NEON soil study has zero non-null depth values. The depth association in that report is therefore cross-study and not part of its batch-controlled result. [src: euk_in_prok_correlates]
+- The biosample_set environment-label join gives 99% coverage across two ontologies, against ~13% for study_table GOLD alone. [src: enigma_carbon_census_1] Label source therefore matters a great deal.
+- Splitting "aquatic" into marine, freshwater and saline needs sample-metadata re-analysis. That is not available in the current extraction. [src: microbeatlas_metal_ecology]
+
+## Scope exclusions and uneven omics coverage
+
+Harvard Forest used only `nmdc_metadata` and `nmdc_results`. It therefore has no quantitative metabolomics, NOM or proteomics. Equivalent layers exist in `nmdc_arkin.{nom_gold, metabolomics_gold, proteomics_gold}` and could be added if scope expands. Its omics coverage is also unbalanced. The NMDC pipeline produced no metagenomes for organic-direct or some mineral-direct samples. This drives the H1 sensitivity caveat. All organic-horizon DNA samples are lab-incubated, so incubation cannot be cleanly factored out. [src: harvard_forest_warming]
+
+The gene_function_ecological_agora report lists the `nmdc_arkin` taxonomy_features table as providing P4-D1 NMDC sample-level taxa enrichment, with 9.4% species coverage. [src: gene_function_ecological_agora]
 
 ## Open Directions
 
-- Query per-workflow coverage of pfam_annotation_gff and annotation_enzyme_commission for NEON soil workflows. This would show whether they fill the soil-genus gap left by annotation_kegg_orthology.
-- Repeat the H4 cohort analysis with coverage-stratified weighting by habitat. This would separate real photosystem enrichment from habitat skew.
-- Recover the Harvard Forest abiotic measurements from NMDC source records, or add the nmdc_arkin gold layers. This would give a covariate beyond the treatment label.
-- Rerun the community metabolic ecology matrix with zeros converted to NaN and a check for any real abiotic values. This would show whether partial correlations are possible.
-- Ingest the 221 SSO sample-tube geochemistry values, so the registered samples have linked assays.
+- Run per-workflow coverage counts for pfam_annotation_gff and annotation_enzyme_commission, outside bounded SQL, for NEON soil genera. This would show whether either table fills the gap that annotation_kegg_orthology leaves.
+- Tabulate annotation coverage per study and habitat across all NMDC MetagenomeAnnotation workflows, not just NEON, to see how general the habitat bias is.
+- Populate `kegg_module_terms` labels from a versioned KEGG snapshot, to replace per-report external lookups.
+- Re-code zeros as NaN in abiotic_features, then count how many studies have any measured abiotic values. This would show which analyses can control for environmental gradients.
+- Add the quantitative `nmdc_arkin` layers (nom_gold, metabolomics_gold, proteomics_gold) to Harvard Forest, and test whether results survive a cohort restricted to samples with those layers.

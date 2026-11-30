@@ -16,13 +16,13 @@ Burkholderiales is a betaproteobacterial order whose genera dominate predicted a
 
 ## Versatility as a clade trait
 
-Generalist genome chassis concentrate in Paraburkholderia (5), Burkholderia (4), Hydrogenophaga (2) and scattered Burkholderiaceae. [src: enigma_carbon_census_1] This is the same clade that dominates the versatility ranking. The report reads this as confirming that versatility is a clade trait, not a widely portable module. [src: enigma_carbon_census_1]
+Generalist genome chassis concentrate in Paraburkholderia (5), Burkholderia (4), Hydrogenophaga (2) and scattered Burkholderiaceae. This is the same clade that dominates the versatility ranking. The report reads this as confirming that versatility is a clade trait, not a widely portable module. [src: enigma_carbon_census_1]
 
 The report says the literature supports Burkholderiales/Comamonadaceae dominance best for phthalate/terephthalate catabolism, which matches its versatility ranking. [src: enigma_carbon_census_1] See [[concepts/taxonomic-distribution-of-aromatic-compound-catabolism]] and [[concepts/co-occurrence-and-modularity-of-catabolic-capacities-across-genomes]].
 
 ## Periphyton abundance
 
-Separating a periphyton (freshwater-biofilm) ENVO/GOLD class (ENVO = Environment Ontology) from bulk freshwater reveals a Comamonadaceae/Burkholderiales reservoir at ~97% prevalence. The report says this is relevant to siting SSO-relevant enrichments. [src: enigma_carbon_census_1] The periphyton class comprises epilithon, epipsammon and epiphyton biofilms. It is a strong reservoir for Rhizobacter, Variovorax, Polaromonas, Methylibium, Sphingomonas and Hydrogenophaga, at ~96–97% prevalence and mean relative abundance ~0.005–0.009. [src: enigma_carbon_census_1] See [[concepts/biome-abundance-atlases-as-a-proxy-for-catabolic-potential]].
+Separating a periphyton (freshwater-biofilm) ENVO/GOLD class (ENVO = Environment Ontology) from bulk freshwater reveals a Comamonadaceae/Burkholderiales reservoir at ~97% prevalence. The report says this is relevant to siting SSO-relevant enrichments. The periphyton class comprises epilithon, epipsammon and epiphyton biofilms. It is a strong reservoir for Rhizobacter, Variovorax, Polaromonas, Methylibium, Sphingomonas and Hydrogenophaga, at ~96–97% prevalence and mean relative abundance ~0.005–0.009. [src: enigma_carbon_census_1] See [[concepts/biome-abundance-atlases-as-a-proxy-for-catabolic-potential]].
 
 Caveat: this enrichment rests mainly on the project's own NB07b abundance data (~97% prevalence in periphyton samples), not on a comparative-microbiology citation. The report says to read it as the project's own observation pending a targeted literature anchor. [src: enigma_carbon_census_1]
 

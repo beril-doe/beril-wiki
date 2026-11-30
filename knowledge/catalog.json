@@ -430,9 +430,12 @@
   },
   "concepts/co-fitness-as-a-predictor-of-gene-co-inheritance-in-pangenomes": {
    "kind": "concepts",
-   "title": "Co-fitness as a predictor of gene co-inheritance in pangenomes",
-   "description": "Whether gene pairs with correlated lab fitness profiles (co-fitness) co-occur across genomes more than prevalence-matched random pairs, including per-organism effect sizes; stops at module-level and phylogenetic questions.",
-   "aliases": [],
+   "title": "Co-fitness as a predictor of gene co-inheritance in pangenomes, including the core-gene prevalence ceiling",
+   "description": "Whether gene pairs with correlated lab fitness co-occur across genomes more than prevalence-matched random pairs, including how near-universal core-gene prevalence attenuates the test.",
+   "aliases": [
+    "Co-fitness as a predictor of gene co-inheritance in pangenomes",
+    "Core-gene prevalence ceiling on co-occurrence signal"
+   ],
    "reports": [
     "cofitness_coinheritance"
    ],
@@ -593,11 +596,15 @@
   },
   "concepts/condition-specific-fitness-correlation-across-carbon-sources": {
    "kind": "concepts",
-   "title": "Condition-specific fitness correlation across carbon sources",
-   "description": "How mutant growth fitness correlates across carbon-source conditions and what that shows about shared versus independent gene sets; stops at single-organism data.",
-   "aliases": [],
+   "title": "Overlap and correlation of gene importance across carbon sources",
+   "description": "How mutant growth fitness and deletion growth defects correlate and overlap across carbon-source conditions, and what that shows about shared versus condition-specific gene sets; stops at single-organism data and at model predictions.",
+   "aliases": [
+    "Condition-specific fitness correlation across carbon sources",
+    "Condition-specific gene importance across carbon sources"
+   ],
    "reports": [
-    "acinetobacter_adp1_explorer"
+    "acinetobacter_adp1_explorer",
+    "adp1_triple_essentiality"
    ],
    "topic": "gene-fitness-landscapes-and-cofitness-modules"
   },
@@ -608,16 +615,6 @@
    "aliases": [],
    "reports": [
     "truly_dark_genes"
-   ],
-   "topic": "gene-fitness-landscapes-and-cofitness-modules"
-  },
-  "concepts/condition-specific-gene-importance-across-carbon-sources": {
-   "kind": "concepts",
-   "title": "Condition-specific gene importance across carbon sources",
-   "description": "How growth defects of deletion mutants vary across carbon sources and overlap between conditions; stops at model predictions.",
-   "aliases": [],
-   "reports": [
-    "adp1_triple_essentiality"
    ],
    "topic": "gene-fitness-landscapes-and-cofitness-modules"
   },
@@ -663,9 +660,12 @@
   },
   "concepts/conservation-of-cofitness-modules-across-genomes-and-organisms": {
    "kind": "concepts",
-   "title": "Conservation of cofitness modules across genomes and organisms",
-   "description": "Whether ICA fitness modules are conserved, core-enriched or co-inherited across genomes beyond prevalence-matched random gene sets, and whether family breadth tracks conservation.",
-   "aliases": [],
+   "title": "Conservation and core-genome enrichment of cofitness modules",
+   "description": "Whether genes in co-regulated fitness (ICA) modules are conserved, core-enriched or co-inherited across genomes and organisms, and how this relates to family breadth.",
+   "aliases": [
+    "Conservation of cofitness modules across genomes and organisms",
+    "Conservation of cofitness modules in the core genome"
+   ],
    "reports": [
     "cofitness_coinheritance",
     "conservation_fitness_synthesis",
@@ -674,16 +674,6 @@
     "module_conservation"
    ],
    "topic": "gene-fitness-landscapes-and-cofitness-modules"
-  },
-  "concepts/conservation-of-cofitness-modules-in-the-core-genome": {
-   "kind": "concepts",
-   "title": "Conservation of cofitness modules in the core genome",
-   "description": "Whether genes in co-regulated fitness (ICA) modules are more often core than other genes, and how module conservation is distributed; stops at module-level composition, not mechanisms of selection.",
-   "aliases": [],
-   "reports": [
-    "module_conservation"
-   ],
-   "topic": "laboratory-fitness-versus-natural-selection-and-gene-conservation"
   },
   "concepts/conserved-metal-phenotype-gene-families-and-novel-metal-tolerance-candidates": {
    "kind": "concepts",
@@ -778,16 +768,6 @@
    ],
    "topic": "data-infrastructure-provenance-and-research-practice"
   },
-  "concepts/core-gene-prevalence-ceiling-on-co-occurrence-signal": {
-   "kind": "concepts",
-   "title": "Core-gene prevalence ceiling on co-occurrence signal",
-   "description": "How near-universal prevalence of most fitness-assayed genes removes presence/absence variance and attenuates phi-based co-occurrence tests, including zero-variance NaN cases and co-fitness strength trends.",
-   "aliases": [],
-   "reports": [
-    "cofitness_coinheritance"
-   ],
-   "topic": "pangenome-structure-and-genome-evolution"
-  },
   "concepts/core-genome-enrichment-of-metal-stress-fitness-genes": {
    "kind": "concepts",
    "title": "Core-genome enrichment of metal-stress fitness genes",
@@ -819,10 +799,14 @@
   },
   "concepts/costly-but-conserved-genes-laboratory-burden-versus-conservation": {
    "kind": "concepts",
-   "title": "Costly but conserved genes: laboratory burden versus conservation",
-   "description": "Whether genes that are burdensome in laboratory conditions are nonetheless conserved in the core genome, how this varies by SEED functional category, and how burden-by-conservation quadrants and natural selection might explain it; stops at the lab-to-nature inference.",
-   "aliases": [],
+   "title": "Laboratory burden of conserved genes and its functional distribution",
+   "description": "Whether lab-burdensome genes are conserved in the core genome, and which SEED functional categories show excess burden in core versus accessory genes; stops at the lab-to-nature inference.",
+   "aliases": [
+    "Costly but conserved genes: laboratory burden versus conservation",
+    "Function-specific burden of core genes"
+   ],
    "reports": [
+    "conservation_fitness_synthesis",
     "core_gene_tradeoffs",
     "costly_dispensable_genes"
    ],
@@ -860,9 +844,12 @@
   },
   "concepts/cross-cohort-portability-and-batch-dominance-in-microbiome-and-metabolomic-stratification": {
    "kind": "concepts",
-   "title": "Cross-cohort portability and batch dominance in microbiome and metabolomic stratification",
-   "description": "Why microbiome ecotype or metabolite clusters, differential abundance and classifiers may fail to transfer across cohorts, given batch effects, m/z bridging and choice of K; stops at translation to specific therapies.",
-   "aliases": [],
+   "title": "Cross-cohort and cross-method stability of microbiome ecotypes and metabolomic clusters",
+   "description": "Whether ecotypes, metabolite clusters and classifiers stay stable across cohorts, methods and batches, and whether clinical proxies can substitute for metagenomic assignment.",
+   "aliases": [
+    "Cross-cohort portability and batch dominance in microbiome and metabolomic stratification",
+    "Gut microbiome ecotype stability and cross-study reproducibility"
+   ],
    "reports": [
     "discoveries",
     "ibd_phage_targeting"
@@ -908,16 +895,6 @@
     "clay_confined_subsurface"
    ],
    "topic": "sampling-coverage-and-statistical-confounding"
-  },
-  "concepts/defense-and-mobile-element-gene-content-as-drivers-of-ecotype-differences": {
-   "kind": "concepts",
-   "title": "Defense and mobile-element gene content as drivers of ecotype differences",
-   "description": "Evidence that defense (COG V) and replication/repair including mobile-element (COG L) categories differ between ecotypes and links to phage pressure and horizontal gene transfer; stops at the hypothesis level.",
-   "aliases": [],
-   "reports": [
-    "ecotype_functional_differentiation"
-   ],
-   "topic": "resistance-defense-systems-and-mobile-elements"
   },
   "concepts/defense-system-burden-scaling-with-prophage-load-anti-phage-arms-race": {
    "kind": "concepts",
@@ -1093,9 +1070,12 @@
   },
   "concepts/environmental-and-clinical-distribution-of-antimicrobial-resistance": {
    "kind": "concepts",
-   "title": "Environmental and clinical distribution of antimicrobial resistance",
-   "description": "How AMR gene load, accessory fraction and conservation vary with isolation environment, clinical fraction of genomes and environmental embeddings; stops at mechanisms of transfer.",
-   "aliases": [],
+   "title": "Environmental and clinical distribution of antimicrobial resistance gene content",
+   "description": "How a species' isolation environment, clinical fraction of genomes and environmental embeddings relate to the number, accessory fraction and conservation of its AMR gene clusters; stops at mechanisms of transfer and at the distribution of AMR genes across strains within a species.",
+   "aliases": [
+    "Environmental and clinical distribution of antimicrobial resistance",
+    "Environmental structuring of antimicrobial-resistance gene content"
+   ],
    "reports": [
     "amr_environmental_resistome",
     "amr_pangenome_atlas"
@@ -1161,16 +1141,6 @@
     "prophage_ecology"
    ],
    "topic": "ecotypes-and-environmental-gene-content-differentiation"
-  },
-  "concepts/environmental-structuring-of-antimicrobial-resistance-gene-content": {
-   "kind": "concepts",
-   "title": "Environmental structuring of antimicrobial-resistance gene content",
-   "description": "Whether and how a species' isolation environment (clinical, gut, soil, aquatic, host-associated) predicts the number of AMR gene clusters it carries; stops at mechanism composition and within-species effects.",
-   "aliases": [],
-   "reports": [
-    "amr_environmental_resistome"
-   ],
-   "topic": "resistance-defense-systems-and-mobile-elements"
   },
   "concepts/environmental-structuring-of-prophage-gene-modules-beyond-host-phylogeny": {
    "kind": "concepts",
@@ -1310,24 +1280,18 @@
   },
   "concepts/function-prediction-for-uncharacterized-genes-by-guilt-by-association-and-ortholog-transfer": {
    "kind": "concepts",
-   "title": "Function prediction for uncharacterized genes by guilt-by-association and ortholog transfer",
-   "description": "How cofitness, module enrichment and fitness-module context transferred from orthologs are used to assign function to hypothetical or unannotated (including essential) genes, how far they reach and how they benchmark; stops at group construction.",
-   "aliases": [],
+   "title": "Guilt-by-association and ortholog-transfer inference of function for uncharacterized genes",
+   "description": "How fitness modules, co-fitness, operon neighbourhood, cross-species synteny and ortholog transfer are used to infer functions for hypothetical, dark or essential genes, how far they reach and how they benchmark; stops at group construction and experimental validation.",
+   "aliases": [
+    "Function prediction for uncharacterized genes by guilt-by-association and ortholog transfer",
+    "Guilt-by-association inference of dark gene function from modules, operons, synteny and co-fitness"
+   ],
    "reports": [
     "essential_genome",
-    "fitness_modules"
+    "fitness_modules",
+    "functional_dark_matter"
    ],
    "topic": "functional-dark-matter-and-annotation-resolution"
-  },
-  "concepts/function-specific-burden-of-core-genes": {
-   "kind": "concepts",
-   "title": "Function-specific burden of core genes",
-   "description": "Covers which functional categories show excess fitness burden among core genes versus accessory genes, and why costly genes may still be retained; stops at overall conservation gradients.",
-   "aliases": [],
-   "reports": [
-    "conservation_fitness_synthesis"
-   ],
-   "topic": "gene-fitness-landscapes-and-cofitness-modules"
   },
   "concepts/functional-annotation-of-amr-genes-and-mechanism-classification": {
    "kind": "concepts",
@@ -1361,9 +1325,12 @@
   },
   "concepts/functional-differentiation-of-gene-content-ecotypes-across-cog-categories": {
    "kind": "concepts",
-   "title": "Functional differentiation of gene-content ecotypes across COG categories",
-   "description": "Which COG functional categories differ between within-species accessory gene-content ecotypes, and whether adaptive categories differ more than housekeeping ones; stops at the clustering method caveats.",
-   "aliases": [],
+   "title": "Functional category differences between gene-content ecotypes",
+   "description": "Which COG categories, including defense (V) and replication/repair or mobile-element (L), differ between within-species gene-content ecotypes; stops at hypotheses on phage and gene transfer.",
+   "aliases": [
+    "Defense and mobile-element gene content as drivers of ecotype differences",
+    "Functional differentiation of gene-content ecotypes across COG categories"
+   ],
    "reports": [
     "ecotype_functional_differentiation"
    ],
@@ -1582,11 +1549,15 @@
   },
   "concepts/genus-level-taxonomy-bridging-to-pangenome-clades-and-its-coverage-limits": {
    "kind": "concepts",
-   "title": "Genus-level taxonomy bridging to pangenome clades and its coverage limits",
-   "description": "How mapping community taxa labelled only to genus onto GTDB species clades creates unmapped and ambiguous taxa, and how strict, relaxed and species-proxy modes trade coverage against resolution.",
-   "aliases": [],
+   "title": "Taxonomy bridging from community profiles to reference pangenome clades",
+   "description": "How community taxa, often labelled only to genus, map onto GTDB pangenome species clades, including unmapped and ambiguous taxa, coverage-versus-resolution modes, and effects on community-weighted scores.",
+   "aliases": [
+    "Genus-level taxonomy bridging to pangenome clades and its coverage limits",
+    "Taxonomy bridging between metagenomic classifiers and reference pangenomes"
+   ],
    "reports": [
-    "enigma_contamination_functional_potential"
+    "enigma_contamination_functional_potential",
+    "nmdc_community_metabolic_ecology"
    ],
    "topic": "sampling-coverage-and-statistical-confounding"
   },
@@ -1610,26 +1581,6 @@
     "metal_resistance_global_biogeography"
    ],
    "topic": "resistance-defense-systems-and-mobile-elements"
-  },
-  "concepts/guilt-by-association-inference-of-dark-gene-function-from-modules-operons-synteny-and-co-fitness": {
-   "kind": "concepts",
-   "title": "Guilt-by-association inference of dark gene function from modules, operons, synteny and co-fitness",
-   "description": "Using fitness modules, operon neighbourhood, cross-species synteny and co-fitness to infer functions for unannotated genes, including the limits of single-genome positional heuristics.",
-   "aliases": [],
-   "reports": [
-    "functional_dark_matter"
-   ],
-   "topic": "gene-fitness-landscapes-and-cofitness-modules"
-  },
-  "concepts/gut-microbiome-ecotype-stability-and-cross-study-reproducibility": {
-   "kind": "concepts",
-   "title": "Gut microbiome ecotype stability and cross-study reproducibility",
-   "description": "Whether discrete community ecotypes inferred from pooled metagenomes are stable across studies, methods, feature bases and external cohorts, and whether clinical covariates can stand in for metagenomic assignment; stops at what the ecotypes imply for targets.",
-   "aliases": [],
-   "reports": [
-    "ibd_phage_targeting"
-   ],
-   "topic": "ecotypes-and-environmental-gene-content-differentiation"
   },
   "concepts/habitat-and-soil-chemistry-structuring-of-metagenomic-functional-gene-content": {
    "kind": "concepts",
@@ -1775,10 +1726,13 @@
   "concepts/isolation-environment-validation-of-genome-predicted-metal-tolerance": {
    "kind": "concepts",
    "title": "Isolation-environment validation of genome-predicted metal tolerance",
-   "description": "Whether genome-derived metal tolerance scores are higher for isolates from metal-contaminated or industrial environments than for baseline environmental isolates, including dose-response, phylum-stratified controls and the host-associated anomaly; stops at the construction of the score itself.",
-   "aliases": [],
+   "description": "Whether metal tolerance scores are higher for isolates from contaminated environments, and how small groups, culture-collection bias, taxonomy matching and tiny phenotype subsets limit that test.",
+   "aliases": [
+    "Validating metal-tolerance predictions against culture-collection metadata"
+   ],
    "reports": [
-    "bacdive_metal_validation"
+    "bacdive_metal_validation",
+    "metal_cross_resistance"
    ],
    "topic": "resistance-defense-systems-and-mobile-elements"
   },
@@ -1842,16 +1796,6 @@
     "lanthanide_methylotrophy_atlas"
    ],
    "topic": "lanthanide-dependent-methylotrophy"
-  },
-  "concepts/latent-metabolic-capability-versus-fitness-dependency": {
-   "kind": "concepts",
-   "title": "Latent metabolic capability versus fitness dependency",
-   "description": "Whether genomically complete pathways are actually important for growth in genome-wide fitness data, including how classification thresholds and pathway category change the latent fraction; stops at evolutionary interpretation.",
-   "aliases": [],
-   "reports": [
-    "metabolic_capability_dependency"
-   ],
-   "topic": "metabolic-traits-auxotrophy-and-community-dependence"
   },
   "concepts/limits-of-keyword-and-marker-based-functional-annotation": {
    "kind": "concepts",
@@ -1970,8 +1914,10 @@
   "concepts/metabolic-capability-versus-fitness-dependency": {
    "kind": "concepts",
    "title": "Metabolic capability versus fitness dependency",
-   "description": "Whether a genomically complete metabolic pathway is actually needed for growth, comparing GapMind pathway-completeness predictions with measured growth and RB-TnSeq fitness, including pathway-to-gene mapping and coverage limits; stops at pangenome-level evolutionary inference.",
-   "aliases": [],
+   "description": "Whether genomically complete pathways are needed for growth, comparing GapMind predictions with growth and RB-TnSeq fitness, incl. pathway-to-gene mapping, coverage limits, thresholds and pathway category; stops at evolutionary inference.",
+   "aliases": [
+    "Latent metabolic capability versus fitness dependency"
+   ],
    "reports": [
     "fw300_metabolic_consistency",
     "metabolic_capability_dependency",
@@ -2255,26 +2201,6 @@
     "annotation_gap_discovery"
    ],
    "topic": "functional-dark-matter-and-annotation-resolution"
-  },
-  "concepts/nadh-flux-rate-versus-nadh-yield-as-determinant-of-complex-i-dependence": {
-   "kind": "concepts",
-   "title": "NADH flux rate versus NADH yield as determinant of Complex I dependence",
-   "description": "Covers whether the rate or concentration of NADH production, rather than total NADH yield per carbon, explains dependence on Complex I across substrates, including stoichiometric evidence and untested predictions.",
-   "aliases": [],
-   "reports": [
-    "respiratory_chain_wiring"
-   ],
-   "topic": "metabolic-models-and-pathway-level-evidence"
-  },
-  "concepts/ndh-2-compensation-for-complex-i-loss-across-species": {
-   "kind": "concepts",
-   "title": "NDH-2 compensation for Complex I loss across species",
-   "description": "Covers whether type II NADH dehydrogenase presence predicts Complex I dispensability, including cross-species Fitness Browser tests and annotation caveats; stops at NADH dehydrogenases.",
-   "aliases": [],
-   "reports": [
-    "respiratory_chain_wiring"
-   ],
-   "topic": "laboratory-fitness-versus-natural-selection-and-gene-conservation"
   },
   "concepts/notebook-provenance-and-session-isolation-in-agent-assisted-analysis": {
    "kind": "concepts",
@@ -3006,11 +2932,16 @@
   },
   "concepts/substrate-dependent-complex-i-requirement-and-ndh-2-compensation": {
    "kind": "concepts",
-   "title": "Substrate-dependent Complex I requirement and NDH-2 compensation",
-   "description": "Whether Complex I (NADH:ubiquinone oxidoreductase) is needed specifically on aromatics or on any high-NADH-flux substrate, and the hypothesis that NDH-2 compensates elsewhere; stops at the evidence from ADP1 and ortholog-transferred fitness.",
-   "aliases": [],
+   "title": "Substrate-dependent Complex I requirement: NADH flux versus yield and NDH-2 compensation",
+   "description": "Whether Complex I is needed on high-NADH-flux rather than high-yield substrates and whether NDH-2 presence predicts its dispensability, including the cross-species Fitness Browser test and misannotation caveats.",
+   "aliases": [
+    "NADH flux rate versus NADH yield as determinant of Complex I dependence",
+    "NDH-2 compensation for Complex I loss across species",
+    "Substrate-dependent Complex I requirement and NDH-2 compensation"
+   ],
    "reports": [
-    "aromatic_catabolism_network"
+    "aromatic_catabolism_network",
+    "respiratory_chain_wiring"
    ],
    "topic": "gene-essentiality-and-perturbation-assay-validity"
   },
@@ -3117,16 +3048,6 @@
     "enigma_sso_asv_ecology"
    ],
    "topic": "subsurface-and-soil-community-ecology"
-  },
-  "concepts/taxonomy-bridging-between-metagenomic-classifiers-and-reference-pangenomes": {
-   "kind": "concepts",
-   "title": "Taxonomy bridging between metagenomic classifiers and reference pangenomes",
-   "description": "How well community taxonomy calls map onto GTDB pangenome species and how ambiguity in the bridge affects community-weighted scores.",
-   "aliases": [],
-   "reports": [
-    "nmdc_community_metabolic_ecology"
-   ],
-   "topic": "sampling-coverage-and-statistical-confounding"
   },
   "concepts/temporal-stability-of-groundwater-communities": {
    "kind": "concepts",
@@ -3237,17 +3158,6 @@
     "berdl_data_atlas"
    ],
    "topic": "resistance-defense-systems-and-mobile-elements"
-  },
-  "concepts/validating-metal-tolerance-predictions-against-culture-collection-metadata": {
-   "kind": "concepts",
-   "title": "Validating metal-tolerance predictions against culture-collection metadata",
-   "description": "How small matched groups, culture-collection bias, taxonomy-bridge loss and tiny phenotype subsets limit validation of genome- or fitness-based metal-tolerance predictions against isolate isolation-environment metadata.",
-   "aliases": [],
-   "reports": [
-    "bacdive_metal_validation",
-    "metal_cross_resistance"
-   ],
-   "topic": "sampling-coverage-and-statistical-confounding"
   },
   "concepts/validity-of-curated-metal-gene-annotation": {
    "kind": "concepts",

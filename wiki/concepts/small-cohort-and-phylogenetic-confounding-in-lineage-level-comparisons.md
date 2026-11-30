@@ -1,35 +1,52 @@
 ---
 type: "Concept"
 description: "Statistical power, genus clumping, taxonomy tier mismatches and cohort-construction biases limiting lineage-level genome-content comparisons."
-sources: ["summaries/bacillota_b_subsurface_accessory__REPORT.md"]
+sources: ["summaries/annotation_gap_discovery__REPORT.md", "summaries/bacdive_metal_validation__REPORT.md", "summaries/bacillota_b_subsurface_accessory__REPORT.md", "summaries/clay_confined_subsurface__REPORT.md", "summaries/essential_metabolome__REPORT.md", "summaries/genotype_to_phenotype_enigma__REPORT.md", "summaries/lab_field_ecology__REPORT.md", "summaries/metabolic_capability_dependency__REPORT.md", "summaries/microbeatlas_metal_ecology__REPORT.md", "summaries/pangenome_openness__REPORT.md", "summaries/pathway_capability_dependency__REPORT.md", "summaries/plant_microbiome_ecotypes__REPORT.md", "summaries/prophage_amr_comobilization__REPORT.md"]
 ---
 # Small-cohort and phylogenetic confounding in lineage-level comparisons
 
-This page covers small-cohort and phylogenetic confounding in lineage-level genome-content comparisons. The evidence comes from one project, the Bacillota_B subsurface comparison, so these are single-case caveats. The comparison used 10 anchor genomes against 62 baseline genomes, and the anchor is genus-clumped. [src: bacillota_b_subsurface_accessory] See [[summaries/bacillota_b_subsurface_accessory__REPORT]] and [[concepts/accessory-gene-content-enrichment-in-subsurface-lineages-relative-to-soil-congeners]] for the comparison itself.
+Lineage-level genome-content comparisons are limited by small cohorts, genus clumping, taxonomy mismatches and cohort construction. Reports state these limits for the Bacillota_B anchor [src: bacillota_b_subsurface_accessory], the clay-confined cohort [src: clay_confined_subsurface] and the plant-microbiome markers. [src: plant_microbiome_ecotypes]
 
-## Cohort size and statistical power
+## Small cohorts and statistical power
 
-The Bacillota_B comparison has 10 anchor genomes against 62 baseline genomes. [src: bacillota_b_subsurface_accessory] Fisher's exact test (see [[entities/fisher-s-exact-test-with-benjamini-hochberg-fdr]]) is adequate for large effects, and the report considers the 547 enriched ortholog groups (OGs) robust. [src: bacillota_b_subsurface_accessory] Marginal effects with anchor counts of 3–5 should be treated descriptively, not inferentially. [src: bacillota_b_subsurface_accessory] A per-genus analysis with n=10 is at the limit of statistical resolution. [src: bacillota_b_subsurface_accessory]
+Several reports state that their cohorts are small. The deep-clay Bacillota_B anchor has 10 genomes against a 62-genome soil baseline. The report considers Fisher's exact test (see [[entities/fisher-s-exact-test-with-benjamini-hochberg-fdr]]) adequate for large effects and calls the 547 enriched ortholog groups (OGs) robust. It says marginal effects with anchor counts of 3–5 should be treated descriptively, not inferentially. It also says the per-genus analysis is at the limit of statistical resolution, and that more clay-isolated Bacillota_B would improve power. BacDive expansion added no Bacillota_B in that run, so the anchor came almost entirely from an ncbi_env keyword search. [src: bacillota_b_subsurface_accessory] The clay-confined deep cohort has n=9 genomes, and only large effects (Cohen's d > 0.7) are reliably detectable in unfiltered comparisons. [src: clay_confined_subsurface]
 
-The report gives two facts about the size of the available pool. The KBase Data Lakehouse pangenome holds only 334 Bacillota_B genomes, far below the 6,700 estimated in the v1.1 plan. [src: bacillota_b_subsurface_accessory] Expanding through [[entities/bacdive]] isolation and taxonomy yielded zero additional Bacillota_B in this run, and the 10-genome anchor came almost entirely from an ncbi_env keyword search. [src: bacillota_b_subsurface_accessory] The report says more clay-isolated Bacillota_B from BacDive linkage, or from future pangenome ingests, would improve power. [src: bacillota_b_subsurface_accessory]
+Other reports state power limits in different designs:
+- Rare Bacillota and Bacteroidota contamination isolates in BacDive limit power, because the culture collection is biased toward Pseudomonadota. [src: bacdive_metal_validation]
+- The lab-tolerance versus field-abundance trend at contaminated Oak Ridge sites points the predicted way, but the small number of genera limits power. [src: lab_field_ecology]
+- The upstream pangenome ecotype analysis may lack power for species with few genomes. [src: pangenome_openness]
+- Smaller within-genus sample sizes limit power for many groups in the pathway-variation analysis. [src: pathway_capability_dependency]
 
 ## Genus clumping and phylogenetic confounding
 
-The anchor is clumped in a few genera: 3 BRH-c8a, 2 BRH-c4a, 2 Desulfosporosinus, Desulforudis, Ch130 and 1 other. [src: bacillota_b_subsurface_accessory] It draws on the Mont Terri Opalinus borehole, Mont Terri rock-porewater MAGs (metagenome assembled genomes) and the Russian Beyelii Yar borehole. [src: bacillota_b_subsurface_accessory] The baseline has 62 phylum-matched soil/sediment genomes, dominated by Syntrophomonadales (29) and Desulfitobacteriales (16). [src: bacillota_b_subsurface_accessory]
+The Bacillota_B anchor is genus-clumped: 3 BRH-c8a, 2 BRH-c4a, 2 Desulfosporosinus, Desulforudis, Ch130 and 1 other. The report says spanning four orders (Desulfotomaculales, Desulfitobacteriales, Ammonifexales, Thermacetogeniales) partly mitigates this but does not eliminate it. [src: bacillota_b_subsurface_accessory]
 
-The cohort spans four orders: Desulfotomaculales, Desulfitobacteriales, Ammonifexales and Thermacetogeniales. This partly mitigates genus-level phylogenetic confounding but does not eliminate it. [src: bacillota_b_subsurface_accessory]
+In the plant-microbiome report, plant association is heavily confounded with genus-level taxonomy. A logit model with genus fixed effects failed to converge for 0/14 markers. [src: plant_microbiome_ecotypes] In the metabolic-dependency report, the Salmonella and Phenylobacterium ecotype correlations suggest ecological selection, but phylogenetic confounding is possible without explicit correction. [src: metabolic_capability_dependency]
 
-## Taxonomy tier mismatch
+Other reports state related limits:
+- 12 of 14 organisms in one selection are Proteobacteria, which limits generalizability. [src: annotation_gap_discovery]
+- Another sample is mostly Proteobacteria plus one Deltaproteobacterium. [src: essential_metabolome]
+- Genus-level pruning discards within-genus phylogenetic structure. [src: microbeatlas_metal_ecology]
+- One report uses genus-level grouping from GTDB species clade names as a conservative phylogenetic control. Full phylum-level stratification would need the GTDB taxonomy table from the KBase Data Lakehouse. [src: pathway_capability_dependency]
 
-Some enriched OGs sit at the coarse root level. [src: bacillota_b_subsurface_accessory] A Bacillota_B-specific OG level would be better, but eggNOG ([[entities/eggnog-orthologous-groups]]) has no such tier. Bacillota_B is defined by GTDB, while eggNOG uses NCBI taxonomy. Under NCBI taxonomy, Bacillota_B genomes are spread across Firmicutes, Negativicutes and Tissierellia at the legacy class level. [src: bacillota_b_subsurface_accessory]
+Under cross-genus holdout, the ENIGMA bulk-feature univariate correlations gave zero predictive power. [src: genotype_to_phenotype_enigma]
+
+## Taxonomy and identifier mismatches
+
+eggNOG has no Bacillota_B-specific tier. Bacillota_B is defined by GTDB, while eggNOG uses NCBI taxonomy, so some enriched OGs sit at the coarse root level. The pangenome holds 334 Bacillota_B genomes, much smaller than the v1.1 plan's 6,700 estimate. [src: bacillota_b_subsurface_accessory] In the plant report, the original NB12 null result for within-species subclades came from an identifier mismatch. The tree table stores bare NCBI accessions, while genome_environment.csv uses GTDB prefixes. The report adds that missing tree coverage limits power for that question, whatever the method. [src: plant_microbiome_ecotypes]
 
 ## Cohort-construction bias
 
-The anchor is borehole/porewater-dominated by construction, following the clay-project lesson on cultivation bias toward porewater isolates. [src: bacillota_b_subsurface_accessory] Rock-attached Bacillota_B may differ in gene content, and this comparison cannot test that. [src: bacillota_b_subsurface_accessory] See [[concepts/cultivation-bias-toward-porewater-versus-rock-attached-subsurface-communities]].
+The Bacillota_B anchor is borehole- and porewater-dominated by construction. The comparison therefore cannot test whether rock-attached Bacillota_B differ in gene content. [src: bacillota_b_subsurface_accessory]
+
+## Tensions
+
+- The prophage–AMR report (antimicrobial resistance) reads the pan-phylogenetic consistency of the prophage density–AMR breadth association as arguing against phylogenetic confounding. [src: prophage_amr_comobilization] The metabolic-dependency report says confounding is possible without explicit correction. [src: metabolic_capability_dependency] The plant report could not fit genus-adjusted models. [src: plant_microbiome_ecotypes]
 
 ## Open Directions
 
-- Add clay-isolated Bacillota_B through new BacDive linkage or later pangenome ingests. Then rerun the per-genus analysis to see whether it moves beyond the n=10 resolution limit.
-- Rerun the enrichment test with genus-level resampling, or with one genome per genus. This would show how much of the 547 enriched OGs depends on clumping.
-- Map GTDB Bacillota_B genomes onto NCBI-based eggNOG levels to find finer OG tiers than root. This would address the coarse-tier problem.
-- Add rock-attached Bacillota_B genomes or metagenomes to the anchor. This would test the porewater-bias caveat.
+- Add clay-isolated Bacillota_B genomes and rerun the per-genus enrichment, to see whether the anchor-count 3–5 effects hold up.
+- Join the GTDB taxonomy table to run phylum-stratified analyses, replacing the genus-level proxy.
+- Fit penalized or mixed-effect models for the plant-association markers, since the genus fixed-effects logit failed.
+- Rerun the within-species subclade test with harmonised accessions, restricted to genomes that have tree coverage.
+- Add a rock-attached Bacillota_B cohort to test the porewater-bias limit.

@@ -1,0 +1,54 @@
+{
+ "sections": {
+  "catabolic-capacity-in-the-enigma-carbon-census": {
+   "claims": {
+    "enigma_carbon_census_1:n136": "edit",
+    "enigma_carbon_census_1:n137": "edit",
+    "enigma_carbon_census_1:n45": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "enrichment-in-lignin-cultures": {
+   "claims": {
+    "lignin_community_enrichment:n104": "edit",
+    "lignin_community_enrichment:n166": "edit",
+    "lignin_community_enrichment:n36": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "key-facts": {
+   "claims": {
+    "enigma_carbon_census_1:n45": "edit",
+    "lignin_community_enrichment:n105": "edit",
+    "lignin_community_enrichment:n37": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "lignin_community_enrichment:n37": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  }
+ }
+}

@@ -15,9 +15,9 @@ Manganese (Mn) is an essential metal and a USGS (United States Geological Survey
 
 ## Conservation of important genes
 
-In the Pan-Bacterial Metal Fitness Atlas, all 30 manganese-important genes are core. This gives a core fraction of 1.000, a delta of +0.198, an OR (odds ratio) of inf and p = 2.0e-03. [src: metal_fitness_atlas] This was the strongest enrichment among the metals. [src: metal_fitness_atlas] See [[concepts/core-genome-enrichment-of-metal-stress-fitness-genes]].
+In the Pan-Bacterial Metal Fitness Atlas, all 30 manganese-important genes are core. This gives a core fraction of 1.000, a delta of +0.198, an OR (odds ratio) of inf and p = 2.0e-03. This was the strongest enrichment among the metals. [src: metal_fitness_atlas] See [[concepts/core-genome-enrichment-of-metal-stress-fitness-genes]].
 
-The counter-ion analysis gave a core fraction of 1.000 against a baseline of 0.818. The delta was +0.182, and the correction did not change it. [src: counter_ion_effects] That analysis is low-powered (n=30, 1 organism). The report still treats the 100% core result as robust because of a ceiling effect. [src: counter_ion_effects]
+The counter-ion analysis gave a core fraction of 1.000 against a baseline of 0.818. The delta was +0.182, and the correction did not change it. That analysis is low-powered (n=30, 1 organism). The report still treats the 100% core result as robust because of a ceiling effect. [src: counter_ion_effects]
 
 ## Metal specificity
 
@@ -25,4 +25,4 @@ With DvH included, 20 of 33 manganese-important gene records are metal-specific 
 
 ## Overlap with sodium chloride stress
 
-In DvH, the whole-genome fitness correlation between manganese and NaCl (sodium chloride) was r=0.545. Manganese ranked second among 13 metals, behind zinc (r=0.715). [src: counter_ion_effects] Manganese (chloride) had a mean NaCl-overlap of 57.6% across 1 organism, with a mean maximum Cl⁻ of 200 mM. [src: counter_ion_effects] See [[concepts/counter-ion-confounding-in-metal-fitness-assays]] and [[entities/desulfovibrio-vulgaris-hildenborough]].
+In DvH, the whole-genome fitness correlation between manganese and NaCl (sodium chloride) was r=0.545. Manganese ranked second among 13 metals, behind zinc (r=0.715). Manganese (chloride) had a mean NaCl-overlap of 57.6% across 1 organism, with a mean maximum Cl⁻ of 200 mM. [src: counter_ion_effects] See [[concepts/counter-ion-confounding-in-metal-fitness-assays]] and [[entities/desulfovibrio-vulgaris-hildenborough]].

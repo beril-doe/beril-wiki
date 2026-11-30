@@ -1,11 +1,11 @@
 ---
 type: "Concept"
 description: "Whether plant-growth-promoting (PGP) genes such as pqqC, acdS, hcnC, ipdC and nifH co-occur across species, forming modules or separate ecological guilds; stops at gene-level presence/absence, not physical linkage."
-sources: ["summaries/discoveries.md", "summaries/pgp_pangenome_ecology__REPORT.md"]
+sources: ["summaries/discoveries.md", "summaries/lanthanide_methylotrophy_atlas__REPORT.md", "summaries/pgp_pangenome_ecology__REPORT.md", "summaries/plant_microbiome_ecotypes__REPORT.md"]
 ---
 # Co-occurrence of plant-growth-promoting genes and trait guilds
 
-This page asks whether plant-growth-promoting (PGP) genes co-occur across bacterial species as modules or fall into separate ecological guilds. It stops at gene-level presence/absence and says nothing about physical linkage. The discoveries digest reports that pqqC and acdS co-occur strongly and that nifH sits in a separate guild. [src: discoveries] The pgp_pangenome_ecology report reports species-level associations across 11,272 species with at least one PGP gene. [src: pgp_pangenome_ecology]
+Across GTDB species and in a dedicated pangenome survey, plant-growth-promoting (PGP) genes do not co-occur at random. pqqC and acdS form a tight module, and nifH sits in a separate guild. The evidence is presence/absence at the gene level, so it says nothing about physical linkage. The pqqC–acdS result is reported in both a digest and the project report, and the digest restates the project's result, so I count them as one account. [src: discoveries, pgp_pangenome_ecology]
 
 ## Literature Context
 
@@ -19,35 +19,31 @@ The corpus's nifH guild is in some tension with the isolate literature. Several 
 
 ## The pqqC–acdS module
 
-Across 27K GTDB species, pqqC (phosphate solubilization) and acdS (ACC deaminase; ACC is 1-aminocyclopropane-1-carboxylate) co-occur at OR = 7.24 (OR is odds ratio). This is far stronger than any other PGP gene pair. [src: discoveries] The pgp_pangenome_ecology report gives the same estimate: n = 286 co-occurring species, q = 1.2e-83. It reads this as phosphate solubilization (PQQ, pyrroloquinoline quinone, cofactor biosynthesis) and ethylene reduction being nearly always found together when either is present. [src: pgp_pangenome_ecology]
+The strongest positive focal association was pqqC × acdS (OR = 7.24, n = 286 co-occurring species, q = 1.2e-83). OR is an odds ratio. [src: pgp_pangenome_ecology] The digest states the same OR across 27K GTDB species and calls it far stronger than any other PGP gene pair. [src: discoveries] The report calls this module tightly co-selected and the basis of the "canonical" PGPB phenotype in agricultural inoculants. It says the result matches curated inoculant collections (Glick 2014; Vejan et al. 2016) and is shown at pangenome scale for the first time. pqqC + acdS is the most common multi-trait genotype (n = 153). Only 157 species (1.4%) carry ≥3 focal traits. [src: pgp_pangenome_ecology]
 
-The report calls the module tightly co-selected (OR = 7.24), strongly rhizosphere-enriched (acdS OR = 7.0) and vertically inherited as part of the core genome. [src: pgp_pangenome_ecology] It says the result matches trait co-occurrence seen in curated effective-inoculant collections (Glick 2014; Vejan et al. 2016). It calls this the first demonstration at pangenome scale. [src: pgp_pangenome_ecology] It concludes that the canonical PGPB phenotype selected in agricultural inoculants is built around pqqC + acdS, not around nitrogen fixation. [src: pgp_pangenome_ecology]
+Overall, 8 of 10 focal-gene pairs were significant after Benjamini-Hochberg false discovery rate (BH-FDR) correction, among 11,272 species with at least one PGP gene. Five pairs were positive and three negative. [src: pgp_pangenome_ecology]
 
-## Wider rhizosphere module: hcnC and ipdC
+## A wider rhizosphere module
 
-pqqC also co-occurred significantly with hcnC (OR = 1.91) and ipdC (OR = 1.55). The report describes these links as a coherent "rhizosphere effectiveness" module. [src: pgp_pangenome_ecology] The report also suggests the hcnA–hcnC operon is part of the rhizosphere niche toolkit, since hcnC is soil-enriched (OR = 1.85). [src: pgp_pangenome_ecology]
-
-The trp→ipdC coupling (OR = 2.81) holds in non-soil species but reverses in soil species, likely because soil PGPB acquire tryptophan exogenously from root exudates. [src: discoveries] See [[concepts/aromatic-amino-acid-biosynthesis-and-auxin-pathway-gene-coupling]].
+pqqC also co-occurred with hcnC (OR = 1.91) and ipdC (OR = 1.55). The report calls this a coherent "rhizosphere effectiveness" module. It suggests the hcnA–hcnC operon belongs to the rhizosphere niche toolkit. [src: pgp_pangenome_ecology] These ORs are far smaller than the pqqC–acdS value. See [[concepts/environmental-enrichment-of-plant-growth-promoting-genes-in-soil-and-rhizosphere]] for the environmental side. The digest also reports that the trp→ipdC coupling (OR = 2.81) holds in non-soil species but reverses in soil species. It suggests soil PGPB acquire tryptophan from root exudates. [src: discoveries]
 
 ## nifH as a separate guild
 
-nifH forms a separate ecological guild. It is negatively associated with pqqC and hcnC and depleted in soil relative to aquatic environments. [src: discoveries] In the PGP species analysis, nifH was negatively associated with hcnC (OR = 0.23, q = 5.8e-29) and with pqqC (OR = 0.57, q = 2.9e-19). [src: pgp_pangenome_ecology] It showed no significant association with ipdC (OR = 1.13, q = 0.54). [src: pgp_pangenome_ecology] The report concludes that nitrogen fixers have different co-occurrence partners and environmental distribution. [src: pgp_pangenome_ecology] It reads diazotrophs as a guild separate from pqqC/acdS-bearing rhizobacteria, and the classical PGPB suite as mostly non-diazotrophic. [src: pgp_pangenome_ecology] See bacterial nitrogen fixation nif genes.
+nifH was negatively associated with hcnC (OR = 0.23, q = 5.8e-29) and with pqqC (OR = 0.57, q = 2.9e-19). It showed no significant association with ipdC (OR = 1.13, q = 0.54). [src: pgp_pangenome_ecology] The digest says nifH is depleted in soil relative to aquatic environments. [src: discoveries] The report interprets diazotrophs as an ecologically separate guild, with the classical PGPB suite mainly non-diazotrophic. The separation is not absolute: nifH + pqqC (n = 225) occurs in some generalist lineages despite the negative overall association. [src: pgp_pangenome_ecology] See [[entities/bacterial-nitrogen-fixation-nif-genes]].
 
-## Overall extent
+## Caveats
 
-Across 11,272 species with at least one PGP gene, 8 of 10 focal-gene pairs were significantly associated after BH-FDR correction (Benjamini-Hochberg false discovery rate). [src: pgp_pangenome_ecology] Five pairs were positive and three were negative. [src: pgp_pangenome_ecology] Multi-trait genomes are rare: only 157 species (1.4%) carry ≥3 focal traits. [src: pgp_pangenome_ecology] The most common multi-trait genotype is pqqC + acdS (n = 153). [src: pgp_pangenome_ecology] nifH + pqqC follows (n = 225). Despite their negative overall association, these two co-occur in some generalist lineages. [src: pgp_pangenome_ecology]
+- Presence/absence is called at gene level. In a related atlas, xoxF and PQQ calls were not screened for pseudogenes, truncated ORFs or assembly fragmentation. [src: lanthanide_methylotrophy_atlas]
+- Species commonly carry both PGP and pathogenic markers (65–85% per compartment). Presence does not confirm expression, and validation is needed to separate lifestyle flexibility from annotation artifacts such as type VI secretion system (T6SS) competition. [src: plant_microbiome_ecotypes]
+- In a refined-cohort re-test of 69 NMDC co-occurring genera, 0 were PGP-dominant, 3 pathogen-dominant and 66 dual-or-mixed. [src: plant_microbiome_ecotypes] Another report lists PGP plus secretion-system co-occurrence as a dual-nature item with medium confidence. [src: plant_microbiome_ecotypes] See [[concepts/dual-nature-plant-associated-bacteria-and-the-validity-of-marker-based-cohorts]].
 
-## Follow-up the report proposes
+## Proposed follow-up in the source report
 
-The report proposes testing whether pqqC and acdS are physically co-located (same genomic island or operon) or at separate loci. This would separate operon linkage from independent co-selection. [src: pgp_pangenome_ecology] It calls for comparing marine/aquatic diazotrophs (cyanobacteria, Azotobacter) with legume-symbiotic rhizobia and free-living soil diazotrophs in genome structure and PGP trait co-occurrence. [src: pgp_pangenome_ecology] It proposes a focused study of hcnA-C phylogeny and co-occurrence with biocontrol phenotypes. [src: pgp_pangenome_ecology] It also proposes cross-referencing species carrying pqqC + acdS + hcnC with commercial inoculant strains, to see whether the genomic signature predicts inoculant efficacy. [src: pgp_pangenome_ecology]
-
-## Tensions
-
-- nifH and pqqC are negatively associated overall (OR = 0.57). [src: pgp_pangenome_ecology] Yet nifH + pqqC is the second most common multi-trait genotype (n = 225). [src: pgp_pangenome_ecology] The report reconciles this by pointing to generalist lineages. [src: pgp_pangenome_ecology]
+The pgp_pangenome_ecology report proposes four follow-ups. It would test whether pqqC and acdS share a chromosomal locus or occupy separate loci. It would compare marine and aquatic diazotrophs (cyanobacteria, Azotobacter) with legume-symbiotic rhizobia and free-living soil diazotrophs. It calls for a study of hcnA–C phylogeny and biocontrol phenotypes. It would cross-reference pqqC + acdS + hcnC species with commercial inoculant strains. [src: pgp_pangenome_ecology]
 
 ## Open Directions
 
-- Locate pqqC and acdS on assembled genomes to test operon linkage against independent co-selection, which gene-level presence/absence cannot do.
-- Stratify nifH-bearing species by lifestyle (marine, symbiotic, free-living soil) and compare their PGP co-occurrence, to explain the aquatic depletion in soil.
-- Examine the generalist lineages carrying both nifH and pqqC, to see what lets them escape the negative association.
-- Link pqqC + acdS + hcnC species to inoculant strain lists to check the module against known effective inoculants.
+- Test whether pqqC and acdS sit in the same genomic island or operon, or at separate loci. This would separate operon linkage from independent co-selection.
+- Compare marine and aquatic diazotrophs with legume-symbiotic rhizobia and free-living soil diazotrophs in genome structure and PGP trait co-occurrence, to probe the nifH guild.
+- Study hcnA–C phylogeny and its co-occurrence with biocontrol phenotypes.
+- Cross-reference species with pqqC + acdS + hcnC against commercial inoculant strains to see whether the signature predicts efficacy.

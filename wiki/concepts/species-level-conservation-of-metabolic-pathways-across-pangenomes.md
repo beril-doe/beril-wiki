@@ -1,11 +1,11 @@
 ---
 type: "Concept"
 description: "Whether GapMind pathway predictions on isolates generalize across genomes of a species, with clade-definition caveats; stops at pathogen genomes."
-sources: ["summaries/cf_formulation_design__REPORT.md", "summaries/metabolic_capability_dependency__REPORT.md", "summaries/pathway_capability_dependency__REPORT.md"]
+sources: ["summaries/cf_formulation_design__REPORT.md", "summaries/essential_metabolome__REPORT.md", "summaries/metabolic_capability_dependency__REPORT.md", "summaries/pathway_capability_dependency__REPORT.md", "summaries/prophage_amr_comobilization__REPORT.md", "summaries/pseudomonas_carbon_ecology__REPORT.md"]
 ---
 # Species-level conservation of metabolic pathways across pangenomes
 
-This page asks whether GapMind pathway predictions made on isolates carry over to other genomes of the same species. In the cf_formulation_design report they largely do for four of five core commensal species, and that report calls the conservation hypothesis (H5) strongly supported. [src: cf_formulation_design] The evidence is pangenome-based and predicted, not measured in each genome. Two other reports add limits: accessory genes contribute to pathway completeness [src: pathway_capability_dependency], and clade definitions change the numbers. [src: cf_formulation_design] The page stops at the pathogen genomes.
+This page covers whether GapMind pathway predictions on isolates generalize across genomes of a species. The main evidence is one report on five cystic fibrosis commensal species, which finds high conservation across 499 pangenome genomes. The result varies by species and, for Neisseria mucosa, by how the clade is defined. [src: cf_formulation_design] Other reports add limits: accessory genes, species-level averaging and coarse pathway definitions. [src: metabolic_capability_dependency, pathway_capability_dependency, pseudomonas_carbon_ecology]
 
 ## Literature Context
 
@@ -19,37 +19,38 @@ The hub's reports of about 14% of species-level completeness coming from accesso
 
 ## Conservation in five core commensal species
 
-The report examined [[entities/gapmind]] pathway conservation across 499 pangenome genomes in its 5 core commensal species. It asked whether PROTECT isolate carbon-utilization profiles generalize between strains. [src: cf_formulation_design] Micrococcus luteus, Streptococcus salivarius and Neisseria mucosa had 100% of amino acid (AA) pathways conserved. [src: cf_formulation_design] Rothia dentocariosa had 14/18 (78%). [src: cf_formulation_design] Gemella sanguinis, with the smallest pangenome, had the lowest at 7/18 (39%). [src: cf_formulation_design] Counts are pathways conserved at >95%.
+The report tested whether PROTECT isolate carbon-use profiles generalize between strains. It used [[entities/gapmind]] pathway conservation across 499 pangenome genomes of its 5 core species. It concludes that hypothesis H5 (conservation) is strongly supported and that the measured capabilities are species-level traits conserved across hundreds of genomes. [src: cf_formulation_design]
 
-| Species | Genomes | AA pathways | Carbon pathways |
-|---|---|---|---|
-| Micrococcus luteus | 295 | 18/18 (100%) [src: cf_formulation_design] | 39/39 (100%) [src: cf_formulation_design] |
-| [[entities/streptococcus-salivarius]] | 153 | 18/18 (100%) [src: cf_formulation_design] | 32/35 (91%) [src: cf_formulation_design] |
-| [[entities/rothia-dentocariosa]] | 29 | 14/18 (78%) [src: cf_formulation_design] | 39/41 (95%) [src: cf_formulation_design] |
-| [[entities/neisseria-mucosa]] | 15 | 16/16 (100%) [src: cf_formulation_design] | 27/27 (100%) [src: cf_formulation_design] |
-| Gemella sanguinis | 7 | 7/18 (39%) [src: cf_formulation_design] | 37/39 (95%) [src: cf_formulation_design] |
+Conserved at >95% of genomes, the species break down as follows: M. luteus 18/18 amino acid (AA) and 39/39 carbon pathways in 295 genomes; S. salivarius 18/18 AA and 32/35 carbon in 153 genomes; R. dentocariosa 14/18 AA and 39/41 carbon in 29 genomes; N. mucosa 16/16 AA and 27/27 carbon in 15 genomes; G. sanguinis 7/18 AA (39%) and 37/39 carbon in 7 genomes. [src: cf_formulation_design]
 
-The report concludes that the measured capabilities are species-level traits conserved across hundreds of genomes. [src: cf_formulation_design] It says any well-characterized strain of M. luteus, S. salivarius, R. dentocariosa or N. mucosa should give equivalent metabolic competition. [src: cf_formulation_design] It contrasts this >95% conservation with the strain-level divergence described for Bifidobacterium. [src: cf_formulation_design] It presents the result as support for species-level formulation design. [src: cf_formulation_design]
+Conservation is therefore not uniform. G. sanguinis (7/18 AA) and R. dentocariosa (14/18 AA) show lower amino acid conservation than M. luteus and S. salivarius, which are both 18/18. The report concludes that for M. luteus, S. salivarius, R. dentocariosa and N. mucosa any well-characterized strain should give equivalent metabolic competition. It contrasts its >95% conservation with the strain-level divergence described for Bifidobacterium. It presents the result as support for species-level formulation design. [src: cf_formulation_design]
 
-The claim is weaker for the smaller pangenomes. G. sanguinis showed the most pathway variability in a small pangenome of 7 genomes, so strain choice matters most there. [src: cf_formulation_design] The summary profile table also lists AA conservation as 16/18 for N. mucosa and 14/18 for R. dentocariosa. [src: cf_formulation_design] It lists 7/18 for G. sanguinis and 18/18 for S. salivarius and M. luteus. [src: cf_formulation_design] The N. mucosa figure is 16/18 there but 16/16 in the conservation table. [src: cf_formulation_design] The report gives both numbers without reconciling them.
+## Small pangenomes limit the claim
 
-## Clade definition for Neisseria mucosa
+G. sanguinis has the most pathway variability and the smallest pangenome, 7 genomes. The report says strain selection matters most for this species. The report's species profiles also give pangenome sizes and lung-genome counts: 153 genomes and 5 (4%) lung genomes for S. salivarius, 295 genomes and 0 for M. luteus, and 29 genomes and 10 (38%) for R. dentocariosa. [src: cf_formulation_design] See [[concepts/engraftability-and-lung-adaptation-of-candidate-commensals]] for the other profile measures.
 
-A sensitivity check on the 8-genome clade gave 18/18 AA pathways at >95%, versus 16/18 for the 15-genome clade. [src: cf_formulation_design] It gave 37/62 carbon pathways versus 27/62. [src: cf_formulation_design] The 8-genome clade has 1 respiratory genome. [src: cf_formulation_design] The report concludes the primary analysis understates conservation for this anchor species. [src: cf_formulation_design] The profile table lists 8 genomes in the PROTECT clade and 18/18 AA conservation there. [src: cf_formulation_design]
+## Clade definition in Neisseria mucosa
 
-## Conservation across pathway classes and accessory genes
+The pangenome holds two N. mucosa clades. The analysis (NB07) used s__Neisseria_mucosa_A with 15 genomes. The PROTECT reference genome GCA_003028315.1 maps to s__Neisseria_mucosa, with 8 genomes. The profile table lists 16/18 amino acid pathways for the 15-genome set and 18/18 for the PROTECT clade. The conservation table instead reads 16/16 for the 15 genomes. [src: cf_formulation_design] The report gives both denominators, and this page does not reconcile them.
 
-Mean pathway conservation in metabolic_capability_dependency was 0.907 for intermediate pathways (n = 508) [src: metabolic_capability_dependency], 0.869 for latent capabilities (n = 248) [src: metabolic_capability_dependency] and 0.829 for active dependencies (n = 755). [src: metabolic_capability_dependency] The median was 1.000 in each group. [src: metabolic_capability_dependency] Pathway-level conservation rates did not distinguish latent from active pathways. [src: metabolic_capability_dependency] There, conservation_rate captures whether a pathway is complete in each genome of the species clade. [src: metabolic_capability_dependency]
+A sensitivity check on the 8-genome clade showed stronger conservation: 18/18 amino acid pathways at >95% versus 16/18, and 37/62 carbon pathways versus 27/62. That clade has 1 respiratory genome. The report concludes that the primary analysis understates conservation for this formulation anchor species. [src: cf_formulation_design] See [[entities/neisseria-mucosa]].
 
-For the top 5 accessory-dependent pathways (leucine, valine, arginine, lysine, threonine), about 14% of species-level completeness comes from accessory genes. [src: pathway_capability_dependency] Amino acid biosynthesis pathways show the largest core-versus-all gaps, so their completeness depends on genes not universally present in a species. [src: pathway_capability_dependency] These results come from a different report and are not tied to the five species above. See also [[concepts/black-queen-dynamics-in-amino-acid-biosynthesis]].
+## Other reports: limits on species-level generalization
 
-## Caveats
+Accessory genes contribute directly to pathway completeness. For the top five accessory-dependent pathways (leucine, valine, arginine, lysine, threonine), about 14% of species-level completeness comes from accessory genes. Amino acid biosynthesis pathways show the largest core-versus-all gaps, so their completeness depends on genes not universal within a species. [src: pathway_capability_dependency] This **limits** reading species-level conservation as strain-independent. See [[concepts/black-queen-dynamics-in-amino-acid-biosynthesis]]. Core and accessory labels also depend on species-level pangenome calling with motupan, so one gene can have different status in different species. [src: prophage_amr_comobilization]
 
-The fitness experiments cover only 48 organisms. Many organisms in the same species clade were not fitness-tested, which may inflate apparent conservation of pathways that are complete but untested. [src: metabolic_capability_dependency]
+In the metabolic_capability_dependency report, conservation_rate captures whether a pathway is complete in each genome of a species clade. Mean conservation was 0.907 for intermediate pathways (n = 508), 0.869 for latent capabilities (n = 248) and 0.829 for active dependencies (n = 755), each with median 1.000. Pathway-level conservation did not distinguish latent from active pathways. The report cautions that fitness experiments cover only 48 organisms, so untested organisms in the same clade may inflate apparent conservation. [src: metabolic_capability_dependency] See [[concepts/metabolic-capability-versus-fitness-dependency]].
+
+The essential_metabolome report found 17/18 pathways conserved at 100% within its sample and read this as a minimal metabolic repertoire for independent growth. It judged the universal core pathway hypothesis only partially supported with significant caveats, and it notes that GapMind predictions are computational, not experimental. [src: essential_metabolome] See [[concepts/reliability-and-coverage-limits-of-gapmind-pathway-predictions]].
+
+### Pseudomonas
+
+Across Pseudomonas species with >= 5 genomes, pathway richness (pathways complete in >50% of genomes) ranged from 27 to 61, mean 54.6. Free-living and plant-associated species had median 57, versus 55 for host-associated species. GapMind's 62 carbon pathways may be too coarse to capture strain-level niche differences within environmental species. For P. aeruginosa, the report suggests that much of the apparent metabolic loss in infection reflects ancestral lineage streamlining, because the pathways were already absent at species level across thousands of isolates. [src: pseudomonas_carbon_ecology] This is a suggestion, not a tested result. See [[concepts/host-adaptation-pathway-loss-in-pseudomonas-carbon-catabolism]].
 
 ## Open Directions
 
-- Rerun the conservation table for every species with clade assignments anchored to the PROTECT reference genomes, as done for N. mucosa. This would show how far clade definition shifts the figures.
-- Add genomes for G. sanguinis, whose 7-genome pangenome is too small to judge conservation. Test whether 7/18 AA conservation holds.
-- Compare core-only and all-gene completeness for each of the five species. This would show whether the accessory contribution seen in other reports weakens the strain-equivalence claim.
-- Test conserved predictions against growth or fitness data in more than 48 organisms. This would check the untested-clade inflation.
+- Rerun the five-species conservation table using the PROTECT-matched clade for every species, to check whether clade choice shifts other species as it did for N. mucosa.
+- Resolve the 16/16 versus 16/18 amino acid denominators for the 15-genome N. mucosa set by tracing which pathways were counted.
+- Add genomes for G. sanguinis (7 genomes) and R. dentocariosa (29) as they become available, and test whether amino acid conservation of 7/18 and 14/18 holds.
+- Test with strain-level growth data whether computational GapMind conservation predicts phenotype across strains within a species.
+- Compare core-only and all-gene pathway completeness for the five commensals, to measure how much of their conservation depends on accessory genes.

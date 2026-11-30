@@ -16,7 +16,7 @@ Rare earth elements (REE; including cerium and lanthanum) are the lanthanide gro
 
 ## Environmental association with the xoxF cassette
 
-In the lanthanide methylotrophy atlas, 37 REE-impacted genomes had an xoxF rate of 10.81 %. The odds ratio was 3.51 against generic_environmental, with BH-FDR (Benjamini-Hochberg false discovery rate) p_BH 0.082. [src: lanthanide_methylotrophy_atlas] The report describes this as a 3.5-fold descriptive elevation (10.8 % vs 3.7 % baseline). It says n=37 is too small to clear the false discovery rate (FDR) threshold. [src: lanthanide_methylotrophy_atlas] The enrichment is therefore descriptive only. A larger collection of explicitly REE-impacted metagenomes would test whether REE supply per se selects for the cassette. [src: lanthanide_methylotrophy_atlas] See [[concepts/environmental-association-of-lanthanide-dependent-methanol-oxidation-genes]] and [[summaries/lanthanide_methylotrophy_atlas__REPORT]].
+In the lanthanide methylotrophy atlas, 37 REE-impacted genomes had an xoxF rate of 10.81 %. The odds ratio was 3.51 against generic_environmental, with BH-FDR (Benjamini-Hochberg false discovery rate) p_BH 0.082. The report describes this as a 3.5-fold descriptive elevation (10.8 % vs 3.7 % baseline). It says n=37 is too small to clear the false discovery rate (FDR) threshold. The enrichment is therefore descriptive only. A larger collection of explicitly REE-impacted metagenomes would test whether REE supply per se selects for the cassette. [src: lanthanide_methylotrophy_atlas] See [[concepts/environmental-association-of-lanthanide-dependent-methanol-oxidation-genes]] and [[summaries/lanthanide_methylotrophy_atlas__REPORT]].
 
 ## Proposed experiments
 

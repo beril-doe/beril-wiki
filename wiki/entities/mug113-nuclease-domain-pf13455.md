@@ -20,7 +20,7 @@ Pfam PF13455, the SNIPE nuclease domain in GIY-YIG clan CL0418 but distinct from
 
 No gene clusters show DUF4041 together with PF01541. The report attributes this to the distinct family identity of the nuclease, not to an annotation artifact. [src: discoveries] See [[concepts/domain-based-marker-detection-and-annotation-method-bias]].
 
-Among 4,572 DUF4041 clusters, 54 carry the description "Meiotically up-regulated gene 113". This is consistent with full-length SNIPE proteins annotated with both domains. [src: snipe_defense_system] The report suggests that many SNIPE nuclease domains go undetected, since only 54 of 4,572 show this co-annotation. [src: snipe_defense_system]
+Among 4,572 DUF4041 clusters, 54 carry the description "Meiotically up-regulated gene 113". This is consistent with full-length SNIPE proteins annotated with both domains. The report suggests that many SNIPE nuclease domains go undetected, since only 54 of 4,572 show this co-annotation. [src: snipe_defense_system]
 
 ## Fitness Browser occurrence
 

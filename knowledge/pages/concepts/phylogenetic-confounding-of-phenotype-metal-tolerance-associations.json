@@ -1,62 +1,56 @@
 {
  "sections": {
-  "catalase-sign-reversal-within-classes": {
+  "comparison-with-the-bacdive-metal-fitness-atlas-validation": {
    "claims": {
-    "bacdive_phenotype_metal_tolerance:n59": "edit",
-    "bacdive_phenotype_metal_tolerance:n76": "edit",
-    "bacdive_phenotype_metal_tolerance:n77": "edit",
-    "bacdive_phenotype_metal_tolerance:n78": "edit",
-    "bacdive_phenotype_metal_tolerance:n79": "edit",
-    "bacdive_phenotype_metal_tolerance:n80": "edit"
+    "bacdive_metal_validation:n14": "edit",
+    "bacdive_metal_validation:n41": "edit",
+    "bacdive_metal_validation:n42": "edit",
+    "bacdive_metal_validation:n69": "edit",
+    "metal_cross_resistance:n92": "edit",
+    "metal_fitness_atlas:n109": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "gram-stain-a-between-lineage-signal": {
-   "claims": {
-    "bacdive_phenotype_metal_tolerance:n2": "edit",
-    "bacdive_phenotype_metal_tolerance:n56": "edit",
-    "bacdive_phenotype_metal_tolerance:n73": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "lead": {
    "claims": {
+    "bacdive_phenotype_metal_tolerance:n13": "edit",
+    "bacdive_phenotype_metal_tolerance:n14": "edit",
+    "bacdive_phenotype_metal_tolerance:n2": "edit",
     "bacdive_phenotype_metal_tolerance:n68": "edit",
-    "bacdive_phenotype_metal_tolerance:n9": "edit",
-    "discoveries:n711": "edit"
+    "bacdive_phenotype_metal_tolerance:n75": "edit",
+    "bacdive_phenotype_metal_tolerance:n77": "edit",
+    "bacdive_phenotype_metal_tolerance:n78": "edit",
+    "bacdive_phenotype_metal_tolerance:n79": "edit",
+    "bacdive_phenotype_metal_tolerance:n80": "edit",
+    "bacdive_phenotype_metal_tolerance:n9": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "literature-context": {
+  "related-caveats-elsewhere": {
+   "claims": {
+    "pathway_capability_dependency:n129": "edit",
+    "plant_microbiome_ecotypes:n44": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "taxonomy-absorbs-the-phenotype-signal": {
    "claims": {
     "bacdive_phenotype_metal_tolerance:n123": "edit",
-    "bacdive_phenotype_metal_tolerance:n70": "edit",
-    "bacdive_phenotype_metal_tolerance:n71": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "taxonomy-explains-the-signal": {
-   "claims": {
     "bacdive_phenotype_metal_tolerance:n21": "edit",
     "bacdive_phenotype_metal_tolerance:n52": "edit",
     "bacdive_phenotype_metal_tolerance:n53": "edit",
@@ -64,15 +58,31 @@
     "bacdive_phenotype_metal_tolerance:n6": "edit",
     "bacdive_phenotype_metal_tolerance:n68": "edit",
     "bacdive_phenotype_metal_tolerance:n69": "edit",
-    "bacdive_phenotype_metal_tolerance:n72": "edit",
+    "bacdive_phenotype_metal_tolerance:n70": "edit",
+    "bacdive_phenotype_metal_tolerance:n71": "edit",
     "bacdive_phenotype_metal_tolerance:n8": "edit",
+    "bacdive_phenotype_metal_tolerance:n9": "edit",
     "discoveries:n711": "edit",
     "discoveries:n712": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "tensions": {
+   "claims": {
+    "bacdive_metal_validation:n14": "edit",
+    "bacdive_metal_validation:n41": "edit",
+    "bacdive_metal_validation:n42": "edit",
+    "bacdive_phenotype_metal_tolerance:n9": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -90,29 +100,39 @@
     "bacdive_phenotype_metal_tolerance:n47": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "urease-a-simpson-s-paradox-reversal": {
+  "within-class-reversals-and-null-effects": {
    "claims": {
     "bacdive_phenotype_metal_tolerance:n11": "edit",
     "bacdive_phenotype_metal_tolerance:n12": "edit",
     "bacdive_phenotype_metal_tolerance:n13": "edit",
     "bacdive_phenotype_metal_tolerance:n130": "edit",
     "bacdive_phenotype_metal_tolerance:n14": "edit",
+    "bacdive_phenotype_metal_tolerance:n2": "edit",
+    "bacdive_phenotype_metal_tolerance:n56": "edit",
+    "bacdive_phenotype_metal_tolerance:n59": "edit",
     "bacdive_phenotype_metal_tolerance:n60": "edit",
+    "bacdive_phenotype_metal_tolerance:n72": "edit",
+    "bacdive_phenotype_metal_tolerance:n73": "edit",
     "bacdive_phenotype_metal_tolerance:n74": "edit",
     "bacdive_phenotype_metal_tolerance:n75": "edit",
+    "bacdive_phenotype_metal_tolerance:n76": "edit",
+    "bacdive_phenotype_metal_tolerance:n77": "edit",
+    "bacdive_phenotype_metal_tolerance:n78": "edit",
+    "bacdive_phenotype_metal_tolerance:n79": "edit",
+    "bacdive_phenotype_metal_tolerance:n80": "edit",
     "bacdive_phenotype_metal_tolerance:n87": "edit",
     "discoveries:n714": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

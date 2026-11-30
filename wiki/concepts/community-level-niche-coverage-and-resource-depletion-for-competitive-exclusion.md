@@ -1,11 +1,11 @@
 ---
 type: "Concept"
 description: "Whether no single commensal outcompetes a pathogen on its substrates and communities must jointly cover its niche, with growth-kinetics and lag evidence; stops at specific formulation rankings."
-sources: ["summaries/cf_formulation_design__REPORT.md", "summaries/discoveries.md"]
+sources: ["summaries/cf_formulation_design__REPORT.md", "summaries/discoveries.md", "summaries/ibd_phage_targeting__REPORT.md", "summaries/lab_field_ecology__REPORT.md", "summaries/nmdc_community_metabolic_ecology__REPORT.md", "summaries/plant_microbiome_ecotypes__REPORT.md"]
 ---
 # Community-level niche coverage and resource depletion for competitive exclusion
 
-Whether no single commensal outcompetes a pathogen on its substrates and communities must jointly cover its niche, with growth-kinetics and lag evidence; stops at specific formulation rankings.
+This page covers whether any single commensal can outcompete *Pseudomonas aeruginosa* PA14 on its substrates, or whether communities must jointly cover its niche. The report cf_formulation_design finds that no single commensal wins and that a 3–5 organism consortium covers the niche. Its lab growth data are the core support, and the resource-depletion mechanism is a working theory, not a tested result. [src: cf_formulation_design] See [[entities/pseudomonas-aeruginosa-pa14]] and [[summaries/cf_formulation_design__REPORT]].
 
 ## Literature Context
 
@@ -19,31 +19,35 @@ The corpus's claims about carbon-source depletion, the 1.5× collective depletio
 
 ## The working theory
 
-The report's working theory is that commensal communities can exclude P. aeruginosa by consuming its carbon sources. These are primarily the amino acids abundant in cystic fibrosis (CF) sputum: proline, histidine, ornithine, glutamate, aspartate and arginine. [src: cf_formulation_design] See [[entities/cystic-fibrosis-sputum]] and [[entities/pseudomonas-aeruginosa-pa14]]. The report hypothesizes that if commensals collectively deplete these substrates faster than the pathogen can use them, its growth becomes resource-limited. [src: cf_formulation_design]
+The report's working theory is that commensal communities can exclude *P. aeruginosa* by consuming its carbon sources, mainly proline, histidine, ornithine, glutamate, aspartate and arginine, which are abundant in cystic fibrosis (CF) sputum. It hypothesizes that if commensals collectively deplete these substrates faster than the pathogen can use them, the pathogen's growth is resource-limited. The report presents its community-level niche coverage model as a way to turn this ecological competition into therapeutic design. [src: cf_formulation_design]
 
-## Why individual superiority fails
+## No single commensal wins
 
-PA14 outgrows the average commensal on every tested substrate in the prebiotic analysis. [src: cf_formulation_design] A related digest says it does so on all 20 tested amino acids plus glucose and lactate, with a selectivity ratio <1.0 for all. [src: discoveries] Commensals beat PA14's maximum growth rate in only 13.8% of substrate comparisons, so PA14 is generally the fastest grower. [src: cf_formulation_design] The growth curves (NB02) show PA14 outgrowing most commensals on its preferred amino acids. [src: cf_formulation_design] The report reads this as showing that catabolic enzyme efficiency, not ribosomal translation rate, drives PA14's advantage. [src: cf_formulation_design] It attributes the advantage to specialized amino acid catabolic enzymes. [src: cf_formulation_design] That attribution is the report's interpretation. No individual commensal outgrows PA14 on any tested substrate. [src: cf_formulation_design]
+PA14 is generally the faster grower. The report finds no individual commensal outgrows PA14 on any tested substrate. PA14 outgrows the average commensal on every tested substrate in the prebiotic analysis. [src: cf_formulation_design] A digest of the same work states that PA14 outgrows the average commensal on all 20 tested amino acids plus glucose and lactate, with selectivity ratio <1.0 for all. [src: discoveries] Commensals beat PA14's maximum growth rate on only 13.8% of substrate comparisons. The report reads this as PA's catabolic enzyme efficiency, not ribosomal translation rate, driving its advantage on amino acids, and attributes it to specialized amino acid catabolic enzymes. It treats the lab growth data, which directly measure competition on the relevant substrates, as ground truth. [src: cf_formulation_design]
 
-## Community-level coverage
+## Community coverage
 
-A 3–5 organism consortium collectively covers 100% of PA14's metabolic niche. The report calls this an emergent community property not predictable from individual organism profiles. [src: cf_formulation_design] The discoveries digest records the same conclusion: exclusion requires community-level coverage by 3+ organisms, not individual superiority. [src: discoveries] The report concludes that exclusion must work through community-level resource depletion rather than individual substrate advantage. [src: cf_formulation_design]
+Individual inferiority does not rule out exclusion. A 3–5 organism consortium collectively covers 100% of PA14's metabolic niche, which the report calls an emergent community property not predictable from individual profiles. The report concludes exclusion must work through community-level resource depletion rather than individual substrate advantage. [src: cf_formulation_design] The digest repeats that this requires 3+ organisms. [src: discoveries] The report presents this as a demonstration of community-level competitive exclusion in which no individual dominates but combinations achieve complete coverage. [src: cf_formulation_design]
 
-Micrococcus luteus is the keystone in the report's formulation design. Adding it at k=3 achieves 100% PA substrate coverage. [src: cf_formulation_design] It grows on 9 of PA14's 11 preferred substrates, including proline, histidine, glutamate, aspartate, arginine and glucose. This drives the jump from 18% to 100% coverage, because it reaches amino acid substrates that N. mucosa and S. salivarius do not cover individually. [src: cf_formulation_design] It has the widest carbon utilization profile among strict-safe candidates and closes every remaining PA substrate gap in one addition. [src: cf_formulation_design] The report argues that 100% coverage neutralizes PA14's fast growth on any single substrate, because all substrates are contested at once. [src: cf_formulation_design]
+*Micrococcus luteus* is the keystone for coverage. Adding it at k=3 achieves 100% PA substrate coverage. It grows on 9 of PA14's 11 preferred substrates, including proline, histidine, glutamate, aspartate, arginine and glucose, and drives the 18% → 100% jump. It has the widest carbon utilization profile among strict-safe candidates. The k=2 formulation reaches only 18% niche coverage. The report argues that full coverage neutralizes PA's fast growth on any single substrate, because all substrates are contested at once. It also argues a 3-organism consortium, each growing at half PA14's rate, still depletes resources 1.5× faster collectively. [src: cf_formulation_design] This is an argument, not a measured depletion.
 
-The report also argues that community biomass matters more than individual growth rate. A 3-organism consortium, each member growing at half PA14's rate, would still deplete resources 1.5× faster collectively. [src: cf_formulation_design] The report presents the niche coverage model as operationalizing ecological competition for therapeutic design against P. aeruginosa in CF, and as a demonstration of community-level exclusion where no individual dominates. [src: cf_formulation_design]
+## Lag and kinetics
 
-## Lag as a counterweight
+Endpoint optical density (OD) shows whether an organism can grow on a substrate, not how fast. The report therefore extracted maximum growth rate, lag time, carrying capacity and area under the curve (AUC) from 676,000 fitted curve points across 32 isolates. These parameters correlate moderately with endpoint OD (r ≈ 0.40) but are not redundant. For the 29 isolates with all three assay types, adding kinetic features to the metabolic overlap model improves prediction to R² = 0.311. [src: cf_formulation_design]
 
-Commensals start growing before PA14 in 43.1% of substrate comparisons, defined as lag advantage > 0. [src: cf_formulation_design] The report suggests that delivering commensals before pathogen exposure, or boosting them first with prebiotics, could exploit this window. [src: cf_formulation_design] It adds that pre-establishing commensals, for example by prebiotic biomass pre-loading, could matter more than raw growth rate. [src: cf_formulation_design] See [[concepts/selective-prebiotics-for-commensal-consortia]].
+Commensals have one edge: they start growing before PA14 in 43.1% of substrate comparisons (lag advantage > 0). The report suggests delivering commensals before pathogen exposure, or boosting them first with prebiotics, could exploit this window. It adds that pre-establishing commensals could matter more than raw growth rate. [src: cf_formulation_design] Both are suggestions, not tests.
 
-## Limits of the measurements
+## Limits and related niche evidence
 
-Endpoint optical density (OD) shows whether an organism can grow on a substrate, not how fast. [src: cf_formulation_design] Kinetic parameters correlate only moderately with endpoint OD (r ≈ 0.40) and are not redundant. [src: cf_formulation_design] For the 29 isolates with all three assay types, adding kinetic features to the metabolic overlap model improves prediction to R² = 0.311. [src: cf_formulation_design] Related limits are in [[concepts/generalizability-limits-of-planktonic-single-strain-inhibition-assays]] and [[concepts/pathogen-metabolic-adaptation-in-the-lung-and-stability-of-competition-targets]]. For formulation design see [[concepts/multi-criterion-design-of-protective-microbiome-formulations]].
+- The k=2 result is a caveat: with only 18% coverage and high per-organism inhibition (84% mean), the report suggests direct antagonism may matter more than niche coverage, a hypothesis for the mouse model. [src: cf_formulation_design] See [[concepts/metabolic-competition-versus-direct-antagonism-in-pathogen-inhibition]].
+- Single-organism laboratory measures leave out field competition, cross-feeding and syntrophy. [src: lab_field_ecology]
+- In an unrelated plant dataset, a PGP–pathogen exclusion C-score analysis was not feasible, because the data held 0 PGP-dominant and 2 pathogen-dominant genera, with 67 dual-nature. [src: plant_microbiome_ecotypes] PGP means plant growth promoting.
+- In the IBD report, *Butyricicoccus pullicaecorum* and *Anaerostipes caccae* are hubs in the pathobiont module, sharing the pathobiont niche. [src: ibd_phage_targeting] The report reads negative *B. nordii* coupling with *M. gnavus* and *F. plautii* as consistent with niche competition for polysaccharide substrates. [src: ibd_phage_targeting] See [[concepts/pathobiont-co-occurrence-modules-versus-cross-feeding-with-commensals]].
+- The nmdc_community_metabolic_ecology report states that community-level amino acid biosynthesis completeness negatively predicts ambient amino acid concentrations, even in noisy cross-study data. [src: nmdc_community_metabolic_ecology] This is community-scale evidence from a different context.
 
 ## Open Directions
 
-- Measure resource depletion directly in co-culture: grow PA14 with the k=3 consortium on single amino acids and test whether the pathogen becomes resource-limited as the depletion argument predicts.
-- Test the lag window experimentally by adding commensals before PA14, with and without prebiotic pre-loading, and compare PA14 yield with simultaneous inoculation.
-- Check the 1.5× collective depletion argument by measuring consumption rates of consortium members rather than inferring them from growth rates.
-- Repeat the coverage and kinetics analysis in CF sputum-like medium and with more PA strains. This would show whether the 100% coverage depends on PA14 and on defined substrates.
+- Measure resource depletion directly in co-culture. Track amino acid concentrations over time in PA14 plus k=2, k=3 and k=5 consortia, to test whether collective depletion outpaces PA14 as the 1.5× argument predicts.
+- Test lag exploitation. Pre-establish the commensals for varied intervals before adding PA14, to test whether the 43.1% lag advantage translates into exclusion.
+- Compare niche coverage against direct antagonism, using k=2 versus k=3 in the proposed mouse model.
+- Repeat coverage in sputum-like medium, since the substrate list comes from CF sputum literature and planktonic lab growth.

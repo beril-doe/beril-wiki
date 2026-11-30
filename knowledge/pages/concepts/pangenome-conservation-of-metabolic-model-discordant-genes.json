@@ -1,38 +1,53 @@
 {
  "sections": {
-  "adp1-evidence": {
+  "caveats": {
+   "claims": {
+    "adp1_deletion_phenotypes:n75": "edit",
+    "adp1_triple_essentiality:n263": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "contrast-dispensability-and-conservation": {
+   "claims": {
+    "adp1_deletion_phenotypes:n43": "edit",
+    "adp1_deletion_phenotypes:n71": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "discordant-genes-and-pangenome-status": {
    "claims": {
     "acinetobacter_adp1_explorer:n108": "edit",
     "adp1_triple_essentiality:n72": "edit",
     "adp1_triple_essentiality:n73": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "lead": {
    "claims": {
+    "adp1_deletion_phenotypes:n43": "edit",
+    "adp1_deletion_phenotypes:n71": "edit",
     "adp1_triple_essentiality:n72": "edit",
     "adp1_triple_essentiality:n73": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "proposed-extension": {
-   "claims": {
-    "adp1_triple_essentiality:n263": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

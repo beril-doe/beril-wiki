@@ -16,11 +16,11 @@ This page covers UMAP, the non-linear dimensionality reduction of embeddings or 
 
 ## Use on AMR profiles
 
-Of 974 species with at least 15 genomes eligible for clustering, 190 (19.5%) form at least 2 distinct AMR ecotypes. This used UMAP + DBSCAN clustering of AMR Jaccard distances. [src: amr_strain_variation] The median silhouette score was 0.620, which the report interprets as good cluster quality. [src: amr_strain_variation] See [[concepts/amr-ecotypes-and-environmental-association]] and [[summaries/amr_strain_variation__REPORT]].
+Of 974 species with at least 15 genomes eligible for clustering, 190 (19.5%) form at least 2 distinct AMR ecotypes. This used UMAP + DBSCAN clustering of AMR Jaccard distances. The median silhouette score was 0.620, which the report interprets as good cluster quality. [src: amr_strain_variation] See [[concepts/amr-ecotypes-and-environmental-association]] and [[summaries/amr_strain_variation__REPORT]].
 
 ## Use on AlphaEarth embeddings
 
-UMAP reduction of the 64-dimensional embeddings to 2D reveals substantial structure. [src: env_embedding_explorer] DBSCAN clustering identified 320 clusters. [src: env_embedding_explorer] See [[entities/alphaearth-environmental-embeddings]], [[concepts/independent-continuous-environment-embeddings-versus-categorical-isolation-source]] and [[summaries/env_embedding_explorer__REPORT]].
+UMAP reduction of the 64-dimensional embeddings to 2D reveals substantial structure. DBSCAN clustering identified 320 clusters. [src: env_embedding_explorer] See [[entities/alphaearth-environmental-embeddings]], [[concepts/independent-continuous-environment-embeddings-versus-categorical-isolation-source]] and [[summaries/env_embedding_explorer__REPORT]].
 
 ## Caveats
 

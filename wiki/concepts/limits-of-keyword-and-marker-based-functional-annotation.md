@@ -1,11 +1,11 @@
 ---
 type: "Concept"
 description: "How keyword scanning, eggNOG OG tiers, and wrong or unavailable KO markers cause missed or spurious functional signals, and how multi-signal detection (PFAM plus motif counting) corrects them."
-sources: ["summaries/bacillota_b_subsurface_accessory__REPORT.md", "summaries/clay_confined_subsurface__REPORT.md", "summaries/discoveries.md", "summaries/gene_function_ecological_agora__REPORT.md", "summaries/lanthanide_methylotrophy_atlas__REPORT.md", "summaries/pgp_pangenome_ecology__REPORT.md", "summaries/pitfalls.md", "summaries/prophage_amr_comobilization__REPORT.md"]
+sources: ["summaries/amr_cofitness_networks__REPORT.md", "summaries/amr_fitness_cost__REPORT.md", "summaries/bacillota_b_subsurface_accessory__REPORT.md", "summaries/clay_confined_subsurface__REPORT.md", "summaries/discoveries.md", "summaries/env_embedding_explorer__REPORT.md", "summaries/gene_function_ecological_agora__REPORT.md", "summaries/lanthanide_methylotrophy_atlas__REPORT.md", "summaries/pathway_capability_dependency__REPORT.md", "summaries/pgp_pangenome_ecology__REPORT.md", "summaries/pitfalls.md", "summaries/plant_microbiome_ecotypes__REPORT.md", "summaries/prophage_amr_comobilization__REPORT.md", "summaries/respiratory_chain_wiring__REPORT.md", "summaries/snipe_defense_system__REPORT.md", "summaries/truly_dark_genes__REPORT.md"]
 ---
 # Limits of keyword and marker-based functional annotation
 
-Keyword scans, generic ortholog labels and mismatched KEGG ortholog (KO) markers each missed real signal or created false signal in the cited projects. [src: bacillota_b_subsurface_accessory, discoveries, pitfalls] Multi-heme cytochrome detection in Bacillota_B was corrected by combining protein-family (PFAM) hits with sequence-motif counting. [src: bacillota_b_subsurface_accessory] Most evidence is from single projects, so the examples are illustrations, not a measured error rate.
+Keyword scans and KEGG ortholog (KO) markers can miss a real functional signal or substitute an unrelated one, and eggNOG orthologous-group (OG) tiers can be too coarse to resolve a lineage. Keyword scans miss signals encoded in gene-family or domain names. Wrong or unavailable KO markers substitute unrelated genes. Some enriched Bacillota_B OGs sit at coarse root level because eggNOG has no Bacillota_B-specific tier. The evidence is a set of project-level caveats and corrections, mostly from single projects. The one worked fix is multi-signal detection, which combines PFAM domains with sequence-motif counting. [src: bacillota_b_subsurface_accessory]
 
 ## Literature Context
 
@@ -15,46 +15,62 @@ The corpus is consistent with this literature in one respect. Curated, family-le
 
 The corpus extends the literature but does not test it. The COG paper does not address keyword scanning of free-text descriptions, KO markers that are absent from KEGG (such as omcS and mtr multi-heme cytochromes), or the lack of a Bacillota_B tier in eggNOG. The corpus findings on these points are novel relative to this candidate, and they rest mostly on single projects. The hub itself says they illustrate failure modes and do not measure an error rate. The Bacillota_B project's corrected iron-reduction rates of 40–56% drew on PFAM hits and CXXCH motif counting. The reusable triple-signal detector that combines curated PFAMs (PF02085, PF22678) with CXXCH counting is a proposal in the report, not an established or validated method. The COG paper's error rate below 0.5% should not be read as support for the corpus's detection methods, and nothing in it is in tension with the corpus.
 
-## Keyword scanning misses signals
+## Keyword scanning misses and misclassifies
 
-A keyword scanner finds only what its pre-registered words anticipate. In the Bacillota_B subsurface analysis, the scanner missed a substantial fraction of anaerobic-niche signals because they are encoded by gene-family or domain names. [src: bacillota_b_subsurface_accessory] The 462-OG (ortholog group) "other_or_unannotated" bucket therefore undercounts real anaerobic-respiration and electron-transfer signal. [src: bacillota_b_subsurface_accessory] It contained COG1977 molybdopterin, DsrEFH and 2-oxoglutarate ferredoxin oxidoreductase. [src: bacillota_b_subsurface_accessory] The report proposes an LLM-based pass over eggNOG `Description` and bakta `product` text to count categories accurately. [src: bacillota_b_subsurface_accessory]
+A pre-registered keyword list misses signals that are encoded in gene-family or domain names. In Bacillota_B enriched OGs, the scanner left a 462-OG "other / unannotated" bucket that held substantial anaerobic-respiration and electron-transfer signal. The missed items included COG1977 molybdopterin, DsrEFH and 2-oxoglutarate ferredoxin oxidoreductase. The report proposes an LLM-based pass over eggNOG Description and bakta product text to count categories more accurately. [src: bacillota_b_subsurface_accessory]
 
-The same failure appears elsewhere. In aromatic_catabolism_network, keyword matching on RAST function descriptions misclassified enzymes with non-obvious names. [src: pitfalls] ACIAD1710, a core pca pathway enzyme, fell into "Other" because the list had "muconate" but not "muconolactone". [src: pitfalls] The recommended fix is to treat keywords as a first pass, validate with co-fitness correlations, and test classifiers against known category members. Co-fitness recovered pcaC (r=0.978 with the Aromatic pathway). [src: pitfalls]
+The same failure appears elsewhere.
+- In aromatic_catabolism_network, ACIAD1710 (4-carboxymuconolactone decarboxylase) was classified "Other". The keyword list had "muconate" but not "muconolactone". [src: pitfalls] Co-fitness analysis recovered pcaC (r=0.978 with the Aromatic pathway). The report advises validating keyword classifiers against known category members. [src: pitfalls]
+- Environment harmonization leaves 17% in "Other", because keyword matching misses site-specific labels and non-English terms. [src: env_embedding_explorer]
+- PGP (plant growth promoting) gene detection that relies on exact gene names (nifH, acdS, pqqC) misses genes annotated only by product description or variant names. [src: pgp_pangenome_ecology]
+- Prophage identification by keyword/Pfam matching may include false positives such as phage-defense systems and miss divergent prophages. [src: prophage_amr_comobilization]
+- A gene-name search for NDH-2 may miss orthologs because annotation varies. [src: respiratory_chain_wiring]
 
-Exact-name matching has the same weakness. The plant-growth-promoting (PGP) analysis matched bakta `gene` annotations to exact names such as nifH, acdS and pqqC. [src: pgp_pangenome_ecology] It misses genes annotated only by product description or with variant names, especially less-characterized PGP genes. [src: pgp_pangenome_ecology] Prophage identification by keyword/Pfam matching on bakta annotations may include false positives such as phage-defense systems and miss divergent prophages. [src: prophage_amr_comobilization]
+A keyword tier can still hold up. Tier 1 bakta_amr genes (N=110) and Tier 2 keyword-annotated genes (N=691) had indistinguishable fitness distributions (KS p = 0.17). That result shows the keyword expansion did not dilute or bias the signal in that case. [src: amr_fitness_cost]
 
-Gene name alone can also be the weaker signal. For Psl detection, KOs K20997–K21005 in eggnog_mapper_annotations gave ~95% prevalence, against <1% by gene name alone. [src: pitfalls]
+## Sparse or coarse annotation tiers
 
-## Coarse or wrong ortholog labels
+Gene-name matching can be far less sensitive than orthology-based calls. For Psl detection, KOs K20997–K21005 in eggnog_mapper_annotations gave ~95% prevalence versus <1% by gene name alone. [src: pitfalls]
 
-Generic or stale labels cause false positives. K02030 is the generic amino acid ABC (ATP-binding cassette) transporter substrate-binding protein family. [src: discoveries] Filtering eggNOG by it returns 46,369 hits across nearly every phylum, almost none of them xoxJ. [src: discoveries] The specific bakta product call for XoxJ matches just 61 genomes. [src: discoveries] The guidance is to use bakta product or eggNOG Preferred_name='xoxJ', and never K02030 as a proxy. [src: discoveries] The lanthanide atlas reached the same conclusion in its marker calibration. [src: lanthanide_methylotrophy_atlas] In its hit-bearing genome matrix, xoxJ has 41 genomes called by both sources, 46,369 by eggNOG only and 20 by bakta only, and the atlas trusts bakta only because K02030 is non-specific. [src: lanthanide_methylotrophy_atlas]
+Missing or incorrect KEGG annotations can underestimate genes per pathway. [src: pathway_capability_dependency] eggNOG Pfam annotations may miss divergent SNIPE homologues, and no gene cluster held both DUF4041 and canonical GIY-YIG (PF01541). [src: snipe_defense_system]
 
-eggNOG tiers can be too coarse. Some enriched Bacillota_B OGs sit at root level. eggNOG has no Bacillota_B tier, because Bacillota_B is defined by GTDB while eggNOG uses NCBI taxonomy. [src: bacillota_b_subsurface_accessory]
+Coarse tiers limit resolution. Some enriched Bacillota_B OGs sit at root level. eggNOG has no Bacillota_B-specific tier, because Bacillota_B is GTDB-defined while eggNOG uses NCBI taxonomy. [src: bacillota_b_subsurface_accessory]
 
-Class definitions fail in a similar way. A description-matched neg_ribosomal class was dominated by clade-restricted accessory proteins and false matches, not universal ribosomal proteins. [src: gene_function_ecological_agora] Description-based detection that was mostly clean at UniRef50 did not survive KO aggregation, because the 50% majority-vote threshold admits accessory members. [src: gene_function_ecological_agora] The strict ribosomal KO range K02860-K02899 + K02950-K02998 is a pre-2000 KEGG-numbering approximation that mixes universal and accessory variants. [src: gene_function_ecological_agora] It is bimodal, with q25=0.11 and median=18.83 on Sankoff/n_present. [src: gene_function_ecological_agora]
+Some genes resist annotation altogether. Only 4.0% of truly dark genes have Pfam hits and only 4.6% have KEGG KOs. eggNOG-mapper gives partial signal for 43.5% of truly dark clusters, but 55.4% of COG (clusters of orthologous groups) assignments are category S, function unknown. [src: truly_dark_genes]
+
+Annotation coverage also matters for cofitness. One report concludes that genome-wide cofitness analyses need high-coverage, uniformly computed annotations, and that InterProScan on pangenome cluster representatives provides them. [src: amr_cofitness_networks] See also [[concepts/annotation-coverage-and-resolution-in-genome-wide-cofitness-analysis]].
 
 ## Wrong or unavailable KO markers
 
-The clay_confined_subsurface project used K07811, K17324 and K17323 as iron-reduction (IR) markers. [src: bacillota_b_subsurface_accessory] They are TMAO reductase, glycerol ABC transport ATP-binding protein and glycerol ABC permease. [src: clay_confined_subsurface] Their thresholds were 1336.87, 363.93 and 318.27. [src: bacillota_b_subsurface_accessory] KEGG has no canonical KO for Geobacter omcS or the Shewanella mtr multi-heme outer-surface cytochromes, so unrelated genes were substituted. [src: bacillota_b_subsurface_accessory, clay_confined_subsurface] The report attributes the clay "Mitzscherling rock-attached signature in shallow clay" to mismatched gene IDs plus an eggNOG-mapper threshold that filters sequence similarity, not KO identity. [src: bacillota_b_subsurface_accessory] A sister project independently flagged the same issue for omcS, mtrCAB and MGE-borne resistance cassettes. [src: clay_confined_subsurface] See [[concepts/reliability-of-kegg-ortholog-markers-for-multi-heme-cytochrome-iron-reduction]].
+The clay_confined_subsurface project used K07811, K17324 and K17323 as iron-reduction markers. These KOs encode TMAO reductase, glycerol ABC (ATP-binding cassette) ATP-binding protein and glycerol ABC permease. KEGG has no canonical KO for Geobacter omcS or the Shewanella mtr multi-heme outer-surface cytochromes, so the analysis substituted unrelated genes. [src: bacillota_b_subsurface_accessory, clay_confined_subsurface] A sister project independently flagged this as systematic: KEGG-based marker mining for niche genes without canonical KOs silently substitutes unrelated functions. [src: clay_confined_subsurface]
 
-## Multi-signal correction
+The Bacillota_B report attributes the clay project's "Mitzscherling rock-attached signature in shallow clay" to this artefact. Mismatched gene IDs combined with an eggNOG-mapper threshold that filters sequence similarity, not KO identity, produced it. [src: bacillota_b_subsurface_accessory] See [[concepts/reliability-of-kegg-ortholog-markers-for-multi-heme-cytochrome-iron-reduction]].
 
-Multi-heme cytochrome PFAMs are sparse in Bacillota_B, with only ~6 clusters across the four PFAMs. [src: bacillota_b_subsurface_accessory] The per-PFAM counts were:
+KO K02030 is a second case. It is the generic amino acid ABC transporter substrate-binding protein family. Filtering eggNOG for it returns 46,369 hits across nearly every phylum, almost none of them xoxJ. The specific bakta product call matches just 61 genomes. [src: discoveries] The lanthanide atlas found 41 genomes called by both sources, 46,369 by eggNOG only and 20 by bakta only, and it trusts bakta only. [src: lanthanide_methylotrophy_atlas] The discoveries digest says to use bakta product or eggNOG Preferred_name='xoxJ' and never K02030. [src: discoveries]
 
-| PFAM | Name | Hits | Clusters |
-|---|---|---|---|
-| PF02085.21 | Cytochrom_CIII | 4 | 4 [src: bacillota_b_subsurface_accessory] |
-| PF00034.26 | Cytochrom_C | 1 | 1 [src: bacillota_b_subsurface_accessory] |
-| PF13442.11 | Cytochrome_CBB3 | 1 | 1 [src: bacillota_b_subsurface_accessory] |
-| PF22678.1 | Cytochrom_c_NrfB-like | 1 | 1 [src: bacillota_b_subsurface_accessory] |
-| PF14537 | Cytochrom_NNT | 0 | 0 [src: bacillota_b_subsurface_accessory] |
+Labels can fail too. eggNOG Preferred_name='lanM' returned 505 false positives in unrelated gut Bacillota. The report suggests the seed-ortholog labelling is stale or propagated from a misannotation. [src: lanthanide_methylotrophy_atlas]
 
-PF14537 was confirmed silently absent, a documented plant_microbiome_ecotypes pitfall. [src: bacillota_b_subsurface_accessory] CXXCH motif counting on gene_cluster.faa_sequence carried most of the IR signal, so the corrected IR rates (40–56%) are far higher than PFAM-only detection would give. [src: bacillota_b_subsurface_accessory] The report proposes triple-signal detection, combining curated PFAMs (PF02085, PF22678) with CXXCH counting, as a reusable KBase Data Lakehouse method when KO assignment is unreliable. [src: bacillota_b_subsurface_accessory] It says the method applies across the pangenome for iron-reduction or extracellular-electron-transfer questions. [src: bacillota_b_subsurface_accessory] See [[entities/multi-heme-cytochrome-detector]].
+Ribosomal classes show the same problem. The description-matched neg_ribosomal class in NB09b was dominated by clade-restricted accessory proteins and false matches. NB09c kept its Pfam-accession positive controls unchanged, as more specific than description matching. The strict KO range K02860-K02899 + K02950-K02998 is a pre-2000 numbering approximation that mixes universal and accessory r-proteins, so 3 ribosomal_strict pairs still fail. Its neg_ribosomal_strict class had n 83 and median Sankoff/n_present 18.83 (q25=0.11, q75=23.13, bimodal). Description-match class detection that was mostly clean at UniRef50 did not survive KO aggregation, because the 50% majority-vote threshold admits accessory members. The report recommends KEGG's modern bacterial r-protein KO list, or relying on tRNA-synth and RNAP (RNA polymerase) core only. [src: gene_function_ecological_agora]
+
+## Multi-signal detection as a correction
+
+A Pfam audit shows what a second signal can recover. Pfam LIKE recovery added 4,217 species that gained at least one marker InterProScan had missed (2,872 nitrogen fixation, 1,082 CWDE (cell wall degrading enzyme) pectinase, 811 CWDE cellulase). The gene-name keyword fallback in Phase 1 NB02 was unaffected by that audit. [src: plant_microbiome_ecotypes]
+
+For multi-heme cytochromes the Bacillota_B report proposes triple-signal detection. It combines curated PFAMs (PF02085, PF22678) with CXXCH heme-motif counting on gene_cluster.faa_sequence, for use when KEGG KO assignment is unreliable. The report says the pattern applies across the pangenome for iron-reduction or extracellular-electron-transfer questions. [src: bacillota_b_subsurface_accessory] See [[entities/multi-heme-cytochrome-detector]].
+
+Within Bacillota_B the cytochrome PFAMs are sparse, with only ~6 clusters across all four PFAMs. [src: bacillota_b_subsurface_accessory] The list gives hits and clusters per PFAM.
+- PF02085.21 (Cytochrom_CIII): 4 hits, 4 clusters. [src: bacillota_b_subsurface_accessory]
+- PF00034.26 (Cytochrom_C): 1 hit, 1 cluster. [src: bacillota_b_subsurface_accessory]
+- PF13442.11 (Cytochrome_CBB3): 1 hit, 1 cluster. [src: bacillota_b_subsurface_accessory]
+- PF22678.1 (Cytochrom_c_NrfB-like): 1 hit, 1 cluster. [src: bacillota_b_subsurface_accessory]
+- PF14537 (Cytochrom_NNT): 0 hits, 0 clusters. [src: bacillota_b_subsurface_accessory]
+
+PF14537 is silently absent, matching the documented plant_microbiome_ecotypes pitfall. CXXCH motif counting carried most of the NB06 iron-reduction (IR) signal, so the corrected IR rates (40–56%) are far higher than PFAM-only detection would yield. [src: bacillota_b_subsurface_accessory]
 
 ## Open Directions
 
-- Run the proposed LLM pass over eggNOG Description and bakta product text for the 462-OG bucket. Compare category counts with the keyword scan to measure the undercount.
-- Rerun the clay project's iron-reduction comparison with PFAM plus CXXCH detection. This would test whether the shallow-clay rock-attached signature survives.
-- Audit other KO-based markers for generic-family KOs like K02030. Compare each against bakta product calls.
-- Replace the ribosomal KO range with a curated universal r-protein list. Check whether the bimodality disappears.
-- Compare gene-name-only PGP detection against product-description matching to quantify the missed genes.
+- Run the proposed LLM pass over eggNOG Description and bakta product text for the 462-OG "other / unannotated" Bacillota_B bucket. Recount categories against the keyword scan to measure the undercount.
+- Re-run the clay_confined_subsurface iron-reduction comparison with PFAM plus CXXCH detection in place of K07811, K17324 and K17323. This would test whether the rock-attached signature survives.
+- Rebuild the ribosomal housekeeping class from KEGG's modern bacterial r-protein KO list. Check whether the bimodal Sankoff/n_present distribution disappears.
+- Audit other generic KOs for specificity, as was done for K02030, by comparing KO hit counts with bakta product matches.
+- Check which PFAMs in other marker panels are silently absent, as PF14537 is, before relying on PFAM-only detection.

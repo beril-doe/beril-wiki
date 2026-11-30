@@ -13,9 +13,9 @@
     "berdl_data_atlas:n8": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -27,6 +27,8 @@
     "berdl_data_atlas:n90": "edit",
     "berdl_data_atlas:n91": "edit",
     "berdl_data_atlas:n92": "edit",
+    "berdl_data_atlas:n93": "edit",
+    "berdl_data_atlas:n94": "edit",
     "berdl_data_atlas:n95": "edit",
     "berdl_data_atlas:n96": "edit",
     "berdl_data_atlas:n97": "edit",
@@ -34,12 +36,13 @@
     "pitfalls:n550": "edit",
     "pitfalls:n551": "edit",
     "pitfalls:n552": "edit",
-    "pitfalls:n553": "edit"
+    "pitfalls:n553": "edit",
+    "pitfalls:n608": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -48,25 +51,43 @@
     "berdl_data_atlas:n146": "edit",
     "berdl_data_atlas:n176": "edit",
     "berdl_data_atlas:n184": "edit",
-    "berdl_data_atlas:n185": "edit",
-    "pitfalls:n608": "edit"
+    "berdl_data_atlas:n185": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "lead": {
    "claims": {
     "berdl_data_atlas:n176": "edit",
-    "berdl_data_atlas:n28": "edit"
+    "berdl_data_atlas:n184": "edit",
+    "berdl_data_atlas:n28": "edit",
+    "pitfalls:n549": "edit",
+    "pitfalls:n550": "edit",
+    "pitfalls:n551": "edit",
+    "pitfalls:n552": "edit",
+    "pitfalls:n553": "edit",
+    "pitfalls:n572": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "link-to-literature-coverage": {
+   "claims": {
+    "paperblast_explorer:n104": "edit",
+    "paperblast_explorer:n109": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -76,14 +97,13 @@
     "berdl_data_atlas:n105": "edit",
     "berdl_data_atlas:n106": "edit",
     "berdl_data_atlas:n107": "edit",
-    "berdl_data_atlas:n123": "edit",
     "berdl_data_atlas:n6": "edit",
     "pitfalls:n572": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -99,9 +119,9 @@
     "berdl_data_atlas:n99": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -124,21 +144,22 @@
     "berdl_data_atlas:n5": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "viruses": {
    "claims": {
     "berdl_data_atlas:n121": "edit",
-    "berdl_data_atlas:n122": "edit"
+    "berdl_data_atlas:n122": "edit",
+    "berdl_data_atlas:n123": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

@@ -5,7 +5,7 @@ sources: ["summaries/euk_in_prok_correlates__REPORT.md"]
 ---
 # Sources and prevalence of eukaryotic contamination in prokaryote-targeted metagenomes
 
-This page covers eukaryotic contamination in prokaryote-targeted metagenomes. In the NMDC runs, eukaryotic reads are common (77% of runs carry detectable amounts) and come mostly from photosynthetic plastid DNA rather than animal hosts. [src: euk_in_prok_correlates] The amount and source differ by sample matrix. [src: euk_in_prok_correlates] The evidence comes from one report ([[summaries/euk_in_prok_correlates__REPORT]]). Its depth result is only suggestive. [src: euk_in_prok_correlates]
+This page covers eukaryotic contamination in prokaryote-targeted metagenomes. In the NMDC runs, eukaryotic reads are common (77% of runs carry detectable amounts) and come mostly from photosynthetic plastid DNA rather than animal hosts. The amount and source differ by sample matrix. The evidence comes from one report ([[summaries/euk_in_prok_correlates__REPORT]]). Its depth result is only suggestive. [src: euk_in_prok_correlates]
 
 ## Literature Context
 
@@ -19,11 +19,11 @@ The corpus does fit one general theme in the literature. Biomass and what is phy
 
 ## How common eukaryotic reads are
 
-Detectable eukaryotic reads occur in 77% of runs. [src: euk_in_prok_correlates] The median eukaryotic fraction is 2.7% and the mean is 13.3%. [src: euk_in_prok_correlates] The distribution is strongly zero-inflated, since 23% of runs have no detectable eukaryotic reads. [src: euk_in_prok_correlates] It also has a long upper tail: 20% of runs exceed 20% eukaryotic reads. [src: euk_in_prok_correlates] Put another way, one run in five exceeds 20% eukaryotic abundance. [src: euk_in_prok_correlates]
+Detectable eukaryotic reads occur in 77% of runs. The median eukaryotic fraction is 2.7% and the mean is 13.3%. The distribution is strongly zero-inflated, since 23% of runs have no detectable eukaryotic reads. It also has a long upper tail: 20% of runs exceed 20% eukaryotic reads. Put another way, one run in five exceeds 20% eukaryotic abundance. [src: euk_in_prok_correlates]
 
 ## Plastid versus non-plastid sources
 
-Among runs with detectable eukaryotic reads, plastid DNA (deoxyribonucleic acid from plant or algal chloroplasts) makes up a median 100% of the eukaryotic signal. [src: euk_in_prok_correlates] The report concludes that photosynthetic DNA, not animal-host DNA, dominates eukaryotic contamination in this largely environmental collection. [src: euk_in_prok_correlates] It interprets the contamination as co-sampled photosynthetic environmental DNA rather than laboratory or animal-host contamination. [src: euk_in_prok_correlates]
+Among runs with detectable eukaryotic reads, plastid DNA (deoxyribonucleic acid from plant or algal chloroplasts) makes up a median 100% of the eukaryotic signal. The report concludes that photosynthetic DNA, not animal-host DNA, dominates eukaryotic contamination in this largely environmental collection. It interprets the contamination as co-sampled photosynthetic environmental DNA rather than laboratory or animal-host contamination. [src: euk_in_prok_correlates]
 
 ## Differences by sample matrix
 
@@ -35,11 +35,11 @@ The plastid share and the likely source differ by matrix. [src: euk_in_prok_corr
 | Plants (roots) | 100% | 0.03 | non-plastid root-associated fungi/protists [src: euk_in_prok_correlates] |
 | Terrestrial ([[entities/soil]]) | 55.7% | 0.43 | mixed plant plastid and soil fungi/protists [src: euk_in_prok_correlates] |
 
-The report names algal chloroplasts in freshwater, plant chloroplasts and soil fungi in terrestrial samples, and root-associated fungi/protists in plant samples as the sources. [src: euk_in_prok_correlates] It reads the magnitude as set upstream at collection. In its view, what is physically in the sample and how much microbial biomass dilutes it set the magnitude. [src: euk_in_prok_correlates] This fits its finding that sequencing platform and read depth have almost no effect once environment is considered. [src: euk_in_prok_correlates] The report has not yet tested whether the algal-plastid versus root-fungal split holds within batch-controlled aquatic and plant-associated cohorts. [src: euk_in_prok_correlates]
+The report names algal chloroplasts in freshwater, plant chloroplasts and soil fungi in terrestrial samples, and root-associated fungi/protists in plant samples as the sources. It reads the magnitude as set upstream at collection. In its view, what is physically in the sample and how much microbial biomass dilutes it set the magnitude. This fits its finding that sequencing platform and read depth have almost no effect once environment is considered. The report has not yet tested whether the algal-plastid versus root-fungal split holds within batch-controlled aquatic and plant-associated cohorts. [src: euk_in_prok_correlates]
 
 ## Depth association
 
-Across studies, measured depth correlates negatively with eukaryotic fraction (Spearman ρ = −0.29, p=5.2×10⁻⁷, n=292 runs with measured depth; see [[entities/spearman-rank-correlation]]). Shallower samples carry more eukaryotic DNA. [src: euk_in_prok_correlates] This is suggestive only. It is not batch-controlled, the measured-depth runs come from a handful of non-soil studies, and the dominant NEON soil study records no depth. [src: euk_in_prok_correlates]
+Across studies, measured depth correlates negatively with eukaryotic fraction (Spearman ρ = −0.29, p=5.2×10⁻⁷, n=292 runs with measured depth; see [[entities/spearman-rank-correlation]]). Shallower samples carry more eukaryotic DNA. This is suggestive only. It is not batch-controlled, the measured-depth runs come from a handful of non-soil studies, and the dominant NEON soil study records no depth. [src: euk_in_prok_correlates]
 
 ## Open Directions
 

@@ -19,11 +19,11 @@ Alternative NADH dehydrogenase NDH-2 (type II NADH dehydrogenase) is a non-proto
 
 ## Expression and flux modelling in ADP1
 
-Under standard growth conditions, NDH-2 protein expression is 27.0 (59th percentile). The report states that it is not repressed but constitutively co-expressed with Complex I. [src: respiratory_chain_wiring] Flux balance analysis (FBA) predicts zero flux through NDH-2 on all standard carbon sources, routing all NADH through Complex I. [src: respiratory_chain_wiring] The report describes Complex I as the high-capacity primary system and NDH-2 as a low-capacity backup. It calls this consistent with Lencina et al. (2018), who showed NDH-2 can be the sole NADH dehydrogenase in some organisms (*S. agalactiae*). [src: respiratory_chain_wiring] See [[entities/flux-balance-analysis]].
+Under standard growth conditions, NDH-2 protein expression is 27.0 (59th percentile). The report states that it is not repressed but constitutively co-expressed with Complex I. Flux balance analysis (FBA) predicts zero flux through NDH-2 on all standard carbon sources, routing all NADH through Complex I. The report describes Complex I as the high-capacity primary system and NDH-2 as a low-capacity backup. It calls this consistent with Lencina et al. (2018), who showed NDH-2 can be the sole NADH dehydrogenase in some organisms (*S. agalactiae*). [src: respiratory_chain_wiring] See [[entities/flux-balance-analysis]].
 
 ## Proposed compensation for Complex I
 
-The aromatic catabolism report proposes that ADP1's apparent quinate-specificity of Complex I likely reflects NDH-2 compensating on simpler substrates. [src: aromatic_catabolism_network] Its cross-species data show Complex I is dispensable on glucose and lactate, where NDH-2 suffices. Complex I is essential on substrates that generate high TCA (tricarboxylic acid) cycle flux: aromatics, acetate and succinate. [src: aromatic_catabolism_network] The respiratory wiring report suggests NDH-2 partially compensates on lactate, because Complex I has only a mild growth effect (0.77) there. [src: respiratory_chain_wiring] ADP1 NDH-2 is predicted to be a backup for glucose, but it has no growth data. [src: discoveries]
+The aromatic catabolism report proposes that ADP1's apparent quinate-specificity of Complex I likely reflects NDH-2 compensating on simpler substrates. Its cross-species data show Complex I is dispensable on glucose and lactate, where NDH-2 suffices. Complex I is essential on substrates that generate high TCA (tricarboxylic acid) cycle flux: aromatics, acetate and succinate. [src: aromatic_catabolism_network] The respiratory wiring report suggests NDH-2 partially compensates on lactate, because Complex I has only a mild growth effect (0.77) there. [src: respiratory_chain_wiring] ADP1 NDH-2 is predicted to be a backup for glucose, but it has no growth data. [src: discoveries]
 
 The aromatic catabolism report proposes a direct test: search the ADP1 genome for NDH-2 genes and, if present, compare their deletion phenotypes on quinate and glucose. This would show whether NDH-2 compensates for Complex I on non-aromatic substrates. [src: aromatic_catabolism_network]
 
@@ -36,4 +36,4 @@ The aromatic catabolism report proposes a direct test: search the ADP1 genome fo
 - Construct an NDH-2 deletion, since the gene is missing from the deletion collection. Then measure growth on quinate, glucose and lactate.
 - Repeat the cross-species test with validated NDH-2 calls and more organisms, to see whether the reversed result holds.
 
-See also [[concepts/ndh-2-compensation-for-complex-i-loss-across-species]] and [[concepts/substrate-dependent-complex-i-requirement-and-ndh-2-compensation]].
+See also [[concepts/substrate-dependent-complex-i-requirement-and-ndh-2-compensation]] and [[concepts/substrate-dependent-complex-i-requirement-and-ndh-2-compensation]].

@@ -12,7 +12,7 @@ This page summarises the project Fitness Modules x Pangenome Conservation. It as
 
 ### Module genes skew core
 
-Genes in ICA modules are described as co-regulated functional units that skew toward the conserved core genome. [src: module_conservation] Module genes are 86.0% core versus 81.5% of all genes, a difference of +4.5 percentage points. [src: module_conservation] The enrichment is reported as OR (odds ratio)=1.46, p=1.6e-87. [src: module_conservation] The median module is 93.4% core. [src: module_conservation] The report reads this as extending the idea of "core" from individual genes to functionally coherent regulatory units. [src: module_conservation]
+Genes in ICA modules are described as co-regulated functional units that skew toward the conserved core genome. Module genes are 86.0% core versus 81.5% of all genes, a difference of +4.5 percentage points. The enrichment is reported as OR (odds ratio)=1.46, p=1.6e-87. The median module is 93.4% core. The report reads this as extending the idea of "core" from individual genes to functionally coherent regulatory units. [src: module_conservation]
 
 ### Module classes
 
@@ -26,19 +26,19 @@ Of 974 modules with >=3 mapped genes [src: module_conservation]:
 
 ### Family breadth does not predict conservation
 
-Module families spanning more organisms do not have higher core fractions (Spearman rho=-0.01, p=0.914). [src: module_conservation] Families are nearly all core regardless of how many organisms they span. [src: module_conservation] The report attributes the missing gradient to a high core baseline of ~82%. [src: module_conservation] It also suggests that conservation is a property of individual genes, not of the cross-organism scope of their regulatory module. [src: module_conservation]
+Module families spanning more organisms do not have higher core fractions (Spearman rho=-0.01, p=0.914). Families are nearly all core regardless of how many organisms they span. The report attributes the missing gradient to a high core baseline of ~82%. It also suggests that conservation is a property of individual genes, not of the cross-organism scope of their regulatory module. [src: module_conservation]
 
 ### Accessory families
 
-The analysis finds 38 families with <50% core genes. The report describes them as co-regulated accessory gene modules conserved across organisms. [src: module_conservation] It hypothesizes that they may be horizontally transferred functional units or niche-specific operons. [src: module_conservation]
+The analysis finds 38 families with <50% core genes. The report describes them as co-regulated accessory gene modules conserved across organisms. It hypothesizes that they may be horizontally transferred functional units or niche-specific operons. [src: module_conservation]
 
 ### No essential genes in modules
 
-No essential genes appear in any module. [src: module_conservation] ICA captures only non-essential genes with transposon insertions and measurable fitness variation. Essential genes are invisible to it because they have no fitness data. [src: module_conservation]
+No essential genes appear in any module. ICA captures only non-essential genes with transposon insertions and measurable fitness variation. Essential genes are invisible to it because they have no fitness data. [src: module_conservation]
 
 ## Data and Methods
 
-The source modules are 1,116 co-regulated ICA modules across 32 organisms. [src: module_conservation] The analysis also used cross-organism module families, a pangenome link table for gene-to-cluster conservation, and an essential-genes classification. [src: module_conservation] Upstream module membership uses |Pearson r| >= 0.3 with at most 50 genes per module. [src: module_conservation] The report credits Price et al. (2018) with the Fitness Browser data and the ICA approach. [src: module_conservation] It cites Saelens et al. (2018) as showing that ICA outperforms other decomposition methods for microbial expression data. [src: module_conservation] It cites Vernikos et al. (2015) for core and accessory genome definitions. [src: module_conservation] See also [[entities/independent-component-analysis-fitness-modules]] and [[entities/fitness-browser]].
+The source modules are 1,116 co-regulated ICA modules across 32 organisms. The analysis also used cross-organism module families, a pangenome link table for gene-to-cluster conservation, and an essential-genes classification. Upstream module membership uses |Pearson r| >= 0.3 with at most 50 genes per module. The report credits Price et al. (2018) with the Fitness Browser data and the ICA approach. It cites Saelens et al. (2018) as showing that ICA outperforms other decomposition methods for microbial expression data. It cites Vernikos et al. (2015) for core and accessory genome definitions. [src: module_conservation] See also [[entities/independent-component-analysis-fitness-modules]] and [[entities/fitness-browser]].
 
 ## Caveats and Open Work
 
@@ -50,6 +50,6 @@ The source modules are 1,116 co-regulated ICA modules across 32 organisms. [src:
 
 ## Slots Into
 
-- [[concepts/conservation-of-cofitness-modules-in-the-core-genome]]: modules are 86.0% core versus 81.5% baseline, and the median module is 93.4% core. [src: module_conservation]
+- [[concepts/conservation-of-cofitness-modules-across-genomes-and-organisms]]: modules are 86.0% core versus 81.5% baseline, and the median module is 93.4% core. [src: module_conservation]
 - [[concepts/conservation-of-cofitness-modules-across-genomes-and-organisms]]: family breadth does not track core fraction (rho=-0.01). [src: module_conservation]
 - [[concepts/limits-of-transposon-based-essentiality-calls]]: essential genes are absent from ICA modules. [src: module_conservation]

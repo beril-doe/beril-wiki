@@ -1,30 +1,63 @@
 {
  "sections": {
-  "dark-does-not-mean-unknown": {
+  "dark-means-unlinked-not-unknown": {
    "claims": {
+    "annotation_gap_discovery:n89": "edit",
     "enigma_carbon_census_1:n216": "edit",
     "enigma_carbon_census_1:n217": "edit",
     "enigma_carbon_census_1:n6": "edit",
     "enigma_carbon_census_1:n7": "edit",
-    "enigma_carbon_census_1:n8": "edit"
+    "enigma_carbon_census_1:n8": "edit",
+    "paperblast_explorer:n110": "edit",
+    "pseudomonas_carbon_ecology:n102": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "how-dark-is-the-census": {
+  "how-dark-the-census-is": {
    "claims": {
     "enigma_carbon_census_1:n148": "edit",
-    "enigma_carbon_census_1:n235": "edit",
-    "enigma_carbon_census_1:n5": "edit"
+    "enigma_carbon_census_1:n186": "edit",
+    "enigma_carbon_census_1:n198": "edit",
+    "enigma_carbon_census_1:n235": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "enigma_carbon_census_1:n148": "edit",
+    "enigma_carbon_census_1:n199": "edit",
+    "enigma_carbon_census_1:n215": "edit",
+    "enigma_carbon_census_1:n5": "edit",
+    "enigma_carbon_census_1:n6": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "linking-depends-on-identifiers-and-scope": {
+   "claims": {
+    "acinetobacter_adp1_explorer:n13": "edit",
+    "annotation_gap_discovery:n87": "edit",
+    "fw300_metabolic_consistency:n47": "edit",
+    "webofmicrobes_explorer:n40": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -35,12 +68,12 @@
     "enigma_carbon_census_1:n276": "edit",
     "enigma_carbon_census_1:n277": "edit",
     "enigma_carbon_census_1:n278": "edit",
-    "enigma_carbon_census_1:n8": "edit"
+    "enigma_carbon_census_1:n72": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -56,12 +89,13 @@
     "enigma_carbon_census_1:n146": "edit",
     "enigma_carbon_census_1:n149": "edit",
     "enigma_carbon_census_1:n15": "edit",
+    "enigma_carbon_census_1:n183": "edit",
     "enigma_carbon_census_1:n242": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

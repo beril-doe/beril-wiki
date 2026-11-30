@@ -2,82 +2,116 @@
  "sections": {
   "caveats": {
    "claims": {
-    "conservation_fitness_synthesis:n28": "edit",
     "conservation_fitness_synthesis:n30": "edit",
     "core_gene_tradeoffs:n20": "edit",
     "core_gene_tradeoffs:n21": "edit",
     "core_gene_tradeoffs:n23": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "condition-specific-effects": {
+  "core-genes-show-more-deletion-benefit-than-accessory-genes": {
    "claims": {
-    "conservation_fitness_synthesis:n6": "edit",
-    "core_gene_tradeoffs:n12": "edit",
-    "fitness_effects_conservation:n23": "edit",
-    "fitness_effects_conservation:n26": "edit",
-    "fitness_effects_conservation:n27": "edit"
+    "costly_dispensable_genes:n25": "edit",
+    "discoveries:n440": "edit",
+    "discoveries:n441": "edit",
+    "discoveries:n453": "edit",
+    "fitness_effects_conservation:n19": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "lead": {
    "claims": {
-    "conservation_fitness_synthesis:n28": "edit",
-    "conservation_fitness_synthesis:n6": "edit",
     "conservation_fitness_synthesis:n7": "edit",
-    "core_gene_tradeoffs:n5": "edit",
-    "core_gene_tradeoffs:n6": "edit",
-    "fitness_effects_conservation:n23": "edit",
-    "fitness_effects_conservation:n28": "edit"
+    "core_gene_tradeoffs:n20": "edit",
+    "core_gene_tradeoffs:n23": "edit",
+    "core_gene_tradeoffs:n4": "edit",
+    "core_gene_tradeoffs:n5": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "proposed-explanations": {
    "claims": {
     "core_gene_tradeoffs:n6": "edit",
-    "discoveries:n441": "edit",
     "discoveries:n453": "edit",
     "fitness_effects_conservation:n20": "edit",
     "fitness_effects_conservation:n24": "edit",
     "fitness_effects_conservation:n28": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "trade-off-genes-are-enriched-in-the-core-genome": {
+  "related-cases": {
    "claims": {
+    "amr_cofitness_networks:n61": "edit",
+    "amr_fitness_cost:n1": "edit",
+    "amr_fitness_cost:n10": "edit",
+    "counter_ion_effects:n152": "edit",
+    "field_vs_lab_fitness:n19": "edit",
+    "field_vs_lab_fitness:n20": "edit",
+    "metal_fitness_atlas:n103": "edit",
+    "metal_fitness_atlas:n2": "edit",
+    "metal_fitness_atlas:n92": "edit",
+    "pathway_capability_dependency:n151": "edit",
+    "pathway_capability_dependency:n21": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "tensions": {
+   "claims": {
+    "amr_pangenome_atlas:n94": "edit",
+    "conservation_fitness_synthesis:n28": "edit",
+    "discoveries:n453": "edit",
+    "fitness_effects_conservation:n19": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "trade-off-genes-and-core-enrichment": {
+   "claims": {
+    "conservation_fitness_synthesis:n6": "edit",
     "conservation_fitness_synthesis:n7": "edit",
+    "core_gene_tradeoffs:n12": "edit",
     "core_gene_tradeoffs:n4": "edit",
     "core_gene_tradeoffs:n5": "edit",
-    "discoveries:n440": "edit",
     "discoveries:n451": "edit",
     "discoveries:n452": "edit",
-    "fitness_effects_conservation:n19": "edit",
+    "fitness_effects_conservation:n23": "edit",
+    "fitness_effects_conservation:n26": "edit",
+    "fitness_effects_conservation:n27": "edit",
     "fitness_effects_conservation:n30": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

@@ -1,82 +1,93 @@
 {
  "sections": {
-  "co-fitness-strength": {
-   "claims": {
-    "cofitness_coinheritance:n26": "edit",
-    "cofitness_coinheritance:n27": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
   "lead": {
    "claims": {
     "cofitness_coinheritance:n0": "edit",
     "cofitness_coinheritance:n67": "edit",
-    "cofitness_coinheritance:n68": "edit"
+    "cofitness_coinheritance:n68": "edit",
+    "cofitness_coinheritance:n73": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "link-to-module-level-work": {
+  "near-clonal-species-with-accessory-variation": {
    "claims": {
-    "pathway_capability_dependency:n145": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "overall-signal": {
-   "claims": {
-    "cofitness_coinheritance:n1": "edit",
-    "cofitness_coinheritance:n17": "edit",
-    "cofitness_coinheritance:n2": "edit",
-    "cofitness_coinheritance:n3": "edit",
-    "cofitness_coinheritance:n49": "edit",
-    "cofitness_coinheritance:n50": "edit",
-    "cofitness_coinheritance:n68": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "per-organism-effect-sizes": {
-   "claims": {
-    "cofitness_coinheritance:n10": "edit",
-    "cofitness_coinheritance:n11": "edit",
-    "cofitness_coinheritance:n12": "edit",
     "cofitness_coinheritance:n13": "edit",
-    "cofitness_coinheritance:n15": "edit",
-    "cofitness_coinheritance:n4": "edit",
-    "cofitness_coinheritance:n5": "edit",
-    "cofitness_coinheritance:n6": "edit",
-    "cofitness_coinheritance:n7": "edit",
     "cofitness_coinheritance:n74": "edit",
-    "cofitness_coinheritance:n79": "edit",
-    "cofitness_coinheritance:n8": "edit",
     "cofitness_coinheritance:n85": "edit",
     "cofitness_coinheritance:n86": "edit",
     "cofitness_coinheritance:n87": "edit",
-    "cofitness_coinheritance:n88": "edit",
+    "cofitness_coinheritance:n88": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "pairwise-signal-across-organisms": {
+   "claims": {
+    "cofitness_coinheritance:n0": "edit",
+    "cofitness_coinheritance:n1": "edit",
+    "cofitness_coinheritance:n10": "edit",
+    "cofitness_coinheritance:n11": "edit",
+    "cofitness_coinheritance:n12": "edit",
+    "cofitness_coinheritance:n17": "edit",
+    "cofitness_coinheritance:n2": "edit",
+    "cofitness_coinheritance:n3": "edit",
+    "cofitness_coinheritance:n4": "edit",
+    "cofitness_coinheritance:n45": "edit",
+    "cofitness_coinheritance:n49": "edit",
+    "cofitness_coinheritance:n5": "edit",
+    "cofitness_coinheritance:n50": "edit",
+    "cofitness_coinheritance:n6": "edit",
+    "cofitness_coinheritance:n68": "edit",
+    "cofitness_coinheritance:n7": "edit",
+    "cofitness_coinheritance:n8": "edit",
+    "cofitness_coinheritance:n80": "edit",
     "cofitness_coinheritance:n9": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "related-uses-of-co-fitness": {
+   "claims": {
+    "aromatic_catabolism_network:n66": "edit",
+    "functional_dark_matter:n236": "edit",
+    "functional_dark_matter:n476": "edit",
+    "pathway_capability_dependency:n145": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "the-core-gene-prevalence-ceiling": {
+   "claims": {
+    "cofitness_coinheritance:n14": "edit",
+    "cofitness_coinheritance:n15": "edit",
+    "cofitness_coinheritance:n26": "edit",
+    "cofitness_coinheritance:n27": "edit",
+    "cofitness_coinheritance:n59": "edit",
+    "cofitness_coinheritance:n73": "edit",
+    "cofitness_coinheritance:n79": "edit",
+    "cofitness_coinheritance:n89": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

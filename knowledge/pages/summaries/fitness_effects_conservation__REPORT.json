@@ -9,9 +9,9 @@
     "fitness_effects_conservation:n46": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-015826-e61df2-rewrite-3199be7fdd",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -19,15 +19,16 @@
    "claims": {
     "fitness_effects_conservation:n37": "edit",
     "fitness_effects_conservation:n38": "edit",
+    "fitness_effects_conservation:n40": "edit",
     "fitness_effects_conservation:n47": "edit",
     "fitness_effects_conservation:n48": "edit",
     "fitness_effects_conservation:n49": "edit",
     "fitness_effects_conservation:n50": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-015826-e61df2-rewrite-3199be7fdd",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -58,28 +59,27 @@
     "fitness_effects_conservation:n36": "edit",
     "fitness_effects_conservation:n39": "edit",
     "fitness_effects_conservation:n4": "edit",
-    "fitness_effects_conservation:n40": "edit",
     "fitness_effects_conservation:n41": "edit",
-    "fitness_effects_conservation:n46": "edit",
     "fitness_effects_conservation:n5": "edit",
     "fitness_effects_conservation:n6": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-015826-e61df2-rewrite-3199be7fdd",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "lead": {
    "claims": {
     "fitness_effects_conservation:n33": "edit",
-    "fitness_effects_conservation:n43": "edit"
+    "fitness_effects_conservation:n43": "edit",
+    "fitness_effects_conservation:n47": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-015826-e61df2-rewrite-3199be7fdd",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -87,15 +87,15 @@
    "claims": {
     "fitness_effects_conservation:n0": "edit",
     "fitness_effects_conservation:n19": "edit",
-    "fitness_effects_conservation:n30": "edit",
+    "fitness_effects_conservation:n20": "edit",
     "fitness_effects_conservation:n32": "edit",
     "fitness_effects_conservation:n33": "edit",
     "fitness_effects_conservation:n46": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-015826-e61df2-rewrite-3199be7fdd",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

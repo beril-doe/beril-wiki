@@ -1,35 +1,50 @@
 {
  "sections": {
-  "other-coordinate-quality-problems": {
+  "other-sources-of-poor-coordinates": {
    "claims": {
     "ecotype_analysis:n16": "edit",
     "ecotype_analysis:n18": "edit",
+    "lanthanide_methylotrophy_atlas:n162": "edit",
+    "metal_resistance_global_biogeography:n2": "edit",
+    "metal_resistance_global_biogeography:n25": "edit",
+    "metal_resistance_global_biogeography:n8": "edit",
     "pitfalls:n187": "edit",
     "pitfalls:n188": "edit",
     "pitfalls:n189": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "the-alphaearth-screen": {
+  "proposed-refinement": {
+   "claims": {
+    "discoveries:n500": "edit",
+    "env_embedding_explorer:n124": "edit",
+    "env_embedding_explorer:n35": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "the-shared-coordinate-heuristic": {
    "claims": {
     "discoveries:n496": "edit",
     "env_embedding_explorer:n28": "edit",
-    "env_embedding_explorer:n33": "edit",
-    "env_embedding_explorer:n34": "edit",
     "env_embedding_explorer:n67": "edit",
     "env_embedding_explorer:n68": "edit",
     "env_embedding_explorer:n69": "edit",
     "env_embedding_explorer:n70": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -38,20 +53,18 @@
     "discoveries:n497": "edit",
     "discoveries:n498": "edit",
     "discoveries:n499": "edit",
-    "discoveries:n500": "edit",
-    "env_embedding_explorer:n124": "edit",
     "env_embedding_explorer:n29": "edit",
     "env_embedding_explorer:n30": "edit",
     "env_embedding_explorer:n31": "edit",
     "env_embedding_explorer:n32": "edit",
-    "env_embedding_explorer:n35": "edit",
-    "env_embedding_explorer:n93": "edit",
-    "env_embedding_explorer:n97": "edit"
+    "env_embedding_explorer:n33": "edit",
+    "env_embedding_explorer:n34": "edit",
+    "env_embedding_explorer:n93": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

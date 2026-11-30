@@ -1,11 +1,11 @@
 ---
 type: "Concept"
 description: "Tests of whether anaerobiosis, metabolic breadth or H2S production relate to metal tolerance; stops at BacDive-derived associations."
-sources: ["summaries/bacdive_phenotype_metal_tolerance__REPORT.md"]
+sources: ["summaries/bacdive_metal_validation__REPORT.md", "summaries/bacdive_phenotype_metal_tolerance__REPORT.md", "summaries/lab_field_ecology__REPORT.md", "summaries/microbeatlas_metal_ecology__REPORT.md"]
 ---
 # Metabolic versatility, oxygen tolerance and metal tolerance
 
-In BacDive-derived data, oxygen tolerance and metabolite breadth show no meaningful association with metal tolerance, and the H₂S result is unreliable. Enzyme breadth is the one breadth measure with a statistically significant but small association. [src: bacdive_phenotype_metal_tolerance] All evidence comes from a single report ([[summaries/bacdive_phenotype_metal_tolerance__REPORT]]), and the page stops at BacDive-derived associations.
+Within the BacDive-derived tests, neither anaerobiosis, metabolite breadth nor H2S production gives a reliable association with metal tolerance. Oxygen tolerance and metabolite breadth are null or trivial, and the H2S result is too underpowered to interpret. Enzyme breadth is the one breadth measure with a statistically significant, small negative association. [src: bacdive_phenotype_metal_tolerance]
 
 ## Literature Context
 
@@ -21,28 +21,32 @@ The H₂S result stays unresolved. The only H₂S paper among the candidates is 
 
 ## Oxygen tolerance
 
-Anaerobes and aerobes do not differ in metal tolerance. Among 3,751 BacDive species with oxygen tolerance data, the anaerobe–aerobe difference is negligible (d = -0.016, p = 0.55). [src: bacdive_phenotype_metal_tolerance] The report therefore finds H1b, which predicted better redox-metal tolerance in anaerobes, not supported (d = -0.02, ns). [src: bacdive_phenotype_metal_tolerance]
+Anaerobes show no meaningful advantage in metal tolerance. Among 3,751 BacDive species with oxygen tolerance data, the anaerobe–aerobe difference is negligible (d = -0.016, p = 0.55). Facultative anaerobes have the highest mean metal score (0.221), versus aerobes (0.216) and anaerobes (0.215). A Kruskal-Wallis test across the three groups is marginally significant (H = 8.53, p = 0.014), but the report calls the effect biologically trivial. Hypothesis H1b, that anaerobes tolerate redox metals better, is not supported (d = -0.02, ns). [src: bacdive_phenotype_metal_tolerance]
 
-Facultative anaerobes have the highest mean score (0.221), versus aerobes (0.216) and anaerobes (0.215). [src: bacdive_phenotype_metal_tolerance] A Kruskal-Wallis test across the three groups is marginally significant (H = 8.53, p = 0.014), but the report calls the effect biologically trivial. [src: bacdive_phenotype_metal_tolerance]
-
-In direct Fitness Browser–BacDive validation, the single anaerobe (*Methanococcus*) had only 1 metal tested versus 4–5 for aerobes. The report considers n = 1 not interpretable. [src: bacdive_phenotype_metal_tolerance] See [[entities/methanococcus-maripaludis]] for that organism.
+One check against Fitness Browser data cannot help here. The single anaerobe, *Methanococcus*, has only 1 metal tested versus 4–5 for aerobes, and the report considers n = 1 not interpretable. [src: bacdive_phenotype_metal_tolerance] (See [[entities/methanococcus-maripaludis]].)
 
 ## Metabolic breadth
 
-The measures of metabolic breadth give mixed results. Metabolite breadth and acetate utilization show no significant association, while enzyme breadth shows a small significant one. [src: bacdive_phenotype_metal_tolerance] The hypothesis that metabolically versatile organisms harbor more resistance genes was not supported. [src: bacdive_phenotype_metal_tolerance] H1c, which predicted higher scores with broader metabolism, was not supported (rho = -0.01, ns). [src: bacdive_phenotype_metal_tolerance]
+Metabolite breadth and acetate utilization show no association in the BacDive analysis, while enzyme breadth shows a small negative one. Metabolite breadth is not significant (rho = -0.013, n = 3,930, p = 4.2e-01, FDR q = 4.7e-01; FDR is false discovery rate). Acetate utilization is also not significant (d = +0.005, n = 422, p = 7.9e-01, FDR q = 7.9e-01). Enzyme breadth is the exception: rho = -0.058, n = 3,746, p = 4.1e-04, FDR q = 8.2e-04. That rho is small and negative, so it does not support greater tolerance with broader metabolism. [src: bacdive_phenotype_metal_tolerance]
 
-- Metabolite breadth: rho = -0.013, n = 3,930, p = 4.2e-01, false discovery rate (FDR) q = 4.7e-01, not significant. [src: bacdive_phenotype_metal_tolerance]
-- Acetate utilization: d = +0.005, n = 422, p = 7.9e-01, FDR q = 7.9e-01, not significant. [src: bacdive_phenotype_metal_tolerance]
-- Enzyme breadth: rho = -0.058, n = 3,746, p = 4.1e-04, FDR q = 8.2e-04, significant. The sign is negative, so it does not support higher tolerance with broader enzyme repertoires. [src: bacdive_phenotype_metal_tolerance]
+Hypothesis H1c, that broader metabolism gives higher scores, is not supported (rho = -0.01, ns). The related hypothesis that metabolically versatile organisms harbor more resistance genes was likewise not supported. The report tentatively attributes the lack of correlation to metabolic versatility operating in different genomic neighborhoods than metal resistance. [src: bacdive_phenotype_metal_tolerance]
 
-The report tentatively attributes the lack of correlation for metabolite breadth to metabolic versatility operating in different genomic neighborhoods from metal resistance. [src: bacdive_phenotype_metal_tolerance]
+## H2S production
 
-## H₂S production
+The H2S result is inconclusive. H2S production is not significant (d = -0.867, n = 880, p = 5.8e-02, FDR q = 7.3e-02). Only 8 H2S-negative species are in the matched set, so the report calls d = -0.87 unreliable. It likely inflates the effect through small-sample bias. The report calls the hypothesis underpowered and proposes testing it with sulfate-reducing bacteria under zinc/copper challenge. [src: bacdive_phenotype_metal_tolerance]
 
-The H₂S result is inconclusive. H₂S production was not significant in the univariate analysis (d = -0.867, n = 880, p = 5.8e-02, FDR q = 7.3e-02). [src: bacdive_phenotype_metal_tolerance] Only 8 H₂S-negative species occur in the matched set, so the large effect size (d = -0.87) is unreliable. [src: bacdive_phenotype_metal_tolerance] The report likewise calls H1f, which predicted that H₂S producers tolerate Zn, Cu and Cd, unreliable, because small-sample bias likely inflates the effect. [src: bacdive_phenotype_metal_tolerance] It describes the hypothesis as underpowered. [src: bacdive_phenotype_metal_tolerance] The report proposes testing it experimentally with sulfate-reducing bacteria and zinc/copper challenge. [src: bacdive_phenotype_metal_tolerance]
+## Genome size and shared drivers
+
+Two caveats limit any breadth association. Normalizing metal clusters by annotated clusters reduces but does not eliminate genome-size effects, because metal tolerance functions correlate with total metabolic complexity. [src: bacdive_metal_validation] A separate report proposes a shared-driver scenario in which genome size, metabolic versatility or biofilm capacity independently promotes both broad niches and diverse metal tolerance repertoires. [src: microbeatlas_metal_ecology]
+
+## Tensions
+
+- The BacDive analysis finds no link between metabolite breadth and metal tolerance. [src: bacdive_phenotype_metal_tolerance] The MicrobeAtlas report finds a positive association between metal type diversity and niche breadth (β = +0.021 SD per SD, Bonferroni-corrected; SD is standard deviation), which it calls consistent with a metabolic versatility hypothesis linking diverse repertoires to broader ecological ranges. [src: microbeatlas_metal_ecology] The two tests measure different things. The MicrobeAtlas β reflects covariation of inferred niche breadth and inferred metal tolerance capacity, not confirmed physiology. [src: microbeatlas_metal_ecology] See [[concepts/metal-resistance-repertoire-breadth-and-ecological-niche-breadth]].
+- A related caution comes from the field. The lab_field_ecology report proposes that variation in pH, redox potential, carbon sources, sulfate and nitrate can disconnect lab tolerance from field abundance, because tolerant organisms may lack site-specific metabolic capabilities. [src: lab_field_ecology]
 
 ## Open Directions
 
-- Run the proposed sulfate-reducing bacteria zinc/copper challenge, to replace the 8-negative BacDive estimate with direct measurements.
-- Repeat the oxygen-tolerance comparison with more anaerobes in Fitness Browser–BacDive validation, to address the n = 1 limit.
-- Re-test enzyme breadth while controlling for relatedness, as discussed in [[concepts/phylogenetic-confounding-of-phenotype-metal-tolerance-associations]], to see whether its small association survives.
+- Challenge sulfate-reducing bacteria with zinc and copper, alongside H2S-negative controls, to test H2S → chalcophilic metal tolerance. More negatives than 8 would close the power gap.
+- Rerun the oxygen-tolerance comparison with more anaerobes in the Fitness Browser–BacDive validation, to replace the n = 1 *Methanococcus* case.
+- Fit enzyme-breadth models with genome size and phylogeny as covariates, to test whether the small negative association survives. See [[concepts/phylogenetic-confounding-of-phenotype-metal-tolerance-associations]].
+- Test the shared-driver scenario by adding genome size, versatility and biofilm capacity to the niche-breadth PGLS (phylogenetic generalized least squares) model.

@@ -2,18 +2,18 @@
  "sections": {
   "lead": {
    "claims": {
-    "ibd_phage_targeting:n678": "edit",
-    "pitfalls:n472": "edit",
-    "pitfalls:n8": "edit"
+    "bacdive_metal_validation:n19": "edit",
+    "genotype_to_phenotype_enigma:n79": "edit",
+    "pitfalls:n12": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "merging-non-unique-strain-names": {
+  "merging-unrelated-organisms-strain-name-collisions": {
    "claims": {
     "genotype_to_phenotype_enigma:n279": "edit",
     "genotype_to_phenotype_enigma:n318": "edit",
@@ -30,19 +30,25 @@
     "pitfalls:n9": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "splitting-renamed-taxa-and-name-formats": {
+  "splitting-one-organism-renames-suffixes-and-formats": {
    "claims": {
     "bacdive_metal_validation:n19": "edit",
+    "bacdive_phenotype_metal_tolerance:n93": "edit",
     "cf_formulation_design:n26": "edit",
+    "cf_formulation_design:n27": "edit",
+    "ibd_phage_targeting:n1541": "edit",
+    "ibd_phage_targeting:n1684": "edit",
     "ibd_phage_targeting:n65": "edit",
     "ibd_phage_targeting:n66": "edit",
     "ibd_phage_targeting:n677": "edit",
+    "ibd_phage_targeting:n678": "edit",
+    "lab_field_ecology:n68": "edit",
     "pitfalls:n36": "edit",
     "pitfalls:n37": "edit",
     "pitfalls:n38": "edit",
@@ -55,6 +61,7 @@
     "pitfalls:n45": "edit",
     "pitfalls:n46": "edit",
     "pitfalls:n47": "edit",
+    "pitfalls:n472": "edit",
     "pitfalls:n473": "edit",
     "pitfalls:n474": "edit",
     "pitfalls:n475": "edit",
@@ -63,14 +70,16 @@
     "pitfalls:n478": "edit",
     "pitfalls:n48": "edit",
     "pitfalls:n49": "edit",
+    "pitfalls:n50": "edit",
     "pitfalls:n51": "edit",
     "pitfalls:n52": "edit",
-    "pitfalls:n53": "edit"
+    "pitfalls:n53": "edit",
+    "webofmicrobes_explorer:n72": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

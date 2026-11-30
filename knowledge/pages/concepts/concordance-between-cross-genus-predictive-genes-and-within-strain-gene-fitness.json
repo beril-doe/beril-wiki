@@ -1,59 +1,71 @@
 {
  "sections": {
-  "how-concordance-was-measured": {
+  "lead": {
+   "claims": {
+    "genotype_to_phenotype_enigma:n10": "edit",
+    "genotype_to_phenotype_enigma:n174": "edit",
+    "genotype_to_phenotype_enigma:n175": "edit",
+    "genotype_to_phenotype_enigma:n180": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "related-evidence-from-other-reports": {
+   "claims": {
+    "adp1_triple_essentiality:n187": "edit",
+    "adp1_triple_essentiality:n5": "edit",
+    "adp1_triple_essentiality:n66": "edit",
+    "conservation_fitness_synthesis:n3": "edit",
+    "essential_genome:n46": "edit",
+    "metal_fitness_atlas:n111": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "tensions": {
+   "claims": {
+    "genotype_to_phenotype_enigma:n174": "edit",
+    "genotype_to_phenotype_enigma:n245": "edit",
+    "genotype_to_phenotype_enigma:n307": "edit",
+    "genotype_to_phenotype_enigma:n441": "edit",
+    "genotype_to_phenotype_enigma:n442": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "the-measured-concordance": {
    "claims": {
     "genotype_to_phenotype_enigma:n173": "edit",
+    "genotype_to_phenotype_enigma:n174": "edit",
+    "genotype_to_phenotype_enigma:n175": "edit",
+    "genotype_to_phenotype_enigma:n176": "edit",
+    "genotype_to_phenotype_enigma:n244": "edit",
     "genotype_to_phenotype_enigma:n245": "edit",
     "genotype_to_phenotype_enigma:n315": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "lead": {
-   "claims": {
-    "genotype_to_phenotype_enigma:n10": "edit",
-    "genotype_to_phenotype_enigma:n307": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "limits": {
-   "claims": {
-    "genotype_to_phenotype_enigma:n173": "edit",
-    "genotype_to_phenotype_enigma:n307": "edit",
-    "genotype_to_phenotype_enigma:n441": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "result-weak-positive-concordance": {
-   "claims": {
-    "genotype_to_phenotype_enigma:n174": "edit",
-    "genotype_to_phenotype_enigma:n175": "edit",
-    "genotype_to_phenotype_enigma:n176": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "why-the-two-can-disagree": {
    "claims": {
     "genotype_to_phenotype_enigma:n10": "edit",
+    "genotype_to_phenotype_enigma:n175": "edit",
     "genotype_to_phenotype_enigma:n177": "edit",
     "genotype_to_phenotype_enigma:n179": "edit",
     "genotype_to_phenotype_enigma:n180": "edit",
@@ -62,9 +74,9 @@
     "genotype_to_phenotype_enigma:n285": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

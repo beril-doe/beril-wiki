@@ -1,11 +1,11 @@
 ---
 type: "Concept"
 description: "Whether MAG incompleteness, isolate versus MAG composition, uneven biome sampling and limited power bias genome-resolved ecological comparisons."
-sources: ["summaries/cazyme_pangenome_ecology__REPORT.md", "summaries/gene_copy_number_variation__REPORT.md", "summaries/neon_mag_functional_discovery__REPORT.md", "summaries/oak_ridge_cultivation_gap__REPORT.md"]
+sources: ["summaries/bacdive_metal_validation__REPORT.md", "summaries/bacillota_b_subsurface_accessory__REPORT.md", "summaries/cazyme_pangenome_ecology__REPORT.md", "summaries/clay_confined_subsurface__REPORT.md", "summaries/comprehensive_metal_ecology__REPORT.md", "summaries/env_embedding_explorer__REPORT.md", "summaries/gc_ecotype_ecology__REPORT.md", "summaries/gene_copy_number_variation__REPORT.md", "summaries/gene_function_ecological_agora__REPORT.md", "summaries/metal_resistance_global_biogeography__REPORT.md", "summaries/microbeatlas_metal_ecology__REPORT.md", "summaries/neon_mag_functional_discovery__REPORT.md", "summaries/oak_ridge_cultivation_gap__REPORT.md", "summaries/pangenome_openness__REPORT.md", "summaries/pathway_capability_dependency__REPORT.md", "summaries/snipe_defense_system__REPORT.md"]
 ---
 # Genome-type and sampling bias in metagenome-assembled genome surveys
 
-This page covers whether MAG incompleteness, isolate versus MAG composition, uneven biome sampling and limited power bias genome-resolved ecological comparisons. One report found no significant difference in total CAZyme counts between isolate and MAG genomes within biomes. [src: cazyme_pangenome_ecology] Three others state caveats that bound their conclusions. [src: gene_copy_number_variation, neon_mag_functional_discovery, oak_ridge_cultivation_gap] See [[summaries/cazyme_pangenome_ecology__REPORT]], [[summaries/gene_copy_number_variation__REPORT]], [[summaries/neon_mag_functional_discovery__REPORT]] and [[summaries/oak_ridge_cultivation_gap__REPORT]].
+Metagenome-assembled genomes (MAGs) are the main genome source in several of these reports. The reports flag three unresolved limits on genome-resolved ecological comparisons: incomplete or fragmented MAGs, uneven biome sampling and low power in small cohorts. They also test the isolate-versus-MAG difference directly and find little evidence that MAG quality drives their main signals. [src: cazyme_pangenome_ecology, comprehensive_metal_ecology] The same reports and others still flag absolute undercounting [src: cazyme_pangenome_ecology, oak_ridge_cultivation_gap], fragmentation artifacts [src: gene_copy_number_variation], skewed sampling [src: cazyme_pangenome_ecology, gc_ecotype_ecology] and rare or small groups [src: cazyme_pangenome_ecology, clay_confined_subsurface] as open limits.
 
 ## Literature Context
 
@@ -17,30 +17,47 @@ The corpus claims are therefore novel relative to this candidate. The CAZyme rep
 
 ## MAG incompleteness and genome type
 
-In the bacterial CAZyme (carbohydrate-active enzyme) dataset, MAGs made up 96% of genomes. [src: cazyme_pangenome_ecology] Within-biome Mann-Whitney tests found no significant difference in total CAZyme counts between isolate and MAG genomes (all Cohen's d < 0.21). The report treats this as showing that MAG incompleteness does not drive its biome patterns. [src: cazyme_pangenome_ecology] It still warns that incomplete MAGs may undercount CAZymes in absolute terms. [src: cazyme_pangenome_ecology]
+In the bacterial CAZyme (carbohydrate-active enzyme) analysis, MAGs made up 96% of genomes. Within-biome Mann-Whitney tests found no significant difference in total CAZyme counts between isolate and MAG genomes (all Cohen's d < 0.21). The report treats this as validating that MAG incompleteness does not drive its biome patterns. It still cautions that incomplete MAGs may undercount CAZymes in absolute terms. [src: cazyme_pangenome_ecology]
 
-The oak_ridge_cultivation_gap report gives a limit in the other direction. Its QC-filtered MAG cohort has mean completeness 78.7%, so some KOs (KEGG orthologs) scored as absent may lie in the missing 20% of the genome. [src: oak_ridge_cultivation_gap] This would make the 813 MAG-enriched KOs a conservative estimate, with a true count likely higher. Some cultured-enriched KOs may be false positives. [src: oak_ridge_cultivation_gap] See also [[concepts/genome-size-and-taxonomic-composition-confounding-of-cultured-versus-mag-functional-comparisons]].
+In the metal-ecology analysis, an exploratory model used mean per-genus MAG completeness and contamination from kescience_mgnify.genome for 1,107 genera. Adding completeness left β(density) = −0.023 (p = 2.9×10⁻⁸), the same as baseline. The completeness coefficient was β = −0.003 (p = 0.43, not significant). Adding contamination gave β(density) = −0.023 (p = 5.4×10⁻⁸), with <1.2% change in β. The contamination coefficient was β = +0.007 (p = 0.042), a slight positive association of higher-contamination genera with broader niches. Restricting to high-quality MAGs (completeness ≥ 90%, contamination ≤ 5%, 511 genera) gave β = −0.018 (SE = 0.0063, p = 0.005). The report reads this as confirming the signal is not driven by low-quality MAGs. [src: comprehensive_metal_ecology]
 
-Fragmentation also affects copy-number work. Fragmented MAGs can split a paralog family across contigs and inflate multi-copy counts, or merge them and deflate counts. Because the metrics are per-cluster-per-genome counts, contig artifacts enter linearly. [src: gene_copy_number_variation] The report does not condition on checkm_completeness or contig N50, and it says a robustness pass on the tightest-quality genomes would strengthen the claim. [src: gene_copy_number_variation] It proposes restricting to checkm_completeness ≥ 95 and checkm_contamination ≤ 2 and rerunning NB03 to check whether the L effect is inflated by fragmented assemblies. [src: gene_copy_number_variation] See [[concepts/mechanisms-and-confounders-of-copy-number-variation-in-pangenomes]].
+Other reports flag incompleteness as a risk they did not rule out:
+- In the Oak Ridge cultivation-gap cohort, mean MAG completeness was 78.7%, so some KOs (KEGG orthologs) scored absent may sit in the missing 20% of the genome. [src: oak_ridge_cultivation_gap] The report calls the 813 MAG-enriched KOs a conservative estimate. Some cultured-enriched KOs may be false positives. [src: oak_ridge_cultivation_gap]
+- In the copy-number analysis, fragmented MAGs can split a paralog family across contigs, inflating multi-copy counts, or merge paralogs, deflating them. Contig artifacts enter the per-cluster-per-genome metrics linearly. [src: gene_copy_number_variation]
+- That report does not condition on checkm_completeness or contig N50. It says a robustness pass on the tightest-quality genomes would strengthen its claim. [src: gene_copy_number_variation] It proposes restricting to checkm_completeness ≥ 95 and checkm_contamination ≤ 2 and rerunning NB03 to test whether fragmented assemblies inflate the L effect. [src: gene_copy_number_variation]
 
-## Uneven sampling and power
+## Uneven sampling of biomes and sources
 
-Soil (34%) and marine (23%) genomes dominate the CAZyme dataset. [src: cazyme_pangenome_ecology] The rare biomes barley-rhizosphere (n=74) and zebrafish-fecal (n=67) have limited statistical power. [src: cazyme_pangenome_ecology] The same report controlled phylogeny by within-phylum stratification rather than PGLS (phylogenetic generalized least squares), which would need a resolved tree for 9,347 species. [src: cazyme_pangenome_ecology]
+Sampling is uneven in every dataset that reports it, and the reports say it can confound ecological associations. [src: cazyme_pangenome_ecology, gc_ecotype_ecology, microbeatlas_metal_ecology]
+- Soil (34%) and marine (23%) genomes dominate the CAZyme dataset. [src: cazyme_pangenome_ecology]
+- The GC-content dataset has 57K clinical genomes versus 384 plant_microbiome genomes. [src: gc_ecotype_ecology] That report calls its result observational and associational. It cannot exclude hidden confounders such as geographic sampling bias correlated with isolation source. [src: gc_ecotype_ecology]
+- The embedding report attributes the clinical bias among genomes with AlphaEarth embeddings to NCBI's pathogen-sequencing bias and the good geographic metadata of clinical isolates. [src: env_embedding_explorer] It says this bias is known in genomic databases but had not been quantified for satellite-derived embeddings. [src: env_embedding_explorer]
+- AlphaEarth coverage is 28% of genomes (83K/293K) in one report, which would significantly limit a proposed niche-breadth sample. [src: pathway_capability_dependency] Another report gives 28.4% coverage skewed toward environmental isolates. [src: snipe_defense_system]
+- MGnify biome labels covered 28% of species in 18 categories. That report did not query per-sample taxa-coverage matrices. [src: gene_function_ecological_agora]
+- MicrobeAtlas detection across 13 environment categories confounds habitat use with sampling intensity, V3–V4 or V4 primer bias, and uneven geographic and temporal SRA/ENA contributions. [src: microbeatlas_metal_ecology]
+- The Oak Ridge cultured collection spans 20+ years of ENIGMA isolation, mainly at ORFRC (Oak Ridge Field Research Center). The MAGs span global subsurface sites. Composition differences may therefore reflect geography as much as cultivation bias. [src: oak_ridge_cultivation_gap]
+- Environmental MAG metal-resistance hotspots have not yet been checked after normalising by log(n_MAGs). [src: metal_resistance_global_biogeography]
 
-The NEON cohort shows a stronger form of the problem. The H4b cohort is 73 MAGs, a non-random 30% subset of a 246-MAG target. Its coverage is biased by NMDC per-gene-table coverage (water genera 100%, soil 0–30%), and 173 MAGs are missing. [src: neon_mag_functional_discovery] It over-represents water habitats, with cyanobacteria at 100% per-gene KO coverage. [src: neon_mag_functional_discovery] The report says the H4b result generalizes within a water-skewed sub-cohort. It attributes the photosystem-heavy enrichment list to that bias, not to a unique feature of field-only KOs across all NEON MAGs. [src: neon_mag_functional_discovery] The sample size also did not allow a clean cross-domain comparison, so archaea remain a soil-only side panel. [src: neon_mag_functional_discovery] See [[concepts/field-only-accessory-gene-content-absent-from-cultured-pangenomes]] and [[concepts/metadata-and-annotation-coverage-gaps-biasing-environmental-genome-cohorts]].
+### NEON subset bias
 
-## Geography as a confounder of genome type
+The NEON H4b cohort is a non-random 30% subset: 73 MAGs of a 246-MAG target, with 173 missing. It over-represents water habitats. Cyanobacteria have 100% per-gene KO coverage and soil 0–30%. The result therefore generalizes within a water-skewed sub-cohort. The photosystem-heavy enrichment list reflects that bias, not a feature unique to field-only KOs across all NEON MAGs. The sample size also did not allow a clean cross-domain comparison, so archaea remain a soil-only side panel. [src: neon_mag_functional_discovery]
 
-In the oak_ridge_cultivation_gap report, the cultured collection spans 20+ years of ENIGMA isolation, mainly at ORFRC (Oak Ridge Field Research Center). The MAGs come from subsurface sites worldwide. Composition differences may therefore reflect geography as much as cultivation bias. [src: oak_ridge_cultivation_gap]
+## Statistical power
 
-## Tensions
-
-- The CAZyme report finds no significant isolate-versus-MAG difference within biomes. [src: cazyme_pangenome_ecology] The oak_ridge_cultivation_gap report says MAG incompleteness may hide KOs. [src: oak_ridge_cultivation_gap] The two measure different things: total CAZyme counts versus presence or absence of individual KOs. The CAZyme report also concedes that absolute undercounting remains possible. [src: cazyme_pangenome_ecology]
+Small or rare groups limit power in several reports.
+- In BacDive, 10 heavy-metal isolates against about 5,000 environmental baseline isolates give a minimum detectable effect of about d=0.93 at 80% power. [src: bacdive_metal_validation] Rare Bacillota and Bacteroidota contamination isolates and a culture-collection bias toward Pseudomonadota limit power as an alternative explanation for the phylum-specific results. [src: bacdive_metal_validation]
+- The 9-genome clay-confined deep cohort reliably detects only large effects (Cohen's d > 0.7) in unfiltered comparisons. [src: clay_confined_subsurface]
+- The Bacillota_B per-genus analysis with an n=10 anchor is at the limit of resolution. More clay-isolated genomes, from BacDive linkage or future KBase Data Lakehouse pangenome ingests, would help. [src: bacillota_b_subsurface_accessory]
+- Rare CAZyme biomes (barley-rhizosphere n=74, zebrafish-fecal n=67) have limited power. [src: cazyme_pangenome_ecology]
+- The upstream ecotype analysis may have limited power for species with few genomes. [src: pangenome_openness]
+- The CAZyme report controlled phylogeny by within-phylum stratification, not formal regression such as PGLS (phylogenetic generalized least squares). PGLS would need a resolved tree for 9,347 species. [src: cazyme_pangenome_ecology]
 
 ## Open Directions
 
-- Run the quality-restricted copy-number rerun described above, to close the gap that completeness and N50 are not conditioned on.
-- Repeat the isolate-versus-MAG comparison on individual CAZyme families, not just totals, to test whether absolute undercounting exists.
-- Fill the missing per-gene coverage for soil MAGs, or reweight by habitat, to test whether the NEON H4b enrichment list survives outside the water-skewed cohort.
-- Compare ORFRC isolates with MAGs from the same site, to separate geography from cultivation bias.
-- Sample the rare biomes more deeply, or use resampling, to find which biome contrasts have adequate power.
+- Rerun the copy-number analysis (NB03) on genomes with checkm_completeness ≥ 95 and checkm_contamination ≤ 2. This would show whether fragmented assemblies inflate the L effect.
+- Normalise the metal-resistance MAG hotspots by log(n_MAGs). This would test whether they survive sampling-effort correction.
+- Query MGnify per-sample taxa-coverage matrices. This would replace the coarse biome labels with finer-grained ecological inference.
+- Reweight or subsample the NEON H4b cohort by habitat. This would separate water-skew effects from field-only KO effects.
+- Add clay-isolated Bacillota_B genomes. This would raise the power of the per-genus analysis.
+
+Related pages: [[concepts/clinical-and-human-associated-sampling-bias-in-genome-collections]], [[concepts/genome-size-and-taxonomic-composition-confounding-of-cultured-versus-mag-functional-comparisons]].

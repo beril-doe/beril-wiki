@@ -21,7 +21,7 @@ Flagellar motility (53–61%) forms a second tier of AMR support-network conserv
 
 ## Interpretation and caveats
 
-The report favors shared dispensability as the explanation. Nearly all Fitness Browser (FB) experiments use shaken liquid culture, where it considers flagella useless because there is no surface to swim on and no chemical gradient to follow. [src: amr_cofitness_networks] It argues that the enriched categories are those that would be dispensable in shaken flask culture, including motility. [src: amr_cofitness_networks] See [[concepts/shared-dispensability-as-a-confound-in-cofitness-enrichment]] and [[entities/fitness-browser]].
+The report favors shared dispensability as the explanation. Nearly all Fitness Browser (FB) experiments use shaken liquid culture, where it considers flagella useless because there is no surface to swim on and no chemical gradient to follow. It argues that the enriched categories are those that would be dispensable in shaken flask culture, including motility. [src: amr_cofitness_networks] See [[concepts/shared-dispensability-as-a-confound-in-cofitness-enrichment]] and [[entities/fitness-browser]].
 
 The report notes a caveat. If random genes had been drawn with the same slightly-positive fitness distribution as AMR genes, the flagellar enrichment might disappear entirely. [src: amr_cofitness_networks]
 

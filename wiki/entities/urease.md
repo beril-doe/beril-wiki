@@ -16,17 +16,17 @@ This page covers the urease enzyme and its ureA–ureG accessory gene cluster (u
 
 ## Urease as a metal-tolerance predictor
 
-Urease-positive bacteria need nickel import and handling machinery, so the report expected them to tolerate nickel. [src: bacdive_phenotype_metal_tolerance] The data reversed this (hypothesis H1e). BacDive urease-positive species have lower metal tolerance scores (d = -0.18, p < 1e-5). [src: bacdive_phenotype_metal_tolerance] The univariate row gives d = -0.175, n = 3,035, p = 3.7e-06 and false discovery rate (FDR) q = 9.1e-06. [src: bacdive_phenotype_metal_tolerance] The cross-project digest repeats this result. [src: discoveries]
+Urease-positive bacteria need nickel import and handling machinery, so the report expected them to tolerate nickel. The data reversed this (hypothesis H1e). BacDive urease-positive species have lower metal tolerance scores (d = -0.18, p < 1e-5). The univariate row gives d = -0.175, n = 3,035, p = 3.7e-06 and false discovery rate (FDR) q = 9.1e-06. [src: bacdive_phenotype_metal_tolerance] The cross-project digest repeats this result. [src: discoveries]
 
 ### Phylogenetic origin of the effect
 
-The effect is driven by Actinomycetes (d = -0.59, p < 1e-16). Urease-positive Actinomycetes form a distinct low-metal-score subgroup. [src: bacdive_phenotype_metal_tolerance] Within Gammaproteobacteria the effect disappears (d = +0.08, ns). [src: bacdive_phenotype_metal_tolerance] It also disappears within Bacilli (d = +0.06, ns). [src: bacdive_phenotype_metal_tolerance] The report states the effect is zero within other classes. [src: bacdive_phenotype_metal_tolerance] It also describes the pangenome-scale urease effect in Gammaproteobacteria as near zero. [src: bacdive_phenotype_metal_tolerance] The report therefore calls this not a true paradox. Urease positivity correlates with Actinomycetes and other lineages that have fewer metal resistance genes. [src: bacdive_phenotype_metal_tolerance] See [[concepts/phylogenetic-confounding-of-phenotype-metal-tolerance-associations]].
+The effect is driven by Actinomycetes (d = -0.59, p < 1e-16). Urease-positive Actinomycetes form a distinct low-metal-score subgroup. Within Gammaproteobacteria the effect disappears (d = +0.08, ns). It also disappears within Bacilli (d = +0.06, ns). The report states the effect is zero within other classes. It also describes the pangenome-scale urease effect in Gammaproteobacteria as near zero. The report therefore calls this not a true paradox. Urease positivity correlates with Actinomycetes and other lineages that have fewer metal resistance genes. [src: bacdive_phenotype_metal_tolerance] See [[concepts/phylogenetic-confounding-of-phenotype-metal-tolerance-associations]].
 
 In the direct [[entities/fitness-browser]]–BacDive validation, all urease-typed organisms are urease-negative, yet they are routinely tested against nickel. The report calls this consistent with urease status not predicting metal tolerance at pangenome scale. [src: bacdive_phenotype_metal_tolerance]
 
 ### Proposed interpretation
 
-The report proposes that urease-associated nickel handling is narrowly nickel-specific and gives no general metal tolerance. [src: bacdive_phenotype_metal_tolerance] It also proposes that nickel homeostasis in urease producers is a balancing act, not a broad tolerance mechanism, because urease activity is tightly coupled to nickel efflux. [src: bacdive_phenotype_metal_tolerance] These are interpretations and were not tested directly.
+The report proposes that urease-associated nickel handling is narrowly nickel-specific and gives no general metal tolerance. It also proposes that nickel homeostasis in urease producers is a balancing act, not a broad tolerance mechanism, because urease activity is tightly coupled to nickel efflux. [src: bacdive_phenotype_metal_tolerance] These are interpretations and were not tested directly.
 
 ## Open directions
 

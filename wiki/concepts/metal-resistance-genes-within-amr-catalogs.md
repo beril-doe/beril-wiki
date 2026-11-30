@@ -1,11 +1,11 @@
 ---
 type: "Concept"
 description: "The contribution of mercury and arsenic resistance and other stress-response genes to AMR catalogs and the implications for interpreting AMR counts."
-sources: ["summaries/amr_environmental_resistome__REPORT.md", "summaries/amr_fitness_cost__REPORT.md", "summaries/amr_pangenome_atlas__REPORT.md", "summaries/microbeatlas_metal_ecology__REPORT.md"]
+sources: ["summaries/amr_cofitness_networks__REPORT.md", "summaries/amr_environmental_resistome__REPORT.md", "summaries/amr_fitness_cost__REPORT.md", "summaries/amr_pangenome_atlas__REPORT.md", "summaries/comprehensive_metal_ecology__REPORT.md", "summaries/functional_dark_matter__REPORT.md", "summaries/metal_fitness_atlas__REPORT.md", "summaries/metal_specificity__REPORT.md", "summaries/microbeatlas_metal_ecology__REPORT.md"]
 ---
 # Metal resistance genes within AMR catalogs
 
-The contribution of mercury and arsenic resistance and other stress-response genes to AMR catalogs and the implications for interpreting AMR counts.
+Metal resistance genes make up a large share of what AMR (antimicrobial resistance) catalogs count, so AMR totals are not purely antibiotic resistance. The atlas evidence is direct counting of annotation hits, and the environment comparison shows the metal share varies strongly with habitat. [src: amr_pangenome_atlas, amr_environmental_resistome] Whether these genes behave like other AMR genes in fitness and association tests is less settled. [src: comprehensive_metal_ecology]
 
 ## Literature Context
 
@@ -17,22 +17,38 @@ The corpus findings are consistent with this literature but differ in kind. The 
 
 ## Why catalogs contain metal genes
 
-The AMRFinderPlus Reference Gene Catalog includes stress response genes, so the 83K hits in the pangenome atlas are not all antibiotic resistance. [src: amr_pangenome_atlas] The report ties the prominence of mer and ars families to this broad definition of AMR. [src: amr_pangenome_atlas] See [[entities/amrfinderplus]].
+The 83K AMRFinderPlus hits in the pangenome atlas are not all antibiotic resistance, because the scope includes mercury and arsenic stress-response genes. The Reference Gene Catalog behind [[entities/amrfinderplus]] includes stress response genes. Heavy-metal genes of the mer and ars families are prominent in the atlas for this reason. [src: amr_pangenome_atlas] See also [[concepts/functional-annotation-of-amr-genes-and-mechanism-classification]].
 
-## Size of the contribution
+## How much they contribute
 
-Among the top five AMR gene families, merA (mercury reductase) has 4,506 hits, arsD (arsenic metallochaperone) has 2,611 and merP (mercury binding protein) has 2,222. [src: amr_pangenome_atlas] Mercury genes (merA, merP, merC, merE, merF, merR, merD, merB, merT) together account for ~15,000 hits, or 18% of all AMR annotations. [src: amr_pangenome_atlas] Arsenic genes (arsD, arsN1, arsN2, arsC) add ~6,000. [src: amr_pangenome_atlas] COG (clusters of orthologous groups) category P, inorganic ion transport, is 1.93x enriched in AMR genes (10.7% versus 5.6%). The report attributes this to the mercury and arsenic gene families. [src: amr_pangenome_atlas] A separate project's assembled AMR class distribution also lists mercury (27) and arsenic (22). [src: amr_fitness_cost] See [[entities/mercury-resistance-mer-genes]] and [[entities/arsenic-resistance-ars-genes]].
+Mercury and arsenic genes dominate the top AMR families. The top families include merA (mercury reductase, 4,506 hits), arsD (arsenic metallochaperone, 2,611) and merP (mercury binding protein, 2,222). Mercury genes (merA, merP, merC, merE, merF, merR, merD, merB, merT) together account for ~15,000 hits, or 18% of all AMR annotations. Arsenic genes (arsD, arsN1, arsN2, arsC) add ~6,000 hits. COG (clusters of orthologous groups) P, inorganic ion transport, is 1.93x enriched in AMR genes (10.7% versus 5.6%), which the report ties to these mer and ars families. [src: amr_pangenome_atlas] In a separate assembled set from the fitness-cost project, the AMR class distribution lists mercury (27) and arsenic (22). [src: amr_fitness_cost] See [[entities/mercury-resistance-mer-genes]] and [[entities/arsenic-resistance-ars-genes]].
 
 ## Dependence on environment
 
-The metal share varies strongly by environment. It is 45% of aquatic AMR, 44% of soil AMR and 6% of human gut AMR, the largest environment effect (η² = 0.107). [src: amr_environmental_resistome] By group, the fractions are 19.7% clinical, 6.1% human gut, 12.7% host-associated, 44.0% soil, 45.0% aquatic and 24.9% other environmental. [src: amr_environmental_resistome] The report interprets the soil and aquatic values as a response to natural heavy-metal exposure. [src: amr_environmental_resistome] See [[concepts/environment-dependent-resistance-mechanism-composition]].
+The metal share of AMR differs sharply between habitats. Metal resistance is 45% of aquatic AMR and 44% of soil AMR, but 6% of human gut AMR, the largest environment effect (η² = 0.107). The full set of fractions is 19.7% clinical, 6.1% human gut, 12.7% host-associated, 44.0% soil, 45.0% aquatic and 24.9% other environmental. The report interprets the soil and aquatic values as reflecting natural heavy-metal exposure. [src: amr_environmental_resistome] See [[concepts/environment-dependent-resistance-mechanism-composition]].
 
-## Interpretation
+## Link to antibiotic resistance and mobility
 
-The pangenome atlas report reads the COG P enrichment as showing that heavy-metal and antibiotic resistance are genomically intertwined and often co-located on mobile elements. [src: amr_pangenome_atlas] The report proposes a co-localization analysis to test whether AMR genes cluster in genomic islands or co-localize with mobile element markers such as IS elements and integrons. [src: amr_pangenome_atlas] A separate metal-ecology project notes that its "other" metal category (17% of annotated clusters) holds metal-associated genes outside the 7 primary types and may include weaker hits. [src: microbeatlas_metal_ecology] See [[concepts/validity-of-curated-metal-gene-annotation]].
+The atlas report interprets the COG P enrichment as showing that heavy-metal and antibiotic resistance are genomically intertwined, often co-located on mobile elements. This is an interpretation of an enrichment, not a direct co-location test. The report proposes co-localization analysis to ask whether AMR genes cluster in genomic islands or sit near mobile element markers such as IS elements and integrons. [src: amr_pangenome_atlas] Related pages: [[concepts/metal-resistance-co-occurrence-with-mobile-gene-transfer-hubs]], [[concepts/resistance-islands-and-co-occurrence-of-amr-genes]].
+
+## Fitness and association results
+
+Specialized resistance genes are not the main survival determinants under metal stress. The metal fitness report interprets survival as depending on cell envelope integrity, DNA repair, protein quality control and central metabolism rather than efflux pumps or metal-binding proteins. [src: metal_fitness_atlas] For mercury, 35/107 metal-important gene records are metal-specific (32.7%). Metal-specific genes are 1.64x enriched for metal-resistance annotations (p=2.4e-8), which the report reads as genuine tolerance determinants. It finds partial support for a two-tier model: general stress is more core than specific resistance, but both tiers are strongly core-enriched and the accessory contribution is small. [src: metal_specificity] See [[concepts/metal-tolerance-determinants-and-shared-stress-confounding]].
+
+In AMR cofitness networks, metal resistance genes show stronger chemotaxis enrichment in 4 organisms. [src: amr_cofitness_networks] In niche-ecology work, metal resistance genes are a near-null category (β ≈ 0), sharing the character of the true-negative functional categories. The report reads the resistance-null versus constitutive-significant split as specific to metal genes, needing constitutive metabolic coupling that inducible resistance sets lack. In an exploratory comparison, AMR has Δβ = 0.012, smaller than the metal gene set Δβ = 0.035. [src: comprehensive_metal_ecology] See [[concepts/constitutive-versus-inducible-gene-classes-in-niche-breadth-associations]].
+
+## Annotation caveats
+
+A dark gene in Marinobacter receives a MerF mercury resistance transport annotation from Bakta's AMRFinderPlus. [src: functional_dark_matter] In the metal ecology work, the "other" metal category covers 17% of annotated clusters and captures metal-associated genes outside the 7 primary types. It may include weaker hits. Excluding it would give a 6-metal analysis, which the report lists as Hg, As, Cu, Zn, Cd, Cr, Ni. [src: microbeatlas_metal_ecology]
+
+## Tensions
+
+- Metal genes are abundant in AMR catalogs and enriched in COG P [src: amr_pangenome_atlas], yet in the niche-ecology work they are a near-null category (β ≈ 0). [src: comprehensive_metal_ecology]
+- The BV-BRC cross-category comparison (154 rows, n_bvbrc_total ≥ 50) does not significantly support resistance exceeding all non-resistance plasmid fractions (p=0.118). The report attributes this likely to resistance-classified metal efflux genes inflating the transport category. [src: comprehensive_metal_ecology]
 
 ## Open Directions
 
-- Recompute AMR prevalence per environment with metal and stress-response classes excluded, to show how much of the environment contrast is due to metal genes.
-- Run the proposed co-localization analysis to test whether metal and antibiotic resistance genes really co-occur on mobile elements.
-- Check whether removing the weaker hits in the "other" metal category changes the metal share.
+- Recompute AMR prevalence by environment with mer and ars families separated from classical antibiotic classes, to see how much of the habitat contrast survives.
+- Run the proposed co-localization analysis of metal and antibiotic resistance genes against IS elements and integrons, to test the mobile-element interpretation of the COG P enrichment.
+- Repeat the metal ecology tests with the "other" category excluded, to see whether weaker hits affect the results.
+- Test whether reclassifying metal efflux genes out of the transport category changes the BV-BRC resistance comparison.

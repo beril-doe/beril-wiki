@@ -15,9 +15,9 @@ Pseudomonadota (also known as Proteobacteria) is a bacterial phylum. This page c
 
 ## Genome size and confounding
 
-The report's metal_score_norm controls for genome size, which matters because Pseudomonadota tend to have larger genomes. [src: bacdive_metal_validation] The report likely attributes the unexpectedly higher host-associated scores in BacDive to genome-size confounding. It points to dominant large-genome Pseudomonadota pathogens (*Pseudomonas*, *Klebsiella*, *Acinetobacter*) with more KEGG-annotated gene clusters. [src: bacdive_metal_validation]
+The report's metal_score_norm controls for genome size, which matters because Pseudomonadota tend to have larger genomes. The report likely attributes the unexpectedly higher host-associated scores in BacDive to genome-size confounding. It points to dominant large-genome Pseudomonadota pathogens (*Pseudomonas*, *Klebsiella*, *Acinetobacter*) with more KEGG-annotated gene clusters. [src: bacdive_metal_validation]
 
-In the separate phenotype project, the Gram-stain association with metal tolerance cannot be tested within taxonomic classes. It is almost entirely a between-lineage signal of Gram-positive Actinomycetes versus Gram-negative Proteobacteria. [src: bacdive_phenotype_metal_tolerance] The matched data contain no Gram-positive Proteobacteria and no Gram-negative Actinomycetes. [src: bacdive_phenotype_metal_tolerance] The report calls the Gram-negative advantage real but indistinguishable from "being a Proteobacterium" in a predictive model. [src: bacdive_phenotype_metal_tolerance] See [[concepts/phylogenetic-confounding-of-phenotype-metal-tolerance-associations]] and [[entities/actinomycetota]].
+In the separate phenotype project, the Gram-stain association with metal tolerance cannot be tested within taxonomic classes. It is almost entirely a between-lineage signal of Gram-positive Actinomycetes versus Gram-negative Proteobacteria. The matched data contain no Gram-positive Proteobacteria and no Gram-negative Actinomycetes. The report calls the Gram-negative advantage real but indistinguishable from "being a Proteobacterium" in a predictive model. [src: bacdive_phenotype_metal_tolerance] See [[concepts/phylogenetic-confounding-of-phenotype-metal-tolerance-associations]] and [[entities/actinomycetota]].
 
 ## Other measurements
 

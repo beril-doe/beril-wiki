@@ -1,62 +1,23 @@
 {
  "sections": {
-  "clade-size-limits-core-auxiliary-discrimination": {
+  "clade-size-and-core-auxiliary-calls": {
    "claims": {
+    "adp1_deletion_phenotypes:n75": "edit",
     "amr_fitness_cost:n113": "edit",
     "amr_fitness_cost:n30": "edit",
     "amr_fitness_cost:n31": "edit",
-    "conservation_vs_fitness:n46": "edit"
+    "conservation_vs_fitness:n46": "edit",
+    "essential_genome:n83": "edit",
+    "metal_specificity:n20": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "lead": {
-   "claims": {
-    "conservation_vs_fitness:n1": "edit",
-    "conservation_vs_fitness:n2": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "locus-tag-mismatches": {
-   "claims": {
-    "conservation_vs_fitness:n49": "edit",
-    "discoveries:n434": "edit",
-    "discoveries:n435": "edit",
-    "pitfalls:n332": "edit",
-    "pitfalls:n333": "edit",
-    "pitfalls:n334": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "mapping-quality-identity-thresholds": {
-   "claims": {
-    "amr_pangenome_atlas:n107": "edit",
-    "amr_pangenome_atlas:n49": "edit",
-    "core_gene_tradeoffs:n22": "edit",
-    "costly_dispensable_genes:n47": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "organism-attrition-and-exclusions": {
+  "exclusions-and-attrition": {
    "claims": {
     "conservation_vs_fitness:n3": "edit",
     "conservation_vs_fitness:n4": "edit",
@@ -67,31 +28,78 @@
     "metal_fitness_atlas:n19": "edit",
     "metal_fitness_atlas:n20": "edit",
     "prophage_amr_comobilization:n30": "edit",
-    "prophage_amr_comobilization:n70": "edit"
+    "prophage_amr_comobilization:n70": "edit",
+    "truly_dark_genes:n1": "edit",
+    "truly_dark_genes:n87": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "identifier-mismatch-dyella79": {
+   "claims": {
+    "conservation_vs_fitness:n49": "edit",
+    "discoveries:n434": "edit",
+    "discoveries:n435": "edit",
+    "genotype_to_phenotype_enigma:n82": "edit",
+    "pitfalls:n332": "edit",
+    "pitfalls:n333": "edit",
+    "pitfalls:n334": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "identity-thresholds": {
+   "claims": {
+    "amr_pangenome_atlas:n107": "edit",
+    "amr_pangenome_atlas:n44": "edit",
+    "amr_pangenome_atlas:n49": "edit",
+    "core_gene_tradeoffs:n22": "edit",
+    "costly_dispensable_genes:n47": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "conservation_vs_fitness:n1": "edit",
+    "conservation_vs_fitness:n2": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "the-link-table-and-its-coverage": {
    "claims": {
     "amr_fitness_cost:n116": "edit",
-    "amr_pangenome_atlas:n44": "edit",
     "cofitness_coinheritance:n46": "edit",
     "cofitness_coinheritance:n97": "edit",
+    "conservation_vs_fitness:n1": "edit",
     "conservation_vs_fitness:n2": "edit",
     "conservation_vs_fitness:n5": "edit",
     "core_gene_tradeoffs:n25": "edit",
     "essential_genome:n74": "edit",
-    "fitness_effects_conservation:n48": "edit"
+    "fitness_effects_conservation:n48": "edit",
+    "functional_dark_matter:n7": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

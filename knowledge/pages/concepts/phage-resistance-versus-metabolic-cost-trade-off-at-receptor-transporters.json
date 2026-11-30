@@ -1,7 +1,8 @@
 {
  "sections": {
-  "defense-at-the-pore": {
+  "can-a-pore-acting-defense-avoid-the-cost": {
    "claims": {
+    "costly_dispensable_genes:n27": "edit",
     "discoveries:n683": "edit",
     "snipe_defense_system:n144": "edit",
     "snipe_defense_system:n16": "edit",
@@ -10,53 +11,43 @@
     "snipe_defense_system:n78": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "lead": {
    "claims": {
-    "discoveries:n679": "edit",
     "snipe_defense_system:n144": "edit",
+    "snipe_defense_system:n17": "edit",
     "snipe_defense_system:n19": "edit",
     "snipe_defense_system:n20": "edit",
-    "snipe_defense_system:n22": "edit"
+    "snipe_defense_system:n44": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "resistance-by-receptor-loss": {
+  "the-cost-of-losing-the-receptor": {
    "claims": {
     "discoveries:n678": "edit",
+    "discoveries:n679": "edit",
+    "discoveries:n680": "edit",
     "snipe_defense_system:n17": "edit",
     "snipe_defense_system:n19": "edit",
     "snipe_defense_system:n20": "edit",
     "snipe_defense_system:n22": "edit",
+    "snipe_defense_system:n40": "edit",
     "snipe_defense_system:n43": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "the-metabolic-cost": {
-   "claims": {
-    "discoveries:n679": "edit",
-    "discoveries:n680": "edit",
-    "snipe_defense_system:n40": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

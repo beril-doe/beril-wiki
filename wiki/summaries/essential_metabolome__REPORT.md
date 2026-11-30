@@ -6,7 +6,7 @@ full_text: "sources/essential_metabolome__REPORT.md"
 ---
 # GapMind Pathway Analysis Across Essential Gene Organisms
 
-This summary covers the project "GapMind Pathway Analysis Across Essential Gene Organisms". It asked whether a core set of metabolic pathways is universally complete across bacteria with essential-gene data. The answer is "near-universal, not strictly universal". [src: essential_metabolome] The evidence is a pilot of 7 organisms, not the intended 45 Fitness Browser (FB) organisms. [src: essential_metabolome] The report states that it cannot be generalized to a pan-bacterial scale. [src: essential_metabolome]
+This summary covers the project "GapMind Pathway Analysis Across Essential Gene Organisms". It asked whether a core set of metabolic pathways is universally complete across bacteria with essential-gene data. The answer is "near-universal, not strictly universal". The evidence is a pilot of 7 organisms, not the intended 45 Fitness Browser (FB) organisms. The report states that it cannot be generalized to a pan-bacterial scale. [src: essential_metabolome]
 
 ## Key Findings
 
@@ -91,7 +91,7 @@ The report's revised original H1 states that a core set of metabolic pathways is
 
 It judges H1 partially supported with significant caveats. [src: essential_metabolome]
 
-The report also states that no pathways are truly universal (100%) even in this small sample. [src: essential_metabolome] This sits awkwardly beside the finding that 17 of 18 amino acid pathways are present in all 7 organisms. [src: essential_metabolome] The claims do not say how the report reconciles the two. One reading is that C49 refers to a wider set of pathways than the amino acid set, but the claims do not confirm this.
+The report also states that no pathways are truly universal (100%) even in this small sample. This sits awkwardly beside the finding that 17 of 18 amino acid pathways are present in all 7 organisms. [src: essential_metabolome] The claims do not say how the report reconciles the two. One reading is that C49 refers to a wider set of pathways than the amino acid set, but the claims do not confirm this.
 
 The report concludes that completeness is near-universal rather than strictly universal. [src: essential_metabolome]
 
@@ -121,7 +121,7 @@ The other organisms are present, with these prediction counts:
 
 The analysis used GapMind pathway predictions for 7 organisms from the FB set, counting the complete and likely_complete categories. [src: essential_metabolome]
 
-The source of the pathway predictions is the kbase_ke_pangenome collection's gapmind_pathways and genome tables, which cover 305M predictions and 293K genomes. [src: essential_metabolome] Universally essential gene families come from the projects/essential_genome collection's essential_families.tsv, which holds 859 families across 45 organisms. [src: essential_metabolome]
+The source of the pathway predictions is the kbase_ke_pangenome collection's gapmind_pathways and genome tables, which cover 305M predictions and 293K genomes. Universally essential gene families come from the projects/essential_genome collection's essential_families.tsv, which holds 859 families across 45 organisms. [src: essential_metabolome]
 
 The report's data files are:
 - data/pathway_completeness.tsv has 80 rows covering all pathway completeness across 7 organisms. [src: essential_metabolome]

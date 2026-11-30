@@ -19,12 +19,12 @@ Across Methylobacterium genomes, 102/209 carry xoxF and 46/209 carry lanmodulin.
 
 ## Plant association
 
-Methylobacterium was a dominant phyllosphere genus with 13 species. [src: plant_microbiome_ecotypes] Together with Sphingomonas, this matches Knief et al. (2012), who identified methylotrophy as the defining phyllosphere function. [src: plant_microbiome_ecotypes]
+Methylobacterium was a dominant phyllosphere genus with 13 species. Together with Sphingomonas, this matches Knief et al. (2012), who identified methylotrophy as the defining phyllosphere function. [src: plant_microbiome_ecotypes]
 
 In the genus dossier, Methylobacterium had 17 plant-associated species and a dual-nature cohort assignment. Its PGP (plant growth promoting) ratio was 0.41. Its cluster-robust markers were cellulase, pectinase, effector, phenazine and phosphate-sol. The table listed no H7-significant species and no H6-significant species–host pair, and MGnify soil BGC (biosynthetic gene cluster) data were unavailable. [src: plant_microbiome_ecotypes] See [[concepts/dual-nature-plant-associated-bacteria-and-the-validity-of-marker-based-cohorts]] and [[concepts/compartment-specific-functional-differentiation-of-plant-associated-bacteria]].
 
 ## Caveats
 
-M. extorquens is a major plant-associated taxon missing from the reported phylogenetic-tree coverage. [src: plant_microbiome_ecotypes] The report proposes M. extorquens as a near-pure beneficial organism, alongside Xylella fastidiosa as a near-pure pathogen, for a stronger follow-up validation of the marker panel. [src: plant_microbiome_ecotypes]
+M. extorquens is a major plant-associated taxon missing from the reported phylogenetic-tree coverage. The report proposes M. extorquens as a near-pure beneficial organism, alongside Xylella fastidiosa as a near-pure pathogen, for a stronger follow-up validation of the marker panel. [src: plant_microbiome_ecotypes]
 
 See also [[summaries/lanthanide_methylotrophy_atlas__REPORT]] and [[summaries/plant_microbiome_ecotypes__REPORT]].

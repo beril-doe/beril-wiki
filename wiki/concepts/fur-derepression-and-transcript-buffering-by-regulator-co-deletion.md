@@ -5,7 +5,7 @@ sources: ["summaries/caulobacter_fur_lipida_loss__REPORT.md"]
 ---
 # Fur derepression and transcript buffering by regulator co-deletion
 
-In *Caulobacter crescentus*, loss of the iron regulator Fur derepresses iron-uptake genes, and co-deleting sspB blunts a separate respiratory program. [src: caulobacter_fur_lipida_loss] The Fur arm is supported at the transcript and fitness level. [src: caulobacter_fur_lipida_loss] The ΔsspB buffering is real at the transcript level but has no independent fitness support, so its mechanistic role stays a hypothesis. [src: caulobacter_fur_lipida_loss] This page covers one strain background (see [[entities/caulobacter-crescentus]] and the [[summaries/caulobacter_fur_lipida_loss__REPORT|report summary]]).
+In *Caulobacter crescentus*, loss of Fur derepresses iron-uptake and transporter genes, and co-deleting sspB blunts a separate respiratory transcript program. The Fur effect is supported at transcript and fitness level. The sspB buffering is real at transcript level, but its mechanistic importance is only a hypothesis. [src: caulobacter_fur_lipida_loss] All evidence comes from one report and one strain background. See [[summaries/caulobacter_fur_lipida_loss__REPORT]] and [[entities/caulobacter-crescentus]].
 
 ## Literature Context
 
@@ -19,35 +19,41 @@ The ΔsspB buffering extends the literature and is novel. The buffered set cente
 
 ## Fur derepression
 
-The report re-analyzed supplementary Table 2 of Leaden et al. 2018 (PMID, PubMed identifier, 30210482), a published Δfur RNA-seq study, to get a Fur-only gene signature. [src: caulobacter_fur_lipida_loss] The 4584-vs-4580 contrast (Δfur ΔsspB ΔrsaA vs ΔrsaA) correlates with that signal at Spearman ρ = 0.315, p = 2.08e-03 over 93 Leaden Δfur differentially expressed genes (DEGs), with 71% sign concordance. [src: caulobacter_fur_lipida_loss] The report reads this as confirming Fur derepression as a major component of its signal. [src: caulobacter_fur_lipida_loss] It labels the claim that Δfur derepresses TonB-dependent transporter (TBDT) and iron-uptake systems as supported. [src: caulobacter_fur_lipida_loss]
+The report re-analyzed supplementary Table 2 of Leaden et al. 2018 (PMID, PubMed identifier, 30210482), a published Δfur RNA-seq study, to get a Fur-only differentially expressed gene (DEG) signature. The 4584-vs-4580 contrast (Δfur ΔsspB ΔrsaA vs ΔrsaA) correlates with that signal at Spearman ρ = 0.315, p = 2.08e-03 over 93 Leaden Δfur DEGs, with 71% sign concordance. The report reads this as confirming Fur derepression as a major component of its signal. It rates the claim that Δfur derepresses TonB-dependent transporter (TBDT) and iron-uptake systems as supported. [src: caulobacter_fur_lipida_loss]
 
-In the scatter, an amplified cohort exceeds Leaden's logFC. HutA, the iron-derepressed TBDT, is the extreme point at +10.5 vs Leaden's +2.2. [src: caulobacter_fur_lipida_loss] ChvT, HutA and the FrpB cluster encode outer-membrane transport machinery normally used for iron acquisition. [src: caulobacter_fur_lipida_loss] An earlier Fur ChIP/microarray study (da Silva Neto et al. 2009, PMID 19520766) cross-validates HutA, the FrpB-like cluster and bacterioferritin as canonical Fur targets. [src: caulobacter_fur_lipida_loss]
+The scatter shows an amplified cohort exceeding Leaden's logFC. HutA, an iron-derepressed TBDT, is the extreme point at +10.5 versus Leaden's +2.2. Da Silva Neto et al. 2009 (PMID 19520766), an earlier Fur ChIP/microarray study, cross-validates HutA, the FrpB-like cluster and bacterioferritin as canonical Fur targets. ChvT, HutA and the FrpB cluster encode outer-membrane transport machinery whose normal job is iron acquisition. [src: caulobacter_fur_lipida_loss]
 
-In the fitness analysis, the Fur-released set (Path A) shows marginal but real enrichment. ChvT (CCNA_03108) has |t| = 43.7 under envelope stress, and the TBDTs CCNA_02910, 00210, 02048 and 00028 have |t| 9-28. [src: caulobacter_fur_lipida_loss] The concordant_strong subset (32 genes) has 17/32 = 53% phenotype-bearing genes against a 33.25% background (fold 1.60×, hypergeometric p=0.016), which the report calls marginal enrichment. [src: caulobacter_fur_lipida_loss] See [[concepts/calibration-of-fitness-phenotype-thresholds-against-genome-background]] for the threshold logic.
+The transcriptome used a single PYE rich-medium condition. The Fur signal is therefore constitutive Δfur derepression, not a real iron-limitation response. [src: caulobacter_fur_lipida_loss]
 
-The report proposes, but does not directly show, that this machinery may take part in sphingolipid (CPG) trafficking through the shared Lpt apparatus. [src: caulobacter_fur_lipida_loss] The Δfur arm of the "dual-release switch" is treated as supported. [src: caulobacter_fur_lipida_loss]
+### Fitness evidence for the Fur-released set
 
-## Transcript buffering by ΔsspB
+The Path A concordant_strong subset (32 genes) is marginally enriched for envelope-stress phenotype-bearing genes: 17/32 = 53% against a 33.25% background, fold 1.60×, hypergeometric p=0.016. ChvT (CCNA_03108) has |t| = 43.7 under envelope stress. Other Fur-derepressed TBDTs (CCNA_02910, 00210, 02048, 00028) have |t| 9-28. [src: caulobacter_fur_lipida_loss] For how such thresholds are set, see [[concepts/calibration-of-fitness-phenotype-thresholds-against-genome-background]].
 
-Co-deleting sspB blunts a program that Δfur alone would otherwise repress. 53 of the 93 Leaden Δfur DEGs sit near logFC ~0 in 4584-vs-4580 despite -5 to -9 in Leaden. [src: caulobacter_fur_lipida_loss] The buffered set is dominated by the cbb3 / cyd / fix-NOPQ micro-aerobic respiratory operon (CCNA_01466-01476, ccoNOPQ, cydCDA, fixG/H/I). [src: caulobacter_fur_lipida_loss] The report calls this a new observation, possible only because Δfur ΔsspB was compared with Leaden's Δfur-alone data. [src: caulobacter_fur_lipida_loss]
+## Transcript buffering by sspB co-deletion
 
-## Does the buffered set matter mechanistically?
+Co-deleting sspB buffers a transcript-level program that Δfur alone would otherwise repress. Of the 93 Leaden Δfur DEGs, 53 are blunted. They sit at logFC ~0 in 4584-vs-4580 despite -5 to -9 in Leaden. The buffered cohort spans Leaden's full range. [src: caulobacter_fur_lipida_loss]
 
-Not on current evidence. The buffering is real at the transcript level, but the fitness data give no independent support that this set is critical for Δlpxc rescue. [src: caulobacter_fur_lipida_loss] The Path B phenotype-bearing rate (34.6%) is indistinguishable from genome background (33.25%, hypergeometric p=0.515). [src: caulobacter_fur_lipida_loss] In the hypothesis table, 9/26 = 35% passed the ≥10% threshold but were not enriched (fold 1.04×, p=0.515), so the report demoted this arm to a hypothesis. [src: caulobacter_fur_lipida_loss] The fitness data do not favor cbb3/fix genes over randomly drawn genes under envelope stress. [src: caulobacter_fur_lipida_loss]
+The buffered set is dominated by the cbb3 / cyd / fix-NOPQ micro-aerobic respiratory operon: CCNA_01466-01476, ccoNOPQ, cydCDA and fixG/H/I. The report calls this a new observation, possible only by comparing Δfur ΔsspB with Leaden's Δfur-alone data. [src: caulobacter_fur_lipida_loss]
 
-The report therefore demotes "respiratory ATP (adenosine triphosphate) required" from an established finding to a working hypothesis. [src: caulobacter_fur_lipida_loss] This model is mechanistically plausible but not established. [src: caulobacter_fur_lipida_loss] The ΔsspB respiratory-protection arm is a plausible hypothesis, not statistically distinguished from genome background. [src: caulobacter_fur_lipida_loss] The report still supports a multi-layer model of Δfur ΔsspB-permitted Δlpxc viability. [src: caulobacter_fur_lipida_loss] This builds on Zik et al., who established that Δlpxc viability requires both Δfur and the anionic sphingolipid CPG. They also found that Fur-regulated processes, not iron status per se, underlie viability. [src: caulobacter_fur_lipida_loss]
+## Does buffering matter mechanistically?
 
-## Predictions of the switch model
+Probably not demonstrably. The Path B (SspB-buffered) phenotype-bearing rate is 34.6%, indistinguishable from the 33.25% genome background (p=0.515). In the summary table, 9/26 = 35% pass the ≥10% threshold but are not enriched (fold 1.04×, p=0.515), so the report demoted the arm to a hypothesis. The recalibrated verdict marks Path B as not supported (1.04×, p=0.515). The fitness data do not selectively support cbb3/fix genes as more critical than random genes under envelope stress. [src: caulobacter_fur_lipida_loss]
 
-The dual-release-switch model predicts that Δlpxc should not be viable on a Δfur-alone background (sspB intact), because the cbb3/fix respiratory chain would shut down. [src: caulobacter_fur_lipida_loss] It also predicts that Δlpxc should not be viable on a ΔsspB-alone background (fur intact), because Fur would repress the transport machinery needed for sphingolipid trafficking. [src: caulobacter_fur_lipida_loss] The report states that both predictions are testable in the existing Ryan-lab strain background. [src: caulobacter_fur_lipida_loss]
+The buffering is real at transcript level, but the fitness data give no independent support that this set is critical for Δlpxc rescue. The report demoted "respiratory ATP (adenosine triphosphate) required" from an established finding to a working hypothesis. It remains plausible but unestablished. The report reads the dual-release switch as Δfur arm supported, ΔsspB respiratory-protection arm a plausible hypothesis. It says the combined evidence supports a multi-layer model of Δfur ΔsspB-permitted Δlpxc viability. [src: caulobacter_fur_lipida_loss] This shows the discipline described in [[concepts/adversarial-review-pre-registration-and-multiple-testing-discipline]].
 
-## Limits
+Zik et al. established that Δlpxc viability requires both Δfur and the anionic sphingolipid CPG, and that Fur-regulated processes, not iron status per se, underlie it. The report proposes that iron-uptake machinery in the rescued state may take part in CPG trafficking via shared Lpt apparatus. It does not demonstrate this. [src: caulobacter_fur_lipida_loss]
 
-The transcriptome came from a single PYE rich-medium routine condition. The Fur signal is constitutive Δfur derepression, not a real iron-limitation response. [src: caulobacter_fur_lipida_loss]
+### Predictions of the dual-release switch
+
+The model predicts that Δlpxc should not be viable on a Δfur-alone background (sspB intact), because the cbb3/fix respiratory chain would shut down. It also predicts that Δlpxc should not be viable on a ΔsspB-alone background (fur intact), because Fur would repress transport machinery needed for sphingolipid trafficking. The report says both predictions are testable in the existing Ryan-lab strain background. [src: caulobacter_fur_lipida_loss]
+
+## Tensions
+
+- The Fur-derepression arm is supported by concordance and by marginal Path A enrichment. [src: caulobacter_fur_lipida_loss] The sspB-buffering arm is real in transcripts but not distinguished from background in fitness. [src: caulobacter_fur_lipida_loss]
 
 ## Open Directions
 
-- Make the two Δlpxc crosses above (Δfur alone, ΔsspB alone) in the Ryan-lab background to test both arms of the switch directly.
-- Measure fitness or transcripts under iron limitation to separate real iron-limitation responses from constitutive derepression.
-- Perturb the cbb3/fix respiratory chain genetically in the rescued strain to test the respiratory-ATP hypothesis, which the existing fitness data cannot.
-- Test whether iron-uptake transporters such as ChvT and HutA take part in CPG trafficking, which the report does not demonstrate.
+- Test the two genetic predictions above, Δlpxc on Δfur alone and on ΔsspB alone. This would test the dual-release switch directly.
+- Measure Fur and sspB effects under real iron limitation. This would separate constitutive derepression from an iron-limitation response, which the single PYE condition cannot do.
+- Test the cbb3/fix operon with targeted perturbation of respiration in the rescued strain. Genome-wide fitness could not discriminate this set from background.
+- Test whether TBDT and iron-uptake machinery take part in CPG trafficking via Lpt. This is proposed but undemonstrated.

@@ -16,6 +16,6 @@ Kraken2 (also Kraken, or kraken2 read-based taxonomy) is a read-based taxonomic 
 
 ## Use in the Harvard Forest warming study
 
-The Harvard Forest dataset `data/kraken2_taxa_by_sample.tsv.gz` has 189,465 rows of read-based taxonomy abundances per biosample, rank and taxon. [src: harvard_forest_warming] The phylum analysis ran per-phylum Welch t-tests on kraken2 read-based relative abundance. It used n=14 control and 14 heated direct samples, with BH-FDR (Benjamini-Hochberg false discovery rate) correction across phyla × horizon. [src: harvard_forest_warming]
+The Harvard Forest dataset `data/kraken2_taxa_by_sample.tsv.gz` has 189,465 rows of read-based taxonomy abundances per biosample, rank and taxon. The phylum analysis ran per-phylum Welch t-tests on kraken2 read-based relative abundance. It used n=14 control and 14 heated direct samples, with BH-FDR (Benjamini-Hochberg false discovery rate) correction across phyla × horizon. [src: harvard_forest_warming]
 
 The site's published compositional warming signal (Actinobacteria up, Acidobacteria down) was recoverable from kraken2 read-based taxonomy at q<0.05 in 14+14 samples. [src: harvard_forest_warming] See [[summaries/harvard_forest_warming__REPORT]] and [[concepts/warming-response-of-soil-microbial-community-composition]].

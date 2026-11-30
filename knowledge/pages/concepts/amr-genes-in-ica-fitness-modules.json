@@ -1,54 +1,80 @@
 {
  "sections": {
-  "cross-organism-conservation": {
+  "conservation-of-amr-module-families": {
    "claims": {
     "amr_cofitness_networks:n4": "edit",
     "amr_cofitness_networks:n52": "edit",
-    "amr_cofitness_networks:n76": "edit"
+    "amr_cofitness_networks:n77": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "core-genome-content-and-essential-genes": {
+   "claims": {
+    "conservation_fitness_synthesis:n18": "edit",
+    "field_vs_lab_fitness:n54": "edit",
+    "metal_fitness_atlas:n55": "edit",
+    "module_conservation:n0": "edit",
+    "module_conservation:n10": "edit",
+    "module_conservation:n12": "edit",
+    "module_conservation:n13": "edit",
+    "module_conservation:n14": "edit",
+    "module_conservation:n15": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "lead": {
    "claims": {
     "amr_cofitness_networks:n1": "edit",
-    "discoveries:n224": "edit"
+    "amr_cofitness_networks:n2": "edit",
+    "amr_cofitness_networks:n4": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "membership-and-module-size": {
+  "membership-of-amr-genes-in-modules": {
    "claims": {
     "amr_cofitness_networks:n1": "edit",
     "amr_cofitness_networks:n2": "edit",
     "amr_cofitness_networks:n3": "edit",
     "amr_cofitness_networks:n5": "edit",
     "amr_cofitness_networks:n75": "edit",
+    "amr_cofitness_networks:n76": "edit",
     "discoveries:n224": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "supporting-literature": {
+  "module-size-and-families-in-the-wider-ica-set": {
    "claims": {
-    "amr_cofitness_networks:n77": "edit"
+    "conservation_fitness_synthesis:n16": "edit",
+    "fitness_modules:n0": "edit",
+    "fitness_modules:n30": "edit",
+    "fitness_modules:n43": "edit",
+    "fitness_modules:n9": "edit",
+    "module_conservation:n23": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

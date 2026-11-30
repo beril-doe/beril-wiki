@@ -1,7 +1,26 @@
 {
  "sections": {
-  "detection-and-prevalence-at-oak-ridge": {
+  "genus-level-resolution": {
    "claims": {
+    "gene_function_ecological_agora:n1334": "edit",
+    "genotype_to_phenotype_enigma:n330": "edit",
+    "genotype_to_phenotype_enigma:n331": "edit",
+    "lab_field_ecology:n29": "edit",
+    "lab_field_ecology:n42": "edit",
+    "lab_field_ecology:n68": "edit",
+    "webofmicrobes_explorer:n72": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "how-much-of-the-reference-set-is-detected": {
+   "claims": {
+    "genotype_to_phenotype_enigma:n58": "edit",
+    "genotype_to_phenotype_enigma:n62": "edit",
     "lab_field_ecology:n0": "edit",
     "lab_field_ecology:n1": "edit",
     "lab_field_ecology:n16": "edit",
@@ -11,64 +30,51 @@
     "lab_field_ecology:n6": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "genus-level-resolution": {
-   "claims": {
-    "genotype_to_phenotype_enigma:n330": "edit",
-    "genotype_to_phenotype_enigma:n331": "edit",
-    "lab_field_ecology:n29": "edit",
-    "lab_field_ecology:n42": "edit",
-    "lab_field_ecology:n68": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "lead": {
    "claims": {
-    "genotype_to_phenotype_enigma:n330": "edit",
-    "lab_field_ecology:n0": "edit",
-    "lab_field_ecology:n16": "edit",
+    "lab_field_ecology:n31": "edit",
     "lab_field_ecology:n42": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "missing-reference-organisms": {
+  "other-coverage-limits-reported": {
    "claims": {
-    "lab_field_ecology:n73": "edit"
+    "comprehensive_metal_ecology:n723": "edit",
+    "ecotype_analysis:n15": "edit",
+    "essential_genome:n70": "edit",
+    "microbeatlas_metal_ecology:n515": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "rarity-of-a-model-organism": {
+  "rare-model-organisms": {
    "claims": {
     "lab_field_ecology:n14": "edit",
     "lab_field_ecology:n15": "edit",
-    "lab_field_ecology:n29": "edit",
     "lab_field_ecology:n31": "edit",
-    "lab_field_ecology:n4": "edit"
+    "lab_field_ecology:n4": "edit",
+    "lab_field_ecology:n73": "edit",
+    "microbeatlas_metal_ecology:n385": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

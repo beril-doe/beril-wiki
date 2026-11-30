@@ -1,11 +1,11 @@
 ---
 type: "Concept"
 description: "Whether combining gapfilling, fitness, pangenome conservation, GapMind and sequence homology can assign genes to gapfilled reactions, including dark reactions lacking EC numbers and how confidence tiers are set; stops at experimental validation."
-sources: ["summaries/acinetobacter_adp1_explorer__REPORT.md", "summaries/annotation_gap_discovery__REPORT.md", "summaries/pitfalls.md"]
+sources: ["summaries/acinetobacter_adp1_explorer__REPORT.md", "summaries/annotation_gap_discovery__REPORT.md", "summaries/essential_genome__REPORT.md", "summaries/functional_dark_matter__REPORT.md", "summaries/fw300_metabolic_consistency__REPORT.md", "summaries/pathway_capability_dependency__REPORT.md", "summaries/pitfalls.md", "summaries/truly_dark_genes__REPORT.md"]
 ---
 # Multi-evidence triangulation of metabolic annotation gaps
 
-It proposes validation but has not done it. [src: annotation_gap_discovery] In [[summaries/annotation_gap_discovery__REPORT]], the five integrated evidence types were gapfilling, fitness, pangenome, GapMind and BLAST. [src: annotation_gap_discovery] Together they assigned candidate genes to 96 (47.8%) of 201 gapfilled enzymatic reaction-organism pairs across 14 Fitness Browser organisms and 18 carbon sources. [src: annotation_gap_discovery] Reactions without EC (Enzyme Commission) numbers ("dark reactions") resolved far less often. [src: annotation_gap_discovery]
+Combining gapfilling, fitness, pangenome conservation, GapMind and BLAST homology assigned candidate genes to nearly half of gapfilled reactions in one multi-organism study. The evidence is a single analysis in 14 Fitness Browser organisms and 18 carbon sources, with no experimental validation yet. Reactions that lacked a ModelSEED EC (Enzyme Commission) number, called dark reactions, resolved far less often. [src: annotation_gap_discovery]
 
 ## Literature Context
 
@@ -17,62 +17,58 @@ The corpus is consistent with this literature. The annotation gap discovery repo
 
 The corpus extends the literature by adding fitness, pangenome conservation and GapMind evidence to homology across 14 organisms. The candidate papers do not describe a comparable multi-evidence scheme, so the report's claim of a first systematic five-evidence integration is neither supported nor contradicted here. These are the report's own claims. As the hub notes, the assignments are proposals and have not been validated experimentally. The ESKAPE review's emphasis on limited experimental validation applies equally to them [PMID 42841777](https://pubmed.ncbi.nlm.nih.gov/42841777/).
 
-## Resolution rate and hypothesis test
+## What triangulation resolved
 
-The report states that H1 is supported, because 47.8% exceeds the pre-specified 30% threshold. [src: annotation_gap_discovery] Its confidence tiers split the pairs as follows:
+Candidate genes with confidence scoring were assigned to 96 (47.8%) of 201 gapfilled enzymatic reaction-organism pairs. The report states that this exceeds its pre-specified H1 threshold of 30%, which supports its hypothesis that integrating several evidence types resolves a significant fraction of annotation gaps. No convincing gene candidate was found for 105 pairs (52.2%). The report claims this is the first systematic integration of five evidence types: gapfilling, fitness, pangenome, GapMind and BLAST. Its pangenome framework transfers evidence across the 14 focal species instead of resolving gaps organism by organism. It extends earlier fitness-guided work by Price et al. (2022), which annotated 716 proteins from mutant fitness data. It also adds fitness and pangenome evidence that the likelihood-based gap-filling of Benedict et al. (2014) did not use. [src: annotation_gap_discovery]
 
-- High: 44 pairs (21.9%), combining BLAST homology, fitness evidence and pangenome conservation. [src: annotation_gap_discovery]
-- Medium: 19 pairs (9.5%), BLAST homology with partial supporting evidence. [src: annotation_gap_discovery]
-- Low: 33 pairs (16.4%), a single evidence stream only. [src: annotation_gap_discovery]
-- Unresolved: 105 pairs (52.2%), with no convincing gene candidate. [src: annotation_gap_discovery]
+## Confidence tiers
 
-The report notes that the high-confidence share closely matches the 15-25% range expected in its research plan. [src: annotation_gap_discovery] It presents the tiers as a way to prioritize experimental follow-up. [src: annotation_gap_discovery]
+Confidence depends on how many evidence streams agree.
+
+- High confidence: 44 pairs (21.9%), combining BLAST homology, fitness evidence and pangenome conservation. [src: annotation_gap_discovery]
+- Medium confidence: 19 pairs (9.5%), using BLAST homology with partial supporting evidence. [src: annotation_gap_discovery]
+- Low confidence: 33 pairs (16.4%), using a single evidence stream. [src: annotation_gap_discovery]
+
+The high-confidence share closely matches the 15-25% range expected in the research plan. The report says the tiers give actionable prioritization for experimental follow-up. [src: annotation_gap_discovery]
 
 ## Contribution of each evidence stream
 
-No single stream is sufficient, according to the report's leave-one-out cross-validation. [src: annotation_gap_discovery] These are the pairs resolved by each configuration:
+The leave-one-out analysis shows that no single stream is sufficient. [src: annotation_gap_discovery] Resolved pairs per configuration:
 
-| Configuration | Pairs resolved | Share |
-|---|---|---|
-| Full pipeline | 96 [src: annotation_gap_discovery] | 47.8% |
-| Without NB03 (EC match) | 86 [src: annotation_gap_discovery] | 42.8% |
-| Without NB04 (Bakta) | 80 [src: annotation_gap_discovery] | 39.8% |
-| Without NB06 (BLAST) | 73 [src: annotation_gap_discovery] | 36.3% |
-| BLAST alone | 70 [src: annotation_gap_discovery] | 34.8% |
-| NB03 alone | 51 [src: annotation_gap_discovery] | 25.4% |
-| NB04 alone | 22 [src: annotation_gap_discovery] | 10.9% |
+- Full pipeline: 96 pairs (47.8%). [src: annotation_gap_discovery]
+- Without NB03 (EC match): 86 pairs (42.8%). [src: annotation_gap_discovery]
+- Without NB04 (Bakta): 80 pairs (39.8%). [src: annotation_gap_discovery]
+- Without NB06 (BLAST): 73 pairs (36.3%). [src: annotation_gap_discovery]
+- BLAST alone: 70 pairs (34.8%). [src: annotation_gap_discovery]
+- NB03 alone: 51 pairs (25.4%). [src: annotation_gap_discovery]
+- NB04 alone: 22 pairs (10.9%). [src: annotation_gap_discovery]
 
-BLAST was the most impactful single stream, and the full pipeline added 13 percentage points over BLAST alone. [src: annotation_gap_discovery] Removing any one stream kept resolution above 36%, which the report reads as robustness. [src: annotation_gap_discovery]
+BLAST homology was the most impactful single stream, and the full pipeline adds 13 percentage points over BLAST alone. Removing any single stream kept resolution above 36%, which the report reads as robustness. [src: annotation_gap_discovery]
 
-The streams work as follows:
+The EC-based matching step (NB03) matched gapfilled reaction EC numbers to Fitness Browser gene annotations via pangenome gene clusters. It resolved 51/201 pairs with 107 gene candidates. The Bakta step (NB04) queried alternative EC numbers and product-name matches for dark reactions. It added 22 newly resolved pairs and 1,459 Bakta EC candidate entries. Pangenome fitness profiling built a 57 EC by 14 organism presence/absence matrix and identified 11 strong co-occurrence cases. It also found four carbon-source-specific fitness defects. [src: annotation_gap_discovery]
 
-- EC-based matching linked gapfilled reaction EC numbers to Fitness Browser gene annotations via pangenome gene clusters. It resolved 51 of 201 pairs (25.4%) with 107 gene candidates. [src: annotation_gap_discovery]
-- [[entities/bakta]] alternative annotations queried alternative EC numbers and product-name matches for dark reactions. They added 22 newly resolved pairs (10.9%) and 1,459 EC candidate entries. [src: annotation_gap_discovery]
-- Pangenome fitness profiling built a 57 EC by 14 organism presence/absence matrix and computed fitness specificity z-scores. [src: annotation_gap_discovery] It found 11 strong co-occurrence cases and four carbon-source-specific fitness defects. [src: annotation_gap_discovery]
-- GapMind (see [[entities/gapmind]]) partially corroborated gapfilling across 104 GapMind-gapfill pathway pairings. [src: annotation_gap_discovery] It classified pathways as incomplete for many of the same carbon sources where ModelSEED required gapfilling. [src: annotation_gap_discovery] For its limits, see [[concepts/reliability-and-coverage-limits-of-gapmind-pathway-predictions]].
-- BLAST hits meeting high-confidence thresholds (>=30% identity, >=70% coverage, e-value <=1e-10) were concentrated in branched-chain amino acid biosynthesis and polyamine metabolism. [src: annotation_gap_discovery] The top reactions by hit count were rxn02185, rxn03436 and rxn15947, which encode well-characterized enzymes with broad phylogenetic distribution. [src: annotation_gap_discovery]
+High-confidence BLAST hits (>=30% identity, >=70% coverage, e-value <=1e-10) were concentrated in branched-chain amino acid biosynthesis and polyamine metabolism. The top reactions by hit count (rxn02185, rxn03436, rxn15947) encode well-characterized enzymes with broad phylogenetic distribution. Reactions rxn02185 and rxn03436 were each resolved with high confidence in 9 of 14 organisms. The report interprets this consistent co-resolution of sequential pathway steps as validation of triangulation. The report names these two reactions across 9 organisms as priority targets for experimental validation. [src: annotation_gap_discovery]
 
-## Pathway co-resolution
-
-Two sequential branched-chain amino acid steps were each resolved with high confidence in 9 of 14 organisms. These were rxn02185 (2-acetolactate pyruvate-lyase, EC 2.2.1.6) and rxn03436 (acetohydroxy acid isomeroreductase, EC 1.1.1.86). [src: annotation_gap_discovery] The report interprets this co-resolution as validating triangulation: when one pathway gene is found, the adjacent step's gene is typically recoverable. [src: annotation_gap_discovery] This is the report's interpretation, not an independent test.
+GapMind pathway predictions partially corroborated the gapfilling across 104 GapMind-gapfill pathway pairings. GapMind called pathways incomplete for many of the same carbon sources where ModelSEED needed gapfilling. [src: annotation_gap_discovery] See [[entities/gapmind]] and [[concepts/reliability-and-coverage-limits-of-gapmind-pathway-predictions]].
 
 ## Dark reactions
 
-Of 201 gapfilled reactions, 50 (24.9%) had no ModelSEED EC number and were designated dark reactions. [src: annotation_gap_discovery] Only 8 of these 50 (16%) were resolved, against 88 of 151 (58.3%) for reactions with known EC numbers. [src: annotation_gap_discovery] Dark reactions are known only by stoichiometry, so both homology searches and annotation cross-referencing are harder. [src: annotation_gap_discovery] A related platform limit is that the KBase Data Lakehouse has no EC-to-reaction mapping on the `reaction` table. The pitfalls digest suggests bridging via eggNOG KEGG_ko/KEGG_Reaction to KEGG R-numbers, or using GapMind pathways. [src: pitfalls] See also [[entities/modelseed-biochemistry]].
+Of 201 gapfilled reactions, 50 (24.9%) lacked a ModelSEED EC number and were designated dark reactions. Only 8 of these 50 (16%) were resolved, against 88 of 151 (58.3%) for reactions with known EC numbers. Dark reactions are known only by stoichiometry, so both sequence homology searches and annotation cross-referencing are harder. The report names the 50 EC-less reactions as high-priority targets for enzyme prediction tools such as DeepEC and CLEAN and for experimental biochemistry. It also names the 50 EC-less reactions and 105 unresolved pairs as high-value targets for enzyme characterization. [src: annotation_gap_discovery] A separate report notes that the reaction table in the KBase Data Lakehouse has no EC-to-reaction mapping. It suggests bridging through eggNOG KEGG_ko or KEGG_Reaction, or using GapMind pathways. [src: pitfalls]
 
-## Context and novelty claims
+## Related context from other reports
 
-Price et al. (2022, PLoS Genetics) used mutant fitness data to fill bacterial catabolic pathway gaps, annotating 716 proteins. [src: annotation_gap_discovery] The report extends this by integrating fitness with gapfilling, pangenome conservation and sequence homology rather than relying mainly on fitness. [src: annotation_gap_discovery] Benedict et al. (2014, PLoS Comput Biol) developed likelihood-based gap-filling annotations using sequence homology. [src: annotation_gap_discovery] The report's scoring also weights multiple evidence types but adds fitness and pangenome evidence. [src: annotation_gap_discovery] The report claims this is the first systematic integration of five evidence types across multiple organisms at once. [src: annotation_gap_discovery] It also says the pangenome framework allows evidence transfer across the 14 focal species. [src: annotation_gap_discovery] These are the report's own claims.
+A separate dark-gene census assigns all 57,011 dark genes to darkness tiers using 6 binary evidence flags. Strong testable hypotheses cover 6.0% of dark genes. The same report finds 1,256 organism-pathway pairs where dark genes co-occur with GapMind pathway gaps. Its curated domain matching finds 3,186 of 57,011 dark genes with annotations compatible with a gapped pathway, giving 42,239 gene-pathway candidates, 5,398 of them high-confidence EC prefix matches. That report cautions that co-occurrence only suggests dark genes could encode missing steps. Confirming it requires EC number matching, structure prediction or experimental validation. [src: functional_dark_matter] See [[concepts/metabolic-pathway-gap-filling-by-unannotated-genes]].
 
-A separate report, [[summaries/acinetobacter_adp1_explorer__REPORT]], catalogs 243 missing functions in ADP1. [src: acinetobacter_adp1_explorer] It describes them as genuine gaps in genomic evidence that affect prediction reliability. [src: acinetobacter_adp1_explorer] It proposes assessing gapfill confidence with pangenome conservation, since 87% of growth predictions depend on gapfilling. [src: acinetobacter_adp1_explorer] This is a proposal, not a result. For model-versus-experiment agreement, see [[concepts/concordance-of-genome-scale-metabolic-model-predictions-with-experimental-data]].
+## Caveats and proposed validation
 
-## Proposed validation
+Bidirectional best BLAST hit orthology can miss paralogs, gene fusions and distant homologs, so some orphan essentials may have undetected diverged orthologs. [src: essential_genome] Pathways that GapMind scores incomplete but whose mapped genes are fitness-important (24/161, 14.9%) may reflect annotation gaps or salvage routes. [src: pathway_capability_dependency] In the ADP1 database, 243 missing functions are cataloged. The ADP1 report says they are genuine gaps in genomic evidence that affect prediction reliability. That report notes that 87% of growth predictions depend on gapfilling, and proposes assessing gapfill confidence with pangenome conservation. [src: acinetobacter_adp1_explorer]
 
-The report states that the 44 high-confidence assignments are directly testable via targeted gene knockouts, such as CRISPR interference (CRISPRi), on specific carbon sources. [src: annotation_gap_discovery] It names rxn02185 and rxn03436 across 9 organisms as priority targets. [src: annotation_gap_discovery] It also identifies the 50 EC-less reactions as targets for enzyme prediction tools such as DeepEC and CLEAN and for experimental biochemistry. [src: annotation_gap_discovery] It treats those 50 reactions and the 105 unresolved pairs as high-value targets for enzyme characterization. [src: annotation_gap_discovery] The proposals in these claims are not reported as completed.
+The annotation-gap report says its 44 high-confidence assignments are directly testable by targeted gene knockouts such as CRISPRi (CRISPR interference) on specific carbon sources. [src: annotation_gap_discovery] For sequences with no detectable sequence homology, another report calls structure prediction and Foldseek remote-homolog search the most promising path to annotation. [src: truly_dark_genes] A third report proposes mapping fitness-important genes to GapMind pathway steps to tell biosynthetic, catabolic and regulatory roles apart. [src: fw300_metabolic_consistency]
 
 ## Open Directions
 
-- Knock out the genes behind the 44 high-confidence assignments on the relevant carbon sources, starting with rxn02185 and rxn03436. This would show whether the confidence tiers predict true gene function.
-- Run DeepEC and CLEAN on the 50 EC-less reactions, then follow up with biochemistry. This targets the dark-reaction gap, where only 16% resolved.
-- Apply the pangenome-conservation confidence assessment to ADP1's gapfilled reactions, to test whether it improves prediction reliability.
-- Characterize the 105 unresolved pairs experimentally, to find what evidence the current streams miss.
+- Test the 44 high-confidence gene-reaction assignments by CRISPRi knockout on the specific carbon sources. Start with rxn02185 and rxn03436 across 9 organisms. This would supply the validation the tiers lack.
+- Run enzyme prediction tools (DeepEC, CLEAN) on the 50 EC-less reactions, and follow with biochemistry. This targets the weakest-resolved class.
+- Check which of the 105 unresolved pairs have candidate genes with no detectable sequence homology, and apply structure prediction and Foldseek remote-homolog search to those. This would test whether structure-based search reaches gaps that BLAST cannot.
+- Assess ADP1 gapfill confidence using pangenome conservation. This would show whether the tiering approach transfers to a model that depends heavily on gapfilling.
+- Map fitness-important genes to specific GapMind pathway steps. This would show whether they are biosynthetic, catabolic or regulatory.

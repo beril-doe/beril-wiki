@@ -2,16 +2,19 @@
  "sections": {
   "lead": {
    "claims": {
-    "caulobacter_fur_lipida_loss:n150": "edit"
+    "caulobacter_fur_lipida_loss:n103": "edit",
+    "caulobacter_fur_lipida_loss:n150": "edit",
+    "caulobacter_fur_lipida_loss:n200": "edit",
+    "caulobacter_fur_lipida_loss:n336": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "limits-of-curated-annotation": {
+  "limits-of-annotation-based-searches": {
    "claims": {
     "caulobacter_fur_lipida_loss:n150": "edit",
     "caulobacter_fur_lipida_loss:n151": "edit",
@@ -25,9 +28,9 @@
     "caulobacter_fur_lipida_loss:n341": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -48,46 +51,48 @@
     "caulobacter_fur_lipida_loss:n262": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "proposed-sequence-based-test": {
+  "proposed-validation-in-the-reports": {
    "claims": {
     "caulobacter_fur_lipida_loss:n337": "edit",
     "caulobacter_fur_lipida_loss:n338": "edit",
     "caulobacter_fur_lipida_loss:n339": "edit",
     "caulobacter_fur_lipida_loss:n340": "edit",
-    "caulobacter_fur_lipida_loss:n341": "edit",
-    "caulobacter_fur_lipida_loss:n342": "edit"
+    "caulobacter_fur_lipida_loss:n342": "edit",
+    "prophage_ecology:n175": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "tensions": {
+  "related-annotation-method-problems-in-other-projects": {
    "claims": {
-    "caulobacter_fur_lipida_loss:n103": "edit",
-    "caulobacter_fur_lipida_loss:n104": "edit",
-    "caulobacter_fur_lipida_loss:n138": "edit",
-    "caulobacter_fur_lipida_loss:n139": "edit",
-    "caulobacter_fur_lipida_loss:n151": "edit",
-    "caulobacter_fur_lipida_loss:n152": "edit"
+    "annotation_gap_discovery:n87": "edit",
+    "enigma_carbon_census_1:n7": "edit",
+    "lanthanide_methylotrophy_atlas:n95": "edit",
+    "lanthanide_methylotrophy_atlas:n97": "edit",
+    "lanthanide_methylotrophy_atlas:n99": "edit",
+    "prophage_ecology:n129": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "why-the-biological-claims-survive": {
+  "why-the-biological-claims-survived": {
    "claims": {
+    "caulobacter_fur_lipida_loss:n101": "edit",
+    "caulobacter_fur_lipida_loss:n102": "edit",
     "caulobacter_fur_lipida_loss:n104": "edit",
     "caulobacter_fur_lipida_loss:n197": "edit",
     "caulobacter_fur_lipida_loss:n200": "edit",
@@ -95,9 +100,9 @@
     "caulobacter_fur_lipida_loss:n260": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

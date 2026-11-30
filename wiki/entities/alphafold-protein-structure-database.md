@@ -6,7 +6,7 @@ aliases: ["AFDB", "AlphaFold", "kescience_alphafold"]
 ---
 # AlphaFold Protein Structure Database
 
-The AlphaFold Protein Structure Database (AFDB, also called AlphaFold; the KBase Data Lakehouse collection is `kescience_alphafold`) holds predicted protein structures for hundreds of millions of proteins. [src: alphafold_msa_annotation] This page covers the KBase Data Lakehouse copy, which is a single version-6 snapshot. [src: alphafold_msa_annotation]
+The AlphaFold Protein Structure Database (AFDB, also called AlphaFold; the KBase Data Lakehouse collection is `kescience_alphafold`) holds predicted protein structures for hundreds of millions of proteins. This page covers the KBase Data Lakehouse copy, which is a single version-6 snapshot. [src: alphafold_msa_annotation]
 
 ## Key facts
 
@@ -19,9 +19,9 @@ The AlphaFold Protein Structure Database (AFDB, also called AlphaFold; the KBase
 
 ## Coverage
 
-SwissProt-best-hit coverage in AlphaFold was 99.5% (78,753 / 79,180) in live-cluster validation. [src: berdl_data_atlas] Of bacterial gene clusters, 38,051,842 (28.7%) bridge successfully to `kescience_alphafold.alphafold_msa_depths`. [src: alphafold_msa_annotation] The report states that prior analyses had not quantified the core–accessory coverage gradient at structural-novelty resolution with a database of 241M AlphaFold entries. [src: alphafold_msa_annotation] See [[concepts/core-versus-accessory-partitioning-of-gene-functions-and-trait-genes]] and [[concepts/shallow-alphafold-msa-depth-and-annotation-of-conserved-core-genes]].
+SwissProt-best-hit coverage in AlphaFold was 99.5% (78,753 / 79,180) in live-cluster validation. [src: berdl_data_atlas] Of bacterial gene clusters, 38,051,842 (28.7%) bridge successfully to `kescience_alphafold.alphafold_msa_depths`. The report states that prior analyses had not quantified the core–accessory coverage gradient at structural-novelty resolution with a database of 241M AlphaFold entries. [src: alphafold_msa_annotation] See [[concepts/core-versus-accessory-partitioning-of-gene-functions-and-trait-genes]] and [[concepts/shallow-alphafold-msa-depth-and-annotation-of-conserved-core-genes]].
 
-Structure-based classification still exposes annotation gaps. The report cites Schaeffer et al. (2026), who found more than 100,000 domains with no Pfam mapping in AFDB Swiss-Prot entries. [src: alphafold_msa_annotation] It also cites Tunyasuvunakool et al. (2021): only 17% of human protein residues were covered by experimental structures before AlphaFold, and the report describes the bacterial situation as similar. [src: alphafold_msa_annotation] See [[concepts/reference-database-coverage-and-phylogenetic-bias-in-annotation-gap-estimates]].
+Structure-based classification still exposes annotation gaps. The report cites Schaeffer et al. (2026), who found more than 100,000 domains with no Pfam mapping in AFDB Swiss-Prot entries. It also cites Tunyasuvunakool et al. (2021): only 17% of human protein residues were covered by experimental structures before AlphaFold, and the report describes the bacterial situation as similar. [src: alphafold_msa_annotation] See [[concepts/reference-database-coverage-and-phylogenetic-bias-in-annotation-gap-estimates]].
 
 ## Caveats
 

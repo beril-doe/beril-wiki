@@ -1,8 +1,24 @@
 {
  "sections": {
-  "adp1-pairwise-correlations": {
+  "caveats": {
    "claims": {
+    "aromatic_catabolism_network:n66": "edit",
+    "metabolic_capability_dependency:n65": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "correlation-of-fitness-across-conditions-in-adp1": {
+   "claims": {
+    "acinetobacter_adp1_explorer:n111": "edit",
+    "acinetobacter_adp1_explorer:n112": "edit",
     "acinetobacter_adp1_explorer:n29": "edit",
+    "acinetobacter_adp1_explorer:n30": "edit",
+    "acinetobacter_adp1_explorer:n31": "edit",
     "acinetobacter_adp1_explorer:n32": "edit",
     "acinetobacter_adp1_explorer:n33": "edit",
     "acinetobacter_adp1_explorer:n4": "edit",
@@ -12,41 +28,26 @@
     "adp1_triple_essentiality:n56": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "independence-versus-overlap-in-defect-calls": {
-   "claims": {
-    "adp1_triple_essentiality:n314": "edit",
-    "adp1_triple_essentiality:n53": "edit",
-    "adp1_triple_essentiality:n54": "edit",
-    "adp1_triple_essentiality:n55": "edit",
-    "adp1_triple_essentiality:n57": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "lead": {
    "claims": {
-    "acinetobacter_adp1_explorer:n29": "edit",
-    "acinetobacter_adp1_explorer:n30": "edit",
-    "acinetobacter_adp1_explorer:n31": "edit"
+    "acinetobacter_adp1_explorer:n31": "edit",
+    "adp1_triple_essentiality:n53": "edit",
+    "adp1_triple_essentiality:n56": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "shared-genes-in-fw300-n2e3": {
+  "shared-versus-specific-genes-in-fw300-n2e3": {
    "claims": {
     "fw300_metabolic_consistency:n30": "edit",
     "fw300_metabolic_consistency:n31": "edit",
@@ -55,35 +56,60 @@
     "fw300_metabolic_consistency:n93": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "urea-as-a-largely-independent-condition": {
+  "tensions": {
    "claims": {
-    "acinetobacter_adp1_explorer:n111": "edit",
-    "acinetobacter_adp1_explorer:n112": "edit",
-    "acinetobacter_adp1_explorer:n30": "edit",
-    "acinetobacter_adp1_explorer:n31": "edit"
+    "acinetobacter_adp1_explorer:n29": "edit",
+    "adp1_deletion_phenotypes:n13": "edit",
+    "adp1_triple_essentiality:n56": "edit",
+    "adp1_triple_essentiality:n57": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "why-conditions-might-be-independent": {
+  "tiers-of-demand-and-gene-set-overlap": {
+   "claims": {
+    "adp1_deletion_phenotypes:n0": "edit",
+    "adp1_deletion_phenotypes:n4": "edit",
+    "adp1_deletion_phenotypes:n5": "edit",
+    "adp1_deletion_phenotypes:n50": "edit",
+    "adp1_deletion_phenotypes:n6": "edit",
+    "adp1_triple_essentiality:n168": "edit",
+    "adp1_triple_essentiality:n225": "edit",
+    "adp1_triple_essentiality:n236": "edit",
+    "adp1_triple_essentiality:n314": "edit",
+    "adp1_triple_essentiality:n53": "edit",
+    "adp1_triple_essentiality:n54": "edit",
+    "adp1_triple_essentiality:n55": "edit",
+    "adp1_triple_essentiality:n57": "edit",
+    "adp1_triple_essentiality:n78": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "why-the-sets-differ": {
    "claims": {
     "adp1_deletion_phenotypes:n52": "edit",
-    "adp1_deletion_phenotypes:n53": "edit"
+    "adp1_deletion_phenotypes:n53": "edit",
+    "adp1_triple_essentiality:n167": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

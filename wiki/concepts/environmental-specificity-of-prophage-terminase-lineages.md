@@ -1,11 +1,11 @@
 ---
 type: "Concept"
 description: "Whether prophage lineages defined by terminase large-subunit (TerL) clustering show environment-specific enrichment beyond what host phylogeny predicts; covers lineage clustering, specialist/generalist classes and sensitivity to identity threshold."
-sources: ["summaries/prophage_ecology__REPORT.md"]
+sources: ["summaries/clay_confined_subsurface__REPORT.md", "summaries/comprehensive_metal_ecology__REPORT.md", "summaries/ecotype_functional_differentiation__REPORT.md", "summaries/functional_dark_matter__REPORT.md", "summaries/gc_ecotype_ecology__REPORT.md", "summaries/microbeatlas_metal_ecology__REPORT.md", "summaries/plant_microbiome_ecotypes__REPORT.md", "summaries/prophage_ecology__REPORT.md"]
 ---
 # Environmental specificity of prophage terminase lineages
 
-Prophage lineages defined by terminase large subunit (TerL) clustering show no individual environment-specific enrichment beyond what host phylogeny predicts. The evidence comes from one report, [[summaries/prophage_ecology__REPORT]], and rests on a permutation test that preserved host family composition. [src: prophage_ecology] The report does find specialist and generalist lineage classes, so niche breadth varies even though no single lineage's enrichment passes the null. [src: prophage_ecology]
+Prophage lineages defined by terminase large subunit (TerL) clustering show no detectable environment-specific enrichment beyond what host phylogeny predicts. The evidence comes from one report, prophage_ecology, whose constrained-permutation test found 0 of 500 lineages enriched after false discovery rate (FDR) correction. Lineages still differ in niche breadth, and gene modules behave differently from whole lineages. [src: prophage_ecology]
 
 ## Literature Context
 
@@ -17,33 +17,40 @@ The corpus's finding is that no individual TerL lineage showed environment-speci
 
 The corpus's specialist and generalist classes, 325 and 499 lineages among 824 lineages with at least 5 species, extend this picture. The candidates give no comparable lineage-level niche-breadth measure, so that classification is novel relative to them. The broad host ranges of gut temperate phages ([PMID 41362956](https://pubmed.ncbi.nlm.nih.gov/41362956/)) and the cross-genus prophages ([PMID 39679618](https://pubmed.ncbi.nlm.nih.gov/39679618/)) parallel the generalist class. They do not show that generalists span environments. The tension with Paez-Espino et al. (2016) on habitat specificity, noted on the hub page, is not addressed by any candidate paper. The candidates also cannot settle whether the null depends on the identity threshold.
 
-## Lineage clustering
+## Lineage clustering and threshold sensitivity
 
-[[entities/mmseqs2|MMseqs2]] clustering of 38,085 TerL protein sequences from 11,789 species at 70% amino acid identity yielded 10,991 lineages. [src: prophage_ecology] The report describes the size distribution as highly skewed, with median 1 and maximum 1,094. [src: prophage_ecology] Of these lineages, 6,921 (63%) are singletons, described as species-specific prophage types. [src: prophage_ecology] The largest lineage, L_SFJM01000051.1_13, has 1,094 members across 869 species, and the report calls it a cosmopolitan prophage type. [src: prophage_ecology] The 869 species figure describes that largest lineage. The 11,789 species figure describes all sequences clustered. [src: prophage_ecology]
+The report clustered 38,085 TerL protein sequences from 11,789 species at 70% amino acid identity using [[entities/mmseqs2|MMseqs2]]. This gave 10,991 lineages. The size distribution is highly skewed, with a median of 1 and a maximum of 1,094 members across 869 species. The largest lineage, L_SFJM01000051.1_13, is described as a cosmopolitan prophage type. Singletons number 6,921 (63%) and are described as species-specific prophage types. [src: prophage_ecology]
 
-The threshold sensitivity analysis gave lineage counts from 4,001 at 50% amino acid identity (AAI) to 16,283 at 80% AAI. [src: prophage_ecology]
+Lineage count depends strongly on the identity threshold. It scaled from 4,001 at 50% AAI to 16,283 at 80% AAI. [src: prophage_ecology]
 
-## Enrichment test (H1b)
+## Enrichment test
 
-H1b was the hypothesis that TerL lineages show environment-specific enrichment. It was not supported at the individual lineage level, because no lineage passed false discovery rate (FDR) correction. [src: prophage_ecology] None of 500 tests was significant, which the report reads as lineage-level adaptation not exceeding what host phylogeny predicts. [src: prophage_ecology] The permutations preserved host family composition, and the lineage distribution is well explained by host phylogeny alone. [src: prophage_ecology]
+No individual TerL lineage showed significant environment-specific enrichment after FDR correction (0/500 tests). The report states that hypothesis H1b, environment-specific enrichment of lineages, was not supported at the individual lineage level. The permutations preserved host family composition. The report concludes that lineage distribution is well explained by host phylogeny alone. [src: prophage_ecology]
+
+This result contrasts with Paez-Espino et al. (2016), who found strong habitat-type specificity for most viral groups. The report's explanation is the constrained null. It cites Mavrich & Hatfull (2017), who showed that temperate phage evolution is shaped mainly by host range rather than environmental selection. [src: prophage_ecology]
 
 ## Specialists and generalists
 
-Shannon entropy analysis covered 824 lineages with at least 5 species. [src: prophage_ecology] It identified 325 specialist lineages, defined by Shannon < 1.0 or a dominant environment above 80%. They concentrate in animal_associated, freshwater and marine environments. [src: prophage_ecology] It also identified 499 generalist lineages spread across 3+ environments. [src: prophage_ecology] The report concludes that niche breadth varies substantially between lineages, even though no single lineage's enrichment exceeds the constrained null model. [src: prophage_ecology]
+A Shannon entropy analysis covered 824 lineages with at least 5 species. It found 325 specialist lineages, defined by Shannon < 1.0 or a dominant environment above 80%. These were concentrated in animal_associated, freshwater and marine environments. It also found 499 generalist lineages spread across 3 or more environments. The report concludes that niche breadth varies substantially, even though no single lineage's enrichment exceeds the constrained null. [src: prophage_ecology]
 
-## Interpretation
+The report reads this as lineage ecology mirroring host ecology rather than independent environmental adaptation. It links this to the high and low gene flux modes of temperate phage evolution. [src: prophage_ecology]
 
-The report reads lineage ecology as largely mirroring host ecology, not independent environmental adaptation. It links this to the two modes of temperate phage evolution, high and low gene flux, described by Mavrich & Hatfull (2017). [src: prophage_ecology] That earlier work found temperate phage evolution shaped mainly by host range, not environmental selection. [src: prophage_ecology]
+## Lineages versus modules
 
-Module-level and lineage-level ecology are decoupled. Modules show environment effects beyond phylogeny and lineages do not, which suggests modular exchange rather than whole-phage adaptation. [src: prophage_ecology] See [[concepts/environmental-structuring-of-prophage-gene-modules-beyond-host-phylogeny]].
+The report found that modules show environment effects beyond phylogeny but lineages do not. It suggests modular exchange rather than whole-phage adaptation to environments. [src: prophage_ecology] See [[concepts/environmental-structuring-of-prophage-gene-modules-beyond-host-phylogeny]].
 
-## Tensions
+## Parallels in other projects
 
-- The null lineage-level result [src: prophage_ecology] contrasts with Paez-Espino et al. (2016), who found strong habitat-type specificity for most viral groups. [src: prophage_ecology] The report notes that its own analysis used constrained permutations preserving host family composition. [src: prophage_ecology]
+- Anaerobic-toolkit gene content in deep-clay isolates is read as a phylum-level signature, not in-situ adaptation. [src: clay_confined_subsurface] See [[concepts/phylum-level-confounding-of-habitat-specific-anaerobic-gene-content]].
+- Plant-associated functional enrichment is real but partly confounded by phylogeny. [src: plant_microbiome_ecotypes] A subclade result is read as supporting horizontal acquisition of accessory gene clusters across phylogenetic backgrounds. [src: plant_microbiome_ecotypes]
+- In metal ecology, genera with broader metal-resistance repertoires have broader ecological ranges beyond phylogeny, robustly. [src: microbeatlas_metal_ecology] The report suggests that antimicrobial resistance (AMR) is more labile than ecological range, likely because of mobile genetic elements. [src: microbeatlas_metal_ecology] Track A did not detect preferential groundwater enrichment of metal-diverse genera beyond the global baseline. [src: microbeatlas_metal_ecology]
+- Specialists are enriched in metal-processing genes beyond genome-size-driven compaction. [src: comprehensive_metal_ecology]
+- Within-species tests controlling for phylogeny found significant environmental enrichment in 10/137 dark-gene clusters (FDR < 0.05). [src: functional_dark_matter] In Burkholderia vietnamiensis, GC content carries a non-trivial ecological signal beyond intra-species phylogeny. [src: gc_ecotype_ecology]
+- Ecotypes are statistical gene-content tendencies, not sharply defined lineages. [src: ecotype_functional_differentiation]
 
 ## Open Directions
 
-- Repeat the constrained-permutation test at several AAI thresholds between 50% and 80%. This would show whether the null result depends on lineage granularity.
-- Rerun the test without host-family constraints, so the result can be compared directly with Paez-Espino-style habitat specificity.
-- Test whether the 325 specialist lineages are enriched for their environments within host families. This would separate host ecology from environmental effects.
-- Run the same enrichment test on modules and lineages with matched host controls, to check the proposed modular-exchange explanation.
+- Rerun the constrained-permutation enrichment test at 50% and 80% AAI. This would show whether the null result depends on the lineage definition, since counts range from 4,001 to 16,283.
+- Test the 325 specialist lineages separately against a host-family-matched null. This would show whether their concentration in animal_associated, freshwater and marine environments exceeds host ecology.
+- Apply the same constrained null to modules and to TerL lineages in the same genomes. This would test directly whether modules and lineages decouple.
+- Reanalyse the 6,921 singleton lineages by pooling them at a coarser threshold. They have too few members for enrichment tests at 70%.

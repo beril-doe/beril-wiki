@@ -1,33 +1,42 @@
 ---
 type: "Concept"
 description: "How consistent KO assignments are between different annotation pipelines (Genome Depot versus eggNOG-mapper versus bakta) and how that limits cross-cohort comparisons."
-sources: ["summaries/oak_ridge_cultivation_gap__REPORT.md"]
+sources: ["summaries/amr_pangenome_atlas__REPORT.md", "summaries/cf_formulation_design__REPORT.md", "summaries/enigma_carbon_census_1__REPORT.md", "summaries/lanthanide_methylotrophy_atlas__REPORT.md", "summaries/oak_ridge_cultivation_gap__REPORT.md", "summaries/plant_microbiome_ecotypes__REPORT.md"]
 ---
 # Annotation pipeline concordance for KEGG ortholog calls
 
-This page covers annotation pipeline concordance for KEGG ortholog (KO) calls. Pooled across genomes, Genome Depot and eggNOG-mapper agree well on KOs, but per-genome agreement is much lower. [src: oak_ridge_cultivation_gap] The evidence comes from one report, [[summaries/oak_ridge_cultivation_gap__REPORT]], which compared the two pipelines on 147 ENIGMA cultured genomes. [src: oak_ridge_cultivation_gap] It did not compare Genome Depot with bakta directly. [src: oak_ridge_cultivation_gap]
+This page covers how consistent KO (KEGG ortholog) assignments are between annotation pipelines, and how that limits cross-cohort comparisons. Pooled across genomes the pipelines agree well, but genome by genome they agree much less. The direct measurement comes from one report, on 147 ENIGMA cultured genomes. [src: oak_ridge_cultivation_gap] Other reports show related pipeline gaps in single projects. See also [[concepts/annotation-source-disagreement-and-coverage]].
 
-## Pipelines in the cultured–MAG comparison
+## Direct Genome Depot versus eggNOG-mapper comparison
 
-The two cohorts were annotated by different tools. Cultured genomes were annotated by the ENIGMA Genome Depot pipeline, whose tool version is unknown. MAG (metagenome assembled genome) KOs came from bakta through `kbase_ke_pangenome.bakta_db_xrefs`. [src: oak_ridge_cultivation_gap] The report warns that systematic sensitivity differences between pipelines could bias the cultured–MAG comparison. It considers KO-level comparison more robust than pathway-level comparison. [src: oak_ridge_cultivation_gap] See [[entities/kbase-ke-pangenome]] and [[entities/enigma]].
+The oak_ridge_cultivation_gap report compared KO calls from the ENIGMA Genome Depot pipeline with eggNOG-mapper annotations from the KBase Data Lakehouse pangenome. It used 147 ENIGMA cultured genomes matched by GCF/GCA accessions (153 ENIGMA records → 147 unique pangenome genomes). [src: oak_ridge_cultivation_gap]
 
-## Cross-validation of Genome Depot against eggNOG-mapper
+Pooled across all 147 genomes, the two pipelines agree on 5,751 KOs. There are 1,505 Depot-only and 148 eggNOG-only assignments, and the pooled-set Jaccard similarity is 0.777. [src: oak_ridge_cultivation_gap]
 
-The report compared Genome Depot KO calls with the pangenome's eggNOG-mapper annotations. It used 147 ENIGMA cultured genomes matched by GCF/GCA accessions. These came from 153 ENIGMA records, which map to 147 unique pangenome genomes. [src: oak_ridge_cultivation_gap] See also [[entities/eggnog-orthologous-groups]].
+Per genome, agreement is much lower: median Jaccard 0.140, IQR 0.057–0.400. The report attributes this to eggNOG calling a narrower KO set per genome, typically ~1,000–1,800 KOs versus ~1,500–2,200 for the Depot. That inflates the per-genome union denominator. [src: oak_ridge_cultivation_gap]
 
-Pooled across the 147 genomes, the pipelines agree on 5,751 KOs. There are 1,505 Depot-only and 148 eggNOG-only assignments, and the pooled-set Jaccard similarity is 0.777. [src: oak_ridge_cultivation_gap]
+The report reads the strong pooled agreement as support for Genome Depot KOs as a reliable reference for cultivation-coverage analysis. It reads the per-genome gap as consistent with documented pipeline sensitivity differences, not systematic disagreement about which functions are present. [src: oak_ridge_cultivation_gap] This is the report's interpretation.
 
-Per-genome agreement is much lower. Per-genome Jaccard similarity has a median of 0.140 and an IQR of 0.057–0.400. [src: oak_ridge_cultivation_gap] The report attributes this to eggNOG calling a narrower KO set per genome. It gives typical sizes of ~1,000–1,800 KOs for eggNOG and ~1,500–2,200 for the Depot, which inflates the per-genome union denominator. [src: oak_ridge_cultivation_gap]
+## Why this limits cross-cohort comparison
 
-## Interpretation and limits
+In the same report, cultured genomes were annotated by the Genome Depot pipeline (unknown tool version). MAG (metagenome assembled genome) KOs came from bakta via `kbase_ke_pangenome.bakta_db_xrefs`. The report warns that systematic sensitivity differences between pipelines could bias the cultured–MAG comparison. It considers KO-level comparison more robust than pathway-level comparison. [src: oak_ridge_cultivation_gap]
 
-The report reads the strong pooled agreement as support for using Genome Depot KOs as a reliable reference for cultivation-coverage analysis. [src: oak_ridge_cultivation_gap] It reads the per-genome gap as consistent with documented pipeline sensitivity differences, not systematic disagreement about which functions are present. [src: oak_ridge_cultivation_gap] This is the report's interpretation, not a direct test.
+The cf_formulation_design report makes the same point for gene names. PROTECT genomes (annotated by GenomeDepot) and pangenome genomes (annotated by bakta/eggNOG) use different pipelines, so gene names are unreliable across the two databases. One example is ladS, which bakta detects in only 0.5% of analyzed Pseudomonas aeruginosa genomes. [src: cf_formulation_design]
 
-For cross-cohort work, the validation covers only Genome Depot versus eggNOG-mapper in cultured genomes. Bakta-derived MAG calls were not cross-checked in this comparison. [src: oak_ridge_cultivation_gap] Per-genome comparisons are sensitive to pipeline breadth. [src: oak_ridge_cultivation_gap] Related issues are in [[concepts/annotation-source-disagreement-and-coverage]].
+The enigma_carbon_census_1 report found a related confound. With only ~9 callables across 83 compounds, its class-gradient design is underpowered. Its directional pattern is also confounded with which classes KEGG, ModelSEED and genome_depot annotate, not a clean biological degradability gradient. [src: enigma_carbon_census_1]
+
+## Bakta versus eggNOG within the pangenome
+
+In the pan-bacterial AMR (antimicrobial resistance) analysis, 93.0% of AMR clusters have both Bakta product annotations and eggNOG hits. The remaining 7.0% have Bakta annotations only. [src: amr_pangenome_atlas]
+
+In the lanthanide_methylotrophy_atlas report, 2,185 genomes had no eggNOG pqq. Of these, 1,288 (59 %) have at least one bakta PQQ (pyrroloquinoline quinone) product. The report calls these pure annotation gaps where bakta detects PQQ that eggNOG misses. The same report notes that, like all annotation-based atlases, it is bounded by what eggNOG and bakta call. It would not detect novel rare-earth-element-handling enzymes that lack KEGG/RefSeq homologs. [src: lanthanide_methylotrophy_atlas]
+
+The plant_microbiome_ecotypes report gives a method-level case. Its InterProScan-based NB10 pipeline was unaffected by the Pfam gap. The Phase 1 NB02 bakta-only Pfam query caused the original zero-hit problem. [src: plant_microbiome_ecotypes]
 
 ## Open Directions
 
-- Run Genome Depot, eggNOG-mapper and bakta on the same genomes, to measure bakta concordance directly. That would close the gap left by the Depot-versus-eggNOG comparison.
-- Recompute per-genome concordance with a metric that does not depend on union size, such as recall of Depot KOs by eggNOG. This would test whether the low median Jaccard reflects breadth only.
-- Repeat the cultured–MAG comparison after restricting both cohorts to KOs called by both pipelines. This would show how much of the result depends on pipeline sensitivity.
-- Characterise the 1,505 Depot-only KOs by pathway. This would show whether the sensitivity differences concentrate in particular functions.
+- Repeat the Genome Depot versus eggNOG-mapper comparison with bakta KO calls on the same 147 genomes. This would show whether the cultured–MAG bias comes from the pipeline pair actually used.
+- Break the per-genome Jaccard down by KO class or pathway. This would show whether the Depot-only calls concentrate in particular functions.
+- Re-run the cultivation-coverage comparison at KO level and at pathway level on the same genomes. This would test the claim that KO level is more robust.
+- Record the Genome Depot tool version. That removes the unknown-version limit on reproducing the comparison.
+- Test whether bakta-only and eggNOG-only calls on AMR and PQQ genes hold up under a third, domain-based method.

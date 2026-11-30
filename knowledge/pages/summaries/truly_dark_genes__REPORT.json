@@ -2,38 +2,37 @@
  "sections": {
   "caveats-and-open-work": {
    "claims": {
-    "truly_dark_genes:n1": "edit",
     "truly_dark_genes:n124": "edit",
     "truly_dark_genes:n125": "edit",
     "truly_dark_genes:n126": "edit",
     "truly_dark_genes:n127": "edit",
     "truly_dark_genes:n128": "edit",
-    "truly_dark_genes:n129": "edit",
-    "truly_dark_genes:n130": "edit",
-    "truly_dark_genes:n131": "edit",
-    "truly_dark_genes:n132": "edit",
-    "truly_dark_genes:n133": "edit",
     "truly_dark_genes:n134": "edit",
-    "truly_dark_genes:n3": "edit",
-    "truly_dark_genes:n33": "edit",
-    "truly_dark_genes:n34": "edit",
-    "truly_dark_genes:n47": "edit",
-    "truly_dark_genes:n48": "edit",
-    "truly_dark_genes:n73": "edit",
-    "truly_dark_genes:n74": "edit",
-    "truly_dark_genes:n75": "edit",
     "truly_dark_genes:n83": "edit",
-    "truly_dark_genes:n87": "edit",
-    "truly_dark_genes:n88": "edit",
-    "truly_dark_genes:n89": "edit",
-    "truly_dark_genes:n90": "edit",
     "truly_dark_genes:n91": "edit",
     "truly_dark_genes:n92": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-015826-e61df2-rewrite-3199be7fdd",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "data-and-methods": {
+   "claims": {
+    "truly_dark_genes:n103": "edit",
+    "truly_dark_genes:n106": "edit",
+    "truly_dark_genes:n93": "edit",
+    "truly_dark_genes:n94": "edit",
+    "truly_dark_genes:n95": "edit",
+    "truly_dark_genes:n96": "edit",
+    "truly_dark_genes:n97": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-015826-e61df2-rewrite-3199be7fdd",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -44,7 +43,12 @@
     "truly_dark_genes:n10": "edit",
     "truly_dark_genes:n11": "edit",
     "truly_dark_genes:n12": "edit",
+    "truly_dark_genes:n129": "edit",
     "truly_dark_genes:n13": "edit",
+    "truly_dark_genes:n130": "edit",
+    "truly_dark_genes:n131": "edit",
+    "truly_dark_genes:n132": "edit",
+    "truly_dark_genes:n133": "edit",
     "truly_dark_genes:n15": "edit",
     "truly_dark_genes:n16": "edit",
     "truly_dark_genes:n17": "edit",
@@ -73,6 +77,8 @@
     "truly_dark_genes:n44": "edit",
     "truly_dark_genes:n45": "edit",
     "truly_dark_genes:n46": "edit",
+    "truly_dark_genes:n47": "edit",
+    "truly_dark_genes:n48": "edit",
     "truly_dark_genes:n49": "edit",
     "truly_dark_genes:n50": "edit",
     "truly_dark_genes:n51": "edit",
@@ -96,59 +102,70 @@
     "truly_dark_genes:n68": "edit",
     "truly_dark_genes:n69": "edit",
     "truly_dark_genes:n7": "edit",
-    "truly_dark_genes:n70": "edit",
     "truly_dark_genes:n71": "edit",
-    "truly_dark_genes:n72": "edit",
+    "truly_dark_genes:n73": "edit",
+    "truly_dark_genes:n74": "edit",
+    "truly_dark_genes:n75": "edit",
     "truly_dark_genes:n76": "edit",
     "truly_dark_genes:n77": "edit",
-    "truly_dark_genes:n78": "edit",
-    "truly_dark_genes:n79": "edit",
     "truly_dark_genes:n8": "edit",
-    "truly_dark_genes:n80": "edit",
     "truly_dark_genes:n81": "edit",
-    "truly_dark_genes:n82": "edit",
     "truly_dark_genes:n84": "edit",
-    "truly_dark_genes:n85": "edit",
     "truly_dark_genes:n86": "edit",
-    "truly_dark_genes:n9": "edit"
+    "truly_dark_genes:n87": "edit",
+    "truly_dark_genes:n88": "edit",
+    "truly_dark_genes:n89": "edit",
+    "truly_dark_genes:n9": "edit",
+    "truly_dark_genes:n90": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-015826-e61df2-rewrite-3199be7fdd",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "lead": {
    "claims": {
-    "truly_dark_genes:n70": "edit",
-    "truly_dark_genes:n84": "edit",
-    "truly_dark_genes:n87": "edit"
+    "truly_dark_genes:n0": "edit",
+    "truly_dark_genes:n13": "edit",
+    "truly_dark_genes:n70": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-015826-e61df2-rewrite-3199be7fdd",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "link-to-the-literature": {
+   "claims": {
+    "truly_dark_genes:n72": "edit",
+    "truly_dark_genes:n78": "edit",
+    "truly_dark_genes:n79": "edit",
+    "truly_dark_genes:n80": "edit",
+    "truly_dark_genes:n82": "edit",
+    "truly_dark_genes:n85": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-015826-e61df2-rewrite-3199be7fdd",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "slots-into": {
    "claims": {
     "truly_dark_genes:n0": "edit",
-    "truly_dark_genes:n30": "edit",
     "truly_dark_genes:n33": "edit",
     "truly_dark_genes:n34": "edit",
     "truly_dark_genes:n36": "edit",
-    "truly_dark_genes:n6": "edit",
-    "truly_dark_genes:n62": "edit",
-    "truly_dark_genes:n63": "edit",
-    "truly_dark_genes:n7": "edit",
-    "truly_dark_genes:n9": "edit"
+    "truly_dark_genes:n76": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-015826-e61df2-rewrite-3199be7fdd",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

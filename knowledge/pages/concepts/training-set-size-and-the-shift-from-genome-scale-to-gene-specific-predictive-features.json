@@ -3,31 +3,50 @@
   "correlated-feature-grouping-in-shap": {
    "claims": {
     "genotype_to_phenotype_enigma:n248": "edit",
+    "genotype_to_phenotype_enigma:n249": "edit",
     "genotype_to_phenotype_enigma:n250": "edit",
     "genotype_to_phenotype_enigma:n319": "edit",
     "genotype_to_phenotype_enigma:n320": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "genome-size-as-a-confounder-elsewhere": {
+   "claims": {
+    "bacdive_metal_validation:n60": "edit",
+    "comprehensive_metal_ecology:n601": "edit",
+    "microbeatlas_metal_ecology:n81": "edit",
+    "plant_microbiome_ecotypes:n245": "edit",
+    "plant_microbiome_ecotypes:n330": "edit",
+    "snipe_defense_system:n69": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "lead": {
    "claims": {
     "genotype_to_phenotype_enigma:n11": "edit",
-    "genotype_to_phenotype_enigma:n184": "edit"
+    "genotype_to_phenotype_enigma:n140": "edit",
+    "genotype_to_phenotype_enigma:n286": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "the-large-corpus-model-condition-specific-genes": {
+  "the-n-46k-model-condition-specific-genes": {
    "claims": {
+    "genotype_to_phenotype_enigma:n11": "edit",
     "genotype_to_phenotype_enigma:n140": "edit",
     "genotype_to_phenotype_enigma:n184": "edit",
     "genotype_to_phenotype_enigma:n185": "edit",
@@ -38,19 +57,18 @@
     "genotype_to_phenotype_enigma:n9": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "the-small-corpus-model-genome-scale": {
+  "the-n-7-model-genome-size-and-condition-class": {
    "claims": {
     "genotype_to_phenotype_enigma:n102": "edit",
     "genotype_to_phenotype_enigma:n103": "edit",
     "genotype_to_phenotype_enigma:n104": "edit",
     "genotype_to_phenotype_enigma:n184": "edit",
-    "genotype_to_phenotype_enigma:n249": "edit",
     "genotype_to_phenotype_enigma:n299": "edit",
     "genotype_to_phenotype_enigma:n94": "edit",
     "genotype_to_phenotype_enigma:n95": "edit",
@@ -58,9 +76,9 @@
     "genotype_to_phenotype_enigma:n97": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

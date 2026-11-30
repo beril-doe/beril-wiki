@@ -1,11 +1,11 @@
 ---
 type: "Concept"
 description: "Whether the distribution of prophage functional modules across bacterial species tracks environment after host phylogeny and genome size are accounted for; stops at the lineage level, which is a separate concept."
-sources: ["summaries/prophage_ecology__REPORT.md"]
+sources: ["summaries/amr_environmental_resistome__REPORT.md", "summaries/comprehensive_metal_ecology__REPORT.md", "summaries/ecotype_analysis__REPORT.md", "summaries/ecotype_env_reanalysis__REPORT.md", "summaries/gc_ecotype_ecology__REPORT.md", "summaries/microbeatlas_metal_ecology__REPORT.md", "summaries/phage_defense_arsenal__REPORT.md", "summaries/phb_granule_ecology__REPORT.md", "summaries/plant_microbiome_ecotypes__REPORT.md", "summaries/prophage_ecology__REPORT.md"]
 ---
 # Environmental structuring of prophage gene modules beyond host phylogeny
 
-Prophage functional modules track environment even after host phylogeny and genome size are accounted for, in one report (prophage_ecology). [src: prophage_ecology] Lineage-level patterns are a separate concept ([[concepts/environmental-specificity-of-prophage-terminase-lineages]]). For the broader confounder problem see [[concepts/genome-sampling-depth-genome-size-and-phylogeny-as-confounders-of-gene-content-and-pangenome-associations]].
+This page asks whether prophage functional modules vary with environment across bacterial species after host phylogeny and genome size are accounted for. The main evidence is one report, prophage_ecology, which finds environment effects beyond phylogeny and genome size for a subset of modules. [src: prophage_ecology] Other reports, on resistance, metal genes and storage polymers, ask the same confounder question about other traits and give context. Several caveats limit how the prophage result should be read.
 
 ## Literature Context
 
@@ -17,28 +17,26 @@ The hub's finding that prophage modules track environment after accounting for h
 
 The corpus extends the literature in three ways. First, it resolves prophage content into functional modules: head morphogenesis, tail and anti-defense. Second, it reports enrichment of these modules in human-associated and clinical environments in a constrained null model across 18,031 species. The cited papers do not address anti-defense modules, and they do not test human-associated enrichment at this scale, so these results are novel relative to the candidates. Third, the report's interpretation, that human-associated bacteria face stronger phage selection and retain complete machinery, is untested. The L. reuteri work shows prophage carriage can carry both costs and competitive benefits in the gut [PMID 31676478](https://pubmed.ncbi.nlm.nih.gov/31676478/). That fits a selection-based reading but does not establish it. Finally, the Open Directions calls for a full-species-set PERMANOVA and finer taxonomic strata. These checks remain needed, because no candidate paper addresses them.
 
-## Predictors of module composition
+## Prophage modules: environment beyond phylogeny
 
-Genome size is the dominant predictor, followed by environment, then phylogeny. [src: prophage_ecology] The report used PERMANOVA (permutational multivariate analysis of variance, see [[entities/permanova]]) on Bray-Curtis distances of module composition, with an n=1,773 species subsample and 99 permutations. All three predictors were significant. [src: prophage_ecology] The F-statistics were 212.99 for genome size quartile (4 groups) [src: prophage_ecology], 30.04 for environment (10 groups) [src: prophage_ecology] and 6.17 for host family phylogeny (294 groups), each at p=0.01. [src: prophage_ecology]
+The prophage_ecology report claims the first systematic module-level analysis of prophage architecture across >27,000 bacterial species and 10 environment categories. It rejects the hypothesis that phylogeny alone explains prophage distribution. Environment affected module composition beyond phylogeny, with PERMANOVA (permutational multivariate analysis of variance) F=30.04 against F=6.17 for phylogeny, both p=0.01. See [[entities/permanova]]. The test used Bray-Curtis distances on a subsample of 1,773 species with 99 permutations. Environment had 10 groups and F=30.04. Host family had 294 groups and F=6.17. Genome size quartile had F=212.99 with 4 groups. The report ranks genome size as the dominant predictor, with rho=0.717 for prophage cluster count, followed by environment and then phylogeny. [src: prophage_ecology]
 
-The report therefore rejected the hypothesis that phylogeny alone explains prophage distribution. [src: prophage_ecology] Genome size is a possible artifact, so the report stratified by it. Within each genome size quartile, Kruskal-Wallis tests still found an environmental effect on module count (all p < 6.5e-78). The report reads this as showing the signal is not a genome size artifact. [src: prophage_ecology]
-
-A second line uses [[entities/alphaearth-environmental-embeddings]]. For 2,008 species with ≥5 embedded genomes, niche breadth correlated with prophage module count after controlling for genome size (partial Spearman rho=0.468, p=8.41e-110). [src: prophage_ecology]
+Within each genome size quartile, Kruskal-Wallis tests still found an environmental effect on prophage module count (all p < 6.5e-78). The report reads this as excluding a genome size artifact. In 2,008 species with at least 5 embedded genomes, niche breadth and prophage module count had a partial Spearman correlation of rho=0.468 (p=8.41e-110) after controlling for genome size. [src: prophage_ecology] See [[entities/alphaearth-environmental-embeddings]].
 
 ## Which modules carry the signal
 
-Ubiquitous modules (A, D, F) vary little with environment. The structurally variable modules (B, C, G) carry the environmental signal. [src: prophage_ecology] Modules A, D and F were all ≥99% prevalent in the top 15 of 142 GTDB phyla. [src: prophage_ecology] The variable modules are head morphogenesis (B), tail (C) and anti-defense (G). They occur in 56.1%, 55.6% and 64.3% of species respectively. [src: prophage_ecology]
+The signal is concentrated in some modules. Ubiquitous modules A, D and F vary little with environment, while structurally variable modules B, C and G carry the environmental signal. Modules A, D and F were all at least 99% prevalent in the top 15 of 142 GTDB phyla. See [[entities/gtdb]]. Module B (head morphogenesis) occurs in 56.1% of species. Module C (tail) occurs in 55.6%. Module G (anti-defense) occurs in 64.3%. Chi-squared tests found significant environment associations for B_head (chi2=1,051, p=1.72e-220), C_tail (chi2=1,749, p≈0) and G_anti_defense (chi2=818, p=2.58e-170). [src: prophage_ecology]
 
-Prevalence ranges are wide:
-- Head morphogenesis (B) runs from 10.2% in Thermoplasmatota to 81% in human_associated species. [src: prophage_ecology]
-- Tail (C) runs from 6.5% in Thermoplasmatota to 82% in food-associated species. [src: prophage_ecology]
-- Anti-defense (G) runs from 3.1% in Patescibacteria to 97.8% in Campylobacterota. [src: prophage_ecology]
+Prevalence also varies with lineage and environment:
+- Module B ranged from 10.2% in Thermoplasmatota to 81% in human_associated species. [src: prophage_ecology]
+- Module C ranged from 6.5% in Thermoplasmatota to 82% in food-associated species. [src: prophage_ecology]
+- Module G ranged from 3.1% in Patescibacteria to 97.8% in Campylobacterota. [src: prophage_ecology]
 
-Chi-squared tests found significant environment associations for B_head (chi2=1,051, p=1.72e-220) [src: prophage_ecology], C_tail (chi2=1,749, p≈0) [src: prophage_ecology] and G_anti_defense (chi2=818, p=2.58e-170). [src: prophage_ecology]
+Anti-defense is the most environmentally responsive module, with the strongest enrichment in human-associated environments and depletion in freshwater and animal-associated ones. [src: prophage_ecology] See [[concepts/prophage-anti-defense-genes-and-host-phage-arms-races]].
 
-## Constrained null models
+### Constrained null models
 
-Permutation null models (500 permutations, preserving host family × genome size quartile strata, 18,031 species) found 8 significant module × environment enrichments (FDR, false discovery rate, < 0.05). [src: prophage_ecology] Enrichment is reported as log2 odds ratio (OR) with a Z-score.
+Constrained permutation null models, with 500 permutations preserving host family × genome size quartile strata across 18,031 species, identified 8 significant module × environment enrichments at FDR (false discovery rate) < 0.05. [src: prophage_ecology] The values below are log2 odds ratio (OR) and Z-score.
 
 | Module | Environment | log2(OR) | Z | Direction |
 |---|---|---|---|---|
@@ -51,17 +49,36 @@ Permutation null models (500 permutations, preserving host family × genome size
 | Anti-Defense | freshwater | -0.74 | -4.74 | Depleted [src: prophage_ecology] |
 | Anti-Defense | animal_associated | -0.24 | -8.77 | Depleted [src: prophage_ecology] |
 
-Anti-defense is the most environmentally responsive module. [src: prophage_ecology] Human-associated and clinical environments had higher prevalence of tail, head morphogenesis and anti-defense than freshwater, marine and animal-associated environments, after controlling for host family composition and genome size. [src: prophage_ecology] The pangenome enrichment and NMDC correlation analyses agreed: B_head_morphogenesis, C_tail and G_anti_defense were significant in both. [src: prophage_ecology] See [[concepts/prophage-anti-defense-genes-and-host-phage-arms-races]] for the anti-defense context.
+Together these show that human-associated and clinical environments have higher prevalence of tail, head morphogenesis and anti-defense modules than freshwater, marine and animal-associated environments. This holds after controlling for host family composition and genome size. B_head_morphogenesis, C_tail and G_anti_defense were also significant in the NMDC correlation analyses. The report calls this consistent with Low et al. (2024), who found prophage cargo genes enriched in human-impacted environments. It also says that more than lysogeny rises in host-associated environments: structural completeness and anti-defense repertoire do too. The Piggyback-the-Winner framework predicts only higher lysogeny at high microbial densities in host-associated environments. [src: prophage_ecology]
 
-## Interpretation
+The report offers an explanation: human-associated bacteria may face more intense phage-mediated selective pressure, which retains complete lytic machinery and counter-defense genes. [src: prophage_ecology] This is a suggestion, not a tested result.
 
-The Piggyback-the-Winner framework predicts higher lysogeny at high microbial densities in host-associated environments. [src: prophage_ecology] The report extends this. It finds that structural completeness and anti-defense repertoire increase, not only lysogeny. [src: prophage_ecology] It suggests, as an interpretation and not a tested result, that human-associated bacteria face more intense phage-mediated selective pressure. That pressure would drive retention of complete lytic machinery and counter-defense genes. [src: prophage_ecology] The report calls the pattern consistent with Low et al. (2024), who found prophage cargo genes enriched in human-impacted environments. [src: prophage_ecology]
+The report also states that module-level and lineage-level ecology are decoupled. Modules show environment effects beyond phylogeny and lineages do not, which suggests modular exchange rather than whole-phage adaptation. [src: prophage_ecology] The lineage level is covered separately in [[concepts/environmental-specificity-of-prophage-terminase-lineages]].
 
-Module-level and lineage-level ecology are decoupled. Modules show environment effects beyond phylogeny and lineages do not. The report suggests modular exchange rather than whole-phage adaptation. [src: prophage_ecology] The report claims this is the first systematic module-level analysis across >27,000 species and 10 environment categories. [src: prophage_ecology]
+## Caveats on the prophage result
+
+The module counts are imprecise. The prophage_ecology classifier over-counts by design, because integrase, holin and endolysin terms also match non-phage bacterial genes such as host integrases and cell-wall lysins. The phage_defense_arsenal report adds that n_prophage_modules saturates at 7 for 35% of species and is not a specific prophage count. [src: phage_defense_arsenal] See [[concepts/annotation-based-prophage-detection-prevalence-and-domesticated-remnants]]. The PERMANOVA used a 99-permutation subsample, so its p=0.01 is the smallest value those permutations can give. [src: prophage_ecology]
+
+## The same question for other traits
+
+Other reports apply the same logic to other traits and agree in part.
+
+- **AMR (antimicrobial resistance):** 20 of 141 families show within-family environment effects, which the report reads as ecology acting independently of phylogeny. [src: amr_environmental_resistome] This is a minority of families. See [[concepts/phylogenetic-confounding-of-environment-amr-associations]].
+- **Metal genes:** metal-gene density tracks niche breadth after genome size is accounted for. Genome size explains 46.7% of β, and the association survives correction (p = 0.006). [src: comprehensive_metal_ecology] At genus level, broader metal resistance repertoires associate with broader ecological ranges beyond phylogeny. The report finds this robust to genome size, species richness, prevalence filtering, OTU (operational taxonomic unit) abundance filtering and all 13 environment categories. [src: microbeatlas_metal_ecology] See [[concepts/metal-resistance-repertoire-breadth-and-ecological-niche-breadth]].
+- **PHB (polyhydroxybutyrate):** enrichment in high-variability environments persists in all four genome-size quartiles (fold enrichment 1.4–4.6x, all p < 1e-11). [src: phb_granule_ecology] This **contrasts** with niche breadth. The PHB–niche breadth association is largely explained by genome size (partial rho = -0.047). [src: phb_granule_ecology] The report notes that phylogenetically controlled analyses would strengthen the enrichment result. [src: phb_granule_ecology]
+- **Defense:** a residual partial ρ = 0.30 remains after log-genome-size and phylum control. The report compares it to phylogenetic-signal strength typical of labile microbial traits. [src: phage_defense_arsenal]
+- **Plant-associated genes:** enrichment is real but partly confounded by phylogeny. Whether genes cause plant association or are retained in plant-associated clades is unresolved. [src: plant_microbiome_ecotypes]
+- **GC content:** in 108 species, 40 (37%) show isolation-source-associated GC variation after controlling for intra-species ANI (average nucleotide identity) clusters at FDR < 0.05. [src: gc_ecotype_ecology] The report generalises this to at least ~40% of well-sampled species. [src: gc_ecotype_ecology] See [[concepts/genome-gc-content-as-an-ecological-signal]].
+
+## Tensions
+
+- **Environment effects against a null for free-living status.** The prophage and other trait analyses find environment effects beyond phylogeny. [src: prophage_ecology, amr_environmental_resistome] The ecotype_analysis report found no significant difference in environment effects between free-living environmental and host-associated bacteria (p=0.66). [src: ecotype_analysis] A genome-level harmonized reanalysis confirmed the null (p=0.83). [src: ecotype_env_reanalysis] The tests ask different questions, so they do not directly conflict. The null concerns the free-living versus host-associated split, not particular modules.
+- **Environment signal against genome size.** Genome size is the dominant predictor of prophage composition. [src: prophage_ecology] The environment signal survives stratification. [src: prophage_ecology] For PHB niche breadth, genome size explains the association. [src: phb_granule_ecology]
 
 ## Open Directions
 
-- Repeat the PERMANOVA with more than 99 permutations and the full species set, since 99 permutations on a 1,773-species subsample limits p to 0.01.
-- Run the constrained null with finer taxonomic strata (genus instead of family) to test whether the human-associated enrichments survive.
-- Test whether the human-associated enrichment reflects sampling of well-studied clinical taxa, by controlling for genome sampling depth per species.
-- Test the modular-exchange hypothesis directly by comparing module phylogenies with host phylogenies for tail, head and anti-defense modules.
+- Re-run the module × environment test with a cleaner prophage call, such as one that excludes host integrases and cell-wall lysins. This would show whether the 8 enrichments survive the classifier over-counting.
+- Raise the PERMANOVA permutations well above 99 on the full species set, to give finer p-values and effect-size comparisons between environment and phylogeny.
+- Fit a phylogenetic logistic regression for modules B, C and G against environment, as the PHB report suggests for its own result.
+- Test whether the human-associated enrichment holds in sampling-balanced subsets, since clinical sampling may bias it. See [[concepts/clinical-sampling-bias-in-environment-embedding-analyses]].
+- Test the free-living versus host-associated contrast on module-level outcomes. The null so far covers environment effects overall.

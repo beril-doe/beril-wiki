@@ -1,6 +1,20 @@
 {
  "sections": {
-  "defense-system-and-transporter-annotations-in-phagefoundry-pathogens": {
+  "caveats": {
+   "claims": {
+    "ibd_phage_targeting:n1283": "edit",
+    "ibd_phage_targeting:n1597": "edit",
+    "snipe_defense_system:n81": "edit",
+    "snipe_defense_system:n82": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "defense-systems-in-four-phagefoundry-pathogens": {
    "claims": {
     "snipe_defense_system:n122": "edit",
     "snipe_defense_system:n123": "edit",
@@ -17,80 +31,61 @@
     "snipe_defense_system:n77": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "implications-for-phage-therapy": {
    "claims": {
     "discoveries:n688": "edit",
+    "phage_defense_arsenal:n101": "edit",
+    "phage_defense_arsenal:n102": "edit",
+    "phage_defense_arsenal:n171": "edit",
+    "prophage_ecology:n31": "edit",
     "snipe_defense_system:n126": "edit",
     "snipe_defense_system:n5": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "infection-rates-by-phage-family": {
-   "claims": {
-    "discoveries:n678": "edit",
-    "discoveries:n683": "edit",
-    "snipe_defense_system:n71": "edit",
-    "snipe_defense_system:n72": "edit",
-    "snipe_defense_system:n74": "edit",
-    "snipe_defense_system:n75": "edit",
-    "snipe_defense_system:n76": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "limits": {
-   "claims": {
-    "snipe_defense_system:n81": "edit",
-    "snipe_defense_system:n82": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "tensions": {
-   "claims": {
-    "snipe_defense_system:n126": "edit",
-    "snipe_defense_system:n77": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "the-e-coli-infection-panel": {
+  "infection-data-from-the-e-coli-panel": {
    "claims": {
     "discoveries:n676": "edit",
     "discoveries:n677": "edit",
+    "discoveries:n678": "edit",
+    "discoveries:n683": "edit",
     "snipe_defense_system:n67": "edit",
     "snipe_defense_system:n68": "edit",
     "snipe_defense_system:n69": "edit",
     "snipe_defense_system:n70": "edit",
+    "snipe_defense_system:n71": "edit",
+    "snipe_defense_system:n72": "edit",
+    "snipe_defense_system:n74": "edit",
+    "snipe_defense_system:n75": "edit",
+    "snipe_defense_system:n76": "edit",
     "snipe_defense_system:n77": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "berdl_data_atlas:n97": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

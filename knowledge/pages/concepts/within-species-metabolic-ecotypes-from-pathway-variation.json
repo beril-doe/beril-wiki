@@ -1,34 +1,5 @@
 {
  "sections": {
-  "cluster-sharpness-in-ten-target-species": {
-   "claims": {
-    "metabolic_capability_dependency:n20": "edit",
-    "metabolic_capability_dependency:n21": "edit",
-    "metabolic_capability_dependency:n22": "edit",
-    "metabolic_capability_dependency:n23": "edit",
-    "metabolic_capability_dependency:n24": "edit",
-    "metabolic_capability_dependency:n25": "edit",
-    "metabolic_capability_dependency:n26": "edit",
-    "metabolic_capability_dependency:n27": "edit",
-    "metabolic_capability_dependency:n28": "edit",
-    "metabolic_capability_dependency:n29": "edit",
-    "metabolic_capability_dependency:n30": "edit",
-    "metabolic_capability_dependency:n31": "edit",
-    "metabolic_capability_dependency:n35": "edit",
-    "metabolic_capability_dependency:n36": "edit",
-    "metabolic_capability_dependency:n37": "edit",
-    "metabolic_capability_dependency:n78": "edit",
-    "metabolic_capability_dependency:n87": "edit",
-    "metabolic_capability_dependency:n88": "edit",
-    "metabolic_capability_dependency:n89": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
   "do-ecotypes-track-environment": {
    "claims": {
     "metabolic_capability_dependency:n136": "edit",
@@ -48,34 +19,36 @@
     "pathway_capability_dependency:n136": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "ecotypes-and-pangenome-openness": {
-   "claims": {
-    "discoveries:n608": "edit",
-    "pathway_capability_dependency:n105": "edit",
-    "pathway_capability_dependency:n131": "edit",
-    "pathway_capability_dependency:n4": "edit",
-    "pathway_capability_dependency:n60": "edit",
-    "pathway_capability_dependency:n61": "edit",
-    "pathway_capability_dependency:n62": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "how-many-ecotypes-per-species": {
+  "how-ecotypes-are-defined-and-how-many-there-are": {
    "claims": {
     "discoveries:n607": "edit",
     "discoveries:n609": "edit",
     "discoveries:n610": "edit",
+    "metabolic_capability_dependency:n20": "edit",
+    "metabolic_capability_dependency:n21": "edit",
+    "metabolic_capability_dependency:n22": "edit",
+    "metabolic_capability_dependency:n23": "edit",
+    "metabolic_capability_dependency:n24": "edit",
+    "metabolic_capability_dependency:n25": "edit",
+    "metabolic_capability_dependency:n26": "edit",
+    "metabolic_capability_dependency:n27": "edit",
+    "metabolic_capability_dependency:n28": "edit",
+    "metabolic_capability_dependency:n29": "edit",
+    "metabolic_capability_dependency:n30": "edit",
+    "metabolic_capability_dependency:n31": "edit",
+    "metabolic_capability_dependency:n35": "edit",
+    "metabolic_capability_dependency:n36": "edit",
+    "metabolic_capability_dependency:n37": "edit",
+    "metabolic_capability_dependency:n78": "edit",
+    "metabolic_capability_dependency:n87": "edit",
+    "metabolic_capability_dependency:n88": "edit",
+    "metabolic_capability_dependency:n89": "edit",
     "pathway_capability_dependency:n103": "edit",
     "pathway_capability_dependency:n104": "edit",
     "pathway_capability_dependency:n127": "edit",
@@ -87,42 +60,68 @@
     "pseudomonas_carbon_ecology:n130": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "lead": {
    "claims": {
-    "discoveries:n607": "edit",
-    "discoveries:n608": "edit",
-    "metabolic_capability_dependency:n103": "edit",
     "metabolic_capability_dependency:n20": "edit",
     "metabolic_capability_dependency:n32": "edit",
-    "metabolic_capability_dependency:n33": "edit",
     "metabolic_capability_dependency:n34": "edit",
-    "pathway_capability_dependency:n131": "edit"
+    "metabolic_capability_dependency:n78": "edit",
+    "pathway_capability_dependency:n103": "edit",
+    "pathway_capability_dependency:n130": "edit",
+    "pathway_capability_dependency:n131": "edit",
+    "pathway_capability_dependency:n4": "edit",
+    "pathway_capability_dependency:n60": "edit",
+    "pathway_capability_dependency:n61": "edit",
+    "pathway_capability_dependency:n62": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "relation-to-pangenome-openness": {
+   "claims": {
+    "discoveries:n608": "edit",
+    "gene_function_ecological_agora:n163": "edit",
+    "pangenome_openness:n11": "edit",
+    "pathway_capability_dependency:n105": "edit",
+    "pathway_capability_dependency:n131": "edit",
+    "pathway_capability_dependency:n4": "edit",
+    "pathway_capability_dependency:n60": "edit",
+    "pathway_capability_dependency:n61": "edit",
+    "pathway_capability_dependency:n62": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "tensions": {
    "claims": {
+    "amr_environmental_resistome:n119": "edit",
+    "amr_strain_variation:n65": "edit",
+    "ecotype_env_reanalysis:n37": "edit",
+    "essential_metabolome:n82": "edit",
+    "gc_ecotype_ecology:n0": "edit",
+    "gc_ecotype_ecology:n124": "edit",
+    "gc_ecotype_ecology:n154": "edit",
     "metabolic_capability_dependency:n103": "edit",
-    "pathway_capability_dependency:n105": "edit",
-    "pathway_capability_dependency:n130": "edit",
-    "pathway_capability_dependency:n131": "edit",
-    "pathway_capability_dependency:n62": "edit"
+    "pathway_capability_dependency:n130": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

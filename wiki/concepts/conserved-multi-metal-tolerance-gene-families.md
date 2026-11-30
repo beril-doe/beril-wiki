@@ -1,11 +1,11 @@
 ---
 type: "Concept"
 description: "Ortholog groups important for multiple metals across several organisms, their functions, and their potential use in engineering tolerance or bioremediation."
-sources: ["summaries/metal_cross_resistance__REPORT.md"]
+sources: ["summaries/bacdive_metal_validation__REPORT.md", "summaries/counter_ion_effects__REPORT.md", "summaries/metal_cross_resistance__REPORT.md", "summaries/metal_fitness_atlas__REPORT.md", "summaries/metal_specificity__REPORT.md", "summaries/microbeatlas_metal_ecology__REPORT.md", "summaries/pathway_capability_dependency__REPORT.md", "summaries/soil_metal_functional_genomics__REPORT.md"]
 ---
 # Conserved multi-metal tolerance gene families
 
-This page covers conserved multi-metal tolerance gene families: ortholog groups important for multiple metals across several organisms, their functions, and their potential use in engineering tolerance or bioremediation. The metal_cross_resistance report identified 318 such groups and proposes them as shared multi-metal tolerance machinery. [src: metal_cross_resistance] The engineering use is a proposal, not a tested result. See [[summaries/metal_cross_resistance__REPORT]] for the full report.
+Ortholog groups (OG) that matter for several metals in several organisms appear to form a conserved core of multi-metal tolerance. The metal_cross_resistance report calls these families the core machinery of multi-metal tolerance and proposes the 318 conserved cross-resistance families as candidates for engineering or bioremediation. [src: metal_cross_resistance] The metal_fitness_atlas report counts 1,182 conserved metal gene families and calls them cross-species functional markers for metal biology. [src: metal_fitness_atlas] The engineering use is a proposal in the report. [src: metal_cross_resistance]
 
 ## Literature Context
 
@@ -17,22 +17,35 @@ The metal_cross_resistance report identified 318 ortholog groups important for a
 
 The antibiotic nitrogen-cycling review [PMID 38615962](https://pubmed.ncbi.nlm.nih.gov/38615962/) and the Mycobacterium marinum acetyltransferase study [PMID 40680026](https://pubmed.ncbi.nlm.nih.gov/40680026/) are not relevant to this topic.
 
-## Conserved cross-resistance families
+## How many conserved families
 
-Notebook NB05 identified 318 ortholog groups (OGs) that are metal-shared (important for ≥2 metals) in ≥2 organisms. [src: metal_cross_resistance] The most broadly conserved families span up to 14 organisms. They encode cell envelope, energy metabolism, DNA repair (DNA is deoxyribonucleic acid) and ion homeostasis functions. [src: metal_cross_resistance]
+The metal_cross_resistance report found 318 ortholog groups that are metal-shared (important for ≥2 metals) in ≥2 organisms. [src: metal_cross_resistance] The metal_fitness_atlas report counts differently. Of 2,891 ortholog groups with metal phenotypes, 1,182 are conserved across ≥2 organisms. Of the same 2,891, 601 are conserved across ≥3 organisms. [src: metal_fitness_atlas] The 318 count requires importance for at least two metals. [src: metal_cross_resistance] The 1,182 count is defined as conserved metal phenotypes across at least two organisms. [src: metal_fitness_atlas] The two counts rest on different stated criteria, so this page treats them as separate numbers. [src: metal_cross_resistance, metal_fitness_atlas]
 
-The report interprets these families as the core machinery of multi-metal tolerance. In its words, they are consistently required for defense against multiple metals across phylogenetically diverse bacteria. [src: metal_cross_resistance]
+The most broadly conserved atlas family, OG00128, spans 17 organisms and 9 metals. [src: metal_fitness_atlas] In the cross-resistance report, the most broadly conserved families span up to 14 organisms. They encode cell envelope, energy metabolism, DNA repair and ion homeostasis functions. That report calls them the core machinery of multi-metal tolerance, consistently required against multiple metals across phylogenetically diverse bacteria. [src: metal_cross_resistance] The atlas also lists 149 novel candidates. These have conserved metal fitness phenotypes in ≥2 organisms but lack full functional annotation. [src: metal_fitness_atlas] See [[concepts/conserved-metal-phenotype-gene-families-and-novel-metal-tolerance-candidates]].
 
-## Proposed uses
+## Conservation in the pangenome
 
-The report proposes the 318 families as candidates for engineering enhanced metal tolerance or for bioremediation applications. [src: metal_cross_resistance]
+Metal tolerance genes are largely core. The metal_specificity project found them 88% core, predominantly conserved across species. [src: bacdive_metal_validation] Families with metal phenotypes in more organisms tend to have higher pangenome conservation (% core), consistent with fundamental cellular processes. [src: metal_fitness_atlas] The pathway_capability_dependency report cites the atlas finding that fitness-important genes are enriched in the core genome (OR=2.08, odds ratio). [src: pathway_capability_dependency] Pangenome-scale prediction across 27,702 species, with genome-size-normalized scoring, suggests metal tolerance genes are broadly distributed, not concentrated in specialists. [src: metal_fitness_atlas] See [[concepts/core-genome-enrichment-of-metal-stress-fitness-genes]] and [[concepts/pangenome-scale-prediction-of-metal-tolerance-from-gene-content]].
 
-## Proposed follow-up
+## Metal-specific or general stress
 
-The report suggests applying independent component analysis (ICA) from the fitness_modules project to metal conditions. This would identify co-regulated metal-response modules. It would also test whether cross-resistance genes cluster into coherent regulatory units. [src: metal_cross_resistance] See [[concepts/metal-responsive-ica-fitness-modules]]. It also suggests using AlphaFold structures to ask whether metal-shared proteins have metal binding sites or membrane interfaces that explain multi-metal sensitivity. [src: metal_cross_resistance]
+Shared families may reflect general stress tolerance, not metal biology. In counter_ion_effects, across 19 organisms and 14 metals (86 organism × metal pairs), 4,304 of 10,821 metal-important gene records (39.8%) were also important under NaCl (sodium chloride) stress. The other 6,517 (60.2%) were metal-specific. [src: counter_ion_effects] In metal_specificity, 4,177 (54.9%) of 7,609 records across 24 organisms were metal-specific, with a <5% sick rate across 5,945 non-metal experiments. That analysis could not process 7 of 31 metal-tested organisms (ANA3, Dino, Keio, MR1, Miya, PV4, SB2B), because their locusIds did not match the fitness matrix index format. [src: metal_specificity] The two reports define metal-specific against different controls (NaCl importance versus a sick rate in non-metal experiments), so their percentages are stated separately. [src: counter_ion_effects, metal_specificity]
+
+A related caveat comes from soil data. Whether individual COG-metal associations are metal-specific or a generic stress response to multi-metal contamination is unresolved, with partial correlation models pending. [src: soil_metal_functional_genomics] See [[concepts/metal-specific-versus-pleiotropic-stress-gene-classification]] and [[concepts/shared-metal-and-osmotic-stress-fitness-determinants]].
+
+## Engineering and bioremediation use
+
+The cross-resistance report proposes the 318 families as shared multi-metal tolerance machinery. It calls them candidates for engineering enhanced metal tolerance or for bioremediation. [src: metal_cross_resistance]
+
+The same report proposes two follow-ups. One applies ICA (independent component analysis) from the fitness_modules project to metal conditions. This would identify co-regulated metal-response modules and test whether cross-resistance genes cluster into coherent regulatory units. The other uses AlphaFold structures to ask whether metal binding sites or membrane interfaces in metal-shared proteins explain multi-metal sensitivity. [src: metal_cross_resistance] See [[concepts/metal-responsive-ica-fitness-modules]].
+
+Separately, the microbeatlas_metal_ecology report states that genera with many AMR (antimicrobial resistance) genes for a single metal type are not ecological generalists, but genera spanning multiple metal resistance families are. [src: microbeatlas_metal_ecology]
 
 ## Open Directions
 
-- Run ICA on metal conditions only and check whether members of the 318 families fall into the same modules. This would show whether they form regulatory units.
-- Compare AlphaFold structures of proteins in the broadest families, those spanning up to 14 organisms, for metal binding sites or membrane interfaces.
-- Test one or two of the broadest families, such as a DNA-repair or ion-homeostasis family, by overexpression in a single host. This would check the engineering proposal.
+- Test whether the 318 shared families overlap the NaCl-important records, to separate metal-specific multi-metal families from general stress families. This addresses the 39.8% overlap.
+- Reconcile the 318-family and 1,182-family counts by applying one shared definition (metals, organisms) to both.
+- Run the proposed ICA decomposition on metal conditions to see whether shared families form regulatory modules.
+- Run the proposed AlphaFold structural comparison of shared proteins, to look for metal-binding or membrane features.
+- Reprocess the 7 excluded organisms after fixing locusId formats, to test whether conclusions hold across all 31.
+- Experimentally test the 149 unannotated candidates, for example by overexpression in a tolerance assay.

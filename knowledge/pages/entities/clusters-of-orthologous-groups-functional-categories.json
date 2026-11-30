@@ -1,17 +1,17 @@
 {
  "sections": {
-  "cog-metal-associations-in-soil": {
+  "caveats": {
    "claims": {
-    "soil_metal_functional_genomics:n1": "edit",
-    "soil_metal_functional_genomics:n14": "edit",
-    "soil_metal_functional_genomics:n17": "edit",
-    "soil_metal_functional_genomics:n27": "edit",
-    "soil_metal_functional_genomics:n3": "edit"
+    "cog_analysis:n26": "edit",
+    "ecotype_functional_differentiation:n79": "edit",
+    "enigma_contamination_functional_potential:n72": "edit",
+    "enigma_contamination_functional_potential:n79": "edit",
+    "enigma_contamination_functional_potential:n84": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -30,9 +30,9 @@
     "cog_analysis:n8": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -66,9 +66,9 @@
     "ecotype_functional_differentiation:n9": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -78,7 +78,6 @@
     "cog_analysis:n10": "edit",
     "cog_analysis:n2": "edit",
     "cog_analysis:n24": "edit",
-    "cog_analysis:n26": "edit",
     "cog_analysis:n3": "edit",
     "cog_analysis:n4": "edit",
     "cog_analysis:n5": "edit",
@@ -86,34 +85,29 @@
     "cog_analysis:n7": "edit",
     "cog_analysis:n8": "edit",
     "cog_analysis:n9": "edit",
-    "ecotype_functional_differentiation:n48": "edit",
-    "ecotype_functional_differentiation:n49": "edit",
-    "ecotype_functional_differentiation:n52": "edit",
-    "ecotype_functional_differentiation:n53": "edit",
-    "ecotype_functional_differentiation:n54": "edit",
-    "ecotype_functional_differentiation:n79": "edit"
+    "ecotype_functional_differentiation:n22": "edit",
+    "ecotype_functional_differentiation:n23": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "lead": {
    "claims": {
-    "ecotype_functional_differentiation:n10": "edit",
-    "gene_copy_number_variation:n2": "edit",
-    "soil_metal_functional_genomics:n3": "edit"
+    "cog_analysis:n0": "edit",
+    "soil_metal_functional_genomics:n1": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "multi-copy-genes-and-class-definitions": {
+  "multi-copy-genes": {
    "claims": {
     "gene_copy_number_variation:n2": "edit",
     "gene_copy_number_variation:n26": "edit",
@@ -128,22 +122,39 @@
     "gene_copy_number_variation:n7": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "use-as-a-coarse-proxy": {
+  "plant-enriched-ogs": {
    "claims": {
-    "enigma_contamination_functional_potential:n72": "edit",
-    "enigma_contamination_functional_potential:n79": "edit",
-    "enigma_contamination_functional_potential:n84": "edit"
+    "plant_microbiome_ecotypes:n619": "edit",
+    "plant_microbiome_ecotypes:n620": "edit",
+    "plant_microbiome_ecotypes:n621": "edit",
+    "plant_microbiome_ecotypes:n622": "edit",
+    "plant_microbiome_ecotypes:n623": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "soil-cog-metal-associations": {
+   "claims": {
+    "soil_metal_functional_genomics:n1": "edit",
+    "soil_metal_functional_genomics:n14": "edit",
+    "soil_metal_functional_genomics:n17": "edit",
+    "soil_metal_functional_genomics:n27": "edit",
+    "soil_metal_functional_genomics:n3": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

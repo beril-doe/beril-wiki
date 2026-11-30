@@ -16,7 +16,7 @@ This page covers hcnC, a hydrogen cyanide synthase subunit gene of the hcnA–hc
 
 ## Co-occurrence with other genes
 
-hcnC co-occurs with pqqC (odds ratio, OR = 1.91). [src: pgp_pangenome_ecology] The report describes pqqC as co-occurring with hcnC and ipdC, forming a coherent "rhizosphere effectiveness" module. [src: pgp_pangenome_ecology] See [[entities/pyrroloquinoline-quinone-biosynthesis]] and [[concepts/co-occurrence-of-plant-growth-promoting-genes-and-trait-guilds]].
+hcnC co-occurs with pqqC (odds ratio, OR = 1.91). The report describes pqqC as co-occurring with hcnC and ipdC, forming a coherent "rhizosphere effectiveness" module. [src: pgp_pangenome_ecology] See [[entities/pyrroloquinoline-quinone-biosynthesis]] and [[concepts/co-occurrence-of-plant-growth-promoting-genes-and-trait-guilds]].
 
 The nitrogen-fixation marker nifH was negatively associated with hcnC (OR = 0.23, q = 5.8e-29). [src: pgp_pangenome_ecology] See bacterial nitrogen fixation nif genes.
 

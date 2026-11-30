@@ -16,7 +16,7 @@ Glycoside hydrolases (GH) are a CAZy class of enzymes that degrade carbohydrates
 
 ## Phylum patterns
 
-[[entities/bacteroidota]] had the most GH-skewed CAZy profiles, while Pseudomonadota were relatively enriched in glycosyl transferases (GT; see [[entities/glycosyl-transferases]]). [src: cazyme_pangenome_ecology] Soil Bacteroidota carried a mean of 65.3 GH genes. This was the highest phylum–biome combination and 2.8× the Bacteroidota average across biomes. [src: cazyme_pangenome_ecology] The report claims this quantifies their specialization at pan-bacterial scale for the first time, and that the magnitude had not been quantified at genome-resolved scale. [src: cazyme_pangenome_ecology]
+[[entities/bacteroidota]] had the most GH-skewed CAZy profiles, while Pseudomonadota were relatively enriched in glycosyl transferases (GT; see [[entities/glycosyl-transferases]]). Soil Bacteroidota carried a mean of 65.3 GH genes. This was the highest phylum–biome combination and 2.8× the Bacteroidota average across biomes. The report claims this quantifies their specialization at pan-bacterial scale for the first time, and that the magnitude had not been quantified at genome-resolved scale. [src: cazyme_pangenome_ecology]
 
 ## Link to horizontal transfer
 

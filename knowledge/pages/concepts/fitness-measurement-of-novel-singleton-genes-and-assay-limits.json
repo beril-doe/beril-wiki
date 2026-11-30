@@ -1,53 +1,77 @@
 {
  "sections": {
-  "confounds-for-dark-genes": {
+  "condition-and-coverage-biases": {
    "claims": {
-    "truly_dark_genes:n91": "edit",
-    "truly_dark_genes:n92": "edit"
+    "core_gene_tradeoffs:n23": "edit",
+    "costly_dispensable_genes:n50": "edit",
+    "essential_genome:n70": "edit",
+    "fitness_effects_conservation:n42": "edit",
+    "fitness_effects_conservation:n45": "edit",
+    "functional_dark_matter:n597": "edit",
+    "lab_field_ecology:n28": "edit",
+    "metabolic_capability_dependency:n101": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "cost-versus-lethality-and-what-fitness-means": {
+   "claims": {
+    "adp1_triple_essentiality:n5": "edit",
+    "conservation_fitness_synthesis:n11": "edit",
+    "fitness_effects_conservation:n43": "edit",
+    "metal_fitness_atlas:n101": "edit",
+    "pathway_capability_dependency:n140": "edit",
+    "pathway_capability_dependency:n16": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "lead": {
    "claims": {
-    "fitness_effects_conservation:n32": "edit",
-    "fitness_effects_conservation:n46": "edit"
+    "fitness_effects_conservation:n32": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "limits-of-the-assay": {
+  "measurement-artifacts": {
    "claims": {
-    "fitness_effects_conservation:n42": "edit",
-    "fitness_effects_conservation:n43": "edit",
+    "amr_fitness_cost:n111": "edit",
     "fitness_effects_conservation:n44": "edit",
-    "fitness_effects_conservation:n45": "edit",
-    "fitness_effects_conservation:n46": "edit"
+    "genotype_to_phenotype_enigma:n181": "edit",
+    "truly_dark_genes:n92": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "what-the-fitness-data-show-for-novel-genes": {
+  "what-fitness-shows-for-novel-singleton-genes": {
    "claims": {
+    "costly_dispensable_genes:n12": "edit",
+    "field_vs_lab_fitness:n41": "edit",
     "fitness_effects_conservation:n32": "edit",
-    "fitness_effects_conservation:n34": "edit"
+    "fitness_effects_conservation:n34": "edit",
+    "fitness_effects_conservation:n46": "edit",
+    "truly_dark_genes:n91": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

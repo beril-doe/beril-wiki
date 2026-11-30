@@ -1,11 +1,11 @@
 ---
 type: "Concept"
 description: "Whether bacterial species carrying more prophage-related genes also carry more anti-phage defense systems, after controlling for genome size and phylum; stops at phylogenetically uncorrected tests."
-sources: ["summaries/phage_defense_arsenal__REPORT.md"]
+sources: ["summaries/costly_dispensable_genes__REPORT.md", "summaries/ecotype_functional_differentiation__REPORT.md", "summaries/phage_defense_arsenal__REPORT.md", "summaries/prophage_ecology__REPORT.md"]
 ---
 # Defense-system burden scaling with prophage load (anti-phage arms race)
 
-Across 7,323 bacterial species, those carrying more prophage clusters also carry more anti-phage defense systems. The association survives control for genome size and phylum, and it is positive in all 9 major phyla. [src: phage_defense_arsenal] The evidence comes from one report ([[summaries/phage_defense_arsenal__REPORT]]). It is correlational and has no phylogenetic correction beyond categorical phylum, so it is consistent with an arms race but does not formally test one. [src: phage_defense_arsenal]
+Across bacterial species, those with more prophage clusters also carry more anti-phage defense systems. The association survives control for genome size and phylum, but it has not been tested with phylogenetically corrected models. The evidence comes mainly from one report on 7,323 species, so the pattern is consistent with an arms race and is not a formal test of one. [src: phage_defense_arsenal]
 
 ## Literature Context
 
@@ -17,17 +17,17 @@ The corpus finding is that, across 7,323 species, defense-system count rises wit
 
 The mechanistic papers also bear on the scope of the corpus count. The Mycobacterium result [PMID 41603729](https://pubmed.ncbi.nlm.nih.gov/41603729/) shows an antiphage contribution from a repair pathway, and the hub reports the weakest effect in Actinomycetota (partial ρ = 0.18). The abstract does not link the two, so any connection stays a hypothesis. The plasmid model [PMID 38262608](https://pubmed.ncbi.nlm.nih.gov/38262608/) shows that defenses can sit on mobile elements. The candidates do not say how the corpus assigned defense systems, so they cannot show that its counts are incomplete. None of the candidates contradicts the corpus. The phylogenetically explicit test it proposes remains novel relative to this evidence.
 
-## Marginal and adjusted association
+## Main association
 
-The raw association is strong. Marginal Spearman ρ between per-species defense-system count and n_prophage_clusters is 0.609 (p ≈ 0, n = 7,323). [src: phage_defense_arsenal] After residualizing on log₁₀(median genome size) and phylum, partial ρ is 0.301 (p = 1.6 × 10⁻¹⁵³). [src: phage_defense_arsenal] The report therefore calls it a moderate effect that survives the two strongest known confounders. [src: phage_defense_arsenal] It uses n_prophage_clusters, an unbounded continuous count, as the primary predictor because the module classifier over-counts. [src: phage_defense_arsenal] See [[concepts/annotation-based-prophage-detection-prevalence-and-domesticated-remnants]] for how prophages are detected.
+The marginal Spearman correlation between per-species defense-system count and n_prophage_clusters is ρ = 0.609 (p ≈ 0, n = 7,323). After residualizing on log₁₀(median genome size) and phylum, partial ρ remains 0.301 (p = 1.6 × 10⁻¹⁵³). The report compares this residual effect size to the phylogenetic-signal strength typical of labile microbial traits. The report uses n_prophage_clusters, an unbounded continuous count, as the primary predictor because the module classifier over-counts. [src: phage_defense_arsenal]
 
-A negative-binomial generalized linear model (GLM) of defense count on prophage clusters, log₁₀ genome size and phylum gives independent contributions from both predictors. The prophage-cluster coefficient is β = 2.0 × 10⁻⁴ (p < 0.001). [src: phage_defense_arsenal] The genome-size coefficient is β = 0.755 (p < 0.001), so each 10-fold genome-size increase goes with e^0.755 ≈ 2.1× more defense systems. [src: phage_defense_arsenal]
+A negative-binomial GLM (generalized linear model) of defense count on prophage clusters, log₁₀ genome size and phylum gives independent contributions from both predictors. Prophage clusters have β = 2.0 × 10⁻⁴ (p < 0.001). Genome size has β = 0.755 (p < 0.001), so each 10-fold increase is associated with e^0.755 ≈ 2.1× more defense systems. [src: phage_defense_arsenal]
 
-The report compares the residual partial ρ = 0.30 to the phylogenetic-signal strength typical of labile microbial traits. [src: phage_defense_arsenal] It reads the universal positive pattern as extending Stern & Sorek and Koskella & Brockhurst arms-race predictions from theory and small comparative studies to the 293K-genome scale. [src: phage_defense_arsenal]
+Genome size is also the dominant predictor of prophage burden (rho=0.717) in a separate report. That report notes that residual confounding cannot be excluded, because larger genomes have more genes of all types. [src: prophage_ecology] This **limits** how far the partial correlation can be read as specific to prophages.
 
 ## Consistency across phyla
 
-All 9 major phyla show positive, significant partial correlations, Bonferroni-safe at 9 tests. [src: phage_defense_arsenal] The report states that this holds after controlling log₁₀ genome size within each phylum, with values from 0.18 in Actinomycetota to 0.53 in Campylobacterota. [src: phage_defense_arsenal] The effect is not lineage-restricted. Even Actinomycetota, where CRISPR-Cas is very rare in Mycobacterium and Streptomyces gene-content data, shows partial ρ = 0.18 (p < 10⁻⁷). [src: phage_defense_arsenal]
+All 9 major phyla show positive, significant partial ρ, Bonferroni-safe at 9 tests. The values range from 0.18 in Actinomycetota to 0.53 in Campylobacterota, controlling for log₁₀ genome size within each phylum. The report reads this as an effect that is not lineage-restricted. It also says this extends arms-race predictions to the 293K-genome scale of the KBase Data Lakehouse. [src: phage_defense_arsenal]
 
 | Phylum | n species | partial ρ | p |
 |---|---|---|---|
@@ -41,19 +41,25 @@ All 9 major phyla show positive, significant partial correlations, Bonferroni-sa
 | Bacteroidota | 925 | 0.261 | 6.3×10⁻¹⁶ [src: phage_defense_arsenal] |
 | Actinomycetota | 803 | 0.185 | 1.3×10⁻⁷ [src: phage_defense_arsenal] |
 
-Effect strength itself varies by lineage. The Actinomycetota effect is about 3× weaker than the Campylobacterota effect, and the report suggests exploring which covariates predict this heterogeneity. [src: phage_defense_arsenal] For DISARM, the arms-race and syndrome results rely on species-level presence/absence rather than per-cluster core/auxiliary calls, so the report says they survive its detection caveat. [src: phage_defense_arsenal] For the core/auxiliary distinction, see [[concepts/core-versus-accessory-partitioning-of-gene-functions-and-trait-genes]].
+Effect strength varies, and the Actinomycetota effect is about 3× weaker than the Campylobacterota effect. In Actinomycetota, CRISPR-Cas is very rare in the Mycobacterium and Streptomyces gene-content data. For DISARM, the arms-race results rely on species-level presence/absence, so they survive the report's detection caveat. [src: phage_defense_arsenal]
 
-## Limits of the evidence
+## Related lines of evidence
 
-- **Sampling filter.** Requiring at least 5 genomes per species reduces the set to 7,323 species, 26 % of 27,690 pangenome species. This biases the set toward well-sampled, culturable, high-priority organisms. [src: phage_defense_arsenal] Extrapolation to the full 293K-genome tree, which includes many environmental metagenome assembled genomes (MAGs), is plausible but untested. [src: phage_defense_arsenal]
-- **No phylogenetic correction.** Partial correlation and the negative-binomial GLM control for phylum categorically, not for finer phylogenetic structure. [src: phage_defense_arsenal] The report calls this a coarse-grained analog. It leaves open whether the arms race is independent of shared ancestry or partly a within-genus pattern amplified to appear cross-phylum. [src: phage_defense_arsenal] The results are consistent with, but not a formal test of, a phylogenetically independent arms race. [src: phage_defense_arsenal]
-- **Proposed stronger test.** The report proposes a phylogenetic mixed-effects model with the GTDB tree as the covariance structure as a stronger arms-race test. [src: phage_defense_arsenal] It suggests refitting the negative-binomial GLM this way, for example with phyr::pglmm. [src: phage_defense_arsenal]
-- **Fixed dispersion.** NB04 fits the negative-binomial GLM with NegativeBinomial(alpha=1.0), holding dispersion at 1.0 instead of estimating it. [src: phage_defense_arsenal] The report expects a small effect on the two focal coefficients, both significant at p<0.001 with wide margins, but says standard errors may be slightly under- or over-stated. [src: phage_defense_arsenal] It states that the qualitative direction and per-phylum consistency, the load-bearing pieces of the arms-race claim, are not affected. [src: phage_defense_arsenal]
+Two other reports fit the same picture without testing it directly. One interprets costly, dispensable genes as horizontal-gene-transfer debris, including prophage remnants and defense systems. [src: costly_dispensable_genes] The other finds that defense COG (clusters of orthologous groups) category V differentiates gene-content ecotypes in 11/12 species. It relates this to defense islands co-localized with mobile genetic elements. [src: ecotype_functional_differentiation] A prophage report suggests that depletion of anti-defense modules in freshwater and animal-associated bacteria points to intense arms races in human-associated niches. [src: prophage_ecology] Related pages: [[concepts/prophage-anti-defense-genes-and-host-phage-arms-races]] and [[concepts/defense-system-co-occurrence-syndromes-and-defense-islands]].
+
+## Caveats
+
+- Requiring ≥5 genomes per species leaves 7,323 species, 26 % of 27,690 pangenome species. This biases the set toward well-sampled, culturable, high-priority organisms. [src: phage_defense_arsenal]
+- Extrapolation to the full 293K-genome tree, which includes many MAGs (metagenome assembled genomes), is plausible but untested. [src: phage_defense_arsenal]
+- No phylogenetically corrected regression was run. Partial correlation and the GLM control for phylum only categorically. [src: phage_defense_arsenal]
+- Categorical phylum control is coarse. It leaves open whether the arms race is independent of shared ancestry or partly a within-genus pattern amplified to look cross-phylum. [src: phage_defense_arsenal]
+- The GLM fixes dispersion at NegativeBinomial(alpha=1.0) and does not estimate it. [src: phage_defense_arsenal] The report expects a small effect on the two focal coefficients, both significant at p<0.001 with wide margins, but says standard errors may be slightly under- or over-stated. [src: phage_defense_arsenal] Direction and per-phylum consistency, the load-bearing pieces of the claim, are not affected. [src: phage_defense_arsenal]
+- The report proposes a phylogenetic mixed-effects model with the GTDB tree as covariance structure as a stronger arms-race test. [src: phage_defense_arsenal] It suggests refitting the negative-binomial GLM that way, for example with phyr::pglmm. [src: phage_defense_arsenal]
 
 ## Open Directions
 
-- Refit the negative-binomial GLM with the GTDB tree as a phylogenetic covariance structure, for example with phyr::pglmm. This would test whether the arms race holds independent of shared ancestry, which the current categorical phylum control cannot do.
-- Re-estimate negative-binomial dispersion from the data instead of fixing alpha=1.0, and check whether the standard errors change.
-- Repeat the analysis with species that have fewer than 5 genomes, including environmental MAGs, to test whether the pattern extends beyond well-sampled, culturable species.
-- Model effect-size heterogeneity across phyla, for example Actinomycetota against Campylobacterota, using candidate covariates.
-- Run within-genus analyses to check whether part of the signal is a within-genus pattern that only appears cross-phylum.
+- Refit the GLM with the GTDB tree as the phylogenetic covariance structure (for example phyr::pglmm). This would test whether the association is independent of shared ancestry.
+- Repeat the partial correlation within genera. This would show whether the cross-phylum pattern is amplified from within-genus structure.
+- Test which covariates predict the heterogeneity in effect size between phyla, such as Actinomycetota versus Campylobacterota.
+- Refit the GLM with estimated NB-2 dispersion, to check the standard errors.
+- Include MAG-rich species below the 5-genome cutoff, to test whether the pattern holds beyond well-sampled species.

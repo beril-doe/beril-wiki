@@ -2,35 +2,65 @@
  "sections": {
   "lead": {
    "claims": {
-    "berdl_data_atlas:n149": "edit",
     "berdl_data_atlas:n180": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "status-and-validation": {
+  "supporting-evidence-from-other-reports": {
    "claims": {
-    "berdl_data_atlas:n167": "edit",
-    "berdl_data_atlas:n168": "edit",
-    "berdl_data_atlas:n180": "edit",
-    "berdl_data_atlas:n241": "edit",
-    "berdl_data_atlas:n242": "edit",
-    "berdl_data_atlas:n243": "edit",
-    "berdl_data_atlas:n249": "edit"
+    "acinetobacter_adp1_explorer:n74": "edit",
+    "amr_pangenome_atlas:n85": "edit",
+    "enigma_carbon_census_1:n161": "edit",
+    "env_embedding_explorer:n90": "edit",
+    "microbeatlas_metal_ecology:n422": "edit",
+    "nmdc_community_metabolic_ecology:n23": "edit",
+    "nmdc_community_metabolic_ecology:n24": "edit",
+    "oak_ridge_cultivation_gap:n99": "edit",
+    "phb_granule_ecology:n82": "edit",
+    "prophage_ecology:n100": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "the-five-use-cases": {
+  "validation-needed": {
    "claims": {
+    "amr_environmental_resistome:n122": "edit",
+    "amr_pangenome_atlas:n50": "edit",
+    "berdl_data_atlas:n180": "edit",
+    "berdl_data_atlas:n241": "edit",
+    "prophage_ecology:n135": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "why-these-bridges": {
+   "claims": {
+    "alphafold_msa_annotation:n60": "edit",
+    "berdl_data_atlas:n149": "edit",
+    "berdl_data_atlas:n167": "edit",
+    "berdl_data_atlas:n168": "edit",
+    "berdl_data_atlas:n17": "edit",
+    "berdl_data_atlas:n18": "edit",
+    "berdl_data_atlas:n19": "edit",
+    "berdl_data_atlas:n20": "edit",
+    "berdl_data_atlas:n21": "edit",
+    "berdl_data_atlas:n220": "edit",
+    "berdl_data_atlas:n242": "edit",
+    "berdl_data_atlas:n243": "edit",
+    "berdl_data_atlas:n249": "edit",
     "berdl_data_atlas:n250": "edit",
     "berdl_data_atlas:n65": "edit",
     "berdl_data_atlas:n66": "edit",
@@ -39,26 +69,9 @@
     "berdl_data_atlas:n69": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "why-these-bridges": {
-   "claims": {
-    "berdl_data_atlas:n149": "edit",
-    "berdl_data_atlas:n17": "edit",
-    "berdl_data_atlas:n18": "edit",
-    "berdl_data_atlas:n19": "edit",
-    "berdl_data_atlas:n20": "edit",
-    "berdl_data_atlas:n21": "edit",
-    "berdl_data_atlas:n220": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

@@ -20,21 +20,21 @@ This page covers ncbi_env environmental metadata: NCBI BioSample fields, includi
 
 ## How to query it
 
-The table is EAV, not flat. Its columns are accession (BioSample ID), attribute_name, content, display_name, harmonized_name, id and package_content. [src: pitfalls] It has multiple rows per sample. [src: pitfalls] Users should pivot it or filter by harmonized_name, and should not assume one row per sample. [src: pitfalls]
+The table is EAV, not flat. Its columns are accession (BioSample ID), attribute_name, content, display_name, harmonized_name, id and package_content. It has multiple rows per sample. Users should pivot it or filter by harmonized_name, and should not assume one row per sample. [src: pitfalls]
 
-To get genome metadata, join genome.ncbi_biosample_id to ncbi_env.accession. [src: pitfalls] Then filter attribute_name for isolation_source, collection_date, geo_loc_name and host, and pivot from long to wide. [src: pitfalls] One project pivoted on isolation_source, host, env_broad_scale, env_medium and lat_lon. It noted that the value column is content, not attribute_value. [src: gc_ecotype_ecology]
+To get genome metadata, join genome.ncbi_biosample_id to ncbi_env.accession. Then filter attribute_name for isolation_source, collection_date, geo_loc_name and host, and pivot from long to wide. [src: pitfalls] One project pivoted on isolation_source, host, env_broad_scale, env_medium and lat_lon. It noted that the value column is content, not attribute_value. [src: gc_ecotype_ecology]
 
 ## Coverage
 
-In an audit of 18,989 species, species-level coverage was 76.8% for isolation_source (text) [src: gene_function_ecological_agora], 88.8% for geo_loc_name (country/region text) [src: gene_function_ecological_agora], 48.6% for env_broad_scale (ENVO, a controlled vocabulary) [src: gene_function_ecological_agora] and 47.3% for lat_lon (numeric coordinates). [src: gene_function_ecological_agora] The same figures are restated as the report's summary of BioSample environmental metadata. [src: gene_function_ecological_agora] Another report cites 88.8% biosample geographic coverage for ecological validation. [src: discoveries]
+In an audit of 18,989 species, species-level coverage was 76.8% for isolation_source (text), 88.8% for geo_loc_name (country/region text), 48.6% for env_broad_scale (ENVO, a controlled vocabulary) and 47.3% for lat_lon (numeric coordinates). The same figures are restated as the report's summary of BioSample environmental metadata. [src: gene_function_ecological_agora] Another report cites 88.8% biosample geographic coverage for ecological validation. [src: discoveries]
 
-The gene_function_ecological_agora report recommends that future kbase_ke_pangenome projects use these internal environment tables before external NMDC, MGnify or BacDive queries. [src: gene_function_ecological_agora] It found the internal tables richer than its earlier plan's external-substrate list suggested. [src: gene_function_ecological_agora]
+The gene_function_ecological_agora report recommends that future kbase_ke_pangenome projects use these internal environment tables before external NMDC, MGnify or BacDive queries. It found the internal tables richer than its earlier plan's external-substrate list suggested. [src: gene_function_ecological_agora]
 
-A separate analysis counted genomes rather than species. Among the AlphaEarth genomes (see [[entities/alphaearth-environmental-embeddings]]), env_broad_scale covers 34,800 genomes (41.8%) [src: env_embedding_explorer], env_local_scale 31,541 (37.9%) [src: env_embedding_explorer] and env_medium 31,483 (37.8%). [src: env_embedding_explorer] The report states the env_broad_scale figure as 42%. [src: env_embedding_explorer]
+A separate analysis counted genomes rather than species. Among the AlphaEarth genomes (see [[entities/alphaearth-environmental-embeddings]]), env_broad_scale covers 34,800 genomes (41.8%), env_local_scale 31,541 (37.9%) and env_medium 31,483 (37.8%). The report states the env_broad_scale figure as 42%. [src: env_embedding_explorer]
 
 ## ENVO env_broad_scale
 
-The env_broad_scale ENVO ontology field is cleaner than isolation-source text but covers only 42% of genomes. [src: env_embedding_explorer] Many values are bare ENVO IDs without labels, or generic terms such as "not applicable" and "missing". [src: env_embedding_explorer] Where available, terms such as "marine biome [ENVO:00000447]" give standardized categories. [src: env_embedding_explorer] The ecotype_env_reanalysis report proposes repeating its analysis with these terms, since they may classify environments more accurately. [src: ecotype_env_reanalysis] The env_embedding_explorer report proposes comparing ENVO-based classification with keyword harmonization to assess accuracy. [src: env_embedding_explorer]
+The env_broad_scale ENVO ontology field is cleaner than isolation-source text but covers only 42% of genomes. Many values are bare ENVO IDs without labels, or generic terms such as "not applicable" and "missing". Where available, terms such as "marine biome [ENVO:00000447]" give standardized categories. [src: env_embedding_explorer] The ecotype_env_reanalysis report proposes repeating its analysis with these terms, since they may classify environments more accurately. [src: ecotype_env_reanalysis] The env_embedding_explorer report proposes comparing ENVO-based classification with keyword harmonization to assess accuracy. [src: env_embedding_explorer]
 
 ## Uses in projects
 

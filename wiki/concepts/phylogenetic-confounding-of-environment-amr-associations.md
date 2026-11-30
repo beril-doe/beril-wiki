@@ -1,11 +1,11 @@
 ---
 type: "Concept"
 description: "Whether environment–AMR associations survive control for taxonomy at phylum and family level, and what limits that control."
-sources: ["summaries/amr_environmental_resistome__REPORT.md", "summaries/discoveries.md", "summaries/microbeatlas_metal_ecology__REPORT.md"]
+sources: ["summaries/amr_environmental_resistome__REPORT.md", "summaries/amr_strain_variation__REPORT.md", "summaries/clay_confined_subsurface__REPORT.md", "summaries/discoveries.md", "summaries/gene_function_ecological_agora__REPORT.md", "summaries/lanthanide_methylotrophy_atlas__REPORT.md", "summaries/metabolic_capability_dependency__REPORT.md", "summaries/microbeatlas_metal_ecology__REPORT.md", "summaries/phage_defense_arsenal__REPORT.md", "summaries/plant_microbiome_ecotypes__REPORT.md", "summaries/prophage_amr_comobilization__REPORT.md"]
 ---
 # Phylogenetic confounding of environment-AMR associations
 
-This page asks whether environment–antimicrobial resistance (AMR) associations survive control for taxonomy at phylum and family level, and what limits that control. They do survive in the amr_environmental_resistome report, but most families cannot be tested and effect sizes are modest. [src: amr_environmental_resistome] See [[concepts/environmental-structuring-of-antimicrobial-resistance-gene-content]] for the wider topic.
+This page covers whether environment–AMR (antimicrobial resistance) associations survive control for taxonomy at phylum and family level, and what limits that control. In the main source report they survive both controls. The control is partial: most families cannot be tested, effect sizes are modest, and environment and phylogeny stay entangled. [src: amr_environmental_resistome] See also [[concepts/environmental-and-clinical-distribution-of-antimicrobial-resistance]] and [[summaries/amr_environmental_resistome__REPORT]].
 
 ## Literature Context
 
@@ -17,27 +17,36 @@ The amr_environmental_resistome corpus is consistent with the view that ecology 
 
 ## Phylum-level control
 
-Significant within-phylum environment effects on AMR occur in 5 of 6 major phyla: Pseudomonadota, Bacillota_A, Actinomycetota, Bacteroidota and Bacillota. [src: amr_environmental_resistome] Chloroflexota is the only tested major phylum without a significant effect. [src: amr_environmental_resistome] Bacteroidota shows the largest within-phylum effect (η² = 0.130). [src: amr_environmental_resistome]
+Five of six major phyla show significant within-phylum environment effects on AMR: Pseudomonadota, Bacillota_A, Actinomycetota, Bacteroidota and Bacillota. Chloroflexota is the only one that is not significant. Bacteroidota has the largest within-phylum effect (η² = 0.130). [src: amr_environmental_resistome]
 
 ## Family-level control
 
-Of 141 testable families, 20 (14%) show significant within-family environment effects after false discovery rate (FDR) correction. [src: amr_environmental_resistome] The top families are Enterobacteriaceae (q = 3×10⁻²¹) [src: amr_environmental_resistome], Bacteroidaceae (q = 1.3×10⁻¹⁷) [src: amr_environmental_resistome], Lachnospiraceae (q = 2.5×10⁻¹²) [src: amr_environmental_resistome] and Pseudomonadaceae (q = 3.9×10⁻¹²). [src: amr_environmental_resistome]
+Within-family environment effects are significant in 20 of 141 testable families (14%) after FDR (false discovery rate) correction. The top families are Enterobacteriaceae (q = 3×10⁻²¹), Bacteroidaceae (q = 1.3×10⁻¹⁷), Lachnospiraceae (q = 2.5×10⁻¹²) and Pseudomonadaceae (q = 3.9×10⁻¹²). [src: amr_environmental_resistome]
 
-The report concludes that species in different environments carry different AMR profiles even within the same family, so the association is not simply a proxy for phylogeny. [src: amr_environmental_resistome] It states that the pattern holds within phyla and families and is not a phylogenetic artifact. [src: amr_environmental_resistome] The central discoveries digest repeats that all findings survive family-level control, with 20/141 families significant. [src: discoveries]
+The report concludes that the pattern is not a phylogenetic artifact. Species in different environments carry different AMR profiles even within one family. [src: amr_environmental_resistome] The cross-project digest repeats that all findings survive family-level control. [src: discoveries] A separate report on AMR in many species says variable repertoires, resistance islands and phylogenetic signal are general features of bacterial AMR, not limited to clinical species. [src: amr_strain_variation]
 
 ## Limits of the control
 
-Environment and phylogeny stay deeply entangled despite family-level control. Some families are almost entirely clinical, for example many Enterobacteriaceae. [src: amr_environmental_resistome] The report calls the 14% of families with significant within-family effects its most convincing evidence, but most families do not span enough environments to test. [src: amr_environmental_resistome]
+- The report calls the 14% of families with significant within-family effects its most convincing evidence. Most families do not span enough environments to be tested. [src: amr_environmental_resistome]
+- Environment and phylogeny stay deeply entangled. Some families, such as many Enterobacteriaceae, are almost entirely clinical. [src: amr_environmental_resistome]
+- All tests are highly significant (p ~ 0), but effect sizes are modest (η² = 0.02–0.13). Environment explains 2-13% of variance in AMR composition, and phylogeny likely explains much more. [src: amr_environmental_resistome]
+- A different report finds AMR is the closest current consumer-null control, but its parent-phylum anchor masks intra-phylum HGT (horizontal gene transfer). That report found strongly negative consumer z (−4.4 to −4.8) at genus, family and order ranks. [src: gene_function_ecological_agora]
 
-All tests are highly significant (p ~ 0), but the effect sizes are modest (η² = 0.02–0.13). Environment explains 2-13% of variance in AMR composition, and phylogeny likely explains much more. [src: amr_environmental_resistome]
+## Parallel cases in other reports
 
-## A related result for metals
+These cases show how far taxonomic control reaches for other gene sets.
 
-The microbeatlas_metal_ecology report gives a parallel case at genus level. The raw ordinary least squares (OLS) correlation between mean metal type diversity and Levins' B_std is modest (r ≈ 0.21). The report says this reflects baseline phylogenetic structure in both variables. [src: microbeatlas_metal_ecology] It finds that genera with broader metal resistance repertoires have broader ecological ranges beyond what phylogenetic relatedness predicts. The association is robust to genome size, species richness, prevalence filtering, operational taxonomic unit (OTU) abundance filtering and all 13 environment categories. [src: microbeatlas_metal_ecology] See [[concepts/metal-resistance-repertoire-breadth-and-ecological-niche-breadth]].
+- **Plant association.** The odds ratio (OR) for COG3569 fell from 8.92 to 6.01 after phylum-level control. [src: plant_microbiome_ecotypes] The report reads this as partial confounding with a substantial ecological signal remaining. [src: plant_microbiome_ecotypes] Family-level regression found too little within-family variation for all 10 orthologous groups tested, so plant association is clustered by family. [src: plant_microbiome_ecotypes] Only the 50 groups surviving control are candidate plant-interaction genes. [src: plant_microbiome_ecotypes]
+- **Lanthanide xoxF.** Within Acidobacteriota, soil-sediment enrichment survives (within-phylum OR=2.16, p_BH=2.2 × 10⁻⁵). This suggests part of the soil signal is not pure confounding. [src: lanthanide_methylotrophy_atlas] The report's per-phylum binomial framework does not formally control phylogenetic non-independence. [src: lanthanide_methylotrophy_atlas]
+- **Metal resistance.** Genus-level metal resistance breadth is associated with ecological range beyond what phylogeny predicts. [src: microbeatlas_metal_ecology] The raw correlation is modest (r ≈ 0.21), which the report attributes to baseline phylogenetic structure. [src: microbeatlas_metal_ecology]
+- **Phage defense.** The report uses no phylogenetically corrected regression. Its controls handle phylum categorically but not finer structure. [src: phage_defense_arsenal]
+- **Prophage and AMR.** The report argues that the association's consistency across phyla speaks against confounding. [src: prophage_amr_comobilization]
+- **Ecotypes.** In Salmonella and Phenylobacterium, environment–cluster links may be confounded by phylogeny without explicit correction. [src: metabolic_capability_dependency]
+- **Subsurface genomics.** One report warns that phylum control changes which signals survive. [src: clay_confined_subsurface]
 
 ## Open Directions
 
-- Test family-level effects only in families that span several environments, and report how many families reach that threshold. This addresses the finding that most families cannot be tested.
-- Partition AMR composition variance between phylogeny and environment, for example by variance partitioning. This would check the statement that phylogeny likely explains much more than the 2-13% attributed to environment.
-- Repeat the within-family tests after excluding clinical isolates, to see whether the Enterobacteriaceae result depends on clinical sampling.
-- Test finer taxonomic levels, such as genus, with the same approach used for metals, to see whether the effects persist.
+- Fit a phylogenetically corrected model of AMR composition on environment, using a tree rather than categorical taxonomy. This would test whether the family-level result holds with finer structure.
+- Partition AMR variance between phylogeny and environment. This would test the report's statement that phylogeny likely explains much more.
+- Find families that span several environments but are not mostly clinical, and test them. Most families were untestable for lack of environment spread.
+- Repeat the within-family test using a within-phylum HGT-aware null. This would address the masking by the parent-phylum anchor.

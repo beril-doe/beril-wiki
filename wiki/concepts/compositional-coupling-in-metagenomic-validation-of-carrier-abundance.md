@@ -1,11 +1,11 @@
 ---
 type: "Concept"
 description: "Independent metagenome-based validation of lab-derived predictions using genus-level taxon bridges, and how abundant ubiquitous genera inflate correlations; stops at the NMDC-based tests in this report."
-sources: ["summaries/functional_dark_matter__REPORT.md", "summaries/phb_granule_ecology__REPORT.md"]
+sources: ["summaries/enigma_carbon_census_1__REPORT.md", "summaries/functional_dark_matter__REPORT.md", "summaries/gene_function_ecological_agora__REPORT.md", "summaries/ibd_phage_targeting__REPORT.md", "summaries/lab_field_ecology__REPORT.md", "summaries/nmdc_community_metabolic_ecology__REPORT.md", "summaries/phb_granule_ecology__REPORT.md"]
 ---
 # Compositional coupling in metagenomic validation of carrier abundance
 
-This page covers independent metagenome-based validation of lab-derived predictions through genus-level taxon bridges, and how abundant, ubiquitous genera inflate the resulting correlations. It stops at the NMDC-based tests in the functional_dark_matter report, with one cross-check from phb_granule_ecology. The directional predictions held up in every pre-registered test. The report itself says the strength of the signal is inflated by compositional coupling, so the correlations show ecological co-occurrence and not causal gene-phenotype links. [src: functional_dark_matter]
+Metagenome-based validation of lab-derived predictions maps community taxa to carrier genera through a genus-level bridge. The functional_dark_matter report found that all pre-registered NMDC predictions came out in the expected direction. It also states that abundant, ubiquitous genera inflate the wider correlation sets through compositional coupling. [src: functional_dark_matter] Pre-registered directional tests are the stronger evidence. The mass of exploratory significance is weak evidence. This page stops at the NMDC-based tests in these reports.
 
 ## Literature Context
 
@@ -19,52 +19,60 @@ The corpus findings therefore sit largely outside what these candidates cover. T
 
 ## The genus bridge
 
-The validation used a two-tier taxonomy bridge (gtdb_metadata ncbi_taxid plus taxonomy_dim fallback). It mapped 5 of 6 carrier genera to 47 NMDC taxon columns across 6,365 metagenomic samples. [src: functional_dark_matter] The bridge works at genus resolution and may miss species-specific dark-gene signals. [src: functional_dark_matter] See [[concepts/genus-level-taxonomy-bridging-to-pangenome-clades-and-its-coverage-limits]] and [[entities/nmdc-integrated-collections]] for background.
+The functional_dark_matter report used a two-tier taxonomy bridge (gtdb_metadata ncbi_taxid plus a taxonomy_dim fallback). It mapped 5 of 6 dark-gene carrier genera to 47 NMDC taxon columns across 6,365 metagenomic samples. Genus resolution may miss species-specific dark-gene signals. [src: functional_dark_matter] See [[concepts/genus-level-taxonomy-bridging-to-pangenome-clades-and-its-coverage-limits]].
+
+In nmdc_community_metabolic_ecology, a different bridge to GTDB pangenome species had mean coverage of 94.6%. All 220 samples passed the 30% quality control (QC) threshold. 92% of samples mapped ≥85% of community abundance to GTDB pangenome species. [src: nmdc_community_metabolic_ecology]
+
+In phb_granule_ecology, 693 genera were matched between pangenomes and NMDC metagenomes. PHB-high genera (≥50% phaC prevalence) had higher NMDC abundance than PHB-low genera (Mann-Whitney p = 8.41 x 10^-22). [src: phb_granule_ecology]
 
 ## Abiotic validation
 
-The report calls the NMDC abiotic confirmations independent, because the metagenomic samples are entirely separate from the pangenome-based carrier analysis. [src: functional_dark_matter] All 4 testable pre-registered predictions were confirmed. [src: functional_dark_matter] The four are listed below.
+The four testable pre-registered abiotic predictions were all confirmed. The report calls these independent confirmations, because the NMDC samples are separate from the pangenome-based carrier analysis. [src: functional_dark_matter]
 
-- Nitrogen-source carriers with total nitrogen content: rho +0.109, n 1,231, FDR 2.3e-4, positive as expected. [src: functional_dark_matter]
-- Nitrogen-source carriers with ammonium nitrogen: rho +0.231, n 1,230, FDR 8.0e-16, positive as expected. [src: functional_dark_matter]
-- pH carriers with pH: rho +0.157, n 4,366, FDR 7.4e-25, positive as expected. [src: functional_dark_matter]
-- Anaerobic carriers with dissolved oxygen: rho -0.298, n 272, FDR 1.5e-6, negative as expected. [src: functional_dark_matter]
+| Carrier class | Variable | rho | n | FDR |
+|---|---|---|---|---|
+| nitrogen source | total nitrogen content | +0.109 | 1,231 | 2.3e-4 [src: functional_dark_matter] |
+| nitrogen source | ammonium nitrogen | +0.231 | 1,230 | 8.0e-16 [src: functional_dark_matter] |
+| pH | pH | +0.157 | 4,366 | 7.4e-25 [src: functional_dark_matter] |
+| anaerobic | dissolved oxygen | -0.298 | 272 | 1.5e-6 [src: functional_dark_matter] |
 
-Beyond these, 76 of 105 total Spearman correlation tests reached FDR < 0.05 (72.4%). [src: functional_dark_matter] The report attributes this high rate likely to confounding. Pseudomonas, Klebsiella and Bacteroides are among the most abundant and ubiquitous taxa in NMDC samples, so their abundance correlates with many abiotic variables whatever the condition class. [src: functional_dark_matter] Only 5 of 6 carrier genera matched, and common genera such as Pseudomonas and Klebsiella likely dominate both datasets. [src: functional_dark_matter] The report therefore treats the 4/4 pre-registered rate as the more meaningful metric, since it tests specific directional hypotheses. [src: functional_dark_matter]
+Beyond these, 76 of 105 correlation tests reached false discovery rate (FDR) < 0.05 (72.4%). The report likely attributes this high rate to confounding. The carrier genera Pseudomonas, Klebsiella and Bacteroides are abundant and ubiquitous, so they correlate with many abiotic variables whatever the condition class. It also notes that common genera dominate both datasets. The report treats the 4/4 pre-registered rate as the more meaningful metric, because it tests specific directional hypotheses. [src: functional_dark_matter]
 
-## Trait-condition validation and compositional coupling
+## Trait-condition validation
 
-The same genus bridge was used to correlate carrier-genera abundance with community functional trait scores. These came from NMDC trait_features, which has 76 functional_group columns across 6,365 samples. [src: functional_dark_matter] All 7 pre-registered predictions were confirmed at FDR < 10⁻²¹. [src: functional_dark_matter] The reported correlations were:
+The same bridge was used to correlate carrier-genera abundance with 76 functional_group trait columns across 6,365 samples. All 7 pre-registered predictions linking carrier genera to matching community functional traits were confirmed at FDR < 10⁻²¹. [src: functional_dark_matter] Examples:
 
-- Nitrogen-source carriers with nitrogen_fixation: ρ=0.60. [src: functional_dark_matter]
-- Nitrogen-source carriers with nitrate_denitrification: ρ=0.52. [src: functional_dark_matter]
-- Carbon-source carriers with aerobic_chemoheterotrophy: ρ=0.73. [src: functional_dark_matter]
-- Carbon-source carriers with fermentation: ρ=0.59. [src: functional_dark_matter]
-- Anaerobic carriers with fermentation: ρ=0.59. [src: functional_dark_matter]
-- Anaerobic carriers with iron_respiration: ρ=0.45. [src: functional_dark_matter]
+- Nitrogen-source carriers correlated with nitrogen_fixation (ρ=0.60) [src: functional_dark_matter] and nitrate_denitrification (ρ=0.52). [src: functional_dark_matter]
+- Carbon-source carriers correlated with aerobic_chemoheterotrophy (ρ=0.73) [src: functional_dark_matter] and fermentation (ρ=0.59). [src: functional_dark_matter]
+- Anaerobic carriers correlated with fermentation (ρ=0.59) [src: functional_dark_matter] and iron_respiration (ρ=0.45). [src: functional_dark_matter]
 
-An additional 441/449 exploratory tests reached FDR < 0.05. [src: functional_dark_matter]
+A further 441/449 exploratory tests reached FDR < 0.05. [src: functional_dark_matter]
 
-This near-universal significance likely reflects compositional coupling. Genera abundant in a sample contribute to both the carrier abundance score and the community trait score. The high correlations are therefore not independent gene-phenotype validation. [src: functional_dark_matter] The report's NB10 puts a number on this: an inflation factor of ~20× for exploratory tests (441/449 significant vs. 22.5 expected). [src: functional_dark_matter]
+The report says these correlations likely reflect compositional coupling. Genera abundant in a sample contribute to both the carrier abundance score and the community trait score. The correlations show ecological co-occurrence, not causal gene-phenotype links. The report still says the directional agreement across independent datasets supports the inference that lab fitness phenotypes reflect real ecological function. It describes the NMDC correlations as community-level corroboration. [src: functional_dark_matter]
 
 ### Partial null approximations
 
-NB10 gives partial null approximations. A sign test on the 7/7 pre-registered trait directions gives p = 0.0078. [src: functional_dark_matter] A sign test on the 4/4 pre-registered abiotic directions gives p = 0.0625, which is above 0.05 in itself. [src: functional_dark_matter] Fisher's combined probability across all 11 pre-registered tests gives p ≈ 0. [src: functional_dark_matter] A full permutation test that shuffles sample labels remains future work. It needs Spark access to raw per-sample matrices. [src: functional_dark_matter]
+NB10 offers partial null checks. A sign test on 7/7 trait directions gives p = 0.0078, and a sign test on 4/4 abiotic directions gives p = 0.0625, which the report takes as confirming non-random directionality. Fisher's combined probability across the 11 pre-registered tests gives p ≈ 0. The exploratory tests show an inflation factor of about 20× (441/449 significant against 22.5 expected), which quantifies the coupling. A full permutation test shuffling sample labels remains future work. It needs Spark access to raw per-sample matrices. [src: functional_dark_matter]
 
-The report still draws a positive inference. It says directional concordance across independent datasets supports the idea that lab fitness phenotypes reflect real ecological function. [src: functional_dark_matter] It describes the NMDC correlations as community-level corroboration across 6,365 metagenomic samples. [src: functional_dark_matter] For the wider framing, see [[concepts/concordance-between-laboratory-fitness-phenotypes-and-field-environments-of-gene-carriers]], [[concepts/metagenome-based-cross-validation-of-genomic-trait-predictions]] and [[concepts/adversarial-review-pre-registration-and-multiple-testing-discipline]].
+## Related inflation problems
 
-## Data not yet used
+The enigma_carbon_census_1 report shows the same problem in a different test. All 83 genera in a soil-versus-freshwater comparison reached q<0.05, many at q~1e-70. The report calls these p/q-values exploratory and uncalibrated. Rank tests treated each metagenome as independent, though abundances are compositional and zero-inflated and the samples are not independent. Its denominator was the 3825 taxonomy-bearing covstats files, not the ~6700 sample_file_lookup rows. The larger count would deflate relative abundances by ~1.75×. It detected 83/86 implicated genera in 1719 metagenomes. [src: enigma_carbon_census_1]
 
-The NMDC dataset includes proteomics (346K observations) and metabolomics (3.1M observations) that the report did not use. [src: functional_dark_matter] The report proposes that correlating dark gene carrier abundance with metabolite or protein profiles could provide more direct functional evidence than abiotic correlations alone. [src: functional_dark_matter]
+Other reports describe the same problem in other forms:
 
-## A separate genus-level cross-check
+- gene_function_ecological_agora: UniRef-cluster non-independence within Pfam families inflates the effective N in Mann-Whitney tests across UniRefs. [src: gene_function_ecological_agora]
+- ibd_phage_targeting: clustering samples on taxon abundance and then testing the same taxa within clusters inflates effects for the cluster-defining taxa. [src: ibd_phage_targeting]
+- ibd_phage_targeting: divergent taxon-name formats across cohorts produced log₂FC ≈ 28 artifacts in a naive pivot. [src: ibd_phage_targeting]
+- lab_field_ecology: the lab-tolerance trend at contaminated sites has limited power because there are few genera. [src: lab_field_ecology] Desulfovibrio is rare in the amplicon data (max 0.09% relative abundance), so its correlation analysis is unreliable. [src: lab_field_ecology] Its H2 is partially supported, with 5 of 11 tested Fitness Browser (FB) genera associated with uranium after FDR correction (q<0.05). [src: lab_field_ecology]
 
-The phb_granule_ecology report used a similar genus bridge for a different trait. It matched 693 genera between pangenomes and NMDC metagenomes. PHB-high genera (>=50% phaC prevalence) had higher NMDC abundance than PHB-low genera (Mann-Whitney p = 8.41 x 10^-22). [src: phb_granule_ecology] This is an abundance comparison between genus groups. The cited claim does not say whether it was tested for the coupling described above.
+## Not yet used
+
+The report did not use NMDC proteomics (346K observations) or metabolomics (3.1M observations). It proposes that correlating dark gene carrier abundance with metabolite or protein profiles could give more direct functional evidence than abiotic correlations alone. The data/nmdc_validation.tsv file holds the 105 abiotic correlations. [src: functional_dark_matter]
 
 ## Open Directions
 
-- Run the full NMDC permutation test, shuffling sample labels on the raw per-sample matrices. This would replace the partial nulls, the sign test and Fisher combination, with a proper null for the coupling.
-- Re-test the carrier-trait correlations after removing or adjusting for the abundant ubiquitous genera (Pseudomonas, Klebsiella, Bacteroides). This would show how much signal remains beyond coupling.
-- Correlate carrier abundance with NMDC metabolite and protein profiles. This would give more direct functional evidence.
-- Check whether the abundance advantage of PHB-high genera in NMDC survives the same abundance adjustment.
-- Test at species resolution where the bridge allows. This would address the genus-level blind spot.
+- Run the full label-shuffling permutation test on per-sample matrices. It would give a calibrated null for the 441/449 and 76/105 exploratory rates.
+- Re-test each carrier genus after removing it from the community trait score. This would separate compositional coupling from real association.
+- Correlate carrier abundance with NMDC metabolite or protein profiles to get more direct functional evidence.
+- Repeat the abiotic correlations with a control set of equally abundant, ubiquitous non-carrier genera. The inflation would then be measured directly.
+- Rerun the soil-versus-freshwater contrast with sample-aware or compositional methods. The q-values would then be calibrated.

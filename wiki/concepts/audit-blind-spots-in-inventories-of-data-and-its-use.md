@@ -1,11 +1,11 @@
 ---
 type: "Concept"
 description: "Undercounting and double-counting risks in table inventories and README-based usage audits, including unmapped tenants and missing deduplication; stops at remedies for specific projects."
-sources: ["summaries/berdl_data_atlas__REPORT.md", "summaries/discoveries.md", "summaries/nmdc_context_audit__REPORT.md"]
+sources: ["summaries/amr_pangenome_atlas__REPORT.md", "summaries/berdl_data_atlas__REPORT.md", "summaries/discoveries.md", "summaries/enigma_contamination_functional_potential__REPORT.md", "summaries/functional_dark_matter__REPORT.md", "summaries/gene_function_ecological_agora__REPORT.md", "summaries/metal_resistance_global_biogeography__REPORT.md", "summaries/nmdc_context_audit__REPORT.md", "summaries/oak_ridge_cultivation_gap__REPORT.md"]
 ---
 # Audit blind spots in inventories of data and its use
 
-Undercounting and double-counting risks in table inventories and README-based usage audits, including unmapped tenants and missing deduplication; stops at remedies for specific projects.
+This page is about audit blind spots in inventories of data and its use. Table inventories and README-based usage audits can undercount or double-count what the KBase Data Lakehouse holds. The main cases come from one inventory report ([[summaries/berdl_data_atlas__REPORT]]) and an NMDC context audit, with smaller cases from other projects. [src: berdl_data_atlas, nmdc_context_audit] The risks come from the reports' own caveats and are not quantified here. The platform is the [[entities/kbase-data-lakehouse|KBase Data Lakehouse]].
 
 ## Literature Context
 
@@ -15,33 +15,40 @@ The corpus findings fit this general framing but go beyond what the abstract rep
 
 The review's emphasis on documentation, metadata and avoiding redundancy is consistent with the corpus's concern with mapping tenants to agencies. The evaluation and lambda tenants (4 tables total) remain unmapped, and their mappings are not yet verified by program documentation. It is also consistent with the concern about overlapping records, such as UniProt entries held in both refdata and kbase. The link is only conceptual, because the review is a general best-practice summary and does not measure audit blind spots. The open directions on the hub page, including scanning research plans and notebooks, using COUNT(DISTINCT) on entity keys and testing value-space overlap beyond UC1, therefore rest on the corpus's own evidence. See [[concepts/realized-versus-theoretical-cross-collection-data-reuse]] and [[concepts/join-key-validity-and-identifier-format-mismatches]].
 
-## Undercounting
+## Undercounting risks
 
-Static or prefix-based inventories can hide data. Historical static inventory files lagged the live catalog and omitted several databases relevant to gut-microbiome and phage work. [src: discoveries]
+Inventories miss data because of how they group, map or search. [src: berdl_data_atlas, discoveries, nmdc_context_audit]
 
-Grouping by catalog prefix hides related databases. Three NMDC-related databases (nmdc_arkin, nmdc_mags and nmdc_neon) live in kbase, outside the nmdc tenant. Because the inventory groups by catalog prefix, they are filed under "kbase" and are invisible to anyone browsing the nmdc tenant. [src: nmdc_context_audit] The berdl_inventory.py tool groups purely by catalog prefix and never links kbase.nmdc_* back to NMDC. [src: nmdc_context_audit]
+- **Catalog-prefix grouping hides databases.** Three NMDC-related databases (nmdc_arkin, nmdc_mags and nmdc_neon) sit in the kbase catalog, outside the nmdc tenant. Anyone browsing the nmdc tenant cannot see them. [src: nmdc_context_audit] The inventory tool groups purely by catalog prefix, so kbase.nmdc_* is never linked back to NMDC. [src: nmdc_context_audit]
+- **Static inventories lag.** Historical static inventory files fell behind the live catalog. They omitted several databases that matter for gut-microbiome and phage work. [src: discoveries]
+- **Unmapped tenants.** The evaluation and lambda tenants (4 tables in total) have no verified agency mapping. [src: berdl_data_atlas] The report says program documentation must verify both. [src: berdl_data_atlas] User-confirmed corrections for phagefoundry (DOE BRaVE) and msyscolo (DOE/NSF) replaced earlier "likely" inferences of Defense/HHS and NSF/USDA. [src: berdl_data_atlas] These corrections are already in data/tenant_to_agency.csv. [src: berdl_data_atlas] See [[concepts/funding-agency-and-topic-coverage-of-a-shared-data-platform]] and [[entities/phagefoundry]].
+- **Residual classification.** The unclassified residual is 0.9% (16 rows), all personal scratch or one-off survey data. [src: berdl_data_atlas]
+- **README-only usage audits.** The realized-use audit reads READMEs. It may miss data-source mentions in research plans or notebook source, so per-project tenant breadth is a lower bound. [src: berdl_data_atlas] See [[concepts/realized-versus-theoretical-cross-collection-data-reuse]].
+- **Substrate audits can miss internal sources.** One report's first audit of an environmental-annotation substrate was wrong. It had recommended 5–7 days of work using only GTDB metadata, BacDive, NMDC and Fitness Browser. [src: gene_function_ecological_agora] A fuller audit found two pangenome-internal substrates it had missed. Together with kescience_mgnify (28.4% biome coverage), they gave richer annotation than the earlier plan suggested. [src: gene_function_ecological_agora] The report draws the lesson to audit substrate before implementing, not after debugging. [src: gene_function_ecological_agora] A prior audit in another project had found 12/22 marker Pfams silently missing. [src: gene_function_ecological_agora]
 
-Tenant-to-agency mapping can also be incomplete. The evaluation and lambda tenants (4 tables total) remain unmapped to agencies, and the report says their mappings are not yet verified by program documentation. [src: berdl_data_atlas] User-confirmed corrections assign phagefoundry to DOE BRaVE and msyscolo to DOE/NSF. They replace initial inferences of likely Defense/HHS and NSF/USDA (National Science Foundation/USDA). [src: berdl_data_atlas] The unclassified residual is small, at 0.9% (16 rows), all personal scratch or one-off survey data. [src: berdl_data_atlas] See [[concepts/funding-agency-and-topic-coverage-of-a-shared-data-platform]] and [[entities/phagefoundry]].
+## Double-counting and depth risks
 
-The README-based realized-use audit may miss data-source mentions buried in research plans or notebooks. Reported per-project tenant breadth is therefore a lower bound. [src: berdl_data_atlas] See [[concepts/realized-versus-theoretical-cross-collection-data-reuse]].
+Counts can also be inflated or hard to compare. [src: berdl_data_atlas, nmdc_context_audit]
 
-## Double-counting
+- **Duplicate aliases.** get_databases() returns both the dotted Iceberg alias (nmdc.metadata) and the underscore Hive alias (nmdc_metadata) for every tenant database. Counts must be deduplicated to the dotted form. [src: nmdc_context_audit] The atlas notebook does this for dotted namespaces. [src: berdl_data_atlas]
+- **No cross-tenant deduplication.** The atlas does not deduplicate across tenants. [src: berdl_data_atlas] refdata and kbase may hold the same UniProt entries under different cluster indices. ENIGMA and the genome-depot tables share genome records with the ENIGMA SDT layer. [src: berdl_data_atlas] See [[entities/enigma]].
+- **Row counts versus entities.** Depth counts use COUNT(*) row totals for most tables. Only the canonical KBase genome count uses COUNT(DISTINCT genome_id). [src: berdl_data_atlas] See [[concepts/entity-class-depth-and-data-volume-of-a-biological-data-platform]].
+- **Schema is not value overlap.** Value-space validity of joins is established only for UC1 (use case 1). The bridge atlas shows schemas admit a join, not that values overlap. [src: berdl_data_atlas] See [[concepts/join-key-validity-and-identifier-format-mismatches]].
 
-The catalog listing itself can inflate counts. get_databases() returns both the dotted Iceberg alias (nmdc.metadata) and the underscore Hive alias (nmdc_metadata) for every tenant database. Results must be deduplicated to the dotted form before iterating. [src: nmdc_context_audit] The atlas audit notebook does this for dotted-namespace duplicates when it tags tables by tenant, agency and topic. [src: berdl_data_atlas]
+## Related coverage gaps in analyses
 
-The atlas depth counts use COUNT(*) row totals for most tables. Only the canonical KBase genome count uses COUNT(DISTINCT genome_id). [src: berdl_data_atlas] See [[concepts/entity-class-depth-and-data-volume-of-a-biological-data-platform]].
+Linking steps drop entities in a similar way. These are caveats from individual projects, not inventory errors. [src: amr_pangenome_atlas, enigma_contamination_functional_potential, functional_dark_matter, metal_resistance_global_biogeography, oak_ridge_cultivation_gap]
 
-The atlas does not deduplicate across tenants. [src: berdl_data_atlas] refdata and kbase may hold the same UniProt entries through different cluster indices. ENIGMA and the genome-depot tables share genome records with the ENIGMA SDT layer. [src: berdl_data_atlas]
-
-## Schema versus value validity
-
-The bridge atlas shows that the schema admits a join, not that values overlap. Value-space validity is established only for UC1 (use case 1). [src: berdl_data_atlas] See [[concepts/join-key-validity-and-identifier-format-mismatches]].
+- Upstream ENIGMA diagnostics showed 530 mapped genera and 862 unmapped genera. [src: enigma_contamination_functional_potential] The report states this as 862/1,392 observed genera unmapped to the current pangenome bridge. [src: enigma_contamination_functional_potential]
+- A genus-level NMDC validation may miss species-specific dark-gene signals. [src: functional_dark_matter]
+- A 100% DIAMOND identity threshold for linking Fitness Browser genes to the pangenome is conservative. It may miss closely related alleles and undercount AMR (antimicrobial resistance) fitness effects. [src: amr_pangenome_atlas]
+- A scope pivot can change the question. Assembly FASTAs for 623 ORFRC-specific MAGs (metagenome assembled genomes) were not accessible from JupyterHub. The findings therefore concern subsurface systems generally, not Oak Ridge specifically. [src: oak_ridge_cultivation_gap]
+- The 30.8% ENA coordinate gap implies that global public-archive maps of metal resistance have substantial geographic blind spots. [src: metal_resistance_global_biogeography]
 
 ## Open Directions
 
-- Verify the evaluation and lambda tenant-to-agency mappings against program documentation, to close the 4-table gap.
-- Scan research plans and notebook source, not only READMEs, for data-source mentions. This would turn the lower bound on tenant breadth into a measured value.
-- Recompute depth counts with COUNT(DISTINCT) on the entity key, to compare rows with entities.
-- Compare UniProt entries across refdata and kbase, and genome records across ENIGMA and genome-depot, to size the cross-tenant overlap.
-- Group the inventory by database-name family as well as catalog prefix, so that nmdc_* databases in kbase link back to NMDC.
-- Test value-space overlap for joins beyond UC1.
+- Re-run the realized-use audit over research plans and notebook source as well as READMEs. This would show how far the per-project tenant breadth lower bound sits below the true breadth.
+- Add a catalog-prefix-independent tenant link, for example for kbase.nmdc_*. Then compare per-tenant database counts before and after.
+- Report COUNT(DISTINCT) entity counts beside row totals for every table in the depth inventory. Quantify the overlap between refdata and kbase UniProt entries and between ENIGMA and genome-depot genomes.
+- Verify the evaluation and lambda agency mappings against program documentation.
+- Test value-space overlap for joins beyond UC1, using sampled key intersections.

@@ -1,52 +1,53 @@
 {
  "sections": {
-  "caveats": {
+  "lead": {
    "claims": {
+    "enigma_sso_asv_ecology:n152": "edit",
+    "enigma_sso_asv_ecology:n154": "edit",
+    "functional_dark_matter:n123": "edit",
+    "functional_dark_matter:n432": "edit",
+    "phb_granule_ecology:n93": "edit",
+    "prophage_ecology:n135": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "limits-of-the-inference": {
+   "claims": {
+    "enigma_sso_asv_ecology:n150": "edit",
+    "enigma_sso_asv_ecology:n152": "edit",
+    "enigma_sso_asv_ecology:n154": "edit",
+    "enigma_sso_asv_ecology:n207": "edit",
+    "enigma_sso_asv_ecology:n208": "edit",
+    "genotype_to_phenotype_enigma:n177": "edit",
+    "lab_field_ecology:n68": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "other-projects-using-the-same-approach": {
+   "claims": {
+    "microbeatlas_metal_ecology:n434": "edit",
+    "microbeatlas_metal_ecology:n443": "edit",
+    "microbeatlas_metal_ecology:n444": "edit",
+    "microbeatlas_metal_ecology:n463": "edit",
+    "microbeatlas_metal_ecology:n482": "edit",
+    "nmdc_community_metabolic_ecology:n102": "edit",
+    "nmdc_community_metabolic_ecology:n144": "edit",
+    "phb_granule_ecology:n142": "edit",
+    "phb_granule_ecology:n143": "edit",
     "phb_granule_ecology:n179": "edit",
     "phb_granule_ecology:n180": "edit",
     "phb_granule_ecology:n181": "edit",
     "phb_granule_ecology:n194": "edit",
-    "phb_granule_ecology:n93": "edit",
-    "prophage_ecology:n134": "edit",
-    "prophage_ecology:n135": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "lead": {
-   "claims": {
-    "functional_dark_matter:n100": "edit",
-    "functional_dark_matter:n432": "edit",
-    "functional_dark_matter:n609": "edit",
-    "phb_granule_ecology:n179": "edit",
-    "prophage_ecology:n40": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "other-abundance-weighted-community-metrics": {
-   "claims": {
-    "microbeatlas_metal_ecology:n434": "edit",
-    "microbeatlas_metal_ecology:n443": "edit",
-    "microbeatlas_metal_ecology:n482": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "polyhydroxybutyrate-phb-capacity-in-nmdc": {
-   "claims": {
     "phb_granule_ecology:n81": "edit",
     "phb_granule_ecology:n82": "edit",
     "phb_granule_ecology:n83": "edit",
@@ -58,17 +59,24 @@
     "phb_granule_ecology:n90": "edit",
     "phb_granule_ecology:n91": "edit",
     "phb_granule_ecology:n92": "edit",
+    "phb_granule_ecology:n93": "edit",
     "phb_granule_ecology:n94": "edit",
-    "phb_granule_ecology:n95": "edit"
+    "phb_granule_ecology:n95": "edit",
+    "plant_microbiome_ecotypes:n559": "edit",
+    "prophage_ecology:n100": "edit",
+    "prophage_ecology:n134": "edit",
+    "prophage_ecology:n135": "edit",
+    "prophage_ecology:n40": "edit",
+    "prophage_ecology:n99": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "pre-registered-abiotic-predictions": {
+  "pre-registered-abiotic-predictions-in-nmdc": {
    "claims": {
     "functional_dark_matter:n100": "edit",
     "functional_dark_matter:n101": "edit",
@@ -79,31 +87,13 @@
     "functional_dark_matter:n106": "edit",
     "functional_dark_matter:n107": "edit",
     "functional_dark_matter:n108": "edit",
-    "functional_dark_matter:n430": "edit",
-    "functional_dark_matter:n431": "edit",
     "functional_dark_matter:n547": "edit",
-    "functional_dark_matter:n549": "edit",
-    "functional_dark_matter:n578": "edit"
+    "functional_dark_matter:n549": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "prophage-burden-in-nmdc": {
-   "claims": {
-    "prophage_ecology:n100": "edit",
-    "prophage_ecology:n134": "edit",
-    "prophage_ecology:n135": "edit",
-    "prophage_ecology:n40": "edit",
-    "prophage_ecology:n99": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -119,7 +109,6 @@
     "functional_dark_matter:n122": "edit",
     "functional_dark_matter:n123": "edit",
     "functional_dark_matter:n432": "edit",
-    "functional_dark_matter:n550": "edit",
     "functional_dark_matter:n551": "edit",
     "functional_dark_matter:n552": "edit",
     "functional_dark_matter:n553": "edit",
@@ -131,12 +120,13 @@
     "functional_dark_matter:n611": "edit",
     "functional_dark_matter:n612": "edit",
     "functional_dark_matter:n613": "edit",
+    "functional_dark_matter:n614": "edit",
     "functional_dark_matter:n97": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

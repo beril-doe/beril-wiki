@@ -1,11 +1,11 @@
 ---
 type: "Concept"
 description: "Limits of broad COG-category functional proxies, annotation conventions and genus aggregation for detecting metal-response functional effects."
-sources: ["summaries/enigma_contamination_functional_potential__REPORT.md"]
+sources: ["summaries/amr_cofitness_networks__REPORT.md", "summaries/amr_pangenome_atlas__REPORT.md", "summaries/caulobacter_fur_lipida_loss__REPORT.md", "summaries/ecotype_functional_differentiation__REPORT.md", "summaries/enigma_contamination_functional_potential__REPORT.md", "summaries/enigma_sso_asv_ecology__REPORT.md", "summaries/functional_dark_matter__REPORT.md", "summaries/gene_function_ecological_agora__REPORT.md", "summaries/lanthanide_methylotrophy_atlas__REPORT.md", "summaries/metabolic_capability_dependency__REPORT.md", "summaries/microbeatlas_metal_ecology__REPORT.md", "summaries/nmdc_community_metabolic_ecology__REPORT.md"]
 ---
 # Coarse COG-fraction proxies versus pathway-level stress evidence
 
-Broad clusters of orthologous groups (COG) fractions are a weak proxy for metal-stress function. In the one report behind this page, an ENIGMA contamination-gradient analysis found no robust community-level shift in inferred stress-related functional potential, and the report attributes the null result partly to coarse resolution. [src: enigma_contamination_functional_potential] The evidence comes from a single ENIGMA subset, so the page states limits and does not offer a general rule. See also [[concepts/contamination-and-metal-gradients-as-drivers-of-community-functional-potential]] and [[summaries/enigma_contamination_functional_potential__REPORT]].
+Broad COG-category fractions, aggregated to genus, are a coarse proxy for metal-stress function. In the ENIGMA contamination analysis they showed no robust community-level shift, and the report says this does not rule out pathway- or strain-level effects. [src: enigma_contamination_functional_potential] Other reports show related cautions: annotation conventions, annotation gaps and aggregation rank each change what a coarse summary can show. [src: caulobacter_fur_lipida_loss, gene_function_ecological_agora, lanthanide_methylotrophy_atlas] Most evidence comes from single projects. See [[concepts/contamination-and-metal-gradients-as-drivers-of-community-functional-potential]] and [[entities/clusters-of-orthologous-groups-functional-categories]] for context.
 
 ## Literature Context
 
@@ -17,24 +17,31 @@ The corpus's ENIGMA analysis found no robust community-level shift in inferred s
 
 The functional-redundancy language in [PMID 41539526](https://pubmed.ncbi.nlm.nih.gov/41539526/) is consistent with the hub's redundancy reading, though it comes from archaeal and fungal stability rather than a null functional result. Taken together, the literature neither refutes nor confirms the hub. The specific finding that genus-level COG fractions show no shift appears novel relative to these candidates. The hub's open directions remain untested here: curated gene sets, species or strain resolution, and pathway-level versus COG-level comparison on the same samples.
 
-## The null result and its readings
+## The ENIGMA null result and its limits
 
-Within the ENIGMA subset, contamination gradients did not produce a robust community-level shift in inferred stress-related functional potential when features were aggregated at genus resolution from broad COG categories. [src: enigma_contamination_functional_potential] The report says this is compatible with contamination-driven taxonomic turnover that is functionally redundant. It is equally compatible with effects at species, strain or pathway level that are too fine for the mapping. [src: enigma_contamination_functional_potential] The data do not separate these readings.
+Within the ENIGMA subset, contamination gradients did not produce a robust community-level shift in inferred stress-related functional potential when features were aggregated at genus resolution from broad COG (clusters of orthologous groups) categories. The report calls this compatible with contamination-driven taxonomic turnover that is functionally redundant, or too fine-scale (species, strain or pathway level) for the mapping. It states that COG-fraction proxies are coarse summaries, not curated resistance pathways. At genus level, broad COG-style signals can dilute pathway-specific metal-response effects, and the bridge and annotation stack depends on GTDB and eggNOG conventions. Genus-level mapping may also mask strain-level adaptation. The report proposes replacing COG-fraction proxies with curated metal-stress gene sets and pathway-level summaries. [src: enigma_contamination_functional_potential] See [[concepts/genus-level-taxonomy-bridging-to-pangenome-clades-and-its-coverage-limits]].
 
-## Why coarse proxies can hide effects
+## Genus aggregation and rank dependence
 
-- The COG-fraction proxies are coarse summaries and not curated resistance pathways. [src: enigma_contamination_functional_potential]
-- The bridge and annotation stack depends on GTDB and eggNOG conventions (see [[entities/gtdb]] and [[entities/eggnog-orthologous-groups]]). At genus-level aggregation, broad COG-style signals can dilute pathway-specific metal-response effects. [src: enigma_contamination_functional_potential]
-- Genus-level mapping may mask strain-level adaptation. [src: enigma_contamination_functional_potential] For the taxonomy side, see [[concepts/genus-level-taxonomy-bridging-to-pangenome-clades-and-its-coverage-limits]].
+Aggregation rank can create or erase signals. In the Mycobacteriaceae analysis the consumer signal vanishes at genus rank (d=+0.006 versus d=−0.193 at family rank). The report attributes the family-rank effect to family-rank aggregation, not to a sub-clade-specific signal. [src: gene_function_ecological_agora] Likewise, genus-aggregated OTU (operational taxonomic unit) niche breadth is a proxy. A genus can look broad-niched because different species occupy different habitats, not because one organism is a true generalist. [src: microbeatlas_metal_ecology] In the NMDC community analysis, genus-proxy-ambiguous taxa account for ~6.5% of mapped abundance, which bounds the sensitivity of community completeness scores to the choice of representative clade. [src: nmdc_community_metabolic_ecology]
 
-Broad categories are described in [[entities/clusters-of-orthologous-groups-functional-categories]].
+## Annotation conventions and gaps
 
-## Proposed remedy
+Annotation quality can decide whether a functional signal is visible at all. With old SEED annotations, AMR (antimicrobial resistance) support networks showed no significant functional enrichment (0/280 significant). [src: amr_cofitness_networks] In contrast, among 77K AMR clusters with eggNOG annotations versus an 86M baseline, COG V (Defense mechanisms) is 7.05x enriched (14.9% versus 2.1%). [src: amr_pangenome_atlas] These come from different reports and analyses, so they are not a like-for-like comparison. See [[concepts/annotation-coverage-and-annotation-density-bias-in-functional-enrichment]].
 
-The report proposes replacing COG-fraction proxies with curated metal-stress gene sets and pathway-level summaries. [src: enigma_contamination_functional_potential]
+Naming conventions cause false negatives. The Caulobacter report attributes apparent MsbA and LptA absences to naming-convention false negatives, because Caulobacter is primarily annotated with CCNA_* locus tags and not canonical Gram-negative gene symbols. [src: caulobacter_fur_lipida_loss] The lanthanide report attributes 59 % of xoxF-without-PQQ (pyrroloquinoline quinone) cases to eggNOG annotation gaps that bakta detects. [src: lanthanide_methylotrophy_atlas] See [[concepts/annotation-based-false-negatives-in-comparative-presence-absence-searches]].
+
+Gaps also limit coverage. The large COG S effect in the ecotype analysis suggests that much ecotype differentiation involves genes of currently unknown function. [src: ecotype_functional_differentiation] SSO genus-level functional annotation covers only 21% of total reads (65 of 1,038 genera), so process abundance estimates are lower bounds. [src: enigma_sso_asv_ecology] The gene_function_ecological_agora report attributes dilution of the Alm signal partly to scaling from 207 mostly cultivated, highly annotated genomes to 18,989 species representatives spanning GTDB, including DPANN, CPR (candidate phyla radiation) and weakly annotated lineages with sparse HPK (histidine protein kinase) detection. [src: gene_function_ecological_agora]
+
+## Other coarse measures
+
+The metabolic_capability_dependency report says its pathway conservation measure does not detect partial gene erosion, meaning individual gene deletions within an otherwise complete pathway. [src: metabolic_capability_dependency] The functional_dark_matter report consolidated stress conditions because the Fitness Browser expGroup field uses broad "stress" and does not sub-categorize stress types. [src: functional_dark_matter]
+
+Specific products give a finer view than COG fractions. Bakta products for MerR-family heavy-metal-responsive regulators, classified as heavy-metal response, appear in 30 out of 37 REE-AMD MAGs (metagenome assembled genomes). [src: lanthanide_methylotrophy_atlas]
 
 ## Open Directions
 
-- Build curated metal-stress gene sets and pathway-level summaries, then rerun the gradient analysis. This would test whether the null result reflects the proxy or the biology.
-- Repeat the gradient analysis at species or strain resolution where the taxonomy bridge allows. This would test whether fine-scale adaptation is masked by genus aggregation.
-- Compare pathway-level and COG-level results on the same samples. This would show how much signal broad categories dilute.
+- Re-run the ENIGMA contamination-gradient comparison with curated metal-stress gene sets and pathway-level summaries in place of COG fractions. This would test whether the null result came from proxy dilution.
+- Repeat the ENIGMA analysis at species or strain resolution where genomes allow. This would separate functionally redundant turnover from effects hidden by genus aggregation.
+- Compare enrichment results across annotation stacks (SEED, eggNOG, bakta) on the same gene sets. This would measure how much the annotation source changes detection of metal-response function.
+- Report signals at several taxonomic ranks, as the Mycobacteriaceae case suggests. This would flag effects that exist only at one aggregation level.

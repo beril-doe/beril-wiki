@@ -1,11 +1,11 @@
 ---
 type: "Concept"
 description: "How xoxF carriage varies across environment classes (soil, marine, host, REE-impacted), with caveats on environmental classification and coverage."
-sources: ["summaries/lanthanide_methylotrophy_atlas__REPORT.md"]
+sources: ["summaries/amr_environmental_resistome__REPORT.md", "summaries/amr_strain_variation__REPORT.md", "summaries/ecotype_env_reanalysis__REPORT.md", "summaries/lanthanide_methylotrophy_atlas__REPORT.md", "summaries/metal_resistance_global_biogeography__REPORT.md", "summaries/microbeatlas_metal_ecology__REPORT.md", "summaries/pgp_pangenome_ecology__REPORT.md", "summaries/phb_granule_ecology__REPORT.md", "summaries/snipe_defense_system__REPORT.md"]
 ---
 # Environmental association of lanthanide-dependent methanol oxidation genes
 
-How xoxF carriage varies across environment classes (soil, marine, host, REE-impacted), with caveats on environmental classification and coverage.
+xoxF carriage in the KBase Data Lakehouse pangenome is enriched in soil and sediment genomes and depleted in host-associated genomes. Evidence comes from one report, [[summaries/lanthanide_methylotrophy_atlas__REPORT]]. Its rare-earth-element (REE) signal is descriptive only, because n=37 is too small to clear the FDR threshold. Environment classification and coordinate coverage limit particular results, as the caveats below describe. [src: lanthanide_methylotrophy_atlas]
 
 ## Literature Context
 
@@ -17,9 +17,11 @@ The sediment enrichment is consistent with the literature paper. That paper show
 
 The corpus's own caveats still apply: the small REE-impacted sample from a single bioproject, text-mined environment classes, and within-phylum stratification instead of a phylogeny-aware model.
 
-## Class-level enrichment
+## Enrichment by environment class
 
-The environmental signal is dominated by soil/sediment, not by volcanic or REE-mining environments (OR = odds ratio; BH-FDR = Benjamini-Hochberg false discovery rate). [src: lanthanide_methylotrophy_atlas] Associations were tested with per-class Fisher's exact tests of any_xoxF against the generic_environmental reference class, with BH-FDR correction. [src: lanthanide_methylotrophy_atlas] The report considers its hypothesis H2 only partially supported. [src: lanthanide_methylotrophy_atlas]
+Soil/sediment dominates the signal, not the volcanic or REE-mining environments that first drew attention to XoxF. The report considers its hypothesis H2 partially supported, with soil/sediment the strongest broad-class enrichment. It calls this consistent with soil methanol oxidation and soil lanthanide mineral reservoirs. Soil typically holds 100–300 mg/kg total REE and is the natural habitat of the methylotroph families that carry the cassette. [src: lanthanide_methylotrophy_atlas] See [[entities/rare-earth-elements]].
+
+The atlas ran per-class Fisher's exact tests of any_xoxF against a generic_environmental reference, with BH-FDR (Benjamini-Hochberg false discovery rate) correction. [src: lanthanide_methylotrophy_atlas]
 
 | Class | Genomes | xoxF rate | OR | p_BH |
 |---|---|---|---|---|
@@ -32,33 +34,33 @@ The environmental signal is dominated by soil/sediment, not by volcanic or REE-m
 | methylotrophic | 5 | 20.0 % | 8.70 | 0.20 [src: lanthanide_methylotrophy_atlas] |
 | host_associated | 107,600 | 0.22 % | 0.058 | 0.0 [src: lanthanide_methylotrophy_atlas] |
 
-Volcanic_geothermal and mining are null results, and so are the two small classes (ree_impacted and methylotrophic). [src: lanthanide_methylotrophy_atlas]
+Volcanic/geothermal and mining are null results. Host-associated genomes are strongly depleted. The report reads this as consistent with no methylotrophy in the gut/host niche. [src: lanthanide_methylotrophy_atlas]
 
-### Soil and sediment
+Within Acidobacteriota, the highest per-genome xoxF carrier, soil-sediment enrichment survives (within-phylum OR=2.16, p_BH=2.2 × 10⁻⁵). This suggests part of the soil signal is not pure phylogenetic confounding. [src: lanthanide_methylotrophy_atlas] See [[entities/acidobacteria]].
 
-The report reads the soil enrichment as consistent with methanol oxidation being a known soil process and with the reservoir of lanthanide minerals in soil. [src: lanthanide_methylotrophy_atlas] Soil typically contains 100–300 mg/kg total REE and is the natural habitat of the methylotroph families that carry the cassette. [src: lanthanide_methylotrophy_atlas] Within Acidobacteriota (see [[entities/acidobacteria]]), the highest per-genome xoxF carrier, the soil-sediment enrichment survives with within-phylum OR=2.16 and p_BH=2.2 × 10⁻⁵. The report suggests that at least part of the broader soil signal is not pure phylogenetic confounding. [src: lanthanide_methylotrophy_atlas]
+## REE-impacted samples
 
-### Host-associated depletion
+REE-impacted samples show a 3.5-fold descriptive elevation (10.8 % vs 3.7 % baseline). The sample is too small to clear the FDR threshold (p_BH = 0.082). The anchor is n=37, comes from a single bioproject, and is descriptive only. The report proposes recruiting REE-mining tailings, leachate and bioreactor metagenomes from existing sequence archives to make this signal inferential. [src: lanthanide_methylotrophy_atlas] Related: [[concepts/community-function-of-rare-earth-acid-mine-drainage-mags]].
 
-Host-associated environments are strongly depleted in xoxF (OR=0.058). The report reads this as consistent with absence of methylotrophy in the gut/host niche. [src: lanthanide_methylotrophy_atlas]
+## Comparison with other gene families
 
-### REE-impacted samples
-
-REE-impacted samples show a 3.5-fold descriptive elevation (10.8 % vs 3.7 % baseline). Their n=37 is too small to clear the FDR threshold (p_BH = 0.082). [src: lanthanide_methylotrophy_atlas] See [[entities/rare-earth-elements]] and [[concepts/community-function-of-rare-earth-acid-mine-drainage-mags]].
+Other reports show similar environment-specific patterns for different genes. Marine MAGs (metagenome assembled genomes) are significantly depleted for metal resistance (n=13,995, prevalence 1.2 %, OR=0.20, q=9.2e-80). [src: metal_resistance_global_biogeography] Diazotrophs are depleted in soil-classified genomes relative to aquatic and host-associated ones. The report attributes this to most nitrogen fixers in the database being aquatic/marine or host-associated. [src: pgp_pangenome_ecology] Host-associated species also carry more AMR (antimicrobial resistance) genes per genome than terrestrial or aquatic species. [src: amr_strain_variation] PHB-enriched families skew toward freshwater/wastewater, and depleted families toward marine/host-associated. [src: phb_granule_ecology]
 
 ## Caveats on classification and coverage
 
-- The REE-AMD (acid mine drainage) anchor is small (n=37) and comes from a single bioproject. It is descriptive only, and inferential claims about REE-impacted environments need a larger and more independent collection. [src: lanthanide_methylotrophy_atlas]
-- The report proposes recruiting REE-mining tailings, leachate and bioreactor metagenomes from existing sequence archives to make the REE-impacted signal inferential rather than descriptive. [src: lanthanide_methylotrophy_atlas]
-- The ncbi_env classification derives from text mining with hierarchical regex priorities. The host_associated class is broad and includes gut, skin, oral and infection contexts. [src: lanthanide_methylotrophy_atlas] See [[entities/ncbi-env-environmental-metadata]].
-- Misclassifications are possible, but the report states that soil/sediment enrichment and host depletion survive. [src: lanthanide_methylotrophy_atlas]
-- AlphaEarth coverage of xoxF genomes is 39.5 % (1,457 / 3,690), against a 28 % pangenome baseline. [src: lanthanide_methylotrophy_atlas] This leaves 60.5 % of xoxF carriers without environmental coordinates. [src: lanthanide_methylotrophy_atlas] See [[entities/alphaearth-environmental-embeddings]] and [[concepts/metadata-and-annotation-coverage-gaps-biasing-environmental-genome-cohorts]].
-- Embedding-based niche analysis was scoped out of the report, although a coverage-restricted supplementary analysis is feasible. [src: lanthanide_methylotrophy_atlas]
-- H2 still relies on within-phylum stratified analyses rather than a fully phylogeny-aware mixed model. [src: lanthanide_methylotrophy_atlas]
+- The ncbi_env classes come from text mining with hierarchical regex priorities, and host_associated is broad (gut, skin, oral, infections). [src: lanthanide_methylotrophy_atlas] Misclassifications are possible, but the report says the soil/sediment enrichment and host depletion survive. [src: lanthanide_methylotrophy_atlas] See [[entities/ncbi-env-environmental-metadata]].
+- AlphaEarth coverage of xoxF genomes is 39.5 % (1,457 / 3,690), against a 28 % pangenome baseline. [src: lanthanide_methylotrophy_atlas] This leaves 60.5 % of xoxF carriers without environmental coordinates. [src: lanthanide_methylotrophy_atlas] Embedding-based niche analysis was scoped out, though a coverage-restricted supplement is feasible. [src: lanthanide_methylotrophy_atlas] Another report gives AlphaEarth coverage of 28.4 % of genomes, biased toward environmental isolates with lat/lon data. [src: snipe_defense_system] See [[entities/alphaearth-environmental-embeddings]].
+- H2 relies on within-phylum stratified analyses, not a fully phylogeny-aware mixed model. [src: lanthanide_methylotrophy_atlas]
+- Majority-vote species classification elsewhere collapses within-species variation, so a "clinical" species may include environmental strains. Sensitivity analysis at 60–90 % thresholds mitigates this. [src: amr_environmental_resistome]
+- Dense sampling of soil, marine and plant environments can inflate apparent niche breadth. [src: microbeatlas_metal_ecology] NMDC studies are biased toward terrestrial/soil environments. [src: phb_granule_ecology]
+
+## Tensions
+
+- Environmental species (n=37, median partial correlation 0.051) did not show stronger environment–gene content correlations than human-associated species (n=93, median 0.084; one-sided Mann-Whitney U=1536, p=0.83). [src: ecotype_env_reanalysis] This is a different question from xoxF carriage, but it cautions against assuming environmental genomes always show stronger environment association.
 
 ## Open Directions
 
-- Recruit REE-mining tailings, leachate and bioreactor metagenomes from existing sequence archives. This would test whether REE supply per se selects for the cassette and could make the REE-impacted signal inferential.
-- Fit a phylogeny-aware mixed model of xoxF carriage on environment class, using that larger REE-impacted collection. This would replace the within-phylum stratification.
-- Run a coverage-restricted AlphaEarth embedding analysis on the 1,457 xoxF genomes that have coordinates. This would show whether embedding-based niches agree with the text-mined classes.
-- Re-run the class tests with a finer split of host_associated (gut, skin, oral, infection). This would check whether the broad class hides any methylotrophic niches.
+- Recruit REE-mining tailings, leachate and bioreactor metagenomes from sequence archives to test whether REE supply selects for the cassette. This would turn the n=37 descriptive signal into an inferential one.
+- Fit a phylogeny-aware mixed model of xoxF against environment class, to replace the within-phylum stratification.
+- Run a coverage-restricted AlphaEarth embedding analysis on the 1,457 xoxF genomes with coordinates, and compare it with the class-based result.
+- Re-test the soil, marine and host classes with a stricter ncbi_env classification, for example splitting host_associated into gut, skin and oral.

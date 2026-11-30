@@ -30,7 +30,7 @@ Costly but dispensable genes show a different pattern. See mobile element origin
 
 ## Categories among co-fit, co-inherited pairs
 
-Among gene pairs in the top quartile of both phi and co-fitness, the report counts genes by SEED category. Metabolism has 15,936 genes, and Transport has 11,940. [src: cofitness_coinheritance] Regulation has 6,339, and Motility has 2,929. [src: cofitness_coinheritance] Mobile elements has 2,716, and DNA metabolism has 2,490. [src: cofitness_coinheritance]
+Among gene pairs in the top quartile of both phi and co-fitness, the report counts genes by SEED category. Metabolism has 15,936 genes, and Transport has 11,940. Regulation has 6,339, and Motility has 2,929. Mobile elements has 2,716, and DNA metabolism has 2,490. [src: cofitness_coinheritance]
 
 ## Annotation quality as a limit
 

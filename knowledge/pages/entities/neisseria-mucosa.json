@@ -1,7 +1,22 @@
 {
  "sections": {
+  "interactions-and-inhibition-mechanism": {
+   "claims": {
+    "cf_formulation_design:n12": "edit",
+    "cf_formulation_design:n180": "edit",
+    "cf_formulation_design:n293": "edit",
+    "cf_formulation_design:n72": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
   "key-facts": {
    "claims": {
+    "cf_formulation_design:n118": "edit",
     "cf_formulation_design:n165": "edit",
     "cf_formulation_design:n348": "edit",
     "cf_formulation_design:n350": "edit",
@@ -9,20 +24,32 @@
     "discoveries:n709": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "lead": {
    "claims": {
+    "cf_formulation_design:n124": "edit",
     "cf_formulation_design:n136": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "open-work-proposed-by-the-report": {
+   "claims": {
+    "cf_formulation_design:n408": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -37,25 +64,26 @@
     "cf_formulation_design:n398": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "role-in-formulations": {
    "claims": {
-    "cf_formulation_design:n12": "edit",
     "cf_formulation_design:n123": "edit",
     "cf_formulation_design:n124": "edit",
     "cf_formulation_design:n136": "edit",
-    "cf_formulation_design:n180": "edit",
-    "cf_formulation_design:n72": "edit"
+    "cf_formulation_design:n304": "edit",
+    "cf_formulation_design:n305": "edit",
+    "cf_formulation_design:n306": "edit",
+    "cf_formulation_design:n310": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

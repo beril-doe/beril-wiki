@@ -5,7 +5,7 @@ sources: ["summaries/nmdc_context_audit__REPORT.md"]
 ---
 # Provenance overloading of dataset labels in the data lakehouse
 
-A shared name such as "nmdc" is attached in the [[entities/kbase-data-lakehouse]] to resources of different origin, tenant, scale and authority. The NMDC Context Audit found that 20 database names containing "nmdc" resolve to 7 real, maintained resources across three tenants and six provenance classes. [src: nmdc_context_audit] The audit supports its hypothesis (H1) that the label is systematically overloaded. [src: nmdc_context_audit] Its claim that the overloading drives poor resource choice is an inference, not an observed wrong choice. [src: nmdc_context_audit] See also [[summaries/nmdc_context_audit__REPORT]].
+A shared name can sit on resources of very different origin, tenant, scale and authority. The NMDC Context Audit shows this for "nmdc" in the KBase Data Lakehouse. The evidence is one audit, and its provenance classes are inferred, not read from a manifest. [src: nmdc_context_audit] See [[entities/kbase-data-lakehouse]] and [[summaries/nmdc_context_audit__REPORT]].
 
 ## Literature Context
 
@@ -17,40 +17,43 @@ The corpus finding is consistent with this literature in its main thrust. The NM
 
 The corpus extends the literature in one respect. The cited work concerns study-level or repository-level metadata. The audit looks at a single shared name attached to resources of different authority within one platform, the [[entities/kbase-data-lakehouse]]. It also argues for surfacing provenance together with value instead of relabeling. This framing appears to be novel relative to these candidates. The candidates do not test it, and the audit's link from overloading to poor resource choice is an inference, not an observed wrong choice. The papers above likewise show consequences of weak provenance only in other domains. They give no evidence about this platform.
 
-## Provenance classes behind one label
+## The NMDC case
 
-Only some resources carrying the label are genuine NMDC output. The audit classifies nmdc.metadata and nmdc.results as genuine NMDC resources from the NMDC program (DOE-BER). [src: nmdc_context_audit] Two of the four databases in the nmdc tenant are external data re-hosted, not NMDC output. [src: nmdc_context_audit] The other classes are:
+The 20 database names containing "nmdc" resolve to 7 real, maintained resources. They span three tenants and six provenance classes. The report says its hypothesis H1 is supported: the label is systematically overloaded, and each of four predicted confusion modes is realized by an actual resource. [src: nmdc_context_audit]
 
-- nmdc.ncbi_biosamples is an external re-host of NCBI data, and NCBI BioSample is its true authority. [src: nmdc_context_audit]
-- nmdc.ref_data is an external re-host from the Pfam consortium, and Pfam/InterPro is its true authority. [src: nmdc_context_audit] See [[entities/pfam-domain-annotations]].
-- kbase.nmdc_arkin is an other-group derivation from LBNL Arkin Lab. [src: nmdc_context_audit]
-- kbase.nmdc_mags is NMDC-derived data in the kbase tenant, from KBase / NMDC. [src: nmdc_context_audit]
-- kbase.nmdc_neon is a namesake collision. It belongs to NEON (NSF), not NMDC. [src: nmdc_context_audit]
+| Resource | Class | Authority |
+|---|---|---|
+| nmdc.metadata, nmdc.results | Genuine NMDC | NMDC program (DOE-BER) [src: nmdc_context_audit] |
+| nmdc.ncbi_biosamples | External re-host (NCBI) | NCBI BioSample [src: nmdc_context_audit] |
+| nmdc.ref_data | External re-host (Pfam) | Pfam/InterPro [src: nmdc_context_audit] |
+| kbase.nmdc_arkin | Other-group derivation | LBNL Arkin Lab [src: nmdc_context_audit] |
+| kbase.nmdc_mags | NMDC-derived, kbase tenant | KBase / NMDC [src: nmdc_context_audit] |
+| kbase.nmdc_neon | Namesake collision | NEON (NSF), not NMDC [src: nmdc_context_audit] |
 
-The report asserts that this six-class framework generalizes to other overloaded labels, such as any tenant co-hosting external mirrors. [src: nmdc_context_audit]
+Two of the four databases in the nmdc tenant are external data re-hosted, not NMDC output. [src: nmdc_context_audit]
 
-## Tenant, scale and acronym traps
+### How the label misleads
 
-Tenant placement misleads. Three NMDC-related databases (nmdc_arkin, nmdc_mags, nmdc_neon) sit in kbase. Inventory grouping uses catalog prefixes, so they are invisible to anyone browsing the nmdc tenant. [src: nmdc_context_audit]
+- **Scale.** The genuine NMDC biosample universe is 16,640 samples in nmdc.metadata.biosample_set. The co-hosted NCBI mirror holds 51.7M, a ~3,000× difference that the names do not signal. [src: nmdc_context_audit]
+- **Tenant.** nmdc_arkin, nmdc_mags and nmdc_neon sit in kbase, not nmdc. The inventory groups by catalog prefix, so anyone browsing the nmdc tenant cannot see them. [src: nmdc_context_audit]
+- **Acronym.** NEON is the NSF (National Science Foundation) National Ecological Observatory Network. It has a distinct agency and sampling design from NMDC, and the collision would corrupt agency attribution. [src: nmdc_context_audit]
+- **Scope.** Treating the nmdc tenant as one coherent NMDC dataset will mis-scope or mis-attribute data. [src: nmdc_context_audit]
 
-Scale is a second trap. The genuine NMDC biosample universe in nmdc.metadata.biosample_set is 16,640 samples. The co-hosted NCBI mirror holds 51.7M, a ~3,000× difference that the names do not signal. [src: nmdc_context_audit]
+### Co-hosting has value
 
-The acronym is a third trap. NEON is the National Science Foundation (NSF) National Ecological Observatory Network, a different program from NMDC, with a distinct agency and sampling design. [src: nmdc_context_audit] Reading it as NMDC would corrupt agency attribution. [src: nmdc_context_audit] Related pages: [[entities/nmdc-neon-metagenome-studies]], [[entities/nmdc-integrated-collections]], [[entities/ncbi-env-environmental-metadata]].
+The co-hosting is intentional. The NCBI mirror adds an attribute-harmonization layer that makes 51.7M raw NCBI samples analytically usable. The Arkin derivative adds embeddings and traits that do not exist upstream. The report therefore argues against relabeling or removing resources. It argues for surfacing provenance and value together. [src: nmdc_context_audit]
 
-The report's warning is that treating the nmdc tenant as one coherent NMDC dataset will mis-scope or mis-attribute data. [src: nmdc_context_audit]
+### Strength of the harm claim
 
-## Co-hosting can be valuable
+The report says the overloaded label is consistent with driving suboptimal resource selection. It infers this from gap analysis and prior-project usage skew, not from a directly observed wrong choice. Wasted time and compute and weaker conclusions are plausible consequences, not observed ones. [src: nmdc_context_audit]
 
-Some of the co-hosted resources add value. The NCBI mirror adds an attribute-harmonization layer that makes 51.7M raw NCBI samples analytically usable. [src: nmdc_context_audit] The Arkin derivative adds embeddings and traits that do not exist upstream. [src: nmdc_context_audit] The report therefore argues against relabeling or removing resources. It argues for surfacing provenance and value together. [src: nmdc_context_audit]
+### Generality
 
-## Caveats
-
-The link to bad resource choices is inferred from gap analysis and prior-project usage skew. [src: nmdc_context_audit] Wasted time and compute and weakened conclusions are plausible consequences, not observed outcomes. [src: nmdc_context_audit] The provenance classes are inferred from schema, table properties, tenant metadata and prior project usage. No ingestion manifest is exposed in the catalog. [src: nmdc_context_audit]
+The report proposes extending the provenance-audit method to other overloaded labels in the KBase Data Lakehouse, such as any tenant co-hosting external mirrors. It asserts that the six-class framework generalizes. [src: nmdc_context_audit]
 
 ## Open Directions
 
-- Extend the provenance-audit method to other overloaded labels, to test whether the six-class framework generalizes.
-- Trace actual queries or notebooks to see whether users picked the wrong NMDC-named resource. This would replace the inferred link with a direct observation.
-- Obtain or build an ingestion manifest and compare it with the inferred classes.
-- Group the inventory by provenance class rather than catalog prefix. Then test whether the kbase-tenant NMDC-related databases become findable.
-- See [[concepts/audit-blind-spots-in-inventories-of-data-and-its-use]] and [[concepts/documentation-discovery-and-currency-gaps-in-lakehouse-catalogs-and-tooling]] for related gaps.
+- Apply the provenance audit to other tenants that co-host external mirrors, to test whether the six-class framework generalizes.
+- Test the inferred harm directly. Compare the resources chosen in past projects with the best-fitting NMDC resource, to see whether the label caused wrong choices.
+- Check whether catalog prefix grouping hides other cross-tenant resources the way it hides nmdc_arkin, nmdc_mags and nmdc_neon.
+- Verify the evaluation and lambda agency mappings against program documentation.

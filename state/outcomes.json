@@ -227,6 +227,12 @@
     "reason": "The analysis found that clinical resistance genes are less often core (30.8%) than soil (58.1%) or plant (63.1%) resistance genes, a measured difference between environments.",
     "type": "positive"
   },
+  "amr_pangenome_atlas--b397cdb4": {
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+    "model": "claude-haiku-5-5",
+    "reason": "Resistance genes showed less fitness cost than other genes in Fitness Browser screens, an effect opposite to the expected burden, though the difference is small.",
+    "type": "positive"
+  },
   "amr_pangenome_atlas--ccd6e57f": {
     "input": "kb:20261124-015026-a0e268-compile-corpus",
     "model": "claude-haiku-5-5",
@@ -365,6 +371,12 @@
     "reason": "The analysis found that the urease pattern is concentrated in Actinomycetes, where urease-positive species form a subgroup with lower predicted metal-tolerance scores.",
     "type": "positive"
   },
+  "bacdive_phenotype_metal_tolerance--64bdb166": {
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+    "model": "claude-haiku-5-5",
+    "reason": "The analysis found Gram-negative species score higher on metal tolerance than Gram-positive species, the largest phenotype effect tested, though it is mostly between lineages.",
+    "type": "positive"
+  },
   "bacdive_phenotype_metal_tolerance--ac328810": {
     "input": "kb:20261124-015026-a0e268-compile-corpus",
     "model": "claude-haiku-5-5",
@@ -387,6 +399,12 @@
     "input": "kb:20261124-015026-a0e268-compile-corpus",
     "model": "claude-haiku-5-5",
     "reason": "The gene family occurred in 8 of 10 deep-clay Bacillota_B genomes versus 4 of 62 soil baseline genomes, a difference that the genus-clumped anchor may partly reflect.",
+    "type": "positive"
+  },
+  "bacillota_b_subsurface_accessory--697d02ef": {
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+    "model": "claude-haiku-5-5",
+    "reason": "Comparison of gene families between deep-clay and soil genomes, filtered by strength of difference and number of genomes, found 547 families higher in the deep-clay group.",
     "type": "positive"
   },
   "bacillota_b_subsurface_accessory--9886d5e3": {
@@ -497,6 +515,12 @@
     "reason": "The tested panel of 22 amino acid and sugar substrates showed no substrate that selectively favored protective commensals over Pseudomonas aeruginosa.",
     "type": "negative"
   },
+  "cf_formulation_design--46e12861": {
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+    "model": "claude-haiku-5-5",
+    "reason": "In the 142 isolates, adding genus taxonomy raised the PA14 inhibition model's training fit; the report's cross-validation was lower, and the antagonism reading is interpretive.",
+    "type": "positive"
+  },
   "cf_formulation_design--77dfa6ab": {
     "input": "kb:20261124-015026-a0e268-compile-corpus",
     "model": "claude-haiku-5-5",
@@ -520,6 +544,12 @@
     "model": "claude-haiku-5-5",
     "reason": "Formulations of two to five species all scored within overlapping ranges, so adding members produced no detectable change in the composite score.",
     "type": "negative"
+  },
+  "clay_confined_subsurface--0265377f": {
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+    "model": "claude-haiku-5-5",
+    "reason": "All eight Opalinus genomes come from two borehole isolation sources, but no rock-attached genomes exist to compare, so the cultivation-bias explanation is untested.",
+    "type": "untested"
   },
   "clay_confined_subsurface--1c2be9bb": {
     "input": "kb:20261124-015026-a0e268-compile-corpus",
@@ -581,6 +611,12 @@
     "reason": "The evidence shows accessory gene groups are inherited together more strongly than core or mixed groups, with most accessory groups showing the pattern.",
     "type": "positive"
   },
+  "cog_analysis--42e8db6b": {
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+    "model": "claude-haiku-5-5",
+    "reason": "The evidence reports singleton genes enriched for COG V defense functions at +2.83% with 100% consistency across species, a found pattern.",
+    "type": "positive"
+  },
   "cog_analysis--4c11afb7": {
     "input": "kb:20261124-015026-a0e268-compile-corpus",
     "model": "claude-haiku-5-5",
@@ -611,6 +647,12 @@
     "reason": "Across 1,574 bacterial genera, genera with more metal-related genes per megabase had narrower niches across global environmental genome samples, after accounting for shared ancestry.",
     "type": "positive"
   },
+  "comprehensive_metal_ecology--a8dada51": {
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+    "model": "claude-haiku-5-5",
+    "reason": "Nearly 30 percent of random conserved gene sets matched for size and prevalence show an association as strong as the metal genes, so the metal signal is not unusual.",
+    "type": "negative"
+  },
   "conservation_fitness_synthesis--0435a2a0": {
     "input": "kb:20261124-015026-a0e268-compile-corpus",
     "model": "claude-haiku-5-5",
@@ -622,6 +664,12 @@
     "model": "claude-haiku-5-5",
     "reason": "Module families found in more organisms were not more likely to be core genes, so breadth across organisms did not track conservation.",
     "type": "negative"
+  },
+  "conservation_fitness_synthesis--877d8e5f": {
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+    "model": "claude-haiku-5-5",
+    "reason": "Fitness modules contain core genes at a higher share, 86% versus an 81.5% baseline, than genes overall.",
+    "type": "positive"
   },
   "conservation_fitness_synthesis--b05bd909": {
     "input": "kb:20261124-015026-a0e268-compile-corpus",
@@ -851,6 +899,12 @@
     "reason": "Every contamination-index variant, uranium-only included, showed no detectable link to inferred stress functional potential in either mapping mode.",
     "type": "negative"
   },
+  "enigma_contamination_functional_potential--c3c42952": {
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+    "model": "claude-haiku-5-5",
+    "reason": "The evidence shows contamination gradients produced no robust community-level shift in inferred stress functional potential at genus resolution using broad COG categories.",
+    "type": "negative"
+  },
   "enigma_contamination_functional_potential--c94a12e5": {
     "input": "kb:20261124-015026-a0e268-compile-corpus",
     "model": "claude-haiku-5-5",
@@ -904,6 +958,12 @@
     "model": "claude-haiku-5-5",
     "reason": "For human-associated genomes, embedding distance rises with geographic distance from 0.37 to 0.75, a measured but flatter trend than environmental samples.",
     "type": "positive"
+  },
+  "env_embedding_explorer--53e678d0": {
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+    "model": "claude-haiku-5-5",
+    "reason": "The report infers from its embedding results that AlphaEarth embeddings suit environmental samples best and clinical isolates worst; this inference was not directly tested.",
+    "type": "untested"
   },
   "env_embedding_explorer--7b972aad": {
     "input": "kb:20261124-015026-a0e268-compile-corpus",
@@ -1133,11 +1193,23 @@
     "reason": "The report's inference is that most dark genes carry substantial evidence, so only a small share it judges truly unknown, pointing to targeted experiments.",
     "type": "positive"
   },
+  "fw300_metabolic_consistency--63957a76": {
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+    "model": "claude-haiku-5-5",
+    "reason": "The comparison of BacDive utilization for FW300-N2E3's produced metabolites against the P. fluorescens baseline found no difference, though only seven metabolites were tested.",
+    "type": "negative"
+  },
   "fw300_metabolic_consistency--79d58869": {
     "input": "kb:20261124-015026-a0e268-compile-corpus",
     "model": "claude-haiku-5-5",
     "reason": "The evidence reports that strain FW300-N2E3 produces tryptophan and grows on it alone, while its species cannot catabolize it, a discordance the analysis found.",
     "type": "positive"
+  },
+  "fw300_metabolic_consistency--a0dac276": {
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+    "model": "claude-haiku-5-5",
+    "reason": "The evidence proposes an explanation, tryptophan overflow serving cross-feeding or signaling, that the project did not check; the planned pathway mapping was deferred.",
+    "type": "untested"
   },
   "fw300_metabolic_consistency--cd02f79c": {
     "input": "kb:20261124-015026-a0e268-compile-corpus",
@@ -1149,6 +1221,12 @@
     "input": "kb:20261124-015026-a0e268-compile-corpus",
     "model": "claude-haiku-5-5",
     "reason": "Of 21 testable metabolites, none was fully discordant across matched databases; the rest were fully or partly concordant.",
+    "type": "negative"
+  },
+  "gc_ecotype_ecology--169b6c86": {
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+    "model": "claude-haiku-5-5",
+    "reason": "Most environmental axes tracking GC content did not separate genomes by isolation category; only 5 of 20 did, so the signal is largely independent of isolation source.",
     "type": "negative"
   },
   "gc_ecotype_ecology--3541499c": {
@@ -1210,6 +1288,12 @@
     "model": "claude-haiku-5-5",
     "reason": "The previously published link between sensor kinase counts and recent gene family expansion did not reproduce across bacterial genomes; it stayed weak under four framings.",
     "type": "negative"
+  },
+  "gene_function_ecological_agora--5f08fcb0": {
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+    "model": "claude-haiku-5-5",
+    "reason": "The analysis found gene family clustering loosens toward random at class rank yet stays tight from genus through order, a pattern linked to cross-class transfer.",
+    "type": "positive"
   },
   "gene_function_ecological_agora--804b4e91": {
     "input": "kb:20261124-015026-a0e268-compile-corpus",
@@ -1973,6 +2057,12 @@
     "reason": "The report's interpretive reading is that marker signals are mostly genus-scale, with within-genus marker presence not reliably separating plant-associated species; that within-genus check is marginal.",
     "type": "inconclusive"
   },
+  "plant_microbiome_ecotypes--9e8eb5b5": {
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+    "model": "claude-haiku-5-5",
+    "reason": "Under the stricter marker panel, the dual-nature share among plant-associated species rose from 60.3% to 78.7% (878 of 1,115), a pattern the analysis found.",
+    "type": "positive"
+  },
   "plant_microbiome_ecotypes--a3526004": {
     "input": "kb:20261124-015026-a0e268-compile-corpus",
     "model": "claude-haiku-5-5",
@@ -2032,6 +2122,12 @@
     "model": "claude-haiku-5-5",
     "reason": "Inferred prophage burden in NMDC metagenomes tracked abiotic variables, with pH and temperature the strongest predictors, across 57 reported module-abiotic links.",
     "type": "positive"
+  },
+  "prophage_ecology--cff1c1eb": {
+    "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+    "model": "claude-haiku-5-5",
+    "reason": "Across the 15 species tested, integration genes showed little co-occurrence with the prophage backbone, a limited result that does not settle the question.",
+    "type": "inconclusive"
   },
   "pseudomonas_carbon_ecology--24adcf2d": {
     "input": "kb:20261124-015026-a0e268-compile-corpus",

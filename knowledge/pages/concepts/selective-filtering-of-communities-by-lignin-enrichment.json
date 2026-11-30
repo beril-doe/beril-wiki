@@ -1,23 +1,16 @@
 {
  "sections": {
-  "community-turnover": {
+  "community-level-statistics": {
    "claims": {
-    "lignin_community_enrichment:n0": "edit",
-    "lignin_community_enrichment:n1": "edit",
-    "lignin_community_enrichment:n119": "edit",
-    "lignin_community_enrichment:n120": "edit",
-    "lignin_community_enrichment:n141": "edit",
-    "lignin_community_enrichment:n2": "edit",
-    "lignin_community_enrichment:n31": "edit",
-    "lignin_community_enrichment:n42": "edit",
-    "lignin_community_enrichment:n95": "edit",
-    "lignin_community_enrichment:n96": "edit",
-    "lignin_community_enrichment:n97": "edit"
+    "lignin_community_enrichment:n5": "edit",
+    "lignin_community_enrichment:n77": "edit",
+    "lignin_community_enrichment:n79": "edit",
+    "lignin_community_enrichment:n81": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -32,35 +25,59 @@
     "lignin_community_enrichment:n68": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "lead": {
    "claims": {
-    "lignin_community_enrichment:n141": "edit"
+    "lignin_community_enrichment:n0": "edit",
+    "lignin_community_enrichment:n1": "edit",
+    "lignin_community_enrichment:n152": "edit",
+    "lignin_community_enrichment:n2": "edit",
+    "lignin_community_enrichment:n4": "edit",
+    "lignin_community_enrichment:n5": "edit",
+    "microbeatlas_metal_ecology:n457": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "statistical-support": {
+  "related-selection-ideas-elsewhere": {
    "claims": {
-    "lignin_community_enrichment:n152": "edit",
-    "lignin_community_enrichment:n5": "edit",
-    "lignin_community_enrichment:n77": "edit",
-    "lignin_community_enrichment:n79": "edit",
-    "lignin_community_enrichment:n81": "edit"
+    "microbeatlas_metal_ecology:n457": "edit",
+    "microbeatlas_metal_ecology:n464": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "turnover-of-the-base-community": {
+   "claims": {
+    "lignin_community_enrichment:n0": "edit",
+    "lignin_community_enrichment:n1": "edit",
+    "lignin_community_enrichment:n119": "edit",
+    "lignin_community_enrichment:n120": "edit",
+    "lignin_community_enrichment:n141": "edit",
+    "lignin_community_enrichment:n2": "edit",
+    "lignin_community_enrichment:n31": "edit",
+    "lignin_community_enrichment:n42": "edit",
+    "lignin_community_enrichment:n95": "edit",
+    "lignin_community_enrichment:n96": "edit",
+    "lignin_community_enrichment:n97": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

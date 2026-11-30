@@ -1,97 +1,161 @@
 {
  "sections": {
-  "batch-dominance-in-metabolomics": {
+  "batch-confounding-beyond-ibd": {
    "claims": {
-    "discoveries:n28": "edit",
-    "discoveries:n29": "edit",
-    "discoveries:n30": "edit",
-    "discoveries:n31": "edit",
-    "discoveries:n32": "edit",
-    "discoveries:n33": "edit",
-    "discoveries:n34": "edit",
-    "discoveries:n35": "edit",
-    "discoveries:n36": "edit",
-    "discoveries:n37": "edit",
-    "ibd_phage_targeting:n1099": "edit",
-    "ibd_phage_targeting:n1108": "edit",
-    "ibd_phage_targeting:n1109": "edit",
-    "ibd_phage_targeting:n1119": "edit",
-    "ibd_phage_targeting:n1121": "edit",
-    "ibd_phage_targeting:n1141": "edit",
-    "ibd_phage_targeting:n1146": "edit",
-    "ibd_phage_targeting:n1147": "edit",
-    "ibd_phage_targeting:n1148": "edit",
-    "ibd_phage_targeting:n1151": "edit",
-    "ibd_phage_targeting:n1152": "edit",
-    "ibd_phage_targeting:n1153": "edit",
-    "ibd_phage_targeting:n1156": "edit",
-    "ibd_phage_targeting:n1157": "edit",
-    "ibd_phage_targeting:n1160": "edit",
-    "ibd_phage_targeting:n139": "edit",
-    "ibd_phage_targeting:n1572": "edit",
-    "ibd_phage_targeting:n1573": "edit",
-    "ibd_phage_targeting:n1575": "edit",
-    "ibd_phage_targeting:n1576": "edit",
-    "ibd_phage_targeting:n1577": "edit",
-    "ibd_phage_targeting:n194": "edit",
-    "ibd_phage_targeting:n195": "edit",
-    "ibd_phage_targeting:n196": "edit",
-    "ibd_phage_targeting:n199": "edit",
-    "ibd_phage_targeting:n200": "edit",
-    "ibd_phage_targeting:n201": "edit",
-    "ibd_phage_targeting:n202": "edit",
-    "ibd_phage_targeting:n203": "edit",
-    "ibd_phage_targeting:n204": "edit",
-    "ibd_phage_targeting:n205": "edit",
-    "ibd_phage_targeting:n206": "edit",
-    "ibd_phage_targeting:n897": "edit",
-    "ibd_phage_targeting:n898": "edit"
+    "euk_in_prok_correlates:n110": "edit",
+    "euk_in_prok_correlates:n111": "edit",
+    "nmdc_community_metabolic_ecology:n101": "edit",
+    "nmdc_community_metabolic_ecology:n145": "edit",
+    "nmdc_community_metabolic_ecology:n146": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "choice-of-k": {
+  "clinical-proxies-do-not-replace-metagenomic-assignment": {
    "claims": {
-    "discoveries:n142": "edit",
-    "discoveries:n143": "edit",
-    "discoveries:n144": "edit",
-    "discoveries:n145": "edit",
-    "discoveries:n146": "edit",
-    "discoveries:n148": "edit",
-    "discoveries:n149": "edit",
-    "discoveries:n155": "edit",
-    "ibd_phage_targeting:n1161": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "classifier-transfer": {
-   "claims": {
+    "amr_environmental_resistome:n36": "edit",
+    "amr_strain_variation:n42": "edit",
     "discoveries:n128": "edit",
     "discoveries:n129": "edit",
     "discoveries:n130": "edit",
     "discoveries:n131": "edit",
     "discoveries:n132": "edit",
-    "discoveries:n133": "edit"
+    "discoveries:n133": "edit",
+    "ibd_phage_targeting:n1463": "edit",
+    "ibd_phage_targeting:n1469": "edit",
+    "ibd_phage_targeting:n1933": "edit",
+    "ibd_phage_targeting:n1964": "edit",
+    "ibd_phage_targeting:n431": "edit",
+    "ibd_phage_targeting:n435": "edit",
+    "ibd_phage_targeting:n438": "edit",
+    "ibd_phage_targeting:n441": "edit",
+    "ibd_phage_targeting:n64": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "cross-classifier-projection": {
+  "lead": {
    "claims": {
-    "discoveries:n134": "edit",
+    "amr_environmental_resistome:n36": "edit",
+    "amr_strain_variation:n42": "edit",
+    "discoveries:n130": "edit",
+    "discoveries:n28": "edit",
+    "discoveries:n30": "edit",
+    "discoveries:n31": "edit",
+    "discoveries:n34": "edit",
+    "ibd_phage_targeting:n1123": "edit",
+    "pitfalls:n57": "edit",
+    "pitfalls:n58": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "leakage-and-repair-of-within-ecotype-calls": {
+   "claims": {
+    "discoveries:n103": "edit",
+    "discoveries:n104": "edit",
+    "discoveries:n107": "edit",
+    "discoveries:n108": "edit",
+    "discoveries:n109": "edit",
+    "discoveries:n110": "edit",
+    "discoveries:n111": "edit",
+    "discoveries:n112": "edit",
+    "discoveries:n173": "edit",
+    "discoveries:n175": "edit",
+    "discoveries:n176": "edit",
+    "discoveries:n177": "edit",
+    "discoveries:n179": "edit",
+    "discoveries:n90": "edit",
+    "discoveries:n91": "edit",
+    "discoveries:n93": "edit",
+    "discoveries:n95": "edit",
+    "discoveries:n96": "edit",
+    "discoveries:n97": "edit",
+    "discoveries:n98": "edit",
+    "discoveries:n99": "edit",
+    "pitfalls:n75": "edit",
+    "pitfalls:n76": "edit",
+    "pitfalls:n77": "edit",
+    "pitfalls:n78": "edit",
+    "pitfalls:n79": "edit",
+    "pitfalls:n80": "edit",
+    "pitfalls:n81": "edit",
+    "pitfalls:n82": "edit",
+    "pitfalls:n83": "edit",
+    "pitfalls:n84": "edit",
+    "pitfalls:n85": "edit",
+    "pitfalls:n86": "edit",
+    "pitfalls:n89": "edit",
+    "pitfalls:n90": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "metabolomic-clusters-batch-dominates": {
+   "claims": {
+    "discoveries:n28": "edit",
+    "discoveries:n29": "edit",
+    "discoveries:n30": "edit",
+    "discoveries:n32": "edit",
+    "discoveries:n33": "edit",
+    "discoveries:n35": "edit",
+    "discoveries:n36": "edit",
+    "discoveries:n37": "edit",
+    "discoveries:n43": "edit",
+    "discoveries:n44": "edit",
+    "discoveries:n46": "edit",
+    "ibd_phage_targeting:n1099": "edit",
+    "ibd_phage_targeting:n1102": "edit",
+    "ibd_phage_targeting:n1105": "edit",
+    "ibd_phage_targeting:n1108": "edit",
+    "ibd_phage_targeting:n1119": "edit",
+    "ibd_phage_targeting:n1123": "edit",
+    "ibd_phage_targeting:n1138": "edit",
+    "ibd_phage_targeting:n1141": "edit",
+    "ibd_phage_targeting:n1146": "edit",
+    "ibd_phage_targeting:n1150": "edit",
+    "ibd_phage_targeting:n1153": "edit",
+    "ibd_phage_targeting:n1156": "edit",
+    "ibd_phage_targeting:n1161": "edit",
+    "ibd_phage_targeting:n1444": "edit",
+    "ibd_phage_targeting:n1449": "edit",
+    "ibd_phage_targeting:n1572": "edit",
+    "ibd_phage_targeting:n1576": "edit",
+    "ibd_phage_targeting:n1579": "edit",
+    "ibd_phage_targeting:n1582": "edit",
+    "ibd_phage_targeting:n1850": "edit",
+    "ibd_phage_targeting:n1853": "edit",
+    "ibd_phage_targeting:n1857": "edit",
+    "ibd_phage_targeting:n1983": "edit",
+    "ibd_phage_targeting:n200": "edit",
+    "ibd_phage_targeting:n203": "edit",
+    "ibd_phage_targeting:n912": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "projection-across-classifiers": {
+   "claims": {
     "discoveries:n135": "edit",
     "discoveries:n136": "edit",
     "discoveries:n137": "edit",
@@ -101,62 +165,13 @@
     "discoveries:n141": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "lead": {
-   "claims": {
-    "ibd_phage_targeting:n1152": "edit",
-    "ibd_phage_targeting:n139": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "pooled-analyses-and-leakage": {
-   "claims": {
-    "discoveries:n103": "edit",
-    "discoveries:n104": "edit",
-    "discoveries:n105": "edit",
-    "discoveries:n106": "edit",
-    "discoveries:n107": "edit",
-    "discoveries:n108": "edit",
-    "discoveries:n109": "edit",
-    "discoveries:n110": "edit",
-    "discoveries:n111": "edit",
-    "discoveries:n112": "edit",
-    "discoveries:n113": "edit",
-    "discoveries:n173": "edit",
-    "discoveries:n175": "edit",
-    "discoveries:n176": "edit",
-    "discoveries:n177": "edit",
-    "discoveries:n178": "edit",
-    "discoveries:n179": "edit",
-    "discoveries:n90": "edit",
-    "discoveries:n91": "edit",
-    "discoveries:n92": "edit",
-    "discoveries:n93": "edit",
-    "discoveries:n94": "edit",
-    "discoveries:n95": "edit",
-    "discoveries:n96": "edit",
-    "discoveries:n97": "edit",
-    "discoveries:n98": "edit",
-    "discoveries:n99": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "structural-confounding-in-curatedmetagenomicdata": {
+  "structural-confounding-in-pooled-cohort-contrasts": {
    "claims": {
     "pitfalls:n36": "edit",
     "pitfalls:n47": "edit",
@@ -169,29 +184,81 @@
     "pitfalls:n67": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "taxonomic-ecotypes-portable-but-with-limits": {
+   "claims": {
+    "discoveries:n105": "edit",
+    "discoveries:n106": "edit",
+    "discoveries:n113": "edit",
+    "discoveries:n122": "edit",
+    "discoveries:n142": "edit",
+    "discoveries:n143": "edit",
+    "discoveries:n144": "edit",
+    "discoveries:n145": "edit",
+    "discoveries:n146": "edit",
+    "discoveries:n147": "edit",
+    "discoveries:n148": "edit",
+    "discoveries:n149": "edit",
+    "discoveries:n155": "edit",
+    "discoveries:n31": "edit",
+    "discoveries:n34": "edit",
+    "ibd_phage_targeting:n1430": "edit",
+    "ibd_phage_targeting:n1449": "edit",
+    "ibd_phage_targeting:n1542": "edit",
+    "ibd_phage_targeting:n1554": "edit",
+    "ibd_phage_targeting:n1607": "edit",
+    "ibd_phage_targeting:n1611": "edit",
+    "ibd_phage_targeting:n1624": "edit",
+    "ibd_phage_targeting:n1812": "edit",
+    "ibd_phage_targeting:n393": "edit",
+    "ibd_phage_targeting:n396": "edit",
+    "ibd_phage_targeting:n400": "edit",
+    "ibd_phage_targeting:n404": "edit",
+    "ibd_phage_targeting:n49": "edit",
+    "ibd_phage_targeting:n561": "edit",
+    "ibd_phage_targeting:n573": "edit",
+    "ibd_phage_targeting:n576": "edit",
+    "ibd_phage_targeting:n579": "edit",
+    "ibd_phage_targeting:n584": "edit",
+    "ibd_phage_targeting:n587": "edit",
+    "ibd_phage_targeting:n590": "edit",
+    "ibd_phage_targeting:n595": "edit",
+    "ibd_phage_targeting:n60": "edit",
+    "ibd_phage_targeting:n609": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "tensions": {
    "claims": {
-    "discoveries:n103": "edit",
-    "discoveries:n173": "edit",
-    "discoveries:n43": "edit",
-    "discoveries:n44": "edit",
-    "discoveries:n46": "edit",
-    "ibd_phage_targeting:n1533": "edit",
-    "ibd_phage_targeting:n1560": "edit",
-    "ibd_phage_targeting:n1561": "edit",
-    "ibd_phage_targeting:n912": "edit",
-    "ibd_phage_targeting:n913": "edit"
+    "discoveries:n105": "edit",
+    "discoveries:n113": "edit",
+    "discoveries:n122": "edit",
+    "discoveries:n129": "edit",
+    "discoveries:n130": "edit",
+    "discoveries:n136": "edit",
+    "discoveries:n140": "edit",
+    "discoveries:n30": "edit",
+    "discoveries:n96": "edit",
+    "ibd_phage_targeting:n100": "edit",
+    "ibd_phage_targeting:n1150": "edit",
+    "ibd_phage_targeting:n1579": "edit",
+    "ibd_phage_targeting:n1850": "edit",
+    "ibd_phage_targeting:n561": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

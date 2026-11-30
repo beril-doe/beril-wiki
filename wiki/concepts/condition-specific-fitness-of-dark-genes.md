@@ -1,11 +1,13 @@
 ---
 type: "Concept"
 description: "In which experimental conditions dark genes show strong fitness effects (stress versus nutrient/community), and caveats such as polar effects and operon context."
-sources: ["summaries/discoveries.md", "summaries/functional_dark_matter__REPORT.md", "summaries/truly_dark_genes__REPORT.md"]
+sources: ["summaries/adp1_triple_essentiality__REPORT.md", "summaries/amr_cofitness_networks__REPORT.md", "summaries/amr_fitness_cost__REPORT.md", "summaries/aromatic_catabolism_network__REPORT.md", "summaries/conservation_fitness_synthesis__REPORT.md", "summaries/costly_dispensable_genes__REPORT.md", "summaries/discoveries.md", "summaries/field_vs_lab_fitness__REPORT.md", "summaries/fitness_effects_conservation__REPORT.md", "summaries/functional_dark_matter__REPORT.md", "summaries/metal_specificity__REPORT.md", "summaries/pathway_capability_dependency__REPORT.md", "summaries/truly_dark_genes__REPORT.md"]
 ---
 # Condition-specific fitness of dark genes
 
-This page covers the experimental conditions in which dark genes show strong fitness effects (stress versus nutrient or community), and the caveats of polar effects and operon context. Across dark genes with strong effects, stress conditions dominate. [src: functional_dark_matter] Truly dark genes with strong effects are depleted in stress conditions relative to annotation-lag genes. [src: discoveries, truly_dark_genes] Polar effects may inflate some phenotypes. [src: truly_dark_genes]
+This page covers the conditions in which dark genes show strong fitness effects, stress versus nutrient and community, and the caveats of polar effects and operon context.
+
+Stress conditions dominate among dark genes with strong fitness effects in the functional_dark_matter report. [src: functional_dark_matter] Truly dark genes with strong phenotypes are instead depleted in stress and enriched in nutrient, mixed community and iron conditions in the truly_dark_genes report. The two reports use different comparisons, so the page does not resolve them. The truly_dark_genes report notes that some of its strong phenotypes may reflect polar effects. [src: truly_dark_genes] The costly_dispensable_genes report notes that its condition-specific phenotype data are biased toward lab-testable conditions. [src: costly_dispensable_genes]
 
 ## Literature Context
 
@@ -17,44 +19,57 @@ The paper's general point is that unannotated genes can be given a functional co
 
 The paper does extend the hub in a limited way. It reports that fitness effects can vary in sign across conditions for a single gene, and that this reflects physiological tradeoffs. That makes it a cautionary analogy for how condition-specific phenotypes are read, and it should not be read as a general rule about fitness phenotypes. The paper does not address polar effects or operon context, which are the hub's main caveats, so that caveat has no support or challenge from this literature. The hub's open directions, namely removing genes in operons with strongly fit neighbours and following up with targeted assays, remain untested here. The hub's nutrient and community enrichment of truly dark genes is novel relative to this candidate.
 
-## Stress conditions dominate dark genes overall
+## Stress versus nutrient and community conditions
 
-Across dark genes with strong fitness effects, stress conditions (metals, oxidative, osmotic) dominate, followed by carbon source and nitrogen source utilization. [src: functional_dark_matter] Within that analysis, stress-condition dark genes were not more accessory than carbon/nitrogen genes. Fisher's exact test (n=7,491) rejected that hypothesis (p=0.013). The direction was opposite: 23.0% of stress genes were accessory versus 25.5% for carbon/nitrogen. [src: functional_dark_matter]
+Among functionally dark genes in the [[entities/fitness-browser]], 7,787 show strong fitness effects (|fitness| ≥ 2 in at least one condition). Stress conditions (metals, oxidative, osmotic) dominate among these, followed by carbon source and nitrogen source utilization. The report says this corroborates earlier work in which fitness profiling in *Pseudomonas stutzeri* RCH2 identified novel metal resistance genes among hypotheticals. [src: functional_dark_matter]
 
-## Truly dark genes shift away from stress
+The truly_dark_genes report finds the opposite direction for truly dark genes. Truly dark genes with strong phenotypes (|f| ≥ 2) are depleted in stress conditions relative to annotation-lag genes (28.7% vs 43.2%, OR = 0.53, p < 0.001). [src: truly_dark_genes, discoveries] A second list in the same report gives stress as 43.3% vs 54.7%. The report rejects H2, the stress-enrichment hypothesis. [src: truly_dark_genes]
 
-Truly dark genes with strong fitness phenotypes are depleted in stress conditions (OR=0.53, p<0.001), where OR is odds ratio. This is contrary to expectation. [src: discoveries, truly_dark_genes] The comparison is against annotation-lag genes: 28.7% versus 43.2% (|f| ≥ 2). [src: truly_dark_genes] See [[concepts/reannotation-lag-versus-genuinely-unannotatable-dark-genes]] for the two classes.
+Truly dark genes are enriched in nutrient, mixed community and iron conditions. [src: discoveries, truly_dark_genes] Mixed community is 7.5% vs 0% and iron is 0.7% vs 0% for annotation-lag genes. The report also lists enrichment in nutrient time-series and rich media. They are depleted in carbon-source conditions (13.7% vs 21.7%) and motility conditions (1.2% vs 3.2%). [src: truly_dark_genes]
 
-These genes are instead enriched in nutrient, mixed community and iron conditions. [src: discoveries, truly_dark_genes] A second profile of the same comparison gives these values:
+The report suggests these genes may have novel metabolic or inter-species interaction functions rather than stress-response functions. [src: discoveries, truly_dark_genes] That is a hypothesis, not a measured result. See also [[concepts/reannotation-lag-versus-genuinely-unannotatable-dark-genes]].
 
-- Enriched in mixed community: 7.5% versus 0% for annotation-lag genes. [src: truly_dark_genes]
-- Enriched in iron: 0.7% versus 0%. [src: truly_dark_genes]
-- Enriched in nutrient time-series and rich media. [src: truly_dark_genes]
-- Depleted in stress: 43.3% versus 54.7%. [src: truly_dark_genes]
-- Depleted in carbon source: 13.7% versus 21.7%. [src: truly_dark_genes]
-- Depleted in motility: 1.2% versus 3.2%. [src: truly_dark_genes]
+Nitrogen limitation and stress are the most frequent triggers that make Latent Capability pathways fitness-important. [src: pathway_capability_dependency]
 
-The stress percentages differ between these two profiles (28.7% versus 43.2% [src: truly_dark_genes], and 43.3% versus 54.7% [src: truly_dark_genes]). The claims do not say why, so both are reported.
+## Condition specificity and conservation
 
-The reports read this as a hypothesis. Truly dark genes may encode novel metabolic or inter-species interaction functions rather than stress responses. [src: discoveries, truly_dark_genes] They may also reflect community-specific behaviors poorly represented in single-organism annotation databases. [src: truly_dark_genes]
+Condition-specific effects are common. Of 478 *Acinetobacter baylyi* ADP1 genes, 333 (70%) showed condition-specific growth defects. [src: adp1_triple_essentiality]
+
+Stress-linked dark genes are not more accessory. Fisher's exact test (n=7,491) found stress-condition dark genes 23.0% accessory versus 25.5% for carbon/nitrogen genes (OR=1.15, p=0.013), opposite to the prediction. The report rejects that hypothesis. It suggests the link between condition specificity and conservation is more complex than a stress=accessory, metabolism=core split. [src: functional_dark_matter]
+
+Other reports agree that specificity does not imply niche specificity. Fitness Browser genes with strong condition-specific effects (tagged in specificphenotype) are 77.3% core versus 70.3% without (OR=1.78, p=1.8e-97). The report suggests core genes may have more measurable effects because they sit in well-characterized pathways. [src: fitness_effects_conservation] The synthesis report states that condition-specific does not mean niche-specific, because core genes have more detectable effects. [src: conservation_fitness_synthesis] For *Desulfovibrio vulgaris* Hildenborough, 452 genes important under Lab-nutrient conditions are 81.4% core (OR 1.36, FDR q=0.037). [src: field_vs_lab_fitness] See [[concepts/gene-fitness-importance-as-a-predictor-of-pangenome-conservation]].
 
 ## Candidate examples
 
-Individual candidates show the range of conditions. PV4/5210953 (score 10) has a motility phenotype (|f| = 5.5), sits in an operon with TatC (Sec-independent translocase), and belongs to ICA module M016. ICA is independent component analysis. [src: truly_dark_genes] ANA3/7026383 (score 9) has a nitrogen source phenotype (|f| = 8.6), an operon with an ABC transporter (ATP-binding cassette), and ICA module M018. [src: truly_dark_genes] DvH/206658 (score 9) has a stress phenotype (|f| = 5.4). eggNOG suggests trehalose synthase despite the hypothetical annotation, which may be a mis-annotation or a novel variant. [src: truly_dark_genes]
+The functional_dark_matter report ranks candidates by condition. In the "Route A" ranking, *Pseudomonas putida* N2C3 AO356_11255 is first (score 0.715), with nitrogen as top condition (fit=3.4). *Shewanella oneidensis* MR-1 gene 202463 is second (0.698), with stress as top condition (fit=6.4), the highest fitness magnitude among top candidates. The K03306-family paralogs 199738, 203545 and 202450 follow, all with nitrogen as top condition (fits 5.5, 4.0 and 3.9). Comparing the paralogs' mutants tests functional redundancy. [src: functional_dark_matter] See [[entities/shewanella-oneidensis-mr-1]].
 
-## Operon context and caveats
+The report proposes follow-up screens. It would test 202463 under oxidative, osmotic and heat stress, and the paralog trio under nitrogen limitation with single and double mutants. An RB-TnSeq (random barcode transposon sequencing) stress screen under 5 conditions (oxidative, osmotic, metal, heat, pH) would address 161 hypothesis-bearing dark genes. A nitrogen screen would address 74 total dark genes. [src: functional_dark_matter]
 
-Among truly dark genes in ICA organisms, 25.9% show operon-like cofitness (|r| ≥ 0.3) with adjacent genes. [src: truly_dark_genes] 594 genes belong to ICA fitness modules. Guilt-by-association there reveals functions including phage integrases, metal transporters, chemotaxis systems and iron regulation. [src: truly_dark_genes] See [[concepts/guilt-by-association-inference-of-dark-gene-function-from-modules-operons-synteny-and-co-fitness]].
+Truly dark candidates have supporting context:
+- PV4/5210953 (score 10) has a motility phenotype (|f| = 5.5), an operon with TatC and ICA (independent component analysis) module M016. [src: truly_dark_genes]
+- ANA3/7026383 (score 9) has a nitrogen source phenotype (|f| = 8.6), an operon with an ABC (ATP-binding cassette) transporter and module M018. [src: truly_dark_genes]
+- DvH/206658 (score 9) has a stress phenotype (|f| = 5.4). eggNOG suggests trehalose synthase despite the hypothetical annotation, a potential mis-annotation or novel variant. [src: truly_dark_genes]
 
-Some strong phenotypes may reflect polar effects on downstream genes rather than the function of the truly dark gene itself. [src: truly_dark_genes]
+Among truly dark genes in ICA organisms, 25.9% show operon-like cofitness (|r| ≥ 0.3) with adjacent genes. 594 belong to ICA fitness modules, where guilt-by-association points to phage integrases, metal transporters, chemotaxis systems and iron regulation. [src: truly_dark_genes]
+
+## Caveats: polar effects, operons and lab bias
+
+- Some strong phenotypes may reflect polar effects on downstream genes rather than the truly dark gene's own function. [src: truly_dark_genes]
+- Transposon insertions can cause polar effects on downstream genes, which can confound fitness measurements for AMR (antimicrobial resistance) genes in operons. [src: amr_fitness_cost]
+- Operon context can be predicted. In ADP1, predictions match the experimentally mapped pca/qui organization of Dal et al. (2005), including a 12-gene operon spanning pcaIJFBDCHG-quiABC plus transport genes. [src: aromatic_catabolism_network]
+- Functional enrichment in cofitness neighborhoods can reflect shared laboratory context rather than biological co-regulation. [src: amr_cofitness_networks]
+- Condition-specific phenotype data are biased toward lab-testable conditions. [src: costly_dispensable_genes]
+- Top conditions in the experimental plans derive from fitness data or keyword inference. [src: functional_dark_matter]
+- In the metal_specificity report, general sick genes show slightly higher enrichment for general-stress keywords (13.7%) than metal-specific genes (11.5%). [src: metal_specificity]
 
 ## Tensions
 
-- Stress conditions dominate dark genes with strong effects overall. [src: functional_dark_matter] Truly dark genes with strong effects are depleted in stress relative to annotation-lag genes. [src: discoveries, truly_dark_genes] The two claims use different comparisons, so they may not conflict directly.
+- Stress dominates among dark genes with strong effects [src: functional_dark_matter], yet truly dark genes are depleted in stress relative to annotation-lag genes. [src: truly_dark_genes]
+- Stress dark genes were predicted to be more accessory, but the test found the reverse direction. [src: functional_dark_matter]
 
 ## Open Directions
 
-- Re-run the condition-class comparison after removing genes in operons with strongly fit neighbours. This would test how much polar effects drive the nutrient, community and iron enrichment.
-- Reconcile the two stress percentages by matching gene sets and condition definitions.
-- Test the novel-metabolism hypothesis directly. Follow up the nitrogen-source and mixed-community genes with targeted growth or interaction assays.
-- Compare the condition profiles of dark genes in ICA modules and outside them, to see whether module membership changes the stress depletion.
+- Rerun the stress-versus-nutrient comparison on one gene set, using both the all-dark and truly dark definitions, to see whether the opposing results come from the comparison group.
+- Check strong truly dark phenotypes for polar effects by testing whether downstream operon genes carry the same fitness profile.
+- Run the proposed RB-TnSeq nitrogen and stress screens in MR-1 to test the Route A condition predictions.
+- Test whether the mixed-community enrichment survives when controlling for how many experiments of each condition class exist.

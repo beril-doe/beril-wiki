@@ -15,7 +15,7 @@ Pseudomonas sp. GW456-L13 (also GW456-L13, Fitness Browser organism pseudo13_GW4
 
 ## Metabolic profile in R2A
 
-In WoM R2A medium profiles, GW456-L13 has 49 increased (I) metabolites and 34 emerged (E) metabolites. Its reported novelty rate is 32.4%. [src: webofmicrobes_explorer] This is the highest among the reported ENIGMA isolate profiles. FW507-8R2A has the lowest, at 15.2%. [src: webofmicrobes_explorer] See also [[entities/r2a-medium]].
+In WoM R2A medium profiles, GW456-L13 has 49 increased (I) metabolites and 34 emerged (E) metabolites. Its reported novelty rate is 32.4%. This is the highest among the reported ENIGMA isolate profiles. FW507-8R2A has the lowest, at 15.2%. [src: webofmicrobes_explorer] See also [[entities/r2a-medium]].
 
 ## Proposed use
 

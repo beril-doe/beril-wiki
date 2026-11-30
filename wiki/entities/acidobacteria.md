@@ -15,11 +15,11 @@ Acidobacteria (also called Acidobacteriota) is the phylum this page covers. It w
 
 ## Response to warming
 
-The report states that its organic-horizon signal (Actinobacteria up, Acidobacteria down, q=0.049) directly reproduces the warming signature that the same Harvard Forest team reported from 16S amplicon and metagenome data. [src: harvard_forest_warming] It cites DeAngelis et al. (2015, Front. Microbiol.), who found Actinobacteria, Alphaproteobacteria and Acidobacteria to be the phyla with the strongest warming responses across 5/8/20-year warmed plots. Those shifts were most pronounced in the organic horizon. [src: harvard_forest_warming] See [[concepts/warming-response-of-soil-microbial-community-composition]], [[entities/actinomycetota]] and [[summaries/harvard_forest_warming__REPORT]].
+The report states that its organic-horizon signal (Actinobacteria up, Acidobacteria down, q=0.049) directly reproduces the warming signature that the same Harvard Forest team reported from 16S amplicon and metagenome data. It cites DeAngelis et al. (2015, Front. Microbiol.), who found Actinobacteria, Alphaproteobacteria and Acidobacteria to be the phyla with the strongest warming responses across 5/8/20-year warmed plots. Those shifts were most pronounced in the organic horizon. [src: harvard_forest_warming] See [[concepts/warming-response-of-soil-microbial-community-composition]], [[entities/actinomycetota]] and [[summaries/harvard_forest_warming__REPORT]].
 
 ## xoxF carriage
 
-The lanthanide methylotrophy atlas reports the highest per-genome xoxF rates in Acidobacteriota (28 %) and Gemmatimonadota (25 %). The report notes that the methylotrophy literature rarely cites these phyla. [src: lanthanide_methylotrophy_atlas] It lists Acidobacteriota as a high-rate xoxF carrier outside the methylotroph canon. [src: lanthanide_methylotrophy_atlas]
+The lanthanide methylotrophy atlas reports the highest per-genome xoxF rates in Acidobacteriota (28 %) and Gemmatimonadota (25 %). The report notes that the methylotrophy literature rarely cites these phyla. It lists Acidobacteriota as a high-rate xoxF carrier outside the methylotroph canon. [src: lanthanide_methylotrophy_atlas]
 
 In the GTDB-r214 atlas, Acidobacteriota has 285 xoxF calls and 3 mxaF calls across 1,006 genomes. That gives an xoxF rate of 28.3 % and an xoxF:mxaF ratio of 95 : 1, with BH false discovery rate (BH-FDR) p_BH 1.2 × 10⁻⁷⁹. [src: lanthanide_methylotrophy_atlas]
 

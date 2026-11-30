@@ -1,11 +1,11 @@
 ---
 type: "Concept"
 description: "How many non-pathway genes (cofactor, respiration, iron, regulators) a substrate-specific catabolism requires, and how co-fitness assigns them to subsystems; stops at the aromatic case in one organism."
-sources: ["summaries/aromatic_catabolism_network__REPORT.md", "summaries/discoveries.md", "summaries/pitfalls.md"]
+sources: ["summaries/adp1_deletion_phenotypes__REPORT.md", "summaries/adp1_triple_essentiality__REPORT.md", "summaries/amr_cofitness_networks__REPORT.md", "summaries/aromatic_catabolism_network__REPORT.md", "summaries/discoveries.md", "summaries/fw300_metabolic_consistency__REPORT.md", "summaries/genotype_to_phenotype_enigma__REPORT.md", "summaries/pitfalls.md", "summaries/respiratory_chain_wiring__REPORT.md"]
 ---
 # Support-gene networks around catabolic pathways
 
-This page covers one case: the support-gene network around quinate catabolism in *Acinetobacter baylyi* ADP1 (see [[entities/acinetobacter-baylyi-adp1]]). In this organism, 51 quinate-specific genes form a metabolic dependency network around the β-ketoadipate pathway. [src: aromatic_catabolism_network] Co-fitness analysis assigns 44 of the 51 genes (86%) to four functional subsystems plus transcriptional regulators. [src: aromatic_catabolism_network] The evidence comes from one organism and one substrate, and from a growth matrix of only 8 conditions. [src: aromatic_catabolism_network] It is therefore suggestive, not a general rule.
+In the best-studied case, quinate catabolism in [[entities/acinetobacter-baylyi-adp1]] (ADP1), aromatic catabolism needs many genes beyond the pathway enzymes. The 51 quinate-specific genes form a metabolic dependency network around the [[entities/ketoadipate-pathway]]. Co-fitness, which groups genes by correlated growth phenotypes, assigns most of them to subsystems. The evidence comes from one organism and an 8-condition growth matrix. Some Complex I assignments may reflect indirect connections. [src: aromatic_catabolism_network]
 
 ## Literature Context
 
@@ -17,44 +17,53 @@ Against this background, the corpus's central finding is that 51 quinate-specifi
 
 The corpus's own limits remain. The evidence comes from one organism, one substrate and a matrix of only 8 conditions. The 7:1 ratio therefore cannot be called general on the basis of these papers, which span other species and use different methods.
 
-## Size of the support network
+## The size of the support requirement
 
-The β-ketoadipate pathway has 8 core genes, but 51 genes show quinate-specific growth defects, reported as a 7:1 support-to-pathway ratio. [src: discoveries] It also states that the support requirement exceeds the pathway by 7:1. [src: aromatic_catabolism_network] The two figures (7:1 and over 8×) are the report's own wording. They are not reconciled here.
+The report finds that ADP1 aromatic catabolism requires 51 genes, over 8× the core pathway, organized into 4 biochemically rational subsystems. It also states that the support requirement exceeds the pathway itself by 7:1. [src: aromatic_catabolism_network] The discoveries digest gives the same ratio: the pathway has 8 core genes, 51 genes in total show quinate-specific growth defects, and it calls this a 7:1 support-to-pathway ratio. [src: discoveries] The "over 8×" and "7:1" figures are not the same ratio. The first compares 51 genes with the core pathway. [src: aromatic_catabolism_network] The second is described as a support-to-pathway ratio. [src: aromatic_catabolism_network, discoveries] The claims do not reconcile them. See the Tensions section. The report claims the first whole-genome quantification of the PQQ and iron dependencies. [src: aromatic_catabolism_network]
 
-## How co-fitness assigns genes
+## Subsystems assigned by co-fitness
 
-Co-fitness analysis assigns 44 of 51 genes (86%) to four subsystems plus regulators. [src: aromatic_catabolism_network] The cross-project digest lists the support genes as Complex I (21 genes, NADH reoxidation), iron acquisition (7 genes, Fe²⁺ for the ring-cleavage dioxygenase) and PQQ (pyrroloquinoline quinone) biosynthesis (2 genes, cofactor for quinate dehydrogenase). [src: discoveries]
+Co-fitness assigns 44 of the 51 genes (86%) to four functional subsystems plus transcriptional regulators. Seven genes stay unassigned because they have low co-fitness with every subsystem. [src: aromatic_catabolism_network]
 
 | Subsystem | Genes | Role |
 |---|---|---|
-| Complex I | 21 | NADH reoxidation; the TCA (tricarboxylic acid) cycle generates excess NADH (reduced nicotinamide adenine dinucleotide) from aromatic catabolism [src: aromatic_catabolism_network] |
-| Aromatic pathway | 8 | quinate → protocatechuate → β-ketoadipate → TCA cycle [src: aromatic_catabolism_network] |
-| Iron acquisition | 7 | Fe²⁺ supply for protocatechuate 3,4-dioxygenase ring cleavage [src: aromatic_catabolism_network] |
-| PQQ biosynthesis | 2 | PQQ cofactor for quinoprotein quinate dehydrogenase [src: aromatic_catabolism_network] |
+| Aromatic pathway | 8 | quinate → protocatechuate → β-ketoadipate → TCA (tricarboxylic acid) cycle [src: aromatic_catabolism_network] |
+| Complex I | 21 | NADH (reduced nicotinamide adenine dinucleotide) reoxidation, because the TCA cycle generates excess NADH from aromatic catabolism [src: aromatic_catabolism_network, discoveries] |
+| Iron acquisition | 7 | Fe²⁺ supply for ring cleavage by protocatechuate 3,4-dioxygenase [src: aromatic_catabolism_network, discoveries] |
+| PQQ biosynthesis | 2 | PQQ (pyrroloquinoline quinone) cofactor for quinoprotein quinate dehydrogenase [src: aromatic_catabolism_network, discoveries] |
 | Regulation | 6 | transcriptional control of aromatic degradation operons [src: aromatic_catabolism_network] |
-| Unassigned | 7 | low co-fitness with all subsystems [src: aromatic_catabolism_network] |
 
-Within-category co-fitness is far higher than between-category co-fitness. The Complex I mean is r = 0.992 and the aromatic pathway mean is r = 0.961. [src: aromatic_catabolism_network] The report reads the Complex I value as nearly identical phenotypic profiles, consistent with single-operon co-regulation. [src: aromatic_catabolism_network]
+The cofactor needs follow from the enzymes. Quinate dehydrogenase (quiA) is a PQQ-dependent quinoprotein, which explains the pqqC and pqqD genes. See [[entities/pyrroloquinoline-quinone-biosynthesis]]. Protocatechuate 3,4-dioxygenase (pcaGH) is a non-heme Fe²⁺-dependent ring-cleavage enzyme. Its iron requirement explains 7 genes for siderophore biosynthesis, ExbD/TolR transport, a ferrichrome receptor and a TonB-dependent receptor. See [[entities/protocatechuate-3-4-dioxygenase]]. The report also finds that PQQ genes have quinate-specific growth phenotypes, which extends an earlier transcriptomic observation to function. [src: aromatic_catabolism_network]
 
-## Biochemical reasons for each subsystem
+### Complex I dominates
 
-- Quinate dehydrogenase (quiA) is a PQQ-dependent quinoprotein. This explains the dependence on the PQQ genes pqqC and pqqD. [src: aromatic_catabolism_network] See [[entities/pyrroloquinoline-quinone-biosynthesis]].
-- Protocatechuate 3,4-dioxygenase (pcaGH) is a non-heme Fe²⁺-dependent ring-cleavage enzyme. This explains 7 iron acquisition genes: siderophore biosynthesis, ExbD/TolR transport, a ferrichrome receptor and a TonB-dependent receptor. [src: aromatic_catabolism_network] See [[entities/protocatechuate-3-4-dioxygenase]].
-- Complex I is the largest dependency. It covers 21 of 51 genes (41%). [src: aromatic_catabolism_network] See [[entities/respiratory-complex-i-nadh-ubiquinone-oxidoreductase]] and [[concepts/substrate-dependent-complex-i-requirement-and-ndh-2-compensation]].
+Complex I accounts for 21 of the 51 genes (41%). This makes it the dominant support requirement and NADH reoxidation the largest dependency. [src: aromatic_catabolism_network] The report reads the network as a "high-NADH-flux bottleneck network" rather than one specific to aromatic chemistry. [src: discoveries] This is an interpretation. The report proposes testing it directly with more conditions. [src: aromatic_catabolism_network] See [[entities/respiratory-complex-i-nadh-ubiquinone-oxidoreductase]].
 
-The report claims the first whole-genome quantification of the PQQ and iron dependencies. [src: aromatic_catabolism_network] It says the PQQ-gene result extends a cited transcriptomic observation to the functional level. [src: aromatic_catabolism_network] The cross-project digest interprets the network as a "high-NADH-flux bottleneck network" rather than an aromatic-chemistry-specific one. [src: discoveries] This is an interpretation. The report proposes testing it directly. [src: aromatic_catabolism_network]
+## How well co-fitness works here
 
-## Recovering uncharacterized genes
+Within-category co-fitness is dramatically higher than between-category co-fitness. The Complex I mean r is 0.992 and the aromatic pathway r is 0.961. The report reads r = 0.992 as essentially identical phenotypic profiles, consistent with single-operon co-regulation. [src: aromatic_catabolism_network]
 
-Of 23 genes first categorized as Other or Unknown, 16 were assigned to support subsystems with medium or high confidence. [src: aromatic_catabolism_network] Co-fitness recovered pcaC (4-carboxymuconolactone decarboxylase), which keyword matching had miscategorized. [src: aromatic_catabolism_network] The pitfalls digest gives r=0.978 with the aromatic pathway for pcaC. [src: pitfalls] The DUF proteins ACIAD3137 and ACIAD2176 correlate with Complex I genes at r > 0.98. They are candidate Complex I accessory factors. [src: aromatic_catabolism_network] The report proposes protein-protein interaction studies or Complex I co-purification to test whether they are physical accessory factors or indirect regulatory connections. [src: aromatic_catabolism_network] See [[entities/aciad3137-and-aciad2176]] and [[entities/cofitness-analysis]].
+Co-fitness assigned 16 of 23 genes initially categorized as Other or Unknown to support subsystems, at medium or high confidence. It recovered pcaC, which keyword matching had miscategorized. [src: aromatic_catabolism_network] The pitfalls digest gives r=0.978 with the aromatic pathway for pcaC. [src: pitfalls] Two DUF-domain proteins, ACIAD3137 and ACIAD2176, correlate at r > 0.98 with Complex I genes. They are candidate accessory factors. See [[entities/aciad3137-and-aciad2176]]. The report proposes protein-protein interaction studies or Complex I co-purification to test whether they are physical accessory factors or indirect regulatory connections. [src: aromatic_catabolism_network]
 
 ## Caveats
 
-- The analysis uses only 8 conditions, which limits gene–gene resolution. [src: aromatic_catabolism_network] The matrix has about 5 independent dimensions. [src: aromatic_catabolism_network] More conditions would sharpen subsystem boundaries. [src: aromatic_catabolism_network]
-- The 11 Complex I assignments beyond the core nuo operon rest on phenotypic correlation alone. Some may be indirect connections rather than physical association. [src: aromatic_catabolism_network]
+- The analysis uses only 8 conditions, giving 8-dimensional growth vectors, which limits the resolution of gene-gene correlations. [src: aromatic_catabolism_network] The matrix has about 5 independent dimensions. [src: aromatic_catabolism_network] More conditions would sharpen the subsystem boundaries. [src: aromatic_catabolism_network]
+- The 11 Complex I co-fitness assignments beyond the core nuo operon rest on phenotypic correlation alone. Some may be indirect connections rather than physical association. [src: aromatic_catabolism_network]
+- A related caution comes from the antimicrobial resistance (AMR) networks. At |r| > 0.3 they average 233 genes and include many weak associations, so confirmation at |r| > 0.4 is needed. [src: amr_cofitness_networks]
+- This is a single-organism result. The report says its P. putida aromatic fitness data align with published knowledge of Pseudomonas aromatic catabolism. [src: respiratory_chain_wiring]
+
+## Tensions
+
+- The report states that 51 genes are over 8× the core pathway. [src: aromatic_catabolism_network] It also states that the support requirement exceeds the pathway by 7:1. [src: aromatic_catabolism_network] The discoveries digest describes 8 core genes and 51 total genes as a 7:1 support-to-pathway ratio. [src: discoveries] The claims do not explain how these two ratios relate.
+
+## Related observations
+
+Not every broadly significant gene is a catabolic support gene. In FW300-N2E3, the top 18 fitness genes are significant across all 21 metabolite conditions. They encode amino acid biosynthesis rather than substrate-specific catabolism. [src: fw300_metabolic_consistency] In an ENIGMA model, condition-specific catabolic genes (ribose transporter, protocatechuate cycloisomerase, AraC regulators) are the key predictors of substrate utilization. [src: genotype_to_phenotype_enigma] For butanediol in ADP1, the top specific genes encode 2,3-butanediol dehydrogenase and E2 acetyltransferase. [src: adp1_deletion_phenotypes] The ADP1 triple-essentiality report finds aromatic degradation the main source of flux balance analysis (FBA) discordance, with an odds ratio (OR) of 9.7 for aromatic catabolism genes. The report attributes this to environmental assumptions in the model, such as the lack of aromatic substrates, rather than to network topology. [src: adp1_triple_essentiality] ACIAD3522's acetate-lethality and FMN cofactor suggest a role in acetate catabolism that deserves further investigation. [src: respiratory_chain_wiring]
 
 ## Open Directions
 
-- Run co-purification with Complex I for ACIAD3137 and ACIAD2176 to separate physical accessory roles from indirect connections.
-- Add benzoate, catechol and vanillate, plus iron limitation and respiratory inhibitors. This would refine subsystem boundaries and test the NADH-flux hypothesis directly.
-- Repeat the support-gene count for other substrates and organisms. This would show whether the 7:1 ratio is general or specific to ADP1 and quinate.
+- Grow ADP1 on benzoate, catechol and vanillate, with iron limitation and respiratory inhibitors. This would sharpen the subsystem boundaries and test the NADH-flux hypothesis directly. [src: aromatic_catabolism_network]
+- Test ACIAD3137 and ACIAD2176 by protein-protein interaction or Complex I co-purification. This would separate physical accessory factors from indirect regulatory connections. [src: aromatic_catabolism_network]
+- Repeat the support-gene census in other aromatic degraders, such as [[entities/pseudomonas-putida]], to check whether the support-gene counts and the Complex I share generalise beyond one organism.
+- Apply a stricter correlation threshold (|r| > 0.4) to the assignments, as the AMR networks require. [src: amr_cofitness_networks]
+- Recompute the support-to-pathway ratio from the gene lists to settle which of the two stated ratios applies.

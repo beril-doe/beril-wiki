@@ -1,8 +1,94 @@
 {
  "sections": {
-  "constrained-null-models": {
+  "caveats-on-the-prophage-result": {
    "claims": {
+    "phage_defense_arsenal:n131": "edit",
+    "phage_defense_arsenal:n132": "edit",
+    "prophage_ecology:n11": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "prophage_ecology:n20": "edit",
+    "prophage_ecology:n93": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "prophage-modules-environment-beyond-phylogeny": {
+   "claims": {
+    "prophage_ecology:n11": "edit",
+    "prophage_ecology:n12": "edit",
+    "prophage_ecology:n122": "edit",
+    "prophage_ecology:n13": "edit",
+    "prophage_ecology:n14": "edit",
+    "prophage_ecology:n15": "edit",
+    "prophage_ecology:n16": "edit",
+    "prophage_ecology:n19": "edit",
+    "prophage_ecology:n93": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "tensions": {
+   "claims": {
+    "amr_environmental_resistome:n115": "edit",
+    "ecotype_analysis:n5": "edit",
+    "ecotype_env_reanalysis:n36": "edit",
+    "phb_granule_ecology:n139": "edit",
+    "prophage_ecology:n15": "edit",
+    "prophage_ecology:n16": "edit",
+    "prophage_ecology:n93": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "the-same-question-for-other-traits": {
+   "claims": {
+    "amr_environmental_resistome:n115": "edit",
+    "comprehensive_metal_ecology:n477": "edit",
+    "gc_ecotype_ecology:n0": "edit",
+    "gc_ecotype_ecology:n100": "edit",
+    "microbeatlas_metal_ecology:n4": "edit",
+    "phage_defense_arsenal:n104": "edit",
+    "phb_granule_ecology:n123": "edit",
+    "phb_granule_ecology:n139": "edit",
+    "phb_granule_ecology:n191": "edit",
+    "plant_microbiome_ecotypes:n456": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "which-modules-carry-the-signal": {
+   "claims": {
+    "prophage_ecology:n109": "edit",
+    "prophage_ecology:n110": "edit",
+    "prophage_ecology:n111": "edit",
+    "prophage_ecology:n124": "edit",
     "prophage_ecology:n125": "edit",
+    "prophage_ecology:n126": "edit",
     "prophage_ecology:n20": "edit",
     "prophage_ecology:n21": "edit",
     "prophage_ecology:n22": "edit",
@@ -12,67 +98,9 @@
     "prophage_ecology:n26": "edit",
     "prophage_ecology:n27": "edit",
     "prophage_ecology:n28": "edit",
-    "prophage_ecology:n48": "edit",
-    "prophage_ecology:n94": "edit",
-    "prophage_ecology:n95": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "interpretation": {
-   "claims": {
-    "prophage_ecology:n109": "edit",
-    "prophage_ecology:n110": "edit",
-    "prophage_ecology:n111": "edit",
-    "prophage_ecology:n122": "edit",
-    "prophage_ecology:n126": "edit",
-    "prophage_ecology:n30": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "lead": {
-   "claims": {
-    "prophage_ecology:n93": "edit",
-    "prophage_ecology:n95": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "predictors-of-module-composition": {
-   "claims": {
-    "prophage_ecology:n11": "edit",
-    "prophage_ecology:n12": "edit",
-    "prophage_ecology:n13": "edit",
-    "prophage_ecology:n14": "edit",
-    "prophage_ecology:n15": "edit",
-    "prophage_ecology:n16": "edit",
-    "prophage_ecology:n19": "edit",
-    "prophage_ecology:n93": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "which-modules-carry-the-signal": {
-   "claims": {
-    "prophage_ecology:n124": "edit",
+    "prophage_ecology:n30": "edit",
     "prophage_ecology:n4": "edit",
+    "prophage_ecology:n48": "edit",
     "prophage_ecology:n5": "edit",
     "prophage_ecology:n6": "edit",
     "prophage_ecology:n69": "edit",
@@ -81,12 +109,14 @@
     "prophage_ecology:n72": "edit",
     "prophage_ecology:n74": "edit",
     "prophage_ecology:n75": "edit",
-    "prophage_ecology:n76": "edit"
+    "prophage_ecology:n76": "edit",
+    "prophage_ecology:n94": "edit",
+    "prophage_ecology:n95": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

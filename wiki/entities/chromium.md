@@ -6,7 +6,7 @@ aliases: ["Cr"]
 ---
 # Chromium
 
-Chromium (Cr) is a metal whose bedrock concentration positively predicts genus niche breadth in the comprehensive metal ecology report. [src: comprehensive_metal_ecology] That report tested redox speciation as a mediating pathway and found that the signal is not mediated by soil redox. [src: comprehensive_metal_ecology] Fitness evidence for chromium comes from only two organisms, so the genome-side evidence is thin. [src: metal_fitness_atlas]
+Chromium (Cr) is a metal whose bedrock concentration positively predicts genus niche breadth in the comprehensive metal ecology report. That report tested redox speciation as a mediating pathway and found that the signal is not mediated by soil redox. [src: comprehensive_metal_ecology] Fitness evidence for chromium comes from only two organisms, so the genome-side evidence is thin. [src: metal_fitness_atlas]
 
 ## Key facts
 
@@ -17,7 +17,7 @@ Chromium (Cr) is a metal whose bedrock concentration positively predicts genus n
 
 ## Bedrock chromium and niche breadth
 
-Chromium is the dominant driver of the composite GeoROC niche-breadth signal. [src: comprehensive_metal_ecology] The report links Cr and Co bedrock enrichment to mafic geology. After controlling for metal genes, both positively predict niche breadth. [src: comprehensive_metal_ecology] See [[concepts/environmental-drivers-of-genus-niche-breadth-and-metal-gene-density]].
+Chromium is the dominant driver of the composite GeoROC niche-breadth signal. The report links Cr and Co bedrock enrichment to mafic geology. After controlling for metal genes, both positively predict niche breadth. [src: comprehensive_metal_ecology] See [[concepts/environmental-drivers-of-genus-niche-breadth-and-metal-gene-density]].
 
 - Without pH control (model J_Cr, n = 1,220 genera), bedrock Cr has β = +0.0187, p_raw = 1.1×10⁻⁹ and p_BH = 6.7×10⁻⁹. Metal-gene density has β = −0.0203, p = 7.8×10⁻⁸. [src: comprehensive_metal_ecology]
 - With pH control (model K_Cr, n = 1,220), bedrock Cr has β = +0.0176, p = 1.0×10⁻⁸. pH has β = +0.0095, p = 3.0×10⁻³. [src: comprehensive_metal_ecology]
@@ -28,7 +28,7 @@ Chromium is the dominant driver of the composite GeoROC niche-breadth signal. [s
 
 ## Redox mediation test
 
-The report concludes that the bedrock Cr signal is not mediated by soil redox. [src: comprehensive_metal_ecology] It describes Cr speciation as redox-dominated rather than pH-dominated, and uses this to explain why pH control does not attenuate the signal. [src: comprehensive_metal_ecology]
+The report concludes that the bedrock Cr signal is not mediated by soil redox. It describes Cr speciation as redox-dominated rather than pH-dominated, and uses this to explain why pH control does not attenuate the signal. [src: comprehensive_metal_ecology]
 
 - Soil moisture is not significantly correlated with bedrock Cr (r = −0.050, p = 0.083). [src: comprehensive_metal_ecology]
 - SOM (soil organic matter, 0 cm) is also not significantly correlated with bedrock Cr (r = −0.015, p = 0.597). [src: comprehensive_metal_ecology]

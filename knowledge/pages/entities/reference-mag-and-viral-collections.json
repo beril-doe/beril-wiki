@@ -9,9 +9,9 @@
     "berdl_data_atlas:n94": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -19,30 +19,30 @@
    "claims": {
     "berdl_data_atlas:n121": "edit",
     "berdl_data_atlas:n122": "edit",
-    "berdl_data_atlas:n200": "edit",
     "berdl_data_atlas:n93": "edit",
     "berdl_data_atlas:n94": "edit",
-    "ibd_phage_targeting:n1650": "edit"
+    "ibd_phage_targeting:n16": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "use-in-phage-targeting-work": {
+  "use-in-phage-targeting": {
    "claims": {
-    "berdl_data_atlas:n122": "edit",
+    "ibd_phage_targeting:n1324": "edit",
     "ibd_phage_targeting:n1328": "edit",
     "ibd_phage_targeting:n16": "edit",
     "ibd_phage_targeting:n1650": "edit",
+    "ibd_phage_targeting:n1951": "edit",
     "ibd_phage_targeting:n1956": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

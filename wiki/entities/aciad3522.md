@@ -6,7 +6,7 @@ aliases: ["NADH-FMN oxidoreductase"]
 ---
 # ACIAD3522
 
-ACIAD3522 is an NADH-FMN oxidoreductase in [[entities/acinetobacter-baylyi-adp1]] (ADP1). [src: discoveries] Its disruption is nearly lethal on acetate but harmless on quinate and glucose, and its respiratory role is unclear. [src: discoveries, respiratory_chain_wiring] The evidence is a growth-ratio matrix, a flux balance analysis (FBA) prediction and an expression value. [src: discoveries, respiratory_chain_wiring]
+ACIAD3522 is an NADH-FMN oxidoreductase in [[entities/acinetobacter-baylyi-adp1]] (ADP1). [src: discoveries] Its disruption is nearly lethal on acetate but harmless on quinate and glucose, and its respiratory role is unclear. The evidence is a growth-ratio matrix, a flux balance analysis (FBA) prediction and an expression value. [src: discoveries, respiratory_chain_wiring]
 
 ## Key facts
 

@@ -14,8 +14,8 @@ Deinococcus radiodurans ATCC 13939 is listed as a Deinococcota organism with the
 
 ## Thermodynamic impact (TMFA)
 
-TMFA is thermodynamics-based metabolic flux analysis. For D. radiodurans the impact table reports 1,070 reactions, of which 757 were constrained. [src: thermodynamic_impact] Five reactions changed flux (percentage column: 0.47). [src: thermodynamic_impact] None were newly blocked, 4 were newly active, and 1 was reversed. [src: thermodynamic_impact] There were 0 Marvin-versus-OPAM2 differences. [src: thermodynamic_impact] See [[summaries/thermodynamic_impact__REPORT]] and [[concepts/effect-of-pka-source-on-flux-predictions-across-diverse-organisms]].
+TMFA is thermodynamics-based metabolic flux analysis. For D. radiodurans the impact table reports 1,070 reactions, of which 757 were constrained. Five reactions changed flux (percentage column: 0.47). None were newly blocked, 4 were newly active, and 1 was reversed. There were 0 Marvin-versus-OPAM2 differences. [src: thermodynamic_impact] See [[summaries/thermodynamic_impact__REPORT]] and [[concepts/effect-of-pka-source-on-flux-predictions-across-diverse-organisms]].
 
 ## Plant-microbiome marker cohorts
 
-The refined plant-microbiome marker cohorts misclassified neutral D. radiodurans as beneficial. [src: plant_microbiome_ecotypes] It was one of 4 neutral controls, and all 4 were misclassified. [src: plant_microbiome_ecotypes] See [[summaries/plant_microbiome_ecotypes__REPORT]] and [[concepts/dual-nature-plant-associated-bacteria-and-the-validity-of-marker-based-cohorts]].
+The refined plant-microbiome marker cohorts misclassified neutral D. radiodurans as beneficial. It was one of 4 neutral controls, and all 4 were misclassified. [src: plant_microbiome_ecotypes] See [[summaries/plant_microbiome_ecotypes__REPORT]] and [[concepts/dual-nature-plant-associated-bacteria-and-the-validity-of-marker-based-cohorts]].

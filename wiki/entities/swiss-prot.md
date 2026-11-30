@@ -15,6 +15,6 @@ This page covers Swiss-Prot (UniProt Swiss-Prot), the curated protein database f
 
 ## Role in PaperBLAST
 
-SwissProt contributes the most curated entries to [[entities/paperblast]], with 110K proteins and 182K unique papers. [src: paperblast_explorer] The curated-database table gives 110,171 proteins, 181,916 papers and 1.7 papers/protein. [src: paperblast_explorer]
+SwissProt contributes the most curated entries to [[entities/paperblast]], with 110K proteins and 182K unique papers. The curated-database table gives 110,171 proteins, 181,916 papers and 1.7 papers/protein. [src: paperblast_explorer]
 
-PaperBLAST covers only part of SwissProt. It includes approximately 19% of the full database (~570K reviewed entries as of 2024). This is the subset matched to PMC open-access literature. [src: paperblast_explorer] Many entries probably lack matching PMC full text. So curated knowledge exists for proteins that PaperBLAST cannot connect to. [src: paperblast_explorer] See [[concepts/literature-coverage-bias-and-text-mining-limits]] and [[summaries/paperblast_explorer__REPORT]].
+PaperBLAST covers only part of SwissProt. It includes approximately 19% of the full database (~570K reviewed entries as of 2024). This is the subset matched to PMC open-access literature. Many entries probably lack matching PMC full text. So curated knowledge exists for proteins that PaperBLAST cannot connect to. [src: paperblast_explorer] See [[concepts/literature-coverage-bias-and-text-mining-limits]] and [[summaries/paperblast_explorer__REPORT]].

@@ -10,7 +10,7 @@ R2A medium is a rich medium in which 10 ENIGMA groundwater isolates were profile
 
 ## Key facts
 
-The fraction of metabolite changes that are de novo production ("emerged", E) rather than amplification of existing metabolites ("increased", I) varies 2-fold across these isolates in R2A. [src: webofmicrobes_explorer] The report calls the 15–32% range of de novo production a new metabolic novelty rate measure, enabled by the E/I distinction. [src: webofmicrobes_explorer]
+The fraction of metabolite changes that are de novo production ("emerged", E) rather than amplification of existing metabolites ("increased", I) varies 2-fold across these isolates in R2A. The report calls the 15–32% range of de novo production a new metabolic novelty rate measure, enabled by the E/I distinction. [src: webofmicrobes_explorer]
 
 ## Novelty rates by isolate
 

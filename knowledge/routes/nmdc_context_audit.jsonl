@@ -1,3 +1,4 @@
+{"claim": "nmdc_context_audit:n0", "page": "concepts/funding-agency-and-topic-coverage-of-a-shared-data-platform", "by": "gather"}
 {"claim": "nmdc_context_audit:n0", "page": "concepts/provenance-overloading-of-dataset-labels-in-the-data-lakehouse", "by": "propose"}
 {"claim": "nmdc_context_audit:n0", "page": "entities/nmdc-provenance-audit", "by": "propose"}
 {"claim": "nmdc_context_audit:n1", "page": "concepts/provenance-overloading-of-dataset-labels-in-the-data-lakehouse", "by": "propose"}
@@ -31,6 +32,7 @@
 {"claim": "nmdc_context_audit:n20", "page": "concepts/documentation-discovery-and-currency-gaps-in-lakehouse-catalogs-and-tooling", "by": "propose"}
 {"claim": "nmdc_context_audit:n20", "page": "entities/iceberg-snapshot-history", "by": "route"}
 {"claim": "nmdc_context_audit:n20", "page": "entities/ncbi-env-environmental-metadata", "by": "propose"}
+{"claim": "nmdc_context_audit:n21", "page": "concepts/annotation-and-environmental-metadata-table-gaps-in-the-data-lakehouse", "by": "gather"}
 {"claim": "nmdc_context_audit:n21", "page": "concepts/documentation-discovery-and-currency-gaps-in-lakehouse-catalogs-and-tooling", "by": "propose"}
 {"claim": "nmdc_context_audit:n21", "page": "entities/kbase-data-lakehouse", "by": "propose"}
 {"claim": "nmdc_context_audit:n22", "page": "concepts/documentation-discovery-and-currency-gaps-in-lakehouse-catalogs-and-tooling", "by": "propose"}
@@ -41,6 +43,7 @@
 {"claim": "nmdc_context_audit:n26", "page": "concepts/documentation-discovery-and-currency-gaps-in-lakehouse-catalogs-and-tooling", "by": "propose"}
 {"claim": "nmdc_context_audit:n26", "page": "entities/nmdc-integrated-collections", "by": "propose"}
 {"claim": "nmdc_context_audit:n27", "page": "concepts/provenance-overloading-of-dataset-labels-in-the-data-lakehouse", "by": "propose"}
+{"claim": "nmdc_context_audit:n27", "page": "concepts/realized-versus-theoretical-cross-collection-data-reuse", "by": "gather"}
 {"claim": "nmdc_context_audit:n28", "page": "concepts/documentation-discovery-and-currency-gaps-in-lakehouse-catalogs-and-tooling", "by": "propose"}
 {"claim": "nmdc_context_audit:n28", "page": "entities/kbase-nmdc-mags", "by": "propose"}
 {"claim": "nmdc_context_audit:n29", "page": "concepts/provenance-overloading-of-dataset-labels-in-the-data-lakehouse", "by": "propose"}
@@ -87,10 +90,12 @@
 {"claim": "nmdc_context_audit:n51", "page": "concepts/documentation-discovery-and-currency-gaps-in-lakehouse-catalogs-and-tooling", "by": "propose"}
 {"claim": "nmdc_context_audit:n52", "page": "concepts/documentation-discovery-and-currency-gaps-in-lakehouse-catalogs-and-tooling", "by": "propose"}
 {"claim": "nmdc_context_audit:n52", "page": "entities/nmdc-provenance-audit", "by": "propose"}
+{"claim": "nmdc_context_audit:n53", "page": "concepts/funding-agency-and-topic-coverage-of-a-shared-data-platform", "by": "gather"}
 {"claim": "nmdc_context_audit:n53", "page": "concepts/provenance-overloading-of-dataset-labels-in-the-data-lakehouse", "by": "propose"}
 {"claim": "nmdc_context_audit:n53", "page": "entities/nmdc-provenance-audit", "by": "propose"}
 {"claim": "nmdc_context_audit:n54", "page": "concepts/lakehouse-namespace-migration-tenancy-and-authentication", "by": "route"}
 {"claim": "nmdc_context_audit:n54", "page": "concepts/metadata-introspection-versus-data-read-access-in-spark-based-catalogs", "by": "propose"}
+{"claim": "nmdc_context_audit:n54", "page": "concepts/unmeasured-wet-lab-metadata-as-a-limit-on-contamination-correlates", "by": "gather"}
 {"claim": "nmdc_context_audit:n55", "page": "concepts/documentation-discovery-and-currency-gaps-in-lakehouse-catalogs-and-tooling", "by": "propose"}
 {"claim": "nmdc_context_audit:n55", "page": "entities/iceberg-snapshot-history", "by": "route"}
 {"claim": "nmdc_context_audit:n56", "page": "concepts/documentation-discovery-and-currency-gaps-in-lakehouse-catalogs-and-tooling", "by": "propose"}
@@ -116,7 +121,9 @@
 {"claim": "nmdc_context_audit:n73", "page": "entities/nmdc-provenance-audit", "by": "propose"}
 {"claim": "nmdc_context_audit:n74", "page": "entities/nmdc-provenance-audit", "by": "propose"}
 {"claim": "nmdc_context_audit:n8", "page": "concepts/provenance-overloading-of-dataset-labels-in-the-data-lakehouse", "by": "propose"}
+{"claim": "nmdc_context_audit:n8", "page": "concepts/realized-versus-theoretical-cross-collection-data-reuse", "by": "gather"}
 {"claim": "nmdc_context_audit:n87", "page": "entities/kbase-nmdc-mags", "by": "propose"}
+{"claim": "nmdc_context_audit:n9", "page": "concepts/funding-agency-and-topic-coverage-of-a-shared-data-platform", "by": "gather"}
 {"claim": "nmdc_context_audit:n9", "page": "concepts/provenance-overloading-of-dataset-labels-in-the-data-lakehouse", "by": "propose"}
 {"claim": "nmdc_context_audit:n92", "page": "concepts/documentation-discovery-and-currency-gaps-in-lakehouse-catalogs-and-tooling", "by": "propose"}
 {"claim": "nmdc_context_audit:n93", "page": "concepts/documentation-discovery-and-currency-gaps-in-lakehouse-catalogs-and-tooling", "by": "propose"}

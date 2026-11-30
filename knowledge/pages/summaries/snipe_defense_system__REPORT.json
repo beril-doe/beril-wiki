@@ -2,60 +2,23 @@
  "sections": {
   "caveats-and-open-work": {
    "claims": {
-    "snipe_defense_system:n118": "edit",
-    "snipe_defense_system:n119": "edit",
     "snipe_defense_system:n147": "edit",
+    "snipe_defense_system:n149": "edit",
     "snipe_defense_system:n150": "edit",
+    "snipe_defense_system:n151": "edit",
     "snipe_defense_system:n152": "edit",
-    "snipe_defense_system:n153": "edit",
-    "snipe_defense_system:n17": "edit",
-    "snipe_defense_system:n51": "edit",
-    "snipe_defense_system:n56": "edit",
-    "snipe_defense_system:n57": "edit",
-    "snipe_defense_system:n60": "edit",
-    "snipe_defense_system:n62": "edit",
-    "snipe_defense_system:n81": "edit",
-    "snipe_defense_system:n82": "edit",
-    "snipe_defense_system:n83": "edit"
+    "snipe_defense_system:n153": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-015826-e61df2-rewrite-3199be7fdd",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "data-and-methods": {
-   "claims": {
-    "snipe_defense_system:n120": "edit",
-    "snipe_defense_system:n154": "edit",
-    "snipe_defense_system:n155": "edit",
-    "snipe_defense_system:n156": "edit",
-    "snipe_defense_system:n160": "edit",
-    "snipe_defense_system:n167": "edit",
-    "snipe_defense_system:n169": "edit",
-    "snipe_defense_system:n17": "edit",
-    "snipe_defense_system:n171": "edit",
-    "snipe_defense_system:n2": "edit",
-    "snipe_defense_system:n22": "edit",
-    "snipe_defense_system:n41": "edit",
-    "snipe_defense_system:n54": "edit",
-    "snipe_defense_system:n67": "edit",
-    "snipe_defense_system:n79": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "key-findings": {
+  "domain-definitions-and-search-strategy": {
    "claims": {
     "snipe_defense_system:n10": "edit",
-    "snipe_defense_system:n100": "edit",
-    "snipe_defense_system:n101": "edit",
-    "snipe_defense_system:n102": "edit",
     "snipe_defense_system:n103": "edit",
     "snipe_defense_system:n104": "edit",
     "snipe_defense_system:n105": "edit",
@@ -66,6 +29,29 @@
     "snipe_defense_system:n110": "edit",
     "snipe_defense_system:n111": "edit",
     "snipe_defense_system:n112": "edit",
+    "snipe_defense_system:n12": "edit",
+    "snipe_defense_system:n13": "edit",
+    "snipe_defense_system:n14": "edit",
+    "snipe_defense_system:n148": "edit",
+    "snipe_defense_system:n149": "edit",
+    "snipe_defense_system:n15": "edit",
+    "snipe_defense_system:n163": "edit",
+    "snipe_defense_system:n170": "edit",
+    "snipe_defense_system:n7": "edit",
+    "snipe_defense_system:n9": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-015826-e61df2-rewrite-3199be7fdd",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "key-findings": {
+   "claims": {
+    "snipe_defense_system:n100": "edit",
+    "snipe_defense_system:n101": "edit",
+    "snipe_defense_system:n102": "edit",
     "snipe_defense_system:n113": "edit",
     "snipe_defense_system:n114": "edit",
     "snipe_defense_system:n115": "edit",
@@ -73,11 +59,8 @@
     "snipe_defense_system:n117": "edit",
     "snipe_defense_system:n118": "edit",
     "snipe_defense_system:n119": "edit",
-    "snipe_defense_system:n12": "edit",
     "snipe_defense_system:n120": "edit",
-    "snipe_defense_system:n126": "edit",
     "snipe_defense_system:n129": "edit",
-    "snipe_defense_system:n13": "edit",
     "snipe_defense_system:n130": "edit",
     "snipe_defense_system:n131": "edit",
     "snipe_defense_system:n132": "edit",
@@ -88,7 +71,6 @@
     "snipe_defense_system:n137": "edit",
     "snipe_defense_system:n138": "edit",
     "snipe_defense_system:n139": "edit",
-    "snipe_defense_system:n14": "edit",
     "snipe_defense_system:n140": "edit",
     "snipe_defense_system:n141": "edit",
     "snipe_defense_system:n142": "edit",
@@ -96,38 +78,25 @@
     "snipe_defense_system:n144": "edit",
     "snipe_defense_system:n145": "edit",
     "snipe_defense_system:n146": "edit",
-    "snipe_defense_system:n148": "edit",
-    "snipe_defense_system:n149": "edit",
-    "snipe_defense_system:n15": "edit",
+    "snipe_defense_system:n150": "edit",
     "snipe_defense_system:n151": "edit",
+    "snipe_defense_system:n154": "edit",
     "snipe_defense_system:n157": "edit",
-    "snipe_defense_system:n16": "edit",
     "snipe_defense_system:n161": "edit",
     "snipe_defense_system:n162": "edit",
-    "snipe_defense_system:n163": "edit",
     "snipe_defense_system:n164": "edit",
     "snipe_defense_system:n165": "edit",
     "snipe_defense_system:n166": "edit",
-    "snipe_defense_system:n17": "edit",
-    "snipe_defense_system:n170": "edit",
-    "snipe_defense_system:n19": "edit",
     "snipe_defense_system:n2": "edit",
-    "snipe_defense_system:n20": "edit",
-    "snipe_defense_system:n21": "edit",
-    "snipe_defense_system:n22": "edit",
     "snipe_defense_system:n3": "edit",
     "snipe_defense_system:n4": "edit",
-    "snipe_defense_system:n43": "edit",
-    "snipe_defense_system:n44": "edit",
     "snipe_defense_system:n5": "edit",
-    "snipe_defense_system:n7": "edit",
-    "snipe_defense_system:n78": "edit",
+    "snipe_defense_system:n6": "edit",
     "snipe_defense_system:n84": "edit",
     "snipe_defense_system:n85": "edit",
     "snipe_defense_system:n86": "edit",
     "snipe_defense_system:n87": "edit",
     "snipe_defense_system:n89": "edit",
-    "snipe_defense_system:n9": "edit",
     "snipe_defense_system:n90": "edit",
     "snipe_defense_system:n91": "edit",
     "snipe_defense_system:n92": "edit",
@@ -140,20 +109,23 @@
     "snipe_defense_system:n99": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-015826-e61df2-rewrite-3199be7fdd",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "klebsiella-in-phagefoundry": {
+  "klebsiella-and-archaeal-snipe": {
    "claims": {
+    "snipe_defense_system:n1": "edit",
     "snipe_defense_system:n122": "edit",
     "snipe_defense_system:n123": "edit",
     "snipe_defense_system:n124": "edit",
     "snipe_defense_system:n125": "edit",
+    "snipe_defense_system:n126": "edit",
     "snipe_defense_system:n127": "edit",
     "snipe_defense_system:n158": "edit",
+    "snipe_defense_system:n176": "edit",
     "snipe_defense_system:n46": "edit",
     "snipe_defense_system:n47": "edit",
     "snipe_defense_system:n48": "edit",
@@ -162,38 +134,52 @@
     "snipe_defense_system:n51": "edit",
     "snipe_defense_system:n52": "edit",
     "snipe_defense_system:n53": "edit",
-    "snipe_defense_system:n54": "edit"
+    "snipe_defense_system:n54": "edit",
+    "snipe_defense_system:n57": "edit",
+    "snipe_defense_system:n58": "edit",
+    "snipe_defense_system:n59": "edit",
+    "snipe_defense_system:n60": "edit",
+    "snipe_defense_system:n61": "edit",
+    "snipe_defense_system:n62": "edit",
+    "snipe_defense_system:n63": "edit",
+    "snipe_defense_system:n64": "edit",
+    "snipe_defense_system:n81": "edit",
+    "snipe_defense_system:n82": "edit",
+    "snipe_defense_system:n83": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-015826-e61df2-rewrite-3199be7fdd",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "lead": {
    "claims": {
     "snipe_defense_system:n0": "edit",
-    "snipe_defense_system:n143": "edit",
-    "snipe_defense_system:n146": "edit",
-    "snipe_defense_system:n16": "edit",
+    "snipe_defense_system:n17": "edit",
     "snipe_defense_system:n182": "edit",
     "snipe_defense_system:n2": "edit",
-    "snipe_defense_system:n6": "edit"
+    "snipe_defense_system:n22": "edit",
+    "snipe_defense_system:n41": "edit",
+    "snipe_defense_system:n42": "edit",
+    "snipe_defense_system:n6": "edit",
+    "snipe_defense_system:n67": "edit",
+    "snipe_defense_system:n68": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-015826-e61df2-rewrite-3199be7fdd",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "manxyz-fitness-in-escherichia-coli-k-12": {
+  "manxyz-fitness-in-e-coli": {
    "claims": {
     "snipe_defense_system:n155": "edit",
     "snipe_defense_system:n156": "edit",
+    "snipe_defense_system:n16": "edit",
     "snipe_defense_system:n178": "edit",
-    "snipe_defense_system:n23": "edit",
     "snipe_defense_system:n25": "edit",
     "snipe_defense_system:n26": "edit",
     "snipe_defense_system:n27": "edit",
@@ -213,20 +199,42 @@
     "snipe_defense_system:n42": "edit",
     "snipe_defense_system:n55": "edit",
     "snipe_defense_system:n56": "edit",
-    "snipe_defense_system:n57": "edit",
     "snipe_defense_system:n65": "edit",
     "snipe_defense_system:n66": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-015826-e61df2-rewrite-3199be7fdd",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "phage-host-interaction-dataset": {
+  "other-datasets-and-outputs": {
+   "claims": {
+    "snipe_defense_system:n160": "edit",
+    "snipe_defense_system:n167": "edit",
+    "snipe_defense_system:n169": "edit",
+    "snipe_defense_system:n171": "edit",
+    "snipe_defense_system:n174": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-015826-e61df2-rewrite-3199be7fdd",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "resistance-cost-and-phage-host-data": {
    "claims": {
     "snipe_defense_system:n159": "edit",
+    "snipe_defense_system:n17": "edit",
+    "snipe_defense_system:n19": "edit",
+    "snipe_defense_system:n20": "edit",
+    "snipe_defense_system:n21": "edit",
+    "snipe_defense_system:n22": "edit",
+    "snipe_defense_system:n23": "edit",
+    "snipe_defense_system:n43": "edit",
+    "snipe_defense_system:n44": "edit",
     "snipe_defense_system:n67": "edit",
     "snipe_defense_system:n68": "edit",
     "snipe_defense_system:n69": "edit",
@@ -237,54 +245,33 @@
     "snipe_defense_system:n75": "edit",
     "snipe_defense_system:n76": "edit",
     "snipe_defense_system:n77": "edit",
+    "snipe_defense_system:n78": "edit",
     "snipe_defense_system:n79": "edit",
     "snipe_defense_system:n80": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-015826-e61df2-rewrite-3199be7fdd",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "slots-into": {
    "claims": {
-    "snipe_defense_system:n10": "edit",
-    "snipe_defense_system:n11": "edit",
     "snipe_defense_system:n14": "edit",
-    "snipe_defense_system:n16": "edit",
+    "snipe_defense_system:n15": "edit",
     "snipe_defense_system:n2": "edit",
     "snipe_defense_system:n3": "edit",
-    "snipe_defense_system:n38": "edit",
     "snipe_defense_system:n4": "edit",
-    "snipe_defense_system:n40": "edit",
     "snipe_defense_system:n44": "edit",
-    "snipe_defense_system:n57": "edit",
+    "snipe_defense_system:n56": "edit",
     "snipe_defense_system:n64": "edit",
     "snipe_defense_system:n77": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "snipe-in-the-fitness-browser": {
-   "claims": {
-    "snipe_defense_system:n1": "edit",
-    "snipe_defense_system:n58": "edit",
-    "snipe_defense_system:n59": "edit",
-    "snipe_defense_system:n60": "edit",
-    "snipe_defense_system:n61": "edit",
-    "snipe_defense_system:n62": "edit",
-    "snipe_defense_system:n63": "edit",
-    "snipe_defense_system:n64": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-015826-e61df2-rewrite-3199be7fdd",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

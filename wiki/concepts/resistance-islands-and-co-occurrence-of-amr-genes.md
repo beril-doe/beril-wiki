@@ -1,11 +1,11 @@
 ---
 type: "Concept"
 description: "Detection of tightly co-occurring AMR gene modules within species, their mechanism composition and mobile-element interpretation; stops short of proof of co-selection."
-sources: ["summaries/amr_strain_variation__REPORT.md", "summaries/discoveries.md"]
+sources: ["summaries/amr_cofitness_networks__REPORT.md", "summaries/amr_environmental_resistome__REPORT.md", "summaries/amr_pangenome_atlas__REPORT.md", "summaries/amr_strain_variation__REPORT.md", "summaries/discoveries.md", "summaries/pgp_pangenome_ecology__REPORT.md", "summaries/prophage_amr_comobilization__REPORT.md", "summaries/prophage_ecology__REPORT.md"]
 ---
 # Resistance islands and co-occurrence of AMR genes
 
-This page covers tightly co-occurring modules of antimicrobial resistance (AMR) genes within species, called resistance islands. The amr_strain_variation report found 1,517 of them, and most mix several resistance mechanisms. [src: amr_strain_variation] The mobile-element reading is an interpretation, and co-occurrence does not prove co-selection. [src: amr_strain_variation] See [[entities/resistance-island]] and [[summaries/amr_strain_variation__REPORT]].
+This page covers tightly co-occurring antimicrobial resistance (AMR) gene modules within species, called resistance islands, and what they are made of. It also covers how a mobile-element reading fits them. One report (amr_strain_variation) detects 1,517 islands across 705 species. Other reports give context. The evidence shows co-occurrence, not co-selection. [src: amr_strain_variation] See also [[entities/resistance-island]].
 
 ## Literature Context
 
@@ -19,37 +19,48 @@ The corpus's claim that mobile elements co-mobilize resistance determinants is *
 
 ## Detection and size
 
-The report detected 1,517 resistance islands across 705 species, 54% of those analyzed. [src: amr_strain_variation] The central digest gives the denominator as 705/1,305 species. [src: discoveries] Mean island size was 6.2 genes (median 4, max 43). [src: amr_strain_variation, discoveries] The mean phi coefficient was 0.827, which the report reads as very tight co-occurrence within each island. [src: amr_strain_variation, discoveries] The report concludes that AMR genes are frequently co-inherited as multi-gene modules. [src: amr_strain_variation] The [[summaries/discoveries]] digest repeats the 54% of species figure and the mean size of 6.2 genes. [src: discoveries]
+Resistance islands are widespread and tightly co-occurring. The report detected 1,517 resistance islands across 705 species (54% of those analyzed). [src: amr_strain_variation] The central digest gives the denominator as 705 of 1,305 species. [src: discoveries] Mean island size was 6.2 genes (median 4, max 43), and the mean phi coefficient was 0.827. [src: amr_strain_variation, discoveries] The report concludes that AMR genes are frequently co-inherited as multi-gene modules. [src: amr_strain_variation]
 
 ## Mechanism composition
 
-Most islands combine mechanisms: 88% (1,343/1,517) contain genes from multiple resistance mechanisms. [src: amr_strain_variation, discoveries] Efflux pumps (954 islands) and enzymatic inactivation (698) are the most common components. [src: amr_strain_variation] Other mechanism counts, in numbers of islands, are listed below.
+Most islands combine several resistance mechanisms. Of the islands, 88% (1,343/1,517) contain genes from multiple resistance mechanisms. [src: amr_strain_variation, discoveries] Efflux pumps (954 islands) and enzymatic inactivation (698) are the most common components. [src: amr_strain_variation] The report counts these islands by mechanism:
 
 | Mechanism | Islands |
 |---|---|
 | Other/Unclassified | 1,026 [src: amr_strain_variation] |
+| Efflux | 954 [src: amr_strain_variation] |
+| Enzymatic inactivation | 698 [src: amr_strain_variation] |
 | Oxidoreductase | 694 [src: amr_strain_variation] |
 | Regulatory | 502 [src: amr_strain_variation] |
 | Beta-lactamase | 341 [src: amr_strain_variation] |
 | Target modification | 293 [src: amr_strain_variation] |
 | Cell wall modification | 137 [src: amr_strain_variation] |
 
-## Interpretation
+The report suggests that this composition gives coordinated defense against several drug classes at once. [src: amr_strain_variation, discoveries] It also reads the 88% figure as a sign that selection favors co-maintaining complementary strategies. Its example is efflux combined with enzymatic inactivation. [src: amr_strain_variation]
 
-The report suggests that multi-mechanism islands give coordinated defense against several drug classes at once. [src: amr_strain_variation, discoveries] It also suggests that the 88% multi-mechanism share reflects selection for co-maintaining complementary strategies. One example is efflux combined with enzymatic inactivation, which acts at multiple stages of antibiotic action. [src: amr_strain_variation]
+## Mobile-element interpretation
 
-For mobility, the report calls the island structure consistent with the known role of transposons, integrons and genomic islands in co-mobilizing resistance determinants (Partridge et al. 2018). [src: amr_strain_variation] It reads the high phi values as inheritance of intact mobile elements rather than random assembly. [src: amr_strain_variation]
+The report reads the high phi values as a sign that islands are inherited as intact units rather than randomly assembled. It calls the structure consistent with the known role of transposons, integrons and genomic islands in co-mobilizing resistance determinants (Partridge et al. 2018). [src: amr_strain_variation] Related reports support the mobile reading in part:
+- Klebsiella pneumoniae has 1,115 AMR gene clusters, of which only 7 are core. The report attributes this accessory resistome to horizontal gene transfer (HGT) in clinical settings. [src: amr_environmental_resistome]
+- Prophage work proposes that prophages may mobilize resistance genes directly by transduction. It also proposes that species with high recombination potential acquire genes better. [src: prophage_amr_comobilization]
+- The report links the enrichment of the COG P category (clusters of orthologous groups) to heavy-metal and antibiotic resistance co-located on mobile elements. [src: amr_pangenome_atlas]
 
-## Proposed follow-up in the report
+Not every AMR gene is mobile. The report treats intrinsic genes such as ampC, emhABC and rox as vertically inherited core residents, present in >95% of genomes within a species. In Fitness Browser (FB) organisms, which are mostly environmental, it suggests the AMR genes are well-integrated intrinsic genes rather than recently acquired mobile elements. [src: amr_pangenome_atlas] Core modules can also be stable. The pqqC–acdS module is interpreted as vertically inherited niche adaptation rather than a recently acquired package. [src: pgp_pangenome_ecology] Prophage modules A, D and F co-occur and share contigs, which the report reads as physically linked units. [src: prophage_ecology]
 
-The report proposes mapping islands to mobile genetic element context, including plasmid versus chromosome location, integron boundaries and IS elements. [src: amr_strain_variation] It also proposes a PanKA-style predictive approach that uses island co-occurrence structure to predict which AMR genes may be co-acquired in the future. [src: amr_strain_variation]
+## Larger co-regulated programs
 
-## Tensions
+A different data type points the same way. The cofitness report finds that AMR genes tightly co-regulated with other genes sit in large, multi-function cellular programs, not small isolated modules. Different AMR mechanisms within one organism share more support-network partners (J = 0.375) than the same mechanism across organisms (J = 0.207, p = 4.3×10⁻¹³). The report regards this as robust to the dispensability confound. [src: amr_cofitness_networks]
 
-- The report proposes selection for complementary strategies. [src: amr_strain_variation] It also cautions that co-occurrence does not prove co-selection and may reflect linkage on one mobile element without functional synergy. [src: amr_strain_variation] The report does not settle which explanation holds.
+## Tensions and limits
+
+- Co-occurrence does not prove co-selection. It may reflect linkage on the same mobile element without functional synergy. [src: amr_strain_variation] The report's selection argument [src: amr_strain_variation] is therefore an interpretation, not a test.
+- Environment–AMR patterns are correlational. Antibiotic exposure or virulence-resistance co-selection could each explain them. [src: amr_environmental_resistome]
+- A similar question arises for pqqC and acdS. Whether they sit in one locus or at separate loci would separate operon linkage from independent co-selection. [src: pgp_pangenome_ecology]
+- The report itself proposes two next steps. One maps islands to plasmid versus chromosome location, integron boundaries and IS elements. [src: amr_strain_variation] The other uses island co-occurrence in a PanKA-style approach to predict which AMR genes will be co-acquired. [src: amr_strain_variation]
 
 ## Open Directions
 
-- Map islands to plasmid versus chromosome location, integron boundaries and IS elements. This would test the mobile-element reading, which is currently inferred only from phi values.
-- Build a PanKA-style model on island co-occurrence to test whether it predicts future co-acquisition.
-- Compare islands with and without shared mobile-element context against functional complementarity. This would separate linkage from co-selection.
+- Map islands to plasmid versus chromosome location, integron boundaries and IS elements. This would test the mobile-element reading.
+- Build a PanKA-style model on island co-occurrence to predict which AMR genes will be co-acquired. Hold out species to check predictive power.
+- Compare island co-occurrence with physical gene distance, as proposed for pqqC and acdS. This would separate linkage from co-selection.
+- Test whether islands of intrinsic core genes differ from accessory islands in phi and size.

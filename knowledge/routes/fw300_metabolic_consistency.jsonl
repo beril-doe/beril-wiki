@@ -16,6 +16,7 @@
 {"claim": "fw300_metabolic_consistency:n11", "page": "concepts/matching-exometabolite-profiles-to-gene-fitness-experiments", "by": "route"}
 {"claim": "fw300_metabolic_consistency:n115", "page": "concepts/metabolic-capability-versus-fitness-dependency", "by": "propose"}
 {"claim": "fw300_metabolic_consistency:n115", "page": "concepts/metabolite-production-versus-utilization-discordance", "by": "propose"}
+{"claim": "fw300_metabolic_consistency:n115", "page": "concepts/multi-evidence-triangulation-of-metabolic-annotation-gaps", "by": "gather"}
 {"claim": "fw300_metabolic_consistency:n116", "page": "concepts/metabolite-production-versus-utilization-discordance", "by": "propose"}
 {"claim": "fw300_metabolic_consistency:n117", "page": "concepts/compound-identifier-ambiguity-in-linking-metabolites-to-metabolic-models", "by": "route"}
 {"claim": "fw300_metabolic_consistency:n117", "page": "concepts/cross-database-concordance-of-metabolite-evidence", "by": "propose"}
@@ -50,6 +51,7 @@
 {"claim": "fw300_metabolic_consistency:n21", "page": "concepts/metabolic-capability-versus-fitness-dependency", "by": "propose"}
 {"claim": "fw300_metabolic_consistency:n21", "page": "concepts/reliability-and-coverage-limits-of-gapmind-pathway-predictions", "by": "route"}
 {"claim": "fw300_metabolic_consistency:n21", "page": "entities/gapmind", "by": "propose"}
+{"claim": "fw300_metabolic_consistency:n22", "page": "concepts/concordance-of-genome-scale-metabolic-model-predictions-with-experimental-data", "by": "gather"}
 {"claim": "fw300_metabolic_consistency:n22", "page": "concepts/metabolic-capability-versus-fitness-dependency", "by": "propose"}
 {"claim": "fw300_metabolic_consistency:n22", "page": "concepts/reliability-and-coverage-limits-of-gapmind-pathway-predictions", "by": "route"}
 {"claim": "fw300_metabolic_consistency:n24", "page": "concepts/housekeeping-versus-substrate-specific-fitness-genes", "by": "propose"}
@@ -68,6 +70,8 @@
 {"claim": "fw300_metabolic_consistency:n30", "page": "concepts/housekeeping-versus-substrate-specific-fitness-genes", "by": "propose"}
 {"claim": "fw300_metabolic_consistency:n31", "page": "concepts/condition-specific-fitness-correlation-across-carbon-sources", "by": "route"}
 {"claim": "fw300_metabolic_consistency:n31", "page": "concepts/housekeeping-versus-substrate-specific-fitness-genes", "by": "propose"}
+{"claim": "fw300_metabolic_consistency:n32", "page": "concepts/annotation-and-pangenome-correlates-of-gene-essentiality", "by": "gather"}
+{"claim": "fw300_metabolic_consistency:n32", "page": "concepts/black-queen-dynamics-in-amino-acid-biosynthesis", "by": "gather"}
 {"claim": "fw300_metabolic_consistency:n32", "page": "concepts/condition-specific-fitness-correlation-across-carbon-sources", "by": "route"}
 {"claim": "fw300_metabolic_consistency:n32", "page": "concepts/housekeeping-versus-substrate-specific-fitness-genes", "by": "propose"}
 {"claim": "fw300_metabolic_consistency:n33", "page": "concepts/condition-specific-fitness-correlation-across-carbon-sources", "by": "route"}
@@ -84,10 +88,12 @@
 {"claim": "fw300_metabolic_consistency:n39", "page": "entities/bacdive", "by": "route"}
 {"claim": "fw300_metabolic_consistency:n4", "page": "concepts/cross-database-concordance-of-metabolite-evidence", "by": "propose"}
 {"claim": "fw300_metabolic_consistency:n40", "page": "concepts/metabolite-production-versus-utilization-discordance", "by": "route"}
+{"claim": "fw300_metabolic_consistency:n40", "page": "concepts/production-versus-consumption-coverage-in-exometabolomic-databases", "by": "gather"}
 {"claim": "fw300_metabolic_consistency:n40", "page": "concepts/reliability-of-species-level-bacdive-consensus-phenotypes", "by": "propose"}
 {"claim": "fw300_metabolic_consistency:n41", "page": "concepts/reliability-of-species-level-bacdive-consensus-phenotypes", "by": "propose"}
 {"claim": "fw300_metabolic_consistency:n41", "page": "entities/pseudomonas-fluorescens", "by": "propose"}
 {"claim": "fw300_metabolic_consistency:n41", "page": "entities/trehalose", "by": "propose"}
+{"claim": "fw300_metabolic_consistency:n42", "page": "concepts/generalizability-limits-of-planktonic-single-strain-inhibition-assays", "by": "gather"}
 {"claim": "fw300_metabolic_consistency:n42", "page": "concepts/reliability-of-species-level-bacdive-consensus-phenotypes", "by": "propose"}
 {"claim": "fw300_metabolic_consistency:n43", "page": "concepts/cross-database-concordance-of-metabolite-evidence", "by": "propose"}
 {"claim": "fw300_metabolic_consistency:n43", "page": "entities/pseudomonas-fluorescens-fw300-n2e3", "by": "route"}
@@ -98,14 +104,20 @@
 {"claim": "fw300_metabolic_consistency:n45", "page": "concepts/cross-database-concordance-of-metabolite-evidence", "by": "propose"}
 {"claim": "fw300_metabolic_consistency:n45", "page": "entities/bacdive", "by": "propose"}
 {"claim": "fw300_metabolic_consistency:n46", "page": "concepts/cross-database-concordance-of-metabolite-evidence", "by": "propose"}
+{"claim": "fw300_metabolic_consistency:n46", "page": "concepts/gene-metabolite-association-discovery-in-small-exometabolomic-datasets", "by": "gather"}
+{"claim": "fw300_metabolic_consistency:n46", "page": "concepts/genome-predicted-pathway-completeness-and-community-metabolite-chemistry", "by": "gather"}
 {"claim": "fw300_metabolic_consistency:n46", "page": "entities/gapmind", "by": "propose"}
 {"claim": "fw300_metabolic_consistency:n47", "page": "concepts/compound-identifier-ambiguity-in-linking-metabolites-to-metabolic-models", "by": "route"}
 {"claim": "fw300_metabolic_consistency:n47", "page": "concepts/cross-database-concordance-of-metabolite-evidence", "by": "propose"}
+{"claim": "fw300_metabolic_consistency:n47", "page": "concepts/provenance-overloading-of-dataset-labels-in-the-data-lakehouse", "by": "gather"}
+{"claim": "fw300_metabolic_consistency:n47", "page": "concepts/resource-darkness-of-compound-catabolism", "by": "gather"}
 {"claim": "fw300_metabolic_consistency:n48", "page": "concepts/housekeeping-versus-substrate-specific-fitness-genes", "by": "propose"}
 {"claim": "fw300_metabolic_consistency:n49", "page": "concepts/housekeeping-versus-substrate-specific-fitness-genes", "by": "propose"}
 {"claim": "fw300_metabolic_consistency:n5", "page": "concepts/cross-database-concordance-of-metabolite-evidence", "by": "propose"}
 {"claim": "fw300_metabolic_consistency:n5", "page": "entities/pseudomonas-fluorescens-fw300-n2e3", "by": "route"}
 {"claim": "fw300_metabolic_consistency:n51", "page": "concepts/housekeeping-versus-substrate-specific-fitness-genes", "by": "propose"}
+{"claim": "fw300_metabolic_consistency:n51", "page": "concepts/linking-exometabolic-phenotypes-to-pangenome-gene-content", "by": "gather"}
+{"claim": "fw300_metabolic_consistency:n51", "page": "concepts/production-versus-consumption-coverage-in-exometabolomic-databases", "by": "gather"}
 {"claim": "fw300_metabolic_consistency:n52", "page": "concepts/housekeeping-versus-substrate-specific-fitness-genes", "by": "propose"}
 {"claim": "fw300_metabolic_consistency:n53", "page": "concepts/cross-database-concordance-of-metabolite-evidence", "by": "propose"}
 {"claim": "fw300_metabolic_consistency:n53", "page": "entities/malate", "by": "propose"}
@@ -128,6 +140,7 @@
 {"claim": "fw300_metabolic_consistency:n62", "page": "entities/tryptophan", "by": "route"}
 {"claim": "fw300_metabolic_consistency:n63", "page": "concepts/metabolite-production-versus-utilization-discordance", "by": "propose"}
 {"claim": "fw300_metabolic_consistency:n63", "page": "entities/tryptophan", "by": "propose"}
+{"claim": "fw300_metabolic_consistency:n64", "page": "concepts/black-queen-dynamics-in-amino-acid-biosynthesis", "by": "gather"}
 {"claim": "fw300_metabolic_consistency:n64", "page": "concepts/metabolite-production-versus-utilization-discordance", "by": "propose"}
 {"claim": "fw300_metabolic_consistency:n65", "page": "concepts/metabolite-production-versus-utilization-discordance", "by": "propose"}
 {"claim": "fw300_metabolic_consistency:n65", "page": "entities/trehalose", "by": "propose"}
@@ -159,6 +172,8 @@
 {"claim": "fw300_metabolic_consistency:n76", "page": "concepts/reliability-of-species-level-bacdive-consensus-phenotypes", "by": "propose"}
 {"claim": "fw300_metabolic_consistency:n77", "page": "concepts/reliability-of-species-level-bacdive-consensus-phenotypes", "by": "propose"}
 {"claim": "fw300_metabolic_consistency:n77", "page": "entities/tryptophan", "by": "route"}
+{"claim": "fw300_metabolic_consistency:n78", "page": "concepts/annotation-coverage-bias-in-chemical-class-callability", "by": "gather"}
+{"claim": "fw300_metabolic_consistency:n78", "page": "concepts/coverage-and-bias-in-linking-strain-phenotype-databases-to-pangenomes", "by": "gather"}
 {"claim": "fw300_metabolic_consistency:n78", "page": "concepts/reliability-of-species-level-bacdive-consensus-phenotypes", "by": "propose"}
 {"claim": "fw300_metabolic_consistency:n78", "page": "entities/bacdive", "by": "propose"}
 {"claim": "fw300_metabolic_consistency:n79", "page": "concepts/cross-database-concordance-of-metabolite-evidence", "by": "propose"}
@@ -198,8 +213,11 @@
 {"claim": "fw300_metabolic_consistency:n91", "page": "concepts/matching-exometabolite-profiles-to-gene-fitness-experiments", "by": "route"}
 {"claim": "fw300_metabolic_consistency:n92", "page": "concepts/compound-identifier-ambiguity-in-linking-metabolites-to-metabolic-models", "by": "route"}
 {"claim": "fw300_metabolic_consistency:n92", "page": "concepts/cross-database-concordance-of-metabolite-evidence", "by": "propose"}
+{"claim": "fw300_metabolic_consistency:n92", "page": "concepts/join-key-validity-and-identifier-format-mismatches", "by": "gather"}
 {"claim": "fw300_metabolic_consistency:n93", "page": "concepts/condition-specific-fitness-correlation-across-carbon-sources", "by": "route"}
+{"claim": "fw300_metabolic_consistency:n93", "page": "concepts/continuous-versus-discrete-structure-of-condition-dependent-gene-essentiality", "by": "gather"}
 {"claim": "fw300_metabolic_consistency:n93", "page": "concepts/housekeeping-versus-substrate-specific-fitness-genes", "by": "propose"}
+{"claim": "fw300_metabolic_consistency:n93", "page": "concepts/support-gene-networks-around-catabolic-pathways", "by": "gather"}
 {"claim": "fw300_metabolic_consistency:n94", "page": "concepts/housekeeping-versus-substrate-specific-fitness-genes", "by": "propose"}
 {"claim": "fw300_metabolic_consistency:n95", "page": "concepts/metabolic-capability-versus-fitness-dependency", "by": "propose"}
 {"claim": "fw300_metabolic_consistency:n97", "page": "entities/web-of-microbes", "by": "propose"}

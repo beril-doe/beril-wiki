@@ -2,25 +2,40 @@
  "sections": {
   "caveats-on-classification-and-coverage": {
    "claims": {
-    "lanthanide_methylotrophy_atlas:n116": "edit",
+    "amr_environmental_resistome:n119": "edit",
     "lanthanide_methylotrophy_atlas:n159": "edit",
-    "lanthanide_methylotrophy_atlas:n161": "edit",
     "lanthanide_methylotrophy_atlas:n162": "edit",
     "lanthanide_methylotrophy_atlas:n163": "edit",
     "lanthanide_methylotrophy_atlas:n164": "edit",
     "lanthanide_methylotrophy_atlas:n165": "edit",
     "lanthanide_methylotrophy_atlas:n166": "edit",
-    "lanthanide_methylotrophy_atlas:n214": "edit",
-    "lanthanide_methylotrophy_atlas:n217": "edit"
+    "microbeatlas_metal_ecology:n259": "edit",
+    "phb_granule_ecology:n181": "edit",
+    "snipe_defense_system:n119": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "class-level-enrichment": {
+  "comparison-with-other-gene-families": {
+   "claims": {
+    "amr_strain_variation:n39": "edit",
+    "metal_resistance_global_biogeography:n22": "edit",
+    "pgp_pangenome_ecology:n26": "edit",
+    "pgp_pangenome_ecology:n77": "edit",
+    "phb_granule_ecology:n141": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "enrichment-by-environment-class": {
    "claims": {
     "lanthanide_methylotrophy_atlas:n114": "edit",
     "lanthanide_methylotrophy_atlas:n115": "edit",
@@ -34,14 +49,54 @@
     "lanthanide_methylotrophy_atlas:n48": "edit",
     "lanthanide_methylotrophy_atlas:n49": "edit",
     "lanthanide_methylotrophy_atlas:n50": "edit",
-    "lanthanide_methylotrophy_atlas:n51": "edit",
     "lanthanide_methylotrophy_atlas:n52": "edit",
     "lanthanide_methylotrophy_atlas:n53": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "lanthanide_methylotrophy_atlas:n114": "edit",
+    "lanthanide_methylotrophy_atlas:n162": "edit",
+    "lanthanide_methylotrophy_atlas:n163": "edit",
+    "lanthanide_methylotrophy_atlas:n165": "edit",
+    "lanthanide_methylotrophy_atlas:n49": "edit",
+    "lanthanide_methylotrophy_atlas:n51": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "ree-impacted-samples": {
+   "claims": {
+    "lanthanide_methylotrophy_atlas:n116": "edit",
+    "lanthanide_methylotrophy_atlas:n161": "edit",
+    "lanthanide_methylotrophy_atlas:n217": "edit",
+    "lanthanide_methylotrophy_atlas:n51": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "tensions": {
+   "claims": {
+    "ecotype_env_reanalysis:n1": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

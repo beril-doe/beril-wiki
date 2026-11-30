@@ -6,7 +6,7 @@ aliases: ["open/closed pangenome"]
 ---
 # Open and closed pangenome framework
 
-Tettelin et al. (2005) introduced the open/closed pangenome framework for bacterial genomes. [src: pangenome_openness] McInerney et al. (2017) argued that pangenome structure reflects a balance of selection, drift, and horizontal gene transfer (HGT). [src: pangenome_openness]
+Tettelin et al. (2005) introduced the open/closed pangenome framework for bacterial genomes. McInerney et al. (2017) argued that pangenome structure reflects a balance of selection, drift, and horizontal gene transfer (HGT). [src: pangenome_openness]
 
 ## Key facts
 

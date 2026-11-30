@@ -6,13 +6,13 @@ full_text: "sources/nmdc_context_audit__REPORT.md"
 ---
 # NMDC Context Audit
 
-The NMDC Context Audit asked whether the label "NMDC" (National Microbiome Data Collaborative) is used consistently across the KBase Data Lakehouse. It found that 20 database names containing "nmdc" resolve to 7 real, maintained resources across three tenants and six provenance classes. [src: nmdc_context_audit] The report treats its hypothesis of a systematically overloaded label as supported. [src: nmdc_context_audit] The provenance classes are inferred, not read from an ingestion manifest, and the link between the label and bad resource choices is inferred rather than observed. [src: nmdc_context_audit]
+The NMDC Context Audit asked whether the label "NMDC" (National Microbiome Data Collaborative) is used consistently across the KBase Data Lakehouse. It found that 20 database names containing "nmdc" resolve to 7 real, maintained resources across three tenants and six provenance classes. The report treats its hypothesis of a systematically overloaded label as supported. The provenance classes are inferred, not read from an ingestion manifest, and the link between the label and bad resource choices is inferred rather than observed. [src: nmdc_context_audit]
 
 ## Key Findings
 
 ### The label is overloaded
 
-NMDC is the National Microbiome Data Collaborative, a DOE-BER program. [src: nmdc_context_audit] Every one of the four predicted confusion modes is realized by an actual resource. [src: nmdc_context_audit] The report classifies the resources as follows:
+NMDC is the National Microbiome Data Collaborative, a DOE-BER program. Every one of the four predicted confusion modes is realized by an actual resource. [src: nmdc_context_audit] The report classifies the resources as follows:
 
 | Resource | Class | Source |
 |---|---|---|
@@ -23,13 +23,13 @@ NMDC is the National Microbiome Data Collaborative, a DOE-BER program. [src: nmd
 | kbase.nmdc_mags | NMDC-derived, kbase tenant | KBase / NMDC [src: nmdc_context_audit] |
 | kbase.nmdc_neon | Namesake collision | NEON (NSF), not NMDC [src: nmdc_context_audit] |
 
-Two of the four databases in the nmdc tenant are external data re-hosted, not NMDC output. [src: nmdc_context_audit] nmdc.ncbi_biosamples holds 51,711,888 biosamples and 756,112,544 attribute rows. [src: nmdc_context_audit] nmdc.ref_data holds 27,481 Pfam terms. [src: nmdc_context_audit] NEON is the NSF National Ecological Observatory Network, a different program, so the acronym collision would corrupt agency attribution. [src: nmdc_context_audit]
+Two of the four databases in the nmdc tenant are external data re-hosted, not NMDC output. nmdc.ncbi_biosamples holds 51,711,888 biosamples and 756,112,544 attribute rows. nmdc.ref_data holds 27,481 Pfam terms. NEON is the NSF National Ecological Observatory Network, a different program, so the acronym collision would corrupt agency attribution. [src: nmdc_context_audit]
 
-Three NMDC-related databases (nmdc_arkin, nmdc_mags, nmdc_neon) sit in kbase. The inventory groups by catalog prefix, so they are invisible to anyone browsing the nmdc tenant. [src: nmdc_context_audit] The freshest NMDC resource, kbase.nmdc_mags (62,346 MAGs, metagenome assembled genomes), sits in the tenant where a user is least likely to look for NMDC. [src: nmdc_context_audit] The audit's knowledge inventory also labels kbase.nmdc_mags as the freshest resource. [src: nmdc_context_audit]
+Three NMDC-related databases (nmdc_arkin, nmdc_mags, nmdc_neon) sit in kbase. The inventory groups by catalog prefix, so they are invisible to anyone browsing the nmdc tenant. The freshest NMDC resource, kbase.nmdc_mags (62,346 MAGs, metagenome assembled genomes), sits in the tenant where a user is least likely to look for NMDC. The audit's knowledge inventory also labels kbase.nmdc_mags as the freshest resource. [src: nmdc_context_audit]
 
 ### Scale and currency differ widely
 
-The genuine NMDC biosample universe is 16,640 samples in nmdc.metadata.biosample_set. The co-hosted NCBI mirror holds 51.7M, a ~3,000× difference that the names do not signal. [src: nmdc_context_audit] Iceberg snapshot ages differ by ~4 months across the label, and nothing surfaces this to users. [src: nmdc_context_audit]
+The genuine NMDC biosample universe is 16,640 samples in nmdc.metadata.biosample_set. The co-hosted NCBI mirror holds 51.7M, a ~3,000× difference that the names do not signal. Iceberg snapshot ages differ by ~4 months across the label, and nothing surfaces this to users. [src: nmdc_context_audit]
 
 | Resource | Last committed | Freshness |
 |---|---|---|
@@ -43,17 +43,17 @@ Iceberg `.snapshots.committed_at` is the only available currency signal, because
 
 ### Naming hazards
 
-The naming hazards include aliases and globalusers.nmdc_core_test* test databases. [src: nmdc_context_audit] kbase_nmdc_neon is a phantom database with 0 tables. [src: nmdc_context_audit] mamillerpa/my.nmdc_flattened_biosamples is a broken user copy with a dangling Iceberg pointer. [src: nmdc_context_audit]
+The naming hazards include aliases and globalusers.nmdc_core_test* test databases. kbase_nmdc_neon is a phantom database with 0 tables. mamillerpa/my.nmdc_flattened_biosamples is a broken user copy with a dangling Iceberg pointer. [src: nmdc_context_audit]
 
 ### Documentation and tooling give no help
 
-The catalog has no table Comment and empty database Properties (owner tgu2), so it offers no human-readable context. [src: nmdc_context_audit] The canonical schema link docs/schemas/nmdc.md returns a 404 because docs/schemas/ does not exist. [src: nmdc_context_audit] docs/overview.md never mentions NMDC. [src: nmdc_context_audit] The berdl skill has zero NMDC content. [src: nmdc_context_audit] berdl_inventory.py groups purely by catalog prefix, so kbase.nmdc_* is never linked back to NMDC. [src: nmdc_context_audit] Even where documentation exists, berdl_data_atlas tags Rhea/GO (Gene Ontology) reference ontologies under nmdc_arkin as "NMDC integrated," which blurs provenance. [src: nmdc_context_audit]
+The catalog has no table Comment and empty database Properties (owner tgu2), so it offers no human-readable context. The canonical schema link docs/schemas/nmdc.md returns a 404 because docs/schemas/ does not exist. docs/overview.md never mentions NMDC. The berdl skill has zero NMDC content. berdl_inventory.py groups purely by catalog prefix, so kbase.nmdc_* is never linked back to NMDC. Even where documentation exists, berdl_data_atlas tags Rhea/GO (Gene Ontology) reference ontologies under nmdc_arkin as "NMDC integrated," which blurs provenance. [src: nmdc_context_audit]
 
-Prior in-repository knowledge covers nmdc_arkin well but leaves the other six resources thinly documented or undocumented. [src: nmdc_context_audit] The report asserts that no prior artifact classifies the provenance of the label or measures its scale and currency spread. [src: nmdc_context_audit] It describes this audit as the first to enumerate all seven real resources with verified counts and snapshot ages, name the six provenance classes, and give a goal-to-resource decision guide. [src: nmdc_context_audit]
+Prior in-repository knowledge covers nmdc_arkin well but leaves the other six resources thinly documented or undocumented. The report asserts that no prior artifact classifies the provenance of the label or measures its scale and currency spread. It describes this audit as the first to enumerate all seven real resources with verified counts and snapshot ages, name the six provenance classes, and give a goal-to-resource decision guide. [src: nmdc_context_audit]
 
 ### Co-hosting is intentional, so the fix is to surface provenance
 
-The NCBI mirror exists because the lakehouse adds an attribute-harmonization layer that makes 51.7M raw NCBI samples analytically usable. [src: nmdc_context_audit] The Arkin derivative adds embeddings and traits that do not exist upstream. [src: nmdc_context_audit] The report therefore argues against relabeling or removing resources and for surfacing provenance and value together. [src: nmdc_context_audit] It warns that treating the nmdc tenant as one coherent NMDC dataset will mis-scope or mis-attribute data. [src: nmdc_context_audit] NCBI BioSample and Pfam/InterPro are the true authorities for nmdc.ncbi_biosamples and nmdc.ref_data. [src: nmdc_context_audit]
+The NCBI mirror exists because the lakehouse adds an attribute-harmonization layer that makes 51.7M raw NCBI samples analytically usable. The Arkin derivative adds embeddings and traits that do not exist upstream. The report therefore argues against relabeling or removing resources and for surfacing provenance and value together. It warns that treating the nmdc tenant as one coherent NMDC dataset will mis-scope or mis-attribute data. NCBI BioSample and Pfam/InterPro are the true authorities for nmdc.ncbi_biosamples and nmdc.ref_data. [src: nmdc_context_audit]
 
 ### Practical lessons for lakehouse work
 
@@ -77,7 +77,7 @@ The audit queried specific tables in each resource, each for a stated purpose. [
 
 ### Deliverables and recommended fixes
 
-The primary deliverable is knowledge/, a 15-file Open-Knowledge-Format directory with one topic per file, full cross-links, and provenance, tenant, currency and authority frontmatter. [src: nmdc_context_audit] Its entry points are knowledge/README.md (index), knowledge/nmdc-label-is-overloaded.md (the thesis) and knowledge/nmdc-choosing-the-right-resource.md (a goal-to-resource decision guide). [src: nmdc_context_audit] The README is an index/map with a one-glance summary table, and the thesis file presents 3 tenants × 6 provenance classes. [src: nmdc_context_audit] The decision guide maps goals to resources. [src: nmdc_context_audit]
+The primary deliverable is knowledge/, a 15-file Open-Knowledge-Format directory with one topic per file, full cross-links, and provenance, tenant, currency and authority frontmatter. Its entry points are knowledge/README.md (index), knowledge/nmdc-label-is-overloaded.md (the thesis) and knowledge/nmdc-choosing-the-right-resource.md (a goal-to-resource decision guide). The README is an index/map with a one-glance summary table, and the thesis file presents 3 tenants × 6 provenance classes. The decision guide maps goals to resources. [src: nmdc_context_audit]
 
 Other knowledge files cover the following topics:
 - The NMDC program versus the nmdc tenant [src: nmdc_context_audit] and the four nmdc.* databases. [src: nmdc_context_audit]
@@ -86,7 +86,7 @@ Other knowledge files cover the following topics:
 - Scale and snapshot ages [src: nmdc_context_audit], and flattening, harmonization and embeddings added in the KBase Data Lakehouse. [src: nmdc_context_audit]
 - Aliases, tests, phantom and broken databases [src: nmdc_context_audit], and a prior-project reuse map. [src: nmdc_context_audit]
 
-Data outputs: data/nmdc_landscape.csv classifies each real resource by provenance, scale, currency and authority. [src: nmdc_context_audit] It has 7 rows covering per-resource provenance class, signature-table row count, currency and authority. [src: nmdc_context_audit] data/nmdc_naming_cruft.csv has 5 rows on aliases, test databases, phantom databases and broken NMDC-named databases. [src: nmdc_context_audit] data/provenance_probe.md holds the raw DESCRIBE, count and snapshot probe output. [src: nmdc_context_audit] The notebook 00_nmdc_landscape.ipynb enumerates every NMDC-named database, classifies provenance, counts rows using Iceberg, measures currency and renders figures. [src: nmdc_context_audit]
+Data outputs: data/nmdc_landscape.csv classifies each real resource by provenance, scale, currency and authority. It has 7 rows covering per-resource provenance class, signature-table row count, currency and authority. data/nmdc_naming_cruft.csv has 5 rows on aliases, test databases, phantom databases and broken NMDC-named databases. data/provenance_probe.md holds the raw DESCRIBE, count and snapshot probe output. The notebook 00_nmdc_landscape.ipynb enumerates every NMDC-named database, classifies provenance, counts rows using Iceberg, measures currency and renders figures. [src: nmdc_context_audit]
 
 The report recommends five fixes and does not apply them. [src: nmdc_context_audit]
 1. Repair the schema entry point: docs/schema.md:16 links to the nonexistent docs/schemas/nmdc.md. Creating or repointing it is the highest-value documentation fix. [src: nmdc_context_audit]

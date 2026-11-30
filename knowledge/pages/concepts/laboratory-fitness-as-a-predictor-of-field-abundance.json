@@ -1,59 +1,58 @@
 {
  "sections": {
-  "further-limits": {
-   "claims": {
-    "lab_field_ecology:n33": "edit",
-    "lab_field_ecology:n34": "edit",
-    "lab_field_ecology:n44": "edit",
-    "lab_field_ecology:n47": "edit",
-    "lab_field_ecology:n73": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
   "lead": {
    "claims": {
     "lab_field_ecology:n19": "edit",
     "lab_field_ecology:n20": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "proposed-next-steps-in-the-report": {
+  "limits-of-the-test-and-proposed-fixes": {
    "claims": {
+    "amr_fitness_cost:n103": "edit",
+    "conservation_fitness_synthesis:n30": "edit",
+    "enigma_sso_asv_ecology:n207": "edit",
+    "lab_field_ecology:n44": "edit",
+    "lab_field_ecology:n47": "edit",
     "lab_field_ecology:n68": "edit",
-    "lab_field_ecology:n70": "edit"
+    "lab_field_ecology:n70": "edit",
+    "lab_field_ecology:n73": "edit",
+    "metabolic_capability_dependency:n101": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "relation-to-the-bacdive-analysis": {
+  "supporting-evidence-from-other-designs": {
    "claims": {
-    "bacdive_metal_validation:n51": "edit",
-    "bacdive_metal_validation:n52": "edit"
+    "bacdive_phenotype_metal_tolerance:n69": "edit",
+    "bacdive_phenotype_metal_tolerance:n92": "edit",
+    "comprehensive_metal_ecology:n486": "edit",
+    "functional_dark_matter:n434": "edit",
+    "functional_dark_matter:n550": "edit",
+    "functional_dark_matter:n578": "edit",
+    "functional_dark_matter:n83": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "the-oak-ridge-test": {
    "claims": {
     "bacdive_metal_validation:n50": "edit",
+    "bacdive_metal_validation:n51": "edit",
+    "bacdive_metal_validation:n52": "edit",
     "lab_field_ecology:n18": "edit",
     "lab_field_ecology:n19": "edit",
     "lab_field_ecology:n20": "edit",
@@ -62,24 +61,26 @@
     "lab_field_ecology:n46": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "why-lab-fitness-may-not-transfer": {
+  "why-lab-and-field-may-diverge": {
    "claims": {
     "lab_field_ecology:n27": "edit",
     "lab_field_ecology:n28": "edit",
     "lab_field_ecology:n29": "edit",
+    "lab_field_ecology:n33": "edit",
+    "lab_field_ecology:n34": "edit",
     "lab_field_ecology:n36": "edit",
     "lab_field_ecology:n42": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

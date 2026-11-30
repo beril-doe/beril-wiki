@@ -1,66 +1,71 @@
 {
  "sections": {
-  "effect-on-detected-effect-size": {
+  "binary-flag-versus-carrier-weighted-rate": {
    "claims": {
     "gene_copy_number_variation:n30": "edit",
     "gene_copy_number_variation:n31": "edit",
+    "gene_copy_number_variation:n32": "edit",
     "gene_copy_number_variation:n40": "edit",
     "gene_copy_number_variation:n41": "edit",
     "gene_copy_number_variation:n42": "edit",
+    "gene_copy_number_variation:n77": "edit",
     "gene_copy_number_variation:n78": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "generalisation": {
+   "claims": {
+    "gene_copy_number_variation:n34": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "lead": {
    "claims": {
     "gene_copy_number_variation:n30": "edit",
-    "gene_copy_number_variation:n31": "edit",
-    "gene_copy_number_variation:n34": "edit"
+    "gene_copy_number_variation:n31": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "metric-definitions": {
+  "related-lessons-on-metric-choice": {
    "claims": {
-    "gene_copy_number_variation:n30": "edit",
-    "gene_copy_number_variation:n32": "edit",
-    "gene_copy_number_variation:n77": "edit"
+    "adp1_triple_essentiality:n157": "edit",
+    "bacillota_b_subsurface_accessory:n65": "edit",
+    "bacillota_b_subsurface_accessory:n66": "edit",
+    "gene_function_ecological_agora:n478": "edit",
+    "genotype_to_phenotype_enigma:n297": "edit",
+    "ibd_phage_targeting:n159": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "proposed-general-rule": {
-   "claims": {
-    "gene_copy_number_variation:n34": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "why-the-binary-flag-fails": {
    "claims": {
-    "gene_copy_number_variation:n33": "edit"
+    "gene_copy_number_variation:n33": "edit",
+    "gene_copy_number_variation:n77": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

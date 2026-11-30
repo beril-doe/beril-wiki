@@ -37,13 +37,13 @@ The Metal Fitness Atlas (also called the Metal Atlas, or the metal tolerance sco
 
 Two reports interpret isolation-environment results as validating the prediction method. One says heavy metal contamination isolates score d=+1.0 above the environmental baseline. [src: bacdive_metal_validation] Another says the genome-based method is validated against real-world isolation ecology. [src: discoveries] See [[concepts/isolation-environment-validation-of-genome-predicted-metal-tolerance]].
 
-In a BacDive phenotype analysis, n_metal_clusters is the number of metal resistance gene clusters. Adding it lifts the full model to R² = 0.63, and the report concludes that the genome-encoded repertoire is the true predictor. [src: bacdive_phenotype_metal_tolerance] Gene count explains more variance than all phenotype features combined and substantially more than taxonomy alone. [src: bacdive_phenotype_metal_tolerance] It contributes most of the improvement over taxonomy (delta R² = +0.28). [src: bacdive_phenotype_metal_tolerance] The analysis covered 5,647 species and 10 phenotype features. [src: bacdive_phenotype_metal_tolerance] It drew on [[entities/kbase-ke-pangenome]] scores for 27,702 species. [src: bacdive_phenotype_metal_tolerance]
+In a BacDive phenotype analysis, n_metal_clusters is the number of metal resistance gene clusters. Adding it lifts the full model to R² = 0.63, and the report concludes that the genome-encoded repertoire is the true predictor. Gene count explains more variance than all phenotype features combined and substantially more than taxonomy alone. It contributes most of the improvement over taxonomy (delta R² = +0.28). The analysis covered 5,647 species and 10 phenotype features. It drew on [[entities/kbase-ke-pangenome]] scores for 27,702 species. [src: bacdive_phenotype_metal_tolerance]
 
 The caveat is that the scores are predictions. The phenotype associations are therefore phenotype-to-genome, not phenotype-to-phenotype, although partial correlations control for n_metal_clusters. [src: bacdive_phenotype_metal_tolerance] A separate project's BacDive validation at Fitness Browser organism scale (n = 26) lacks the power of the atlas at pangenome scale (42K strains). [src: metal_cross_resistance]
 
 ## Robustness to shared-stress confounding
 
-Shared osmotic-stress machinery could in principle inflate the atlas's core enrichment, because those genes are core. [src: counter_ion_effects] A correction removing about 40% shared-stress genes did not remove the enrichment. [src: counter_ion_effects] The report concludes that the result is not an artifact of shared stress overlap. [src: counter_ion_effects, discoveries] See [[concepts/metal-tolerance-determinants-and-shared-stress-confounding]].
+Shared osmotic-stress machinery could in principle inflate the atlas's core enrichment, because those genes are core. A correction removing about 40% shared-stress genes did not remove the enrichment. [src: counter_ion_effects] The report concludes that the result is not an artifact of shared stress overlap. [src: counter_ion_effects, discoveries] See [[concepts/metal-tolerance-determinants-and-shared-stress-confounding]].
 
 A second report reaches the same conclusion by removing all pleiotropic genes. It argues the 87.4% core finding was not inflated by general stress genes, because the remaining metal-specific set is 88% core. [src: metal_specificity]
 
@@ -57,17 +57,17 @@ A second report reaches the same conclusion by removing all pleiotropic genes. I
 
 ## Metal specificity of atlas genes
 
-Across 24 organisms, 4,177 (55%) of 7,609 metal-important gene records were sick under metal stress. Their sick rate was under 5% across 5,945 non-metal experiments. [src: discoveries] A further 38% were general sick [src: discoveries] and 7% were metal+stress. [src: discoveries] The report concludes that most atlas genes are genuine metal tolerance determinants. [src: discoveries] See [[concepts/metal-specific-versus-pleiotropic-stress-gene-classification]].
+Across 24 organisms, 4,177 (55%) of 7,609 metal-important gene records were sick under metal stress. Their sick rate was under 5% across 5,945 non-metal experiments. A further 38% were general sick and 7% were metal+stress. The report concludes that most atlas genes are genuine metal tolerance determinants. [src: discoveries] See [[concepts/metal-specific-versus-pleiotropic-stress-gene-classification]].
 
-Metal-specific genes were 84.8% core (pooled), against 90.2% for general sick genes (Cochran-Mantel-Haenszel p=0.011). [src: discoveries] Both categories exceed the 79.8% baseline. [src: discoveries] This partially supports the atlas's two-tier model, in which general stress response is more core than specialized metal resistance, though both are mostly core. [src: discoveries] The metal specificity report states the same: general stress is more core than specific resistance as hypothesized, but the effect is modest, both tiers are strongly core-enriched, and the accessory genome contributes only a small fraction. [src: metal_specificity] The report concludes that the accessory genome contributes only modestly to metal resistance machinery. [src: discoveries]
+Metal-specific genes were 84.8% core (pooled), against 90.2% for general sick genes (Cochran-Mantel-Haenszel p=0.011). Both categories exceed the 79.8% baseline. This partially supports the atlas's two-tier model, in which general stress response is more core than specialized metal resistance, though both are mostly core. [src: discoveries] The metal specificity report states the same: general stress is more core than specific resistance as hypothesized, but the effect is modest, both tiers are strongly core-enriched, and the accessory genome contributes only a small fraction. [src: metal_specificity] The report concludes that the accessory genome contributes only modestly to metal resistance machinery. [src: discoveries]
 
 Among novel candidates, three stand out as metal-specific [src: discoveries]:
 - UCP030820/OG01015: oxidoreductase, 67% metal-specific, 7 metals. [src: discoveries]
 - YebC/OG01383: transcriptional regulator/translation factor, 58%, 6 metals, 11 organisms. [src: discoveries] See [[entities/yebc]].
 - DUF1043-YhcB/OG03264: cell division protein, 50%, 5 metals. [src: discoveries]
 
-YfdZ (15%) and the Mla/Yrb system (0-25%) are pleiotropic. [src: discoveries] DUF39 has 0% metal-specificity and sick rate 0.64 despite spanning 8 metals. [src: discoveries]
+YfdZ (15%) and the Mla/Yrb system (0-25%) are pleiotropic. DUF39 has 0% metal-specificity and sick rate 0.64 despite spanning 8 metals. [src: discoveries]
 
 ## Proposed extension
 
-A cross-resistance report proposes applying the atlas's KEGG/PFAM mapping to cross-resistance gene signatures across 27K species. It would then validate the predictions against BacDive polymetallic isolation environments. [src: metal_cross_resistance] It says a proper H3 test needs this. [src: metal_cross_resistance]
+A cross-resistance report proposes applying the atlas's KEGG/PFAM mapping to cross-resistance gene signatures across 27K species. It would then validate the predictions against BacDive polymetallic isolation environments. It says a proper H3 test needs this. [src: metal_cross_resistance]

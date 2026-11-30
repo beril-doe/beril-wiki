@@ -21,7 +21,7 @@ GTDB (Genome Taxonomy Database, release r214; also GTDB r214, GTDB-r214) is the 
 
 ## Differences from LPSN/DSMZ names
 
-Matching BacDive strains to GTDB species was lossy. Exact species-name agreement linked 33,535 strains (34.5%). [src: bacdive_metal_validation] Removing GTDB suffixes linked 8,692 more (8.9%), for example BacDive "Pseudomonas fluorescens" to GTDB "Pseudomonas fluorescens A". [src: bacdive_metal_validation] That left 55,107 strains (56.6%) with no GTDB species. [src: bacdive_metal_validation] The report attributes this mainly to GTDB using different species boundaries than LPSN/DSMZ. [src: bacdive_metal_validation] See [[concepts/linking-isolate-and-strain-records-to-reference-genome-databases]] and [[concepts/taxonomic-synonymy-and-strain-name-collisions-in-cross-database-matching]].
+Matching BacDive strains to GTDB species was lossy. Exact species-name agreement linked 33,535 strains (34.5%). Removing GTDB suffixes linked 8,692 more (8.9%), for example BacDive "Pseudomonas fluorescens" to GTDB "Pseudomonas fluorescens A". That left 55,107 strains (56.6%) with no GTDB species. The report attributes this mainly to GTDB using different species boundaries than LPSN/DSMZ. [src: bacdive_metal_validation] See [[concepts/linking-isolate-and-strain-records-to-reference-genome-databases]] and [[concepts/taxonomic-synonymy-and-strain-name-collisions-in-cross-database-matching]].
 
 ## Taxonomy bridges
 
@@ -45,7 +45,7 @@ Matching BacDive strains to GTDB species was lossy. Exact species-name agreement
 
 ## Reference-database bias
 
-In NEON soil MAG records (MQ+HQ), the fraction with no GTDB genus call was 7.6% at pH < 4.5 (396 records) and 37.0% at pH > 6.5 (1,107 records). [src: neon_mag_functional_discovery] The report proposes culture-mining bias in GTDB as the most parsimonious explanation. It argues that acid-tolerant and peat-soil groups such as Acidobacteriota and Verrucomicrobia have mature species-level representation. [src: neon_mag_functional_discovery] Without independent ground truth, the result fits either true biological novelty or a GTDB coverage gap in alkaline soils. The report favors the coverage gap. [src: neon_mag_functional_discovery] See [[concepts/lineage-novelty-and-reference-database-culture-bias-across-environmental-gradients]].
+In NEON soil MAG records (MQ+HQ), the fraction with no GTDB genus call was 7.6% at pH < 4.5 (396 records) and 37.0% at pH > 6.5 (1,107 records). The report proposes culture-mining bias in GTDB as the most parsimonious explanation. It argues that acid-tolerant and peat-soil groups such as Acidobacteriota and Verrucomicrobia have mature species-level representation. Without independent ground truth, the result fits either true biological novelty or a GTDB coverage gap in alkaline soils. The report favors the coverage gap. [src: neon_mag_functional_discovery] See [[concepts/lineage-novelty-and-reference-database-culture-bias-across-environmental-gradients]].
 
 ## Open Directions
 

@@ -15,9 +15,9 @@ Uranium (U) is a field contaminant at Oak Ridge and the central ENIGMA contamina
 
 ## Conservation of uranium-response genes
 
-DvH sulfate reduction, lactate/formate/pyruvate utilization, and uranium, mercury and nitrate stress-response genes are described as deeply conserved. [src: field_vs_lab_fitness] The report hypothesizes that metal-specific efflux pumps and metal-binding proteins are accessory traits. It suggests that the uranium and mercury responses instead involve core pathways such as DNA repair and sulfate reduction. [src: field_vs_lab_fitness]
+DvH sulfate reduction, lactate/formate/pyruvate utilization, and uranium, mercury and nitrate stress-response genes are described as deeply conserved. The report hypothesizes that metal-specific efflux pumps and metal-binding proteins are accessory traits. It suggests that the uranium and mercury responses instead involve core pathways such as DNA repair and sulfate reduction. [src: field_vs_lab_fitness]
 
-The atlas gives a weaker picture. Uranium (toxic) has 178 important genes, core fraction 0.685, delta +0.035, OR 1.18 and p = 3.4e-01. [src: metal_fitness_atlas] Uranium shows no significant core enrichment, likely because only 2 organisms cover it. [src: metal_fitness_atlas] The 2 organisms are DvH and psRCH2. [src: metal_fitness_atlas] More organisms would show whether uranium fitness genes are truly neutral or the test was underpowered. That question is unresolved. [src: metal_fitness_atlas] See [[concepts/core-genome-enrichment-of-metal-stress-fitness-genes]] and [[concepts/metal-coverage-gaps-and-proposed-validation-experiments]].
+The atlas gives a weaker picture. Uranium (toxic) has 178 important genes, core fraction 0.685, delta +0.035, OR 1.18 and p = 3.4e-01. Uranium shows no significant core enrichment, likely because only 2 organisms cover it. The 2 organisms are DvH and psRCH2. More organisms would show whether uranium fitness genes are truly neutral or the test was underpowered. That question is unresolved. [src: metal_fitness_atlas] See [[concepts/core-genome-enrichment-of-metal-stress-fitness-genes]] and [[concepts/metal-coverage-gaps-and-proposed-validation-experiments]].
 
 ## Specificity, counter-ion and cross-resistance
 
@@ -28,7 +28,7 @@ The atlas gives a weaker picture. Uranium (toxic) has 178 important genes, core 
 
 ## Field associations at Oak Ridge
 
-Oak Ridge sites split at the median uranium concentration showed distinct community compositions. [src: lab_field_ecology] After BH-FDR (Benjamini-Hochberg false discovery rate) correction, 5 Fitness Browser genera correlated significantly with uranium. [src: lab_field_ecology] The report calls its hypothesis H2 partially supported, since 5 of 11 tested genera were significant and the pattern is consistent with geochemistry shaping community structure. [src: lab_field_ecology] See [[concepts/geochemical-and-contamination-plume-control-of-subsurface-community-structure]].
+Oak Ridge sites split at the median uranium concentration showed distinct community compositions. After BH-FDR (Benjamini-Hochberg false discovery rate) correction, 5 Fitness Browser genera correlated significantly with uranium. The report calls its hypothesis H2 partially supported, since 5 of 11 tested genera were significant and the pattern is consistent with geochemistry shaping community structure. [src: lab_field_ecology] See [[concepts/geochemical-and-contamination-plume-control-of-subsurface-community-structure]].
 
 | Genus | Spearman rho | p | FDR q | Direction |
 |---|---|---|---|---|

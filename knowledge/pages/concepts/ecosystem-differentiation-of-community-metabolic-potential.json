@@ -1,23 +1,53 @@
 {
  "sections": {
-  "amino-acid-pathways-across-ecosystems": {
+  "caveats": {
    "claims": {
-    "discoveries:n532": "edit",
-    "nmdc_community_metabolic_ecology:n12": "edit",
-    "nmdc_community_metabolic_ecology:n13": "edit",
-    "nmdc_community_metabolic_ecology:n14": "edit",
-    "nmdc_community_metabolic_ecology:n15": "edit",
-    "nmdc_community_metabolic_ecology:n16": "edit",
-    "nmdc_community_metabolic_ecology:n80": "edit"
+    "discoveries:n533": "edit",
+    "enigma_carbon_census_1:n90": "edit",
+    "essential_metabolome:n52": "edit",
+    "euk_in_prok_correlates:n13": "edit",
+    "nmdc_community_metabolic_ecology:n151": "edit",
+    "nmdc_community_metabolic_ecology:n152": "edit",
+    "pathway_capability_dependency:n0": "edit",
+    "pgp_pangenome_ecology:n95": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "cohort-and-pca-structure": {
+  "corroboration-from-other-datasets": {
+   "claims": {
+    "cazyme_pangenome_ecology:n84": "edit",
+    "neon_mag_functional_discovery:n24": "edit",
+    "neon_mag_functional_discovery:n27": "edit",
+    "pseudomonas_carbon_ecology:n69": "edit",
+    "pseudomonas_carbon_ecology:n70": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "discoveries:n529": "edit",
+    "nmdc_community_metabolic_ecology:n7": "edit",
+    "nmdc_community_metabolic_ecology:n78": "edit",
+    "pathway_capability_dependency:n0": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "soil-versus-freshwater-separation-in-nmdc": {
    "claims": {
     "discoveries:n529": "edit",
     "nmdc_community_metabolic_ecology:n21": "edit",
@@ -26,42 +56,14 @@
     "nmdc_community_metabolic_ecology:n56": "edit",
     "nmdc_community_metabolic_ecology:n6": "edit",
     "nmdc_community_metabolic_ecology:n7": "edit",
-    "nmdc_community_metabolic_ecology:n8": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "interpretation-and-limits": {
-   "claims": {
-    "discoveries:n533": "edit",
-    "nmdc_community_metabolic_ecology:n151": "edit",
-    "nmdc_community_metabolic_ecology:n152": "edit",
-    "nmdc_community_metabolic_ecology:n21": "edit",
     "nmdc_community_metabolic_ecology:n77": "edit",
-    "nmdc_community_metabolic_ecology:n82": "edit",
+    "nmdc_community_metabolic_ecology:n8": "edit",
     "nmdc_community_metabolic_ecology:n88": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "lead": {
-   "claims": {
-    "discoveries:n529": "edit",
-    "nmdc_community_metabolic_ecology:n6": "edit",
-    "nmdc_community_metabolic_ecology:n7": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -69,7 +71,13 @@
    "claims": {
     "discoveries:n530": "edit",
     "discoveries:n531": "edit",
+    "discoveries:n532": "edit",
     "nmdc_community_metabolic_ecology:n10": "edit",
+    "nmdc_community_metabolic_ecology:n12": "edit",
+    "nmdc_community_metabolic_ecology:n13": "edit",
+    "nmdc_community_metabolic_ecology:n14": "edit",
+    "nmdc_community_metabolic_ecology:n15": "edit",
+    "nmdc_community_metabolic_ecology:n16": "edit",
     "nmdc_community_metabolic_ecology:n57": "edit",
     "nmdc_community_metabolic_ecology:n58": "edit",
     "nmdc_community_metabolic_ecology:n59": "edit",
@@ -78,12 +86,14 @@
     "nmdc_community_metabolic_ecology:n62": "edit",
     "nmdc_community_metabolic_ecology:n78": "edit",
     "nmdc_community_metabolic_ecology:n79": "edit",
+    "nmdc_community_metabolic_ecology:n80": "edit",
+    "nmdc_community_metabolic_ecology:n82": "edit",
     "nmdc_community_metabolic_ecology:n9": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

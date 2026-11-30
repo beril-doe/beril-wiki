@@ -1,11 +1,11 @@
 ---
 type: "Concept"
 description: "Whether metabolites an organism releases (exometabolomics) are also ones it or its species can catabolize, including overflow and cross-feeding interpretations; stops at community-level modelling."
-sources: ["summaries/fw300_metabolic_consistency__REPORT.md", "summaries/webofmicrobes_explorer__REPORT.md"]
+sources: ["summaries/fw300_metabolic_consistency__REPORT.md", "summaries/genotype_to_phenotype_enigma__REPORT.md", "summaries/ibd_phage_targeting__REPORT.md", "summaries/neon_mag_functional_discovery__REPORT.md", "summaries/webofmicrobes_explorer__REPORT.md"]
 ---
 # Metabolite production versus utilization discordance
 
-This page covers whether metabolites an organism releases, as seen by exometabolomics, are also ones it or its species can catabolize. The evidence is one organism, Pseudomonas FW300-N2E3, where tryptophan is the single high-confidence discordance. [src: fw300_metabolic_consistency] The cross-feeding reading is an interpretation, not a tested result. [src: fw300_metabolic_consistency] See [[entities/pseudomonas-fluorescens-fw300-n2e3]] and [[entities/web-of-microbes]].
+Metabolites an organism releases are not always ones it or its species can use as food. The main evidence is one organism, [[entities/pseudomonas-fluorescens-fw300-n2e3]] (Pseudomonas FW300-N2E3), whose exometabolome in Web of Microbes (WoM) was compared with species-level BacDive growth data. Tryptophan is the one robust discordance. The cross-feeding reading is an interpretation, not a tested result. [src: fw300_metabolic_consistency]
 
 ## Literature Context
 
@@ -21,37 +21,52 @@ Overall, the corpus extends no established result here. The AgNP study offers on
 
 ## Production and utilization test different capabilities
 
-The report treats production (exometabolomics) and utilization (BacDive growth assays) as fundamentally different capabilities. [src: fw300_metabolic_consistency] A bacterium can release a metabolite by overflow metabolism, biosynthetic byproduct release, or active secretion for ecological purposes without being able to catabolize it for energy. [src: fw300_metabolic_consistency]
+The FW300-N2E3 report treats exometabolomic production and BacDive growth-assay utilization as fundamentally different capabilities. A bacterium can release a metabolite through overflow metabolism, biosynthetic byproduct release, or active secretion for ecological purposes without being able to catabolize it for energy. Four metabolites showed WoM production but BacDive non-utilization, and their reliability varied dramatically. Only tryptophan reaches high confidence for a genuine discordance. [src: fw300_metabolic_consistency]
 
-## The tryptophan case
+## Tryptophan: the robust case
 
-Tryptophan is the most robust discordance in the FW300-N2E3 dataset. The organism produces it and grows on it as a sole carbon source, but the species as a whole cannot catabolize it. [src: fw300_metabolic_consistency]
+FW300-N2E3 increases tryptophan in its exometabolome (WoM action = I). It has 231 genes with significant fitness when grown on tryptophan in the Fitness Browser (FB). GapMind predicts a complete tryptophan biosynthesis pathway. Yet 0 of 50 *P. fluorescens* strains in BacDive use tryptophan as a carbon source (high confidence, per-strain consensus). The report calls this the most robust discordance in the dataset: the organism produces tryptophan and grows on it as a sole carbon source, but the species as a whole cannot catabolize it. The comparison table lists tryptophan as Increased, 0+/50-, High confidence (n=50), a robust overflow/cross-feeding signal. [src: fw300_metabolic_consistency]
 
-- FW300-N2E3 increases tryptophan in its Web of Microbes (WoM) exometabolome (action = I). [src: fw300_metabolic_consistency]
-- It has 231 genes with significant fitness when grown on tryptophan in the Fitness Browser (FB). [src: fw300_metabolic_consistency]
-- GapMind predicts a complete tryptophan biosynthesis pathway. [src: fw300_metabolic_consistency]
-- In BacDive, 0 of 50 Pseudomonas fluorescens strains use tryptophan as a carbon source (high confidence, n=50, pct_positive=0.0, per-strain consensus). [src: fw300_metabolic_consistency]
+The report reads this as overflow metabolism serving a cross-feeding or signaling function, not a catabolic one. It proposes a tryptophan overflow hypothesis resting on four databases: production (WoM), genetic importance (FB), biosynthetic completeness (GapMind) and species-level non-utilizability (BacDive). It suggests the 231 fitness genes reflect regulatory and transport machinery rather than simple catabolism. [src: fw300_metabolic_consistency] This is a hypothesis from one organism. See [[entities/tryptophan]] and [[concepts/reliability-of-species-level-bacdive-consensus-phenotypes]].
 
-The report calls this a tryptophan overflow hypothesis, supported by four independent databases. [src: fw300_metabolic_consistency] The pattern is consistent with overflow serving a cross-feeding or signaling function rather than a catabolic one. [src: fw300_metabolic_consistency] The report reads tryptophan secretion by a prototroph that cannot re-assimilate it as a hallmark of cross-feeding potential for auxotrophic community members. [src: fw300_metabolic_consistency] It also suggests that the 231 fitness genes reflect complex regulatory and transport machinery rather than simple catabolism. [src: fw300_metabolic_consistency] The report cites literature as consistent with this reading:
+### Cross-feeding context
 
-- Ramoneda et al. (2023) found tryptophan auxotrophy particularly common across thousands of genomes. [src: fw300_metabolic_consistency]
-- Yousif et al. (2025) found common obligate cross-feeding in soil communities, with amino acids as key currency. [src: fw300_metabolic_consistency]
+The report calls tryptophan secretion by a prototroph that cannot re-assimilate it a hallmark of cross-feeding potential for auxotrophic community members. [src: fw300_metabolic_consistency] It cites literature to support this:
 - Fritts et al. (2021) reviewed extracellular metabolism as a driver of cross-feeding. [src: fw300_metabolic_consistency]
-- Sibanyoni et al. (2025) documented amino acid cross-feeding between Priestia megaterium and P. fluorescens in the rhizosphere. [src: fw300_metabolic_consistency]
+- Sibanyoni et al. (2025) documented amino acid cross-feeding between Priestia megaterium and *P. fluorescens* in the rhizosphere. [src: fw300_metabolic_consistency]
+- Ramoneda et al. (2023) found tryptophan auxotrophy particularly common, creating niches for tryptophan-producing prototrophs. [src: fw300_metabolic_consistency]
+- Yousif et al. (2025) found obligate cross-feeding common in soil communities, with amino acids as key currency. [src: fw300_metabolic_consistency]
 
-## Reliability varies across metabolites
+See also [[concepts/black-queen-dynamics-in-amino-acid-biosynthesis]].
 
-Four metabolites showed WoM production but BacDive non-utilization, and their reliability differed dramatically. [src: fw300_metabolic_consistency] Only tryptophan reaches high confidence for a genuine discordance. [src: fw300_metabolic_consistency] Tryptophan had BacDive counts 0+/50- (high confidence, n=50) and was read as a robust overflow or cross-feeding signal. [src: fw300_metabolic_consistency] Trehalose was Increased with BacDive counts 1+/5- (moderate confidence, n=6) and was read as strain-variable and likely an osmoprotectant. [src: fw300_metabolic_consistency] The report reads trehalose production with 1/6 BacDive strains positive as likely reflecting its osmoprotectant role in Pseudomonads. [src: fw300_metabolic_consistency] It cites Wang et al. (2020) on upregulated trehalose synthesis under osmotic stress in Pseudomonas protegens [src: fw300_metabolic_consistency] and Harty et al. (2019) on ethanol-stimulated trehalose production in Pseudomonas aeruginosa. [src: fw300_metabolic_consistency] The report hypothesizes that trehalose secretion on R2A medium may be constitutive stress protection rather than overflow. [src: fw300_metabolic_consistency]
+## Trehalose: a weaker, differently explained case
 
-## Limits of the data and proposed tests
+Trehalose was Increased in WoM but had BacDive counts 1+/5-, only Moderate confidence (n=6). The report calls it strain-variable and likely an osmoprotectant, not catabolic. It links low catabolism (1/6 strains positive) to trehalose's documented osmoprotectant role in Pseudomonads. It cites Wang et al. (2020), who showed upregulated trehalose synthesis under osmotic stress in Pseudomonas protegens, and Harty et al. (2019), who showed ethanol-stimulated trehalose production in Pseudomonas aeruginosa. The report hypothesizes that secretion on R2A medium may reflect constitutive stress protection rather than overflow. [src: fw300_metabolic_consistency] See [[entities/trehalose]].
 
-The 2018 WoM snapshot has no consumption ("Decreased") action for any organism. All 742 D observations belong to the control. [src: webofmicrobes_explorer] It records production but not consumption, so it cannot test whether consumed metabolites predict gene essentiality. [src: webofmicrobes_explorer]
+## Other reports: limits and a null result
 
-The report proposes four follow-ups. It would map FW300-N2E3 tryptophan fitness genes to GapMind pathway steps to tell biosynthetic, catabolic and regulatory roles apart, which would separate overflow from active catabolism. [src: fw300_metabolic_consistency] It would repeat the analysis in other ENIGMA isolates, such as Pseudomonas stutzeri RCH2, to test whether the pattern is species-specific. [src: fw300_metabolic_consistency] It would compare WoM profiles across growth media to find constitutive versus medium-dependent metabolites. [src: fw300_metabolic_consistency] It would use the tryptophan finding to parameterize a community model of cross-feeding with tryptophan auxotrophs in Oak Ridge groundwater. [src: fw300_metabolic_consistency]
+Growth-predictive KEGG orthologs (KOs) and metabolite-production KOs are different feature sets (ρ ≈ 0.04) in the revised H5 of genotype_to_phenotype_enigma. [src: genotype_to_phenotype_enigma]
+
+In the IBD phage-targeting work, an NB07c cross-feeding hypothesis was not supported by paired sample-level metabolite-metagenomic data (NB09c). NB07c had deferred separating cross-feeding from shared-environment co-occurrence to that test. The report concludes that such paired data can disambiguate the two. The paired substrate-product signature is a species × metabolite correlation, not a Crohn's disease (CD)-versus-control aggregate differential abundance. The same report still proposes a metabolic-partner interpretation in which pathobiont-produced substrates support butyrate-producing commensals, and reads *Anaerostipes caccae* coupling as consistent with cross-feeding on pathobiont-released substrates. [src: ibd_phage_targeting] See [[concepts/pathobiont-co-occurrence-modules-versus-cross-feeding-with-commensals]].
+
+A related asymmetry appears in neon_mag_functional_discovery. Palsa-peat Acidobacteriota cannot initiate limonene catabolism and can only process downstream ring-opened intermediates supplied by other community members or plant-litter lactones. [src: neon_mag_functional_discovery]
+
+## Tensions
+
+- The WoM snapshot used here records no consumption action for any organism; all 742 D observations belong to the control. [src: webofmicrobes_explorer] It records production but not consumption, so production cannot be tested against the same organism's consumption. [src: webofmicrobes_explorer] See [[concepts/production-versus-consumption-coverage-in-exometabolomic-databases]].
+- The CD cross-feeding hypothesis was not supported by paired data, [src: ibd_phage_targeting] while the same report proposes cross-feeding interpretations. [src: ibd_phage_targeting]
+
+## Proposed tests in the FW300-N2E3 report
+
+The report proposes four follow-ups:
+- Map fitness-important genes to GapMind pathway steps (NB04) to see whether tryptophan fitness genes are biosynthetic, catabolic or regulatory, which would separate overflow from active catabolism. [src: fw300_metabolic_consistency]
+- Repeat the analysis in other ENIGMA isolates with WoM and FB data, such as Pseudomonas stutzeri RCH2, to test whether the pattern is species-specific or general. [src: fw300_metabolic_consistency]
+- Compare WoM profiles across growth media to find which metabolites are constitutively produced and which are medium-dependent. [src: fw300_metabolic_consistency]
+- Use the tryptophan overflow finding to parameterize a community metabolic model of cross-feeding between FW300-N2E3 and known tryptophan auxotrophs in the Oak Ridge groundwater community. [src: fw300_metabolic_consistency]
 
 ## Open Directions
 
-- Classify the 231 tryptophan fitness genes by GapMind pathway step, to separate overflow from active catabolism.
-- Repeat the WoM and FB comparison in Pseudomonas stutzeri RCH2 and other ENIGMA isolates, to test whether the pattern is general.
-- Compare WoM profiles of FW300-N2E3 across media, to test whether trehalose release is constitutive.
-- Parameterize a community model of tryptophan cross-feeding with known auxotrophs, to test the cross-feeding interpretation.
+- Run the GapMind step mapping (NB04) on the 231 tryptophan fitness genes to settle overflow versus active catabolism.
+- Repeat the WoM, FB and BacDive comparison for Pseudomonas stutzeri RCH2 to test generality.
+- Compare trehalose and tryptophan WoM profiles across media, including R2A, to separate constitutive from overflow production.
+- Test tryptophan cross-feeding with paired sample-level data, as NB09c did for the CD module, before community modelling.

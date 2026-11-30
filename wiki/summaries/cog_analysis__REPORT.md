@@ -44,11 +44,11 @@ These points are the report's interpretations, not separate measurements.
 - It states that all 8 predictions from the initial N. gonorrhoeae analysis were confirmed across 32 species. [src: cog_analysis]
 - It calls the result a fundamental organizing principle of bacterial pangenome structure. [src: cog_analysis]
 
-The report links the L result to Koonin & Wolf (2008) and Treangen & Rocha (2011), which it describes as showing HGT as the primary source of prokaryotic gene novelty. [src: cog_analysis] It links core enrichment in J and C to Charlesworth & Jensen (2022) and the minimal-genome literature. [src: cog_analysis] See [[concepts/horizontal-gene-transfer-and-mobile-elements-as-a-source-of-novel-and-dark-genes]] and [[concepts/core-versus-accessory-partitioning-of-gene-functions-and-trait-genes]].
+The report links the L result to Koonin & Wolf (2008) and Treangen & Rocha (2011), which it describes as showing HGT as the primary source of prokaryotic gene novelty. It links core enrichment in J and C to Charlesworth & Jensen (2022) and the minimal-genome literature. [src: cog_analysis] See [[concepts/horizontal-gene-transfer-and-mobile-elements-as-a-source-of-novel-and-dark-genes]] and [[concepts/core-versus-accessory-partitioning-of-gene-functions-and-trait-genes]].
 
 ## Data and Methods
 
-The analysis used the kbase_ke_pangenome tables gene_cluster, gene_genecluster_junction and eggnog_mapper_annotations. [src: cog_analysis] See [[entities/kbase-ke-pangenome]]. The report provides COG category proportions by gene class for 32 species. [src: cog_analysis]
+The analysis used the kbase_ke_pangenome tables gene_cluster, gene_genecluster_junction and eggnog_mapper_annotations. See [[entities/kbase-ke-pangenome]]. The report provides COG category proportions by gene class for 32 species. [src: cog_analysis]
 
 ## Caveats and Open Work
 

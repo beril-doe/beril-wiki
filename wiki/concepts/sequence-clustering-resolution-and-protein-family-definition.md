@@ -1,11 +1,11 @@
 ---
 type: "Concept"
 description: "How clustering thresholds (90/50/30% identity) shape the redundancy and family structure of a protein sequence collection, including the arbitrariness of cutoffs."
-sources: ["summaries/paperblast_explorer__REPORT.md"]
+sources: ["summaries/alphafold_msa_annotation__REPORT.md", "summaries/core_gene_tradeoffs__REPORT.md", "summaries/gene_function_ecological_agora__REPORT.md", "summaries/paperblast_explorer__REPORT.md"]
 ---
 # Sequence clustering resolution and protein family definition
 
-Clustering a protein collection at 90%, 50% and 30% identity gives three views of its redundancy and family structure. In the PaperBLAST collection, as analysed in the paperblast_explorer report, most clusters are singletons even at 30% identity. [src: paperblast_explorer] The 50% "protein family" cutoff is conventional, not a biological boundary. [src: paperblast_explorer] The evidence comes from one dataset and one clustering tool. See [[summaries/paperblast_explorer__REPORT]] for the full report.
+This page covers how clustering thresholds (90/50/30% identity) shape redundancy and family structure in a protein sequence collection. In PaperBLAST, counts of clusters fall from 628K at 90% to 215K at 30%. [src: paperblast_explorer] The cutoffs are conventional, and the unit of clustering changes what a result means. [src: paperblast_explorer, gene_function_ecological_agora] The counts come from one dataset. The cautions come from several reports.
 
 ## Literature Context
 
@@ -17,29 +17,36 @@ The corpus's caution that the 50% identity "protein family" cutoff is convention
 
 The corpus does not test the threshold-free approach described in [PMID 11391012](https://pubmed.ncbi.nlm.nih.gov/11391012/). Its open directions, which include re-clustering at intermediate thresholds and comparing 50% clusters with curated family databases, would address the arbitrariness problem that paper raises. They would extend it to a large, mostly singleton collection.
 
-## Cluster counts at three thresholds
+## Cluster counts across thresholds
 
-[[entities/mmseqs2|MMseqs2]] clustered 815,571 PaperBLAST protein sequences at three identity thresholds. [src: paperblast_explorer] The cluster count falls as the threshold loosens:
+MMseqs2 ([[entities/mmseqs2]]) clustered 815,571 PaperBLAST protein sequences at three identity thresholds. The report reads the 90% level as low strain-level redundancy, the 50% level as protein-family level, and the 30% level as superfamily level. [src: paperblast_explorer]
 
-| Identity | Clusters | Interpretation in the report | Cluster-size file rows |
+| Identity | Clusters | Report's reading | Singleton share |
 |---|---|---|---|
-| 90% | 628K (77%) | low strain-level redundancy [src: paperblast_explorer] | 628,441 [src: paperblast_explorer] |
-| 50% | 345K | protein family level [src: paperblast_explorer] | 344,981 [src: paperblast_explorer] |
-| 30% | 215K | superfamily level [src: paperblast_explorer] | 214,534 [src: paperblast_explorer] |
+| 90% | 628K (77%) [src: paperblast_explorer]; file has 628,441 rows [src: paperblast_explorer] | low strain-level redundancy [src: paperblast_explorer] | 83.3% [src: paperblast_explorer] |
+| 50% | 345K [src: paperblast_explorer]; file has 344,981 rows [src: paperblast_explorer] | protein family level [src: paperblast_explorer] | 67.5% [src: paperblast_explorer] |
+| 30% | 215K [src: paperblast_explorer]; file has 214,534 rows [src: paperblast_explorer] | superfamily level [src: paperblast_explorer] | 62.8% [src: paperblast_explorer] |
 
-## Singletons and large clusters
+At 90% identity most sequences are already non-redundant at the strain level. A majority of clusters are still singletons at 30%. [src: paperblast_explorer]
 
-Most clusters are singletons at every threshold, and the share falls only slowly as the threshold loosens. At 90% identity, 83.3% of clusters are singletons. The report reads this as most PaperBLAST sequences already being non-redundant at the strain level. [src: paperblast_explorer] At 50% identity 67.5% of clusters are singletons, and at 30% identity 62.8%. [src: paperblast_explorer]
+## Large clusters
 
-The largest 90% cluster is actin, with 212 members. [src: paperblast_explorer] The largest families at 50% identity are housekeeping proteins: HSP70/BiP with 650 members, GAPDH with 609, enolase with 552 and GroEL with 443. [src: paperblast_explorer] At 30% identity, cumulative capture curves show that a relatively small number of large superfamily clusters capture a substantial fraction of all sequences. The long tail of singleton families accounts for the remainder. [src: paperblast_explorer]
+The largest 90% cluster is actin, with 212 members. At 50% identity the largest families are housekeeping proteins: HSP70/BiP with 650 members, GAPDH with 609, enolase with 552 and GroEL with 443. At 30% identity, cumulative capture curves show that relatively few large superfamily clusters capture a substantial fraction of sequences. A long tail of singleton families accounts for the remainder. [src: paperblast_explorer]
 
-## Arbitrariness of cutoffs
+## Cutoffs are arbitrary
 
-The report cautions that the 50% identity cutoff for "protein family" is conventional. It does not match a universal biological boundary. [src: paperblast_explorer] The counts above are therefore descriptive of these thresholds, not of fixed family units. Related work on unstudied families is in [[concepts/unstudied-protein-families-and-the-literature-defined-dark-proteome]].
+The 50% cutoff for "protein family" is conventional. It does not match a universal biological boundary. [src: paperblast_explorer] Cutoffs can also miss real biology. The core_gene_tradeoffs report cautions that a 90% identity threshold for DIAMOND matching may miss rapidly evolving genes. [src: core_gene_tradeoffs] The alphafold_msa_annotation report notes a related limit: it looked up multiple sequence alignment (MSA) depth only for each gene cluster's representative. That ignores within-cluster diversity, so the representative may have higher or lower MSA depth than the typical member. [src: alphafold_msa_annotation]
+
+## Cluster unit versus family unit
+
+The gene_function_ecological_agora report shows that sequence-cluster resolution can fail to reproduce a family-level result. It did not reproduce Alm 2006 at sequence-cluster resolution. It calls this a negative result, not a methodology failure. Alm, Huang & Arkin (2006) counted distinct histidine kinase (HK) genes per genome at the HK family level. Each UniRef50 typically corresponds to a single HK protein variant, so it cannot aggregate to the family. The negative result rules out the simpler view that any sequence-cluster-level method will reproduce Alm 2006. [src: gene_function_ecological_agora]
+
+The same report separates its UniRef50-level falsification of carbohydrate-active enzyme (CAZyme) horizontal gene transfer (HGT) from literature (Liu et al 2024; Hameleers et al 2024). That literature describes rapid CAZyme HGT at polysaccharide utilization locus (PUL) or family aggregation level. The report expects that aggregating UniRef50s into KEGG ortholog (KO) families will give much larger effect sizes. This remains a prediction for the next phase, not a result. [src: gene_function_ecological_agora] See also [[concepts/paralog-expansion-and-gene-copy-number-constraint]] and [[concepts/horizontal-gene-transfer-inference-metrics-and-control-class-calibration]].
 
 ## Open Directions
 
-- Re-cluster at intermediate thresholds (for example 40% and 70%) and plot cluster count against identity. This would show whether any threshold marks a natural break, which tests the arbitrariness caveat.
-- Compare 50% clusters with curated family databases such as Pfam. This would show how often the cutoff splits or merges real families.
-- Repeat the singleton analysis with a different clustering tool or coverage setting. This would show how much of the 62.8–83.3% singleton share depends on the method.
-- Test whether the unstudied-family conclusions change when the family threshold moves from 50% to 30%.
+- Re-run the PaperBLAST clustering at more thresholds, for example 40% and 70%. Check whether singleton fractions and the largest families change smoothly or jump. This would test how much the 50% cutoff shapes family counts.
+- Aggregate the UniRef50 HK clusters to HK family level and repeat the Alm 2006 test. This would show whether the lost signal comes from the cluster unit.
+- Carry out the planned KO aggregation of the HGT analysis. Compare its effect sizes with the UniRef50 ones to test the stated expectation.
+- Measure within-cluster MSA depth variation, not just the representative's depth. This would size the representative-sequence bias.
+- Compare the 90% DIAMOND matches with a looser threshold for fast-evolving genes. This would show how many genes the 90% cutoff misses.

@@ -39,6 +39,7 @@
 {"claim": "berdl_data_atlas:n115", "page": "concepts/entity-class-depth-and-data-volume-of-a-biological-data-platform", "by": "propose"}
 {"claim": "berdl_data_atlas:n115", "page": "entities/enigma", "by": "propose"}
 {"claim": "berdl_data_atlas:n116", "page": "concepts/entity-class-depth-and-data-volume-of-a-biological-data-platform", "by": "propose"}
+{"claim": "berdl_data_atlas:n116", "page": "concepts/metadata-and-annotation-coverage-gaps-biasing-environmental-genome-cohorts", "by": "gather"}
 {"claim": "berdl_data_atlas:n116", "page": "entities/alphaearth-environmental-embeddings", "by": "propose"}
 {"claim": "berdl_data_atlas:n117", "page": "concepts/entity-class-depth-and-data-volume-of-a-biological-data-platform", "by": "propose"}
 {"claim": "berdl_data_atlas:n117", "page": "entities/nmdc-integrated-collections", "by": "propose"}
@@ -120,6 +121,7 @@
 {"claim": "berdl_data_atlas:n164", "page": "concepts/realized-versus-theoretical-cross-collection-data-reuse", "by": "propose"}
 {"claim": "berdl_data_atlas:n164", "page": "entities/phagefoundry", "by": "route"}
 {"claim": "berdl_data_atlas:n164", "page": "entities/protect-genome-depot", "by": "route"}
+{"claim": "berdl_data_atlas:n165", "page": "concepts/ecotype-aware-per-patient-phage-cocktail-design-and-state-dependent-dosing", "by": "gather"}
 {"claim": "berdl_data_atlas:n165", "page": "concepts/realized-versus-theoretical-cross-collection-data-reuse", "by": "propose"}
 {"claim": "berdl_data_atlas:n166", "page": "concepts/funding-agency-and-topic-coverage-of-a-shared-data-platform", "by": "propose"}
 {"claim": "berdl_data_atlas:n166", "page": "entities/planet-microbe", "by": "propose"}
@@ -232,12 +234,16 @@
 {"claim": "berdl_data_atlas:n242", "page": "concepts/untapped-cross-program-synergy-use-cases-for-environmental-and-clinical-microbiology", "by": "propose"}
 {"claim": "berdl_data_atlas:n243", "page": "concepts/structure-fitness-integration-of-mutant-fitness-data-with-predicted-protein-structures", "by": "propose"}
 {"claim": "berdl_data_atlas:n243", "page": "concepts/untapped-cross-program-synergy-use-cases-for-environmental-and-clinical-microbiology", "by": "route"}
+{"claim": "berdl_data_atlas:n244", "page": "concepts/annotation-and-environmental-metadata-table-gaps-in-the-data-lakehouse", "by": "gather"}
+{"claim": "berdl_data_atlas:n244", "page": "concepts/census-and-evidence-depth-classification-of-functionally-dark-genes", "by": "gather"}
 {"claim": "berdl_data_atlas:n244", "page": "concepts/structure-fitness-integration-of-mutant-fitness-data-with-predicted-protein-structures", "by": "propose"}
 {"claim": "berdl_data_atlas:n244", "page": "entities/alphafold-protein-structure-database", "by": "propose"}
 {"claim": "berdl_data_atlas:n245", "page": "concepts/audit-blind-spots-in-inventories-of-data-and-its-use", "by": "propose"}
 {"claim": "berdl_data_atlas:n245", "page": "concepts/funding-agency-and-topic-coverage-of-a-shared-data-platform", "by": "propose"}
+{"claim": "berdl_data_atlas:n245", "page": "concepts/provenance-overloading-of-dataset-labels-in-the-data-lakehouse", "by": "gather"}
 {"claim": "berdl_data_atlas:n246", "page": "concepts/audit-blind-spots-in-inventories-of-data-and-its-use", "by": "route"}
 {"claim": "berdl_data_atlas:n246", "page": "concepts/funding-agency-and-topic-coverage-of-a-shared-data-platform", "by": "route"}
+{"claim": "berdl_data_atlas:n246", "page": "concepts/provenance-overloading-of-dataset-labels-in-the-data-lakehouse", "by": "gather"}
 {"claim": "berdl_data_atlas:n247", "page": "entities/kbase-data-lakehouse", "by": "propose"}
 {"claim": "berdl_data_atlas:n248", "page": "entities/kbase-data-lakehouse", "by": "propose"}
 {"claim": "berdl_data_atlas:n249", "page": "concepts/untapped-cross-program-synergy-use-cases-for-environmental-and-clinical-microbiology", "by": "propose"}
@@ -274,6 +280,7 @@
 {"claim": "berdl_data_atlas:n45", "page": "concepts/join-key-validity-and-identifier-format-mismatches", "by": "propose"}
 {"claim": "berdl_data_atlas:n46", "page": "concepts/join-key-validity-and-identifier-format-mismatches", "by": "propose"}
 {"claim": "berdl_data_atlas:n47", "page": "concepts/join-key-validity-and-identifier-format-mismatches", "by": "propose"}
+{"claim": "berdl_data_atlas:n47", "page": "concepts/within-species-subclade-segregation-of-plant-association-and-host-specialization", "by": "gather"}
 {"claim": "berdl_data_atlas:n48", "page": "concepts/join-key-validity-and-identifier-format-mismatches", "by": "propose"}
 {"claim": "berdl_data_atlas:n49", "page": "concepts/join-key-validity-and-identifier-format-mismatches", "by": "propose"}
 {"claim": "berdl_data_atlas:n5", "page": "concepts/entity-class-depth-and-data-volume-of-a-biological-data-platform", "by": "propose"}
@@ -354,6 +361,7 @@
 {"claim": "berdl_data_atlas:n95", "page": "entities/enigma", "by": "propose"}
 {"claim": "berdl_data_atlas:n96", "page": "concepts/entity-class-depth-and-data-volume-of-a-biological-data-platform", "by": "propose"}
 {"claim": "berdl_data_atlas:n96", "page": "entities/protect-genome-depot", "by": "propose"}
+{"claim": "berdl_data_atlas:n97", "page": "concepts/adsorption-receptors-versus-defense-systems-as-determinants-of-phage-host-range", "by": "gather"}
 {"claim": "berdl_data_atlas:n97", "page": "concepts/entity-class-depth-and-data-volume-of-a-biological-data-platform", "by": "propose"}
 {"claim": "berdl_data_atlas:n97", "page": "entities/phagefoundry", "by": "propose"}
 {"claim": "berdl_data_atlas:n98", "page": "concepts/entity-class-depth-and-data-volume-of-a-biological-data-platform", "by": "propose"}

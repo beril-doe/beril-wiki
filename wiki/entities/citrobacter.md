@@ -5,7 +5,7 @@ sources: ["summaries/amr_pangenome_atlas__REPORT.md", "summaries/microbeatlas_me
 ---
 # Citrobacter
 
-This page covers Citrobacter, an enteric genus with the highest candidate metal-type diversity among shortlisted genera. [src: microbeatlas_metal_ecology] One Citrobacter OTU is ranked at priority 3 for microcosm experiments [src: microbeatlas_metal_ecology], but the genus was not detected in the field check in PRJNA1084851. [src: microbeatlas_metal_ecology] See [[summaries/microbeatlas_metal_ecology__REPORT]] and [[summaries/amr_pangenome_atlas__REPORT]].
+This page covers Citrobacter, an enteric genus with the highest candidate metal-type diversity among shortlisted genera. One Citrobacter OTU is ranked at priority 3 for microcosm experiments, but the genus was not detected in the field check in PRJNA1084851. [src: microbeatlas_metal_ecology] See [[summaries/microbeatlas_metal_ecology__REPORT]] and [[summaries/amr_pangenome_atlas__REPORT]].
 
 ## Key facts
 

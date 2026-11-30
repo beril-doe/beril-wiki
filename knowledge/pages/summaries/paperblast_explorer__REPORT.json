@@ -8,6 +8,7 @@
     "paperblast_explorer:n109": "edit",
     "paperblast_explorer:n110": "edit",
     "paperblast_explorer:n111": "edit",
+    "paperblast_explorer:n141": "edit",
     "paperblast_explorer:n142": "edit",
     "paperblast_explorer:n143": "edit",
     "paperblast_explorer:n144": "edit",
@@ -17,9 +18,9 @@
     "paperblast_explorer:n66": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-015826-e61df2-rewrite-3199be7fdd",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -36,6 +37,7 @@
     "paperblast_explorer:n112": "edit",
     "paperblast_explorer:n13": "edit",
     "paperblast_explorer:n14": "edit",
+    "paperblast_explorer:n142": "edit",
     "paperblast_explorer:n15": "edit",
     "paperblast_explorer:n17": "edit",
     "paperblast_explorer:n18": "edit",
@@ -123,45 +125,30 @@
     "paperblast_explorer:n99": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-015826-e61df2-rewrite-3199be7fdd",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "lead": {
    "claims": {
+    "paperblast_explorer:n1": "edit",
     "paperblast_explorer:n103": "edit",
-    "paperblast_explorer:n106": "edit",
-    "paperblast_explorer:n107": "edit",
-    "paperblast_explorer:n111": "edit",
-    "paperblast_explorer:n142": "edit",
-    "paperblast_explorer:n145": "edit",
-    "paperblast_explorer:n18": "edit",
-    "paperblast_explorer:n33": "edit",
-    "paperblast_explorer:n7": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "slots-into": {
-   "claims": {
     "paperblast_explorer:n13": "edit",
     "paperblast_explorer:n14": "edit",
-    "paperblast_explorer:n25": "edit",
-    "paperblast_explorer:n26": "edit",
-    "paperblast_explorer:n27": "edit",
+    "paperblast_explorer:n142": "edit",
+    "paperblast_explorer:n143": "edit",
+    "paperblast_explorer:n144": "edit",
+    "paperblast_explorer:n145": "edit",
+    "paperblast_explorer:n146": "edit",
     "paperblast_explorer:n33": "edit",
-    "paperblast_explorer:n36": "edit"
+    "paperblast_explorer:n51": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-015826-e61df2-rewrite-3199be7fdd",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

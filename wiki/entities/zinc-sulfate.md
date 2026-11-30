@@ -17,7 +17,7 @@ Zinc sulfate (ZnSO4) is a chloride-free zinc salt. The counter_ion_effects repor
 
 ## Comparison with chloride-delivered metals
 
-Chloride-free zinc overlapped with NaCl more than most metals delivered as chlorides. [src: counter_ion_effects, discoveries] Its 44.6% exceeded cobalt at 41.3%, copper at 41.0% and nickel at 39.3%. [src: counter_ion_effects] Cobalt chloride delivers up to 500 mM Cl⁻ yet has lower overlap than zinc sulfate. [src: counter_ion_effects]
+Chloride-free zinc overlapped with NaCl more than most metals delivered as chlorides. [src: counter_ion_effects, discoveries] Its 44.6% exceeded cobalt at 41.3%, copper at 41.0% and nickel at 39.3%. Cobalt chloride delivers up to 500 mM Cl⁻ yet has lower overlap than zinc sulfate. [src: counter_ion_effects]
 
 ## Hypothesis test
 

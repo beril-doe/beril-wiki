@@ -17,19 +17,19 @@ The corpus's weak dependence on the free-energy source is only loosely aligned w
 
 ## Hard cutoffs versus TMFA: growth
 
-Hard cutoffs gave zero growth with either Marvin or OPAM2 pKas, while TMFA kept full growth with both. [src: thermodynamic_impact] Hard cutoffs eliminated growth entirely; TMFA preserved it across all organisms and dG sources. [src: thermodynamic_impact]
+Hard cutoffs gave zero growth with either Marvin or OPAM2 pKas, while TMFA kept full growth with both. Hard cutoffs eliminated growth entirely; TMFA preserved it across all organisms and dG sources. [src: thermodynamic_impact]
 
-The initial analysis locked reactions with |dG| > 5 kJ/mol to the thermodynamically favorable direction. This constrained 928 E. coli reactions (58.8%) and eliminated growth in both organisms. [src: thermodynamic_impact] The report says the earlier "minimal impact" conclusion was technically correct, because both gave identical zero growth. It was correct for the wrong reason: the constraint method was broken, not the dG values. [src: thermodynamic_impact]
+The initial analysis locked reactions with |dG| > 5 kJ/mol to the thermodynamically favorable direction. This constrained 928 E. coli reactions (58.8%) and eliminated growth in both organisms. The report says the earlier "minimal impact" conclusion was technically correct, because both gave identical zero growth. It was correct for the wrong reason: the constraint method was broken, not the dG values. [src: thermodynamic_impact]
 
 Growth under TMFA matched the unconstrained values. Columns are unconstrained, TMFA+Marvin, TMFA+OPAM2, and number of constrained reactions.
 - E. coli: 0.5625, 0.5625, 0.5625, 1,210 [src: thermodynamic_impact]
 - B. subtilis: 0.5000, 0.5000, 0.5000, 941 [src: thermodynamic_impact]
 
-TMFA constrains more E. coli reactions than hard cutoffs (1,210 vs 928) and still preserves full growth. [src: thermodynamic_impact] Across 10 diverse organisms spanning 6 phyla, TMFA constraints affect 0–1.6% of reaction fluxes. Growth rates are preserved to machine precision, and Marvin and OPAM2 dG sources give nearly identical FBA solutions. [src: thermodynamic_impact]
+TMFA constrains more E. coli reactions than hard cutoffs (1,210 vs 928) and still preserves full growth. Across 10 diverse organisms spanning 6 phyla, TMFA constraints affect 0–1.6% of reaction fluxes. Growth rates are preserved to machine precision, and Marvin and OPAM2 dG sources give nearly identical FBA solutions. [src: thermodynamic_impact]
 
 ## Why hard cutoffs fail
 
-Six essential reactions have standard-condition dG opposing their required in-vivo flux direction. One example is phosphotransacetylase, with dG° = +5.9 kJ/mol, which must run forward for acetate metabolism. [src: thermodynamic_impact] These reactions work in living cells because metabolite concentrations shift the effective dG to be favorable. Hard cutoffs ignore this driving force. [src: thermodynamic_impact] The GLPK MILP solver finds concentration assignments that make all active reactions thermodynamically feasible. [src: thermodynamic_impact]
+Six essential reactions have standard-condition dG opposing their required in-vivo flux direction. One example is phosphotransacetylase, with dG° = +5.9 kJ/mol, which must run forward for acetate metabolism. These reactions work in living cells because metabolite concentrations shift the effective dG to be favorable. Hard cutoffs ignore this driving force. The GLPK MILP solver finds concentration assignments that make all active reactions thermodynamically feasible. [src: thermodynamic_impact]
 
 Selected TMFA reaction results (Marvin dG°) show the concentration effect:
 - Phosphotransacetylase (rxn00173) has dG° +5.9 kJ/mol, forward flux 1.0, actual dGrxn -0.0, z_fwd 1 and z_rev 0. [src: thermodynamic_impact] It carries forward flux because concentrations shift the effective dG to ~0, just at the feasibility boundary. [src: thermodynamic_impact]
@@ -41,11 +41,11 @@ Selected TMFA reaction results (Marvin dG°) show the concentration effect:
 
 ## Directionality (flux variability)
 
-The initial flux variability analysis (FVA) used directional constraints with a |deltaG| > 5 kJ/mol threshold. [src: thermodynamic_impact] Under it, E. coli had 1,732 Marvin-blocked reactions and 1,731 OPAM2-blocked reactions, with 2 newly blocked and 3 newly unblocked. [src: thermodynamic_impact] B. subtilis had 1,337 blocked reactions for each pKa source, with 0 newly blocked and 0 newly unblocked. [src: thermodynamic_impact] The pKa source therefore changed very few reactions, even though the hard-cutoff method itself was broken. [src: thermodynamic_impact]
+The initial flux variability analysis (FVA) used directional constraints with a |deltaG| > 5 kJ/mol threshold. Under it, E. coli had 1,732 Marvin-blocked reactions and 1,731 OPAM2-blocked reactions, with 2 newly blocked and 3 newly unblocked. B. subtilis had 1,337 blocked reactions for each pKa source, with 0 newly blocked and 0 newly unblocked. The pKa source therefore changed very few reactions, even though the hard-cutoff method itself was broken. [src: thermodynamic_impact]
 
 ## Carbon-source growth predictions
 
-Phenotype testing used 12 carbon-source conditions per organism. [src: thermodynamic_impact] It used minimal media with a single carbon source and an FBA growth > 1e-6 threshold. [src: thermodynamic_impact] Both hard-cutoff constraint sets eliminated growth entirely and produced identical false-negative patterns. [src: thermodynamic_impact] No predictions flipped between Marvin and OPAM2. [src: thermodynamic_impact] The phenotype results show TMFA blocking growth on all alternative carbon sources. [src: thermodynamic_impact]
+Phenotype testing used 12 carbon-source conditions per organism. It used minimal media with a single carbon source and an FBA growth > 1e-6 threshold. Both hard-cutoff constraint sets eliminated growth entirely and produced identical false-negative patterns. No predictions flipped between Marvin and OPAM2. The phenotype results show TMFA blocking growth on all alternative carbon sources. [src: thermodynamic_impact]
 
 Counts are CP (correct positive), CN (correct negative), FP (false positive), FN (false negative) and accuracy:
 - E. coli, Unconstrained: CP 8, CN 2, FP 1, FN 1, accuracy 83.3% [src: thermodynamic_impact]

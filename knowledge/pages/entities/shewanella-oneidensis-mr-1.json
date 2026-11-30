@@ -1,78 +1,86 @@
 {
  "sections": {
-  "caveats": {
-   "claims": {
-    "functional_dark_matter:n374": "edit",
-    "functional_dark_matter:n445": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "experimental-roadmap": {
-   "claims": {
-    "functional_dark_matter:n160": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
   "key-facts": {
    "claims": {
     "discoveries:n569": "edit",
     "discoveries:n570": "edit",
     "discoveries:n571": "edit",
     "discoveries:n572": "edit",
-    "essential_metabolome:n12": "edit",
-    "essential_metabolome:n29": "edit",
     "functional_dark_matter:n127": "edit",
     "functional_dark_matter:n161": "edit",
     "functional_dark_matter:n162": "edit",
     "functional_dark_matter:n366": "edit",
     "functional_dark_matter:n561": "edit",
-    "functional_dark_matter:n563": "edit",
-    "pathway_capability_dependency:n65": "edit"
+    "functional_dark_matter:n563": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "lead": {
    "claims": {
     "discoveries:n569": "edit",
+    "discoveries:n572": "edit",
     "functional_dark_matter:n445": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "route-a-versus-route-b-prioritization": {
+  "organism-selection-routes": {
    "claims": {
     "discoveries:n575": "edit",
+    "functional_dark_matter:n241": "edit",
+    "functional_dark_matter:n260": "edit",
     "functional_dark_matter:n290": "edit",
     "functional_dark_matter:n365": "edit",
-    "functional_dark_matter:n374": "edit"
+    "functional_dark_matter:n374": "edit",
+    "functional_dark_matter:n491": "edit",
+    "functional_dark_matter:n514": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "top-ranked-mr-1-dark-genes": {
+  "pathway-data": {
+   "claims": {
+    "essential_metabolome:n12": "edit",
+    "essential_metabolome:n29": "edit",
+    "pathway_capability_dependency:n65": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "proposed-experiments": {
+   "claims": {
+    "functional_dark_matter:n160": "edit",
+    "functional_dark_matter:n396": "edit",
+    "functional_dark_matter:n397": "edit",
+    "functional_dark_matter:n743": "edit",
+    "functional_dark_matter:n749": "edit",
+    "functional_dark_matter:n750": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "top-candidate-genes": {
    "claims": {
     "functional_dark_matter:n131": "edit",
     "functional_dark_matter:n132": "edit",
@@ -93,12 +101,13 @@
     "functional_dark_matter:n351": "edit",
     "functional_dark_matter:n352": "edit",
     "functional_dark_matter:n353": "edit",
-    "functional_dark_matter:n354": "edit"
+    "functional_dark_matter:n354": "edit",
+    "functional_dark_matter:n747": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

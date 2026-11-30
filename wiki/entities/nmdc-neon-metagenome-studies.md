@@ -18,11 +18,11 @@ NMDC NEON metagenome studies are the soil, surface-water and benthic-sediment me
 
 ## Naming: NEON is not NMDC
 
-NEON is the NSF (National Science Foundation) National Ecological Observatory Network. Its agency and sampling design differ from NMDC's. [src: nmdc_context_audit] The audit classes kbase.nmdc_neon as a namesake collision that belongs to NEON (NSF), not NMDC. [src: nmdc_context_audit] It warns that the acronym collision would corrupt agency attribution. [src: nmdc_context_audit] The audit lists the table as last committed 2026-07-02 and fresh. [src: nmdc_context_audit] It characterizes the namesake with the tables neon_mag_catalog, sample_data and study_sample. [src: nmdc_context_audit] See [[concepts/provenance-overloading-of-dataset-labels-in-the-data-lakehouse]].
+NEON is the NSF (National Science Foundation) National Ecological Observatory Network. Its agency and sampling design differ from NMDC's. The audit classes kbase.nmdc_neon as a namesake collision that belongs to NEON (NSF), not NMDC. It warns that the acronym collision would corrupt agency attribution. The audit lists the table as last committed 2026-07-02 and fresh. It characterizes the namesake with the tables neon_mag_catalog, sample_data and study_sample. [src: nmdc_context_audit] See [[concepts/provenance-overloading-of-dataset-labels-in-the-data-lakehouse]].
 
 ## The dominant soil study and eukaryotic fraction
 
-The batch-controlled analysis restricts to one dominant NEON soil metagenome study. It has 1,186 runs, one sampling program and a constant protocol and batch. [src: euk_in_prok_correlates] Within it, eukaryotic fraction varies with local vegetation (env_local_scale, 11 levels; Kruskal H=119.1, p=7.6×10⁻²¹). [src: euk_in_prok_correlates] It also varies across 47 sites (Kruskal H=310.4, p=2.4×10⁻⁴⁶). [src: euk_in_prok_correlates]
+The batch-controlled analysis restricts to one dominant NEON soil metagenome study. It has 1,186 runs, one sampling program and a constant protocol and batch. Within it, eukaryotic fraction varies with local vegetation (env_local_scale, 11 levels; Kruskal H=119.1, p=7.6×10⁻²¹). It also varies across 47 sites (Kruskal H=310.4, p=2.4×10⁻⁴⁶). [src: euk_in_prok_correlates]
 
 Fractions are highest at Arctic tundra sites: Utqiaġvik 30%, Caribou-Poker Creeks 22% and Toolik 17%. Temperate forests sit at 2–8%. [src: euk_in_prok_correlates]
 

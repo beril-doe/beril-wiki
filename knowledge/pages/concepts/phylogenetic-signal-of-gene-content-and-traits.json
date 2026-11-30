@@ -1,6 +1,6 @@
 {
  "sections": {
-  "amr-repertoires-within-species-mantel-tests": {
+  "amr-repertoires-within-species": {
    "claims": {
     "amr_strain_variation:n114": "edit",
     "amr_strain_variation:n19": "edit",
@@ -22,38 +22,71 @@
     "discoveries:n236": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "environment-versus-phylogeny": {
+   "claims": {
+    "amr_environmental_resistome:n115": "edit",
+    "ecotype_analysis:n10": "edit",
+    "ecotype_analysis:n14": "edit",
+    "gc_ecotype_ecology:n100": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "lead": {
    "claims": {
-    "amr_strain_variation:n20": "edit",
-    "microbeatlas_metal_ecology:n15": "edit",
     "microbeatlas_metal_ecology:n234": "edit",
-    "microbeatlas_metal_ecology:n9": "edit"
+    "microbeatlas_metal_ecology:n239": "edit",
+    "microbeatlas_metal_ecology:n241": "edit",
+    "microbeatlas_metal_ecology:n242": "edit",
+    "microbeatlas_metal_ecology:n246": "edit",
+    "microbeatlas_metal_ecology:n247": "edit",
+    "microbeatlas_metal_ecology:n249": "edit",
+    "microbeatlas_metal_ecology:n250": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "niche-breadth-and-metal-amr-across-genera-pagel-s": {
+  "niche-breadth-metal-resistance-and-metabolic-traits": {
    "claims": {
+    "comprehensive_metal_ecology:n116": "edit",
+    "comprehensive_metal_ecology:n164": "edit",
+    "comprehensive_metal_ecology:n180": "edit",
+    "comprehensive_metal_ecology:n196": "edit",
+    "comprehensive_metal_ecology:n211": "edit",
+    "comprehensive_metal_ecology:n3": "edit",
     "microbeatlas_metal_ecology:n10": "edit",
     "microbeatlas_metal_ecology:n15": "edit",
     "microbeatlas_metal_ecology:n16": "edit",
     "microbeatlas_metal_ecology:n17": "edit",
     "microbeatlas_metal_ecology:n18": "edit",
     "microbeatlas_metal_ecology:n19": "edit",
+    "microbeatlas_metal_ecology:n190": "edit",
+    "microbeatlas_metal_ecology:n191": "edit",
+    "microbeatlas_metal_ecology:n192": "edit",
+    "microbeatlas_metal_ecology:n193": "edit",
+    "microbeatlas_metal_ecology:n194": "edit",
+    "microbeatlas_metal_ecology:n195": "edit",
+    "microbeatlas_metal_ecology:n196": "edit",
+    "microbeatlas_metal_ecology:n197": "edit",
     "microbeatlas_metal_ecology:n20": "edit",
     "microbeatlas_metal_ecology:n21": "edit",
     "microbeatlas_metal_ecology:n22": "edit",
     "microbeatlas_metal_ecology:n23": "edit",
+    "microbeatlas_metal_ecology:n233": "edit",
     "microbeatlas_metal_ecology:n234": "edit",
     "microbeatlas_metal_ecology:n235": "edit",
     "microbeatlas_metal_ecology:n236": "edit",
@@ -70,53 +103,54 @@
     "microbeatlas_metal_ecology:n249": "edit",
     "microbeatlas_metal_ecology:n250": "edit",
     "microbeatlas_metal_ecology:n254": "edit",
+    "microbeatlas_metal_ecology:n493": "edit",
     "microbeatlas_metal_ecology:n513": "edit",
     "microbeatlas_metal_ecology:n514": "edit",
     "microbeatlas_metal_ecology:n515": "edit",
+    "microbeatlas_metal_ecology:n567": "edit",
     "microbeatlas_metal_ecology:n9": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "signal-after-controlling-for-a-predictor": {
+  "other-traits": {
    "claims": {
-    "comprehensive_metal_ecology:n116": "edit",
-    "comprehensive_metal_ecology:n164": "edit",
-    "comprehensive_metal_ecology:n211": "edit",
-    "comprehensive_metal_ecology:n3": "edit",
-    "microbeatlas_metal_ecology:n190": "edit",
-    "microbeatlas_metal_ecology:n191": "edit",
-    "microbeatlas_metal_ecology:n192": "edit",
-    "microbeatlas_metal_ecology:n193": "edit",
-    "microbeatlas_metal_ecology:n194": "edit",
-    "microbeatlas_metal_ecology:n195": "edit",
-    "microbeatlas_metal_ecology:n196": "edit",
-    "microbeatlas_metal_ecology:n197": "edit",
-    "microbeatlas_metal_ecology:n233": "edit",
-    "microbeatlas_metal_ecology:n493": "edit"
+    "amr_environmental_resistome:n17": "edit",
+    "amr_pangenome_atlas:n80": "edit",
+    "cf_formulation_design:n160": "edit",
+    "cf_formulation_design:n277": "edit",
+    "gene_function_ecological_agora:n1362": "edit",
+    "gene_function_ecological_agora:n774": "edit",
+    "genotype_to_phenotype_enigma:n44": "edit",
+    "pgp_pangenome_ecology:n75": "edit",
+    "phage_defense_arsenal:n104": "edit",
+    "phb_granule_ecology:n190": "edit",
+    "snipe_defense_system:n101": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "tensions": {
    "claims": {
+    "amr_strain_variation:n24": "edit",
+    "amr_strain_variation:n69": "edit",
     "amr_strain_variation:n70": "edit",
-    "microbeatlas_metal_ecology:n234": "edit",
     "microbeatlas_metal_ecology:n235": "edit",
-    "microbeatlas_metal_ecology:n9": "edit"
+    "pgp_pangenome_ecology:n75": "edit",
+    "snipe_defense_system:n101": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

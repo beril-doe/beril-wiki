@@ -6,6 +6,7 @@
     "costly_dispensable_genes:n45": "edit",
     "costly_dispensable_genes:n46": "edit",
     "costly_dispensable_genes:n47": "edit",
+    "costly_dispensable_genes:n48": "edit",
     "costly_dispensable_genes:n49": "edit",
     "costly_dispensable_genes:n50": "edit",
     "costly_dispensable_genes:n64": "edit",
@@ -16,9 +17,9 @@
     "costly_dispensable_genes:n69": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-015826-e61df2-rewrite-3199be7fdd",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -27,18 +28,20 @@
     "costly_dispensable_genes:n51": "edit",
     "costly_dispensable_genes:n52": "edit",
     "costly_dispensable_genes:n53": "edit",
+    "costly_dispensable_genes:n54": "edit",
+    "costly_dispensable_genes:n55": "edit",
+    "costly_dispensable_genes:n56": "edit",
     "costly_dispensable_genes:n63": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-015826-e61df2-rewrite-3199be7fdd",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "key-findings": {
    "claims": {
-    "costly_dispensable_genes:n0": "edit",
     "costly_dispensable_genes:n1": "edit",
     "costly_dispensable_genes:n10": "edit",
     "costly_dispensable_genes:n11": "edit",
@@ -79,37 +82,38 @@
     "costly_dispensable_genes:n9": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-015826-e61df2-rewrite-3199be7fdd",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "lead": {
    "claims": {
     "costly_dispensable_genes:n0": "edit",
-    "costly_dispensable_genes:n43": "edit"
+    "costly_dispensable_genes:n41": "edit",
+    "costly_dispensable_genes:n42": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-015826-e61df2-rewrite-3199be7fdd",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "slots-into": {
    "claims": {
+    "costly_dispensable_genes:n0": "edit",
     "costly_dispensable_genes:n1": "edit",
-    "costly_dispensable_genes:n2": "edit",
-    "costly_dispensable_genes:n30": "edit",
+    "costly_dispensable_genes:n18": "edit",
+    "costly_dispensable_genes:n32": "edit",
     "costly_dispensable_genes:n33": "edit",
-    "costly_dispensable_genes:n35": "edit",
-    "costly_dispensable_genes:n43": "edit"
+    "costly_dispensable_genes:n35": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-015826-e61df2-rewrite-3199be7fdd",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

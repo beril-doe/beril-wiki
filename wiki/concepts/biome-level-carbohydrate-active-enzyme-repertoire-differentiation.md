@@ -1,11 +1,11 @@
 ---
 type: "Concept"
 description: "How CAZyme class counts and the glycosyl transferase to glycoside hydrolase balance in bacterial genomes differ across biomes, and which lineages drive it; stops short of family-level substrate specificity."
-sources: ["summaries/cazyme_pangenome_ecology__REPORT.md"]
+sources: ["summaries/cazyme_pangenome_ecology__REPORT.md", "summaries/comprehensive_metal_ecology__REPORT.md", "summaries/gene_function_ecological_agora__REPORT.md", "summaries/t4ss_cazy_environmental_hgt__REPORT.md"]
 ---
 # Biome-level carbohydrate-active enzyme repertoire differentiation
 
-Bacterial genomes differ strongly in carbohydrate-active enzyme (CAZyme) content across biomes, and the glycosyl transferase (GT) to glycoside hydrolase (GH) balance separates degradation-oriented from biosynthesis-oriented environments. [src: cazyme_pangenome_ecology] The evidence is one cross-sectional, genome-resolved dataset at CAZy class resolution, and it supports association, not cause. [src: cazyme_pangenome_ecology] See [[summaries/cazyme_pangenome_ecology__REPORT]].
+Bacterial genomes differ strongly in carbohydrate-active enzyme (CAZyme) content across biomes. The evidence is one genome-resolved survey of 18 biomes, so it shows association and cannot show cause. [src: cazyme_pangenome_ecology] All six non-zero CAZy classes differ across biomes, and the balance of glycosyl transferases (GT) to glycoside hydrolases (GH) separates degradation-oriented biomes such as rumen from biosynthesis-oriented ones such as marine. Bacteroidota drive the strongest soil GH signal. A second report's environmental MAG results support the hypothesis that type IV secretion system (T4SS) machinery spreads CAZyme diversity across distant bacteria. [src: t4ss_cazy_environmental_hgt] See also [[summaries/cazyme_pangenome_ecology__REPORT]], [[summaries/t4ss_cazy_environmental_hgt__REPORT]], [[entities/glycoside-hydrolases]], [[entities/glycosyl-transferases]] and [[entities/bacteroidota]].
 
 ## Literature Context
 
@@ -15,65 +15,76 @@ The corpus's central measured claim is that all 6 non-zero CAZy classes differ a
 
 The corpus extends this work by comparing biomes at one class-level resolution across a very large genome set, where the candidates are single-habitat or family-resolved. It does not resolve substrate specificity. Family-level work such as the human gut atlas, with its enrichment of GH30/GH30_9/GH79 in Bifidobacterium [PMID 41794458](https://pubmed.ncbi.nlm.nih.gov/41794458/), shows what the corpus's proposed family-level follow-up could reveal. None of the candidates tests the GT/GH ratio as a predictor of biome or of EPS production, so those claims stay novel and untested. No candidate contradicts the corpus. Its cross-sectional, associational design remains a limit that these studies do not address.
 
-## Biome effect on CAZy classes
+## Class-level differences across biomes
 
-All 6 non-zero CAZy classes differed across 18 biomes (Kruskal-Wallis test, all p < 10^-150 after Benjamini-Hochberg false discovery rate, BH-FDR, correction). [src: cazyme_pangenome_ecology] The effect survived genome-size correction (Kruskal-Wallis on per-Mbp residuals). It was also significant within all 5 top phyla: Pseudomonadota, Firmicutes_A, Bacteroidota, Bacillota_A and Actinomycetota. [src: cazyme_pangenome_ecology] Test statistics were GT H = 12,524 [src: cazyme_pangenome_ecology], GH H = 7,793 [src: cazyme_pangenome_ecology], CB H = 7,527 [src: cazyme_pangenome_ecology], CE H = 2,584 [src: cazyme_pangenome_ecology], PL H = 893 (BH-adjusted p 1.1 × 10^-180) [src: cazyme_pangenome_ecology] and AA H = 767 (BH-adjusted p 8.3 × 10^-154). [src: cazyme_pangenome_ecology] The class CL was all zeros and was excluded. [src: cazyme_pangenome_ecology]
+All 6 non-zero CAZy classes differ across 18 biomes by Kruskal-Wallis (KW) test, with all p < 10^-150 after Benjamini-Hochberg false discovery rate (BH-FDR) correction. Class CL contained only zeros and was excluded. The effect survives genome-size correction (KW on per-Mbp residuals). It is also significant within each of the 5 top phyla: Pseudomonadota, Firmicutes_A, Bacteroidota, Bacillota_A and Actinomycetota. The data come from [[entities/kescience-mgnify]], which gives only 7 top-level classes (GH, GT, PL, CE, AA, CB, CL) and no individual families. [src: cazyme_pangenome_ecology]
 
-## Class counts by biome
+| Class | KW H | BH-adjusted p |
+|---|---|---|
+| GT | 12,524 | ≈ 0 [src: cazyme_pangenome_ecology] |
+| GH | 7,793 | ≈ 0 [src: cazyme_pangenome_ecology] |
+| CB | 7,527 | ≈ 0 [src: cazyme_pangenome_ecology] |
+| CE | 2,584 | ≈ 0 [src: cazyme_pangenome_ecology] |
+| PL | 893 | 1.1 × 10^-180 [src: cazyme_pangenome_ecology] |
+| AA | 767 | 8.3 × 10^-154 [src: cazyme_pangenome_ecology] |
 
-Total CAZyme load spans 3.5× across biomes, from barley-rhizosphere (68.5) to marine (21.9). [src: cazyme_pangenome_ecology] Fiber-rich environments carry 3–4× more GH genes than marine: sheep-rumen 28.9 mean genes, tomato-rhizosphere 31.9, barley-rhizosphere 37.7 and soil 23.5, against marine 9.0. [src: cazyme_pangenome_ecology] GT genes are enriched in soil (22.8) and rhizosphere (20–25) relative to gut biomes (~11–13). [src: cazyme_pangenome_ecology]
+## Biome profiles
 
-Mean values per genome, by biome (genomes; total CAZy; GH; GT):
+Total CAZyme load spans 3.5× across biomes, from barley-rhizosphere (68.5) to marine (21.9). GH genes are 3–4× more abundant in fiber-rich environments than in marine: sheep-rumen 28.9 mean genes, tomato-rhizosphere 31.9, barley-rhizosphere 37.7 and soil 23.5, against 9.0 for marine. GT genes are enriched in soil (22.8) and rhizosphere (20–25) relative to gut biomes (~11–13). [src: cazyme_pangenome_ecology]
 
-| Biome | Genomes | Total | GH | GT |
-|---|---|---|---|---|
-| barley-rhizo. | 74 | 68.5 | 37.7 | 24.6 [src: cazyme_pangenome_ecology] |
-| tomato-rhizo. | 471 | 60.2 | 31.9 | 22.0 [src: cazyme_pangenome_ecology] |
-| soil | 16,628 | 50.7 | 23.5 | 22.8 [src: cazyme_pangenome_ecology] |
-| sheep-rumen | 1,871 | 49.4 | 28.9 | 15.8 [src: cazyme_pangenome_ecology] |
-| maize-rhizo. | 265 | 50.4 | 25.4 | 19.9 [src: cazyme_pangenome_ecology] |
-| zebrafish-fecal | 67 | 41.5 | 19.3 | 18.2 [src: cazyme_pangenome_ecology] |
-| cow-rumen | 2,729 | 39.1 | 23.7 | 11.7 [src: cazyme_pangenome_ecology] |
-| mouse-gut | 2,847 | 36.2 | 20.0 | 12.9 [src: cazyme_pangenome_ecology] |
-| honeybee-gut | 128 | 35.1 | 14.8 | 18.4 [src: cazyme_pangenome_ecology] |
-| human-skin | 476 | 32.8 | 14.0 | 15.0 [src: cazyme_pangenome_ecology] |
-| marine-sed. | 5,169 | 32.5 | 14.6 | 15.6 [src: cazyme_pangenome_ecology] |
-| human-gut | 4,158 | 31.4 | 16.6 | 12.2 [src: cazyme_pangenome_ecology] |
-| chicken-gut | 1,286 | 30.5 | 16.4 | 11.4 [src: cazyme_pangenome_ecology] |
-| pig-gut | 1,263 | 30.1 | 16.8 | 10.8 [src: cazyme_pangenome_ecology] |
-| non-model-fish | 152 | 30.0 | 15.0 | 12.4 [src: cazyme_pangenome_ecology] |
-| human-oral | 408 | 25.2 | 11.3 | 11.5 [src: cazyme_pangenome_ecology] |
-| marine | 11,132 | 21.9 | 9.0 | 11.0 [src: cazyme_pangenome_ecology] |
-| human-vaginal | 249 | 20.5 | 8.9 | 9.0 [src: cazyme_pangenome_ecology] |
+Per-biome means (genomes, total CAZy, GH, GT, genome length in Mbp, MAG % where MAG means metagenome assembled genomes):
 
-## GT/GH balance
+| Biome | Genomes | Total | GH | GT | Mbp | MAG % |
+|---|---|---|---|---|---|---|
+| barley-rhizo. | 74 | 68.5 | 37.7 | 24.6 | 4.4 | 67.6 [src: cazyme_pangenome_ecology] |
+| tomato-rhizo. | 471 | 60.2 | 31.9 | 22.0 | 4.1 | 95.1 [src: cazyme_pangenome_ecology] |
+| soil | 16,628 | 50.7 | 23.5 | 22.8 | 3.9 | 99.1 [src: cazyme_pangenome_ecology] |
+| maize-rhizo. | 265 | 50.4 | 25.4 | 19.9 | 3.9 | 94.3 [src: cazyme_pangenome_ecology] |
+| sheep-rumen | 1,871 | 49.4 | 28.9 | 15.8 | 2.2 | 99.9 [src: cazyme_pangenome_ecology] |
+| zebrafish-fecal | 67 | 41.5 | 19.3 | 18.2 | 4.0 | 100.0 [src: cazyme_pangenome_ecology] |
+| cow-rumen | 2,729 | 39.1 | 23.7 | 11.7 | 2.3 | 100.0 [src: cazyme_pangenome_ecology] |
+| mouse-gut | 2,847 | 36.2 | 20.0 | 12.9 | 2.5 | 95.4 [src: cazyme_pangenome_ecology] |
+| honeybee-gut | 128 | 35.1 | 14.8 | 18.4 | 2.7 | 74.2 [src: cazyme_pangenome_ecology] |
+| human-skin | 476 | 32.8 | 14.0 | 15.0 | 2.6 | 88.7 [src: cazyme_pangenome_ecology] |
+| marine-sed. | 5,169 | 32.5 | 14.6 | 15.6 | 2.9 | 95.1 [src: cazyme_pangenome_ecology] |
+| human-gut | 4,158 | 31.4 | 16.6 | 12.2 | 2.4 | 80.3 [src: cazyme_pangenome_ecology] |
+| chicken-gut | 1,286 | 30.5 | 16.4 | 11.4 | 2.3 | 100.0 [src: cazyme_pangenome_ecology] |
+| pig-gut | 1,263 | 30.1 | 16.8 | 10.8 | 2.1 | 100.0 [src: cazyme_pangenome_ecology] |
+| non-model-fish | 152 | 30.0 | 15.0 | 12.4 | 2.3 | 100.0 [src: cazyme_pangenome_ecology] |
+| human-oral | 408 | 25.2 | 11.3 | 11.5 | 1.8 | 100.0 [src: cazyme_pangenome_ecology] |
+| marine | 11,132 | 21.9 | 9.0 | 11.0 | 2.4 | 99.5 [src: cazyme_pangenome_ecology] |
+| human-vaginal | 249 | 20.5 | 8.9 | 9.0 | 1.7 | 100.0 [src: cazyme_pangenome_ecology] |
 
-The report proposes the GT/GH ratio as an ecological metric that separates carbohydrate consumers (GH-dominant) from producers (GT-dominant). [src: cazyme_pangenome_ecology] In rumen genomes, 74% have GH > GT, which the report reads as degradation dominance on fiber-rich substrate. [src: cazyme_pangenome_ecology] Soil genomes are balanced (GT ≈ GH), which the report attributes to dual demands for plant-polysaccharide degradation and EPS biosynthesis for biofilms and soil particle adhesion. [src: cazyme_pangenome_ecology] In marine genomes, 71% have GT > GH, which the report interprets as investment in capsules, biofilms and cell-surface structures in oligotrophic waters. [src: cazyme_pangenome_ecology] The report says that neither the marine nor the rumen proportion has been reported before. [src: cazyme_pangenome_ecology]
+## The GT/GH balance
 
-The report's wider interpretation is that carbohydrate substrate availability constrains bacterial genomes. [src: cazyme_pangenome_ecology] Fiber-rich rumen, soil and rhizosphere environments are said to select for large GH repertoires. [src: cazyme_pangenome_ecology] Oligotrophic marine environments are said to yield relatively more GT for protective surface structures. [src: cazyme_pangenome_ecology] These are interpretations, not tested mechanisms.
+The report proposes the GT/GH ratio as an ecological metric. It separates primarily carbohydrate-consuming (GH-dominant) genomes from carbohydrate-producing (GT-dominant) ones. In rumen genomes, 74% have GH > GT, which the report reads as a response to fiber-rich substrate. In marine genomes, 71% have GT > GH, which the report reads as investment in capsules, biofilms and cell-surface structures in oligotrophic waters. Soil genomes are balanced (GT ≈ GH). The report attributes this to dual demands: degrading plant polysaccharides and making exopolysaccharide for biofilms and soil particle adhesion. The report says the marine and rumen proportions had not been reported before. [src: cazyme_pangenome_ecology]
+
+The report's overall interpretation is that carbohydrate substrate availability constrains genomes. It says fiber-rich rumen, soil and rhizosphere select for large GH repertoires, and oligotrophic marine environments yield relatively more GT. This is an interpretation. The design is cross-sectional, with profiles compared across biomes and not tracked in lineages entering new environments. Whether environment shapes repertoires or repertoires determine environment cannot be told from these data. [src: cazyme_pangenome_ecology]
 
 ## Lineages driving the pattern
 
-Bacteroidota have the most GH-skewed profiles, and Pseudomonadota are relatively GT-enriched. [src: cazyme_pangenome_ecology] Soil Bacteroidota carry a mean of 65.3 GH genes. That is the highest of any phylum–biome combination and 2.8× the Bacteroidota cross-biome average. [src: cazyme_pangenome_ecology] The report states that this magnitude had not been quantified at genome-resolved scale, and that this is the first pan-bacterial quantification. [src: cazyme_pangenome_ecology] See [[entities/bacteroidota]], [[entities/pseudomonadota]], [[entities/glycoside-hydrolases]] and [[entities/glycosyl-transferases]].
+Bacteroidota in soil carry a mean of 65.3 GH genes. This is the highest phylum–biome combination and 2.8× the Bacteroidota average across biomes. Bacteroidota have the most GH-skewed CAZy profiles, and Pseudomonadota are relatively GT-enriched. The report calls the soil magnitude newly quantified at genome-resolved scale. [src: cazyme_pangenome_ecology] A separate report's digest also describes Bacteroidota as saccharolytic and glycoside-hydrolase-rich (n=577). [src: gene_function_ecological_agora] See [[entities/pseudomonadota]] too.
 
-## Relation to earlier work
+A separate report on clade-level enrichment found biome enrichments of Mycobacteriaceae (7.88× in host-pathogen), Cyanobacteriia (2.77× in photic aquatic) and Bacteroidota (1.40× in gut/rumen). That report states these show statistical association between focal clades and expected biomes, not causal mechanisms. It leaves open whether environment drives function-class innovation, innovation drives niche occupancy, or a third factor drives both. [src: gene_function_ecological_agora] This **agrees** with the caveat above that cross-sectional biome differences cannot give direction of cause. [src: cazyme_pangenome_ecology, gene_function_ecological_agora]
 
-The soil-versus-marine contrast agrees with López-Sánchez et al. (2024). That study found more abundant and diverse CAZymes in soil MAGs (metagenome assembled genomes) than in marine sediment MAGs within Bacteroidia, Gammaproteobacteria and Alphaproteobacteria. [src: cazyme_pangenome_ecology] The report says it extends that comparison from 37 sediment sites to 18 biomes at 49K-genome scale. [src: cazyme_pangenome_ecology] It also claims the first genome-resolved CAZyme class-composition analysis at this scale. [src: cazyme_pangenome_ecology] Sun et al. (2023) found different CAZyme compositions in free-living and particle-associated marine bacteria, and the report presents its work as extending this to a pan-environmental framework. [src: cazyme_pangenome_ecology] Andrade et al. (2017) compared freshwater and soil CAZyme metagenomes in the Caatinga biome and found environment-specific differences. [src: cazyme_pangenome_ecology]
+## Mobile CAZyme content and secretion machinery
 
-## Limits
+The T4SS report's environmental MAG results support the hypothesis that T4SS machinery mediates environmental dissemination of carbohydrate-active enzyme diversity across phylogenetically distant bacteria. [src: t4ss_cazy_environmental_hgt] This is stated as a hypothesis the results support. See [[concepts/horizontal-transfer-of-carbohydrate-active-enzymes-via-conjugative-machinery]].
 
-- The data cannot show whether environment shapes CAZyme repertoires or repertoires determine environment. [src: cazyme_pangenome_ecology]
-- The design is cross-sectional: biomes are compared, and lineages colonizing new environments are not tracked. [src: cazyme_pangenome_ecology]
-- The [[entities/kescience-mgnify]] genome_cazy table gives only 7 top-level classes (GH, GT, PL, CE, AA, CB, CL), not families such as GH1 or GH2. [src: cazyme_pangenome_ecology]
-- Finer substrate-specificity analysis needs arkinlab_dbcan, which has only 1,161 MGnify genomes, 2.3% of the catalog. [src: cazyme_pangenome_ecology]
+## Relation to earlier literature
 
-## Proposed follow-up in the report
+The report cites López-Sánchez et al. (2024). That work found more abundant and diverse CAZymes in soil MAGs than in marine sediment MAGs within Bacteroidia, Gammaproteobacteria and Alphaproteobacteria. The report says its analysis extends this from 37 sediment sites to 18 biomes at 49K-genome scale. It also claims the first genome-resolved CAZyme class-composition analysis at this scale. [src: cazyme_pangenome_ecology]
 
-The report proposes repeating the analysis at family level as arkinlab_dbcan covers more MGnify genomes. [src: cazyme_pangenome_ecology] It also proposes testing whether the GT/GH ratio predicts biome of origin in a held-out set [src: cazyme_pangenome_ecology] and whether it correlates with measured EPS production or polysaccharide degradation phenotypes. [src: cazyme_pangenome_ecology]
+Sun et al. (2023) showed that CAZyme gene composition differs between free-living and particle-associated marine bacteria. The report says its analysis extends this within-marine observation to a pan-environmental framework. [src: cazyme_pangenome_ecology] Leu et al. (2022), cited in another report, found that marine generalists carry 2–5-fold more CAZymes and 8+ substrate-class transporters per genome. [src: comprehensive_metal_ecology] Andrade et al. (2017) found environment-specific differences between freshwater and soil CAZyme metagenomes in the Caatinga biome. [src: cazyme_pangenome_ecology]
+
+## Limits and proposed follow-up
+
+Family-level substrate specificity is outside what these data resolve. It would need arkinlab_dbcan, which holds only 1,161 MGnify genomes, or 2.3% of the catalog. The report proposes repeating the analysis at CAZy family level (GH1, GH2, etc.) as arkinlab_dbcan grows, to find the substrate degradation pathways enriched in each biome. It also proposes testing whether the GT/GH ratio predicts biome of origin in a held-out set. It further proposes testing whether the ratio correlates with measured EPS production or polysaccharide degradation phenotypes. [src: cazyme_pangenome_ecology]
 
 ## Open Directions
 
-- Repeat the analysis at CAZy family level (GH1, GH2, etc.) as arkinlab_dbcan grows. This would show which substrate-degradation pathways are enriched in each biome.
-- Test whether the GT/GH ratio predicts biome of origin in a held-out genome set. This would check whether the ratio is a usable ecological metric.
-- Test whether the GT/GH ratio correlates with measured EPS production or polysaccharide degradation phenotypes. This would check the functional interpretation.
-- Compare lineages that have colonized new environments with their relatives. This would address the cross-sectional limit and the causal question.
+- Run the family-level repeat once arkinlab_dbcan coverage grows. It would close the class-level resolution gap.
+- Fit the GT/GH ratio as a predictor of biome in a held-out genome set. It would check whether the ratio is a usable ecological metric.
+- Compare the ratio with measured exopolysaccharide production or degradation phenotypes. It would test the biological reading of the ratio.
+- Track CAZyme profiles within lineages that colonize new environments. It would address the cross-sectional design and the causal-direction gap.
+- Test whether T4SS-linked CAZyme genes are over-represented in the biomes with extreme GH or GT loads. It would connect the transfer hypothesis to the class-level differences.

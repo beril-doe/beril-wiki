@@ -1,83 +1,25 @@
 {
  "sections": {
-  "enrichment-of-a-curated-c-cycling-ko-list": {
-   "claims": {
-    "harvard_forest_warming:n35": "edit",
-    "harvard_forest_warming:n36": "edit",
-    "harvard_forest_warming:n37": "edit",
-    "harvard_forest_warming:n38": "edit",
-    "harvard_forest_warming:n39": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "follow-up-proposed-by-the-report": {
-   "claims": {
-    "harvard_forest_warming:n144": "edit",
-    "harvard_forest_warming:n145": "edit",
-    "harvard_forest_warming:n146": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "horizon-differences": {
-   "claims": {
-    "harvard_forest_warming:n53": "edit",
-    "harvard_forest_warming:n54": "edit",
-    "harvard_forest_warming:n55": "edit",
-    "harvard_forest_warming:n56": "edit",
-    "harvard_forest_warming:n57": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "lead": {
+  "curated-carbon-cycling-enrichment": {
    "claims": {
     "harvard_forest_warming:n35": "edit",
     "harvard_forest_warming:n36": "edit",
     "harvard_forest_warming:n37": "edit",
     "harvard_forest_warming:n38": "edit",
     "harvard_forest_warming:n39": "edit",
-    "harvard_forest_warming:n40": "edit",
-    "harvard_forest_warming:n42": "edit"
+    "harvard_forest_warming:n40": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "limits-on-per-gene-inference": {
-   "claims": {
-    "harvard_forest_warming:n40": "edit",
-    "harvard_forest_warming:n46": "edit",
-    "harvard_forest_warming:n49": "edit",
-    "harvard_forest_warming:n51": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "rna-signals-methanotrophy-and-glyoxylate-cycle": {
+  "directional-rna-signals-that-fall-short-of-fdr": {
    "claims": {
     "harvard_forest_warming:n102": "edit",
-    "harvard_forest_warming:n26": "edit",
+    "harvard_forest_warming:n146": "edit",
     "harvard_forest_warming:n42": "edit",
     "harvard_forest_warming:n43": "edit",
     "harvard_forest_warming:n44": "edit",
@@ -97,9 +39,60 @@
     "harvard_forest_warming:n99": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "horizon-differences": {
+   "claims": {
+    "harvard_forest_warming:n26": "edit",
+    "harvard_forest_warming:n53": "edit",
+    "harvard_forest_warming:n54": "edit",
+    "harvard_forest_warming:n55": "edit",
+    "harvard_forest_warming:n56": "edit",
+    "harvard_forest_warming:n57": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "enigma_sso_asv_ecology:n207": "edit",
+    "harvard_forest_warming:n36": "edit",
+    "harvard_forest_warming:n37": "edit",
+    "harvard_forest_warming:n38": "edit",
+    "harvard_forest_warming:n39": "edit",
+    "harvard_forest_warming:n40": "edit",
+    "neon_mag_functional_discovery:n30": "edit",
+    "soil_frontier_genomics:n18": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "limits-of-per-gene-and-inferred-function": {
+   "claims": {
+    "enigma_sso_asv_ecology:n207": "edit",
+    "harvard_forest_warming:n144": "edit",
+    "harvard_forest_warming:n145": "edit",
+    "harvard_forest_warming:n40": "edit",
+    "harvard_forest_warming:n51": "edit",
+    "neon_mag_functional_discovery:n30": "edit",
+    "soil_frontier_genomics:n18": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

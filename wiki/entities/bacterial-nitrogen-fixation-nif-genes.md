@@ -6,50 +6,43 @@ aliases: ["M00175", "nif operon", "nifH", "nitrogen fixation", "nitrogenase", "n
 ---
 # Bacterial nitrogen fixation (nif genes)
 
-This page covers the nitrogenase nifHDK operon (KEGG module M00175), including nifH as a marker used as a plant-growth-promoting (PGP) and nitrogen-fixation marker. Across the cited reports, nifH behaves as its own ecological guild: depleted in soil and negatively associated with other PGP markers. [src: discoveries, pgp_pangenome_ecology] It is still associated with some plant-associated species within genera. [src: plant_microbiome_ecotypes] See also [[summaries/pgp_pangenome_ecology__REPORT]] and [[summaries/plant_microbiome_ecotypes__REPORT]].
+This page covers the nitrogenase nifHDK operon (KEGG module M00175), including nifH as a marker used as a plant-growth-promoting (PGP) and nitrogen-fixation marker. Across the corpus, nifH forms a separate ecological guild that is depleted in soil relative to aquatic environments and negatively associated with pqqC and hcnC. [src: discoveries] The pgp_pangenome_ecology report describes nifH-bearing nitrogen fixers as a separate guild with different co-occurrence partners and environmental distribution. [src: pgp_pangenome_ecology] In the plant_microbiome_ecotypes report, the nif operon is one of three species-level plant-association markers. [src: plant_microbiome_ecotypes] Each result comes from its own report and analysis, so the numbers are stated separately.
 
 ## Key facts
 
-- nifH forms a separate ecological guild, negatively associated with pqqC and hcnC and depleted in soil relative to aquatic environments. [src: discoveries]
-- The three species-level plant-association markers are the nif nitrogen-fixation operon, ACC (1-aminocyclopropane-1-carboxylate) deaminase and the hrp/hrc type III secretion system (T3SS) cluster. [src: plant_microbiome_ecotypes]
-- The plant_microbiome_ecotypes report assigns high confidence to nitrogen fixation (nifHDK) as a mechanism hypothesis for the beneficial plant-microbiome cohort. [src: plant_microbiome_ecotypes]
+- nifH is described as forming a separate ecological guild, negatively associated with pqqC and hcnC and depleted in soil relative to aquatic environments. [src: discoveries]
+- The pgp_pangenome_ecology report states that nifH-bearing nitrogen fixers have different co-occurrence partners and environmental distribution. [src: pgp_pangenome_ecology]
+- The report interprets diazotrophs as separate from pqqC/acdS-bearing rhizobacteria, and the classical PGPB suite as primarily non-diazotrophic. [src: pgp_pangenome_ecology] See [[entities/pyrroloquinoline-quinone-biosynthesis]], [[entities/acc-deaminase-acds]] and [[entities/hcnc]].
+- The plant_microbiome_ecotypes report assigns high confidence to nitrogen fixation (nifHDK) as a mechanism hypothesis for the beneficial cohort. [src: plant_microbiome_ecotypes]
+
+## Co-occurrence with other PGP genes
+
+nifH is negatively associated with other PGP markers, with one null result. It was negatively associated with hcnC (OR = 0.23, q = 5.8e-29) and with pqqC (OR = 0.57, q = 2.9e-19). It showed no significant association with ipdC (OR = 1.13, q = 0.54). Despite the overall negative association, nifH + pqqC is a multi-trait genotype (n = 225), seen in some generalist lineages. [src: pgp_pangenome_ecology] See [[concepts/co-occurrence-of-plant-growth-promoting-genes-and-trait-guilds]].
 
 ## Environmental distribution
 
-nifH is depleted in soil and rhizosphere species, with prevalence 12.9% versus 19.7% in other environments (odds ratio, OR, 0.60; q 5.5e-08). [src: pgp_pangenome_ecology] The report states that diazotrophs are depleted in soil-classified genomes relative to aquatic and host-associated environments. [src: pgp_pangenome_ecology] It attributes this to the database's nitrogen fixers being mostly aquatic/marine (cyanobacteria, Azotobacter) or host-associated (rhizobia). [src: pgp_pangenome_ecology] It also reads the pattern as consistent with nitrogen fixation being energetically expensive and most relevant in oligotrophic aquatic environments and specific symbioses, not bulk soil. [src: pgp_pangenome_ecology] The report relates the depletion to Wardell et al. (2022), who note that nif gene mobility on symbiosis islands is mainly relevant in legume-associated Rhizobiales, not free-living soil diazotrophs. [src: pgp_pangenome_ecology]
+Diazotrophs are depleted in soil-classified genomes relative to aquatic and host-associated environments. In soil/rhizosphere species nifH prevalence was 12.9% versus 19.7% in other environments (OR 0.60, q = 5.5e-08). The report attributes this to most nitrogen fixers in the database being aquatic/marine (cyanobacteria, Azotobacter) or host-associated (rhizobia). It also reads the result as consistent with nitrogen fixation being energetically expensive and most relevant in oligotrophic aquatic environments and specific symbioses rather than bulk soil. The report calls the result consistent with Wardell et al. (2022), who note that nif gene mobility on symbiosis islands matters mainly in legume-associated Rhizobiales rather than free-living soil diazotrophs. The report asks for a deeper nifH guild analysis comparing marine/aquatic diazotrophs (cyanobacteria, Azotobacter) with legume-symbiotic rhizobia and free-living soil diazotrophs in genome structure and PGP trait co-occurrence. [src: pgp_pangenome_ecology]
 
-Bacillota_A is an exception in the phylum-stratified analysis. nifH is enriched in its soil species (OR = ∞, q = 2.5e-4), which the report attributes to soil-specific anaerobic diazotrophs such as clostridia. [src: pgp_pangenome_ecology]
+One exception limits this depletion. In the phylum-stratified analysis, Bacillota_A showed nifH soil enrichment (OR = ∞, q = 2.5e-4), attributed to soil-specific anaerobic diazotrophs such as clostridia. [src: pgp_pangenome_ecology] See [[concepts/environmental-enrichment-of-plant-growth-promoting-genes-in-soil-and-rhizosphere]] and [[concepts/phylum-level-confounding-of-habitat-specific-anaerobic-gene-content]].
 
-In the ENIGMA cultured-isolate versus subsurface-MAG (metagenome-assembled genome) comparison, N-fixation had 3 KOs (KEGG orthologs), a mean log2 ratio of +1.56, mixed enrichment and 2/3 significant KOs. The report describes this as variable as predicted. [src: oak_ridge_cultivation_gap]
-
-The report calls for comparing marine/aquatic diazotrophs (cyanobacteria, Azotobacter) with legume-symbiotic rhizobia and free-living soil diazotrophs in genome structure and PGP trait co-occurrence. [src: pgp_pangenome_ecology]
-
-## Co-occurrence with other PGP traits
-
-nifH was negatively associated with hcnC (OR = 0.23, q = 5.8e-29) and with pqqC (OR = 0.57, q = 2.9e-19). [src: pgp_pangenome_ecology] It showed no significant association with ipdC (OR = 1.13, q = 0.54). [src: pgp_pangenome_ecology] The report concludes that nifH-bearing nitrogen fixers form a separate guild with different co-occurrence partners and environmental distribution. [src: pgp_pangenome_ecology] It reads this as diazotrophs being ecologically separate from pqqC/acdS-bearing rhizobacteria, so the classical PGPB suite appears primarily non-diazotrophic. [src: pgp_pangenome_ecology] Despite the negative association, nifH + pqqC is the next most common multi-trait genotype (n = 225), co-occurring in some generalist lineages. [src: pgp_pangenome_ecology] See [[concepts/co-occurrence-of-plant-growth-promoting-genes-and-trait-guilds]], [[entities/hcnc]] and [[entities/pyrroloquinoline-quinone-biosynthesis]].
+In a separate comparison of ENIGMA cultured isolates with subsurface MAGs, N-fixation (3 KOs) had a mean log2 ratio of +1.56, mixed enrichment and 2/3 significant KOs, described as variable as predicted. [src: oak_ridge_cultivation_gap] See [[summaries/oak_ridge_cultivation_gap__REPORT]].
 
 ## Plant association
 
-Nitrogen fixation is associated with plant-associated species in two separate tests that report different odds ratios. In the original NB04 Fisher-test framework, root species showed nitrogen fixation enrichment with OR = 14.5. [src: plant_microbiome_ecotypes] In the genus-cluster-robust generalized linear model (GLM), nitrogen fixation had OR=2.71. [src: plant_microbiome_ecotypes] The full row reads coef 1.00, OR 2.71, 95% confidence interval (CI) [1.54, 4.78] and Benjamini-Hochberg false discovery rate (BH-FDR) q 1.3×10⁻³. [src: plant_microbiome_ecotypes] It survived the within-genus plant-label shuffle with perm p < 0.001. It was one of only 3 of 15 testable markers to do so. [src: plant_microbiome_ecotypes]
+Nitrogen fixation is one of only three species-level plant-association markers (with ACC deaminase and the hrp/hrc type III secretion system (T3SS) cluster) carried by specific plant-associated species within genera where non-plant species do not reliably have them. In the genus-cluster-robust generalized linear model (GLM), nitrogen_fixation had coef 1.00, OR 2.71, 95% CI [1.54, 4.78], Benjamini-Hochberg false discovery rate q 1.3×10⁻³. It survived the within-genus plant-label shuffle (perm p < 0.001). In the original NB04 Fisher-test framework, root species showed nitrogen fixation enrichment with OR = 14.5. The report gives this Fisher-test value and the GLM value of 2.71 from two different frameworks, so they are stated separately. [src: plant_microbiome_ecotypes] See [[concepts/compartment-specific-functional-differentiation-of-plant-associated-bacteria]].
 
-## Pangenome structure and detection
+## Pangenome partitioning
 
-- nifH clusters were 63.8% core, 15.1% auxiliary and 21.0% singleton (q vs baseline 4.3e-71). [src: pgp_pangenome_ecology]
-- In the plant-associated architecture analysis, nitrogen fixation gene clusters had a 72.3% core fraction. [src: plant_microbiome_ecotypes]
-- Nitrogen fixation was among the most common NB02 PGP functions, with 6,139 clusters. [src: plant_microbiome_ecotypes]
-- Transposase co-occurrence for nitrogen-fixation markers gave OR=3.76 in the per-marker HGT (horizontal gene transfer) analysis. [src: plant_microbiome_ecotypes]
-- The Phase 2b Pfam recovery found nitrogenase NifH PF00142 with 6,632 hits across 4,040 species and 32.4% core. [src: plant_microbiome_ecotypes]
-- Pfam recovery added nitrogen-fixation markers to 2,872 species. [src: plant_microbiome_ecotypes]
-- For M00175, requiring ≥2 module genes reduced nif-positive species by 346 (14% reduction). [src: plant_microbiome_ecotypes]
+In pgp_pangenome_ecology, nifH clusters were 63.8% core, 15.1% auxiliary and 21.0% singleton (q vs baseline 4.3e-71). The RESEARCH_PLAN had estimated ~1,913 nifH clusters; the actual count was 2,756 (43% higher), attributed to incremental growth of the GTDB r214 pangenome. The report says this does not affect any analysis. [src: pgp_pangenome_ecology]
 
-Related: [[concepts/domain-based-marker-detection-and-annotation-method-bias]], [[concepts/core-versus-accessory-partitioning-of-gene-functions-and-trait-genes]], [[concepts/mobile-elements-and-horizontal-transfer-of-plant-interaction-genes]].
+In plant_microbiome_ecotypes, nitrogen-fixation clusters had a 72.3% core fraction. Nitrogen fixation was among the most common PGP functions in NB02, with 6,139 clusters. The Pfam recovery found nitrogenase NifH PF00142 with 6,632 hits across 4,040 species and 32.4% core. The report considers this higher core fraction than cell wall degrading enzymes (21–26%) consistent with its H2 pattern. [src: plant_microbiome_ecotypes] The two projects use different analyses, so the core percentages are stated separately. See [[concepts/core-versus-accessory-partitioning-of-gene-functions-and-trait-genes]].
 
-## Caveats
+## Detection and mobility
 
-The nifH cluster count was 2,756, against ~1,913 estimated in the research plan (43% higher). The report attributes this to incremental growth of the GTDB r214 pangenome. It states that the discrepancy does not affect any analysis. [src: pgp_pangenome_ecology] The soil depletion rests on the database composition, as the report itself explains. [src: pgp_pangenome_ecology]
+Pfam LIKE recovery added nitrogen-fixation markers to 2,872 species, cases where bakta and InterProScan annotations diverge. The refined marker panel gated module M00175 at ≥2 genes, which reduced nif-positive species by 346 (14% reduction). See [[concepts/domain-based-marker-detection-and-annotation-method-bias]]. In the per-marker horizontal gene transfer (HGT) analysis, nitrogen-fixation markers had a transposase co-occurrence OR of 3.76. [src: plant_microbiome_ecotypes] See [[concepts/mobile-elements-and-horizontal-transfer-of-plant-interaction-genes]].
 
 ## Open Directions
 
-- Compare marine/aquatic diazotrophs with legume-symbiotic rhizobia and free-living soil diazotrophs in genome structure and PGP trait co-occurrence.
-- Test whether the Bacillota_A soil enrichment holds after correcting for the database's taxonomic composition.
-- Check which genera drive the difference between the root enrichment (OR = 14.5) and the genus-robust estimate (OR = 2.71).
+- Compare marine/aquatic diazotrophs, legume-symbiotic rhizobia and free-living soil diazotrophs in genome structure and PGP trait co-occurrence, to close the guild-stratification gap the report names.
+- Re-test the nifH soil depletion with phylum-stratified models beyond Bacillota_A to see how far taxonomy drives it.
+- Compare core fractions of nifH across the two projects using one shared core definition.

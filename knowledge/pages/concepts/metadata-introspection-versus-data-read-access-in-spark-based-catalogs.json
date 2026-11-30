@@ -1,27 +1,27 @@
 {
  "sections": {
-  "introspection-can-be-blocked-while-reads-succeed": {
-   "claims": {
-    "nmdc_context_audit:n32": "edit",
-    "nmdc_context_audit:n54": "edit",
-    "pitfalls:n107": "edit",
-    "pitfalls:n111": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
   "lead": {
    "claims": {
     "nmdc_context_audit:n32": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "metadata-queries-are-cheap-and-data-reads-can-succeed-where-introspection-fails": {
+   "claims": {
+    "gene_function_ecological_agora:n1200": "edit",
+    "nmdc_context_audit:n31": "edit",
+    "nmdc_context_audit:n32": "edit",
+    "nmdc_context_audit:n54": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -32,20 +32,21 @@
     "pitfalls:n6": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "row-counts-through-iceberg-metadata": {
+  "reading-permission-errors": {
    "claims": {
-    "nmdc_context_audit:n31": "edit"
+    "pitfalls:n107": "edit",
+    "pitfalls:n111": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

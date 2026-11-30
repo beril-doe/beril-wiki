@@ -1,11 +1,11 @@
 ---
 type: "Concept"
 description: "Whether growth rate, lag time and yield can be predicted from KO presence/absence or bulk genome features under cross-genus holdout, and what features might be needed instead; it stops at binary growth."
-sources: ["summaries/genotype_to_phenotype_enigma__REPORT.md", "summaries/pitfalls.md"]
+sources: ["summaries/adp1_triple_essentiality__REPORT.md", "summaries/cf_formulation_design__REPORT.md", "summaries/genotype_to_phenotype_enigma__REPORT.md", "summaries/metal_cross_resistance__REPORT.md", "summaries/metal_fitness_atlas__REPORT.md", "summaries/pitfalls.md"]
 ---
 # Predictability of continuous growth kinetics from gene content
 
-Continuous growth kinetics (growth rate µmax, lag time and yield) could not be predicted from KEGG ortholog (KO) presence/absence or from bulk genome features when whole genera were held out. The evidence comes from one project, [[summaries/genotype_to_phenotype_enigma__REPORT|genotype_to_phenotype_enigma]], on ENIGMA strains. It is a consistent null across two model types, and the report reads it as biological, not as a data shortfall. [src: genotype_to_phenotype_enigma]
+Growth rate, lag time and yield could not be predicted from gene content under cross-genus holdout in the one study that tested it directly, the ENIGMA genotype-to-phenotype project. Its authors read this as a biological limit rather than a data shortage. Other reports give indirect support: gene presence misses quantitative fitness effects in metals and in Acinetobacter baylyi ADP1. The direct test comes from a single dataset, with n=7 for the cross-strain target test. [src: genotype_to_phenotype_enigma]
 
 ## Literature Context
 
@@ -19,32 +19,34 @@ The abstracts leave several points untested, and the corpus does not settle them
 
 The hub's GC% inconsistency and the GC confounding of CUB reported in cf_formulation_design are not addressed by these abstracts, so they remain open.
 
-## Evidence for non-predictability
+## Direct test: ENIGMA growth parameters
 
-Growth rate (mumax), lag time and yield (max_A) all showed negative R^2 under genus-blocked holdout. This held for the full KO model (NB07, 46K pairs) and for a dedicated bulk-feature regression. The bulk features were genome size, rRNA/tRNA copies, GC%, coding density, KO count and operons. [src: genotype_to_phenotype_enigma] A separate cross-strain test with n=7 also gave negative R^2 for mumax, lag and max_A. [src: genotype_to_phenotype_enigma]
+Growth rate (mumax), lag time and yield (max_A) all show negative R^2 under genus-blocked holdout. The report states this for both the full KO (KEGG ortholog) model (NB07, 46K pairs) and a dedicated bulk-feature regression, whose listed features are genome size, rRNA/tRNA copies, GC%, coding density, KO count and operons. The same report says GC% was available for only 32/727 genomes and was planned but not computed for the growth model. The report therefore lists GC% among the bulk features while also saying it was not used, and the page does not resolve that. The report states that continuous targets are not predictable cross-strain with n=7. It concludes that µmax, lag and yield are not predictable from KO content or bulk genomic features under cross-genus holdout. [src: genotype_to_phenotype_enigma] For how to read negative R², see [[concepts/interpreting-negative-out-of-sample-r-in-environmental-predictive-models]].
 
-Weak univariate correlations exist: n_unique_KOs against mumax gave r=+0.42, and n_tRNA against mumax gave r=+0.30. [src: genotype_to_phenotype_enigma] The report attributes both to phylogenetic confounding: large-genome Pseudomonas grow fast and small-genome Pedobacter grow slowly. [src: genotype_to_phenotype_enigma] Under cross-genus holdout these correlations gave zero predictive power. [src: genotype_to_phenotype_enigma]
+### Weak correlations are confounded
 
-## Why the report calls it biological
+Weak univariate correlations exist: n_unique_KOs vs mumax r=+0.42, and n_tRNA vs mumax r=+0.30. The report attributes them to phylogenetic confounding. Large-genome Pseudomonas grow fast and small-genome Pedobacter grow slowly. Under cross-genus holdout these correlations provide zero predictive power. [src: genotype_to_phenotype_enigma] See also [[concepts/small-cohort-and-phylogenetic-confounding-in-lineage-level-comparisons]].
 
-The report says that 46K training pairs and 123 ENIGMA strains with continuous targets are enough data. It therefore treats the limit as biological. [src: genotype_to_phenotype_enigma] KO presence tells you whether an organism can use a substrate, not how fast. [src: genotype_to_phenotype_enigma] Growth rate depends on enzyme kinetics (Kcat, Km), expression levels and ribosome efficiency, and binary KO presence/absence captures none of these. [src: genotype_to_phenotype_enigma]
+## Why gene content may fail
 
-## Features that were not tested
+The report calls this a fundamental biological limitation, not a data problem. KO presence/absence says whether an organism can use a substrate, not how fast. It argues the data are sufficient, with 46K training pairs and 123 ENIGMA strains providing continuous targets. It names the determinants of growth rate as enzyme kinetics (Kcat, Km), expression levels and ribosome efficiency. Binary KO presence/absence captures none of them. [src: genotype_to_phenotype_enigma] This is the report's interpretation of the prediction failures. See [[concepts/predictability-of-binary-growth-phenotypes-from-gene-content]] for the binary case.
 
-Some planned features were not computed for the growth model, so the null applies only to the features that were used. The report lists GC%, codon usage bias and Morgan molecular fingerprints as planned but not computed. [src: genotype_to_phenotype_enigma] GC% was available for only 32/727 genomes. [src: genotype_to_phenotype_enigma] The report's bulk-feature regression, however, lists GC% among its features. [src: genotype_to_phenotype_enigma] The claims do not say how this fits with the 32/727 coverage, so treat the GC% status as unresolved. Codon usage bias needs nucleotide sequences that JupyterHub cannot access. [src: genotype_to_phenotype_enigma] Morgan fingerprints need RDKit. [src: genotype_to_phenotype_enigma] The report says these would be needed for continuous growth-rate prediction. [src: genotype_to_phenotype_enigma] It also says such prediction would need CUB computation from GenBank files, which are on the CGCMS server but not reachable from JupyterHub, or else expression data. [src: genotype_to_phenotype_enigma]
+## Related evidence from other projects
 
-## Codon usage bias as the proposed next feature
+- In Acinetobacter baylyi ADP1, FBA (flux balance analysis) cannot predict growth-rate variation within dispensable genes. [src: adp1_triple_essentiality] The report describes FBA as a threshold classifier. It predicts whether a knockout reduces growth to zero, not the size of the reduction. [src: adp1_triple_essentiality]
+- The same ADP1 report finds that continuous fitness values (AUC=0.70-0.73) outperform binary essentiality_fraction (AUC=0.34-0.40) for essentiality prediction. AUC is the area under the curve. [src: adp1_triple_essentiality] It concludes that continuous metrics capture biology that binary classifications miss. [src: adp1_triple_essentiality] See [[concepts/continuous-versus-binary-predictors-of-gene-essentiality]] and [[concepts/metabolic-model-prediction-of-growth-defects-among-dispensable-genes]].
+- For metals, the fitness report says its data add a quantitative-magnitude dimension: genes can be partially important, not just present or absent. [src: metal_cross_resistance] The metal fitness atlas found that repertoire prediction failed validation, so gene presence/absence does not predict metal tolerance. It says a regulatory or expression-based model is needed. [src: metal_fitness_atlas] It notes this echoes Rosconi et al. (2022), who found that gene essentiality is context-dependent. [src: metal_fitness_atlas] See [[concepts/pangenome-scale-prediction-of-metal-tolerance-from-gene-content]].
+- In the PA14 competition study, adding kinetic features to the metabolic overlap model raised prediction to R² = 0.311 for the 29 isolates with all three assay types. [src: cf_formulation_design] This is a different outcome and population from the ENIGMA test, so the two are not directly comparable.
 
-The report proposes [[entities/codon-usage-bias|codon usage bias]] as the natural next feature. It correlates with maximum growth rate through ribosomal protein optimization. [src: genotype_to_phenotype_enigma] The report cites Xu et al. (2025, Phydon) for this. [src: genotype_to_phenotype_enigma] The proposed test uses gRodon S-value or ENC from CDS nucleotide sequences. It asks whether ribosomal efficiency explains the µmax variation that KO presence cannot. [src: genotype_to_phenotype_enigma] This needs GenBank files on the CGCMS server that JupyterHub cannot currently reach. [src: genotype_to_phenotype_enigma]
+## Features not yet tried
 
-## Tensions
+GC%, codon usage bias (CUB) and Morgan molecular fingerprints were planned but not computed. GC% was available for only 32/727 genomes. CUB needs nucleotide sequences not accessible from JupyterHub. Morgan fingerprints need RDKit. The report says these would be needed for continuous growth-rate prediction. [src: genotype_to_phenotype_enigma] Without them the null result covers only KO content and the bulk features actually computed.
 
-- In cf_formulation_design, cross-species CUB comparisons were confounded by GC content, which varied 31–73%. [src: pitfalls] CUB is considered meaningful only within species or across species with similar GC content. [src: pitfalls] These claims concern cross-species comparisons in another project; they do not show how GC content would affect the proposed ENIGMA test. See also [[summaries/pitfalls]].
-- The GC% status is inconsistent: it is listed among the bulk-feature regression inputs [src: genotype_to_phenotype_enigma], yet also as not computed and available for only 32/727 genomes. [src: genotype_to_phenotype_enigma]
+CUB is the proposed next feature because it correlates with maximum growth rate through ribosomal protein optimization. Xu et al. (2025, Phydon) are cited as showing this. The report proposes measuring it as gRodon S-value or ENC from CDS nucleotide sequences, to test whether ribosomal efficiency explains the µmax variation that KO presence cannot. See [[entities/codon-usage-bias]]. Prediction would need CUB computed from GenBank files, or expression data. The GenBank files sit on the CGCMS server, not on JupyterHub. [src: genotype_to_phenotype_enigma] Cross-species CUB comparisons (e.g., PA vs commensals) are confounded by GC content variation (31–73%). CUB is meaningful only within species or across species with similar GC content. [src: pitfalls]
 
 ## Open Directions
 
-- Compute gRodon S-value or ENC from the CGCMS GenBank CDS sequences. Then test whether CUB predicts µmax under genus-blocked holdout, which closes the missing-feature gap.
-- Check GC content variation among the ENIGMA genomes and include GC% as a covariate or stratifier in the CUB test, given the GC confounding of CUB reported elsewhere.
-- Test whether expression data, where available, improves lag and yield prediction over the KO model.
-- Clarify which genomes had GC% in the bulk-feature regression, and repeat it with GC% for all 727 genomes.
+- Compute gRodon S-value or ENC from the CGCMS GenBank files and test whether it explains µmax variation under the same genus-blocked holdout. This closes the gap on whether ribosomal efficiency adds signal.
+- Control for GC content, or restrict comparisons to similar-GC genera, when testing CUB. This addresses the GC confound.
+- Add expression data or enzyme-kinetic proxies to the KO model. This tests whether the biological-limit explanation holds.
+- Repeat the holdout with more than 7 strains in the cross-strain test, and compare within-genus with cross-genus splits. This separates phylogenetic confounding from a true absence of signal.

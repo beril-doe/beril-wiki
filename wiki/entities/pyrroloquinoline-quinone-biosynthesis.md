@@ -32,7 +32,7 @@ See [[concepts/support-gene-networks-around-catabolic-pathways]].
 
 ## PQQ in xoxF-bearing genomes
 
-PQQ is described as an obligate cofactor of XoxF. [src: lanthanide_methylotrophy_atlas] The pilot found 2,320 xoxF-bearing genomes with no eggNOG PQQ-biosynthesis annotation. [src: lanthanide_methylotrophy_atlas]
+PQQ is described as an obligate cofactor of XoxF. The pilot found 2,320 xoxF-bearing genomes with no eggNOG PQQ-biosynthesis annotation. [src: lanthanide_methylotrophy_atlas]
 
 | Category | Genomes | % of xoxF set |
 |---|---|---|
@@ -42,11 +42,11 @@ PQQ is described as an obligate cofactor of XoxF. [src: lanthanide_methylotrophy
 | Bakta-only partial (1–2 PQQ products) | 389 [src: lanthanide_methylotrophy_atlas] | 10.5 % [src: lanthanide_methylotrophy_atlas] |
 | No PQQ detected by either source | 897 [src: lanthanide_methylotrophy_atlas] | 24.3 % [src: lanthanide_methylotrophy_atlas] |
 
-Of 2,185 genomes with no eggNOG pqq, 1,288 (59 %) have at least one bakta PQQ product. The report calls these annotation gaps. [src: lanthanide_methylotrophy_atlas] The 897 genomes lacking evidence from either source are candidates for assembly incompleteness, pseudogenization or reliance on community-acquired PQQ. Telling these apart needs sequence-level inspection, which the report left out of scope. [src: lanthanide_methylotrophy_atlas] The report also says bakta over-calls pqqA-E in the hit-bearing genome matrix, so it uses eggNOG as primary. [src: lanthanide_methylotrophy_atlas] See [[concepts/pqq-cofactor-biosynthesis-support-in-xoxf-bearing-genomes]] and [[concepts/annotation-source-disagreement-and-coverage]].
+Of 2,185 genomes with no eggNOG pqq, 1,288 (59 %) have at least one bakta PQQ product. The report calls these annotation gaps. The 897 genomes lacking evidence from either source are candidates for assembly incompleteness, pseudogenization or reliance on community-acquired PQQ. Telling these apart needs sequence-level inspection, which the report left out of scope. The report also says bakta over-calls pqqA-E in the hit-bearing genome matrix, so it uses eggNOG as primary. [src: lanthanide_methylotrophy_atlas] See [[concepts/pqq-cofactor-biosynthesis-support-in-xoxf-bearing-genomes]] and [[concepts/annotation-source-disagreement-and-coverage]].
 
 ## Pangenome distribution and PGP associations
 
-pqqD is the most widespread PGP gene, present in 11,040 species and 55.5% core. [src: pgp_pangenome_ecology] It is the most promiscuous pqq gene and is a single-gene orphan in many species lacking other pqq genes. [src: pgp_pangenome_ecology] Excluding pqqD, pqqC is the most prevalent focal trait, in 3,028 species (26.8% of species with any PGP gene). [src: pgp_pangenome_ecology]
+pqqD is the most widespread PGP gene, present in 11,040 species and 55.5% core. It is the most promiscuous pqq gene and is a single-gene orphan in many species lacking other pqq genes. Excluding pqqD, pqqC is the most prevalent focal trait, in 3,028 species (26.8% of species with any PGP gene). [src: pgp_pangenome_ecology]
 
 | Gene | Core | Auxiliary | Singleton |
 |---|---|---|---|
@@ -54,7 +54,7 @@ pqqD is the most widespread PGP gene, present in 11,040 species and 55.5% core. 
 | pqqB | 78.1% [src: pgp_pangenome_ecology] | 8.9% [src: pgp_pangenome_ecology] | 13.0% [src: pgp_pangenome_ecology] |
 | pqqD | 55.5% [src: pgp_pangenome_ecology] | 17.0% [src: pgp_pangenome_ecology] | 27.5% [src: pgp_pangenome_ecology] |
 
-pqqD is an outlier, with 55.5% core against 63–81% for other PGP genes. Its singleton fraction of 27.5% is the highest, which suggests occasional horizontal spread as a standalone gene. [src: pgp_pangenome_ecology] The functional pqqB–pqqC operon as a unit is predominantly core. [src: pgp_pangenome_ecology] See [[concepts/core-versus-accessory-partitioning-of-gene-functions-and-trait-genes]].
+pqqD is an outlier, with 55.5% core against 63–81% for other PGP genes. Its singleton fraction of 27.5% is the highest, which suggests occasional horizontal spread as a standalone gene. The functional pqqB–pqqC operon as a unit is predominantly core. [src: pgp_pangenome_ecology] See [[concepts/core-versus-accessory-partitioning-of-gene-functions-and-trait-genes]].
 
 Co-occurrence and environment:
 

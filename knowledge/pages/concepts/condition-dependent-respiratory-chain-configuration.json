@@ -1,20 +1,34 @@
 {
  "sections": {
-  "caveats": {
+  "cross-species-view": {
    "claims": {
-    "respiratory_chain_wiring:n34": "edit",
-    "respiratory_chain_wiring:n48": "edit",
-    "respiratory_chain_wiring:n70": "edit"
+    "aromatic_catabolism_network:n28": "edit",
+    "aromatic_catabolism_network:n33": "edit",
+    "aromatic_catabolism_network:n65": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "condition-specific-requirements": {
+  "lead": {
    "claims": {
+    "respiratory_chain_wiring:n0": "edit",
+    "respiratory_chain_wiring:n34": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "substrate-specific-requirements": {
+   "claims": {
+    "adp1_deletion_phenotypes:n34": "edit",
+    "adp1_triple_essentiality:n56": "edit",
     "discoveries:n327": "edit",
     "discoveries:n328": "edit",
     "discoveries:n329": "edit",
@@ -30,26 +44,28 @@
     "respiratory_chain_wiring:n7": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "lead": {
+  "tensions": {
    "claims": {
-    "discoveries:n327": "edit",
-    "respiratory_chain_wiring:n0": "edit",
-    "respiratory_chain_wiring:n34": "edit"
+    "aromatic_catabolism_network:n33": "edit",
+    "aromatic_catabolism_network:n65": "edit",
+    "aromatic_catabolism_network:n68": "edit",
+    "respiratory_chain_wiring:n48": "edit",
+    "respiratory_chain_wiring:n70": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "the-three-nadh-dehydrogenases": {
+  "three-nadh-dehydrogenases": {
    "claims": {
     "discoveries:n344": "edit",
     "respiratory_chain_wiring:n10": "edit",
@@ -59,14 +75,15 @@
     "respiratory_chain_wiring:n9": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "why-flux-not-regulation": {
+  "why-flux-rather-than-regulation": {
    "claims": {
+    "aromatic_catabolism_network:n4": "edit",
     "discoveries:n338": "edit",
     "discoveries:n339": "edit",
     "discoveries:n340": "edit",
@@ -76,9 +93,9 @@
     "respiratory_chain_wiring:n61": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

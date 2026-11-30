@@ -6,7 +6,7 @@ aliases: ["pcaGH"]
 ---
 # Protocatechuate 3,4-dioxygenase
 
-Protocatechuate 3,4-dioxygenase (pcaGH) is a non-heme Fe²⁺-dependent ring-cleavage enzyme in ADP1. [src: aromatic_catabolism_network] Its iron requirement is the report's explanation for a group of iron acquisition genes in the quinate-specific network. [src: aromatic_catabolism_network]
+Protocatechuate 3,4-dioxygenase (pcaGH) is a non-heme Fe²⁺-dependent ring-cleavage enzyme in ADP1. Its iron requirement is the report's explanation for a group of iron acquisition genes in the quinate-specific network. [src: aromatic_catabolism_network]
 
 ## Key facts
 

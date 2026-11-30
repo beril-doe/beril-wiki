@@ -240,6 +240,26 @@
       "label": "Asks whether pangenome openness tracks the environment effect on gene content across species.",
       "relation": "one extends the other"
     },
+    "pair:essential_metabolome--b0e04450|nmdc_community_metabolic_ecology--ddb1a444": {
+      "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+      "label": "",
+      "relation": "not the same question"
+    },
+    "pair:essential_metabolome--b0e04450|pathway_capability_dependency--63330e78": {
+      "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+      "label": "",
+      "relation": "not the same question"
+    },
+    "pair:essential_metabolome--be48dd15|metabolic_capability_dependency--b05947a9": {
+      "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+      "label": "Complete amino acid pathways in seven organisms versus latent carbon and amino acid pathways.",
+      "relation": "similar comparison, different scope"
+    },
+    "pair:essential_metabolome--be48dd15|pathway_capability_dependency--63330e78": {
+      "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+      "label": "",
+      "relation": "not the same question"
+    },
     "pair:field_vs_lab_fitness--18b97ff6|metal_fitness_atlas--7bedd365": {
       "input": "kb:20261124-015026-a0e268-compile-corpus",
       "label": "Both compare stress-important genes with baseline for core genome share, in one bacterium versus many.",
@@ -735,6 +755,18 @@
       "lines": "3729292a962b",
       "relation": "lists it as a reference only"
     },
+    "ref:metabolic_capability_dependency>ecotype_analysis": {
+      "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+      "label": "",
+      "lines": "6d5b8752e4e0",
+      "relation": "not a reference"
+    },
+    "ref:metabolic_capability_dependency>pangenome_openness": {
+      "input": "kb:20261130-030900-4f9453-records-186bbd5124",
+      "label": "Uses the other project's species pangenome openness data to compare with fitness-neutral pathways.",
+      "lines": "e9cb2d92c93f",
+      "relation": "uses its data or methods"
+    },
     "ref:metal_cross_resistance>bacdive_metal_validation": {
       "input": "kb:20261124-015026-a0e268-compile-corpus",
       "label": "Explains the null isolation-environment result using the other project's finding that tolerance prediction needs many strains.",
@@ -1120,6 +1152,13 @@
       "label": "Asks whether pangenome openness tracks the environment effect on gene content across species.",
       "level": "finding",
       "type": "one extends the other"
+    },
+    {
+      "a": "essential_metabolome--be48dd15",
+      "b": "metabolic_capability_dependency--b05947a9",
+      "label": "Complete amino acid pathways in seven organisms versus latent carbon and amino acid pathways.",
+      "level": "finding",
+      "type": "similar comparison, different scope"
     },
     {
       "a": "field_vs_lab_fitness--18b97ff6",
@@ -1624,6 +1663,13 @@
       "label": "Points to the other project's proposed lanthanum and cerium gene fitness screens in soil bacteria.",
       "level": "project",
       "type": "lists it as a reference only"
+    },
+    {
+      "a": "metabolic_capability_dependency",
+      "b": "pangenome_openness",
+      "label": "Uses the other project's species pangenome openness data to compare with fitness-neutral pathways.",
+      "level": "project",
+      "type": "uses its data or methods"
     },
     {
       "a": "metal_cross_resistance",

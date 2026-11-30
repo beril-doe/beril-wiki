@@ -5,7 +5,7 @@ sources: ["summaries/harvard_forest_warming__REPORT.md"]
 ---
 # Soil metabolite richness under warming and substrate depletion
 
-Heated mineral soil at Harvard Forest has fewer detectable metabolites than control mineral soil (155 vs 167 ChEBI per sample, MW p=0.012). [src: harvard_forest_warming] The report reads this as consistent with faster substrate turnover under warming. [src: harvard_forest_warming] The evidence is one site and a small sample, and it comes from detection counts only. The result is suggestive, not mechanistic. See [[summaries/harvard_forest_warming__REPORT]] for the full report.
+Heated mineral soil at Harvard Forest has fewer detectable metabolites than control mineral soil (155 vs 167 ChEBI per sample, MW p=0.012). The report reads this as consistent with faster substrate turnover under warming. [src: harvard_forest_warming] The evidence is one site and a small sample, and it comes from detection counts only. The result is suggestive, not mechanistic. See [[summaries/harvard_forest_warming__REPORT]] for the full report.
 
 ## Literature Context
 
@@ -19,7 +19,7 @@ The hub's finding is that heated mineral soil at Harvard Forest has fewer detect
 
 ## Richness change in heated soils
 
-Heated mineral samples have significantly fewer detectable metabolites, a ~7% drop. [src: harvard_forest_warming] Mean ChEBI counts per sample were 167 ± 9 in control mineral and 155 ± 4 in heated mineral, with [[entities/mann-whitney-u-test|MW]] p=0.012. [src: harvard_forest_warming]
+Heated mineral samples have significantly fewer detectable metabolites, a ~7% drop. Mean ChEBI counts per sample were 167 ± 9 in control mineral and 155 ± 4 in heated mineral, with [[entities/mann-whitney-u-test|MW]] p=0.012. [src: harvard_forest_warming]
 
 Organic samples moved in the same direction but not significantly. Control organic samples had 173 ± 6 and heated organic samples had 160 ± 13, with p=0.209. [src: harvard_forest_warming]
 
@@ -37,13 +37,13 @@ These are nominal hits only. Their ChEBI labels were not resolved, because the p
 
 The report calls the drop (155 vs 167 ChEBI, p=0.012) qualitatively consistent with the published substrate-depletion narrative. [src: harvard_forest_warming]
 
-Two studies support that narrative in the report's account. Melillo et al. (2017, Science) document a 4-phase oscillating soil-C loss trajectory under +5°C warming. [src: harvard_forest_warming] Domeignoz-Horta et al. (2022, GCB) studied 28-year warmed plots. They argue that reduced substrate quantity and quality, not thermal acclimation, drives the apparent warming response. [src: harvard_forest_warming]
+Two studies support that narrative in the report's account. Melillo et al. (2017, Science) document a 4-phase oscillating soil-C loss trajectory under +5°C warming. Domeignoz-Horta et al. (2022, GCB) studied 28-year warmed plots. They argue that reduced substrate quantity and quality, not thermal acclimation, drives the apparent warming response. [src: harvard_forest_warming]
 
 ## Limits and proposed follow-up
 
 The report has no quantitative metabolomics, NOM or proteomics, because it excludes nmdc_arkin tables. Equivalent layers exist in nmdc_arkin.{nom_gold, metabolomics_gold, proteomics_gold}. [src: harvard_forest_warming] See also annotation and environmental metadata table gaps in the data lakehouse.
 
-The report proposes adding those quantitative layers to strengthen H2. It calls quantitative SOM chemistry the most direct complement to its gene-level findings. [src: harvard_forest_warming] It also proposes resolving ChEBI labels for the top differential hits with an ontology resolver and running pathway enrichment against KEGG modules. [src: harvard_forest_warming]
+The report proposes adding those quantitative layers to strengthen H2. It calls quantitative SOM chemistry the most direct complement to its gene-level findings. It also proposes resolving ChEBI labels for the top differential hits with an ontology resolver and running pathway enrichment against KEGG modules. [src: harvard_forest_warming]
 
 ## Open Directions
 

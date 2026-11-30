@@ -33,15 +33,15 @@ Organic horizon, relative abundance in control and heated samples, log2 FC (fold
 
 Verrucomicrobia, Cyanobacteria and Proteobacteria have q above 0.05, so they do not pass q<0.05. [src: harvard_forest_warming]
 
-The report states that the Actinobacteria-up, Acidobacteria-down signal is recoverable from kraken2 read-based taxonomy at q<0.05 in 14+14 samples. [src: harvard_forest_warming] It also states that this signal directly reproduces the 16S-amplicon and metagenome-based warming signature from the same research team. [src: harvard_forest_warming]
+The report states that the Actinobacteria-up, Acidobacteria-down signal is recoverable from kraken2 read-based taxonomy at q<0.05 in 14+14 samples. It also states that this signal directly reproduces the 16S-amplicon and metagenome-based warming signature from the same research team. [src: harvard_forest_warming]
 
 ## Whole-community structure
 
-Horizon explains more community variation than warming does. PERMANOVA (permutational multivariate analysis of variance, see [[entities/permanova]]) on Bray-Curtis genus distances gives treatment R²=7.6% (p=0.069). [src: harvard_forest_warming] It gives horizon R²=30.6% (p=0.0002). [src: harvard_forest_warming] The treatment × horizon 4-cell model gives R²=41% (p=0.0002). [src: harvard_forest_warming] The treatment effect alone is therefore not significant at p<0.05 in this test. [src: harvard_forest_warming]
+Horizon explains more community variation than warming does. PERMANOVA (permutational multivariate analysis of variance, see [[entities/permanova]]) on Bray-Curtis genus distances gives treatment R²=7.6% (p=0.069). It gives horizon R²=30.6% (p=0.0002). The treatment × horizon 4-cell model gives R²=41% (p=0.0002). The treatment effect alone is therefore not significant at p<0.05 in this test. [src: harvard_forest_warming]
 
 ## Relation to published work
 
-The report cites DeAngelis et al. (2015, Front. Microbiol.) as finding Actinobacteria, Alphaproteobacteria and Acidobacteria the strongest warming-responsive phyla across 5/8/20-year warmed plots, with shifts most pronounced in the organic horizon. [src: harvard_forest_warming] This **supports** the horizon pattern above. The report cites Pold et al. (2016, AEM) as showing that warming increases the fraction of carbohydrate-degrading genes affiliated with Actinobacteria. [src: harvard_forest_warming] It cites Choudoir et al. (2025, mSphere) as finding that heated-plot isolate genomes are enriched in central carbohydrate and N metabolism and show reduced codon usage bias. [src: harvard_forest_warming] The report reads this as a hypothesis-level interpretation: the Actinobacteria enrichment may reflect sub-clade selection rather than only a compositional shift. [src: harvard_forest_warming]
+The report cites DeAngelis et al. (2015, Front. Microbiol.) as finding Actinobacteria, Alphaproteobacteria and Acidobacteria the strongest warming-responsive phyla across 5/8/20-year warmed plots, with shifts most pronounced in the organic horizon. This **supports** the horizon pattern above. The report cites Pold et al. (2016, AEM) as showing that warming increases the fraction of carbohydrate-degrading genes affiliated with Actinobacteria. It cites Choudoir et al. (2025, mSphere) as finding that heated-plot isolate genomes are enriched in central carbohydrate and N metabolism and show reduced codon usage bias. The report reads this as a hypothesis-level interpretation: the Actinobacteria enrichment may reflect sub-clade selection rather than only a compositional shift. [src: harvard_forest_warming]
 
 ## Open Directions
 

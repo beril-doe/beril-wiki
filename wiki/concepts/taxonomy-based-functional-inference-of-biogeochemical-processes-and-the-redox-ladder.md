@@ -1,11 +1,11 @@
 ---
 type: "Concept"
 description: "Covers mapping 16S taxonomy to process potential, redox-ordered process hotspots and the limits of trait inference; stops at direct genomic or geochemical evidence."
-sources: ["summaries/discoveries.md", "summaries/enigma_sso_asv_ecology__REPORT.md"]
+sources: ["summaries/bacdive_phenotype_metal_tolerance__REPORT.md", "summaries/discoveries.md", "summaries/enigma_sso_asv_ecology__REPORT.md", "summaries/lab_field_ecology__REPORT.md", "summaries/phb_granule_ecology__REPORT.md", "summaries/prophage_ecology__REPORT.md"]
 ---
 # Taxonomy-based functional inference of biogeochemical processes and the redox ladder
 
-Taxonomy-based functional inference assigns process potential (for example denitrification or fermentation) to 16S taxa through literature-based traits. In the SSO grid (a 3×3 grid of wells), this approach places processes along a thermodynamic redox ladder. [src: discoveries, enigma_sso_asv_ecology] The evidence is inferential: the trait assignments are literature-based, not direct genomic evidence, and the report proposes shotgun metagenomics to confirm them. [src: enigma_sso_asv_ecology] See [[entities/subsurface-observatory-well-grid]] and [[summaries/enigma_sso_asv_ecology__REPORT]].
+Taxonomy-based functional inference assigns process potential to communities from 16S composition, using trait assignments for taxa. The main test case is the Subsurface Observatory well grid (SSO, see [[entities/subsurface-observatory-well-grid]]), where the inferred processes line up along a redox ladder. The SSO inference relies on literature-based trait assignments rather than direct genomic evidence. [src: enigma_sso_asv_ecology]
 
 ## Literature Context
 
@@ -19,35 +19,40 @@ The corpus's spatially explicit mapping of process distributions across a well g
 
 ## Mapping 16S taxonomy to process potential
 
-The report infers processes at three taxonomic resolutions (phylum, class, genus) and calls this the first spatially explicit mapping of process distributions across the SSO grid. [src: enigma_sso_asv_ecology] Class-level inference covered 22 classes with 78% coverage, and genus-level inference annotated 65 genera with 21% coverage. [src: enigma_sso_asv_ecology] The genus-level annotation spans 12 biogeochemical process categories. [src: enigma_sso_asv_ecology] The class-level redox index ranged from 0.047 (M6) to 0.227 (U3). [src: enigma_sso_asv_ecology]
+The SSO analysis used two resolutions: class-level traits covering 22 classes with 78% coverage, and genus-level annotation of 65 genera with 21% coverage. The genus-level annotation spans 12 biogeochemical process categories. The report claims this is the first spatially explicit mapping of process distributions across the SSO 3×3 grid, inferred at phylum, class and genus resolutions. [src: enigma_sso_asv_ecology]
 
-## The redox ladder and process hotspots
+The same approach was applied elsewhere. For polyhydroxybutyrate (PHB) ecology, 3,014/3,492 (86.3%) NMDC taxon columns mapped to GTDB genera with known PHB status. [src: phb_granule_ecology] A prophage project reused the approach and states that it was validated for PHB granule ecology but not independently for prophage genes. [src: prophage_ecology]
 
-Genus-level inference maps the denitrification → iron reduction → fermentation ladder onto the grid. [src: discoveries] The report describes the full electron acceptor sequence as O₂ → NO₃⁻ → Fe(III) → SO₄²⁻ → fermentation, with well-specific hotspots. [src: enigma_sso_asv_ecology] It reads this spatial pattern as running from oxidative processes at plume entry U3, through denitrification at mixing-zone M5, to fermentation at plume terminus L9. [src: enigma_sso_asv_ecology]
+## The redox ladder on the SSO grid
 
-| Process | Peak well | Share | Key genera | Report's interpretation |
+Genus-level inference maps the denitrification → iron reduction → fermentation redox ladder onto the grid. [src: discoveries] The report describes the sequence as O₂ → NO₃⁻ → Fe(III) → SO₄²⁻ → fermentation. It runs from oxidative processes at U3 through denitrification at M5 to fermentation at L9. The class-level redox index ranged from 0.047 (M6) to 0.227 (U3). [src: enigma_sso_asv_ecology]
+
+Process hotspots by well (genus-based):
+
+| Process | Peak well | Share | Genera | Report's interpretation |
 |---|---|---|---|---|
-| Iron oxidation | U3 | 2.8% | Sideroxydans | Fe²⁺ meets O₂ at plume entry [src: enigma_sso_asv_ecology] |
-| Nitrification | U3 | 2.3% | Ca. Nitrosotalea | NH₄⁺ meets O₂ at plume entry [src: enigma_sso_asv_ecology] |
-| Iron reduction | U1 | 2.3% | Anaeromyxobacter | Available Fe(III), suboxic [src: enigma_sso_asv_ecology] |
 | Denitrification | M5 | 7.7% | Rhodanobacter | Plume mixing zone, NO₃⁻ meets organic C [src: enigma_sso_asv_ecology] |
+| Iron oxidation | U3 | 2.8% | Sideroxydans | Plume entry, Fe²⁺ meets O₂ [src: enigma_sso_asv_ecology] |
+| Nitrification | U3 | 2.3% | Ca. Nitrosotalea | Plume entry, NH₄⁺ meets O₂ [src: enigma_sso_asv_ecology] |
+| Iron reduction | U1 | 2.3% | Anaeromyxobacter | Available Fe(III), suboxic [src: enigma_sso_asv_ecology] |
 | Sulfur oxidation | M4 | 1.9% | Arcobacter, Thiobacillus | Sulfide meets oxygen [src: enigma_sso_asv_ecology] |
 | Methanotrophy | M4 | 1.9% | Ca. Methanoperedens | Methane flux from deep zones [src: enigma_sso_asv_ecology] |
-| Fermentation | L9 | 5.3% | Spirochaeta, Paenisporosarcina | Terminal reduction, acceptors depleted [src: enigma_sso_asv_ecology] |
+| Fermentation | L9 | 5.3% | Spirochaeta, Paenisporosarcina | Terminal reduction, electron acceptors depleted [src: enigma_sso_asv_ecology] |
 
-Inferred denitrification ranged from 1.9–7.7%, peaking at M5. [src: enigma_sso_asv_ecology, discoveries] Inferred fermentation ranged from 2.0–5.3%, peaking at L9. [src: enigma_sso_asv_ecology] The report explains the M5 hotspot with a plume model: nitrate-rich plume water meets native organic carbon there. [src: enigma_sso_asv_ecology] This is the report's interpretation of inferred taxon abundances. See [[entities/rhodanobacter]], [[entities/sideroxydans]] and [[concepts/geochemical-and-contamination-plume-control-of-subsurface-community-structure]].
-
-M6 is consistently lowest for iron oxidation, sulfur oxidation and nitrification. The report characterizes it as an anaerobic dead zone where the plume core has consumed all terminal electron acceptors. [src: enigma_sso_asv_ecology]
+Inferred denitrification ranged from 1.9–7.7% (peak at M5), and fermentation from 2.0–5.3% (peak at L9). [src: enigma_sso_asv_ecology] M5 hosts a Rhodanobacter denitrification hotspot (7.7%) at the plume mixing zone. [src: discoveries] The report explains it with a plume model: nitrate-rich plume water meets native organic carbon there. See also [[entities/rhodanobacter]] and [[entities/sideroxydans]]. M6 is lowest for iron oxidation, sulfur oxidation and nitrification, and the report calls it an anaerobic dead zone where the plume core has consumed all terminal electron acceptors. The plume explanations are the report's interpretation of the taxonomy-derived patterns. [src: enigma_sso_asv_ecology]
 
 ## Limits of trait inference
 
-Genus-level annotation covers only 21% of total reads (65 of 1,038 genera). Process abundances are therefore lower bounds. [src: enigma_sso_asv_ecology] The unclassified 56% of reads could hold additional functional capacity. [src: enigma_sso_asv_ecology] The report suggests testing this gap against class-level traits (78% coverage), which show consistent redox patterns. [src: enigma_sso_asv_ecology] Species-level classification is ~0%, and genus-level classification covers only 44% of sediment reads. [src: enigma_sso_asv_ecology] See [[concepts/taxonomic-resolution-and-reference-database-limits-in-amplicon-profiling]].
+Genus-level annotation covers only 21% of total reads (65 of 1,038 genera), so process abundances are lower bounds. The unclassified 56% of reads could harbor additional functional capacity. Species-level classification is ~0% and genus level covers only 44% of sediment reads. The report suggests checking this gap against class-level traits (78% coverage), which show consistent redox patterns. [src: enigma_sso_asv_ecology] See [[concepts/taxonomic-resolution-and-reference-database-limits-in-amplicon-profiling]].
 
-Trait assignments are literature-based, not direct genomic evidence. [src: enigma_sso_asv_ecology] Phylum and class trait scores are consensus estimates, not empirical measurements for these populations. [src: enigma_sso_asv_ecology] The report proposes shotgun metagenomics at the same spatial resolution to confirm the inferences. [src: enigma_sso_asv_ecology] That would also capture the 56% of reads without genus-level classification. [src: enigma_sso_asv_ecology]
+Trait scores are also soft. Phylum and class scores are consensus estimates, not measurements for these populations. [src: enigma_sso_asv_ecology] In a separate project, adding phenotype features to a taxonomy-based metal tolerance model lowered predictive power slightly (delta R² = -0.009). The report reads this as phenotypes being noisier proxies for taxonomy, not independent predictors. [src: bacdive_phenotype_metal_tolerance] Taxonomy-based prophage burden inference assumes genus-level conservation of prophage content. That may fail for recently acquired or lost prophages. [src: prophage_ecology]
+
+The reports propose direct evidence as the remedy. The SSO report says shotgun metagenomics at the same spatial resolution would confirm the inferences, which currently rest on taxonomy-to-trait mapping. It would also capture the 56% of reads without genus-level classification. [src: enigma_sso_asv_ecology] Another report proposes using metagenomic data, if available in ENIGMA CORAL genome/assembly tables, instead of 16S amplicons to match Fitness Browser (FB) organisms at species or strain level. [src: lab_field_ecology]
 
 ## Open Directions
 
-- Run shotgun metagenomics on the same 3×3 grid and test whether denitrification genes peak at M5 and fermentation genes at L9. This would replace trait-based inference with genomic evidence.
-- Pair the inferred hotspots with measured nitrate, Fe(II)/Fe(III), sulfate and oxygen at each well. This would test the plume mixing-zone and dead-zone interpretations.
-- Quantify how the class-level (78% coverage) and genus-level (21% coverage) redox patterns differ per well. This would size the effect of the coverage gap.
-- Extend the trait dictionary to the unclassified 56% of reads, using genome-based traits for the taxa found. This would test whether the genus-level estimates are only lower bounds.
+- Run shotgun metagenomics at the same spatial resolution on the SSO grid to test the taxonomy-to-trait inferences and cover reads lacking genus classification.
+- Compare genus-level and class-level redox patterns formally to measure how the 21% coverage gap changes the hotspot calls.
+- Measure nitrate, Fe and sulfate geochemistry at M5, U3, M6 and L9 to test the plume mixing-zone explanations.
+- Where metagenomes exist in ENIGMA CORAL tables, use them instead of 16S to match FB organisms at species or strain level.
+- Validate genus-level conservation of prophage content against genomes.

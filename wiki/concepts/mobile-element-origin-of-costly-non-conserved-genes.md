@@ -1,11 +1,11 @@
 ---
 type: "Concept"
 description: "Whether genes that are burdensome in the lab and absent from the species core are mostly horizontally acquired mobile-element debris, covering their annotation, ortholog breadth, length and organism distribution; stops short of genomic-context tests."
-sources: ["summaries/conservation_fitness_synthesis__REPORT.md", "summaries/costly_dispensable_genes__REPORT.md"]
+sources: ["summaries/cog_analysis__REPORT.md", "summaries/conservation_fitness_synthesis__REPORT.md", "summaries/core_gene_tradeoffs__REPORT.md", "summaries/costly_dispensable_genes__REPORT.md", "summaries/field_vs_lab_fitness__REPORT.md", "summaries/fitness_effects_conservation__REPORT.md", "summaries/truly_dark_genes__REPORT.md"]
 ---
 # Mobile-element origin of costly, non-conserved genes
 
-The question here is whether genes that are burdensome in the lab and absent from the species core are mostly horizontally acquired mobile-element debris. One report (costly_dispensable_genes) says yes, on annotation, ortholog breadth, length and organism-distribution evidence. That evidence is correlational and rests on keywords and annotation categories. Genomic-context tests are only proposed, so the conclusion is supported but not fully tested. The earlier synthesis report left the identity of these genes as an open question. [src: conservation_fitness_synthesis] The later report finds them overwhelmingly associated with mobile genetic elements, which narrows that question but does not settle each gene's identity. [src: conservation_fitness_synthesis, costly_dispensable_genes] See also [[concepts/horizontal-gene-transfer-and-mobile-elements-as-a-source-of-novel-and-dark-genes]] and [[concepts/costly-but-conserved-genes-laboratory-burden-versus-conservation]].
+Genes that are burdensome in the lab and absent from the species core appear to be mostly horizontally acquired mobile-element debris. [src: costly_dispensable_genes] The evidence comes mainly from one analysis, [[summaries/costly_dispensable_genes__REPORT]], which finds consistent signals in annotation, ortholog breadth and gene length. Related reports support the picture indirectly. The identity of these genes was an open question in an earlier synthesis, and genomic-context tests have not yet been run. [src: conservation_fitness_synthesis, costly_dispensable_genes] See also [[concepts/horizontal-gene-transfer-and-mobile-elements-as-a-source-of-novel-and-dark-genes]].
 
 ## Literature Context
 
@@ -19,42 +19,48 @@ The model also bears on the report's "not inert" observation, that 14.1% of cost
 
 Overall, the literature available here neither confirms nor challenges the corpus's main claim. It offers only a theoretical backdrop for persistence of costly mobile elements.
 
-## The candidate set
+## The central finding
 
-The synthesis report identified 5,526 costly and dispensable genes as candidates for ongoing gene loss. [src: conservation_fitness_synthesis] It left open whether they were mobile elements or recently acquired genes on the way out. [src: conservation_fitness_synthesis] The follow-up report concluded that they are overwhelmingly associated with mobile genetic elements. [src: costly_dispensable_genes] It interprets them as the debris of horizontal gene transfer (HGT): insertion sequences, prophage remnants, transposases and defense systems that cost the host metabolically and are not conserved across the species pangenome. [src: costly_dispensable_genes] It also says they have the hallmarks of recently acquired DNA. [src: costly_dispensable_genes]
+The costly_dispensable_genes report concludes that its 5,526 costly+dispensable genes are overwhelmingly associated with mobile genetic elements. It reads them as the genomic debris of horizontal gene transfer (HGT): insertion sequences, prophage remnants, transposases and defense systems that cost the host metabolically and are not conserved across the species pangenome. It concludes they are almost exclusively mobile-element debris rather than degrading metabolic pathways, and suggests HGT-mediated genome expansion is the primary source of costly non-conserved genes. The report also says these genes have the hallmarks of recently acquired DNA. It proposes genomic context analysis, meaning clustering in genomic islands, near tRNA genes or at scaffold edges, as the test of the HGT hallmarks; that test is not yet done. [src: costly_dispensable_genes]
+
+The conservation_fitness_synthesis report had earlier flagged these genes as candidates for ongoing gene loss. That report left open what they are, including whether they are mobile elements or recently acquired genes on their way out. [src: conservation_fitness_synthesis] Burden in the costly_dispensable_genes report means max_fit > 1 in any experiment, so one experiment can classify a gene as burdensome and the classification is sensitive to noise in the fitness data. [src: costly_dispensable_genes]
 
 ## Annotation evidence
 
-Costly+dispensable genes are 7.45x more likely than costly+conserved genes to carry mobile-element keywords in their descriptions (odds ratio, OR=7.45, p=4.6e-71). [src: costly_dispensable_genes] Keywords include transposase, integrase, phage, IS element, recombinase and prophage. [src: costly_dispensable_genes] In SEED functional categories, "Phages, Prophages, Transposable elements, Plasmids" is 11.7x enriched (false discovery rate, FDR=1.3e-17). [src: costly_dispensable_genes] "Virulence" is 26.7x enriched (FDR=5.6e-14). [src: costly_dispensable_genes] The Virulence result rests on small counts, 21 vs 4 genes, so it is weak support. [src: costly_dispensable_genes] Fourteen top-level SEED categories are significantly depleted (FDR < 0.05), including Protein Metabolism, Respiration, Carbohydrates, Amino Acids, Cofactors/Vitamins, Motility, Stress Response and RNA Metabolism. [src: costly_dispensable_genes]
+Keyword and category tests point to mobile elements. Costly+dispensable genes are 7.45x more likely than costly+conserved genes to contain mobile-element keywords in their descriptions (transposase, integrase, phage, IS element, recombinase, prophage; OR=7.45, p=4.6e-71). In the SEED subsystems, the category "Phages, Prophages, Transposable elements, Plasmids" is 11.7x enriched (FDR=1.3e-17). Virulence is 26.7x enriched (FDR=5.6e-14), but that rests on small counts, 21 vs 4 genes. Fourteen top-level SEED categories are significantly depleted (FDR < 0.05), including Protein Metabolism, Respiration, Carbohydrates, Amino Acids, Cofactors/Vitamins, Motility, Stress Response and RNA Metabolism. [src: costly_dispensable_genes]
 
-These genes are also poorly annotated. SEED annotation covers 50.8% of them versus 74.9% of costly+conserved genes. [src: costly_dispensable_genes] KEGG covers 20.0% versus 42.7%. [src: costly_dispensable_genes] The report summarizes this as 24pp less likely to have SEED annotations. [src: costly_dispensable_genes]
+These genes are also poorly annotated. SEED annotation covers 50.8% of costly+dispensable genes versus 74.9% of costly+conserved genes. KEGG covers 20.0% versus 42.7%. The report caveats that SEED/KEGG annotations cover only 56-79% of genes, and the unannotated fraction may have different functional profiles. [src: costly_dispensable_genes]
 
-## Ortholog breadth and distribution
+## Ortholog breadth and taxonomic distribution
 
-Costly+dispensable genes are taxonomically restricted. The median number of organisms sharing the ortholog group is 15, versus 31 for costly+conserved genes (Mann-Whitney p=4.0e-99, rank-biserial r=0.233). [src: costly_dispensable_genes] Orphan genes with no ortholog group make up 44.5%, versus 13.1%. [src: costly_dispensable_genes] Singletons found in only 1 genome make up 24.2%, and no costly+conserved genes are singletons. [src: costly_dispensable_genes] That contrast is partly structural, because core genes cannot be singletons by definition. [src: costly_dispensable_genes] Within dispensable genes, costly genes are only slightly more likely than neutral ones to be singletons (OR=1.09, p=0.02). [src: costly_dispensable_genes] The report treats the narrow distribution as confirming its hypothesis. [src: costly_dispensable_genes]
+Costly+dispensable genes are narrowly distributed. The median ortholog group is shared by 15 organisms, versus 31 for costly+conserved genes (Mann-Whitney p=4.0e-99, rank-biserial r=0.233). Orphan genes with no ortholog group make up 44.5% of costly+dispensable genes versus 13.1% of costly+conserved genes. The report treats this as confirming its narrow-distribution hypothesis. [src: costly_dispensable_genes]
+
+Singletons found in only 1 genome are 24.2% of costly+dispensable genes, and no costly+conserved genes are singletons. This contrast is partly structural, since core genes cannot be singletons by definition. Within dispensable genes, costly genes are only slightly more likely than neutral genes to be singletons (OR=1.09, p=0.02). [src: costly_dispensable_genes]
+
+Two method caveats limit the breadth results. The 90% identity DIAMOND threshold used to link Fitness Browser genes to the pangenome may miss recently acquired genes with low sequence similarity. Ortholog groups use bidirectional best hits (BBH) across 48 organisms, so genes with orthologs outside that set would be misclassified as orphans. [src: costly_dispensable_genes]
 
 ## Gene length
 
-The median length is 615 bp for costly+dispensable genes versus 765 bp for costly+conserved (p=4.2e-75, rank-biserial r=0.170). [src: costly_dispensable_genes] The report calls this consistent with IS elements and gene fragments. [src: costly_dispensable_genes] It summarizes the genes as 20% shorter and poorly annotated, confirming its hypothesis. [src: costly_dispensable_genes]
+Costly+dispensable genes are shorter, with a median of 615 bp versus 765 bp for costly+conserved genes (p=4.2e-75, rank-biserial r=0.170). The report calls this consistent with IS elements and gene fragments. It summarises them as 20% shorter and 24pp less likely to have SEED annotations, and counts its short, poorly annotated gene hypothesis as confirmed. [src: costly_dispensable_genes]
 
-## Not inert
+Length is a confounded signal in related work on a different organism and question. In the field_vs_lab_fitness report on DvH, gene length is confounded with fitness measurement quality, because short genes get fewer transposon insertions, and with core status, because core genes tend to be longer. Gene length also predicts DvH core status much better than fitness effects from field or lab conditions. [src: field_vs_lab_fitness] These DvH results do not test mobile-element origin. They do show that length tracks core status and measurement quality, so length should be read with that in mind.
 
-Condition-specific phenotypes occur in 14.1% of costly+dispensable genes versus 16.7% of costly+conserved genes. [src: costly_dispensable_genes] Neutral+dispensable genes show 2.7%. [src: costly_dispensable_genes] The report suggests these genes retain fitness effects that may slow their loss. [src: costly_dispensable_genes]
+## Not inert, and a contrast with core genes
 
-## Conclusion and caveats
+Costly+dispensable genes are not inert. Condition-specific phenotypes occur in 14.1% of them versus 16.7% of costly+conserved genes. Neutral+dispensable genes show 2.7%, and the report suggests the retained fitness effects may slow loss of the costly genes. [src: costly_dispensable_genes]
 
-The report concludes that the genes are almost exclusively mobile-element debris, not degrading metabolic pathways. It suggests HGT-mediated genome expansion is the primary source of costly non-conserved genes in bacteria. [src: costly_dispensable_genes] Several caveats limit this:
+Core genes have heavier tails than auxiliary genes in both the negative (important) and positive (burdensome) fitness directions. [src: fitness_effects_conservation] The core_gene_tradeoffs report explains the lab burden of core genes differently. It attributes it to energetically expensive functions (motility, ribosomal components, RNA metabolism) that are essential in natural environments. [src: core_gene_tradeoffs] This **limits** the mobile-element story to the non-conserved subset: burden alone does not imply mobile-element origin. See [[concepts/costly-but-conserved-genes-laboratory-burden-versus-conservation]].
 
-- Burden is defined as max_fit > 1 in any experiment, so one experiment can classify a gene as burdensome and noise matters. [src: costly_dispensable_genes]
-- SEED/KEGG annotations cover only 56-79% of genes, and the unannotated fraction may differ functionally. [src: costly_dispensable_genes]
-- The 90% identity DIAMOND threshold for linking Fitness Browser genes to the pangenome may miss recently acquired genes with low similarity. [src: costly_dispensable_genes]
-- Ortholog groups use bidirectional best hits (BBH) across 48 organisms, so genes with orthologs outside that set would be misclassified as orphans. [src: costly_dispensable_genes]
-- Genomic context is untested. The report proposes checking whether these genes cluster in genomic islands, near tRNA genes or at scaffold edges, which it describes as hallmarks of HGT. [src: costly_dispensable_genes]
+## Related evidence from novel and dark genes
+
+Other reports **support** the HGT reading without testing the costly+dispensable genes. The cog_analysis report interprets novel genes as recent acquisitions for ecological adaptation, including mobile elements, defense and niche-specific functions. It links mobile-element (COG L) dominance among novel genes to Koonin & Wolf (2008) and Treangen & Rocha (2011), which it describes as showing HGT as the primary source of prokaryotic gene novelty. [src: cog_analysis]
+
+In truly_dark_genes, the median ortholog breadth is 1 organism for truly dark genes versus 4 for annotation-lag genes (d = −1.072, p < 1e-100). Of 4,394 truly dark genes in independent component analysis (ICA) organisms, 12.0% are within 2 genes of a mobile element. The report reads this together with shorter sequences, accessory enrichment, GC deviation and narrow breadth as convergent evidence for recently acquired, rapidly evolving genes. It says the GC and mobile-element signatures agree with Daubin et al. (2003). The report cautions that gene length may partly explain the other differences, because short genes are harder to annotate and harder to measure fitness for. [src: truly_dark_genes] Those are dark genes, a different set from the costly+dispensable genes.
 
 ## Open Directions
 
-- Run the genomic context analysis the report proposes. This would test the mobile-element claim directly, beyond keywords. [src: costly_dispensable_genes]
-- Repeat the burden classification with a replicated-experiment or noise-aware threshold. This would address the single-experiment sensitivity. [src: costly_dispensable_genes]
-- Test the unannotated genes, for example by domain search for mobile-element signatures. This would address the annotation gap. [src: costly_dispensable_genes]
-- Re-link with a more permissive similarity threshold and a wider organism set. This would check the orphan and recent-acquisition calls. [src: costly_dispensable_genes]
-- Compare the retained condition-specific phenotypes with gene-loss rates to test whether fitness effects slow loss. [src: costly_dispensable_genes]
+- Run the proposed genomic context analysis: test whether costly+dispensable genes cluster in genomic islands, near tRNA genes or at scaffold edges. This would move the claim beyond keyword and annotation evidence.
+- Repeat the burden classification with a stricter rule than a single experiment with max_fit > 1, to see whether the mobile-element enrichment survives fitness-data noise.
+- Re-link genes below the 90% identity threshold and widen the ortholog set beyond 48 organisms, to check how many orphans and singletons are artifacts.
+- Compare mobile-element enrichment among costly+dispensable genes with length-matched costly+conserved genes, to separate the length confound from origin.
+- Annotate the unannotated half with sequence- or structure-based tools, to learn whether it is also mobile-element debris.

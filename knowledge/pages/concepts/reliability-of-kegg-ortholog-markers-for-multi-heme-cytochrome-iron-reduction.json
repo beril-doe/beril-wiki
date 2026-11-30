@@ -1,39 +1,28 @@
 {
  "sections": {
-  "consequences-for-the-conclusions": {
-   "claims": {
-    "bacillota_b_subsurface_accessory:n46": "edit",
-    "clay_confined_subsurface:n0": "edit",
-    "clay_confined_subsurface:n10": "edit",
-    "clay_confined_subsurface:n19": "edit",
-    "clay_confined_subsurface:n64": "edit",
-    "clay_confined_subsurface:n7": "edit",
-    "clay_confined_subsurface:n77": "edit",
-    "clay_confined_subsurface:n9": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "effect-on-cohort-rates": {
+  "effect-on-the-results": {
    "claims": {
     "bacillota_b_subsurface_accessory:n117": "edit",
     "bacillota_b_subsurface_accessory:n40": "edit",
     "bacillota_b_subsurface_accessory:n41": "edit",
     "bacillota_b_subsurface_accessory:n42": "edit",
+    "bacillota_b_subsurface_accessory:n46": "edit",
+    "clay_confined_subsurface:n0": "edit",
+    "clay_confined_subsurface:n19": "edit",
     "clay_confined_subsurface:n4": "edit",
     "clay_confined_subsurface:n5": "edit",
     "clay_confined_subsurface:n6": "edit",
+    "clay_confined_subsurface:n64": "edit",
+    "clay_confined_subsurface:n7": "edit",
+    "clay_confined_subsurface:n77": "edit",
+    "clay_confined_subsurface:n9": "edit",
     "discoveries:n734": "edit",
     "discoveries:n735": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -41,13 +30,28 @@
    "claims": {
     "bacillota_b_subsurface_accessory:n34": "edit",
     "bacillota_b_subsurface_accessory:n46": "edit",
-    "clay_confined_subsurface:n1": "edit",
-    "clay_confined_subsurface:n7": "edit"
+    "bacillota_b_subsurface_accessory:n93": "edit",
+    "clay_confined_subsurface:n0": "edit",
+    "clay_confined_subsurface:n3": "edit",
+    "clay_confined_subsurface:n7": "edit",
+    "discoveries:n730": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "limits-of-the-correction": {
+   "claims": {
+    "clay_confined_subsurface:n10": "edit",
+    "essential_metabolome:n60": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -62,9 +66,9 @@
     "discoveries:n734": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -86,9 +90,9 @@
     "discoveries:n733": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

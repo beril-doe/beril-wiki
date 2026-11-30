@@ -21,6 +21,6 @@ The near-perfect co-fitness with the nuo operon suggests a physical or regulator
 
 ## Caveats
 
-The 11 Complex I co-fitness assignments beyond the core nuo operon rest on phenotypic correlation only. Some may be indirect connections rather than physical association with Complex I. [src: aromatic_catabolism_network] The report proposes protein-protein interaction studies or co-purification with Complex I. These would test whether the proteins are physical accessory factors or indirect regulatory connections. [src: aromatic_catabolism_network]
+The 11 Complex I co-fitness assignments beyond the core nuo operon rest on phenotypic correlation only. Some may be indirect connections rather than physical association with Complex I. The report proposes protein-protein interaction studies or co-purification with Complex I. These would test whether the proteins are physical accessory factors or indirect regulatory connections. [src: aromatic_catabolism_network]
 
 See also [[summaries/aromatic_catabolism_network__REPORT]], [[summaries/discoveries]] and [[concepts/fitness-modules-essential-genes-and-condition-specific-gene-function]].

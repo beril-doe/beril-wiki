@@ -1,11 +1,11 @@
 ---
 type: "Concept"
 description: "Evidence from transposase proxies, contig co-location and mobilome data on whether plant-interaction genes are mobile, including the genus-versus-genome scale discrepancy."
-sources: ["summaries/discoveries.md", "summaries/plant_microbiome_ecotypes__REPORT.md"]
+sources: ["summaries/amr_pangenome_atlas__REPORT.md", "summaries/amr_strain_variation__REPORT.md", "summaries/comprehensive_metal_ecology__REPORT.md", "summaries/costly_dispensable_genes__REPORT.md", "summaries/discoveries.md", "summaries/gene_copy_number_variation__REPORT.md", "summaries/gene_function_ecological_agora__REPORT.md", "summaries/phage_defense_arsenal__REPORT.md", "summaries/phb_granule_ecology__REPORT.md", "summaries/plant_microbiome_ecotypes__REPORT.md", "summaries/truly_dark_genes__REPORT.md"]
 ---
 # Mobile elements and horizontal transfer of plant-interaction genes
 
-In the plant_microbiome_ecotypes project, plant-interaction marker genes co-occur with transposase/integrase singletons across species, and plant-associated genera carry more mobile elements per genome in MGnify. Marker singleton enrichment is below the genomic average, and genome-level literature reports fewer mobile elements in plant-associated bacteria. [src: plant_microbiome_ecotypes] The horizontal gene transfer (HGT) evidence is partly proxy-based, through transposase/integrase singletons and MGnify mobilome aggregates. [src: plant_microbiome_ecotypes] The MGnify mobilome counts are described by the report as direct mobile-element quantification, but only for soil-biome genera. [src: plant_microbiome_ecotypes]
+This page asks whether plant-interaction genes are mobile. The main evidence is one project, plant_microbiome_ecotypes, which used transposase proxies, contig co-location and MGnify mobilome data. Its results point both ways. Transposase co-occurrence is strong, but marker singletons are less enriched than average, and the genus-level and genome-level mobilome signals disagree. Without GeNomad mobile-element annotations, the report assessed horizontal gene transfer indirectly through proxies. [src: plant_microbiome_ecotypes] Contig co-location shows markers and transposases on the same contigs, but it does not show that the markers themselves are mobile. The MGnify counts quantify mobile elements per genus, not per marker gene.
 
 ## Literature Context
 
@@ -17,47 +17,54 @@ The corpus's transposase and integrase co-occurrence result (OR=15.95 among 1,13
 
 The MGnify finding of 3.7 vs 2.8 mobile elements per genome in plant-associated genera is direct mobile-element quantification, but only for soil-biome genera. It shows MGE presence and is not a measure of HGT activity. It is compatible with the reviews' view of MGEs as common in soil and plant-associated bacteria [PMID 42283811](https://pubmed.ncbi.nlm.nih.gov/42283811/), but it does not by itself demonstrate active transfer. The candidate papers do not address the corpus's genus-versus-genome discrepancy with Levy et al. (2018) and Bograd et al. (2025). The corpus's hypothesis that adaptation involves accessory acquisition followed by core stabilization echoes the review's emphasis on dynamic MGEs with preserved core genome stability [PMID 42283811](https://pubmed.ncbi.nlm.nih.gov/42283811/). It remains untested here. The singleton enrichment of 0.78, below the genomic average, has no direct counterpart in these papers and is novel relative to them.
 
-## Transposase co-occurrence
+## Transposase proxy evidence
 
-Species that carry singleton marker gene clusters are far more likely to also carry transposase/integrase singletons. Among 1,136 plant-associated species the odds ratio (OR) was 15.95 (Fisher's exact, p=8.8e-20). [src: plant_microbiome_ecotypes, discoveries] The proxy was 986,464 transposase/integrase singleton clusters, made up of 722,674 transposase and 263,790 integrase clusters. [src: plant_microbiome_ecotypes] The report suggests this co-localization reflects recent HGT on mobile genetic elements. [src: discoveries]
+Plant-interaction markers co-occur strongly with transposase/integrase singletons, which supports the idea of mobility. The proxy was 986,464 transposase/integrase singleton clusters (722,674 transposase and 263,790 integrase). [src: plant_microbiome_ecotypes] Among 1,136 plant-associated species, those carrying singleton marker gene clusters were 16× more likely to carry transposase/integrase singletons (Fisher's exact OR=15.95, p=8.8e-20). [src: plant_microbiome_ecotypes, discoveries] The discoveries digest reads this as recent horizontal acquisition on mobile genetic elements. [src: discoveries]
 
-Per-marker analysis found the strongest signal in plant growth promoting (PGP) markers [src: plant_microbiome_ecotypes]:
-- DAPG biocontrol, OR=8.75 [src: plant_microbiome_ecotypes]
-- ACC (1-aminocyclopropane-1-carboxylate) deaminase, OR=6.43 [src: plant_microbiome_ecotypes]
-- Nitrogen fixation, OR=3.76 [src: plant_microbiome_ecotypes]
+Per-marker odds ratios for transposase co-occurrence differ across marker classes:
+- DAPG biocontrol: OR=8.75. [src: plant_microbiome_ecotypes]
+- ACC (1-aminocyclopropane-1-carboxylate) deaminase: OR=6.43. [src: plant_microbiome_ecotypes]
+- Nitrogen fixation: OR=3.76. [src: plant_microbiome_ecotypes]
+- Pathogenic markers: T4SS (type IV secretion system) OR=3.23, T6SS (type VI secretion system) OR=2.66, and effectors OR=2.67. [src: plant_microbiome_ecotypes]
 
-Among pathogenic markers, type IV secretion system (T4SS) had OR=3.23. [src: plant_microbiome_ecotypes] Type VI secretion system (T6SS) had OR=2.66. [src: plant_microbiome_ecotypes] Effectors had OR=2.67. [src: plant_microbiome_ecotypes] See also [[entities/acc-deaminase-acds]] and bacterial nitrogen fixation nif genes.
+This **limits** the strong co-occurrence result. The overall singleton enrichment ratio for markers was 0.78, so markers are less mobile than the genomic average (Wilcoxon p<1e-300). The report reads the mixed signal this way: individual HGT (horizontal gene transfer) events are common, but markers as a class are under stronger purifying selection, probably because they are functionally important once acquired. It also says the mixed signal shows the limits of proxy approaches. [src: plant_microbiome_ecotypes]
 
 ## Contig co-location
 
-Contig co-location analysis found 498,677 marker-transposase pairs on shared contigs across 18,569 species. [src: plant_microbiome_ecotypes] The report gives no baseline for this count in the cited claim. T4SS had the most co-located pairs (84,411) and the closest median distance (238 genes). [src: plant_microbiome_ecotypes] Fifteen pairs were immediately adjacent at gene-number distance 1. They spanned effectors, T6SS, type III secretion system, quorum sensing, cellulase and T4SS, in species including Rhizobium ecuadorense, Phytobacter ursingii and Burkholderia puraquae. [src: plant_microbiome_ecotypes]
+Contig co-location analysis found 498,677 marker-transposase pairs on shared contigs across 18,569 species. T4SS had the most co-located pairs (84,411) and the closest median distance (238 genes). Fifteen pairs were immediately adjacent at gene-number distance 1. They spanned effectors, T6SS, T3SS (type III secretion system), quorum sensing, cellulase and T4SS, in species including Rhizobium ecuadorense, Phytobacter ursingii and Burkholderia puraquae. [src: plant_microbiome_ecotypes] For T4SS in particular, see [[entities/type-iv-secretion-system]].
 
-## A counter-signal: singleton enrichment
+## Genus versus genome scale
 
-Markers had an overall singleton enrichment ratio of 0.78. That is less mobile than the genomic average (Wilcoxon p<1e-300). [src: plant_microbiome_ecotypes] The report reads the mixed signal as follows. Individual HGT events are common, but markers as a class appear under stronger purifying selection, likely because they are functionally important once acquired. [src: plant_microbiome_ecotypes] The report also says this mixed signal shows the limits of proxy approaches. [src: plant_microbiome_ecotypes] For the core-versus-accessory side of this, see [[concepts/core-versus-accessory-partitioning-of-gene-functions-and-trait-genes]].
+MGnify genus-level data show more mobile elements in plant-associated genera. The median was 3.7 vs 2.8 mobile elements per genome (Mann-Whitney U p=1.49×10⁻⁵). The soil analysis detected 17,323 mobilome entries across 563 pangenome genera, using ISEScan, ICEfinder and geNomad. Element types included IS110, IS701, IS1634, IS256 and IS3 elements, plasmids, prophages, terminal inverted repeats and viral sequences. [src: plant_microbiome_ecotypes] See [[entities/kescience-mgnify]].
 
-## Mobilome burden and the genus-versus-genome discrepancy
+This appears to **contradict** genome-level studies (Levy et al. 2018; Bograd et al. 2025), which report fewer mobile elements in plant-associated genomes. The report suggests the difference reflects rhizosphere/soil genera versus endosphere-focused comparisons. It hypothesizes a scale-dependent resolution. At the genome level, plant-adapted strains may shed mobile elements as beneficial functions stabilize into the core genome. At the genus level, accessory-element diversity across strains inflates the aggregate count. It frames this as HGT-mediated accessory acquisition followed by core stabilization. The report documents the scale dependence. [src: plant_microbiome_ecotypes]
 
-In the MGnify cross-validation, plant-associated genera carried more mobile elements per genome than non-plant genera, with medians of 3.7 vs 2.8 (Mann-Whitney U p=1.49×10⁻⁵). [src: plant_microbiome_ecotypes] The soil biome analysis detected 17,323 mobilome entries across 563 pangenome genera, using ISEScan, ICEfinder and geNomad. [src: plant_microbiome_ecotypes] Element types included IS110, IS701, IS1634, IS256 and IS3 elements, plasmids, prophages, terminal inverted repeats and viral sequences. [src: plant_microbiome_ecotypes] See [[entities/kescience-mgnify]].
+The genus-level result aligns with Rajabal et al. (2024), who describe the rhizosphere as an HGT hotspot. The partial H4 proxy results align with Ghaly et al. (2024) on integrons as HGT hotspots in plant-associated bacteria. They also align with Pinto-Carbo et al. (2016) on HGT between obligate plant symbionts. [src: plant_microbiome_ecotypes]
 
-This genus-level result appears to contradict genome-level findings by Levy et al. (2018) and Bograd et al. (2025), who report fewer mobile elements in plant-associated genomes. [src: plant_microbiome_ecotypes] The report says the difference likely reflects rhizosphere/soil genera, where HGT is frequent, versus endosphere-focused genome-level comparisons. [src: plant_microbiome_ecotypes] It treats the enrichment as consistent with Rajabal et al. (2024), who describe the rhizosphere as an HGT hotspot. [src: plant_microbiome_ecotypes] It documents the scale dependence as an item of its own. [src: plant_microbiome_ecotypes]
+The MGnify comparison has a further limit. BGC (biosynthetic gene cluster), mobilome and defense annotations exist only for the soil biome, not the tomato, maize or barley rhizosphere biomes. The analyses therefore compare soil-dwelling plant-associated genera with soil-dwelling non-plant genera, not rhizosphere with bulk soil. [src: plant_microbiome_ecotypes]
 
-The report offers a hypothesis, not a demonstrated result. At the genome level, plant-adapted strains may shed mobile elements as beneficial functions stabilize into the core genome, consistent with a 64.6% core fraction for PGP genes. At the genus level, diversity of accessory elements across strains inflates the aggregate count. [src: plant_microbiome_ecotypes] It frames this as plant adaptation involving HGT-mediated accessory gene acquisition followed by core genome stabilization. [src: plant_microbiome_ecotypes]
+## Direct annotation gap
 
-The partial H4 HGT proxy results align with Ghaly et al. (2024), who found integrons as HGT hotspots in plant-associated bacteria. [src: plant_microbiome_ecotypes] They also align with Pinto-Carbo et al. (2016), who demonstrated HGT between obligate plant symbionts. [src: plant_microbiome_ecotypes]
+Catalog verification found that genomad_mobile_elements is not ingested in the KBase Data Lakehouse. [src: gene_function_ecological_agora] The plant report proposes replacing its proxies with direct geNomad mobile-element predictions when available, to strengthen H4 conclusions and resolve the genus-versus-genome signal. [src: plant_microbiome_ecotypes] A separate report proposes using bakta_amr or genomad_mobile_elements cross-references, if available, to split COG (clusters of orthologous groups) category L into IS-element loci versus true DNA repair loci (recA, mutL, uvr*). [src: gene_copy_number_variation] For phaC, a different report proposes a gene tree compared with the species tree to find incongruent HGT branches, rather than relying on core/accessory status as a proxy. [src: phb_granule_ecology]
 
-## Caveats
+## Related evidence from other projects
 
-MGnify BGC (biosynthetic gene cluster), mobilome and defense annotations exist only for the soil biome. They are not available for the tomato, maize or barley rhizosphere biomes. [src: plant_microbiome_ecotypes] The mobilome comparison is therefore soil-dwelling plant-associated genera against soil-dwelling non-plant genera, not rhizosphere against bulk soil. [src: plant_microbiome_ecotypes] The HGT analysis uses transposase/integrase singletons and MGnify mobilome aggregates as proxies. [src: plant_microbiome_ecotypes] Without geNomad annotations, HGT was assessed indirectly. [src: plant_microbiome_ecotypes] The report proposes replacing the proxies with geNomad mobile-element predictions once these are available in the KBase Data Lakehouse, to strengthen H4 conclusions and resolve the genus-versus-genome signal. [src: plant_microbiome_ecotypes] See also [[concepts/isolation-metadata-versus-metagenomic-cross-validation-of-plant-associated-taxa]] and [[summaries/plant_microbiome_ecotypes__REPORT]].
+These results are from other projects and other gene sets. They give context for the proxy approach and do not test plant genes.
+- Known mobile AMR (antimicrobial resistance) elements blaTEM, tet(C) and ant(2'')-Ia are 0% core, fully accessory/singleton. [src: amr_pangenome_atlas] In contrast, AMR genes in the predominantly environmental Fitness Browser organisms look like well-integrated intrinsic genes, not recent mobile acquisitions. [src: amr_pangenome_atlas]
+- Co-occurrence of AMR genes in islands may reflect linkage on one mobile element, not co-selection. [src: amr_strain_variation]
+- The HGT evidence table in comprehensive_metal_ecology gives a median NCBI mobile-element fraction of 0.000 in both double-signal (n=13) and control (n=10) KOs (KEGG orthologs) (p = 0.062). [src: comprehensive_metal_ecology] That report treats HGT-mobile resistance genes as decoupled from ecological specialisation. [src: comprehensive_metal_ecology]
+- The 5,526 costly+dispensable genes are overwhelmingly associated with mobile genetic elements. [src: costly_dispensable_genes] 12.0% of truly dark genes lie within 2 genes of a mobile element. [src: truly_dark_genes]
+- Accessory-enriched defense systems had singleton fractions 1.5–1.8× above the 37.9 % background baseline, which the report calls consistent with active horizontal transfer of defense loci through mobile genetic elements. [src: phage_defense_arsenal]
+- Elevated phaC accessory rate in phylogenetically discordant species (60.1% vs 32.3%) is read as pangenome-scale evidence of ongoing transfer. [src: phb_granule_ecology]
 
 ## Tensions
 
-- Transposase co-occurrence is strongly positive (OR=15.95) [src: plant_microbiome_ecotypes], but marker singleton enrichment is 0.78, below the genomic average. [src: plant_microbiome_ecotypes]
-- Genus-level mobilome enrichment (3.7 vs 2.8 per genome) [src: plant_microbiome_ecotypes] contrasts with literature showing fewer mobile elements in plant-associated genomes. [src: plant_microbiome_ecotypes]
+- Strong transposase co-occurrence (OR=15.95) [src: plant_microbiome_ecotypes] sits against marker singleton enrichment of 0.78, below the genomic average. [src: plant_microbiome_ecotypes]
+- Genus-level mobilome enrichment in plant-associated genera [src: plant_microbiome_ecotypes] sits against genome-level depletion reported in the literature. [src: plant_microbiome_ecotypes] The report's scale-dependent explanation is a hypothesis. [src: plant_microbiome_ecotypes]
 
 ## Open Directions
 
-- Replace the proxies with direct geNomad mobile-element predictions, once available. This would test H4 and the genus-versus-genome signal.
-- Run a genome-level mobilome comparison inside the same MGnify genera. This would test whether strains shed elements while genus totals stay high.
-- Test whether the 15 adjacent marker-transposase pairs sit within annotated mobile elements, and compare the 498,677 shared-contig pairs with a baseline. This would separate real mobility from chance proximity.
-- Obtain mobilome annotations for rhizosphere biomes. This would remove the soil-only limitation.
+- Ingest or obtain geNomad mobile-element predictions and replace the transposase and MGnify proxies, to resolve the genus-versus-genome discrepancy.
+- Reconstruct gene trees for plant markers and compare them with species trees to identify incongruent HGT branches directly.
+- Test the shedding hypothesis by comparing mobile-element counts per genome with core fraction within the same plant-associated genera.
+- Repeat the mobilome comparison with rhizosphere biome data if it becomes available, to remove the soil-only limit.

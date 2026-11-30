@@ -15,7 +15,7 @@ Desulfosporosinus is a genus in the phylum [[entities/bacillota-b]], represented
 
 ## Indigeneity in Mont Terri Opalinus Clay
 
-The anchor_deep genera include the lineages that Bagnoud (2016) found recurring across 7 Mont Terri boreholes. These include Desulfosporosinus (×2), BRH-c8a (×2) and BRH-c4a. [src: clay_confined_subsurface] The report reads the match of Desulfosporosinus and BRH-c8a (Peptococcaceae c8a) to the three MAGs (metagenome assembled genomes) Bagnoud detected across seven boreholes as cross-platform validation of indigeneity. [src: clay_confined_subsurface] See [[entities/mont-terri-opalinus-clay]] and [[entities/bagnoud-et-al-2016-opalinus-porewater-food-web]].
+The anchor_deep genera include the lineages that Bagnoud (2016) found recurring across 7 Mont Terri boreholes. These include Desulfosporosinus (×2), BRH-c8a (×2) and BRH-c4a. The report reads the match of Desulfosporosinus and BRH-c8a (Peptococcaceae c8a) to the three MAGs (metagenome assembled genomes) Bagnoud detected across seven boreholes as cross-platform validation of indigeneity. [src: clay_confined_subsurface] See [[entities/mont-terri-opalinus-clay]] and [[entities/bagnoud-et-al-2016-opalinus-porewater-food-web]].
 
 ## Functional content
 

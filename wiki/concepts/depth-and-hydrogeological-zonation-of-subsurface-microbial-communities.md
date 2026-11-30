@@ -5,7 +5,7 @@ sources: ["summaries/enigma_sso_asv_ecology__REPORT.md"]
 ---
 # Depth and hydrogeological zonation of subsurface microbial communities
 
-In the SSO samples of the enigma_sso_asv_ecology report, hydrogeological zone explains significant community variance and well identity does not. [src: enigma_sso_asv_ecology] The evidence is one dataset of 37 sediment core segments, tested with [[entities/permanova]] (permutational multivariate analysis of variance) and Spearman correlations of phylum abundance with depth. [src: enigma_sso_asv_ecology] The plume explanation for the pattern is the report's interpretation, and the cited claims describe it as an explanation, not as a tested result. [src: enigma_sso_asv_ecology] See also [[summaries/enigma_sso_asv_ecology__REPORT]] and [[concepts/geochemical-and-contamination-plume-control-of-subsurface-community-structure]].
+In the SSO samples of the enigma_sso_asv_ecology report, hydrogeological zone explains significant community variance and well identity does not. The evidence is one dataset of 37 sediment core segments, tested with [[entities/permanova]] (permutational multivariate analysis of variance) and Spearman correlations of phylum abundance with depth. The plume explanation for the pattern is the report's interpretation, and the cited claims describe it as an explanation, not as a tested result. [src: enigma_sso_asv_ecology] See also [[summaries/enigma_sso_asv_ecology__REPORT]] and [[concepts/geochemical-and-contamination-plume-control-of-subsurface-community-structure]].
 
 ## Literature Context
 

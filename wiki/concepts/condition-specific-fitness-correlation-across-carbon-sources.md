@@ -1,11 +1,12 @@
 ---
 type: "Concept"
-description: "How mutant growth fitness correlates across carbon-source conditions and what that shows about shared versus independent gene sets; stops at single-organism data."
-sources: ["summaries/acinetobacter_adp1_explorer__REPORT.md", "summaries/adp1_deletion_phenotypes__REPORT.md", "summaries/adp1_triple_essentiality__REPORT.md", "summaries/fw300_metabolic_consistency__REPORT.md"]
+description: "How mutant growth fitness and deletion growth defects correlate and overlap across carbon-source conditions, and what that shows about shared versus condition-specific gene sets; stops at single-organism data and at model predictions."
+sources: ["summaries/acinetobacter_adp1_explorer__REPORT.md", "summaries/adp1_deletion_phenotypes__REPORT.md", "summaries/adp1_triple_essentiality__REPORT.md", "summaries/aromatic_catabolism_network__REPORT.md", "summaries/fw300_metabolic_consistency__REPORT.md", "summaries/metabolic_capability_dependency__REPORT.md"]
+aliases: ["Condition-specific fitness correlation across carbon sources", "Condition-specific gene importance across carbon sources"]
 ---
-# Condition-specific fitness correlation across carbon sources
+# Overlap and correlation of gene importance across carbon sources
 
-Condition-specific fitness correlation across carbon sources. ADP1 fitness across carbon sources is moderately correlated overall, with urea standing out as largely independent. [src: acinetobacter_adp1_explorer] The evidence is from one organism, Acinetobacter baylyi ADP1, plus a side comparison from one Fitness Browser strain, FW300-N2E3. These are single-organism results.
+This page covers how mutant growth fitness and deletion growth defects overlap across carbon sources. The evidence comes almost entirely from Acinetobacter baylyi ADP1 across 8 carbon sources, plus one Fitness Browser strain (FW300-N2E3). In ADP1 the overlap is moderate and incomplete, and most genes with defects have them on some conditions but not all. [src: adp1_triple_essentiality] Urea looks largely independent of the other conditions. [src: acinetobacter_adp1_explorer] Model predictions are out of scope. See [[entities/acinetobacter-baylyi-adp1]] and [[concepts/housekeeping-versus-substrate-specific-fitness-genes]].
 
 ## Literature Context
 
@@ -17,40 +18,52 @@ The corpus reports a moderate mean pairwise correlation of r = 0.44 across 8 ADP
 
 The corpus's specific findings are therefore not covered by these papers. The ADP1 urea independence, the 8-carbon-source correlation values and the entry-point hypothesis remain novel relative to this evidence. They are single-organism results, and the entry-point explanation is an untested hypothesis. The Shewanella dataset suggests a route for testing them: apply the same pairwise analysis to a multi-condition fitness compendium, as the page's open directions propose.
 
-## ADP1 pairwise correlations
+## Correlation of fitness across conditions in ADP1
 
-ADP1 fitness across 8 carbon sources is moderately correlated, with a few outliers. [src: acinetobacter_adp1_explorer, adp1_deletion_phenotypes, adp1_triple_essentiality]
+ADP1 mutant growth fitness correlates only moderately across carbon sources, with a few outliers. These data come from the ADP1 database, which is the only source of condition-specific fitness for this organism in the KBase Data Lakehouse because ADP1 is absent from the Fitness Browser. Coverage is 39% for mutant growth fitness on 8 carbon sources. [src: acinetobacter_adp1_explorer] See [[entities/adp1-sqlite-database-berdl-tables-db]].
 
-- The mean pairwise r across the 8 carbon sources is 0.44. [src: acinetobacter_adp1_explorer]
-- One analysis reports the highest pairwise Pearson correlation as acetate–butanediol, r = 0.58. It reports a median of r = 0.25 across all 28 pairs. [src: adp1_deletion_phenotypes]
-- Butanediol–acetate (r = 0.58) and butanediol–lactate (r = 0.53) are the strongest correlations. The report calls them consistent with shared central carbon metabolism. [src: acinetobacter_adp1_explorer]
-- The ADP1 database supplies this fitness data. ADP1 is absent from the Fitness Browser, so the database is the only source of condition-specific fitness data for this organism in the KBase Data Lakehouse. Coverage of mutant growth fitness on the 8 carbon sources is 39%. [src: acinetobacter_adp1_explorer] See adp1 sqlite database berdl tables db.
+- Mean pairwise r across the 8 sources is 0.44. [src: acinetobacter_adp1_explorer]
+- A separate analysis of ADP1 deletion phenotypes gives a highest pairwise Pearson correlation of r = 0.58 (acetate–butanediol) and a median of r = 0.25 across all 28 pairs. [src: adp1_deletion_phenotypes]
+- The strongest pairs are butanediol-acetate (r = 0.58) [src: acinetobacter_adp1_explorer] and butanediol-lactate (r = 0.53). [src: acinetobacter_adp1_explorer] The report reads these as consistent with shared central carbon metabolism. [src: acinetobacter_adp1_explorer]
+- Another analysis of the deletion collection reports a mean pairwise defect correlation of 0.38 (range -0.03 to 1.0). It reads this as moderate but incomplete overlap in the genes required on different carbon sources. [src: adp1_triple_essentiality]
 
-A separate analysis of defect calls gives a mean pairwise defect correlation of 0.38 (range -0.03 to 1.0). The authors read this as moderate but incomplete overlap in the genes required on different carbon sources. [src: adp1_triple_essentiality] The 0.44 and 0.38 values come from different analyses, so I do not compare them directly.
+These means differ (0.44, 0.38). The reports state them separately. They use different measures (fitness correlation versus defect correlation), so this page does not reconcile them. [src: acinetobacter_adp1_explorer, adp1_triple_essentiality]
 
-## Urea as a largely independent condition
+Urea is the clearest outlier. Its fitness is nearly uncorrelated with quinate (r = 0.11) and weakly correlated with all other conditions (r = 0.12-0.28). The report suggests urea catabolism uses a largely independent gene set. This is a suggestion from correlations, and the report proposes identifying the urea-specific genes and their pangenome conservation. [src: acinetobacter_adp1_explorer]
 
-Urea fitness is nearly uncorrelated with quinate (r = 0.11) and weakly correlated with all other conditions (r = 0.12-0.28). The report suggests urea catabolism involves a largely independent set of genes. [src: acinetobacter_adp1_explorer] This is an inference from correlation. The report proposes identifying the urea-specific genes and examining their pangenome conservation. [src: acinetobacter_adp1_explorer]
+## Tiers of demand and gene-set overlap
 
-## Independence versus overlap in defect calls
+Conditions differ greatly in how many genes show defects. The 8 carbon sources fall into demanding, moderate and robust tiers that hold across several thresholds. Mean growth ratios span 3.3-fold, from 0.41 for urea to 1.36 for quinate. [src: adp1_deletion_phenotypes]
 
-Among 478 ADP1 genes, 333 (70%) showed condition-specific growth defects. Ten (2%) had defects on all 8 conditions, and 135 (28%) had no defect on any condition. [src: adp1_triple_essentiality]
+- Demanding (urea, acetate, butanediol): mean growth ratio 0.41–0.65, with defects at ratio < 0.8 in 95–100% of genes. [src: adp1_deletion_phenotypes]
+- Moderate (asparagine, lactate): mean growth ratio 0.80–0.82, with defects in 37–45% of genes. [src: adp1_deletion_phenotypes]
+- Robust (glucarate, glucose, quinate): mean growth ratio 1.25–1.36, with defects in 0.5–2.4% of genes. [src: adp1_deletion_phenotypes]
 
-The "any defect" background rate is 72% of 478 genes. If conditions were independent, 90% would be expected. The original study attributes the lower observed value to inter-condition correlation. [src: adp1_triple_essentiality] The Q25 threshold flags about 25% of genes per condition, so aggregating across 8 conditions gives a high background rate by design (1 − 0.75⁸ = 90% under independence). [src: adp1_triple_essentiality]
+At ratio < 0.5, 97.9% of genes show severe defects on urea, against 1.6% on quinate. [src: adp1_deletion_phenotypes]
 
-## Why conditions might be independent
+Of 478 ADP1 genes, 333 (70%) had condition-specific defects (some but not all conditions). Ten (2%) had defects on all 8 conditions, and 135 (28%) had none. A Q25 threshold flags about 25% of genes per condition. Aggregating "any defect" over 8 conditions therefore gives a high background by design: 90% expected if conditions were independent, against 72% observed. The report attributes the gap to positive inter-condition correlation. Growth importance is condition-dependent and continuous, and neither FBA (flux balance analysis) class nor TnSeq (transposon sequencing) essentiality captures this variation. [src: adp1_triple_essentiality] See [[concepts/continuous-versus-discrete-structure-of-condition-dependent-gene-essentiality]].
 
-The ADP1 report contrasts its largely independent carbon-source requirements with correlated fitness profiles in many *E. coli* chemical-genomics conditions (Nichols et al. 2011). [src: adp1_deletion_phenotypes] It proposes that the difference reflects the diversity of metabolic entry points, because each carbon source enters central metabolism at a different point. [src: adp1_deletion_phenotypes] This is a hypothesis, not a tested result.
+## Why the sets differ
 
-## Shared genes in FW300-N2E3
+One report contrasts these largely independent requirements with correlated fitness profiles across many *E. coli* chemical-genomics conditions (Nichols et al. 2011). It proposes that the diverse metabolic entry points of the carbon sources explain the independence. [src: adp1_deletion_phenotypes] This is an explanation, not a tested result. Another report likewise attributes condition-specific growth effects to substrate-dependent pathway usage. [src: adp1_triple_essentiality]
 
-In FW300-N2E3 Fitness Browser data, 231 genes were significant in 3+ metabolite conditions. [src: fw300_metabolic_consistency] The top 18 genes, significant in all 21 conditions, are amino acid biosynthesis enzymes. They include homoserine O-acetyltransferase (methionine), ATP (adenosine triphosphate) phosphoribosyltransferase (histidine), dihydroxy-acid dehydratase (branched-chain amino acids), isopropylmalate dehydrogenase (leucine), shikimate dehydrogenase (aromatic amino acids) and imidazoleglycerol-phosphate dehydratase (histidine). [src: fw300_metabolic_consistency]
+## Shared versus specific genes in FW300-N2E3
 
-The report interprets these as essential for growth on any minimal medium, so they reflect housekeeping fitness and not substrate-specific metabolism. [src: fw300_metabolic_consistency] It identifies about 370 genes significant in only 1-2 conditions as truly substrate-specific. Examples are carnitine-specific transporters, lactate dehydrogenases and trehalose-specific phosphotransferases. [src: fw300_metabolic_consistency] See [[concepts/housekeeping-versus-substrate-specific-fitness-genes]] and condition specific gene importance across carbon sources.
+In FW300-N2E3 Fitness Browser data, 231 genes were significant in 3 or more metabolite conditions. The top 18, significant in all 21 conditions, are amino acid biosynthesis enzymes. They include histidine, leucine, methionine and aromatic amino acid pathways. The report interprets them as housekeeping fitness, essential on any minimal medium, rather than substrate-specific metabolism. About 370 genes significant in only 1-2 conditions are called truly substrate-specific, such as carnitine transporters, lactate dehydrogenases and trehalose phosphotransferases. [src: fw300_metabolic_consistency] This is single-strain evidence.
+
+## Tensions
+
+- Different ADP1 summaries give mean pairwise correlations of 0.44 [src: acinetobacter_adp1_explorer] and 0.38. [src: adp1_triple_essentiality] Each is stated on its own measure.
+- Gene overlap looks moderate in ADP1 (median r = 0.25) [src: adp1_deletion_phenotypes], yet the "any defect" rate of 72% is below the 90% expected under independence. [src: adp1_triple_essentiality] Both are reported, and the second shows some positive correlation.
+
+## Caveats
+
+- ADP1 co-fitness uses only 8 conditions (8-dimensional growth vectors), which limits resolution of gene-gene correlations. [src: aromatic_catabolism_network]
+- Condition-dependent pathways, such as deoxyribose or ethanol use, may look latent in the laboratory despite ecological importance. [src: metabolic_capability_dependency]
 
 ## Open Directions
 
-- Identify the ADP1 urea-specific genes and test their pangenome conservation. This would show whether the independence of urea is a conserved trait.
-- Recompute the ADP1 correlations after removing the housekeeping and biosynthesis genes that are important in every condition. This would show how much of the moderate mean r (0.44) comes from shared core genes.
-- Test the metabolic entry-point hypothesis by relating correlation between carbon-source pairs to the distance between their entry points in central metabolism.
-- Run the same pairwise analysis on Fitness Browser organisms with many carbon sources. This would test whether ADP1's pattern holds outside one organism.
+- Identify ADP1 urea-specific genes and test their pangenome conservation, as proposed.
+- Test whether the entry-point explanation holds. Group the 8 sources by where each enters central metabolism and compare within-group with between-group correlations.
+- Repeat the "any defect" independence test with thresholds other than Q25 to check that the 72% versus 90% gap is not threshold-driven.
+- Compare the ADP1 correlation structure with Fitness Browser organisms that have many carbon-source experiments, using the same pairwise measure.

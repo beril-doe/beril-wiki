@@ -18,7 +18,7 @@ The functional_dark_matter report ranks B. subtilis 168 as priority 1 among new 
 
 ## Not selected by the covering set
 
-The covering-set algorithm did not pick B. subtilis or Staphylococcus aureus, because their ortholog groups (OGs) are subsets of the coverage already provided by Pseudomonadota. [src: functional_dark_matter, discoveries] The report still says both remain valuable for studying genes in native Gram-positive genomic context. [src: functional_dark_matter] See [[entities/staphylococcus-aureus]] and [[concepts/organism-selection-and-taxonomic-coverage-bias-for-experimental-characterization-of-dark-genes]]. The ranking and the covering-set result thus point in different directions. [src: functional_dark_matter]
+The covering-set algorithm did not pick B. subtilis or Staphylococcus aureus, because their ortholog groups (OGs) are subsets of the coverage already provided by Pseudomonadota. [src: functional_dark_matter, discoveries] The report still says both remain valuable for studying genes in native Gram-positive genomic context. See [[entities/staphylococcus-aureus]] and [[concepts/organism-selection-and-taxonomic-coverage-bias-for-experimental-characterization-of-dark-genes]]. The ranking and the covering-set result thus point in different directions. [src: functional_dark_matter]
 
 ## Thermodynamic flux analysis
 

@@ -42,7 +42,9 @@
 {"claim": "thermodynamic_impact:n12", "page": "concepts/disagreement-among-deltag-estimation-methods", "by": "propose"}
 {"claim": "thermodynamic_impact:n120", "page": "concepts/thermodynamic-constraint-formulation-in-flux-balance-models", "by": "propose"}
 {"claim": "thermodynamic_impact:n121", "page": "concepts/thermodynamic-constraint-formulation-in-flux-balance-models", "by": "propose"}
+{"claim": "thermodynamic_impact:n122", "page": "concepts/concordance-of-genome-scale-metabolic-model-predictions-with-experimental-data", "by": "gather"}
 {"claim": "thermodynamic_impact:n122", "page": "concepts/effect-of-pka-source-on-flux-predictions-across-diverse-organisms", "by": "propose"}
+{"claim": "thermodynamic_impact:n123", "page": "concepts/concordance-of-genome-scale-metabolic-model-predictions-with-experimental-data", "by": "gather"}
 {"claim": "thermodynamic_impact:n123", "page": "concepts/thermodynamic-constraint-formulation-in-flux-balance-models", "by": "propose"}
 {"claim": "thermodynamic_impact:n124", "page": "concepts/thermodynamic-constraint-formulation-in-flux-balance-models", "by": "propose"}
 {"claim": "thermodynamic_impact:n125", "page": "concepts/thermodynamic-constraint-formulation-in-flux-balance-models", "by": "propose"}
@@ -148,7 +150,9 @@
 {"claim": "thermodynamic_impact:n41", "page": "concepts/thermodynamic-constraint-formulation-in-flux-balance-models", "by": "propose"}
 {"claim": "thermodynamic_impact:n42", "page": "concepts/thermodynamic-constraint-formulation-in-flux-balance-models", "by": "propose"}
 {"claim": "thermodynamic_impact:n43", "page": "concepts/thermodynamic-constraint-formulation-in-flux-balance-models", "by": "propose"}
+{"claim": "thermodynamic_impact:n44", "page": "concepts/adversarial-review-pre-registration-and-multiple-testing-discipline", "by": "gather"}
 {"claim": "thermodynamic_impact:n44", "page": "concepts/thermodynamic-constraint-formulation-in-flux-balance-models", "by": "propose"}
+{"claim": "thermodynamic_impact:n45", "page": "concepts/systematic-blind-spots-of-flux-balance-models-for-condition-specific-requirements", "by": "gather"}
 {"claim": "thermodynamic_impact:n45", "page": "concepts/thermodynamic-constraint-formulation-in-flux-balance-models", "by": "propose"}
 {"claim": "thermodynamic_impact:n46", "page": "concepts/thermodynamic-constraint-formulation-in-flux-balance-models", "by": "propose"}
 {"claim": "thermodynamic_impact:n46", "page": "entities/phosphotransacetylase", "by": "propose"}
@@ -206,6 +210,7 @@
 {"claim": "thermodynamic_impact:n78", "page": "concepts/effect-of-pka-source-on-flux-predictions-across-diverse-organisms", "by": "propose"}
 {"claim": "thermodynamic_impact:n78", "page": "entities/flux-variability-analysis", "by": "propose"}
 {"claim": "thermodynamic_impact:n79", "page": "concepts/effect-of-pka-source-on-flux-predictions-across-diverse-organisms", "by": "propose"}
+{"claim": "thermodynamic_impact:n79", "page": "concepts/systematic-blind-spots-of-flux-balance-models-for-condition-specific-requirements", "by": "gather"}
 {"claim": "thermodynamic_impact:n79", "page": "entities/flux-variability-analysis", "by": "route"}
 {"claim": "thermodynamic_impact:n8", "page": "concepts/disagreement-among-deltag-estimation-methods", "by": "propose"}
 {"claim": "thermodynamic_impact:n80", "page": "concepts/effect-of-pka-source-on-flux-predictions-across-diverse-organisms", "by": "propose"}

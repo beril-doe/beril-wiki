@@ -4,7 +4,7 @@
    "claims": {
     "bacillota_b_subsurface_accessory:n1": "edit",
     "bacillota_b_subsurface_accessory:n10": "edit",
-    "bacillota_b_subsurface_accessory:n100": "edit",
+    "bacillota_b_subsurface_accessory:n101": "edit",
     "bacillota_b_subsurface_accessory:n130": "edit",
     "bacillota_b_subsurface_accessory:n131": "edit",
     "bacillota_b_subsurface_accessory:n132": "edit",
@@ -12,23 +12,33 @@
     "bacillota_b_subsurface_accessory:n135": "edit",
     "bacillota_b_subsurface_accessory:n136": "edit",
     "bacillota_b_subsurface_accessory:n19": "edit",
+    "bacillota_b_subsurface_accessory:n20": "edit",
+    "bacillota_b_subsurface_accessory:n33": "edit",
+    "bacillota_b_subsurface_accessory:n40": "edit",
     "bacillota_b_subsurface_accessory:n46": "edit",
-    "bacillota_b_subsurface_accessory:n59": "edit",
-    "bacillota_b_subsurface_accessory:n60": "edit",
-    "bacillota_b_subsurface_accessory:n61": "edit",
-    "bacillota_b_subsurface_accessory:n62": "edit",
-    "bacillota_b_subsurface_accessory:n63": "edit",
-    "bacillota_b_subsurface_accessory:n64": "edit",
-    "bacillota_b_subsurface_accessory:n9": "edit",
+    "bacillota_b_subsurface_accessory:n50": "edit",
     "bacillota_b_subsurface_accessory:n95": "edit",
     "bacillota_b_subsurface_accessory:n96": "edit",
     "bacillota_b_subsurface_accessory:n97": "edit",
     "bacillota_b_subsurface_accessory:n99": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-015826-e61df2-rewrite-3199be7fdd",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "claimed-contributions": {
+   "claims": {
+    "bacillota_b_subsurface_accessory:n89": "edit",
+    "bacillota_b_subsurface_accessory:n93": "edit",
+    "bacillota_b_subsurface_accessory:n94": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-015826-e61df2-rewrite-3199be7fdd",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -39,9 +49,22 @@
     "bacillota_b_subsurface_accessory:n104": "edit",
     "bacillota_b_subsurface_accessory:n105": "edit",
     "bacillota_b_subsurface_accessory:n106": "edit",
+    "bacillota_b_subsurface_accessory:n107": "edit",
+    "bacillota_b_subsurface_accessory:n108": "edit",
     "bacillota_b_subsurface_accessory:n109": "edit",
+    "bacillota_b_subsurface_accessory:n110": "edit",
+    "bacillota_b_subsurface_accessory:n111": "edit",
+    "bacillota_b_subsurface_accessory:n112": "edit",
     "bacillota_b_subsurface_accessory:n113": "edit",
+    "bacillota_b_subsurface_accessory:n114": "edit",
     "bacillota_b_subsurface_accessory:n115": "edit",
+    "bacillota_b_subsurface_accessory:n116": "edit",
+    "bacillota_b_subsurface_accessory:n117": "edit",
+    "bacillota_b_subsurface_accessory:n118": "edit",
+    "bacillota_b_subsurface_accessory:n119": "edit",
+    "bacillota_b_subsurface_accessory:n120": "edit",
+    "bacillota_b_subsurface_accessory:n121": "edit",
+    "bacillota_b_subsurface_accessory:n122": "edit",
     "bacillota_b_subsurface_accessory:n124": "edit",
     "bacillota_b_subsurface_accessory:n52": "edit",
     "bacillota_b_subsurface_accessory:n53": "edit",
@@ -49,12 +72,17 @@
     "bacillota_b_subsurface_accessory:n55": "edit",
     "bacillota_b_subsurface_accessory:n56": "edit",
     "bacillota_b_subsurface_accessory:n57": "edit",
+    "bacillota_b_subsurface_accessory:n59": "edit",
+    "bacillota_b_subsurface_accessory:n60": "edit",
+    "bacillota_b_subsurface_accessory:n61": "edit",
+    "bacillota_b_subsurface_accessory:n62": "edit",
+    "bacillota_b_subsurface_accessory:n70": "edit",
     "bacillota_b_subsurface_accessory:n98": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-015826-e61df2-rewrite-3199be7fdd",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -71,7 +99,6 @@
     "bacillota_b_subsurface_accessory:n13": "edit",
     "bacillota_b_subsurface_accessory:n130": "edit",
     "bacillota_b_subsurface_accessory:n134": "edit",
-    "bacillota_b_subsurface_accessory:n135": "edit",
     "bacillota_b_subsurface_accessory:n14": "edit",
     "bacillota_b_subsurface_accessory:n15": "edit",
     "bacillota_b_subsurface_accessory:n16": "edit",
@@ -111,6 +138,8 @@
     "bacillota_b_subsurface_accessory:n49": "edit",
     "bacillota_b_subsurface_accessory:n5": "edit",
     "bacillota_b_subsurface_accessory:n6": "edit",
+    "bacillota_b_subsurface_accessory:n63": "edit",
+    "bacillota_b_subsurface_accessory:n64": "edit",
     "bacillota_b_subsurface_accessory:n65": "edit",
     "bacillota_b_subsurface_accessory:n66": "edit",
     "bacillota_b_subsurface_accessory:n67": "edit",
@@ -136,18 +165,36 @@
     "bacillota_b_subsurface_accessory:n86": "edit",
     "bacillota_b_subsurface_accessory:n87": "edit",
     "bacillota_b_subsurface_accessory:n88": "edit",
-    "bacillota_b_subsurface_accessory:n89": "edit",
     "bacillota_b_subsurface_accessory:n9": "edit",
     "bacillota_b_subsurface_accessory:n90": "edit",
     "bacillota_b_subsurface_accessory:n91": "edit",
-    "bacillota_b_subsurface_accessory:n92": "edit",
-    "bacillota_b_subsurface_accessory:n93": "edit",
-    "bacillota_b_subsurface_accessory:n94": "edit"
+    "bacillota_b_subsurface_accessory:n92": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-015826-e61df2-rewrite-3199be7fdd",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "bacillota_b_subsurface_accessory:n1": "edit",
+    "bacillota_b_subsurface_accessory:n114": "edit",
+    "bacillota_b_subsurface_accessory:n131": "edit",
+    "bacillota_b_subsurface_accessory:n132": "edit",
+    "bacillota_b_subsurface_accessory:n136": "edit",
+    "bacillota_b_subsurface_accessory:n21": "edit",
+    "bacillota_b_subsurface_accessory:n22": "edit",
+    "bacillota_b_subsurface_accessory:n34": "edit",
+    "bacillota_b_subsurface_accessory:n46": "edit",
+    "bacillota_b_subsurface_accessory:n67": "edit",
+    "bacillota_b_subsurface_accessory:n95": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-015826-e61df2-rewrite-3199be7fdd",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -155,24 +202,20 @@
    "claims": {
     "bacillota_b_subsurface_accessory:n1": "edit",
     "bacillota_b_subsurface_accessory:n10": "edit",
-    "bacillota_b_subsurface_accessory:n100": "edit",
-    "bacillota_b_subsurface_accessory:n129": "edit",
-    "bacillota_b_subsurface_accessory:n130": "edit",
-    "bacillota_b_subsurface_accessory:n131": "edit",
+    "bacillota_b_subsurface_accessory:n2": "edit",
     "bacillota_b_subsurface_accessory:n21": "edit",
     "bacillota_b_subsurface_accessory:n29": "edit",
+    "bacillota_b_subsurface_accessory:n31": "edit",
     "bacillota_b_subsurface_accessory:n34": "edit",
     "bacillota_b_subsurface_accessory:n35": "edit",
     "bacillota_b_subsurface_accessory:n46": "edit",
     "bacillota_b_subsurface_accessory:n47": "edit",
-    "bacillota_b_subsurface_accessory:n77": "edit",
-    "bacillota_b_subsurface_accessory:n95": "edit",
-    "bacillota_b_subsurface_accessory:n96": "edit"
+    "bacillota_b_subsurface_accessory:n49": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-015826-e61df2-rewrite-3199be7fdd",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

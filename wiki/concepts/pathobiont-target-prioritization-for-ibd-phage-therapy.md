@@ -5,7 +5,7 @@ sources: ["summaries/discoveries.md", "summaries/ibd_phage_targeting__REPORT.md"
 ---
 # Pathobiont target prioritization for IBD phage therapy
 
-The ibd_phage_targeting project scored 71 rigor-controlled Crohn's disease (CD) candidates and found 6 actionable targets. [src: ibd_phage_targeting] A separate rigor repair applied three evidence filters within each ecotype: 0 of 18 E1 candidates passed, and 3 of 15 E3 candidates passed. [src: discoveries] The evidence is weak for E1 and provisional for E3, because E3 rests on one study. [src: ibd_phage_targeting] An independent within-study check agrees that most E1 Tier-A candidates are ecotype markers, not CD drivers. [src: pitfalls] This page stops at phage availability. See also [[summaries/ibd_phage_targeting__REPORT]], [[summaries/discoveries]] and [[summaries/pitfalls]].
+This page covers how candidate Crohn's disease (CD)-associated species are scored and gated into actionable targets for inflammatory bowel disease (IBD) phage therapy, and how strong the evidence is for each target. It stops at phage availability. The main result is that scoring produces six actionable Tier-A species. [src: ibd_phage_targeting] A later rigor repair cut the per-ecotype Tier-A list sharply, to 3 E3 candidates. [src: discoveries] Cross-cohort replication is weak, so the Tier-A list, particularly E3, is best read as hypotheses for validation. [src: ibd_phage_targeting] See also [[summaries/ibd_phage_targeting__REPORT]].
 
 ## Literature Context
 
@@ -17,63 +17,60 @@ The corpus is consistent with this literature in its emphasis on strain-level an
 
 The candidates do not test any of the corpus's actionable species. None of them covers Hungatella hathewayi, Mediterraneibacter gnavus or the other five targets, and the Kp study's cohort and mouse evidence cannot be carried over to them. The corpus's point that the top scorers have the weakest phage availability, and that its Tier-A lists are hypotheses for experimental validation, is therefore not contradicted or supported by these papers. The Kp study shows what validation could look like: phage selection for sensitive and resistant strains, then mouse testing [PMID 35931020](https://pubmed.ncbi.nlm.nih.gov/35931020/).
 
-## Ecotype-specific meta-analysis
+## Scoring and the six actionable targets
 
-NB04e defines ecotype-specific Tier-A with a within-ecotype × within-substudy meta-analysis of the 4 IBD sub-studies that carry both CD and nonIBD: HallAB_2017, LiJ_2014, IjazUZ_2017 and NielsenHB_2014. [src: ibd_phage_targeting] E1 Tier-A has 51 candidates from 2 sub-studies (HallAB_2017 + NielsenHB_2014, 82 CD / 280 nonIBD), all 100 % sign-concordant. [src: ibd_phage_targeting] E3 Tier-A has 40 candidates from the single study HallAB_2017 (22 CD / 31 nonIBD). [src: ibd_phage_targeting] E3 is therefore provisional. It needs a second cMD-IBD study with both CD and nonIBD in E3, and that is blocked until HMP2 raw data are ingested. [src: ibd_phage_targeting] NB05 was allowed to proceed for E3 with that caveat. [src: ibd_phage_targeting] Ecotype stability is discussed in [[concepts/gut-microbiome-ecotype-stability-and-cross-study-reproducibility]], and pooling pitfalls in [[concepts/substudy-nesting-and-feature-leakage-in-pooled-cohort-microbiome-comparisons]].
+NB05 scored candidates and named six actionable Tier-A species: H. hathewayi, M. gnavus, E. coli, E. lenta, F. plautii and E. bolteae. Their scores were 4.0, 3.8, 3.6, 3.3, 3.3 and 2.8. Hungatella hathewayi ranked first, with all 5 A3 signals passing and 6 biosynthetic gene clusters (BGCs), 4 with CD-enriched CB-ORFs. A3 scores across candidates ranged from 0 (13 candidates) to 5 (1 candidate). M. gnavus had 39 BGCs and 26 CD-enriched CB-ORFs, the largest count, and is the top candidate across all three NB05 input categories. E. coli had 93 BGCs with MIBiG matches to Colibactin, Yersiniabactin and Enterobactin. Streptococcus parasanguinis had 51 BGCs, 11 of them CD-enriched. [src: ibd_phage_targeting]
 
-In E1, Mediterraneibacter gnavus ranks 1 with CLR-Δ +4.85 and FDR (false discovery rate) 2e-12. [src: ibd_phage_targeting] The report reads E1 CD-stool enrichment of the oral-cavity species Streptococcus salivarius, S. thermophilus and S. parasanguinis as consistent with the oral-gut ectopic-colonization literature. [src: ibd_phage_targeting] S. thermophilus appears in anti-inflammatory probiotics, so its species-level signal does not establish pathobiont status. NB05 uses strain-level literature and engraftment evidence to separate the cases. [src: ibd_phage_targeting]
+Eggerthella lenta ranked 4 with total 3.3, E1 and engraftment membership, supported by engraftment, 4/5 A3 signals and a Kumbhari IBD-adapted-strain gene signal. For Enterocloster bolteae (2.8, engraftment), NB05 found no BGC catalog hit and flags this as a potential blind spot. [src: ibd_phage_targeting]
 
-## Rigor repair: a confound-free filter
+All six actionable species loaded CD-positive on HMP2 CC1. Loadings: M. gnavus +0.195, E. coli +0.173, F. plautii +0.153, H. hathewayi +0.144, E. lenta +0.109, E. bolteae +0.103. [src: ibd_phage_targeting]
 
-The rigor repair applied three evidence filters to the E1 and E3 candidates separately. No E1 candidate passed all three (0 of 18). [src: discoveries] All 14 E1 candidates that passed filters (1) and (2) had negative effects under the confound-free contrast. The report calls them ecotype-markers, not CD drivers. [src: discoveries] An independent-design cross-check (within-IBD-substudy CD-vs-nonIBD) likewise found that most NB04 Tier-A E1 candidates had negative within-study effects, and calls them ecotype-markers, not CD-drivers. [src: pitfalls] In E3, 3 of 15 candidates passed all three filters. [src: discoveries] These are the trustworthy Tier-A candidates:
+## Gates: meta-analysis, engraftment, protective-analog exclusion
 
-- M. gnavus, with within-substudy CD↑ +5.13 and LinDA E3 +1.64. [src: discoveries]
-- Flavonifractor plautii, with within-substudy +1.89 and LinDA +2.91. [src: discoveries]
-- Blautia wexlerae, with within-substudy +0.91 and LinDA +2.00. [src: discoveries]
+The report supports H2b (ecotype-specific targeting): under randomized ecotype labels the Jaccard of top-30 E1 versus top-30 E3 had null mean 0.785 ± 0.054, versus observed Jaccard = 0.104 and empirical p = 0.000 over 200 permutations. [src: ibd_phage_targeting]
 
-Per-ecotype Tier-A therefore shrinks from 33 candidates across E1 and E3 to 3 candidates, E3 only. [src: discoveries] The pitfalls digest states the same rule for NB04c: a species must pass both within-ecotype differential abundance (possibly leakage-contaminated) and an independent CD-vs-control contrast, which shrank Tier-A from 33 to 3. [src: pitfalls] E1 needs a reformulated analytical approach before NB05, because the current within-ecotype differential abundance is not a usable target list. [src: discoveries] The repair applies to the next three Pillar 2 deliverables, including Tier-A scoring and cocktail drafts for UC Davis patients. [src: discoveries]
+In NB04c, a 14-species curated battery across four sub-studies (242 CD / 369 nonIBD pooled) recovered the canonical CD signature of pathobionts up and protective commensals down. In its within-substudy CD-versus-nonIBD meta-analysis, E. coli had pooled CLR-Δ +1.43 (FDR 2e-4, sign concordance 3/4) and H. hathewayi +0.92 (FDR 5e-4, 3/4). Roseburia intestinalis (−1.14, FDR 2e-3) and Roseburia hominis (−1.77, FDR 4e-7) were depleted, both with 4/4 concordance. The report states that 5 of 6 engraftment pathobionts pass the confound-free CD↑ test. Under the non-ecotype-stratified within-IBD-substudy contrast, passing species (FDR < 0.10, ≥ 66 % sign concordance) included M. gnavus (+5.13) and E. bolteae (+1.09). [src: ibd_phage_targeting]
 
-Without ecotype stratification, five of the six donor-2708-engraftment pathobionts pass as CD↑ in the within-IBD-substudy confound-free contrast. They need FDR < 0.10 and ≥ 66 % sign concordance. The effects are M. gnavus +5.13 [src: ibd_phage_targeting], E. lenta +2.30 [src: ibd_phage_targeting], E. coli +1.43 [src: ibd_phage_targeting], E. bolteae +1.09 [src: ibd_phage_targeting] and H. hathewayi +0.92. [src: ibd_phage_targeting] K. oxytoca was below the prevalence filter and was not tested. [src: ibd_phage_targeting]
+NB04e's E1 Tier-A had 51 candidates, all 100 % sign-concordant, with FDR < 0.10 and pooled CLR-Δ > 0.5. Examples are S. thermophilus (+2.69, FDR 4e-6), E. asparagiformis (+2.41, FDR 2e-9) and G. pamelaeae (+2.18, FDR 2e-5). Top candidates also included S. salivarius (+3.26) and S. parasanguinis (+2.44). NB05 was authorized to proceed on this E1 list. [src: ibd_phage_targeting] Species-level signal can mislead:
 
-## NB05 scoring
+- S. thermophilus occurs in anti-inflammatory probiotics, so NB05 uses strain-level literature and engraftment evidence to disambiguate it. [src: ibd_phage_targeting]
+- G. pamelaeae's E1 enrichment is hard to read as pathobiont activity, so it was flagged for protective-analog exclusion. [src: ibd_phage_targeting]
+- In NB05, three candidates failed: Anaerostipes hadrus (−0.32 confound-free effect), Clostridium scindens (curated protective list) and Roseburia faecis (−2.74 effect). [src: ibd_phage_targeting]
 
-NB05 applies four criteria (A3–A6) to 71 unique rigor-controlled candidates: 51 E1, 40 E3 provisional and 5 cross-ecotype engraftment, after deduplication. [src: ibd_phage_targeting] The report describes the input as the deduplicated union of the E1 meta-viable Tier-A (51), the E3 provisional Tier-A (40) and the 5 engraftment-confirmed cross-ecotype pathobionts, approximately 70–90 unique species. [src: ibd_phage_targeting] The report identifies M. gnavus as the top candidate across all three input categories. [src: ibd_phage_targeting] The total Tier-A score is A3/5 + A4 + A5 + A6, with range 0–4 and an actionable threshold of 2.5. [src: ibd_phage_targeting]
+The top E1 candidates S. salivarius, S. thermophilus and S. parasanguinis are oral streptococci, consistent with an oral-gut axis framework. The E3 Tier-A had 40 candidates from single-study HallAB_2017 (22 CD / 31 nonIBD). This analysis was provisional, with H. symbiosa (+4.64), M. gnavus (+4.46), R. faecis (+4.14) and C. spiroforme (+4.11) among the top candidates. F. plautii replicated at +2.26 (FDR 0.02). The convergence table calls F. plautii bile-acid 7α-dehydroxylation confirmed at metabolite level, pairing CD-up F420-BA pathways with CD-up tauro-α/β-muricholate and taurine. HMP2 placed only 10 of 130 subjects in E3 versus 106 in E1, so it cannot give a second E3 substudy. [src: ibd_phage_targeting]
 
-- **A3 (literature and cohort CD association, 0–5)** uses five signals: the confound-free meta-analysis, HMP2 replication, the Kumbhari differential reference, UHGG-indexed IBD associations and curated phage-biology targets. [src: ibd_phage_targeting] Scores are 0 for 13 candidates, 1 for 22, 2 for 25, 3 for 5, 4 for 5 and 5 for 1. [src: ibd_phage_targeting]
-- **A4 (protective-analog exclusion, 0/1)** fails a candidate with a negative within-IBD-substudy CD effect or one on the curated protective list. [src: ibd_phage_targeting] The list includes F. prausnitzii, A. muciniphila, R. intestinalis, R. hominis, L. eligens, A. rectalis, C. scindens, C. eutactus, B. adolescentis and B. longum. [src: ibd_phage_targeting] Three candidates fail: Anaerostipes hadrus (−0.32 effect) [src: ibd_phage_targeting], Clostridium scindens (protective list) [src: ibd_phage_targeting] and Roseburia faecis (−2.74 effect). [src: ibd_phage_targeting] Gordonibacter pamelaeae was flagged for this exclusion because its E1 CD enrichment is hard to read as pathobiont activity. [src: ibd_phage_targeting]
-- **A5 (engraftment or strain adaptation)** gives 1.0 to the 5 donor-2708-engraftment pathobionts: M. gnavus, E. lenta, E. coli, E. bolteae and H. hathewayi. It gives 0.5 for a Kumbhari strain-competition or IBD-adapted-strain gene signal. [src: ibd_phage_targeting]
-- **A6 (BGCs)** scores 1.0 for 14 candidates. BGC means biosynthetic gene cluster. These include M. gnavus (39 BGCs, 26 CD-enriched CB-ORFs), E. coli (93 BGCs), S. salivarius (98 BGCs), S. parasanguinis (51 BGCs, 11 CD-enriched) and H. hathewayi (6 BGCs, 4 CD-enriched). [src: ibd_phage_targeting]
+## Rigor repair: what survives
 
-## Actionable targets and their evidence
+A later rigor repair applied three evidence filters and **replaced** the earlier Tier-A counts. Per-ecotype Tier-A fell from 33 candidates across E1 and E3 to 3 candidates, E3 only. [src: discoveries] The requirement of both within-ecotype differential abundance (possibly leakage-contaminated) and an independent CD-vs-control contrast is what shrank NB04c Tier-A from 33 to 3. [src: pitfalls] In E1, 0 of 18 candidates passed all three filters. All 14 that passed filters (1) and (2) had negative effects under the confound-free contrast, so the report calls them ecotype-markers, not CD drivers. [src: discoveries] An independent within-IBD-substudy analysis likewise found most NB04 Tier-A E1 candidates had negative within-study effects, read as ecotype markers rather than CD drivers. [src: pitfalls] E1 needs a reformulated analytical approach before NB05. [src: discoveries] This also bears on [[concepts/substudy-nesting-and-feature-leakage-in-pooled-cohort-microbiome-comparisons]].
 
-Six of the 71 scored candidates are actionable. [src: ibd_phage_targeting]
+In E3, 3 of 15 candidates passed and are the trustworthy Tier-A [src: discoveries]:
 
-| Rank | Species | Score | Basis |
-|---|---|---|---|
-| 1 | Hungatella hathewayi | 4.0 | E1 and engraftment; all 5 A3 signals; 6 BGCs, 4 CD-enriched CB-ORFs [src: ibd_phage_targeting] |
-| 2 | [[entities/mediterraneibacter-gnavus]] | 3.8 | E1, E3_prov, engraftment; 4/5 A3; 39 BGCs, 26 CD-enriched CB-ORFs (inflammatory glucorhamnan mechanism) [src: ibd_phage_targeting] |
-| 3 | Escherichia coli | 3.6 | E1 and engraftment; MIBiG matches to Colibactin, Yersiniabactin and Enterobactin [src: ibd_phage_targeting] |
-| 4 | [[entities/eggerthella-lenta]] | 3.3 | E1 and engraftment; 4/5 A3; Kumbhari IBD-adapted-strain gene signal [src: ibd_phage_targeting] |
-| 5 | [[entities/flavonifractor-plautii]] | 3.3 | E1 and E3_prov; Kumbhari strain competition; BGC with CD-enriched CB-ORFs [src: ibd_phage_targeting] |
-| 6 | Enterocloster bolteae | 2.8 | E1 and engraftment; no BGC catalog hit [src: ibd_phage_targeting] |
+| Species | Within-substudy | LinDA E3 |
+|---|---|---|
+| Mediterraneibacter gnavus | +5.13 | +1.64 [src: discoveries] |
+| Flavonifractor plautii | +1.89 | +2.91 [src: discoveries] |
+| Blautia wexlerae | +0.91 | +2.00 [src: discoveries] |
 
-The missing BGC hit for E. bolteae is a potential blind spot. [src: ibd_phage_targeting] Tier-B candidates (2.2–2.4, sub-threshold) are Enterocloster asparagiformis, [[entities/streptococcus-salivarius]], E. citroniae, E. clostridioformis, Blautia coccoides, Veillonella atypica, S. parasanguinis, Actinomyces oris and V. parvula. [src: ibd_phage_targeting] They have BGC evidence, pass A4 and have A3 = 1–2 signals, but lack direct engraftment or strain-adaptation evidence. [src: ibd_phage_targeting]
+The repair applies to the next three Pillar 2 deliverables, including Tier-A scoring and UC Davis cocktail drafts. [src: discoveries] Pillar 2 cross-cohort replication is weak, so Tier-A candidates, especially E3, are hypotheses for experimental validation. UC Davis cocktail drafts inherit this limit. [src: ibd_phage_targeting]
 
-## Annotation axes beyond the score
+## Per-target annotation axes
 
-NB09c §13 and NB10a §14 establish three per-target annotation axes alongside the Tier-A score. [src: discoveries] One is whether CD specialization is iron/AIEC-mediated (AIEC = adherent-invasive Escherichia coli) or of another kind. It informs whether to target a species broadly or only its AIEC subset. [src: discoveries] See [[concepts/iron-acquisition-as-an-aiec-specific-genomic-specialization-in-crohn-s-disease]]. A second axis separates species-abundance mediation from strain-content mediation. Kumbhari showed zero strain-adaptation gene signal. [src: discoveries] The report reads this as species-abundance mediation and predicts that phage targeting would deplete activity without a within-species strain-content escape route. [src: discoveries] That is an interpretation, not a measurement. See [[entities/kumbhari-strain-adaptation-gene-inference-dataset]].
+Beyond the headline score, pathobiont targeting needs three annotation axes. One is iron/AIEC-mediated versus other CD specialization, which informs whether to target a species broadly or its adherent-invasive Escherichia coli (AIEC) subset. Another is species-abundance versus strain-content mediation. Kumbhari showed zero strain-adaptation gene signal. The report reads this as species-abundance mediation, with predictable activity depletion and no within-species strain-content escape route. [src: discoveries] The other five actionable species are absent from Kumbhari, which focused on commensal strain heterogeneity. See [[entities/kumbhari-strain-adaptation-gene-inference-dataset]]. The report also proposed a per-target ecological-cost annotation, because depleting pathobionts might remove anti-inflammatory commensals. It warns that depleting the pathobiont cluster may reduce a butyrate producer, motivating its ecological-durability criterion. [src: ibd_phage_targeting] Compare [[concepts/bile-acid-7-dehydroxylation-deficit-and-the-ecological-cost-of-targeting-bile-acid-transforming-species]].
 
-## Tensions
+## Per-target profiles
 
-- The top NB05 scorers, H. hathewayi (4.0) and M. gnavus (3.8), have the weakest phage availability. [src: ibd_phage_targeting] H. hathewayi and F. plautii are both Pillar-4 GAP. [src: ibd_phage_targeting]
-- The NB05 scores and the per-ecotype repair results are reported separately. The repair passed 3 of 15 E3 candidates and 0 of 18 E1 candidates. [src: discoveries] NB05 scored H. hathewayi 4.0, E. coli 3.6 and E. lenta 3.3 among its actionable targets. [src: ibd_phage_targeting] The claims do not say how the NB05 list maps onto the repair filters, so the two are not compared here. M. gnavus and F. plautii appear in both. [src: discoveries, ibd_phage_targeting]
-- Weak cross-cohort replication makes Tier-A candidates, especially E3, hypotheses for experimental validation. UC Davis cocktail drafts inherit this limit. [src: ibd_phage_targeting] See [[concepts/cross-cohort-portability-and-batch-dominance-in-microbiome-and-metabolomic-stratification]].
+- H. hathewayi: score 4.0, no iron specialization, not in the bile-acid network, and a Tier-1 broad phage target with low bile-acid cost. [src: ibd_phage_targeting] In the NB17 matrix it has a phage GAP, 83 % UC Davis prevalence and top priority for INPHARED/IMG-VR queries. [src: ibd_phage_targeting] F. plautii is also Pillar-4 GAP. [src: ibd_phage_targeting] Its HMP2 ANCA association is weak (partial r=+0.23, FDR=0.59). [src: ibd_phage_targeting]
+- E. coli (AIEC): score 3.6 with dominant Yersiniabactin/Enterobactin/Colibactin iron specialization. It is Tier-1 but needs strain-resolved targeting of the pks/Yersiniabactin/Enterobactin-positive subset. [src: ibd_phage_targeting] It is the most advanced target, with the EcoActive cocktail (7 lytic phages, clinical trials) and FimH-targeting HER259. [src: ibd_phage_targeting] A 5-phage cocktail reaches 95 % strain coverage, with 65/94 in the AIEC-relevant phylogroup. [src: ibd_phage_targeting] See [[entities/escherichia-coli]] and [[concepts/iron-acquisition-as-an-aiec-specific-genomic-specialization-in-crohn-s-disease]].
+- E. lenta: score 3.3, partial 7α-dehydroxylator and drug-metabolism-mediated (Cgr2). It is a Tier-2 phage target with moderate bile-acid cost and lytic PMBT5 phage. [src: ibd_phage_targeting] See [[entities/eggerthella-lenta]].
+
+## Serology and single-cohort limits
+
+HMP2 serology works as a CD-versus-UC stratifier but not as a per-target abundance predictor. The H3e hypothesis is PARTIAL but NOT SUPPORTED at the strict threshold, because no assay-by-species pair clears |r|>0.40 with FDR<0.10. NB11 is single-cohort with no internal replication path. The report nonetheless concludes the central question has a project-internal answer robust across its evidence streams. [src: ibd_phage_targeting] See [[concepts/cross-cohort-portability-and-batch-dominance-in-microbiome-and-metabolomic-stratification]].
 
 ## Open Directions
 
-- Ingest HMP2 raw data and rerun the E3 meta-analysis with a second study, to test whether the three trustworthy Tier-A species replicate.
-- Reformulate E1 differential abundance so it excludes ecotype-markers, then re-score E1 with the confound-free filters.
-- Run the three repair filters on the six NB05 actionable targets, to show which of them pass.
-- Add per-candidate cross-cohort support columns to NB05 scoring so replication is visible next to each score.
-- Search other BGC catalogs for E. bolteae to test whether the missing BGC hit is a real blind spot.
-- Check phage availability for the repaired Tier-A list (the page's stopping point), starting with M. gnavus and F. plautii.
+- Run a multi-cohort meta-analysis of E3 candidates (M. gnavus, F. plautii, B. wexlerae) to replace single-study support.
+- Reformulate E1 differential abundance so ecotype-markers separate from CD drivers.
+- Test strain-resolved AIEC targeting against the pks/iron-positive subset.
+- Annotate each candidate with cross-cohort support and ecological cost before cocktail drafting.
+- Check E. bolteae for biosynthetic clusters missed by the catalog, to test the blind spot.

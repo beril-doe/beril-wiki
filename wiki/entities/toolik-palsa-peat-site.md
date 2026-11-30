@@ -16,7 +16,7 @@ Toolik palsa peat site (also NEON Toolik) is the source of the K14731-carrying M
 
 ## K14731-carrying MAGs
 
-The neon_mag_functional_discovery report anchors its biotech proposal on 15 LATE_ONLY K14731-carrying MAGs from this site. [src: neon_mag_functional_discovery] It describes the sub-Arctic ε-lactone hydrolases as cold-active by virtue of their source habitat. It proposes them as candidates for broad lactone-biocatalysis applications. [src: neon_mag_functional_discovery] See [[concepts/biocatalyst-potential-of-uncultured-soil-bacterial-enzymes]] and [[summaries/neon_mag_functional_discovery__REPORT]].
+The neon_mag_functional_discovery report anchors its biotech proposal on 15 LATE_ONLY K14731-carrying MAGs from this site. It describes the sub-Arctic ε-lactone hydrolases as cold-active by virtue of their source habitat. It proposes them as candidates for broad lactone-biocatalysis applications. [src: neon_mag_functional_discovery] See [[concepts/biocatalyst-potential-of-uncultured-soil-bacterial-enzymes]] and [[summaries/neon_mag_functional_discovery__REPORT]].
 
 The sequence-mining cohort of 15 MAGs includes these taxa:
 

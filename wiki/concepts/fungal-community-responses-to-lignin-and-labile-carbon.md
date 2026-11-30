@@ -19,7 +19,7 @@ The main point of contact is the caveat from the isotope work [PMID 31126422](ht
 
 ## Round 1: which taxa dominate
 
-The report says the fungal community shows more extreme treatment-specific responses than the bacterial community. [src: lignin_community_enrichment] It states that lignin alone selects for Fusarium and Fusicolla, described as soft-rot fungi, while lignin plus labile carbon selects for Chrysosporium and Aspergillus, described as more associated with opportunistic saprotrophic growth. [src: lignin_community_enrichment] The report also considers the dominance of Aspergillus, Fusarium and Chrysosporium consistent with their known saprotrophic capabilities, citing Bouws et al. (2008, PMID: 18636256). [src: lignin_community_enrichment]
+The report says the fungal community shows more extreme treatment-specific responses than the bacterial community. It states that lignin alone selects for Fusarium and Fusicolla, described as soft-rot fungi, while lignin plus labile carbon selects for Chrysosporium and Aspergillus, described as more associated with opportunistic saprotrophic growth. The report also considers the dominance of Aspergillus, Fusarium and Chrysosporium consistent with their known saprotrophic capabilities, citing Bouws et al. (2008, PMID: 18636256). [src: lignin_community_enrichment]
 
 | Group | Chrysosporium | Malassezia | Fusicolla | Fusarium | Preussia | Aspergillus | Pleurotus |
 |---|---|---|---|---|---|---|---|
@@ -43,11 +43,11 @@ Round 2 groups are dominated by few taxa, with Malassezia prominent in two group
 | L-LC | Fusicolla 33.3%, Preussia 33.3% [src: lignin_community_enrichment] |
 | LC-LC | Malassezia 50.0%, Pleurotus 50.0% [src: lignin_community_enrichment] |
 
-Pleurotus is described as a known lignin-degrading white-rot fungus. [src: lignin_community_enrichment] The report calls it a white-rot basidiomycete and one of the most efficient known lignin degraders. [src: lignin_community_enrichment] It appears in LC-LC only when labile carbon is available in both rounds, and the report treats this as biologically notable despite the replicate problem. [src: lignin_community_enrichment]
+Pleurotus is described as a known lignin-degrading white-rot fungus. The report calls it a white-rot basidiomycete and one of the most efficient known lignin degraders. It appears in LC-LC only when labile carbon is available in both rounds, and the report treats this as biologically notable despite the replicate problem. [src: lignin_community_enrichment]
 
 ## Inference limits
 
-Replicate noise limits what these data can show. Within-group Bray-Curtis (BC) distance for ITS is 0.65, and it reaches 0.99–1.00 for Round 2 groups. [src: lignin_community_enrichment] For several Round 2 groups this compares with 0.09 for 16S, and the report says this limits statistical inference for ITS. [src: lignin_community_enrichment] Enriched groups have only 3–8 OTUs, so their composition may be highly sensitive to stochastic variation. [src: lignin_community_enrichment] The round-2 percentages, such as the 50.0% and 33.3% values, are therefore weak evidence. The Pleurotus result is a single-group observation, not an established effect.
+Replicate noise limits what these data can show. Within-group Bray-Curtis (BC) distance for ITS is 0.65, and it reaches 0.99–1.00 for Round 2 groups. For several Round 2 groups this compares with 0.09 for 16S, and the report says this limits statistical inference for ITS. Enriched groups have only 3–8 OTUs, so their composition may be highly sensitive to stochastic variation. [src: lignin_community_enrichment] The round-2 percentages, such as the 50.0% and 33.3% values, are therefore weak evidence. The Pleurotus result is a single-group observation, not an established effect.
 
 ## Open Directions
 

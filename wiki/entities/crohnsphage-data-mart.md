@@ -6,29 +6,33 @@ aliases: ["CrohnsPhage", "CrohnsPhage integrated mart", "UC Davis CrohnsPhage ma
 ---
 # CrohnsPhage data mart
 
-The CrohnsPhage data mart is the UC Davis / Arkin IBD and phage integrated data mart, also called the CrohnsPhage integrated mart. It ships with documented lineage, schema and missing-data codes. [src: discoveries] Its mixed legacy and modern taxon naming caused real analysis errors. [src: pitfalls] The evidence comes from [[summaries/discoveries]], [[summaries/pitfalls]] and [[summaries/ibd_phage_targeting__REPORT]].
+The CrohnsPhage data mart is the UC Davis / Arkin integrated data mart for IBD and phage work. It ships with documented lineage, schema and missing-data codes. [src: discoveries] Its taxon names mix legacy and modern forms, which caused a concrete analysis failure. [src: ibd_phage_targeting, pitfalls]
 
 ## Key facts
 
-- The mart ships with a `lineage.yaml` (ETL provenance, changelog and known gaps) and a `schema_overview.yaml` (table inventory by category). [src: discoveries]
-- It also ships per-table YAML dictionaries listing columns, dtypes, null counts, unique counts and sample values. [src: discoveries]
-- Its `ref_missing_data_codes` table holds sentinel codes such as `PENDING_DAVE_LAB`, `PENDING_KUEHL` and `PENDING_HMP2_RAW`. These separate real NULLs from known-pending data. [src: discoveries]
-- The discoveries digest states that this documentation pattern makes large local marts agent-readable without any live queries. [src: discoveries]
-- The ibd_phage_targeting project used the local mart (v10, schema v2.4). It drew on `dim_samples`, `dim_participants`, `fact_taxon_abundance`, `fact_clinical_longitudinal`, `ref_taxonomy_crosswalk` and `crohns_patient_demographics.xlsx`. [src: ibd_phage_targeting]
-- These supplied sample and participant metadata, MetaPhlAn3 and Kaiju taxonomy, severity markers and UC Davis demographics. [src: ibd_phage_targeting]
+- The mart ships with `lineage.yaml` (extract-transform-load provenance, changelog and known gaps), `schema_overview.yaml` (table inventory by category) and per-table YAML dictionaries. The dictionaries list columns, dtypes, null counts, unique counts and sample values. [src: discoveries]
+- A `ref_missing_data_codes` table holds sentinel codes such as `PENDING_DAVE_LAB`, `PENDING_KUEHL` and `PENDING_HMP2_RAW`. They separate real NULLs from known-pending data. [src: discoveries]
+- The discoveries digest says this documentation pattern makes large local marts agent-readable without live queries. [src: discoveries]
+- The ibd_phage_targeting project used the local mart (v10, schema v2.4). It drew on `dim_samples`, `dim_participants`, `fact_taxon_abundance`, `fact_clinical_longitudinal`, `ref_taxonomy_crosswalk` and `crohns_patient_demographics.xlsx`. These supplied sample and participant metadata, MetaPhlAn3 and Kaiju taxonomy, severity markers and UC Davis demographics. [src: ibd_phage_targeting]
+- One analysis (NB09a) used precomputed HMP2 metabolomics from the mart, with no raw-FASTQ reprocessing. [src: ibd_phage_targeting]
+- Within the ecotype-assigned sample scope (8,489 samples in total), 45 sub-studies have at least 10 healthy-control (HC) samples. [src: pitfalls] Five sub-studies have at least 10 Crohn's disease (CD) samples. [src: pitfalls] No sub-study has at least 10 of both. [src: pitfalls] See [[concepts/substudy-nesting-and-feature-leakage-in-pooled-cohort-microbiome-comparisons]].
 
-## Taxon naming problems
+## Mixed legacy and modern taxon naming
 
-The mart mixes name formats and naming eras. See [[concepts/taxonomic-synonymy-and-strain-name-collisions-in-cross-database-matching]].
+`fact_taxon_abundance` holds three divergent name formats across cohorts: CMD_IBD short names, CMD_HEALTHY full MetaPhlAn3 lineage, and KUEHL_WGS Kaiju. [src: ibd_phage_targeting] The same database exports in different formats, for example `Faecalibacterium prausnitzii` against a full lineage ending in `s__Faecalibacterium_prausnitzii`. [src: pitfalls]
 
-- Formats diverge. A short name (`Faecalibacterium prausnitzii`) appears alongside full lineage strings ending in `s__Faecalibacterium_prausnitzii`. [src: pitfalls]
-- CMD_IBD uses modern names and CMD_HEALTHY uses legacy names. [src: pitfalls]
-- Because of GTDB r214+ genus renames, `Bacteroides vulgatus` (CMD_HEALTHY lineage) and `Phocaeicola vulgatus` (CMD_IBD short name) share one NCBI taxid but are treated as separate species. [src: pitfalls]
-- A naive pivot therefore gives log₂FC ≈ 28 (≈ 2.68 × 10⁸ fold) for every renamed species, because one cohort's mean abundance collapses to pseudocount. [src: pitfalls]
-- The committed `ref_taxonomy_crosswalk` does not fully fix this. Legacy `Bacteroides_X` rows have `ncbi_taxid = NaN` (not a number), so joins through taxid leave them orphaned. [src: pitfalls]
-- The crosswalk also lists *B. vulgatus* and *P. vulgatus* as two rows with different `canonical_name` values. [src: pitfalls]
-- This is why ibd_phage_targeting treats pre-computed `ref_*` tables as starting points that need verification, not as ground truth. [src: discoveries]
+GTDB r214+ genus renames add a second split. CMD_IBD uses the modern names and CMD_HEALTHY uses legacy names. For example, `Bacteroides vulgatus` (CMD_HEALTHY) and `Phocaeicola vulgatus` (CMD_IBD) share one NCBI taxid but are treated as separate species. [src: pitfalls]
 
-## Sub-study coverage
+A naive pivot then splits one species into zero-overlap rows. [src: ibd_phage_targeting] It gives log₂FC ≈ 28 (≈ 2.68 × 10⁸ fold) for every renamed species, because one cohort's mean abundance collapses to pseudocount. [src: pitfalls]
 
-Scoped to ecotype-assigned samples (8,489 total), the mart has 45 sub-studies with at least 10 healthy-control (HC) samples. [src: pitfalls] It has 5 sub-studies with at least 10 Crohn's disease (CD) samples. [src: pitfalls] No sub-study has at least 10 of both. [src: pitfalls] For related issues in pooled comparisons, see [[concepts/substudy-nesting-and-feature-leakage-in-pooled-cohort-microbiome-comparisons]].
+The shipped `ref_taxonomy_crosswalk` does not fully fix this. It lists *B. vulgatus* and *P. vulgatus* as separate rows with different `canonical_name` values. Legacy `Bacteroides_X` rows have `ncbi_taxid = NaN` (not a number), so a join through taxid leaves them orphaned. [src: pitfalls]
+
+The project's `data/species_synonymy.tsv` maps 2,417 aliases to 1,848 canonical species. It is grounded in crosswalk NCBI taxid matching, supplemented with GTDB r214+ genus renames. [src: ibd_phage_targeting] The ibd_phage_targeting project treats pre-computed `ref_*` tables as starting points that need verification, not as ground truth. [src: discoveries] More on this problem is in [[concepts/taxonomic-synonymy-and-strain-name-collisions-in-cross-database-matching]].
+
+## Caveats
+
+The strict species × BGC interaction-term test in H3c (BGC = biosynthetic gene cluster) stayed untested. It needs species-stratified per-sample BGC abundance, which the current pre-computed mart slice lacks. [src: ibd_phage_targeting]
+
+## Related pages
+
+See [[summaries/ibd_phage_targeting__REPORT]], [[summaries/pitfalls]] and [[summaries/discoveries]].

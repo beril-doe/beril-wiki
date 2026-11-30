@@ -22,11 +22,11 @@ The environment reanalysis report states that Klebsiella and Enterococcus have g
 
 ## Phage defense context
 
-The PhageFoundry Klebsiella genome browser contains 1 DUF4041 annotation, representing 3 proteins at 558 aa, the same length as Escherichia coli [[entities/snipe]]. It also contains 4,619 PTS_EIIC (PF02378/ManY family) annotations. [src: discoveries] Klebsiella is the only PhageFoundry species with both SNIPE and the ManX-family PTS domain PF00358. [src: discoveries] The report proposes that SNIPE could affect phage therapy efficacy in this pathogen. [src: discoveries]
+The PhageFoundry Klebsiella genome browser contains 1 DUF4041 annotation, representing 3 proteins at 558 aa, the same length as Escherichia coli [[entities/snipe]]. It also contains 4,619 PTS_EIIC (PF02378/ManY family) annotations. Klebsiella is the only PhageFoundry species with both SNIPE and the ManX-family PTS domain PF00358. The report proposes that SNIPE could affect phage therapy efficacy in this pathogen. [src: discoveries]
 
 ## Metabolic model
 
-The HS11286 model is listed as Proteobacteria with a GramNeg template, 1,601 genes, 1,793 reactions and growth 0.5000. [src: thermodynamic_impact] In the thermodynamics-based metabolic flux analysis (TMFA) impact table, 1,243 of the 1,793 reactions were constrained. Six reactions changed flux (percentage column 0.33), with 0 newly blocked, 5 newly active and 1 reversed. Marvin and OPAM2 differed in 6 reactions. [src: thermodynamic_impact]
+The HS11286 model is listed as Proteobacteria with a GramNeg template, 1,601 genes, 1,793 reactions and growth 0.5000. In the thermodynamics-based metabolic flux analysis (TMFA) impact table, 1,243 of the 1,793 reactions were constrained. Six reactions changed flux (percentage column 0.33), with 0 newly blocked, 5 newly active and 1 reversed. Marvin and OPAM2 differed in 6 reactions. [src: thermodynamic_impact]
 
 ## Caveats
 

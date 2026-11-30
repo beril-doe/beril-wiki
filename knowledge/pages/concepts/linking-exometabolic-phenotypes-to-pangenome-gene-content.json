@@ -1,6 +1,67 @@
 {
  "sections": {
-  "genus-level-availability": {
+  "candidate-phenotypes-and-hypotheses": {
+   "claims": {
+    "fw300_metabolic_consistency:n51": "edit",
+    "genotype_to_phenotype_enigma:n129": "edit",
+    "genotype_to_phenotype_enigma:n317": "edit",
+    "nmdc_community_metabolic_ecology:n103": "edit",
+    "pathway_capability_dependency:n53": "edit",
+    "webofmicrobes_explorer:n114": "edit",
+    "webofmicrobes_explorer:n50": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "webofmicrobes_explorer:n114": "edit",
+    "webofmicrobes_explorer:n50": "edit",
+    "webofmicrobes_explorer:n59": "edit",
+    "webofmicrobes_explorer:n72": "edit",
+    "webofmicrobes_explorer:n77": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "tensions": {
+   "claims": {
+    "pangenome_openness:n7": "edit",
+    "pathway_capability_dependency:n43": "edit",
+    "webofmicrobes_explorer:n114": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "the-strain-to-genome-gap": {
+   "claims": {
+    "acinetobacter_adp1_explorer:n14": "edit",
+    "acinetobacter_adp1_explorer:n74": "edit",
+    "functional_dark_matter:n302": "edit",
+    "functional_dark_matter:n592": "edit",
+    "metal_fitness_atlas:n113": "edit",
+    "webofmicrobes_explorer:n72": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "what-is-available-now": {
    "claims": {
     "webofmicrobes_explorer:n51": "edit",
     "webofmicrobes_explorer:n52": "edit",
@@ -15,45 +76,9 @@
     "webofmicrobes_explorer:n98": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "lead": {
-   "claims": {
-    "webofmicrobes_explorer:n59": "edit",
-    "webofmicrobes_explorer:n72": "edit",
-    "webofmicrobes_explorer:n77": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "proposed-phenotype": {
-   "claims": {
-    "webofmicrobes_explorer:n114": "edit",
-    "webofmicrobes_explorer:n50": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "the-strain-to-genome-mapping-gap": {
-   "claims": {
-    "webofmicrobes_explorer:n72": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

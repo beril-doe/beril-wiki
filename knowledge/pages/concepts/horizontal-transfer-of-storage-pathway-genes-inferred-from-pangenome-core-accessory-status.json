@@ -1,6 +1,68 @@
 {
  "sections": {
-  "evidence-for-transfer": {
+  "contrary-evidence-and-limits": {
+   "claims": {
+    "pangenome_openness:n9": "edit",
+    "pgp_pangenome_ecology:n79": "edit",
+    "pgp_pangenome_ecology:n83": "edit",
+    "phb_granule_ecology:n228": "edit",
+    "plant_microbiome_ecotypes:n538": "edit",
+    "truly_dark_genes:n90": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "how-the-proxy-is-built": {
+   "claims": {
+    "phb_granule_ecology:n128": "edit",
+    "phb_granule_ecology:n69": "edit",
+    "phb_granule_ecology:n70": "edit",
+    "prophage_amr_comobilization:n69": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "lead": {
+   "claims": {
+    "phb_granule_ecology:n228": "edit",
+    "phb_granule_ecology:n69": "edit",
+    "phb_granule_ecology:n71": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "other-uses-of-accessory-status-as-an-hgt-signal": {
+   "claims": {
+    "amr_environmental_resistome:n44": "edit",
+    "amr_strain_variation:n25": "edit",
+    "costly_dispensable_genes:n27": "edit",
+    "gene_function_ecological_agora:n1360": "edit",
+    "module_conservation:n11": "edit",
+    "phage_defense_arsenal:n57": "edit",
+    "plant_microbiome_ecotypes:n498": "edit",
+    "snipe_defense_system:n97": "edit",
+    "truly_dark_genes:n33": "edit"
+   },
+   "stamp": {
+    "at": "2026-11-30",
+    "reviewer": "gpt-6-luna@high",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
+    "writer": "claude-sonnet-5-5@medium"
+   }
+  },
+  "the-phac-case": {
    "claims": {
     "phb_granule_ecology:n129": "edit",
     "phb_granule_ecology:n158": "edit",
@@ -8,58 +70,21 @@
     "phb_granule_ecology:n160": "edit",
     "phb_granule_ecology:n161": "edit",
     "phb_granule_ecology:n178": "edit",
+    "phb_granule_ecology:n69": "edit",
+    "phb_granule_ecology:n70": "edit",
     "phb_granule_ecology:n71": "edit",
     "phb_granule_ecology:n72": "edit",
     "phb_granule_ecology:n73": "edit",
     "phb_granule_ecology:n74": "edit",
     "phb_granule_ecology:n75": "edit",
     "phb_granule_ecology:n76": "edit",
-    "phb_granule_ecology:n78": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "how-the-inference-works": {
-   "claims": {
-    "phb_granule_ecology:n128": "edit",
-    "phb_granule_ecology:n69": "edit",
-    "phb_granule_ecology:n70": "edit",
+    "phb_granule_ecology:n78": "edit",
     "phb_granule_ecology:n79": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "lead": {
-   "claims": {
-    "phb_granule_ecology:n228": "edit",
-    "phb_granule_ecology:n71": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
-    "writer": "claude-sonnet-5-5@medium"
-   }
-  },
-  "limits": {
-   "claims": {
-    "phb_granule_ecology:n178": "edit",
-    "phb_granule_ecology:n228": "edit",
-    "phb_granule_ecology:n69": "edit",
-    "phb_granule_ecology:n70": "edit"
-   },
-   "stamp": {
-    "at": "2026-11-24",
-    "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-013328-5f21e0-rewrite-cf9d17405c",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

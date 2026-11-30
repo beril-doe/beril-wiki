@@ -11,60 +11,65 @@
     "metal_cross_resistance:n70": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "environmental-niche-breadth": {
+  "ecology-and-niche-breadth": {
    "claims": {
+    "comprehensive_metal_ecology:n555": "edit",
+    "comprehensive_metal_ecology:n561": "edit",
     "comprehensive_metal_ecology:n568": "edit",
     "comprehensive_metal_ecology:n580": "edit",
+    "comprehensive_metal_ecology:n678": "edit",
+    "comprehensive_metal_ecology:n745": "edit",
     "comprehensive_metal_ecology:n76": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "key-facts": {
    "claims": {
-    "counter_ion_effects:n77": "edit",
     "metal_fitness_atlas:n25": "edit",
-    "metal_fitness_atlas:n81": "edit"
+    "metal_fitness_atlas:n81": "edit",
+    "metal_specificity:n80": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "lead": {
    "claims": {
     "metal_cross_resistance:n12": "edit",
+    "metal_cross_resistance:n58": "edit",
     "metal_cross_resistance:n60": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
-  "specificity-and-counter-ion-effects": {
+  "overlap-with-chloride-and-nacl-stress": {
    "claims": {
     "counter_ion_effects:n20": "edit",
     "counter_ion_effects:n60": "edit",
-    "metal_specificity:n80": "edit"
+    "counter_ion_effects:n77": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-025047-bc6a62-rewrite-5a94117955",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

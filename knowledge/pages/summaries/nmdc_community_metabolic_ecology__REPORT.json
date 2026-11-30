@@ -2,36 +2,42 @@
  "sections": {
   "caveats-and-open-work": {
    "claims": {
+    "nmdc_community_metabolic_ecology:n100": "edit",
     "nmdc_community_metabolic_ecology:n101": "edit",
     "nmdc_community_metabolic_ecology:n102": "edit",
     "nmdc_community_metabolic_ecology:n103": "edit",
+    "nmdc_community_metabolic_ecology:n105": "edit",
     "nmdc_community_metabolic_ecology:n107": "edit",
+    "nmdc_community_metabolic_ecology:n108": "edit",
+    "nmdc_community_metabolic_ecology:n110": "edit",
+    "nmdc_community_metabolic_ecology:n111": "edit",
+    "nmdc_community_metabolic_ecology:n112": "edit",
     "nmdc_community_metabolic_ecology:n144": "edit",
     "nmdc_community_metabolic_ecology:n145": "edit",
     "nmdc_community_metabolic_ecology:n146": "edit",
     "nmdc_community_metabolic_ecology:n147": "edit",
     "nmdc_community_metabolic_ecology:n148": "edit",
+    "nmdc_community_metabolic_ecology:n149": "edit",
     "nmdc_community_metabolic_ecology:n150": "edit",
     "nmdc_community_metabolic_ecology:n151": "edit",
     "nmdc_community_metabolic_ecology:n152": "edit",
     "nmdc_community_metabolic_ecology:n2": "edit",
     "nmdc_community_metabolic_ecology:n22": "edit",
-    "nmdc_community_metabolic_ecology:n41": "edit",
-    "nmdc_community_metabolic_ecology:n42": "edit",
+    "nmdc_community_metabolic_ecology:n4": "edit",
+    "nmdc_community_metabolic_ecology:n46": "edit",
     "nmdc_community_metabolic_ecology:n48": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-015826-e61df2-rewrite-3199be7fdd",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
   "data-and-methods": {
    "claims": {
     "nmdc_community_metabolic_ecology:n104": "edit",
-    "nmdc_community_metabolic_ecology:n111": "edit",
-    "nmdc_community_metabolic_ecology:n112": "edit",
+    "nmdc_community_metabolic_ecology:n109": "edit",
     "nmdc_community_metabolic_ecology:n115": "edit",
     "nmdc_community_metabolic_ecology:n116": "edit",
     "nmdc_community_metabolic_ecology:n117": "edit",
@@ -57,13 +63,12 @@
     "nmdc_community_metabolic_ecology:n25": "edit",
     "nmdc_community_metabolic_ecology:n26": "edit",
     "nmdc_community_metabolic_ecology:n27": "edit",
-    "nmdc_community_metabolic_ecology:n94": "edit",
-    "nmdc_community_metabolic_ecology:n95": "edit"
+    "nmdc_community_metabolic_ecology:n94": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-015826-e61df2-rewrite-3199be7fdd",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -72,21 +77,14 @@
     "nmdc_community_metabolic_ecology:n1": "edit",
     "nmdc_community_metabolic_ecology:n10": "edit",
     "nmdc_community_metabolic_ecology:n100": "edit",
-    "nmdc_community_metabolic_ecology:n105": "edit",
     "nmdc_community_metabolic_ecology:n106": "edit",
-    "nmdc_community_metabolic_ecology:n108": "edit",
-    "nmdc_community_metabolic_ecology:n109": "edit",
-    "nmdc_community_metabolic_ecology:n110": "edit",
     "nmdc_community_metabolic_ecology:n113": "edit",
     "nmdc_community_metabolic_ecology:n114": "edit",
     "nmdc_community_metabolic_ecology:n12": "edit",
     "nmdc_community_metabolic_ecology:n128": "edit",
     "nmdc_community_metabolic_ecology:n13": "edit",
     "nmdc_community_metabolic_ecology:n14": "edit",
-    "nmdc_community_metabolic_ecology:n145": "edit",
-    "nmdc_community_metabolic_ecology:n149": "edit",
     "nmdc_community_metabolic_ecology:n15": "edit",
-    "nmdc_community_metabolic_ecology:n151": "edit",
     "nmdc_community_metabolic_ecology:n16": "edit",
     "nmdc_community_metabolic_ecology:n2": "edit",
     "nmdc_community_metabolic_ecology:n28": "edit",
@@ -126,8 +124,6 @@
     "nmdc_community_metabolic_ecology:n60": "edit",
     "nmdc_community_metabolic_ecology:n61": "edit",
     "nmdc_community_metabolic_ecology:n62": "edit",
-    "nmdc_community_metabolic_ecology:n63": "edit",
-    "nmdc_community_metabolic_ecology:n64": "edit",
     "nmdc_community_metabolic_ecology:n65": "edit",
     "nmdc_community_metabolic_ecology:n66": "edit",
     "nmdc_community_metabolic_ecology:n67": "edit",
@@ -159,15 +155,17 @@
     "nmdc_community_metabolic_ecology:n90": "edit",
     "nmdc_community_metabolic_ecology:n91": "edit",
     "nmdc_community_metabolic_ecology:n92": "edit",
+    "nmdc_community_metabolic_ecology:n93": "edit",
+    "nmdc_community_metabolic_ecology:n95": "edit",
     "nmdc_community_metabolic_ecology:n96": "edit",
     "nmdc_community_metabolic_ecology:n97": "edit",
     "nmdc_community_metabolic_ecology:n98": "edit",
     "nmdc_community_metabolic_ecology:n99": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-015826-e61df2-rewrite-3199be7fdd",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -175,20 +173,14 @@
    "claims": {
     "nmdc_community_metabolic_ecology:n12": "edit",
     "nmdc_community_metabolic_ecology:n145": "edit",
-    "nmdc_community_metabolic_ecology:n29": "edit",
-    "nmdc_community_metabolic_ecology:n3": "edit",
-    "nmdc_community_metabolic_ecology:n30": "edit",
-    "nmdc_community_metabolic_ecology:n48": "edit",
     "nmdc_community_metabolic_ecology:n63": "edit",
-    "nmdc_community_metabolic_ecology:n67": "edit",
-    "nmdc_community_metabolic_ecology:n7": "edit",
-    "nmdc_community_metabolic_ecology:n93": "edit",
-    "nmdc_community_metabolic_ecology:n98": "edit"
+    "nmdc_community_metabolic_ecology:n64": "edit",
+    "nmdc_community_metabolic_ecology:n7": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-015826-e61df2-rewrite-3199be7fdd",
     "writer": "claude-sonnet-5-5@medium"
    }
   },
@@ -196,28 +188,25 @@
    "claims": {
     "nmdc_community_metabolic_ecology:n1": "edit",
     "nmdc_community_metabolic_ecology:n12": "edit",
-    "nmdc_community_metabolic_ecology:n145": "edit",
-    "nmdc_community_metabolic_ecology:n146": "edit",
     "nmdc_community_metabolic_ecology:n29": "edit",
     "nmdc_community_metabolic_ecology:n3": "edit",
     "nmdc_community_metabolic_ecology:n30": "edit",
-    "nmdc_community_metabolic_ecology:n45": "edit",
-    "nmdc_community_metabolic_ecology:n46": "edit",
-    "nmdc_community_metabolic_ecology:n49": "edit",
+    "nmdc_community_metabolic_ecology:n47": "edit",
+    "nmdc_community_metabolic_ecology:n48": "edit",
     "nmdc_community_metabolic_ecology:n50": "edit",
     "nmdc_community_metabolic_ecology:n64": "edit",
-    "nmdc_community_metabolic_ecology:n65": "edit",
     "nmdc_community_metabolic_ecology:n66": "edit",
-    "nmdc_community_metabolic_ecology:n67": "edit",
+    "nmdc_community_metabolic_ecology:n7": "edit",
     "nmdc_community_metabolic_ecology:n73": "edit",
+    "nmdc_community_metabolic_ecology:n74": "edit",
     "nmdc_community_metabolic_ecology:n78": "edit",
     "nmdc_community_metabolic_ecology:n80": "edit",
     "nmdc_community_metabolic_ecology:n9": "edit"
    },
    "stamp": {
-    "at": "2026-11-24",
+    "at": "2026-11-30",
     "reviewer": "gpt-6-luna@high",
-    "run": "20261124-015026-a0e268-compile-corpus",
+    "run": "20261130-015826-e61df2-rewrite-3199be7fdd",
     "writer": "claude-sonnet-5-5@medium"
    }
   }

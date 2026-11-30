@@ -11,6 +11,7 @@
 {"claim": "amr_strain_variation:n118", "page": "concepts/amr-ecotypes-and-environmental-association", "by": "propose"}
 {"claim": "amr_strain_variation:n12", "page": "concepts/resistance-islands-and-co-occurrence-of-amr-genes", "by": "propose"}
 {"claim": "amr_strain_variation:n12", "page": "entities/resistance-island", "by": "propose"}
+{"claim": "amr_strain_variation:n13", "page": "concepts/defense-system-co-occurrence-syndromes-and-defense-islands", "by": "gather"}
 {"claim": "amr_strain_variation:n13", "page": "concepts/resistance-islands-and-co-occurrence-of-amr-genes", "by": "propose"}
 {"claim": "amr_strain_variation:n13", "page": "entities/resistance-island", "by": "propose"}
 {"claim": "amr_strain_variation:n14", "page": "concepts/resistance-islands-and-co-occurrence-of-amr-genes", "by": "propose"}
@@ -30,7 +31,12 @@
 {"claim": "amr_strain_variation:n24", "page": "concepts/intrinsic-versus-acquired-resistance-gene-conservation", "by": "route"}
 {"claim": "amr_strain_variation:n24", "page": "concepts/phylogenetic-signal-of-gene-content-and-traits", "by": "propose"}
 {"claim": "amr_strain_variation:n24", "page": "entities/mantel-test", "by": "propose"}
+{"claim": "amr_strain_variation:n25", "page": "concepts/horizontal-gene-transfer-and-mobile-elements-as-a-source-of-novel-and-dark-genes", "by": "gather"}
+{"claim": "amr_strain_variation:n25", "page": "concepts/horizontal-transfer-of-storage-pathway-genes-inferred-from-pangenome-core-accessory-status", "by": "gather"}
+{"claim": "amr_strain_variation:n25", "page": "concepts/horizontal-transfer-signatures-of-metal-resistance-genes", "by": "gather"}
+{"claim": "amr_strain_variation:n25", "page": "concepts/mobile-genetic-element-context-of-horizontally-acquired-gene-families", "by": "gather"}
 {"claim": "amr_strain_variation:n25", "page": "concepts/phylogenetic-signal-of-gene-content-and-traits", "by": "propose"}
+{"claim": "amr_strain_variation:n25", "page": "concepts/prophage-proximity-and-amr-gene-conservation", "by": "gather"}
 {"claim": "amr_strain_variation:n26", "page": "concepts/phylogenetic-signal-of-gene-content-and-traits", "by": "propose"}
 {"claim": "amr_strain_variation:n28", "page": "concepts/amr-ecotypes-and-environmental-association", "by": "propose"}
 {"claim": "amr_strain_variation:n28", "page": "entities/umap", "by": "propose"}
@@ -51,8 +57,10 @@
 {"claim": "amr_strain_variation:n37", "page": "concepts/sampling-bias-and-metadata-sparsity-in-amr-resistome-surveys", "by": "propose"}
 {"claim": "amr_strain_variation:n37", "page": "entities/ncbi-env-environmental-metadata", "by": "propose"}
 {"claim": "amr_strain_variation:n39", "page": "concepts/amr-ecotypes-and-environmental-association", "by": "propose"}
+{"claim": "amr_strain_variation:n39", "page": "concepts/clinical-sampling-bias-in-environment-embedding-analyses", "by": "gather"}
 {"claim": "amr_strain_variation:n39", "page": "concepts/environmental-and-clinical-distribution-of-antimicrobial-resistance", "by": "route"}
-{"claim": "amr_strain_variation:n39", "page": "concepts/environmental-structuring-of-antimicrobial-resistance-gene-content", "by": "route"}
+{"claim": "amr_strain_variation:n39", "page": "concepts/environmental-association-of-lanthanide-dependent-methanol-oxidation-genes", "by": "gather"}
+{"claim": "amr_strain_variation:n39", "page": "concepts/essentiality-and-annotation-caveats-in-transposon-based-resistance-gene-fitness-analysis", "by": "gather"}
 {"claim": "amr_strain_variation:n4", "page": "concepts/within-species-variation-of-antimicrobial-resistance-gene-content", "by": "propose"}
 {"claim": "amr_strain_variation:n40", "page": "concepts/amr-ecotypes-and-environmental-association", "by": "propose"}
 {"claim": "amr_strain_variation:n40", "page": "concepts/harmonizing-free-text-isolation-source-and-environment-metadata", "by": "route"}
@@ -61,8 +69,8 @@
 {"claim": "amr_strain_variation:n41", "page": "concepts/harmonizing-free-text-isolation-source-and-environment-metadata", "by": "route"}
 {"claim": "amr_strain_variation:n41", "page": "entities/bacdive", "by": "propose"}
 {"claim": "amr_strain_variation:n42", "page": "concepts/amr-ecotypes-and-environmental-association", "by": "propose"}
+{"claim": "amr_strain_variation:n42", "page": "concepts/cross-cohort-portability-and-batch-dominance-in-microbiome-and-metabolomic-stratification", "by": "gather"}
 {"claim": "amr_strain_variation:n42", "page": "concepts/environmental-and-clinical-distribution-of-antimicrobial-resistance", "by": "route"}
-{"claim": "amr_strain_variation:n42", "page": "concepts/environmental-structuring-of-antimicrobial-resistance-gene-content", "by": "route"}
 {"claim": "amr_strain_variation:n44", "page": "concepts/within-species-variation-of-antimicrobial-resistance-gene-content", "by": "propose"}
 {"claim": "amr_strain_variation:n46", "page": "concepts/core-versus-accessory-partitioning-of-gene-functions-and-trait-genes", "by": "route"}
 {"claim": "amr_strain_variation:n46", "page": "concepts/intrinsic-versus-acquired-resistance-gene-conservation", "by": "route"}
@@ -88,8 +96,14 @@
 {"claim": "amr_strain_variation:n61", "page": "concepts/resistance-islands-and-co-occurrence-of-amr-genes", "by": "propose"}
 {"claim": "amr_strain_variation:n62", "page": "concepts/resistance-islands-and-co-occurrence-of-amr-genes", "by": "propose"}
 {"claim": "amr_strain_variation:n63", "page": "concepts/resistance-islands-and-co-occurrence-of-amr-genes", "by": "propose"}
+{"claim": "amr_strain_variation:n65", "page": "concepts/phylogenetic-structure-versus-ecological-adaptation-in-gene-content-patterns", "by": "gather"}
+{"claim": "amr_strain_variation:n65", "page": "concepts/within-species-metabolic-ecotypes-from-pathway-variation", "by": "gather"}
+{"claim": "amr_strain_variation:n65", "page": "concepts/within-species-subclade-segregation-of-plant-association-and-host-specialization", "by": "gather"}
 {"claim": "amr_strain_variation:n65", "page": "concepts/within-species-variation-of-antimicrobial-resistance-gene-content", "by": "propose"}
+{"claim": "amr_strain_variation:n66", "page": "concepts/organism-specific-versus-mechanism-specific-wiring-of-amr-support-networks", "by": "gather"}
 {"claim": "amr_strain_variation:n66", "page": "concepts/resistance-islands-and-co-occurrence-of-amr-genes", "by": "propose"}
+{"claim": "amr_strain_variation:n67", "page": "concepts/defense-system-co-occurrence-syndromes-and-defense-islands", "by": "gather"}
+{"claim": "amr_strain_variation:n67", "page": "concepts/environment-dependent-resistance-mechanism-composition", "by": "gather"}
 {"claim": "amr_strain_variation:n67", "page": "concepts/resistance-islands-and-co-occurrence-of-amr-genes", "by": "propose"}
 {"claim": "amr_strain_variation:n68", "page": "concepts/phylogenetic-signal-of-gene-content-and-traits", "by": "propose"}
 {"claim": "amr_strain_variation:n69", "page": "concepts/phylogenetic-signal-of-gene-content-and-traits", "by": "propose"}
@@ -109,6 +123,7 @@
 {"claim": "amr_strain_variation:n77", "page": "entities/klebsiella-pneumoniae", "by": "propose"}
 {"claim": "amr_strain_variation:n78", "page": "concepts/within-species-variation-of-antimicrobial-resistance-gene-content", "by": "propose"}
 {"claim": "amr_strain_variation:n78", "page": "entities/kbase-ke-pangenome", "by": "propose"}
+{"claim": "amr_strain_variation:n79", "page": "concepts/phylogenetic-confounding-of-environment-amr-associations", "by": "gather"}
 {"claim": "amr_strain_variation:n79", "page": "concepts/within-species-variation-of-antimicrobial-resistance-gene-content", "by": "propose"}
 {"claim": "amr_strain_variation:n8", "page": "concepts/pangenome-openness-and-its-correlates", "by": "route"}
 {"claim": "amr_strain_variation:n8", "page": "concepts/within-species-variation-of-antimicrobial-resistance-gene-content", "by": "propose"}
@@ -128,5 +143,8 @@
 {"claim": "amr_strain_variation:n85", "page": "concepts/amr-ecotypes-and-environmental-association", "by": "propose"}
 {"claim": "amr_strain_variation:n85", "page": "concepts/sampling-bias-and-metadata-sparsity-in-amr-resistome-surveys", "by": "propose"}
 {"claim": "amr_strain_variation:n85", "page": "entities/bacdive", "by": "propose"}
+{"claim": "amr_strain_variation:n86", "page": "concepts/mobile-elements-and-horizontal-transfer-of-plant-interaction-genes", "by": "gather"}
+{"claim": "amr_strain_variation:n86", "page": "concepts/mobile-genetic-element-context-of-horizontally-acquired-gene-families", "by": "gather"}
 {"claim": "amr_strain_variation:n86", "page": "concepts/resistance-islands-and-co-occurrence-of-amr-genes", "by": "propose"}
+{"claim": "amr_strain_variation:n86", "page": "concepts/shared-dispensability-as-a-confound-in-cofitness-enrichment", "by": "gather"}
 {"claim": "amr_strain_variation:n87", "page": "entities/kbase-ke-pangenome", "by": "propose"}
