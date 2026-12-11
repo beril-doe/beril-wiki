@@ -1,6 +1,6 @@
 # BERIL Knowledge Wiki
 
-Most of these projects analysed data already in the [KBase Data Lakehouse](https://hub.berdl.kbase.us); a few brought their own. See [[about|About This Wiki]] for what that means for citing anything here.
+Most of these projects analysed data already in the KBase Data Lakehouse; a few brought their own. See [[about|About This Wiki]] for what that means for citing anything here.
 
 The BERIL Research Observatory is a body of AI-conducted microbial-biology research. The research runs over the KBase Data Lakehouse, and each project wrote up its results as a report. This wiki compiles those reports, plus two cross-project digests of discoveries and pitfalls, into linked pages.
 
