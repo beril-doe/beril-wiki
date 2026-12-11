@@ -92,3 +92,15 @@ def test_conflict_lead_is_title_and_lead_only():
     lead = tb.conflict_lead(page)
     assert lead == "# A tension\nThe lead paragraph. [src: a]"
     assert "Evidence Sides" not in lead and "tension-hash" not in lead
+
+
+def test_refresh_acknowledgement_credits_lakehouse_without_hub_link():
+    with tempfile.TemporaryDirectory() as d:
+        idx = pathlib.Path(d) / "index.md"
+        idx.write_text("# BERIL Knowledge Wiki\n\nIntro paragraph.\n")
+        assert tb.refresh_acknowledgement(idx) is True
+        text = idx.read_text()
+        assert "KBase Data Lakehouse" in text
+        assert "hub.berdl.kbase.us" not in text
+        assert text.splitlines()[2] == tb.ACKNOWLEDGEMENT
+        assert tb.refresh_acknowledgement(idx) is False
